@@ -26,6 +26,11 @@ h1, h2, h3 { color: #c9d1d9; }
 </style>
 """, unsafe_allow_html=True)
 
+# ── Botón volver al chat ─────────────────────────────────────────────────────
+_back_col, _ = st.columns([1, 5])
+with _back_col:
+    if st.button("← Volver al chat", width="stretch"):
+        st.switch_page("app.py")
 st.title("📊 Visualizaciones — Núcleo Lógico Evolutivo")
 
 # ── Consulta activa desde el Demostrador ──────────────────────────────────────
@@ -228,6 +233,85 @@ plt.rcParams.update({
 
 # ─── GRAFO DE SKILLS ──────────────────────────────────────────────────────────
 
+
+# ─── LIVE DATA HELPERS ────────────────────────────────────────────────────────
+
+_LIVE_CMAP = {
+    "algebra": "Álgebra", "geometry": "Geometría",
+    "analysis": "Análisis", "topology": "Topología",
+    "logic": "Lógica", "number-theory": "T. Números",
+    "combinatorics": "Combinatoria", "probability": "Probabilidad",
+    "category-theory": "Categorías", "computation": "Computación",
+    "optimization": "Optimización", "lean-tactics": "Tácticas Lean",
+    "proof-strategies": "Estrategias", "foundations": "Fundamentos",
+    "SET": "Fundamentos", "CAT": "Categorías",
+    "LOG": "Lógica", "TYPE": "Fundamentos",
+}
+
+
+def _vd():
+    """Return viz_data from session_state, or None."""
+    return st.session_state.get("viz_data")
+
+
+def _live_cat(category_key):
+    return _LIVE_CMAP.get(category_key, category_key.title() if category_key else "Fundamentos")
+
+
+def _graph_live(vd):
+    """Build nx.DiGraph from live viz_data."""
+    G = nx.DiGraph()
+    for n in vd.get("graph_nodes", []):
+        cat = _live_cat(n.get("category", ""))
+        color = PALETTE.get(cat, "#42a5f5")
+        G.add_node(n["id"], name=n.get("name", n["id"]),
+                   level=n.get("level", 1), cat=cat, color=color)
+    for e in vd.get("graph_edges", []):
+        mt = e.get("morphism_type", "").upper()
+        if "DEPEND" in mt or "REQUIRES" in mt:
+            kind = "dep"
+        elif "ANALOG" in mt:
+            kind = "analogy"
+        elif "TRANSLAT" in mt:
+            kind = "trans"
+        else:
+            kind = "dep"
+        G.add_edge(e["source"], e["target"], kind=kind)
+    return G
+
+
+def _skill_sets_live(vd):
+    """Return (matched_set, dep_set, tactic_set) from viz_data."""
+    matched_set = set(vd.get("matched_skills", []))
+    dep_set     = set(vd.get("dependency_skills", []))
+    tactic_set  = set(vd.get("tactic_skills", []))
+    return matched_set, dep_set, tactic_set
+
+
+def _embeddings_live(vd):
+    """Return (embs_array, skill_ids, colors) from viz_data."""
+    skill_ids = vd.get("skill_ids_ordered", [])
+    raw = vd.get("embeddings", [])
+    if not raw or not skill_ids:
+        return None, [], []
+    embs = np.array(raw)
+    nodes_by_id = {n["id"]: n for n in vd.get("graph_nodes", [])}
+    colors = [PALETTE.get(_live_cat(nodes_by_id.get(sid, {}).get("category", "")), "#42a5f5")
+              for sid in skill_ids]
+    return embs, skill_ids, colors
+
+
+def _skill_list_live(vd):
+    """Return list of (id, name, level, cat_display, color) from viz_data."""
+    result = []
+    nodes_by_id = {n["id"]: n for n in vd.get("graph_nodes", [])}
+    for sid in vd.get("skill_ids_ordered", []):
+        nd = nodes_by_id.get(sid, {})
+        cat = _live_cat(nd.get("category", ""))
+        color = PALETTE.get(cat, "#42a5f5")
+        result.append((sid, nd.get("name", sid), nd.get("level", 1), cat, color))
+    return result
+
 @st.cache_data
 def build_graph():
     G = nx.DiGraph()
@@ -368,7 +452,17 @@ def build_embeddings():
 
 
 def fig_tsne(method="tsne", query=None):
-    embs = build_embeddings()
+    vd = _vd()
+    skill_list = list(SKILLS)
+    if vd and vd.get("embeddings") and vd.get("skill_ids_ordered"):
+        _le, _ids, _cols = _embeddings_live(vd)
+        if _le is not None and len(_le) > 1:
+            embs = _le
+            skill_list = _skill_list_live(vd)
+        else:
+            embs = build_embeddings()
+    else:
+        embs = build_embeddings()
     if method == "tsne":
         proj = TSNE(n_components=2, random_state=42, perplexity=15,
                     n_iter=1000, init="pca").fit_transform(embs)
@@ -398,7 +492,7 @@ def fig_tsne(method="tsne", query=None):
     markers = {0: "D", 1: "o", 2: "^"}
 
     # Dibuja primero los nodos no relevantes (fondo)
-    for i, (sid, name, level, cat, color) in enumerate(SKILLS):
+    for i, (sid, name, level, cat, color) in enumerate(skill_list):
         in_query = sid in (matched_set | dep_set | tactic_set)
         if query and not in_query:
             ax.scatter(proj[i, 0], proj[i, 1],
@@ -406,7 +500,7 @@ def fig_tsne(method="tsne", query=None):
                        edgecolors="#0d1117", linewidths=0.3, alpha=0.18, zorder=3)
 
     # Luego los relevantes (encima)
-    for i, (sid, name, level, cat, color) in enumerate(SKILLS):
+    for i, (sid, name, level, cat, color) in enumerate(skill_list):
         in_matched = sid in matched_set
         in_tactic  = sid in tactic_set
         in_dep     = sid in dep_set
@@ -549,17 +643,27 @@ def fig_mes_complexification(query=None):
     # ── VERSIÓN DINÁMICA ──────────────────────────────────────────────────────
     if query:
         from collections import Counter
-        G = build_graph()
         TACTIC_CATS = ("Tácticas Lean", "Estrategias")
-
-        matched   = match_skills(query)[:5]          # Patrón P (máx 5)
-        needed    = proof_subgraph(G, matched)
-        tactic_set = {n for n in needed if G.nodes[n].get("cat") in TACTIC_CATS}
-        dep_set    = needed - set(matched) - tactic_set
+        vd = _vd()
+        _vd_match = vd and vd.get("matched_skills") and             vd.get("query", "").strip() == query.strip()
+        if _vd_match:
+            G = _graph_live(vd)
+            _ms, _ds, _ts = _skill_sets_live(vd)
+            matched    = list(_ms)[:5]
+            dep_set    = _ds - set(matched)
+            tactic_set = _ts
+            needed     = set(matched) | dep_set | tactic_set
+        else:
+            G = build_graph()
+            matched   = match_skills(query)[:5]
+            needed    = proof_subgraph(G, matched)
+            tactic_set = {n for n in needed if G.nodes[n].get("cat") in TACTIC_CATS}
+            dep_set    = needed - set(matched) - tactic_set
 
         # Dominio predominante → nombre del colímite
         cats = [G.nodes[m].get("cat", "") for m in matched if m in G]
-        dom  = Counter(cats).most_common(1)[0][0] if cats else "Matemáticas"
+        _ci = vd.get("colimit_info", {}) if _vd_match else {}
+        dom = _ci.get("dominant_category") or               (Counter(cats).most_common(1)[0][0] if cats else "Matemáticas")
         q_short   = query[:34] + ("…" if len(query) > 34 else "")
         cp_label  = f"cP — {dom}\n«{q_short}»"
 
@@ -1068,6 +1172,11 @@ _KW_MAP = {
 
 def match_skills(query: str) -> list:
     """Devuelve lista de skill IDs que coinciden con la consulta."""
+    # Prefer live data from get_viz_data() when available and query matches
+    vd = _vd()
+    if vd and vd.get("matched_skills") and             vd.get("query", "").strip() == (query or "").strip():
+        return list(vd["matched_skills"])
+    # Fallback: keyword map
     q = query.lower()
     matched = set()
     for kw, sids in _KW_MAP.items():
@@ -1252,7 +1361,7 @@ with tab1:
     sel = st.selectbox("Filtrar por categoría", cats_filter, key="cat_filter")
     with st.spinner("Generando grafo..."):
         fig = fig_skill_graph(None if sel == "Todos" else sel, query=_cq or None)
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
     st.caption("◆ Nivel 0 (fundamentos)  ●  Nivel 1 (dominios)  ▲ Nivel 2 (estrategias) · Aristas: gris=dependencia, azul=traducción, verde=analogía")
 
@@ -1266,7 +1375,7 @@ with tab2:
                       format_func=lambda x: "t-SNE (preserva clusters)" if x=="tsne" else "PCA (preserva varianza)")
     with st.spinner("Calculando proyección..."):
         fig = fig_tsne(method, query=_cq or None)
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
     st.caption("Los clusters visibles reflejan la organización semántica del grafo. Skills del mismo dominio se agrupan naturalmente.")
 
@@ -1274,7 +1383,7 @@ with tab3:
     st.markdown("**Diagrama de bloques completo** — cómo interactúan todos los componentes del sistema.")
     with st.spinner("Generando arquitectura..."):
         fig = fig_architecture()
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
 
 with tab4:
@@ -1289,18 +1398,34 @@ with tab4:
             st.markdown("**Proceso de complexificación** — cómo el sistema genera skills emergentes mediante colímites categoriales (ejemplo: Álgebra Abstracta).")
         with st.spinner("Generando diagrama MES..."):
             fig = fig_mes_complexification(query=_cq or None)
-        st.pyplot(fig, use_container_width=True)
+        st.pyplot(fig, width="stretch")
         plt.close(fig)
     with col2:
         st.markdown("**¿Qué es la complexificación?**")
         if _cq:
-            matched_info = match_skills(_cq)
+            _vd4 = _vd()
+            _vd4_match = _vd4 and _vd4.get("matched_skills") and                 _vd4.get("query", "").strip() == _cq.strip()
+            if _vd4_match:
+                matched_info = list(_vd4["matched_skills"])
+                G_tmp = _graph_live(_vd4)
+            else:
+                matched_info = match_skills(_cq)
+                G_tmp = build_graph()
             st.markdown(
                 f"Para la consulta activa, el sistema identificó **{len(matched_info)} skills** "
                 f"que forman el patrón P."
             )
+            _ci4 = _vd4.get("colimit_info", {}) if _vd4_match else {}
+            if _ci4.get("dominant_category"):
+                st.caption(f"Dominio predominante: **{_ci4['dominant_category']}** "
+                           f"· deps: {_ci4.get('n_deps', '?')} "
+                           f"· tácticas: {_ci4.get('n_tactics', '?')}")
+            _cr4 = _vd4.get("cr_info", {}) if _vd4_match else {}
+            if _cr4:
+                st.caption(f"CR: {_cr4.get('source_cr','?')} "
+                           f"→ {_cr4.get('action_type','?')} "
+                           f"conf={_cr4.get('confidence','?')}")
             st.markdown("**Patrón activado:**")
-            G_tmp = build_graph()
             for sid in matched_info:
                 if sid in G_tmp:
                     name = G_tmp.nodes[sid]["name"]
@@ -1327,7 +1452,7 @@ with tab5:
     st.markdown("**Flujo de una consulta** — desde el texto del usuario hasta la respuesta con prueba Lean.")
     with st.spinner("Generando pipeline..."):
         fig = fig_pipeline()
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
     st.divider()
     col1, col2 = st.columns(2)
@@ -1336,25 +1461,27 @@ with tab5:
         st.caption("Similitud coseno entre embeddings centroide de cada dominio matemático.")
         with st.spinner("Calculando similitudes..."):
             fig = fig_heatmap()
-        st.pyplot(fig, use_container_width=True)
+        st.pyplot(fig, width="stretch")
         plt.close(fig)
     with col2:
         st.markdown("**Distribución de skills**")
         with st.spinner("Generando distribución..."):
             fig = fig_distribution()
-        st.pyplot(fig, use_container_width=True)
+        st.pyplot(fig, width="stretch")
         plt.close(fig)
 
 with tab6:
     st.markdown("**Red neuronal GNN + PPO** — arquitectura del sistema de aprendizaje por refuerzo.")
     with st.spinner("Generando diagrama GNN..."):
         fig = fig_gnn()
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
 
     st.divider()
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Skills totales", "76", "10 fundamentos + 66 dominio")
+    _vd6 = _vd()
+    _n_skills6 = len(_vd6["graph_nodes"]) if _vd6 and _vd6.get("graph_nodes") else 76
+    col1.metric("Skills totales", str(_n_skills6), "10 fundamentos + 66 dominio")
     col2.metric("Parámetros GNN+PPO", "124,420", "3 capas GATConv")
     col3.metric("Tests", "379", "17 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
@@ -1415,7 +1542,7 @@ with tab7:
             "Inducción Nat":    "Prueba por inducción que la suma de los primeros n naturales es n(n+1)/2",
         }
         for label, ex in ejemplos.items():
-            if st.button(label, use_container_width=True, key=f"_ex_{label}"):
+            if st.button(label, width="stretch", key=f"_ex_{label}"):
                 st.session_state["_trace_q"] = ex
                 st.rerun()
 
@@ -1425,7 +1552,7 @@ with tab7:
     if (run_trace or _auto_run) and query_input and query_input.strip():
         with st.spinner("Calculando subred de skills activada..."):
             fig, n_act, n_total = fig_proof_trace(query_input.strip())
-        st.pyplot(fig, use_container_width=True)
+        st.pyplot(fig, width="stretch")
         plt.close(fig)
 
         st.caption(
