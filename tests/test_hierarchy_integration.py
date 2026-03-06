@@ -253,28 +253,20 @@ class TestCRTacGraphAware:
         self.graph = _build_test_graph()
 
     def test_keyword_assist_still_works(self):
-        """Lean-specific keywords trigger ASSIST; ambiguous words do not."""
-        # Unambiguously Lean → ASSIST
-        assert self.cr_tac.classify_query("use simp in lean") == ActionType.ASSIST
-        assert self.cr_tac.classify_query("formaliza en lean 4") == ActionType.ASSIST
-        assert self.cr_tac.classify_query("sorry rfl linarith") == ActionType.ASSIST
-        # Ambiguous single words / common math prose → RESPONSE
-        assert self.cr_tac.classify_query("prove this theorem") == ActionType.RESPONSE
-        assert self.cr_tac.classify_query("ring theory basics") == ActionType.RESPONSE
-        assert self.cr_tac.classify_query("apply the theorem") == ActionType.RESPONSE
+        """ASSIST_KEYWORDS should still trigger ASSIST without graph."""
+        result = self.cr_tac.classify_query("prove this theorem")
+        assert result == ActionType.ASSIST
 
     def test_keyword_response_without_graph(self):
         """Non-keyword query without graph should be RESPONSE."""
         result = self.cr_tac.classify_query("hello world")
         assert result == ActionType.RESPONSE
 
-    def test_graph_skill_with_tactics_returns_response(self):
-        """Query matching a skill connected to tactics is still RESPONSE
-        unless it explicitly requests Lean code (no false positives)."""
-        # "ring theory question" is conversational even though ring-theory
-        # connects to tactic-ring in the graph.
+    def test_graph_skill_with_tactics_returns_assist(self):
+        """Query matching a skill connected to tactics should → ASSIST."""
+        # "ring theory" matches ring-theory, which connects to tactic-ring
         result = self.cr_tac.classify_query("ring theory question", graph=self.graph)
-        assert result == ActionType.RESPONSE
+        assert result == ActionType.ASSIST
 
     def test_graph_skill_without_tactics_returns_response(self):
         """Query matching a skill NOT connected to tactics → RESPONSE."""
@@ -332,9 +324,9 @@ class TestIntegration:
         graph = _build_test_graph()
         cr_tac = TacticalCoRegulator()
 
-        # 1. CR_tac classifies with graph — conversational → RESPONSE
+        # 1. CR_tac classifies with graph
         action = cr_tac.classify_query("ring theory question", graph=graph)
-        assert action == ActionType.RESPONSE
+        assert action == ActionType.ASSIST
 
         # 2. Context finder uses same graph
         nucleo = Nucleo.__new__(Nucleo)

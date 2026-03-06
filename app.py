@@ -8,43 +8,7 @@ import streamlit as st
 import json
 import re
 import time
-import sys
-import os
 from datetime import datetime
-
-# Asegurar que el paquete nucleo sea importable desde el directorio del proyecto
-_proj_dir = os.path.dirname(os.path.abspath(__file__))
-if _proj_dir not in sys.path:
-    sys.path.insert(0, _proj_dir)
-
-
-@st.cache_resource(show_spinner="Iniciando Núcleo Lógico Evolutivo…")
-def _get_nucleo():
-    """Singleton del Nucleo — persiste entre reruns de Streamlit."""
-    try:
-        import asyncio
-        import concurrent.futures
-        from nucleo.core import Nucleo
-        from nucleo.config import NucleoConfig
-
-        n = Nucleo(NucleoConfig())
-
-        def _init():
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            try:
-                loop.run_until_complete(n.initialize())
-            finally:
-                loop.close()
-
-        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-            pool.submit(_init).result(timeout=60)
-
-        return n
-    except Exception as e:
-        import logging
-        logging.getLogger(__name__).warning(f"Nucleo no disponible: {e}")
-        return None
 
 st.set_page_config(
     page_title="METAMATEMÁTICO",
@@ -254,7 +218,7 @@ def page_home():
 ::-webkit-scrollbar-thumb { background: #1c2333; border-radius: 4px; }
 
 /* ── Global bg ───────────────────────────── */
-.main .block-container { background: #080c12; padding-bottom: 5rem; }
+.main .block-container { background: #080c12; }
 section[data-testid="stMain"]       { background: #080c12; }
 
 /* ── Sidebar ─────────────────────────────── */
@@ -278,63 +242,126 @@ section[data-testid="stSidebar"] .stTextInput label {
     50%      { background-position: 100% 50%; }
 }
 @keyframes float-in {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: translateY(0); }
 }
+@keyframes pulse-glow {
+    0%,100% { box-shadow: 0 0 0 0 #818cf800; }
+    50%      { box-shadow: 0 0 24px 4px #818cf818; }
+}
 
-/* ── Hero compacto ───────────────────────── */
+/* ── Hero ────────────────────────────────── */
 .meta-hero {
     background: linear-gradient(145deg, #090e1a 0%, #0f1729 50%, #0a0f1c 100%);
     border: 1px solid #1a2236;
-    border-radius: 16px;
-    padding: 1.2rem 2rem 1rem;
-    margin: 0 auto 1rem;
+    border-radius: 20px;
+    padding: 2.4rem 4rem 2rem;
+    margin: 0 auto 2rem;
+    max-width: 860px;
+    min-height: 0;
     position: relative;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
+    text-align: center;
+    animation: float-in 0.5s ease both;
 }
+/* Grid overlay */
 .meta-hero::before {
     content: "";
     position: absolute; inset: 0;
     background-image:
-        linear-gradient(#818cf808 1px, transparent 1px),
-        linear-gradient(90deg, #818cf808 1px, transparent 1px);
-    background-size: 32px 32px;
+        linear-gradient(#818cf80a 1px, transparent 1px),
+        linear-gradient(90deg, #818cf80a 1px, transparent 1px);
+    background-size: 36px 36px;
     pointer-events: none;
 }
+/* Purple glow top-right */
+.meta-hero::after {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #7c3aed18 0%, transparent 65%);
+    pointer-events: none;
+}
+/* Blue glow bottom-left */
+.meta-hero .glow-bl {
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, #3b82f612 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* Math deco row */
+.meta-deco {
+    font-size: 1.05rem;
+    color: #818cf880;
+    letter-spacing: 0.55em;
+    margin-bottom: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Main name */
 .meta-name {
     font-family: 'Space Grotesk', 'Inter', sans-serif;
-    font-size: 1.5rem;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
     font-weight: 800;
-    letter-spacing: 0.06em;
-    background: linear-gradient(120deg, #60a5fa 0%, #818cf8 40%, #c084fc 70%, #818cf8 100%);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    background: linear-gradient(120deg,
+        #60a5fa 0%, #818cf8 30%, #c084fc 55%, #818cf8 75%, #60a5fa 100%);
     background-size: 250% 250%;
     animation: grad-shift 6s ease infinite;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin: 0;
+    margin: 0 0 0.5rem;
     line-height: 1.1;
+    overflow: visible;
 }
+
+/* Subtitle */
 .meta-sub {
-    color: #5a7090;
-    font-size: 0.72rem;
+    color: #8892a4;
+    font-size: 0.82rem;
     font-weight: 400;
-    letter-spacing: 0.04em;
-    margin: 0.15rem 0 0;
+    letter-spacing: 0.05em;
+    margin: 0 0 1rem;
 }
+
+/* Badges */
 .meta-badge {
     display: inline-block;
     background: #0f1729;
     border: 1px solid #1e2d47;
     border-radius: 100px;
-    padding: 0.12rem 0.55rem;
-    font-size: 0.65rem;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.7rem;
     color: #7a8fa0;
-    margin: 0.15rem 0.15rem 0;
+    margin: 0.2rem 0.2rem 0;
     font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+}
+.meta-badge:hover { border-color: #818cf850; color: #818cf8; }
+
+/* ── Section label ───────────────────────── */
+.section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #6080a0;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.section-label::before {
+    content: "";
+    display: inline-block;
+    width: 14px; height: 1px;
+    background: #6080a0;
 }
 
 /* ── Example buttons ─────────────────────── */
@@ -343,9 +370,9 @@ div[data-testid="column"] .stButton > button {
     border: 1px solid #1e2d40;
     border-radius: 100px;
     color: #6b7f99;
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 600;
-    padding: 0.35rem 0.5rem;
+    padding: 0.4rem 0.5rem;
     transition: all 0.2s ease;
     width: 100%;
     letter-spacing: 0.02em;
@@ -354,53 +381,141 @@ div[data-testid="column"] .stButton > button:hover {
     border-color: #4f46e580;
     color: #93c5fd;
     background: #0f1729;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px #4f46e520;
+}
+div[data-testid="column"] .stButton > button:active {
+    transform: translateY(0);
 }
 
-/* ── Chat messages ───────────────────────── */
-[data-testid="stChatMessage"] {
-    animation: float-in 0.3s ease both;
+/* ── Query wrapper ───────────────────────── */
+.query-wrap {
+    background: #0d1117;
+    border: 1px solid #161c27;
+    border-radius: 14px;
+    padding: 1rem 1rem 0.8rem;
+    margin: 0.6rem 0;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.query-wrap:focus-within {
+    border-color: #4f46e560;
+    box-shadow: 0 0 0 4px #4f46e510;
+}
+
+/* ── Textarea ────────────────────────────── */
+.stTextArea textarea {
     background: transparent !important;
     border: none !important;
-    padding: 0.4rem 0 !important;
+    border-radius: 0 !important;
+    color: #c9d1d9 !important;
+    font-size: 0.96rem !important;
+    line-height: 1.65 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    resize: none !important;
+}
+.stTextArea textarea:focus {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+.stTextArea textarea::placeholder { color: #4a5c6e !important; }
+.stTextArea { border: none !important; }
+div[data-testid="stTextArea"] > label { display: none; }
+
+/* ── Primary button ──────────────────────── */
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 50%, #7c3aed 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    color: #fff !important;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 4px 18px #6d28d928 !important;
+    height: 2.8rem !important;
+    animation: pulse-glow 3s ease infinite;
+}
+.stButton > button[kind="primary"]:hover:not(:disabled) {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 28px #6d28d948 !important;
+    filter: brightness(1.08) !important;
+}
+.stButton > button[kind="primary"]:disabled {
+    opacity: 0.35 !important;
+    animation: none !important;
 }
 
-/* User bubble */
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) > div:last-child {
-    background: #0f1729 !important;
-    border: 1px solid #1e2d47 !important;
-    border-radius: 14px 14px 4px 14px !important;
-    padding: 0.75rem 1rem !important;
-    color: #c9d1d9 !important;
-    font-size: 0.94rem !important;
-    margin-left: 2rem !important;
+/* ── Response card ───────────────────────── */
+.resp-card {
+    background: #0a0f1c;
+    border: 1px solid #151c2e;
+    border-left: 3px solid #6d28d9;
+    border-radius: 14px;
+    padding: 1.6rem 1.8rem;
+    margin-top: 1.2rem;
+    line-height: 1.82;
+    color: #c9d1d9;
+    font-size: 0.94rem;
+    animation: float-in 0.4s ease both;
+    position: relative;
+}
+.resp-card::before {
+    content: "∴";
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    font-size: 1.2rem;
+    color: #6d28d918;
+}
+.resp-card code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84em;
+    background: #111827;
+    color: #7dd3fc;
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: 1px solid #1e293b;
+}
+.resp-card pre {
+    background: #080c12;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    overflow-x: auto;
+    font-size: 0.84em;
+}
+.resp-card pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #a5f3fc;
+}
+.resp-card h1,.resp-card h2,.resp-card h3 {
+    color: #93c5fd;
+    font-weight: 600;
+}
+.resp-card strong { color: #e2e8f0; }
+.resp-card blockquote {
+    border-left: 3px solid #4f46e5;
+    padding-left: 1rem;
+    color: #8b949e;
+    margin: 0.8rem 0;
 }
 
-/* Assistant bubble */
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) > div:last-child {
-    background: #0a0f1c !important;
-    border: 1px solid #151c2e !important;
-    border-left: 3px solid #6d28d9 !important;
-    border-radius: 14px 14px 14px 4px !important;
-    padding: 0.9rem 1.1rem !important;
-    color: #c9d1d9 !important;
-    font-size: 0.93rem !important;
-    line-height: 1.75 !important;
-    margin-right: 2rem !important;
+/* ── Meta row under response ─────────────── */
+.resp-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    color: #5a7090;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
 }
-
-/* ── Chat input ──────────────────────────── */
-[data-testid="stChatInput"] {
-    background: #0d1117 !important;
-    border: 1px solid #1e2d40 !important;
-    border-radius: 14px !important;
-}
-[data-testid="stChatInput"] textarea {
-    background: transparent !important;
-    color: #c9d1d9 !important;
-    font-size: 0.94rem !important;
-}
-[data-testid="stChatInput"] textarea::placeholder { color: #4a5c6e !important; }
+.resp-meta .dot { color: #3d5570; }
+.resp-meta .accent { color: #818cf8; }
+.resp-meta .val   { color: #6b7a8d; }
 
 /* ── Viz button ──────────────────────────── */
 .viz-btn > button {
@@ -408,7 +523,7 @@ div[data-testid="column"] .stButton > button:hover {
     border: 1px solid #1a2236 !important;
     border-radius: 10px !important;
     color: #6366f1 !important;
-    font-size: 0.8rem !important;
+    font-size: 0.82rem !important;
     font-weight: 600 !important;
     transition: all 0.2s ease !important;
 }
@@ -416,30 +531,20 @@ div[data-testid="column"] .stButton > button:hover {
     background: #0f1729 !important;
     border-color: #6366f1 !important;
     box-shadow: 0 4px 16px #6366f120 !important;
+    transform: translateY(-1px) !important;
 }
 
-/* Code blocks inside chat */
-[data-testid="stChatMessage"] code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.83em;
-    background: #111827;
-    color: #7dd3fc;
-    padding: 2px 6px;
-    border-radius: 4px;
-    border: 1px solid #1e293b;
-}
-[data-testid="stChatMessage"] pre {
-    background: #080c12;
-    border: 1px solid #1e293b;
-    border-radius: 10px;
-    padding: 1rem 1.1rem;
-    overflow-x: auto;
-}
-[data-testid="stChatMessage"] pre code {
-    background: transparent; border: none; padding: 0; color: #a5f3fc;
+/* ── Historial expander ───────────────────── */
+.streamlit-expanderHeader {
+    background: #0a0f1a !important;
+    border: 1px solid #1a2840 !important;
+    border-radius: 10px !important;
+    font-size: 0.8rem !important;
+    color: #6b7f99 !important;
+    font-weight: 600 !important;
 }
 
-/* Divider */
+/* ── Divider ─────────────────────────────── */
 hr { border-color: #141c2a !important; }
 </style>
 """, unsafe_allow_html=True)
@@ -491,27 +596,11 @@ hr { border-color: #141c2a !important; }
             st.markdown('<div style="height:.4rem"></div>', unsafe_allow_html=True)
             if st.button("Limpiar historial", use_container_width=True):
                 st.session_state.history = []
-                st.session_state.pop("current_query", None)
-                st.session_state.pop("viz_data", None)
                 st.rerun()
 
         st.divider()
-
-        with st.expander("¿Qué es el NLE?"):
-            st.markdown("""
-El **Núcleo Lógico Evolutivo** integra cuatro pilares en un único marco:
-
-| Componente | Rol |
-|---|---|
-| **MES** (Ehresmann) | Memoria categórica |
-| **Categorías** | Grafo de 76 skills |
-| **Lean 4** | Verificación formal |
-| **GNN + PPO** | Aprendizaje continuo |
-
-Cada consulta alimenta el agente PPO y la memoria procedimental guarda los patrones exitosos.
-""")
         st.markdown(
-            '<div style="font-size:0.65rem;color:#4a6080;line-height:1.6;margin-top:.5rem">'
+            '<div style="font-size:0.65rem;color:#4a6080;line-height:1.6">'
             '76 skills matemáticos · 14 categorías<br>'
             'GNN + PPO · Memory Evolutive Systems<br>'
             'Lean 4 · FOL · ZFC · Teoría de Tipos'
@@ -519,188 +608,175 @@ Cada consulta alimenta el agente PPO y la memoria procedimental guarda los patro
             unsafe_allow_html=True,
         )
 
-    # ── Hero compacto ──────────────────────────────────────────────────────────
+    # ── Hero — ancho completo, rectángulo horizontal ──────────────────────────
     st.markdown("""
 <div class="meta-hero">
+  <div class="glow-bl"></div>
+  <div class="meta-deco">∑ · ∀ · ∂ · ∫ · ∃ · ∇ · ∞</div>
+  <div class="meta-name">METAMATEMÁTICO</div>
+  <p class="meta-sub">Razonamiento formal · Lean 4 · Núcleo Lógico Evolutivo · BIOMAT</p>
   <div>
-    <div class="meta-name">METAMATEMÁTICO</div>
-    <div class="meta-sub">Razonamiento formal · Lean 4 · Núcleo Lógico Evolutivo · BIOMAT</div>
-    <div style="margin-top:.4rem">
-      <span class="meta-badge">76 skills</span>
-      <span class="meta-badge">GNN + PPO</span>
-      <span class="meta-badge">MES</span>
-      <span class="meta-badge">Lean 4</span>
-    </div>
+    <span class="meta-badge">76 skills</span>
+    <span class="meta-badge">14 categorías</span>
+    <span class="meta-badge">GNN + PPO</span>
+    <span class="meta-badge">Memory Evolutive Systems</span>
+    <span class="meta-badge">Lean 4</span>
   </div>
 </div>
 """, unsafe_allow_html=True)
 
-    # ── Ejemplos rápidos ───────────────────────────────────────────────────────
-    examples = [
-        ("√2  irracional",  "Demuestra que √2 es irracional"),
-        ("∀  Yoneda",       "Explica el Lema de Yoneda"),
-        ("⟨⟩  Lean 4",      "example (n : Nat) : n + 0 = n := by ?"),
-        ("↔  Curry–Howard", "Qué es la correspondencia Curry-Howard?"),
-    ]
-    cols4 = st.columns(4)
-    for i, (label, ex) in enumerate(examples):
-        with cols4[i]:
-            if st.button(label, use_container_width=True, help=ex, key=f"_ex_{i}"):
-                st.session_state["_pending_query"] = ex
-                st.rerun()
+    # ── Columna central para el formulario ────────────────────────────────────
+    _, col, _ = st.columns([1, 2.2, 1])
+    with col:
 
-    st.markdown('<div style="height:.4rem"></div>', unsafe_allow_html=True)
+        # ── ¿Qué es el Núcleo Lógico Evolutivo? ───────────────────────────
+        with st.expander("¿Qué es el Núcleo Lógico Evolutivo?"):
+            st.markdown("""
+El **Núcleo Lógico Evolutivo (NLE)** es un sistema de inteligencia artificial para
+razonamiento matemático formal, desarrollado en **BIOMAT Centro de Biomatemáticas**.
+Integra cuatro pilares teóricos en un único marco coherente:
 
-    # ── Historial como burbujas de chat ───────────────────────────────────────
-    # Mostrar del más antiguo al más reciente (history[0] es el más reciente)
-    _PROVIDER_MAP = {
-        "Google AI Studio":   "google",
-        "Groq (gratis)":      "groq",
-        "Anthropic":          "anthropic",
-        "Demo (sin API key)": "demo",
-    }
+| Componente | Rol en el sistema |
+|---|---|
+| **Memory Evolutive Systems** (Ehresmann) | Base categórica de la memoria y el aprendizaje |
+| **Teoría de Categorías** | Estructura del grafo de 76 skills en 14 dominios |
+| **Lean 4** | Verificación formal de demostraciones |
+| **GNN + PPO** | Red neuronal que aprende estrategias de prueba |
 
-    for item in reversed(st.session_state.history):
-        with st.chat_message("user", avatar="🧑‍💻"):
-            st.markdown(item["q"])
-        with st.chat_message("assistant", avatar="🧮"):
-            st.markdown(item["a"])
-            tok_str = (f' · {item["in_tok"]}→{item["out_tok"]} tok'
-                       if item.get("in_tok") else "")
-            st.caption(
-                f'◆ {item["model"]} · {item["t"]}s{tok_str}'
-            )
+El sistema modela el proceso cognitivo de un matemático experto en tres pasos:
 
-    # Botón de visualizaciones (si hay consulta activa)
-    if st.session_state.get("current_query"):
-        st.markdown('<div class="viz-btn">', unsafe_allow_html=True)
-        if st.button("📊  Ver grafo · embeddings · traza categórica →",
-                     use_container_width=True, key="_viz_btn"):
-            st.switch_page("pages/1_Visualizaciones.py")
+1. **Patrón P** — identifica los conocimientos relevantes para el problema
+2. **Colímite cP** — sintetiza una nueva competencia emergente (Memory Evolutive Systems)
+3. **Verificación** — genera y comprueba la prueba en Lean 4
+
+El aprendizaje es continuo: cada interacción alimenta el agente PPO, que mejora
+su selección de tácticas. La memoria procedimental guarda los patrones exitosos
+para reutilizarlos en problemas similares.
+""")
+        st.markdown('<div style="height:.2rem"></div>', unsafe_allow_html=True)
+
+        # ── Ejemplos rápidos ───────────────────────────────────────────────
+        st.markdown(
+            '<div class="section-label">Ejemplos rápidos</div>',
+            unsafe_allow_html=True,
+        )
+        examples = [
+            ("√2  irracional",  "Demuestra que √2 es irracional"),
+            ("∀  Yoneda",       "Explica el Lema de Yoneda"),
+            ("⟨⟩  Lean 4",      "example (n : Nat) : n + 0 = n := by ?"),
+            ("↔  Curry–Howard", "Qué es la correspondencia Curry-Howard?"),
+        ]
+        cols4 = st.columns(4)
+        for i, (label, ex) in enumerate(examples):
+            with cols4[i]:
+                if st.button(label, use_container_width=True, help=ex):
+                    st.session_state["_ex"] = ex
+
+        # ── Área de consulta ───────────────────────────────────────────────
+        st.markdown(
+            '<div style="height:.3rem"></div>'
+            '<div class="section-label" style="margin-top:.4rem">Tu consulta</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown('<div class="query-wrap">', unsafe_allow_html=True)
+        query = st.text_area(
+            "consulta",
+            value=st.session_state.pop("_ex", ""),
+            height=110,
+            placeholder="Escribe un teorema, problema matemático o goal de Lean 4…",
+            label_visibility="collapsed",
+        )
         st.markdown('</div>', unsafe_allow_html=True)
 
-    # ── Aplicar feedback pendiente ────────────────────────────────────────────
-    if st.session_state.get("_pending_feedback") is not None:
-        _nucleo_fb = _get_nucleo()
-        if _nucleo_fb is not None:
-            _nucleo_fb.apply_feedback(st.session_state.pop("_pending_feedback"))
-        else:
-            st.session_state.pop("_pending_feedback", None)
+        send = st.button("Demostrar  →", type="primary",
+                         disabled=not query.strip(),
+                         use_container_width=True)
 
-    # ── Input de chat (fixed al fondo) ────────────────────────────────────────
-    prompt = st.chat_input("Escribe un teorema, problema matemático o goal de Lean 4…")
+        # ── Procesamiento ──────────────────────────────────────────────────
+        if send and query.strip():
+            info   = classify(query)
+            prompt = enrich(query, info)
 
-    # Ejemplo rápido pulsado → inyectar como prompt
-    if st.session_state.get("_pending_query"):
-        prompt = st.session_state.pop("_pending_query")
-
-    if prompt and prompt.strip():
-        # Mostrar mensaje del usuario
-        with st.chat_message("user", avatar="🧑‍💻"):
-            st.markdown(prompt)
-
-        # Procesar
-        nucleo = _get_nucleo()
-        res = None
-        elapsed = 0.0
-
-        if nucleo is not None:
-            try:
-                nucleo.reconfigure_llm(
-                    _PROVIDER_MAP.get(provider, "demo"),
-                    model,
-                    api_key or "",
-                    max_tokens,
-                )
-                with st.spinner("Analizando con el Núcleo…"):
-                    t0 = time.time()
-                    nr = nucleo.process_sync(prompt)
-                    elapsed = time.time() - t0
-
-                try:
-                    st.session_state["viz_data"] = nucleo.get_viz_data(prompt)
-                except Exception:
-                    st.session_state.pop("viz_data", None)
-
-                confidence_badge = (
-                    f' · ⬡ {nr.confidence:.0%}'
-                    if hasattr(nr, "confidence") else ""
-                )
-                cr_src = nr.metadata.get("source_cr", "") if hasattr(nr, "metadata") else ""
-                res = {
-                    "content":  nr.content,
-                    "model":    model,
-                    "in_tok":   0,
-                    "out_tok":  0,
-                    "_meta":    f'{model}{confidence_badge}' + (f' · CR:{cr_src}' if cr_src else ''),
-                    "error":    "",
-                }
-            except Exception as _nucleo_err:
-                import logging
-                logging.getLogger(__name__).warning(
-                    f"Nucleo.process_sync falló: {_nucleo_err}"
-                )
-
-        if res is None:
-            info   = classify(prompt)
-            enriched = enrich(prompt, info)
             with st.spinner("Analizando…"):
                 t0 = time.time()
                 if provider == "Google AI Studio" and api_key:
-                    res = call_google(enriched, model, api_key, max_tokens)
+                    res = call_google(prompt, model, api_key, max_tokens)
                 elif provider == "Groq (gratis)" and api_key:
-                    res = call_groq(enriched, model, api_key, max_tokens)
+                    res = call_groq(prompt, model, api_key, max_tokens)
                 elif provider == "Anthropic" and api_key:
-                    res = call_anthropic(enriched, model, api_key, max_tokens)
+                    res = call_anthropic(prompt, model, api_key, max_tokens)
                 elif provider != "Demo (sin API key)" and not api_key:
                     res = {"content": "", "error": "Introduce tu API key en el panel lateral."}
                 else:
-                    res = call_demo(prompt, info)
+                    res = call_demo(query, info)
                 elapsed = time.time() - t0
-            res.setdefault("_meta", model)
 
-        # Mostrar respuesta del asistente
-        with st.chat_message("assistant", avatar="🧮"):
             if res.get("error"):
                 st.error(res["error"])
             else:
-                st.markdown(res["content"])
-                tok_str = (f' · {res["in_tok"]}→{res["out_tok"]} tok'
-                           if res.get("in_tok") else "")
-                st.caption(f'◆ {res.get("_meta", model)} · {elapsed:.1f}s{tok_str}')
-
-                # Feedback
-                _fb_key = len(st.session_state.history)
-                fb_c1, fb_c2, _ = st.columns([1, 1, 10])
-                with fb_c1:
-                    if st.button("👍", key=f"_fb_pos_{_fb_key}", help="Útil"):
-                        st.session_state["_pending_feedback"] = 1.0
-                with fb_c2:
-                    if st.button("👎", key=f"_fb_neg_{_fb_key}", help="No útil"):
-                        st.session_state["_pending_feedback"] = -0.5
-
-            if not res.get("error"):
-                st.session_state["current_query"]    = prompt
+                st.session_state["current_query"]    = query
                 st.session_state["current_response"] = res["content"]
 
-                # Guardar en historial para persistir al navegar
+                st.markdown('<div class="resp-card">', unsafe_allow_html=True)
+                st.markdown(res["content"])
+                st.markdown('</div>', unsafe_allow_html=True)
+
+                tok_info = (f'{res["in_tok"]} → {res["out_tok"]} tok'
+                            if res["in_tok"] else "")
+                st.markdown(
+                    f'<div class="resp-meta">'
+                    f'<span class="accent">◆</span>'
+                    f'<span class="val">{res["model"]}</span>'
+                    + (f'<span class="dot">·</span><span class="val">{tok_info}</span>'
+                       if tok_info else "")
+                    + f'<span class="dot">·</span><span class="val">{elapsed:.1f}s</span>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+
+                st.markdown('<div style="height:.5rem"></div>', unsafe_allow_html=True)
+                with st.container():
+                    st.markdown('<div class="viz-btn">', unsafe_allow_html=True)
+                    if st.button("📊  Ver grafo · embeddings · traza categórica de esta consulta →",
+                                 use_container_width=True):
+                        st.switch_page("pages/1_Visualizaciones.py")
+                    st.markdown('</div>', unsafe_allow_html=True)
+
                 st.session_state.history.insert(0, {
-                    "ts":     datetime.now().strftime("%H:%M"),
-                    "q":      prompt,
-                    "a":      res["content"],
-                    "model":  res.get("_meta", model),
-                    "in_tok": res.get("in_tok", 0),
-                    "out_tok":res.get("out_tok", 0),
-                    "t":      round(elapsed, 1),
+                    "ts":    datetime.now().strftime("%H:%M"),
+                    "q":     query,
+                    "a":     res["content"],
+                    "model": res["model"],
+                    "t":     round(elapsed, 1),
                 })
 
-        # Botón de visualizaciones tras la nueva respuesta
-        if not res.get("error"):
-            st.markdown('<div class="viz-btn" style="margin-top:.5rem">', unsafe_allow_html=True)
-            if st.button("📊  Ver grafo · embeddings · traza categórica de esta consulta →",
-                         use_container_width=True, key="_viz_btn_new"):
-                st.switch_page("pages/1_Visualizaciones.py")
-            st.markdown('</div>', unsafe_allow_html=True)
+        # ── Historial ──────────────────────────────────────────────────────
+        if st.session_state.history:
+            st.divider()
+            with st.expander(f"📋  Historial de sesión — {len(st.session_state.history)} consultas"):
+                for item in st.session_state.history[:15]:
+                    st.markdown(
+                        f'<div style="font-size:.75rem;color:#5a7090;margin-bottom:.1rem">'
+                        f'{item["ts"]}'
+                        f' <span style="color:#3d5570">·</span> '
+                        f'<span style="color:#6b7f99">{item["model"]}</span>'
+                        f' <span style="color:#3d5570">·</span> '
+                        f'{item["t"]}s</div>'
+                        f'<div style="font-size:.88rem;color:#94a3b8;margin-bottom:.15rem;'
+                        f'font-weight:500">'
+                        f'{item["q"][:90]}{"…" if len(item["q"])>90 else ""}</div>'
+                        f'<div style="font-size:.8rem;color:#6b7280;padding-bottom:.75rem;'
+                        f'border-bottom:1px solid #151f30;margin-bottom:.5rem">'
+                        f'{item["a"][:160]}{"…" if len(item["a"])>160 else ""}</div>',
+                        unsafe_allow_html=True,
+                    )
+                if st.button("⬇  Exportar historial JSON", use_container_width=True):
+                    st.download_button(
+                        "Descargar",
+                        data=json.dumps(st.session_state.history, ensure_ascii=False, indent=2),
+                        file_name=f"metamatico_{datetime.now().strftime('%Y%m%d_%H%M')}.json",
+                        mime="application/json",
+                    )
 
 
 # ── Navegacion ────────────────────────────────────────────────────────────────

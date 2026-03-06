@@ -315,31 +315,3 @@ class ExperienceBuffer:
         """Limpiar buffer."""
         self.buffer.clear()
         self.position = 0
-
-    def save(self, path) -> None:
-        """Persistir buffer a disco (pickle)."""
-        import pickle
-        from pathlib import Path
-        p = Path(path)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        with open(p, "wb") as f:
-            pickle.dump(list(self.buffer), f)
-
-    @classmethod
-    def load(cls, path, capacity: int = 10000) -> "ExperienceBuffer":
-        """Cargar buffer desde disco; devuelve buffer vacío si no existe."""
-        import pickle
-        from pathlib import Path
-        buf = cls(capacity)
-        p = Path(path)
-        if not p.exists():
-            return buf
-        try:
-            with open(p, "rb") as f:
-                transitions = pickle.load(f)
-            for t in transitions[-capacity:]:
-                buf.push(t)
-        except Exception as e:
-            import logging
-            logging.getLogger(__name__).warning(f"No se pudo cargar buffer: {e}")
-        return buf

@@ -237,38 +237,12 @@ class TacticalCoRegulator(CoRegulator):
     - Si no hay match, heuristica basada en contenido del query
     """
 
-    # Keywords unambiguously Lean-specific (never appear in normal math prose)
+    # Keywords that indicate a Lean/formal query
     ASSIST_KEYWORDS = {
-        "lean", "sorry", "rfl", "simp",
-        "linarith", "norm_num", "aesop",
-        "native_decide", "#check", "#eval", "```lean",
+        "lean", "theorem", "proof", "lemma", "sorry", "tactic",
+        "formaliza", "formalize", "demuestra", "prove", "```lean",
+        "induction", "rfl", "simp", "exact", "apply",
     }
-
-    # Multi-word phrases that explicitly request Lean formalization
-    # (single words like "ring", "apply", "exact", "decide" are too ambiguous
-    # — they appear in everyday math prose like "ring theory" or "apply theorem")
-    ASSIST_PHRASES = (
-        "en lean", "in lean", "lean 4", "lean4",
-        "formaliza", "formalize",
-        "prueba formal", "formal proof",
-        "escribe el proof", "write the proof",
-        "código lean", "lean code",
-        "ring tactic", "apply tactic",
-        "exact tactic", "decide tactic",
-    )
-
-    # If query starts with or contains these, classify as RESPONSE
-    # regardless of other signals (prevents false ASSIST)
-    RESPONSE_OVERRIDE = (
-        "qué es", "que es", "what is", "what are",
-        "explica", "explain", "describe",
-        "cómo funciona", "como funciona", "how does",
-        "cuál es", "cual es", "por qué", "porque", "why",
-        "definición", "definition", "define",
-        "ejemplo", "example", "dame un ejemplo",
-        "intuición", "intuicion", "intuition",
-        "cuándo", "cuando", "when",
-    )
 
     def __init__(
         self,
@@ -329,7 +303,7 @@ class TacticalCoRegulator(CoRegulator):
         if self._memory and landscape.relevant_patterns:
             for pattern_id in landscape.relevant_patterns:
                 best_proc = self._memory.procedural.get_best_procedure(pattern_id)
-                if best_proc and best_proc.success_rate > 0.3:
+                if best_proc and best_proc.success_rate > 0.5:
                     logger.debug(
                         f"CR_tac: Procedimiento {best_proc.id} encontrado "
                         f"(exito={best_proc.success_rate:.2f})"
@@ -343,22 +317,10 @@ class TacticalCoRegulator(CoRegulator):
 
     def encode_procedure(self, option: Option) -> MESActionType:
         """Codificar como respuesta o asistencia basado en el query."""
-        return (
-            MESActionType.ASSIST
-            if self._is_lean_query(self._current_query)
-            else MESActionType.RESPONSE
-        )
-
-    def _is_lean_query(self, query: str) -> bool:
-        """True solo si el query solicita explícitamente código/prueba Lean."""
-        q = query.lower()
-        if any(phrase in q for phrase in self.RESPONSE_OVERRIDE):
-            return False
-        if any(kw in q for kw in self.ASSIST_KEYWORDS):
-            return True
-        if any(phrase in q for phrase in self.ASSIST_PHRASES):
-            return True
-        return False
+        query_lower = self._current_query.lower()
+        if any(kw in query_lower for kw in self.ASSIST_KEYWORDS):
+            return MESActionType.ASSIST
+        return MESActionType.RESPONSE
 
     def classify_query(
         self, query: str, graph: Optional[SkillCategory] = None
@@ -378,31 +340,28 @@ class TacticalCoRegulator(CoRegulator):
         self._current_query = query
         self._relevant_skills = []
 
-        # Clasificacion neuronal solo si el agente tiene entrenamiento suficiente
-        # (>= 50 transiciones en el buffer). Un agente recién inicializado con
-        # pesos aleatorios devuelve REORGANIZE para todo, rompiendo el routing.
-        if (self._neural_agent is not None
-                and self._neural_agent.has_network
-                and len(getattr(self._neural_agent, "buffer", [])) >= 50):
+        # Clasificacion neuronal si disponible
+        if self._neural_agent is not None and self._neural_agent.has_network:
             from nucleo.types import State
             state = State(lean_goal=query)
             action = self._neural_agent._select_neural(state)
-            # Solo aceptar RESPONSE/ASSIST; REORGANIZE es acción interna
-            if action.action_type in (ActionType.RESPONSE, ActionType.ASSIST):
-                return action.action_type
+            return action.action_type
 
-        # Heurística: keywords y frases Lean explícitas
+        # Keyword heuristic (fast path)
         query_lower = query.lower()
-        if self._is_lean_query(query):
+        if any(kw in query_lower for kw in self.ASSIST_KEYWORDS):
             return ActionType.ASSIST
 
-        # Graph-based: solo identificar skills relevantes para contexto,
-        # NO redirigir a ASSIST por tener vecinos tactic/strategy —
-        # esa heurística era demasiado agresiva.
+        # Graph-based classification: match skills, check tactic connections
         if graph is not None:
             matched = self._match_graph_skills(query_lower, graph)
             if matched:
                 self._relevant_skills = matched
+                # If any matched skill connects to tactic/strategy → ASSIST
+                for sid in matched:
+                    for nbr in graph.neighbors(sid):
+                        if nbr.startswith("tactic-") or nbr.startswith("strategy-"):
+                            return ActionType.ASSIST
 
         return ActionType.RESPONSE
 
@@ -853,15 +812,13 @@ class CoRegulatorNetwork:
         colimit_builder: Optional[ColimitBuilder] = None,
         cr_org_frequency: int = 10,
         cr_str_frequency: int = 100,
-        cr_int_frequency: int = 50,
-        neural_agent=None,
+        cr_int_frequency: int = 50
     ):
         self.tactical = TacticalCoRegulator(
             frequency=1,
             memory=memory,
             pattern_manager=pattern_manager,
             colimit_builder=colimit_builder,
-            neural_agent=neural_agent,
         )
         self.organizational = OrganizationalCoRegulator(
             frequency=cr_org_frequency,
@@ -888,10 +845,6 @@ class CoRegulatorNetwork:
             self.strategic,
             self.integrity
         ]
-
-    def set_neural_agent(self, agent) -> None:
-        """Propagar neural agent al CR_tac para clasificación GNN+PPO."""
-        self.tactical._neural_agent = agent
 
     def step(self, graph: SkillCategory) -> list[tuple[CoRegulatorType, MESActionType, Option]]:
         """
