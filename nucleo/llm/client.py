@@ -20,6 +20,14 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+class LLMProvider(Enum):
+    """Proveedor de LLM soportado."""
+    ANTHROPIC = "anthropic"
+    GOOGLE    = "google"
+    GROQ      = "groq"
+    DEMO      = "demo"
+
+
 class LLMRole(Enum):
     """Roles en la conversacion."""
     USER = "user"
@@ -57,10 +65,11 @@ class LLMResponse:
 @dataclass
 class LLMConfig:
     """Configuracion del cliente LLM."""
-    model: str = "claude-sonnet-4-20250514"
+    model: str = "claude-sonnet-4-6"
     max_tokens: int = 4096
     temperature: float = 0.7
     api_key: Optional[str] = None
+    provider: LLMProvider = LLMProvider.ANTHROPIC
 
     def __post_init__(self):
         if self.api_key is None:
@@ -86,37 +95,91 @@ class LLMClient:
         print(response.content)
     """
 
-    # System prompt para contexto matematico
-    MATH_SYSTEM_PROMPT = """Eres un asistente experto en matematicas formales y demostracion de teoremas.
+    # System prompt general: respuestas educativas en lenguaje natural
+    MATH_SYSTEM_PROMPT = """Eres un asistente experto en matemáticas, claro y didáctico.
 
-Tu conocimiento abarca los cuatro pilares fundamentales:
-- F_Set: Teoria de Conjuntos (ZFC, ordinales, cardinales)
-- F_Cat: Teoria de Categorias (funtores, adjunciones, limites)
-- F_Log: Logica (FOL, logica intuicionista, semantica de Kripke)
-- F_Type: Teoria de Tipos (CIC, Curry-Howard, Lean 4)
+Responde siempre en lenguaje natural accesible. Cuando expliques un concepto o resultado:
+- Comienza con la intuición o idea central.
+- Da una explicación paso a paso.
+- Usa ejemplos concretos cuando ayuden.
+- Señala conexiones con otros conceptos matemáticos relevantes.
 
-Cuando asistas con pruebas:
-1. Analiza el goal y las hipotesis disponibles
-2. Sugiere tacticas apropiadas de Lean 4
-3. Explica el razonamiento matematico
-4. Conecta con conceptos de los pilares fundamentales
+No incluyas código Lean 4 ni tácticas de demostración formal a menos que el usuario
+lo pida explícitamente. Responde en el mismo idioma que el usuario."""
 
-Responde de forma precisa y estructurada."""
+    # System prompt para modo Lean/formalización (usado en _assist_lean)
+    LEAN_SYSTEM_PROMPT = """Eres un experto en Lean 4 y matemáticas formales.
+
+Tu conocimiento cubre los cuatro pilares: Teoría de Conjuntos (ZFC), Teoría de
+Categorías, Lógica Formal y Teoría de Tipos (CIC, Curry-Howard).
+
+Cuando expliques código Lean 4:
+- Traduce cada táctica a lenguaje matemático natural.
+- Explica la estrategia de demostración de forma didáctica.
+- Señala por qué cada paso es matemáticamente válido.
+
+Responde en el mismo idioma que el usuario."""
 
     def __init__(self, config: Optional[LLMConfig] = None):
         self.config = config or LLMConfig()
         self._client = None
         self._conversation: list[LLMMessage] = []
 
+    def reconfigure(
+        self,
+        provider: "LLMProvider",
+        model: str,
+        api_key: str,
+        max_tokens: int = 1024,
+    ) -> None:
+        """Cambiar proveedor/modelo/key en caliente (llamado desde Streamlit)."""
+        prev_provider = self.config.provider
+        self.config.provider  = provider
+        self.config.model     = model
+        self.config.api_key   = api_key or self.config.api_key
+        self.config.max_tokens = max_tokens
+        self._client = None  # forzar re-init del cliente
+        # Si cambia el proveedor, limpiar conversacion (formatos incompatibles)
+        if provider != prev_provider:
+            self._conversation.clear()
+
     def _get_client(self):
-        """Obtener cliente Anthropic (lazy loading)."""
-        if self._client is None:
+        """Obtener cliente según provider (lazy loading)."""
+        if self._client is not None:
+            return self._client
+
+        provider = self.config.provider
+
+        if provider == LLMProvider.DEMO:
+            self._client = DemoLLMClient()
+
+        elif provider == LLMProvider.ANTHROPIC:
             try:
                 from anthropic import Anthropic
                 self._client = Anthropic(api_key=self.config.api_key)
             except ImportError:
-                logger.warning("anthropic package not installed, using mock mode")
-                self._client = MockAnthropicClient()
+                logger.warning("anthropic not installed, using demo mode")
+                self._client = DemoLLMClient()
+
+        elif provider == LLMProvider.GOOGLE:
+            try:
+                from google import genai
+                self._client = genai.Client(api_key=self.config.api_key)
+            except ImportError:
+                logger.warning("google-genai not installed, using demo mode")
+                self._client = DemoLLMClient()
+
+        elif provider == LLMProvider.GROQ:
+            try:
+                from groq import Groq
+                self._client = Groq(api_key=self.config.api_key)
+            except ImportError:
+                logger.warning("groq not installed, using demo mode")
+                self._client = DemoLLMClient()
+
+        else:
+            self._client = DemoLLMClient()
+
         return self._client
 
     async def generate(
@@ -148,44 +211,80 @@ Responde de forma precisa y estructurada."""
         # Agregar mensaje a la conversacion
         self._conversation.append(LLMMessage(LLMRole.USER, prompt))
 
-        client = self._get_client()
+        provider = self.config.provider
+        client   = self._get_client()
 
         try:
-            messages = [m.to_dict() for m in self._conversation]
+            content = ""
+            model_name = self.config.model
+            in_tok = out_tok = 0
 
-            response = client.messages.create(
-                model=self.config.model,
-                max_tokens=self.config.max_tokens,
-                temperature=self.config.temperature,
-                system=sys_prompt,
-                messages=messages
-            )
+            if provider == LLMProvider.ANTHROPIC:
+                messages = [m.to_dict() for m in self._conversation]
+                resp = client.messages.create(
+                    model=model_name,
+                    max_tokens=self.config.max_tokens,
+                    temperature=self.config.temperature,
+                    system=sys_prompt,
+                    messages=messages,
+                )
+                content = resp.content[0].text if resp.content else ""
+                in_tok  = resp.usage.input_tokens
+                out_tok = resp.usage.output_tokens
+                model_name = resp.model
 
-            content = response.content[0].text if response.content else ""
+            elif provider == LLMProvider.GOOGLE:
+                from google.genai import types as gtypes
+                # Multi-turn para Gemini: convertir _conversation a formato contents
+                contents = []
+                for msg in self._conversation:
+                    role = "user" if msg.role == LLMRole.USER else "model"
+                    contents.append({"role": role, "parts": [{"text": msg.content}]})
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=gtypes.GenerateContentConfig(
+                        system_instruction=sys_prompt,
+                        max_output_tokens=self.config.max_tokens,
+                        temperature=self.config.temperature,
+                    ),
+                )
+                content = resp.text or ""
+
+            elif provider == LLMProvider.GROQ:
+                messages = [{"role": "system", "content": sys_prompt}] + \
+                           [m.to_dict() for m in self._conversation]
+                resp = client.chat.completions.create(
+                    model=model_name,
+                    messages=messages,
+                    max_tokens=self.config.max_tokens,
+                    temperature=self.config.temperature,
+                )
+                content = resp.choices[0].message.content or ""
+                if resp.usage:
+                    in_tok  = resp.usage.prompt_tokens
+                    out_tok = resp.usage.completion_tokens
+
+            else:  # DEMO
+                content = client.generate(prompt, sys_prompt)
 
             llm_response = LLMResponse(
                 content=content,
-                model=response.model,
-                usage={
-                    "input_tokens": response.usage.input_tokens,
-                    "output_tokens": response.usage.output_tokens
-                },
-                stop_reason=response.stop_reason
+                model=model_name,
+                usage={"input_tokens": in_tok, "output_tokens": out_tok},
             )
 
             # Agregar respuesta a la conversacion
             self._conversation.append(LLMMessage(LLMRole.ASSISTANT, content))
-
             return llm_response
 
         except Exception as e:
-            logger.error(f"Error generating response: {e}")
-            # Retornar respuesta mock en caso de error
-            return LLMResponse(
-                content=f"[Mock response for: {prompt[:50]}...]",
-                model="mock",
-                usage={"input_tokens": 0, "output_tokens": 0}
-            )
+            # Rollback: quitar el mensaje del usuario para mantener la conversacion
+            # en estado valido (evita mensajes consecutivos del mismo rol).
+            if self._conversation and self._conversation[-1].role == LLMRole.USER:
+                self._conversation.pop()
+            logger.error(f"Error generating response ({provider.value}): {e}")
+            raise  # Re-raise para que process_sync() lo capture y lo muestre
 
     async def suggest_tactic(
         self,
@@ -313,41 +412,26 @@ Responde SOLO con el codigo {target}, sin explicaciones adicionales."""
         return "\n".join(lines)
 
 
-class MockAnthropicClient:
-    """Cliente mock para testing sin API key."""
+class DemoLLMClient:
+    """Cliente demo para modo sin API key."""
 
-    class MockMessage:
-        def __init__(self, content: str):
-            self.content = [type('obj', (object,), {'text': content})()]
-            self.model = "mock-claude"
-            self.usage = type('obj', (object,), {
-                'input_tokens': 10,
-                'output_tokens': 50
-            })()
-            self.stop_reason = "end_turn"
+    def generate(self, prompt: str, system: str = "") -> str:
+        p = prompt.lower()
+        if "tactica" in p or "tactic" in p:
+            return "simp"
+        if "explica" in p or "explain" in p:
+            return (
+                "Esta prueba utiliza inducción estructural sobre los naturales. "
+                "El caso base se resuelve por reflexividad, y el paso inductivo "
+                "usa la hipótesis de inducción junto con propiedades de la suma."
+            )
+        if "traduce" in p or "translate" in p:
+            return (
+                "theorem example : ∀ n : Nat, n + 0 = n := by\n"
+                "  intro n\n  induction n <;> simp_all"
+            )
+        return f"[Demo] Procesando: {prompt[:120]}…"
 
-    class MockMessages:
-        def create(self, **kwargs) -> "MockAnthropicClient.MockMessage":
-            prompt = kwargs.get("messages", [{}])[-1].get("content", "")
 
-            # Respuestas mock basadas en el prompt
-            if "tactica" in prompt.lower() or "tactic" in prompt.lower():
-                return MockAnthropicClient.MockMessage("simp")
-            elif "explica" in prompt.lower() or "explain" in prompt.lower():
-                return MockAnthropicClient.MockMessage(
-                    "Esta prueba utiliza induccion estructural sobre los naturales. "
-                    "El caso base se resuelve por reflexividad, y el paso inductivo "
-                    "usa la hipotesis de induccion junto con propiedades de la suma."
-                )
-            elif "traduce" in prompt.lower() or "translate" in prompt.lower():
-                return MockAnthropicClient.MockMessage(
-                    "theorem example : forall n : Nat, n + 0 = n := by\n  intro n\n  induction n <;> simp_all"
-                )
-            else:
-                return MockAnthropicClient.MockMessage(
-                    f"[Mock response] Procesando: {prompt[:100]}..."
-                )
-
-    @property
-    def messages(self):
-        return self.MockMessages()
+# Alias para compatibilidad con tests existentes
+MockAnthropicClient = DemoLLMClient

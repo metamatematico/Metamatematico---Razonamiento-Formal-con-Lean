@@ -147,6 +147,10 @@ class Nucleo:
         self._neural_agent = None
         self._live_learning_steps = 0
 
+        # Feedback tracking — last experience for retroactive update
+        self._last_experience_id: Optional[str] = None
+        self._last_action_type = None
+
         # Callbacks
         self._on_action: Optional[Callable] = None
         self._on_reward: Optional[Callable] = None
@@ -212,8 +216,42 @@ class Nucleo:
         if memory_path.exists():
             self._memory.load(memory_path)
 
+        # ── Neural agent con PPO (use_neural=True) ─────────────────────────
+        from nucleo.rl.agent import NucleoAgent, AgentConfig
+        from nucleo.rl.mdp import ExperienceBuffer
+
+        neural_agent = NucleoAgent(
+            self._graph,
+            config=AgentConfig(),
+            use_neural=True,
+        )
+
+        # Cargar pesos entrenados si existen
+        weights_json = self.config.data_dir / "neural_agent.json"
+        if weights_json.exists():
+            try:
+                neural_agent = NucleoAgent.load(str(weights_json), self._graph)
+                logger.info("Pesos del neural agent cargados desde disco")
+            except Exception as e:
+                logger.warning(f"No se pudieron cargar pesos: {e}")
+
+        # Cargar buffer de experiencias si existe
+        buffer_path = self.config.data_dir / "experience_buffer.pkl"
+        if buffer_path.exists():
+            try:
+                neural_agent.buffer = ExperienceBuffer.load(buffer_path)
+                logger.info(
+                    f"Buffer cargado: {len(neural_agent.buffer)} transiciones"
+                )
+            except Exception as e:
+                logger.warning(f"No se pudo cargar buffer: {e}")
+
+        # Conectar: live PPO + CR_tac usa GNN para clasificar queries
+        self.set_neural_agent(neural_agent)
+        self._cr_network.set_neural_agent(neural_agent)
+
         self._initialized = True
-        logger.info("Nucleo inicializado correctamente")
+        logger.info("Nucleo inicializado correctamente (PPO activo)")
 
     def _load_foundational_skills(self) -> None:
         """Cargar skills fundamentales de los 4 pilares (nivel 0)."""
@@ -412,60 +450,113 @@ class Nucleo:
         """
         Asistir con prueba Lean.
 
-        Integration with lean4-skills (Phase 6):
-        1. Check code with Lean
-        2. If has sorries → use goal-aware solver cascade
-        3. Record result as ExperienceRecord in MES memory
-        4. Attempt E-concept formation
+        Estructura de la respuesta (en ambos casos):
+          1. Explicación matemática didáctica (LLM, lenguaje natural)
+          2. Código Lean 4 en bloque separado y limpio
+          3. Estado de verificación
         """
-        if "```lean" not in input_text and "theorem" not in input_text:
-            # Sin codigo Lean, generar sugerencia con graph context
-            context = self._find_relevant_context(input_text, self._graph)
-            context["task"] = "formalization"
-            llm_response = await self._llm.generate(
-                f"Sugiere como formalizar en Lean 4: {input_text}",
-                context=context,
+        from nucleo.llm.client import LLMClient
+        lean_system = LLMClient.LEAN_SYSTEM_PROMPT
+
+        context = self._find_relevant_context(input_text, self._graph)
+        context["task"] = "lean_formalization"
+
+        # ── Caso A: usuario pide formalización sin adjuntar código ───────────
+        if "```lean" not in input_text:
+            prompt = (
+                "El usuario quiere formalizar o demostrar lo siguiente en Lean 4:\n\n"
+                f"> {input_text}\n\n"
+                "Estructura tu respuesta EXACTAMENTE así, con estos encabezados Markdown:\n\n"
+                "## ¿Qué afirma este resultado?\n"
+                "[Explicación clara e intuitiva del enunciado, sin código. "
+                "Para alguien que sabe matemáticas pero no conoce Lean.]\n\n"
+                "## Idea de la demostración\n"
+                "[La estrategia matemática: casos, inducción, contradicción, etc. "
+                "Paso a paso en lenguaje natural.]\n\n"
+                "## Demostración en Lean 4\n"
+                "```lean\n[código completo aquí]\n```\n\n"
+                "## Guía de las tácticas\n"
+                "[Para cada táctica usada: qué hace y por qué se aplica en ese punto.]"
             )
+            llm_response = await self._llm.generate(prompt, system=lean_system, context=context)
+            self._record_lean_experience("lean-tactics", 0.7)
             return NucleoResponse(
                 content=llm_response.content,
                 action_type=ActionType.ASSIST,
-                confidence=0.7
+                confidence=0.75,
             )
 
+        # ── Caso B: usuario envió código Lean → verificar, luego explicar ───
         code = self._extract_lean_code(input_text)
 
-        # Step 1: Verify with Lean
         result = await self._lean.check_code(code)
 
         if result.is_success:
-            content = "La prueba es correcta."
-            confidence = 0.9
+            verification_line = "✓ **Verificado** — Lean 4 aceptó la prueba sin errores."
+            confidence    = 0.95
             success_value = 1.0
+            error_section = ""
         elif result.status == LeanResultStatus.SORRY:
-            # Step 2: Try solver cascade on sorries
-            content, confidence, success_value = await self._try_solve_sorries(
+            sorry_content, confidence, success_value = await self._try_solve_sorries(
                 code, result
             )
+            verification_line = f"⚠ **Sorry detectado** — {sorry_content}"
+            error_section = ""
         else:
-            # Parse errors with structured analysis
             error_info = self._analyze_lean_errors(result)
+            first_err   = result.get_first_error() or "desconocido"
             mapper = TacticMapper()
-            if self._state.lean_goal:
-                suggestions = mapper.suggest_tactics(self._state.lean_goal)
-                content = f"Tacticas sugeridas: {', '.join(suggestions[:5])}"
-            else:
-                content = f"Error ({error_info.get('type', 'unknown')}): {result.get_first_error() or 'desconocido'}"
-            confidence = 0.5
+            suggestions = (
+                mapper.suggest_tactics(self._state.lean_goal)
+                if self._state.lean_goal else []
+            )
+            verification_line = f"✗ **Error** (`{error_info.get('type', 'unknown')}`): {first_err}"
+            error_section = (
+                f"\n\n**Tácticas sugeridas:** {', '.join(f'`{t}`' for t in suggestions[:4])}"
+                if suggestions else ""
+            )
+            confidence    = 0.5
             success_value = -0.5
 
-        # Step 3: Record in MES memory
+        # El LLM genera SOLO la explicación didáctica (sin repetir el código)
+        explain_prompt = (
+            "Aquí hay una prueba en Lean 4. Tu tarea es explicarla en lenguaje natural.\n\n"
+            f"```lean\n{code}\n```\n\n"
+            f"Estado de la verificación: {verification_line}\n\n"
+            "Estructura tu respuesta EXACTAMENTE así:\n\n"
+            "## ¿Qué demuestra esta prueba?\n"
+            "[Explica el enunciado matemático con tus palabras. Sin código.]\n\n"
+            "## Idea central\n"
+            "[La estrategia o intuición matemática que hace funcionar la prueba.]\n\n"
+            "## Paso a paso\n"
+            "[Explica cada táctica o bloque de código: qué hace y por qué se usa ahí. "
+            "Puedes mencionar los nombres de las tácticas pero explica su significado.]\n\n"
+            + (
+                "## Cómo corregir los errores\n"
+                "[Explica la causa del error y cómo solucionarlo.]\n"
+                if success_value < 0 else
+                "## Por qué es matemáticamente válida\n"
+                "[Señala qué hace que la prueba sea correcta y completa.]\n"
+            )
+        )
+        llm_response = await self._llm.generate(explain_prompt, system=lean_system, context=context)
+
+        # Ensamblar: explicación LLM → código limpio → estado de verificación
+        content = (
+            f"{llm_response.content}\n\n"
+            f"---\n\n"
+            f"## Código Lean 4\n\n"
+            f"```lean\n{code}\n```\n\n"
+            f"{verification_line}{error_section}"
+        )
+
         self._record_lean_experience("lean-tactics", success_value)
 
         return NucleoResponse(
             content=content,
             action_type=ActionType.ASSIST,
             lean_result=result,
-            confidence=confidence
+            confidence=confidence,
         )
 
     async def _try_solve_sorries(
@@ -607,17 +698,21 @@ class Nucleo:
         )
         self._memory.add_record(record)
 
+        # Guardar ID del último registro para retroactive feedback
+        self._last_experience_id = record.id
+        self._last_action_type   = decision.action_type
+
         # Intentar formar E-concepto
         self._memory.try_form_concept(
             record.pattern_id, decision.source_cr
         )
 
         # Aprender procedimiento si fue exitoso
-        if success > 0.5:
+        if success > 0.3:
             self._memory.learn_procedure(
                 record.pattern_id,
                 [decision.action_type.name],
-                success=True,
+                success=(success > 0.5),
                 query_text=input_text,
             )
 
@@ -665,6 +760,119 @@ class Nucleo:
         learns from real chat rewards.
         """
         self._neural_agent = agent
+
+    def reconfigure_llm(
+        self,
+        provider: str,
+        model: str,
+        api_key: str,
+        max_tokens: int = 1024,
+    ) -> None:
+        """
+        Cambiar proveedor LLM en caliente.
+
+        Llamado desde Streamlit antes de cada process_sync() para usar
+        el proveedor/modelo/key seleccionados por el usuario en la UI.
+        """
+        from nucleo.llm.client import LLMProvider, LLMConfig
+        try:
+            prov = LLMProvider(provider)
+        except ValueError:
+            prov = LLMProvider.DEMO
+
+        if self._llm is not None:
+            self._llm.reconfigure(prov, model, api_key, max_tokens)
+        else:
+            self._llm = LLMClient(LLMConfig(
+                provider=prov,
+                model=model,
+                api_key=api_key,
+                max_tokens=max_tokens,
+            ))
+
+    def sync_conversation(self, history: list) -> None:
+        """
+        Sincronizar la conversacion interna del LLM con el historial de Streamlit.
+
+        Llamado desde app.py antes de process_sync() para que el LLM tenga
+        el contexto correcto de la sesion actual. Solo conserva los ultimos
+        N turnos para evitar exceder limites de tokens.
+
+        Args:
+            history: Lista de items {"q": str, "a": str} ordenados del mas reciente
+                     al mas antiguo (como en session_state.history).
+        """
+        if self._llm is None:
+            return
+        from nucleo.llm.client import LLMMessage, LLMRole
+        # Tomar los ultimos 5 turnos (10 mensajes: 5 user + 5 assistant)
+        recent = list(reversed(history))[-5:]
+        self._llm._conversation.clear()
+        for item in recent:
+            self._llm._conversation.append(LLMMessage(LLMRole.USER, item["q"]))
+            self._llm._conversation.append(LLMMessage(LLMRole.ASSISTANT, item["a"]))
+
+    def apply_feedback(self, score: float) -> None:
+        """
+        Aplicar feedback explícito del usuario a la última interacción.
+
+        score > 0  →  respuesta fue útil (👍)
+        score < 0  →  respuesta no fue útil (👎)
+
+        Actualiza el registro en MESMemory y lanza un PPO update adicional
+        con la recompensa real.
+        """
+        if not self._memory or not self._last_experience_id:
+            return
+
+        score = max(-1.0, min(1.0, score))
+
+        # Actualizar registro en memoria
+        record = self._memory.get_record(self._last_experience_id)
+        if record:
+            record.success_value = score
+            logger.info(
+                f"Feedback aplicado al registro {self._last_experience_id}: {score:+.1f}"
+            )
+
+        # PPO update con recompensa real
+        if self._neural_agent is not None and self._last_action_type is not None:
+            try:
+                from nucleo.rl.mdp import Transition
+                from nucleo.types import State, Action
+                t = Transition(
+                    state=State(),
+                    action=Action(action_type=self._last_action_type),
+                    reward=score,
+                    next_state=State(),
+                )
+                self._neural_agent.update([t])
+                logger.info("PPO update con feedback del usuario")
+            except Exception as e:
+                logger.warning(f"Feedback PPO update falló: {e}")
+
+    def process_sync(self, input_text: str) -> "NucleoResponse":
+        """
+        Wrapper síncrono de process() para uso en Streamlit.
+
+        Siempre crea un thread separado con su propio event loop para
+        evitar conflictos con el loop de Tornado/Streamlit que ya corre
+        en el hilo principal.
+        """
+        import asyncio
+        import concurrent.futures
+
+        def _run_in_thread() -> "NucleoResponse":
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            try:
+                return loop.run_until_complete(self.process(input_text))
+            finally:
+                loop.close()
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            future = pool.submit(_run_in_thread)
+            return future.result(timeout=120)  # 2 min timeout
 
     # =========================================================================
     # PROPIEDADES
@@ -814,14 +1022,226 @@ class Nucleo:
 
         return max(pillar_counts, key=pillar_counts.get)
 
+
+    def get_viz_data(self, query: str) -> dict:
+        """
+        Compute visualization data for the given query.
+
+        Called by app.py after process_sync() to populate session_state["viz_data"]
+        so that pages/1_Visualizaciones.py uses real graph/embedding/MES data
+        instead of its hardcoded mock.
+        """
+        if not self._initialized or not self._graph:
+            return {}
+
+        import numpy as np
+        from collections import Counter
+        from nucleo.graph.embeddings import SkillEmbeddingModel
+
+        graph = self._graph
+
+        # 1. Graph nodes
+        graph_nodes: list[dict] = []
+        for node_data in graph._skills.values():
+            skill = node_data.skill
+            graph_nodes.append({
+                "id":         skill.id,
+                "name":       skill.name,
+                "level":      skill.level,
+                "pillar":     skill.pillar.name if skill.pillar else "SET",
+                "category":   skill.metadata.get("category") or {"SET": "foundations", "CAT": "category-theory", "LOG": "logic", "TYPE": "foundations"}.get(skill.pillar.name if skill.pillar else "SET", "foundations"),
+                "in_degree":  node_data.in_degree,
+                "out_degree": node_data.out_degree,
+            })
+
+        # 2. Graph edges (skip identity loops)
+        graph_edges: list[dict] = []
+        for mor in graph.morphisms:
+            if mor.morphism_type != MorphismType.IDENTITY and mor.source_id != mor.target_id:
+                graph_edges.append({
+                    "source":        mor.source_id,
+                    "target":        mor.target_id,
+                    "morphism_type": mor.morphism_type.name,
+                })
+
+        # 3. Matched / dependency / tactic sets
+        matched = self._match_skills_to_query(query, graph)
+
+        # Keyword fallback for multilingual queries (Spanish/English)
+        if not matched:
+            _VIZ_KW = {
+                "irracional":   ["real-analysis", "elementary-number-theory", "zfc-axioms", "strategy-contradiction"],
+                "raiz":         ["real-analysis", "elementary-number-theory"],
+                "raíz":         ["real-analysis", "elementary-number-theory"],
+                "primo":        ["elementary-number-theory", "algebraic-number-theory"],
+                "prime":        ["elementary-number-theory", "algebraic-number-theory"],
+                "grupo":        ["group-theory", "cat-basics"],
+                "group":        ["group-theory", "cat-basics"],
+                "anillo":       ["ring-theory"],
+                "ring":         ["ring-theory"],
+                "campo":        ["field-theory"],
+                "field":        ["field-theory"],
+                "modulo":       ["module-theory"],
+                "módulo":       ["module-theory"],
+                "module":       ["module-theory"],
+                "yoneda":       ["cat-basics", "functors", "nat-trans", "limits"],
+                "funtor":       ["functors", "cat-basics"],
+                "functor":      ["functors", "cat-basics"],
+                "categor":      ["cat-basics"],
+                "colimite":     ["limits", "cat-basics", "functors"],
+                "colimit":      ["limits", "cat-basics"],
+                "límite":       ["limits"],
+                "colímite":     ["limits", "cat-basics", "functors"],
+                "limit":        ["limits"],
+                "lean":         ["lean-kernel"],
+                "simp":         ["lean-kernel"],
+                "omega":        ["lean-kernel"],
+                "exact":        ["lean-kernel"],
+                "apply":        ["lean-kernel"],
+                "induccion":    ["strategy-inductive", "lean-kernel"],
+                "inducción":    ["strategy-inductive", "lean-kernel"],
+                "induction":    ["strategy-inductive", "lean-kernel"],
+                "curry":        ["cic", "proof-theory"],
+                "howard":       ["cic", "proof-theory"],
+                "tipos":        ["cic"],
+                "type":         ["cic"],
+                "hott":         ["homotopy-type-theory", "homotopy-theory"],
+                "homotop":      ["homotopy-theory", "algebraic-topology"],
+                "diferencial":  ["differential-geometry", "real-analysis"],
+                "integral":     ["real-analysis", "complex-analysis"],
+                "analisis":     ["real-analysis"],
+                "análisis":     ["real-analysis"],
+                "analysis":     ["real-analysis"],
+                "topolog":      ["point-set-topology", "algebraic-topology"],
+                "probabilidad": ["probability-theory"],
+                "probability":  ["probability-theory"],
+                "combinatoria": ["enumerative-combinatorics", "graph-theory"],
+                "grafo":        ["graph-theory"],
+                "graph":        ["graph-theory"],
+                "demostr":      ["strategy-forward", "proof-theory"],
+                "proof":        ["strategy-forward", "proof-theory"],
+                "prueba":       ["strategy-forward", "proof-theory"],
+                "contradiccion":["strategy-contradiction"],
+                "contradicción":["strategy-contradiction"],
+                "nat":          ["lean-kernel", "strategy-inductive"],
+                "succ":         ["strategy-inductive", "lean-kernel"],
+                "formal":       ["formal-verification", "lean-kernel"],
+                "theorem":      ["proof-theory", "lean-kernel"],
+                "lemma":        ["lean-kernel", "proof-theory"],
+                "fol":          ["fol-deduction"],
+                "logica":       ["fol-deduction", "model-theory"],
+                "lógica":       ["fol-deduction", "model-theory"],
+                "homolog":      ["homological-algebra", "algebraic-topology"],
+                "geometria":    ["euclidean-geometry", "differential-geometry"],
+                "geometry":     ["euclidean-geometry"],
+                "algebr":       ["group-theory", "ring-theory", "field-theory"],
+            }
+            q_lower = query.lower()
+            m_set: set[str] = set()
+            for kw, sids in _VIZ_KW.items():
+                if kw in q_lower:
+                    m_set.update(s for s in sids if graph.get_skill(s))
+            if not m_set:
+                m_set = {s for s in ["zfc-axioms", "fol-deduction", "strategy-contradiction", "proof-theory"]
+                         if graph.get_skill(s)}
+            matched = list(m_set)
+
+        TACTIC_CATS = {"lean-tactics", "proof-strategies"}
+        dep_skills: set[str] = set()
+        tactic_skills: set[str] = set()
+
+        # Separate matched skills into tactics vs regular
+        matched_regular = []
+        for sid in matched:
+            sk = graph.get_skill(sid)
+            if sk:
+                cat = sk.metadata.get("category", "")
+                if (cat in TACTIC_CATS or sid.startswith("tactic-")
+                        or sid.startswith("strategy-")):
+                    tactic_skills.add(sid)
+                else:
+                    matched_regular.append(sid)
+            else:
+                matched_regular.append(sid)
+        matched = matched_regular  # Only keep non-tactic skills as "matched"
+
+        for sid in matched:
+            for dep_id in graph.dependencies(sid):
+                if dep_id not in matched:
+                    dep_skills.add(dep_id)
+            for nbr_id in graph.neighbors(sid):
+                if nbr_id not in matched:
+                    nbr_skill = graph.get_skill(nbr_id)
+                    if nbr_skill:
+                        cat = nbr_skill.metadata.get("category", "")
+                        if (cat in TACTIC_CATS
+                                or nbr_id.startswith("tactic-")
+                                or nbr_id.startswith("strategy-")):
+                            tactic_skills.add(nbr_id)
+
+        # 4. Embeddings (text hash + structural features)
+        emb_model = SkillEmbeddingModel(text_dim=256, structure_dim=64, use_gnn=False)
+        skill_ids_ordered = [s.id for s in graph.skills]
+        embeddings: list[list[float]] = []
+        for skill in graph.skills:
+            emb = emb_model.embed_skill(skill, graph)
+            vec = np.concatenate([emb.text_embedding, emb.structure_embedding])
+            embeddings.append(vec.tolist())
+
+        # 5. Colimit / complexification info
+        _pillar_cat = {"SET": "foundations", "CAT": "category-theory",
+                       "LOG": "logic", "TYPE": "foundations"}
+        cats = []
+        for sid in matched:
+            sk = graph.get_skill(sid)
+            if sk:
+                c = sk.metadata.get("category") or                     _pillar_cat.get(sk.pillar.name if sk.pillar else "SET", "foundations")
+                cats.append(c)
+        dominant_cat = Counter(cats).most_common(1)[0][0] if cats else "foundations"
+
+        # 6. Last CR decision
+        cr_info: dict = {}
+        if self._last_decision:
+            cr_info = {
+                "source_cr":   self._last_decision.source_cr.name,
+                "action_type": self._last_decision.action_type.name,
+                "confidence":  self._last_decision.confidence,
+            }
+
+        return {
+            "query":             query,
+            "graph_nodes":       graph_nodes,
+            "graph_edges":       graph_edges,
+            "matched_skills":    matched,
+            "dependency_skills": list(dep_skills),
+            "tactic_skills":     list(tactic_skills),
+            "skill_ids_ordered": skill_ids_ordered,
+            "embeddings":        embeddings,
+            "colimit_info": {
+                "pattern_skills":    matched,
+                "dominant_category": dominant_cat,
+                "n_deps":            len(dep_skills),
+                "n_tactics":         len(tactic_skills),
+            },
+            "cr_info": cr_info,
+        }
+
     def _save_memory(self) -> None:
-        """Persistir memoria a disco."""
+        """Persistir memoria y buffer de experiencias a disco."""
         if self._memory:
             memory_path = self.config.data_dir / "memory.json"
             try:
                 self._memory.save(memory_path)
             except OSError as e:
                 logger.warning(f"No se pudo guardar memoria: {e}")
+
+        # Guardar buffer del neural agent para retomar entrenamiento
+        if self._neural_agent is not None:
+            buf_path = self.config.data_dir / "experience_buffer.pkl"
+            try:
+                self._neural_agent.buffer.save(buf_path)
+            except Exception as e:
+                logger.warning(f"No se pudo guardar buffer: {e}")
 
     # =========================================================================
     # CALLBACKS
