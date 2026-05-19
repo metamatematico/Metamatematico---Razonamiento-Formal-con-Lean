@@ -14,9 +14,10 @@ Flujo:
 from __future__ import annotations
 
 import asyncio
-import subprocess
 import json
+import os
 import tempfile
+import urllib.request
 from dataclasses import dataclass, field
 from enum import Enum, auto
 from pathlib import Path
@@ -82,6 +83,19 @@ class LeanResult:
         errors = self.error_messages
         return errors[0] if errors else None
 
+    # Backwards-compat aliases used across codebase
+    @property
+    def success(self) -> bool:
+        return self.is_success
+
+    @property
+    def errors(self) -> list[str]:
+        return self.error_messages
+
+    @property
+    def error_message(self) -> Optional[str]:
+        return self.get_first_error()
+
 
 class LeanClient:
     """
@@ -126,11 +140,14 @@ class LeanClient:
     def _resolve_lake(lean_path: str) -> str:
         """Resolver ruta real de lake: PATH → elan default → argumento original."""
         import shutil
+        # Si ya es una ruta absoluta existente, usarla directamente
         if Path(lean_path).is_absolute() and Path(lean_path).exists():
             return lean_path
+        # Buscar en PATH (funciona en Linux/Mac y Windows si elan está en PATH)
         found = shutil.which(lean_path)
         if found:
             return found
+        # Fallback: ubicación por defecto de elan en Windows y Unix
         candidates = [
             Path.home() / ".elan" / "bin" / "lake",
             Path.home() / ".elan" / "bin" / "lake.exe",
@@ -280,10 +297,14 @@ class LeanClient:
 
         try:
             result = await self._run_lean_check(temp_file)
+            # Si Lean no está instalado localmente, intentar API HTTP externa
+            if result.status == LeanResultStatus.NOT_AVAILABLE:
+                http_result = await self._verify_via_http(code)
+                if http_result is not None:
+                    result = http_result
             result.elapsed_ms = (time.perf_counter() - start) * 1000
             return result
         finally:
-            # Limpiar archivo temporal
             temp_file.unlink(missing_ok=True)
 
     async def check_theorem(
@@ -353,20 +374,51 @@ class LeanClient:
         code = f"{current_state}\n  {tactic}"
         return await self.check_code(code)
 
+    async def _verify_via_http(self, code: str) -> Optional[LeanResult]:
+        """
+        Llama al microservicio externo de verificación Lean (si LEAN_VERIFY_URL
+        está configurado).  Retorna None si el servicio no está disponible.
+        """
+        url = os.environ.get("LEAN_VERIFY_URL", "").rstrip("/")
+        if not url:
+            return None
+        try:
+            payload = json.dumps({"code": code, "timeout": int(self.timeout_s)}).encode()
+            req = urllib.request.Request(
+                f"{url}/verify",
+                data=payload,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=self.timeout_s + 10) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            result = self._parse_lean_output(
+                data.get("stdout", ""),
+                data.get("stderr", ""),
+                data.get("returncode", 0),
+            )
+            logger.info("Lean verificado via HTTP API")
+            return result
+        except Exception as e:
+            logger.warning(f"Lean HTTP API no disponible: {e}")
+            return None
+
     @staticmethod
     def _kill_process_tree(pid: int) -> None:
-        """Mata el árbol de procesos (padre + hijos) en Windows."""
+        """Mata el árbol de procesos (padre + hijos) en Windows para evitar zombies de lean.exe."""
         import sys, subprocess as _sp
         if sys.platform == "win32":
             try:
-                _sp.run(["taskkill", "/F", "/T", "/PID", str(pid)],
-                        capture_output=True, timeout=10)
+                _sp.run(
+                    ["taskkill", "/F", "/T", "/PID", str(pid)],
+                    capture_output=True, timeout=10,
+                )
             except Exception:
                 pass
 
     def _run_lean_check_sync(self, file_path: Path) -> LeanResult:
         """Usa Popen para poder matar el árbol de procesos en timeout (Windows)."""
-        import subprocess
+        import subprocess, sys
         try:
             proc = subprocess.Popen(
                 [self.lean_path, "env", "lean", str(file_path), "--json"],
@@ -381,7 +433,9 @@ class LeanClient:
         except Exception as e:
             err = str(e)
             if any(s in err.lower() for s in ("no such file", "cannot find", "not found")):
+                logger.info(f"lake/lean no disponible: {e}")
                 return LeanResult(status=LeanResultStatus.NOT_AVAILABLE, output=err)
+            logger.error(f"Error al iniciar Lean: {e}")
             return LeanResult(status=LeanResultStatus.ERROR,
                               messages=[{"severity": "error", "message": err}], output=err)
 
@@ -391,41 +445,48 @@ class LeanClient:
             errors = stderr_b.decode("utf-8", errors="replace")
             return self._parse_lean_output(output, errors, proc.returncode)
         except subprocess.TimeoutExpired:
-            logger.warning(f"Lean timeout after {self.timeout_s}s")
+            logger.warning(f"Lean timeout after {self.timeout_s}s — matando proceso {proc.pid}")
+            # Matar árbol completo (lake + lean hijos) para que communicate() no cuelgue
             self._kill_process_tree(proc.pid)
             try:
-                proc.communicate(timeout=5)
+                proc.communicate(timeout=5)  # drena el buffer con tiempo límite
             except Exception:
                 pass
-            try:
-                proc.kill()
-            except Exception:
-                pass
+            proc.kill()
             return LeanResult(status=LeanResultStatus.TIMEOUT,
                               output=f"Timeout after {self.timeout_s}s")
         except Exception as e:
             err = str(e)
             if any(s in err.lower() for s in ("no such file", "cannot find", "not found")):
+                logger.info(f"lake/lean no disponible: {e}")
                 return LeanResult(status=LeanResultStatus.NOT_AVAILABLE, output=err)
+            logger.error(f"Error running Lean: {e}")
             return LeanResult(status=LeanResultStatus.ERROR,
                               messages=[{"severity": "error", "message": err}], output=err)
 
     async def _run_lean_check(self, file_path: Path) -> LeanResult:
         """
         Ejecutar verificacion de Lean en un archivo.
-        Usa thread executor para evitar ProactorEventLoop issues en Windows.
+        Usa un thread executor para que subprocess.run no bloquee el event loop
+        y evita el problema de ProactorEventLoop en Windows con create_subprocess_exec.
         """
         try:
-            loop = asyncio.get_running_loop()
+            loop = asyncio.get_event_loop()
             return await loop.run_in_executor(None, self._run_lean_check_sync, file_path)
         except Exception as e:
+            # También cubrir PermissionError / OSError que ocultan la ausencia de lake
             if "No such file" in str(e) or "cannot find" in str(e).lower() or "not found" in str(e).lower():
                 logger.info(f"lake/lean no disponible: {e}")
-                return LeanResult(status=LeanResultStatus.NOT_AVAILABLE, output=str(e))
+                return LeanResult(
+                    status=LeanResultStatus.NOT_AVAILABLE,
+                    output=str(e),
+                )
             logger.error(f"Error running Lean: {e}")
-            return LeanResult(status=LeanResultStatus.ERROR,
-                              messages=[{"severity": "error", "message": str(e)}],
-                              output=str(e))
+            return LeanResult(
+                status=LeanResultStatus.ERROR,
+                messages=[{"severity": "error", "message": str(e)}],
+                output=str(e)
+            )
 
     def _parse_lean_output(
         self,
