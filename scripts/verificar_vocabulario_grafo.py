@@ -94,11 +94,15 @@ def main():
     print("\n  ejecutando `lake env lean` (una sola vez, con Mathlib entero)...")
     try:
         p = subprocess.run(
-            ["lake", "env", "lean", ruta], cwd=RAIZ,
+            ["lake", "env", "lean", "-DmaxErrors=100000", ruta], cwd=RAIZ,
             capture_output=True, text=True, encoding="utf-8",
             errors="replace", timeout=1800,
         )
         salida = (p.stdout or "") + (p.stderr or "")
+        # Lean se para a los 100 errores y lo de detras contaria como valido:
+        # asi dio `verificar_nombres_generados.py` 95 fallos de 226 (28-09).
+        if "maximum number of errors" in salida:
+            raise SystemExit("Lean se paro en maxErrors: resultado no fiable")
     except subprocess.TimeoutExpired:
         print("  TIMEOUT a los 30 min — sin conclusion")
         os.remove(ruta)

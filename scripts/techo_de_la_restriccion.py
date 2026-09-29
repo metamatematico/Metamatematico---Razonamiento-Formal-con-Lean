@@ -365,7 +365,7 @@ def main() -> int:
     # ── ESCALON 2 · ¿ES PUNTERIA O ES RESULTADO? ──────────────────────────
     #
     # Que el indice sepa nombrar el candidato NO demuestra que Lean elabore.
-    # Es la misma distincion que hundio al vocabulario del prompt: 16,5x de
+    # Es la misma distincion que hundio al vocabulario del prompt: 16,4x de
     # punteria y p = 1,0 de resultado. Aqui se compila antes y despues.
     escalon2 = {}
     if args.con_lean and detalle:

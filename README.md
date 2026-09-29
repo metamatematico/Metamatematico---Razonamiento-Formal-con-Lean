@@ -2,10 +2,10 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1312_passing-brightgreen.svg)](#7-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1332_passing-brightgreen.svg)](#7-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
-[![Grafo](https://img.shields.io/badge/Grafo-353_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
+[![Grafo](https://img.shields.io/badge/Grafo-351_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Leonardo Jiménez Martínez · BIOMAT · Centro de Biomatemáticas**
@@ -56,7 +56,7 @@ idioma.
 
 | paso | quién | qué hace | ¿aporta? |
 |---|---|---|---|
-| 1 | **grafo** | nombres de Mathlib verificados al prompt | **sí — 16,5× sobre el azar** |
+| 1 | **grafo** | nombres de Mathlib verificados al prompt | **sí — 16,4× sobre el azar** |
 | 2 | LLM | escribe Lean 4 — no juzga si es correcto | — |
 | 3 | **grafo** | el módulo de cada nombre que el paso 1 ofreció | **imprescindible — sin él, 282 de 284** |
 | 4 | **Lean** | verifica · su veredicto es inapelable | — |
@@ -74,7 +74,7 @@ batió a su nulo y **ya no está en el código**. El detalle está en la
 ### La frontera del idioma
 
 Los seis pasos no llevan idioma propio: **lo llevan sus datos, y son todos
-ingleses** — las 4 302 palabras clave del grafo, los 183 433 hechos de Mathlib,
+ingleses** — las 4 639 palabras clave del grafo, los 183 433 hechos de Mathlib,
 los ejemplos few-shot de miniF2F y el propio Lean. Un alumno que escribe
 «¿Es 17 un número primo?» no toca ninguna de esas palabras.
 
@@ -115,15 +115,15 @@ que él escribió.
 |  | el grafo | la lista |
 |---|---|---|
 | **qué guarda** | conceptos — *de qué habla* | hechos — *qué es cierto* |
-| **tamaño** | 353 nodos | 183 433 entradas |
-| **cómo se hizo** | 206 a mano + 125 generados | extraída del fuente, entera |
+| **tamaño** | 351 nodos | 183 433 entradas |
+| **cómo se hizo** | 206 a mano + 123 generados | extraída del fuente, entera |
 | **¿puede equivocarse?** | **sí** — es curación humana | no sobre sí misma |
 | **estructura** | categórica: colímites, orden, pilares | plana, indexada |
 | **en el flujo** | pasos 1 y 3 — *el 3 reusa el emparejamiento del 1* | alimenta el índice de premisas, y se alcanza por `classify_query`, **no** por el grafo |
 
 **El puente existe en los datos, pero no está tendido en el código.** Cada
 hecho de la lista lleva su `concepto` —`Algebra.Order`, `Data.Set`— y ésos son
-exactamente los identificadores de los 125 nodos generados. La correspondencia
+exactamente los identificadores de los 123 nodos generados. La correspondencia
 no hay que inventarla: está en la ruta del módulo.
 
 Pero en el runtime **las dos capas no se hablan**. Medido: `nucleo/lean/premisas.py`
@@ -144,7 +144,7 @@ El nulo es la fila que hay que mirar primero, y durante meses no estuvo puesta:
 **el banco es 89 % `algebra`**, así que una constante gana a las dos medidas en
 crudo. La cifra que dice algo es la equilibrada —la media de los aciertos
 dentro de cada área—, donde el nulo se hunde al 33,3 % y `classify_query` se
-pone veinticinco puntos por encima.
+pone casi veintinueve puntos por encima.
 
 La conclusión no cambia, se refuerza: conectar la lista al grafo sería cambiar
 el clasificador bueno por el malo, y con la medida honesta la distancia entre
@@ -169,7 +169,7 @@ grafo inyecta 169 — el **0,50 %**. La frase estaba equivocada por un factor de
 
 `data/sustantivos_mathlib.jsonl` la construye, y los nombres se **leen de la
 declaración** en vez de deducirse de la ruta: `#check` sobre una muestra da
-**200 de 200 existentes**, frente al 77,4 % de los deducidos. Lo que no
+**200 de 200 existentes**, frente al 49,4 % de los deducidos. Lo que no
 funciona es la vía de inyectarlos — el módulo de un nodo generado es un rincón
 de su área, y a volumen igualado pierde. Está medido en §7 del reporte.
 
@@ -178,18 +178,18 @@ de su área, y a volumen igualado pierde. Está medido en §7 del reporte.
 ## 3. El grafo: de qué consta
 
 <p align="center">
-  <img src="docs/img/10-grafo-real.svg" alt="El grafo del runtime dibujado como árbol radial: 353 nodos que salen de los cuatro pilares fundacionales del centro hacia las sub-ramas de fuera, con el ángulo repartido por tamaño de subárbol para que ningún nodo tape a otro. Los 125 generados desde Mathlib y los 22 de área van en tono más claro porque no están interpretados categóricamente. Las nueve tácticas se dibujan aparte abajo porque son sumideros: reciben 453 aristas y no emiten ninguna." width="100%">
+  <img src="docs/img/10-grafo-real.svg" alt="El grafo del runtime dibujado como árbol radial: 351 nodos que salen de los cuatro pilares fundacionales del centro hacia las sub-ramas de fuera, con el ángulo repartido por tamaño de subárbol para que ningún nodo tape a otro. Los 123 generados desde Mathlib y los 22 de área van en tono más claro porque no están interpretados categóricamente. Las nueve tácticas se dibujan aparte abajo porque son casi sumideros: reciben 552 aristas y sólo emiten 11, todas hacia las estrategias." width="100%">
 </p>
 
 | pieza | cuántos | qué es |
 |---|---|---|
 | nodos curados | 206 | con veredicto categórico: «un objeto es un grupo, las flechas son homomorfismos» |
 | nodos de área | 22 | la **puerta de entrada**: `Algebra`, `Topology`, `OrderTheory`… Entrar por una poda a 10 nodos de mediana |
-| nodos generados | 125 | leídos de la taxonomía de Mathlib. Dicen *dónde vive* algo, no qué es. Marcados `interpretado=False` |
-| dependencias | 688 | prerrequisitos, y **acíclicas**: eran 1156 con 4 ciclos, el mayor de 80 nodos |
+| nodos generados | 123 | leídos de la taxonomía de Mathlib. Dicen *dónde vive* algo, no qué es. Marcados `interpretado=False` |
+| dependencias | 684 | prerrequisitos, y **acíclicas**: eran 1156 con 4 ciclos, el mayor de 80 nodos |
 | traducciones | 538 | entre pilares — Curry-Howard, conjuntos↔categorías |
 | analogías | 7 | correspondencias débiles, marcadas como tales |
-| identidades | 353 | una por objeto, como exige la definición de categoría |
+| identidades | 351 | una por objeto, como exige la definición de categoría |
 
 ```bash
 python scripts/dibujar_grafo.py     # regenera la figura desde el grafo real
@@ -197,8 +197,8 @@ python scripts/dibujar_grafo.py     # regenera la figura desde el grafo real
 
 ### Las nueve tácticas son sumideros
 
-`tactic-simp`, `tactic-ring` y las otras siete reciben **453 aristas y no emiten
-ninguna**. Por eso están dibujadas aparte: dentro convertían el grafo en un
+`tactic-simp`, `tactic-ring` y las otras siete reciben **552 aristas y sólo
+emiten 11**, todas hacia las seis estrategias. Por eso están dibujadas aparte: dentro convertían el grafo en un
 embudo donde cualquier recorrido terminaba.
 
 Es una categoría-error del mismo tipo que se corrigió con la homología. Una
@@ -208,7 +208,7 @@ es un sumidero, como flecha compondría y tendría dominio y codominio.
 
 ### Eran dos grafos, y ahora son uno
 
-Medido: **cero aristas** entre los 174 curados y los 125 generados, sin contar
+Medido antes de coserlos: **cero aristas** entre los curados y los 125 generados, sin contar
 el enganche al pilar. `mathlib-linearalgebra-basis` alcanzaba 81 nodos hacia
 arriba y **ni uno era curado** — no pasaba por `linear-algebra`, ni por
 `module-theory`, ni por `ring-theory`, que existen.
@@ -219,20 +219,21 @@ de lo general a lo especial — la misma dirección que el grafo curado seguía 
 
 ```
                               antes    después
-aristas que cruzan                0        125
-generados con ancestro común   0/125    109/125
-la lógica alcanza               158     278 de 320
+aristas que cruzan                0        123
+generados con área curada      0/125    120/123
+la lógica alcanza               158     350 de 351
 ```
 
 **Dos de esas cifras bajaron al arreglar la puerta, y es correcto que bajen.**
 `124 de 125` se midió cuando el grafo tenía 4 ciclos y una componente fuerte de
-80 nodos: casi todo alcanzaba a casi todo. Los 16 que ahora no llegan a un área
-con curados están en `computability`, `logic` y `ordertheory`, que **no tienen
-ni un solo nodo hecho a mano**. Es un hueco de los 174 curados, y ahora se ve.
+80 nodos: casi todo alcanzaba a casi todo. Los generados que no comparten área
+con ningún curado fueron 16, en `computability`, `logic` y `ordertheory`; hoy
+son 3, todos en `logic`, de cuya puerta **no cuelga ni un solo nodo hecho a
+mano**. Es un hueco de los curados, y se ve.
 
 Y faltaba **`fol-deduction → zfc-axioms`**: ZFC es una teoría de primer orden,
-sus axiomas son fórmulas de primer orden con igualdad. Sin esa arista, media
-matemática del grafo no tenía la lógica detrás. Una arista en vez de
+sus axiomas son fórmulas de primer orden con igualdad. Sin esa arista, la lógica
+alcanza 44 de los 351 nodos: casi todo el grafo se queda sin ella detrás. Una arista en vez de
 trescientas. Es *curada*, no derivada — Mathlib no construye ZFC sobre
 `Logic.Basic`.
 
@@ -241,12 +242,12 @@ no descendientes. La profundidad del módulo no ordena la generalidad —
 `LinearAlgebra.Basis` está a profundidad 2 y `LinearAlgebra.Matrix.Defs` a 3, y
 sin embargo el álgebra lineal es más general que la noción de base.
 
-### El grafo tiene ciclos, y no son de la matemática
+### Los ciclos son de la agregación, no de la matemática
 
-134 ciclos, todos entre los nodos generados; entre los 174 curados hay cero. Y
-la causa es la agregación: el DAG oficial de Mathlib es **acíclico** —Lean
-prohíbe imports circulares— pero al colapsar 7 747 módulos en conceptos de dos
-niveles, aparecen.
+**El grafo del sistema no tiene ciclos de dependencia**: `DEPENDENCY` es un DAG.
+Los «134 ciclos» que se llegaron a citar como suyos son de otro objeto. El DAG
+oficial de Mathlib es **acíclico** —Lean prohíbe imports circulares— pero al
+colapsar 7 747 módulos en 1 358 conceptos de dos niveles, aparecen 134.
 
 ```
 Topology.Instances → Analysis.Asymptotics → Analysis.Complex → Topology.Instances
@@ -292,6 +293,49 @@ nombre. Que un nodo se active no significa que hable.
 > —las más numerosas, o sea que la estructura era lo que peor se veía—, las de
 > analogía usaban el mismo verde que los nodos-táctica, y las etiquetas se
 > dibujaban centradas sobre el nodo, ilegibles sobre el dorado.
+
+### Cada concepto, anclado en Mathlib
+
+El grafo curado es el que lee la consulta; Mathlib es donde vive la
+formalización tipada. Lo que los une es, para cada concepto, **qué es en
+Lean** y, para cada flecha, **qué contraparte formal tiene** — y eso lo dice
+Lean, no una lectura del texto:
+
+```bash
+python -m scripts.anclas --sondear   # una carga de Mathlib (~2 min) -> data/anclas.json
+python -m scripts.anclas --reusar    # si sólo cambiaron flechas: segundos, sin Lean
+```
+
+La ficha junta dos sondas (`contrapartes_formales`, `categorias_del_grafo`)
+con la huella del grafo y el commit de Mathlib, y `tests/test_anclas.py` la lee
+sin Lean. Destapó dos cosas el día que se montó (28-09-2026):
+
+- **`brownian-motion` ofrecía al prompt un nombre que esta Mathlib no tiene**
+  (`ProbabilityTheory.IsBrownianReal`, de una Mathlib de septiembre). Estaba
+  apuntado aparte para que no se ofreciera y nada leía esa tabla. Ahora un
+  test comprueba, nodo a nodo, que todo lo que llega al prompt es una
+  constante de esta Mathlib.
+- **Dos dependencias iban al revés** leídas como prerrequisitos —la lectura
+  con la que el prompt las usa—: `sheafed-space-complexes → arithmetic-geometry`
+  (`Scheme` extiende `SheafedSpace`) y `homological-algebra-cat →
+  homological-algebra` (`DerivedCategory` pide `[Abelian C]`). Corregir la
+  primera retiró **el único objeto de orden 3**, que descansaba en ella: el
+  orden máximo del grafo es 2.
+
+Y para **crecer el grafo curado desde Mathlib**, el mapa de huecos:
+
+```bash
+python -m scripts.huecos_de_curacion   # -> data/huecos_de_curacion.json
+```
+
+Por cada rama de Mathlib con 200 teoremas o más, cuánto cubren *de verdad*
+los curados —los teoremas bajo sus módulos ancla, no la rama entera— y qué
+sustantivos de la rama, con nombre que existe, no ofrece aún ningún concepto.
+El 79,2 % de cobertura cuenta una rama como cubierta si un concepto toca un
+módulo dentro; bajo un ancla curada cae el **6,2 %**. Las ramas con más
+territorio sin ancla: `Algebra.Order`, `Analysis.SpecialFunctions`,
+`Algebra.Group`. Qué entra lo decide una persona: la marca, las palabras en
+español y su sitio entre los demás son lo que Mathlib no puede dar.
 
 ---
 
@@ -388,17 +432,17 @@ lo mismo acierta el 79 %.
 
 | qué | resultado | modelo nulo | veredicto |
 |---|---|---|---|
-| Vocabulario contra ProofNet<br><sub>371 ejercicios con formalización de oro · `concepto`, k=2</sub> | 23,9 % precisión<br>16,5 % cobertura | 1,45 %<br>3,3 % | **16,5× · aporta** |
-| Dependencias **curadas** contra el DAG real<br><sub>151 aristas `skill→skill` medibles · DAG de 24 209 aristas</sub> | 72,2 % confirmadas<br><sub>109/151</sub> | 30,7 %<br><sub>nulo emparejado</sub> | **2,35× · aporta** |
+| Vocabulario contra ProofNet<br><sub>371 ejercicios con formalización de oro · `concepto`, k=2</sub> | 23,9 % precisión<br>16,5 % cobertura | 1,45 %<br>3,3 % | **16,4× · aporta** |
+| Dependencias **curadas** contra el DAG real<br><sub>152 aristas `skill→skill` medibles · DAG de 24 209 aristas</sub> | 74,3 % confirmadas<br><sub>113/152</sub> | 30,6 %<br><sub>nulo emparejado</sub> | **2,43× · aporta** |
 | Costura de **cobertura** contra el DAG<br><sub>9 aristas `skill→módulo` medibles</sub> | 100 % confirmadas<br><sub>9/9</sub> | **100 %** | **1,00× · no dice nada** |
 | Orden de la cascada — el TacticRanker<br><sub>1 530 casos que no vio · n-gramas + 74 rasgos del estado</sub> | 1,57 posiciones | **2,44** | **aporta · 3,7× menos compilados** |
 | La cascada sobre la sesión de Lean<br><sub>30 casos · los 21 que no cierran</sub> | 40,4 s | 276 s | **aporta · mismos cierres** |
 | Selección de premisas<br><sub>sin los `@[simp]`, que simp ya tiene</sub> | 14,0 % cobertura | 11,7 % | mejora pequeña |
 | Banco de fidelidad<br><sub>banco de 24 · corrida registrada: muestra rápida de 8</sub> | 8/8 medidos | — | **0 infieles** |
-| Nombres de los nodos generados<br><sub>447 identificadores con `#check`</sub> | 346 existen | — | **95 no existen** |
+| Nombres de los nodos generados<br><sub>447 identificadores, preguntados al entorno de Lean</sub> | 221 existen | — | **226 no son un término** |
 | Revisión de sintaxis de la consulta<br><sub>23 243 enunciados de LeanWorkbook, todos correctos</sub> | 3,6 % falsos positivos<br>60,8 % de caza | 3,6 % (moneda) | **+57,3 puntos · aporta** |
 | N-gramas **+** rasgos del árbol → premisas<br><sub>22 117 enunciados · el 80,9 % es de LAS DOS juntas: los 68 rasgos añaden +4,1 puntos sobre los n-gramas solos (76,8 %)</sub> | 80,9 % cobertura | 56,6 % (los 6 más citados) | **1,43× · aporta** |
-| Fibración π : Skills → Áreas<br><sub>6753 pares (objeto, área debajo)</sub> | 0,1 % se levanta | 4,3 % (áreas al azar) | **peor que el azar** |
+| Fibración π : Skills → Áreas<br><sub>6390 pares (objeto, área debajo)</sub> | 0,4 % se levanta | 4,2 % (áreas al azar) | **peor que el azar** |
 
 ```bash
 python scripts/recuperacion_contra_proofnet.py    # vocabulario
@@ -416,12 +460,12 @@ Todas sin API salvo la última.
 ```
 62/63  operaciones del Python con teorema Lean que las respalda
     0  sorry en todo el corpus (preguntado al compilador, no con grep)
-  387  teoremas en 22 archivos Lean
+  405  teoremas en 23 archivos Lean
 ```
 
 `collectAxioms` confirma que ninguna constante depende de `sorryAx`.
 
-Esos 387 teoremas son los **generales**: valen para cualquier grafo y se
+Esos 405 teoremas son los **generales**: valen para cualquier grafo y se
 prueban una vez. No dicen si *este* nodo es colímite de *este* patrón en el
 grafo de hoy, que es una afirmación sobre una instancia finita — y por finita,
 **decidible**. Para eso está la confirmación con el kernel:
@@ -598,14 +642,14 @@ que manda todo a un punto también cumple las dos leyes. La condición que dice
 que la base *sirve* es la de fibración, demostrada en
 `MetamathProver/CategoryFoundations/Fibracion.lean` (0 sorry).
 
-Sobre el grafo real **no se cumple**: 10 de 6753 pares (0,1 %), contra el 4,3 %
+Sobre el grafo real **no se cumple**: 24 de 6390 pares (0,4 %), contra el 4,2 %
 de barajar las áreas al azar. Y la causa no es la que parecía.
 
 **La base no es un orden.** Se construye como la imagen de las flechas del
 grafo y luego se cierra transitivamente, y las flechas directas entre áreas
-forman una **componente fuertemente conexa de 21 de las 23 áreas** — sólo
-`Computability` y `OrderTheory` quedan fuera. Al cerrar, 63 relaciones directas
-se convierten en **462 de las 506 posibles: el 91 %**.
+forman una **componente fuertemente conexa de 20 de las 23 áreas** — quedan
+fuera `Computability`, `NumberTheory` y `SetTheory`. Al cerrar, 69 relaciones
+directas se convierten en **440 de las 506 posibles: el 87 %**.
 
 Y los ciclos son matemática correcta, no errores de curación:
 
@@ -618,7 +662,7 @@ Geometry ↔ Topology       differential-geometry → differential-topology
                           point-set-topology → differential-geometry
 ```
 
-Sobre un preorden con una clase de equivalencia de 21 áreas, la fibración
+Sobre un preorden con una clase de equivalencia de 20 áreas, la fibración
 exige que *todo* objeto de cualquiera de ellas se levante a cualquier otra — y
 eso es falso: no todo concepto de álgebra depende de uno de probabilidad.
 
@@ -676,7 +720,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1312 tests en 67 suites.** Los que más valen no comprueban que el código
+**1332 tests en 69 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -687,6 +731,8 @@ funcione, sino que **no vuelva a mentir**:
 | rutas absolutas | que un `except` mudo degrade el sistema en silencio |
 | cifras declaradas | que la documentación anuncie números que ya no son ciertos |
 | `test_alineacion` | que las piezas dejen de decir lo mismo entre sí |
+| `test_anclas` | que el prompt ofrezca como verificado un nombre que esta Mathlib no tiene, que entre una flecha al revés sin revisar, o que un concepto pierda su categoría al cambiar Mathlib |
+| `test_generador_mathlib` | que regenerar la capa de Mathlib la vacíe o la cambie en silencio |
 
 ```bash
 python -m pytest tests/ -o "addopts="
@@ -754,10 +800,16 @@ y acertar es la mitad de fácil. Y una sospecha mía era falsa — el **77,1 %**
 las premisas está en la misma área que el teorema, así que la poda no tira lo
 que hace falta: simplemente no ayuda.
 
-**95 de los 447 nombres generados no existen en Mathlib.** Estaban *deducidos*
-de la ruta del módulo; el filtro dejaba pasar `Basic` —un nombre de fichero—
-igual que `Polynomial` —un tipo—. Sólo Lean distingue. Cuatro nodos se quedan
-sin ningún nombre válido.
+**226 de los 447 nombres generados no son un término de Mathlib**: 206 no
+existen y 20 son sólo un namespace. Estaban *deducidos* de la ruta del
+módulo; el filtro dejaba pasar `Basic` —un nombre de fichero— igual que
+`Polynomial` —un tipo—, y lo que se leía de una declaración perdía su
+namespace: `IsGaussian` es `ProbabilityTheory.IsGaussian`. Sólo Lean
+distingue. 28 nodos se quedan sin ningún nombre válido. Durante un mes esto
+dijo «95»: el verificador contaba los errores de `#check` y Lean se para a
+los 100 (`maxErrors`), así que lo de detrás contaba como válido. Desde el
+28-09 el generador los lee de la declaración (`data/sustantivos_mathlib.jsonl`)
+y existen 560 de 562.
 
 **La recuperación de lemas por contenido pierde contra la moda.** Sobre 23 243
 pruebas reales: contenido 0,6 % de cobertura, ofrecer siempre los 20 lemas más
@@ -849,9 +901,10 @@ por pasos (§7).
 ### Antes de cada commit
 
 ```bash
-python -m pytest tests/ -o "addopts="      # 1300 tests · 66 suites
+python -m pytest tests/ -o "addopts="      # 1312 tests · 67 suites
 python -m scripts.alineacion               # ¿las piezas dicen lo mismo entre sí?
 python -m scripts.auditar_artefacto        # ¿cada cifra publicada sigue siendo la suya?
+python -m scripts.anclas --reusar          # si cambiaron flechas (--sondear: nombres o Mathlib)
 python -m scripts.cifras_de_tests          # reescribe los recuentos en los 7 sitios
 python -m scripts.frase_del_catalogo       # reescribe la frase del decisor
 ```
@@ -945,12 +998,12 @@ nucleo/
   sintaxis/               el árbol de la consulta, antes de gastar nada
   pillars/
     math_domains.py       los 206 nodos curados
-    mathlib_taxonomy.py   los 125 generados (GENERADO — no editar a mano)
+    mathlib_taxonomy.py   los 123 generados (GENERADO — no editar a mano)
     grafo_curado.py       el grafo curado a solas, que miden los tests
 
 scripts/                  cada medición, con su método en el docstring
-MetamathProver/           387 teoremas Lean · 22 archivos
-tests/                    1312 tests en 67 suites
+MetamathProver/           405 teoremas Lean · 23 archivos
+tests/                    1332 tests en 69 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```
@@ -972,15 +1025,18 @@ efecto techo, no concluyente.
   3 000 consultas. Lo que queda: no hay lematización, así que `primos` sigue sin
   casar con `primo`.
 - **Los pasos 1 y 3 no son independientes.** El 3 reusa el `context` del 1
-  (`core.py:1858`), así que si el emparejamiento falla, el 3 hereda el fallo. Se
+  (`core.py:2513`), así que si el emparejamiento falla, el 3 hereda el fallo. Se
   venían describiendo como tres actuaciones separadas y son dos más una.
 - Las tácticas como nodos: 552 aristas entrando en 9 sumideros. La categoría
   donde son flechas ya existe —la de estados de prueba— y el lazo por pasos la
   construye en vivo; el defecto es de este grafo, no del sistema.
-- Los nombres de los 125 nodos generados están *deducidos* de la ruta del
-  módulo, no comprobados con `#check`. Por eso no se inyectan: al activarlos la
-  precisión caía por debajo del azar.
-- Seis dependencias siguen bajo sospecha de ir al revés.
+- Los nombres de los nodos generados estaban *deducidos* de la ruta del
+  módulo, y 226 de 447 no eran un término. Desde el 28-09 se leen de la
+  declaración y existen 560 de 562. No se inyectan: con los nombres viejos la
+  precisión caía por debajo del azar, y con los nuevos no se ha vuelto a medir.
+- De las seis dependencias bajo sospecha de ir al revés, dos lo estaban y se
+  corrigieron el 28-09; las dos que la sonda aún marca son inclusiones,
+  correctas, con su motivo en `tests/test_anclas.py`.
 
 **Lo que el sistema no hace.**
 

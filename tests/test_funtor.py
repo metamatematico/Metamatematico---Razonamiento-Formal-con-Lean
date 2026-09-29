@@ -234,7 +234,13 @@ class TestLasClasesDeAristaNoSeMezclan:
         #     `measure-theory -> ergodic-theory`, que se caia porque
         #     `ergodic-theory` esta declarada en el nivel 2 y su
         #     prerrequisito en el 3.
-        assert dict(c) == {"curada": 273, "jerarquia": 290, "cobertura": 125}, (
+        #   290 -> 288 `jerarquia` y 125 -> 123 `cobertura`, al retirar los
+        #     nodos generados de dos ramas que sus curados ya cubren
+        #     (`Computability.Primrec`, `RingTheory.GradedAlgebra`; ver
+        #     RETIRADAS_POR_COBERTURA en generar_nodos_mathlib.py). `curada`
+        #     no se mueve: las dos flechas corregidas el mismo dia se
+        #     invirtieron, no se añadieron.
+        assert dict(c) == {"curada": 273, "jerarquia": 288, "cobertura": 123}, (
             "la composicion por clase cambio a %s. Vuelve a correr "
             "scripts/funtor_dag_mathlib.py: las cifras por clase del README "
             "y de los tres artefactos pueden haber dejado de valer." % dict(c))
@@ -289,10 +295,18 @@ class TestLasClasesDeAristaNoSeMezclan:
         # comentario ya avisaba —Similarity/Congruence y Class/ZFC.Basic— las
         # volteo alguien que uso el DAG de oraculo, exactamente como aqui se
         # predijo, y hubo que revertirlas.
-        assert cur["medibles"] == 152 and cur["confirmadas"] == 112, (
-            "la fila curada cambio a %d/%d; el 72,7 %% del README ya no vale"
+        #
+        # 112 -> 113 el 28-09-2026: `homological-algebra-cat ->
+        # homological-algebra` se corrigio, y el DAG la confirma. NO se
+        # decidio mirando el DAG —eso es lo que se prohibe arriba— sino por
+        # la lectura de las dependencias como prerrequisitos (la que usa el
+        # prompt) y la definicion en Mathlib: `DerivedCategory` pide
+        # `[Abelian C]`. `zfc-classes -> zfc-sets`, la otra que el DAG ve al
+        # reves, se quedo como esta: es una inclusion.
+        assert cur["medibles"] == 152 and cur["confirmadas"] == 113, (
+            "la fila curada cambio a %d/%d; el 74,3 %% del README ya no vale"
             % (cur["confirmadas"], cur["medibles"]))
-        assert 1.5 < cur["factor"] < 2.4, (
+        assert 1.5 < cur["factor"] < 2.6, (
             "el factor de las curadas es %.2fx, fuera del rango medido"
             % cur["factor"])
 

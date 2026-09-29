@@ -1,12 +1,13 @@
 {
  "areas": 23,
- "relaciones_directas": 63,
- "relaciones_tras_clausura": 462,
+ "relaciones_directas": 69,
+ "relaciones_tras_clausura": 440,
  "relaciones_posibles": 506,
- "mayor_componente_fuerte": 21,
+ "mayor_componente_fuerte": 20,
  "areas_fuera_de_la_componente": [
   "Computability",
-  "OrderTheory"
+  "NumberTheory",
+  "SetTheory"
  ],
  "ciclos_de_ida_y_vuelta": [
   "Algebra <-> Analysis",
@@ -15,8 +16,6 @@
   "CategoryTheory <-> Geometry",
   "Geometry <-> Topology",
   "Logic <-> ModelTheory",
-  "Logic <-> fundacional",
-  "MeasureTheory <-> SetTheory",
-  "SetTheory <-> Topology"
+  "Logic <-> fundacional"
  ]
 }

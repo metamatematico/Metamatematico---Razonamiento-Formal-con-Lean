@@ -320,7 +320,7 @@ def nombres_de_trabajo(clave: str) -> str:
     #
     # `data/sustantivos_mathlib.jsonl` cierra la parte de datos y es correcta:
     # los nombres se LEEN de la declaracion, no se deducen de la ruta, y una
-    # muestra de 200 dio 200 existentes con `#check` frente al 77,4 % de los
+    # muestra de 200 dio 200 existentes con `#check` frente al 49,4 % de los
     # deducidos. El dato esta bien.
     #
     # Lo que falla es la VIA: ofrecer aqui los sustantivos del modulo del nodo.
@@ -890,7 +890,13 @@ VEREDICTO: dict[str, Etiqueta] = {
         "El marco esta en Mathlib parametrizado por una categoria cualquiera; "
         "lo que NO esta es la version derivada, invirtiendo cuasi-isomorfismos "
         "fibra a fibra.\n"
-        "PRIMER OBJETO DE ORDEN IRREDUCIBLE 3 DEL SISTEMA."),
+        "FUE EL PRIMER OBJETO DE ORDEN IRREDUCIBLE 3 DEL SISTEMA, y dejo de "
+        "serlo el 28-09-2026: esas patas son CONSTRUCCIONES covariantes, y el "
+        "grafo lee sus dependencias como PRERREQUISITOS —asi las usa el "
+        "prompt—. Leida asi, la de arithmetic-geometry va al reves: para "
+        "escribir un esquema hace falta el espacio con haz (Scheme extiende "
+        "SheafedSpace). Se invirtio, y el vertice ya no es colimite de las "
+        "tres."),
     "graded-objects": _e(
         C, "un objeto graduado (grupos abelianos graduados)",
         "morfismos graduados", "CategoryTheory.GradedObject",

@@ -512,44 +512,68 @@ class TestOrdenIrreducible:
         for k, v in o.items():
             assert v <= cn.get(k, 0), f"{k}: irreducible {v} > altura {cn[k]}"
 
-    def test_ya_no_hay_ninguno_inflado(self, sistema):
-        """El ejemplo que motivo esta distincion DESAPARECIO, y por buena razon.
+    def test_los_inflados_son_multiplicidad_de_verdad(self, sistema):
+        """La brecha altura/irreducibilidad VOLVIO, y esta vez no es un error.
 
-        `homological-algebra-cat` tenia cn=2 y orden irreducible 1: la culpable
-        era su descomposicion `{homological-algebra, limits}`, y `limits` es un
-        FUNTOR. Al exigir que las componentes sean objetos, ese patron dejo de
-        emitirse y el apice se fue con el.
+        La primera vez la abria `homological-algebra-cat` con cn=2 e
+        irreducible 1, por su descomposicion `{homological-algebra, limits}`:
+        `limits` es un FUNTOR, y al exigir que las componentes fueran objetos
+        el patron dejo de emitirse. Un error de tipo, no matematica.
 
-        O sea que la brecha entre altura e irreducibilidad la abria un error de
-        tipo, no la matematica. La distincion sigue siendo real —y el test de
-        abajo la mantiene como propiedad— pero hoy no hay ningun objeto que la
-        exhiba. Si vuelve a aparecer uno, este test cae y hay que mirarlo: o es
-        emergencia de verdad, o es otro patron mal formado.
+        El 28-09-2026, al corregir dos flechas (`homological-algebra-cat ->
+        homological-algebra` y `sheafed-space-complexes -> arithmetic-
+        geometry`), reaparecio en tres objetos. Mirados uno a uno, las
+        descomposiciones altas estan BIEN FORMADAS —sus patas son directas— y
+        conviven con una baja:
+
+            derived-category     {algebraic-topology, homological-algebra}  2
+                                 {algebraic-topology, exact-sequences}      1
+            arithmetic-geometry  {algebraic-geometry, field-theory}         2
+                                 {algebraic-number-theory, sheafed-...}     1
+            graded-objects       hereda la brecha de derived-category
+
+        Es el Principio de Multiplicidad haciendo lo que la clase describe: la
+        altura toma el maximo, el orden de Ehresmann el minimo, y solo mirando
+        TODAS las descomposiciones se ve la diferencia. Si aparece uno nuevo,
+        este test cae y hay que mirarlo igual: multiplicidad o patron mal
+        formado.
         """
         from nucleo.graph.complexity import orden_irreducible
-        g, _pm, cb, cn = sistema
+        g, pm, cb, cn = sistema
         o = orden_irreducible(g, cb)
         inflados = {k: (cn[k], o[k]) for k in cn
                     if cn[k] >= 2 and o.get(k, 0) < cn[k]}
-        assert inflados == {}, (
-            f"reapareceria la brecha altura/irreducibilidad en {inflados}: "
-            "comprueba si el patron esta bien formado"
+        assert inflados == {"arithmetic-geometry": (2, 1),
+                            "derived-category": (2, 1),
+                            "graded-objects": (3, 2)}, (
+            f"cambio la brecha altura/irreducibilidad: {inflados}; comprueba "
+            "si el patron nuevo esta bien formado"
         )
+        # el orden bajo se alcanza con componentes de base, no por accidente
+        for k in ("arithmetic-geometry", "derived-category"):
+            bajas = [pm.get_pattern(c.pattern_id).component_ids
+                     for c in cb.all_colimits if c.skill_id == k and c.pattern_id]
+            assert any(all(o.get(x, 0) == 0 for x in comps) for comps in bajas)
 
     def test_los_emergentes_de_verdad(self, sistema):
         """La cifra que el sistema debe publicar cuando afirme emergencia. NO
-        es `max_cn`, que aqui vale 2 sobre TRES objetos, uno de ellos inflado.
+        es `max_cn`, que aqui vale 3 por `graded-objects`, un inflado: su
+        orden irreducible es 2.
+
+        Eran cuatro, con `sheafed-space-complexes` de orden 3. Quedan dos
+        desde el 28-09-2026: el orden 3 descansaba en una flecha al reves
+        (`arithmetic-geometry -> sheafed-space-complexes`), y corregida caen
+        el vertice y `arithmetic-geometry`, que ahora admite una
+        descomposicion de objetos de base.
         """
         from nucleo.graph.complexity import objetos_emergentes
         g, _pm, cb, cn = sistema
         assert max(cn.values()) == 3
         assert set(objetos_emergentes(g, cb)) == {
-            "arithmetic-geometry", "affine-varieties",
-            "sheafed-space-complexes", "graded-objects",
+            "affine-varieties", "graded-objects",
         }
-        # y el de orden 3 es el vertice que faltaba, no un inflado de altura
         from nucleo.graph.complexity import orden_irreducible
-        assert orden_irreducible(g, cb)["sheafed-space-complexes"] == 3
+        assert max(orden_irreducible(g, cb).values()) == 2
 
     def test_un_emergente_no_tiene_ninguna_descomposicion_baja(self, sistema):
         """Lo que significa ser irreducible: TODA descomposicion tiene alguna

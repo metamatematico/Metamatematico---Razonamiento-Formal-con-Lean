@@ -753,9 +753,6 @@
     "mathlib-algebra-monoidalgebra": [
       "Mathlib.Algebra.MonoidAlgebra.Basic"
     ],
-    "mathlib-ringtheory-gradedalgebra": [
-      "Mathlib.RingTheory.GradedAlgebra.Basic"
-    ],
     "mathlib-ringtheory-wittvector": [
       "Mathlib.RingTheory.WittVector.Basic"
     ],
@@ -830,9 +827,6 @@
     ],
     "mathlib-algebra-directsum": [
       "Mathlib.Algebra.DirectSum.Basic"
-    ],
-    "mathlib-computability-primrec": [
-      "Mathlib.Computability.Primrec"
     ],
     "mathlib-fieldtheory-ratfunc": [
       "Mathlib.FieldTheory.RatFunc.Basic"

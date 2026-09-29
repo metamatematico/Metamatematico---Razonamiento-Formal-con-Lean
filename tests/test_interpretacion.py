@@ -390,9 +390,15 @@ class TestFormaDelGrafoReal:
         # `schemes` pasa a depender de `algebraic-geometry` en vez de
         # `projective-varieties`, que iba contra la convencion
         # general->especifico del grafo.
-        assert len(descomposiciones) == 24
-        assert formas.count(FORMA_COPRODUCTO) == 19
-        assert formas.count(FORMA_PUSHOUT) == 5
+        #
+        # 24 -> 30 (19+5 -> 21+9) por las dos flechas corregidas el
+        # 28-09-2026: `homological-algebra-cat -> homological-algebra` hace de
+        # homological-algebra un colimite (+4); `sheafed-space-complexes ->
+        # arithmetic-geometry` le da a esta seis mas y le quita a
+        # sheafed-space-complexes las cuatro suyas.
+        assert len(descomposiciones) == 30
+        assert formas.count(FORMA_COPRODUCTO) == 21
+        assert formas.count(FORMA_PUSHOUT) == 9
 
     def test_ninguna_pierde_su_colimite_por_las_decisiones(self, descomposiciones):
         """Las cuatro que tocan un vertice decidido son de forma coproducto,
@@ -528,16 +534,18 @@ class TestElCocienteNoMueveNingunValor:
     def test_si_se_fusionara_arithmetic_geometry_si_cambiarian(self, descomposiciones):
         """Contraprueba: la regla no es decorativa.
 
-        Con `arithmetic-geometry` fusionado en `algebraic-geometry`, tres
+        Con `arithmetic-geometry` fusionado en `algebraic-geometry`, seis
         descomposiciones tendrian el apice colapsado dentro de sus propias
-        componentes.
+        componentes. Eran tres; las otras tres son de las que gano
+        arithmetic-geometry al quedar debajo de sheafed-space-complexes
+        (28-09-2026), y todas llevan algebraic-geometry.
         """
         colapsan = 0
         for p, ap in descomposiciones:
             nodos = set(p.component_ids) | {ap}
             if {"algebraic-geometry", "arithmetic-geometry"} <= nodos:
                 colapsan += 1
-        assert colapsan == 3
+        assert colapsan == 6
 
 
 class TestElApiceQueFaltaba:
@@ -698,12 +706,23 @@ class TestElApiceQueFaltaba:
 
 
 class TestElApiceDeLosHaces:
-    """`sheafed-space-complexes`: el primer objeto de orden 3 del sistema.
+    """`sheafed-space-complexes`: FUE «el primer objeto de orden 3 del sistema».
 
-    De los tres huecos sin cotas que darian emergencia, uno se pega y dos no.
-    Este es el que se pega, y su ausencia entre las 172 es el hallazgo: mismo
-    caso que `derived-category`, un vertice que falta y que el sistema estaba
-    nombrando por aproximacion.
+    Lo era como colimite de {arithmetic-geometry, homological-algebra,
+    point-set-topology}, y heredaba el 3 de `arithmetic-geometry`, de orden 2.
+
+    RETIRADO EL 28-09-2026. La pata `arithmetic-geometry -> sheafed-space-
+    complexes` estaba al reves para la lectura con la que el sistema USA las
+    dependencias —como prerrequisitos: `_find_relevant_context` las pasa al
+    prompt como `prerequisites`— y para Mathlib: `Scheme` extiende
+    `SheafedSpace`, asi que para escribir un esquema hace falta el espacio con
+    haz, y no al reves. Con la flecha corregida el vertice deja de ser
+    colimite de nada y el orden maximo del grafo es 2.
+
+    Ese subgrafo se habia escrito con otra lectura —la flecha como
+    construccion covariante: de un esquema se obtiene un espacio con haz—, en
+    la que la pata original SI era coherente. Se eligio la de prerrequisitos
+    para todo el grafo; lo que se pierde se queda escrito aqui.
     """
 
     @pytest.fixture(scope="class")
@@ -728,35 +747,40 @@ class TestElApiceDeLosHaces:
         build_hierarchy_to_fixpoint(g, pm, cb, cong=cong)
         return g, pm, cb, cong
 
-    def test_es_el_primer_objeto_de_orden_tres(self, sistema):
+    def test_ya_no_hay_ningun_objeto_de_orden_tres(self, sistema):
+        """Si vuelve a haber uno, es otra flecha: mirar cual antes de
+        publicarlo."""
         from nucleo.graph.complexity import orden_irreducible
         g, _pm, cb, _c = sistema
         o = orden_irreducible(g, cb)
-        assert o["sheafed-space-complexes"] == 3
-        assert max(o.values()) == 3
-        assert [k for k, v in o.items() if v == 3] == ["sheafed-space-complexes"]
+        assert o.get("sheafed-space-complexes", 0) < 3
+        assert max(o.values()) == 2
 
-    def test_es_colimite_de_las_tres_componentes(self, sistema):
+    def test_ya_no_es_colimite_de_las_tres_componentes(self, sistema):
         _g, pm, cb, _c = sistema
         conj = {frozenset(pm.get_pattern(c.pattern_id).component_ids)
                 for c in cb.all_colimits
                 if c.skill_id == "sheafed-space-complexes" and c.pattern_id}
         assert frozenset({"arithmetic-geometry", "homological-algebra",
-                          "point-set-topology"}) in conj
+                          "point-set-topology"}) not in conj
 
-    def test_su_orden_lo_hereda_de_arithmetic_geometry(self, sistema):
-        """Es de orden 3 porque `arithmetic-geometry` es de orden 2 y aparece
-        en TODAS sus descomposiciones. Ahi esta la torre real: base ->
-        arithmetic-geometry (2) -> apice (3)."""
+    def test_arithmetic_geometry_cuelga_ahora_de_el(self, sistema):
+        """La flecha, del lado correcto: el esquema va DESPUES del espacio con
+        haz. Y `arithmetic-geometry` ya no es de orden 2 irreducible: admite
+        una descomposicion de objetos de base, {algebraic-number-theory,
+        sheafed-space-complexes}."""
         from nucleo.graph.complexity import orden_irreducible
-        _g, pm, cb, _c = sistema
-        o = orden_irreducible(_g, cb)
-        assert o["arithmetic-geometry"] == 2
-        ds = [pm.get_pattern(c.pattern_id) for c in cb.all_colimits
-              if c.skill_id == "sheafed-space-complexes" and c.pattern_id]
-        assert ds
-        for d in ds:
-            assert "arithmetic-geometry" in d.component_ids
+        g, pm, cb, _c = sistema
+        dep = {(m.source_id, m.target_id) for m in g.morphisms
+               if m.morphism_type.name == "DEPENDENCY"}
+        assert ("sheafed-space-complexes", "arithmetic-geometry") in dep
+        assert ("arithmetic-geometry", "sheafed-space-complexes") not in dep
+        assert orden_irreducible(g, cb)["arithmetic-geometry"] == 1
+        conj = {frozenset(pm.get_pattern(c.pattern_id).component_ids)
+                for c in cb.all_colimits
+                if c.skill_id == "arithmetic-geometry" and c.pattern_id}
+        assert frozenset({"algebraic-number-theory",
+                          "sheafed-space-complexes"}) in conj
 
     def test_functors_sobra_en_el_patron(self, sistema):
         """La cuarta pata seria la hacificacion y solo existe instanciando

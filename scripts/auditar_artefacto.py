@@ -96,9 +96,18 @@ for k, v in VERDAD.items():
     print("   %-24s %s" % (k, ("%.2f" % v) if isinstance(v, float) else v))
 
 # ── el documento ────────────────────────────────────────────────────────────
-s = io.open(R + "docs/arquitectura_nle.html", encoding="utf-8").read()
+#: Por defecto la FUENTE en disco. Pasar otra ruta —la copia que devuelve
+#: `Artifact read` de lo publicado— audita lo que ve el lector: el 2026-09-24
+#: la fuente decía 1312 tests y lo publicado 1300, y este script daba 57/57.
+DOC = sys.argv[1] if len(sys.argv) > 1 else R + "docs/arquitectura_nle.html"
+print("\nDOCUMENTO:", DOC)
+s = io.open(DOC, encoding="utf-8").read()
 svg = " ".join(re.sub(r"<[^>]+>", " ", m.group(0))
                for m in re.finditer(r"<svg[\s\S]*?</svg>", s))
+#: las descripciones accesibles de las figuras también son texto publicado, y
+#: al quitar etiquetas se perdían: ahí vivían «doscientos treinta» teoremas y
+#: una base «poset por construcción» que la prosa ya desmentía
+svg += " " + " ".join(re.findall(r'aria-label="([^"]*)"', s))
 prosa = re.sub(r"<svg[\s\S]*?</svg>", " ", s)
 prosa = re.sub(r"<[^>]+>", " ", prosa)
 import html as _html                                         # noqa: E402
@@ -110,18 +119,37 @@ def hay(*formas):
     return [f for f in formas if f in todo]
 
 print("\nCOMPROBACIONES")
+
+
+def _c(x, d=1):
+    """12.345 -> '12,3': el decimal como lo escribe el documento."""
+    return (("%." + str(d) + "f") % x).replace(".", ",")
+
+
+def _mil(n):
+    """1580 -> '1 580'."""
+    return "{:,}".format(int(n)).replace(",", " ")
+
+
+V = VERDAD
+# LAS CIFRAS ESTRUCTURALES SALEN DEL GRAFO, NO DE ESTA LISTA. Iban escritas a
+# mano —«353 nodos», «DEPENDENCY 688», «73,7 %»— y el 28-09-2026, con el grafo
+# ya en 351, el auditor seguia encontrandolas en el documento y daba 62 de 63:
+# la cifra coherente con su documento y rancia contra el grafo, que es justo
+# la familia que este script existe para cazar.
 PARES = [
-    ("353 nodos/objetos", ("353 nodos", "353 objetos")),
-    ("1 586 morfismos", ("1 586 morfismos", "1586 morfismos")),
-    ("DEPENDENCY 688", ("DEPENDENCY · 688", "688")),
-    ("TRANSLATION 538", ("TRANSLATION · 538", "538")),
-    ("ProofNet 23,9 %", ("23,9 %",)),
-    ("ProofNet nulo 1,45", ("1,45 %",)),
-    ("factor 16,5x", ("16,5×", "16,5x")),
-    ("DAG 73,7 %", ("73,7 %",)),
-    ("DAG nulo 31,3 %", ("31,3 %",)),
-    ("docstrings 19,2x", ("19,2×",)),
-    ("Herald 9,0x", ("9,0×",)),
+    ("nodos/objetos", ("%d nodos" % V["nodos"], "%d objetos" % V["nodos"])),
+    ("morfismos", ("%s morfismos" % _mil(V["morfismos"]), "%d morfismos" % V["morfismos"])),
+    ("DEPENDENCY", ("DEPENDENCY · %d" % V["DEPENDENCY"], "%d dependencias" % V["DEPENDENCY"])),
+    ("TRANSLATION", ("TRANSLATION · %d" % V["TRANSLATION"], "%d traducciones" % V["TRANSLATION"])),
+    ("ProofNet precision", ("%s %%" % _c(V["ProofNet precision"]),)),
+    ("ProofNet nulo", ("%s %%" % _c(V["ProofNet nulo prec"], 2),)),
+    ("ProofNet factor", ("%s×" % _c(V["ProofNet factor"]),)),
+    ("DAG tasa", ("%s %%" % _c(V["DAG tasa"]),)),
+    ("DAG nulo", ("%s %%" % _c(V["DAG nulo"]),)),
+    ("DAG factor", ("%s×" % _c(V["DAG factor"], 2),)),
+    ("docstrings factor", ("%s×" % _c(V["docstrings factor"]),)),
+    ("Herald factor", ("%s×" % _c(V["Herald factor"]),)),
     ("area 62,1 %", ("62,1 %",)),
     ("area nulo 33,3 %", ("33,3 %",)),
     ("skill area 38,9 %", ("38,9 %",)),
@@ -130,20 +158,26 @@ PARES = [
     ("ranker 0,621", ("0,621",)),
     ("imports 18 de 20", ("18 de 20", "18/20")),
     ("282 de 284", ("282 de 284", "282 de las 284")),
-    ("fibracion 0,1 %", ("0,1 %",)),
-    ("fibracion nulo 4,3 %", ("4,3 %",)),
-    ("688 morf de orden", ("688 morfismos de orden",)),
-    ("105 cruzan", ("105 de 688", "105 cruzan")),
+    ("fibracion", ("%s %%" % _c(V["fibracion tasa%"]),)),
+    ("fibracion nulo", ("%s %%" % _c(V["fibracion nulo%"]),)),
+    ("fibracion pares", ("%d de %d pares" % (V["fibracion levantados"], V["fibracion pares"]),
+                         "%d pares" % V["fibracion pares"])),
+    ("morf de orden", ("%d morfismos de orden" % V["morf de orden"],)),
+    ("cruzan", ("%d de %d" % (V["cruzan de area"], V["morf de orden"]),
+                "%d cruzan" % V["cruzan de area"])),
     ("estados 24 752", ("24 752",)),
     ("estados 25 206", ("25 206",)),
     ("16 paralelos", ("16 pares paralelos",)),
     # LOS RECUENTOS POR SORT, que la primera version no miraba y por eso
     # dejo pasar una figura entera contradiciendo al grafo Y a su aria.
-    ("CONCEPTO 189", ("CONCEPTO · 189", "189 conceptos", "189 nodos")),
-    ("MODULO 125", ("MODULO · 125", "125 modulos", "125 módulos")),
-    ("AREA 24", ("AREA · 24", "24 nodos con sort AREA")),
-    ("IDENTITY 353", ("IDENTITY · 353", "353 identidades")),
-    ("ANALOGY 7", ("ANALOGY · 7", "7 analogias", "7 analogías")),
+    ("CONCEPTO", ("CONCEPTO · %d" % V["CONCEPTO"], "%d conceptos" % V["CONCEPTO"],
+                  "%d nodos" % V["CONCEPTO"])),
+    ("MODULO", ("MODULO · %d" % V["MODULO"], "%d modulos" % V["MODULO"],
+                "%d módulos" % V["MODULO"])),
+    ("AREA", ("AREA · %d" % V["AREA"], "%d nodos con sort AREA" % V["AREA"])),
+    ("IDENTITY", ("IDENTITY · %d" % V["IDENTITY"], "%d identidades" % V["IDENTITY"])),
+    ("ANALOGY", ("ANALOGY · %d" % V["ANALOGY"], "%d analogias" % V["ANALOGY"],
+                 "%d analogías" % V["ANALOGY"])),
     ("552 entran 11 salen", ("552 aristas y solo emiten 11",
                              "552 aristas y sólo emiten 11", "552 entran")),
     ("147 aportan nombres", ("147 lo hacen",)),
@@ -220,6 +254,67 @@ PARES += [
     ("catalogo: corren", ("con Lean disponible corren %s" % _NUM.get(len(_d.activas), len(_d.activas)),)),
 ]
 
+# ── EL CORPUS LEAN, EL DAG Y EL GRAFO, contados en su fuente ────────────────
+#: Decía «387 teoremas en 22 archivos» con 405 en 23: el corpus creció
+#: (FlechasComoObjetos.lean, 2026-09-12) y la cifra estaba escrita a mano.
+import glob as _glob                                          # noqa: E402
+import networkx as _nx                                        # noqa: E402
+
+
+def _teoremas(ruta):
+    t = io.open(ruta, encoding="utf-8").read()
+    fuera, prof, i = [], 0, 0
+    while i < len(t):                      # comentarios de bloque anidados
+        if t.startswith("/-", i):
+            prof, i = prof + 1, i + 2
+        elif prof and t.startswith("-/", i):
+            prof, i = prof - 1, i + 2
+        else:
+            if not prof:
+                fuera.append(t[i])
+            i += 1
+    t = re.sub(r"--[^\n]*", "", "".join(fuera))
+    return len(re.findall(r"(?m)^\s*(?:@\[[^\]]*\]\s*)?"
+                          r"(?:private\s+|protected\s+|noncomputable\s+)*"
+                          r"(?:theorem|lemma)\s+\S", t))
+
+
+_lean = sorted(_glob.glob(R + "MetamathProver/**/*.lean", recursive=True))
+_cf = [f for f in _lean if "CategoryFoundations" in f]
+_nt = sum(_teoremas(f) for f in _lean)
+_ncf = sum(_teoremas(f) for f in _cf)
+#: Sólo se CUENTAN las aristas del .dot, sin orientarlas; aun así, que conste:
+#: `lake exe graph` las escribe `importado -> importador`, al revés de una
+#: dependencia `prerrequisito -> dependiente` leída como «A necesita a B».
+try:
+    _dag = io.open(R + "data/mathlib_imports.dot", encoding="utf-8").read().count("->")
+except OSError:
+    _dag = None
+_cur = sum(1 for x in g.skills if (x.metadata or {}).get("interpretado") is None)
+_G = _nx.DiGraph()
+_G.add_edges_from((m.source_id, m.target_id) for m in g.morphisms
+                  if m.morphism_type.name != "IDENTITY")
+_logica = len(_nx.descendants(_G, "fol-deduction"))
+_Gd = _nx.DiGraph()
+_Gd.add_edges_from((m.source_id, m.target_id) for m in g.morphisms
+                   if m.morphism_type.name == "DEPENDENCY")
+_aciclico = _nx.is_directed_acyclic_graph(_Gd)
+print("   corpus Lean: %d teoremas en %d ficheros (%d en %d de CategoryFoundations)"
+      % (_nt, len(_lean), _ncf, len(_cf)))
+print("   DAG de imports: %s aristas · curados: %d · la lógica alcanza %d · "
+      "dependencias acíclicas: %s" % (_dag, _cur, _logica, _aciclico))
+PARES += [
+    ("Lean: teoremas", ("%d teoremas" % _nt,)),
+    ("Lean: ficheros", ("en %d archivos" % len(_lean),)),
+    ("Lean: CategoryFoundations", ("%d ARCHIVOS · %d TEOREMAS" % (len(_cf), _ncf),)),
+    ("curados", ("(%d)" % _cur, "%d curados" % _cur)),
+    ("la lógica alcanza", ("%d de %d" % (_logica, VERDAD["nodos"]),)),
+]
+if _dag:
+    PARES.append(("DAG de imports", ("%s aristas" % "{:,}".format(_dag).replace(",", " "),)))
+if not _aciclico:
+    print("   OJO: el grafo tiene ciclos de dependencia y el documento dice que no")
+
 mal = []
 for et, formas in PARES:
     if not hay(*formas):
@@ -245,9 +340,32 @@ VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           "151 aristas", "109 confirmadas", "1 085 tests", "1089 tests",
           # la cifra de import Mathlib que no tenia procedencia: el documento
           # la CITA para desmentirla, asi que se veta la frase, no el numero
-          "entero tarda 742", "742 s — más que", "1284 tests", "64 suites"]
+          "entero tarda 742", "742 s — más que", "1284 tests", "64 suites",
+          # la revisión del 2026-09-24: cifras que convivían con la buena en
+          # OTRA figura del mismo documento, así que buscar la buena no las veía
+          "23 capacidades", "veintitrés capacidades", "387 teoremas",
+          "22 archivos", "14 ARCHIVOS", "210 TEOREMAS", "doscientos treinta",
+          "poset por construcción", "(173)", "173 curados", "158 · sort",
+          "159 conceptos", "134 ciclos, todos entre", "21 378", "75,4 %",
+          "13,2 % precisión", "21,0 del léxico", "catorce veces", "1,76×",
+          "+25,4", "7,00 conceptos", "278 de 320", "1300 tests", "66 suites",
+          "1373 tests", "68 suites",
+          # el grafo antes del 28-09-2026: dos nodos generados retirados y dos
+          # flechas corregidas, una de ellas la que daba el orden 3
+          "353 nodos", "353 objetos", "1 586", "1586 morfismos",
+          "DEPENDENCY · 688", "688 morfismos de orden", "105 de 688",
+          "MODULO · 125", "IDENTITY · 353", "353 identidades", "352 de 353",
+          "73,7 %", "31,3 %", "2,35×", "112 confirmadas", "10 de 6753",
+          "6753 pares", "462 relaciones", "95 de 447", "346 existen", "19,2×",
+          "orden 3 del sistema"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
+
+# el número de capacidades del decisor sólo puede ser uno
+_otras = sorted({int(x) for x in re.findall(r"\b(\d+) capacidades", todo)} - {len(_CAPS)})
+if _otras:
+    print("   OJO: el documento da otro número de capacidades:", _otras,
+          "— el catálogo tiene", len(_CAPS))
 
 # tests y suites, contados de verdad
 try:

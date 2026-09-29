@@ -51,6 +51,28 @@ def huella(graph) -> dict:
     }
 
 
+def mathlib_fijada() -> str:
+    """El commit de Mathlib que fija `lake-manifest.json`; "" si no se lee.
+
+    La otra mitad de «¿sobre que se midio?». Lo que dice Lean de un nombre
+    —existe, es una clase, tiene categoria— es de UNA version de Mathlib:
+    `IsBrownianReal` esta en una y no en otra.
+    """
+    import io
+    import json
+    import os
+    raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        m = json.load(io.open(os.path.join(raiz, "lake-manifest.json"),
+                              encoding="utf-8"))
+        for p in m.get("packages", []):
+            if p.get("name") == "mathlib":
+                return p.get("rev") or ""
+    except Exception:                                          # noqa: BLE001
+        pass
+    return ""
+
+
 def huella_viva() -> dict:
     """La huella del grafo que carga el sistema ahora mismo."""
     import logging

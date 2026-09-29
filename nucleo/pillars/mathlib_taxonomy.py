@@ -5,20 +5,56 @@ GENERADO por scripts/generar_nodos_mathlib.py — no editar a mano sin
 anotarlo: una regeneracion lo pisa. Se versiona como codigo, y no como
 JSON, para que se pueda leer y corregir en la revision.
 
-ESTOS NODOS NO ESTAN INTERPRETADOS. Los 173 de math_domains.py llevan un
+ESTOS NODOS NO ESTAN INTERPRETADOS. Los de math_domains.py llevan un
 veredicto categorico —«un objeto es un grupo, las flechas son
 homomorfismos»— decidido a mano. Estos solo dicen DONDE VIVE algo en
-Mathlib, con que vocabulario se habla de ello y de que depende segun el
-DAG de imports. Por eso llevan `interpretado=False`: para que nada
-afirme sobre ellos lo que nadie ha decidido.
+Mathlib y con que vocabulario se habla de ello. Por eso llevan
+`interpretado=False`: para que nada afirme sobre ellos lo que nadie ha
+decidido.
 
-Las dependencias SI son reales: salen de los imports de Mathlib, que son
-aciclicos y estan en el fuente. No son curacion humana y no pueden estar
-al reves.
+`dependencies` sale de los imports de Mathlib agregados por rama, y el
+cargador NO la usa: agregados, los imports forman ciclos (el mayor de 80
+ramas). Ver `load_mathlib_coverage` en math_domains.py.
 
 Umbral: 200 teoremas. Profundidad: 2.
 """
 from dataclasses import dataclass, field
+
+#: Las entradas con que se genero este fichero. Si el generador cambia
+#: alguna, o Mathlib cambia de version, tests/test_generador_mathlib.py
+#: falla hasta que se regenere.
+GENERACION = {
+    "umbral": 200, "nivel": 2, "max_kw": 24,
+    "mathlib": '401ee04251820d5c3604d9fb076a31c70690eb55',
+    "sustantivos": '0b1e2eb1da13',
+    "cobertura_que_basta": 50.0,
+    "conservadas": [
+        'Algebra.Category',
+        'Algebra.Lie',
+        'Algebra.MvPolynomial',
+        'Algebra.Polynomial',
+        'Analysis.BoxIntegral',
+        'Analysis.Complex',
+        'CategoryTheory.Adjunction',
+        'CategoryTheory.Limits',
+        'Data.Nat',
+        'Data.Real',
+        'Geometry.RingedSpace',
+        'LinearAlgebra.Basis',
+        'LinearAlgebra.Dimension',
+        'LinearAlgebra.Dual',
+        'LinearAlgebra.LinearIndependent',
+        'LinearAlgebra.TensorProduct',
+        'MeasureTheory.Integral',
+        'NumberTheory.LSeries',
+        'NumberTheory.ModularForms',
+        'Order.Filter',
+        'RingTheory.DedekindDomain',
+        'RingTheory.Localization',
+        'RingTheory.PowerSeries',
+        'SetTheory.ZFC',
+    ],
+}
 
 
 @dataclass
@@ -34,8 +70,9 @@ class NodoCobertura:
     teoremas: int
     dependencies: list = field(default_factory=list)
     keywords: list = field(default_factory=list)
-    #: Identificadores de Mathlib que este nodo aporta al prompt.
-    #: PENDIENTE de comprobar con `#check`, como manda la casa.
+    #: Los sustantivos mas citados de la rama, cualificados, leidos de la
+    #: declaracion (`data/sustantivos_mathlib.jsonl`). Que existen lo
+    #: comprueba Lean en la ficha (`python -m scripts.anclas --sondear`).
     nombres: list = field(default_factory=list)
 
 
@@ -48,7 +85,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.Order', teoremas=5140,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-directsum', 'mathlib-algebra-star', 'mathlib-data-enat', 'mathlib-data-ennreal', 'mathlib-data-fin'],
         keywords=['smul', 'comp', 'perm', 'left', 'round', 'right', 'kstar', 'induced', 'monovary', 'antivary', 'cast', 'left₀', 'right₀', 'self', 'card', 'strict', 'mono', 'zero', 'algebra', 'cancel', 'nonneg', 'forall', 'rearrangement', 'ordered'],
-        nombres=['Order', 'LinearOrderedAddCommMonoidWithTop', 'LinearOrderedAddCommGroupWithTop', 'IsOrderedVAdd', 'IsOrderedSMul'],
+        nombres=['IsStrictOrderedRing', 'CauSeq', 'MulLeftMono', 'IsOrderedAddMonoid', 'AddLeftMono'],
     ),
     NodoCobertura(
         id='mathlib-analysis-specialfunctions',
@@ -58,7 +95,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.SpecialFunctions', teoremas=3906,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-algebra-polynomial', 'mathlib-analysis-asymptotics', 'mathlib-analysis-complex', 'mathlib-analysis-convex'],
         keywords=['arsinh', 'entropy', 'deriv', 'zero', 'cexp', 'strict', 'arcosh', 'artanh', 'tendsto', 'sequences', 'fderiv', 'qary', 'comp', 'analytic', 'nhds', 'smul', 'rexp', 'const', 'little', 'continuous', 'differentiable', 'comap', 'cosh', 'sinh'],
-        nombres=['SpecialFunctions', 'IsExpCmpFilter'],
+        nombres=['Real.Angle', 'Real.Gamma', 'Complex.IsExpCmpFilter', 'Complex.GammaIntegral', 'Real.GammaSeq'],
     ),
     NodoCobertura(
         id='mathlib-data-set',
@@ -68,7 +105,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Set', teoremas=2852,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-enat', 'mathlib-data-finset', 'mathlib-data-list', 'mathlib-data-nat'],
         keywords=['ncard', 'encard', 'subset', 'inter', 'union', 'empty', 'diff', 'nonempty', 'left', 'right', 'univ', 'exists', 'ssubset', 'card', 'accumulate', 'singleton', 'insert', 'comm', 'image', 'zero', 'powerset', 'preimage', 'finite', 'subtype'],
-        nombres=['Set'],
+        nombres=['Set', 'Set.Nonempty', 'Set.Nontrivial', 'Set.Subsingleton', 'Set.MapsTo'],
     ),
     NodoCobertura(
         id='mathlib-categorytheory-limits',
@@ -78,7 +115,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.Limits', teoremas=2834,
         dependencies=['mathlib-algebra-category', 'mathlib-categorytheory-adjunction', 'mathlib-categorytheory-monoidal', 'mathlib-categorytheory-morphismproperty', 'mathlib-categorytheory-objectproperty', 'mathlib-data-fin'],
         keywords=['comp', 'cone', 'colimit', 'cocone', 'limit', 'creates', 'initial', 'arrow', 'final', 'shape', 'limits', 'colimits', 'equivalence', 'forget', 'exact', 'structured', 'left', 'extend', 'costructured', 'functor', 'faithful', 'right', 'preserves', 'equiv'],
-        nombres=['Limits', 'Cone', 'Cocone', 'ConeMorphism', 'CoconeMorphism'],
+        nombres=['CategoryTheory.Limits.IsColimit', 'CategoryTheory.Limits.IsZero', 'CategoryTheory.Limits.IsLimit', 'CategoryTheory.IsPullback', 'CategoryTheory.Limits.HasColimit'],
     ),
     NodoCobertura(
         id='mathlib-algebra-polynomial',
@@ -88,7 +125,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.Polynomial', teoremas=2380,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-charp', 'mathlib-algebra-monoidalgebra', 'mathlib-algebra-mvpolynomial', 'mathlib-algebra-order', 'mathlib-data-enat'],
         keywords=['aeval', 'eval', 'finsupp', 'coeff', 'zero', 'monomial', 'prod', 'degree', 'equiv', 'support', 'comp', 'apply', 'multiset', 'smul', 'algebra', 'ring', 'swap', 'cast', 'polynomial', 'tower', 'erase', 'eval₂', 'update', 'coeffs'],
-        nombres=['Polynomial', 'CAlgHom'],
+        nombres=['Polynomial', 'Polynomial.Splits', 'Polynomial.Monic', 'Polynomial.IsRoot', 'Polynomial.C'],
     ),
     NodoCobertura(
         id='mathlib-data-finset',
@@ -98,7 +135,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Finset', teoremas=2292,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-fin', 'mathlib-data-finsupp', 'mathlib-data-int', 'mathlib-data-list'],
         keywords=['card', 'erase', 'finset', 'filter', 'union', 'subset', 'univ', 'sdiff', 'inter', 'insert', 'compl', 'disjoint', 'empty', 'ssubset', 'exists', 'list', 'nonempty', 'singleton', 'induction', 'disj', 'equiv', 'image', 'strong', 'left'],
-        nombres=['Finset'],
+        nombres=['Finset', 'Finset.Nonempty', 'Finset.Nontrivial', 'Set.Sized', 'Finset.Pi.cons'],
     ),
     NodoCobertura(
         id='mathlib-order-filter',
@@ -108,7 +145,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.Filter', teoremas=2192,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-analysis-asymptotics', 'mathlib-data-finset', 'mathlib-data-int', 'mathlib-data-nat'],
         keywords=['eventually', 'inter', 'principal', 'countable', 'frequently', 'cofinite', 'exists', 'cardinal', 'forall', 'generate', 'union', 'separating', 'filter', 'sets', 'compl', 'cocardinal', 'distrib', 'left', 'right', 'countably', 'generated', 'mono', 'congr', 'nonempty'],
-        nombres=['Filter', 'CardinalInterFilter', 'CountableInterFilter', 'HasCountableSeparatingOn', 'IsCountablyGenerated'],
+        nombres=['Filter.Tendsto', 'Filter', 'Filter.Subsingleton', 'Filter.NeBot', 'Filter.HasBasis'],
     ),
     NodoCobertura(
         id='mathlib-data-nat',
@@ -118,7 +155,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Nat', teoremas=1916,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-charp', 'mathlib-algebra-order', 'mathlib-algebra-polynomial', 'mathlib-data-enat', 'mathlib-data-fin'],
         keywords=['zero', 'list', 'prime', 'succ', 'factors', 'find', 'left', 'count', 'clog', 'right', 'dist', 'greatest', 'self', 'binary', 'indices', 'bodd', 'div2', 'induction', 'shift', "succ'", 'mono', 'hyperoperation', 'test', 'strong'],
-        nombres=['Nat', 'AtLeastTwo'],
+        nombres=['Nat.Prime', 'AddMonoidWithOne', 'PartENat', 'Nat.AtLeastTwo', 'AddCommMonoidWithOne'],
     ),
     NodoCobertura(
         id='mathlib-order-interval',
@@ -128,7 +165,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.Interval', teoremas=1916,
         dependencies=['mathlib-algebra-order', 'mathlib-data-finset', 'mathlib-data-int', 'mathlib-data-nat', 'mathlib-data-set', 'mathlib-order-booleanalgebra'],
         keywords=['subset', 'dual', 'self', 'card', 'right', 'left', 'filter', 'finite', 'order', 'pure', 'prod', 'subtype', 'nonempty', 'zero', 'locally', 'insert', 'empty', 'union', 'diff', 'sect', 'finset', 'disjoint', 'cons', 'embedding'],
-        nombres=['Interval', 'NonemptyInterval', 'Icc', 'Ico', 'Ioc'],
+        nombres=['Set.Icc', 'Set.OrdConnected', 'LocallyFiniteOrder', 'Set.Ioc', 'Set.Iic'],
     ),
     NodoCobertura(
         id='mathlib-measuretheory-integral',
@@ -138,7 +175,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.MeasureTheory.Integral', teoremas=1871,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-analysis-boxintegral', 'mathlib-analysis-specialfunctions', 'mathlib-measuretheory-group', 'mathlib-order-filter'],
         keywords=['integrable', 'integral', 'average', 'circle', 'measure', 'laverage', 'norm', 'zero', 'simple', 'func', 'filter', 'congr', 'smul', 'continuous', 'const', 'exists', 'tendsto', 'measurable', 'lintegral', 'union', 'mono', 'deriv', 'within', 'transform'],
-        nombres=['Integral', 'CircleIntegrable', 'FinMeasAdditive', 'DominatedFinMeasAdditive', 'StronglyMeasurableAtFilter'],
+        nombres=['MeasureTheory.IntegrableOn', 'IntervalIntegrable', 'MeasureTheory.DominatedFinMeasAdditive', 'StronglyMeasurableAtFilter', 'MeasureTheory.AECover'],
     ),
     NodoCobertura(
         id='mathlib-data-list',
@@ -148,7 +185,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.List', teoremas=1835,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-fin', 'mathlib-data-multiset', 'mathlib-data-nat', 'mathlib-data-set'],
         keywords=['cons', 'chain', 'last', 'next', 'length', 'head', 'reverse', 'insert', 'append', 'prev', 'elem', 'lookup', 'singleton', 'filter', 'foldl', 'erase', 'drop', 'union', 'exists', 'injective', 'forall', 'replicate', 'keys', 'right'],
-        nombres=['List', 'AList', 'Disjoint', 'Cycle', 'Mem'],
+        nombres=['AList.Disjoint', 'Cycle.Nontrivial', 'Cycle.Subsingleton', 'AList', 'List.Forall'],
     ),
     NodoCobertura(
         id='mathlib-analysis-convex',
@@ -158,7 +195,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.Convex', teoremas=1708,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-charp', 'mathlib-algebra-order', 'mathlib-analysis-locallyconvex', 'mathlib-analysis-rclike', 'mathlib-analysis-specialfunctions'],
         keywords=['convex', 'wbtw', 'affine', 'sbtw', 'hull', 'left', 'right', 'center', 'mass', 'segment', 'const', 'smul', 'image', 'vadd', 'trans', 'exists', 'zero', 'vsub', 'interior', 'lipschitz', 'span', 'univ', 'preimage', 'card'],
-        nombres=['Convex', 'AmpleSet', 'Wbtw', 'Sbtw', 'ConvexBody'],
+        nombres=['Convex', 'ConvexOn', 'ConcaveOn', 'Wbtw', 'Sbtw'],
     ),
     NodoCobertura(
         id='mathlib-topology-order',
@@ -168,7 +205,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.Order', teoremas=1486,
         dependencies=['mathlib-data-ereal', 'mathlib-data-set', 'mathlib-order-filter', 'mathlib-order-hom', 'mathlib-order-interval', 'mathlib-order-succpred'],
         keywords=['nhds', 'exists', 'continuous', 'open', 'induced', 'generate', 'from', 'image', 'tendsto', 'subset', 'discrete', 'topology', 'coinduced', 'basis', 'forall', 'closure', 'order', 'countable', 'closed', 'within', 'frontier', "nhds'", 'compact', 'interior'],
-        nombres=['Order', 'IndiscreteTopology', 'NontrivialTopology', 'DiscreteTopology', 'OrderTopology'],
+        nombres=['DiscreteTopology', 'OrderTopology', 'Topology.IsUpperSet', 'Topology.IsLowerSet', 'OrderClosedTopology'],
     ),
     NodoCobertura(
         id='mathlib-analysis-complex',
@@ -178,7 +215,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.Complex', teoremas=1366,
         dependencies=['mathlib-algebra-charp', 'mathlib-algebra-order', 'mathlib-algebra-polynomial', 'mathlib-analysis-asymptotics', 'mathlib-analysis-convex', 'mathlib-analysis-locallyconvex'],
         keywords=['real', 'norm', 'conj', 'complex', 'differentiable', 'integral', 'plane', 'slit', 'circle', 'smul', 'zero', 'angle', 'countable', 'continuous', 'within', 'apply', 'convex', 'stolz', 'tsum', 'equiv', 'char', 'nhds', 'linear', 'covering'],
-        nombres=['Complex', 'Circle'],
+        nombres=['Circle', 'UpperHalfPlane.IsZeroAtImInfty', 'UpperHalfPlane.IsBoundedAtImInfty', 'UpperHalfPlane', 'Complex.IsConservativeOn'],
     ),
     NodoCobertura(
         id='mathlib-categorytheory-monoidal',
@@ -188,7 +225,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.Monoidal', teoremas=1316,
         dependencies=['mathlib-algebra-category', 'mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-objectproperty'],
         keywords=['tensor', 'whisker', 'left', 'right', 'comon', 'comp', 'comm', 'unitor', 'forget', 'bimod', 'associator', "hom'", 'pentagon', 'assoc', 'counit', 'naturality', 'braided', 'equiv', 'unit', 'comul', 'trivial', 'symm', 'forget₂grp', 'forget₂comm'],
-        nombres=['Monoidal', 'Bimod', 'Hom', 'BimonObj', 'IsBimonHom'],
+        nombres=['CategoryTheory.MonoidalCategory', 'CategoryTheory.MonObj', 'CategoryTheory.GrpObj', 'CategoryTheory.BraidedCategory', 'CategoryTheory.Closed'],
     ),
     NodoCobertura(
         id='mathlib-geometry-euclidean',
@@ -198,7 +235,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Geometry.Euclidean', teoremas=1281,
         dependencies=['mathlib-analysis-convex', 'mathlib-analysis-specialfunctions', 'mathlib-topology-instances'],
         keywords=['excenter', 'point', 'dist', 'orthogonal', 'projection', 'circumcenter', 'weights', 'affine', 'span', 'touchpoint', 'vsub', 'altitude', 'exists', 'reflection', 'singleton', 'monge', 'incenter', 'reindex', 'with', 'side', 'perp', 'bisector', 'restrict', 'orthocenter'],
-        nombres=['Euclidean', 'ExcenterExists', 'OrthocentricSystem'],
+        nombres=['EuclideanGeometry.Sphere', 'EuclideanGeometry.Cospherical', 'Affine.Simplex.PointsWithCircumcenterIndex', 'EuclideanGeometry.Concyclic', 'EuclideanGeometry.Sphere.IsExtTangent'],
     ),
     NodoCobertura(
         id='mathlib-algebra-lie',
@@ -208,7 +245,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.Lie', teoremas=1228,
         dependencies=['mathlib-algebra-directsum', 'mathlib-algebra-order', 'mathlib-algebra-polynomial', 'mathlib-data-finset', 'mathlib-data-int', 'mathlib-data-matrix'],
         keywords=['apply', 'equiv', 'symm', 'module', 'linear', 'ideal', 'self', 'single', 'triv', 'comp', 'range', 'incl', 'comap', 'bracket', 'subalgebra', 'zero', 'abelian', 'injective', 'lift', 'smul', 'trans', 'engel', 'cocycle', 'trivial'],
-        nombres=['Lie', 'IsTrivial', 'IsLieAbelian', 'TrivialLieModule', 'LieRing'],
+        nombres=['LieModule.IsNilpotent', 'LieModule.IsRegular', 'LieModule.Weight.IsZero', 'LieSubmodule', 'LieIdeal'],
     ),
     NodoCobertura(
         id='mathlib-combinatorics-matroid',
@@ -218,7 +255,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Combinatorics.Matroid', teoremas=1180,
         dependencies=['mathlib-data-enat', 'mathlib-data-set', 'mathlib-order-interval', 'mathlib-order-upperlower'],
         keywords=['closure', 'subset', 'basis', 'indep', 'insert', 'ground', 'inter', 'base', 'circuit', 'diff', 'union', 'exists', 'spanning', 'finite', 'forall', 'fund', 'cocircuit', 'rank', 'ssubset', 'singleton', 'superset', 'compl', 'nonempty', 'infinite'],
-        nombres=['Matroid', 'ExchangeProperty', 'ExistsMaximalSubsetProperty', 'Finite', 'Nonempty'],
+        nombres=['Matroid.Nonempty', 'Matroid.Finite', 'Matroid', 'Matroid.IsBasis', 'Matroid.RankFinite'],
     ),
     NodoCobertura(
         id='mathlib-algebra-bigoperators',
@@ -228,7 +265,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.BigOperators', teoremas=1100,
         dependencies=['mathlib-algebra-charp', 'mathlib-algebra-order', 'mathlib-data-finset', 'mathlib-data-finsupp', 'mathlib-data-int', 'mathlib-data-list'],
         keywords=['prod', 'finprod', 'expect', 'cast', 'succ', 'zero', 'univ', 'support', 'finset', 'multiset', 'range', 'finsum', 'equiv', 'list', 'balance', 'distrib', 'single', 'union', 'partial', 'subset', 'cond', 'apply', 'exists', 'comm'],
-        nombres=['BigOperators'],
+        nombres=['Finset.expect', 'Pi.monoidHomMulEquiv'],
     ),
     NodoCobertura(
         id='mathlib-algebraicgeometry-ellipticcurve',
@@ -238,7 +275,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.AlgebraicGeometry.EllipticCurve', teoremas=1030,
         dependencies=['mathlib-algebra-charp', 'mathlib-algebra-mvpolynomial', 'mathlib-algebra-polynomial', 'mathlib-data-fin', 'mathlib-ringtheory-polynomial'],
         keywords=['char', 'zero', 'three', 'change', 'polynomial', 'variable', 'nonsingular', 'short', 'equiv', 'base', 'point', 'eval', 'exists', 'equation', 'some', 'slope', 'basis', 'subtype', 'torsion', 'smul', 'xyideal', 'symm', 'integral', 'relation'],
-        nombres=['EllipticCurve', 'IsCharNeTwoNF', 'IsShortNF', 'IsCharThreeJNeZeroNF', 'IsCharTwoJNeZeroNF'],
+        nombres=['WeierstrassCurve.IsIntegral', 'WeierstrassCurve.Projective', 'WeierstrassCurve.VariableChange', 'WeierstrassCurve.IsMinimal', 'WeierstrassCurve.Jacobian.PointClass'],
     ),
     NodoCobertura(
         id='mathlib-algebra-category',
@@ -248,7 +285,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.Category', teoremas=999,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-directsum', 'mathlib-algebra-mvpolynomial', 'mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-monoidal'],
         keywords=['equiv', 'apply', 'comp', 'tensor', 'bialg', 'comm', 'forget₂', 'coalg', 'ulift', 'quot', 'limit', 'cone', 'binary', 'fgmodule', 'functor', 'desc', 'forget', 'unop', 'comon', 'left', 'right', 'colimit', 'product', 'module'],
-        nombres=['Category', 'BoolRing', 'Hom', 'CommBialgCat', 'GrpWithZero'],
+        nombres=['ModuleCat', 'CommRingCat', 'AddCommGrpCat', 'SemimoduleCat', 'MonCat'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-polynomial',
@@ -258,7 +295,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.Polynomial', teoremas=884,
         dependencies=['mathlib-algebra-charp', 'mathlib-algebra-monoidalgebra', 'mathlib-algebra-mvpolynomial', 'mathlib-algebra-polynomial', 'mathlib-analysis-complex', 'mathlib-analysis-specialfunctions'],
         keywords=['content', 'zero', 'eval', 'degree', 'ideal', 'derivative', 'poly', 'coeff', 'linear', 'iterate', 'hilbert', 'equiv', 'dickson', 'prim', 'part', 'primitive', 'aeval', 'norm', 'span', 'gauss', 'restriction', 'leading', 'fraction', 'unit'],
-        nombres=['Polynomial', 'IsPrimitive'],
+        nombres=['Polynomial.IsPrimitive', 'Polynomial.IsEisensteinAt', 'Polynomial.IsWeaklyEisensteinAt', 'Polynomial.IsSeparableContraction', 'Polynomial.HasSeparableContraction'],
     ),
     NodoCobertura(
         id='mathlib-data-multiset',
@@ -268,7 +305,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Multiset', teoremas=867,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-dfinsupp', 'mathlib-data-list', 'mathlib-data-nat', 'mathlib-data-set'],
         keywords=['filter', 'count', 'cons', 'erase', 'bind', 'card', 'dedup', 'zero', 'singleton', 'right', 'subset', 'left', 'ndinsert', 'ndunion', 'ndinter', 'product', 'join', 'nodup', 'antidiagonal', 'list', 'sigma', 'self', 'attach', 'induction'],
-        nombres=['Multiset', 'Mem', 'Subset', 'Pairwise', 'Nodup'],
+        nombres=['Multiset.Pairwise', 'Multiset.Nodup', 'Multiset.ToType', 'Multiset.Sections', 'Multiset.IsDershowitzMannaLT'],
     ),
     NodoCobertura(
         id='mathlib-analysis-asymptotics',
@@ -278,7 +315,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.Asymptotics', teoremas=761,
         dependencies=['mathlib-algebra-polynomial', 'mathlib-analysis-convex', 'mathlib-analysis-locallyconvex', 'mathlib-analysis-specialfunctions', 'mathlib-topology-instances', 'mathlib-topology-openpartialhomeomorph'],
         keywords=['little', 'growth', 'const', 'left', 'owith', 'right', 'tendsto', 'prod', 'trans', 'congr', 'eventually', 'norm', 'zero', 'comp', 'smul', 'equivalent', 'exists', 'nhds', 'self', 'symm', 'nonneg', 'principal', 'theta', 'completion'],
-        nombres=['Asymptotics', 'IsTheta', 'IsEquivalent'],
+        nombres=['Asymptotics.SuperpolynomialDecay', 'Asymptotics.IsEquivalent', 'Asymptotics.IsBigOTVS', 'Asymptotics.IsThetaTVS', 'Asymptotics.IsLittleOTVS'],
     ),
     NodoCobertura(
         id='mathlib-algebra-mvpolynomial',
@@ -288,7 +325,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.MvPolynomial', teoremas=755,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-monoidalgebra', 'mathlib-algebra-order', 'mathlib-algebra-polynomial', 'mathlib-data-fin', 'mathlib-data-finsupp'],
         keywords=['monomial', 'equiv', 'degree', 'coeff', 'support', 'total', 'degrees', 'coeffs', 'zero', 'left', 'option', 'succ', 'polynomial', 'rename', 'symm', 'iter', 'comp', 'comap', 'single', 'derivation', 'empty', 'eval', 'apply', 'injective'],
-        nombres=['MvPolynomial', 'ACounit'],
+        nombres=['MvPolynomial', 'MvPolynomial.C', 'MvPolynomial.X', 'MvPolynomial.ACounit', 'Polynomial.toMvPolynomial'],
     ),
     NodoCobertura(
         id='mathlib-algebra-star',
@@ -298,7 +335,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.Star', teoremas=741,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-charp', 'mathlib-algebra-order', 'mathlib-data-int', 'mathlib-data-rat', 'mathlib-data-real'],
         keywords=['star', 'unital', 'apply', 'conjneg', 'intrinsic', 'subalgebra', 'adjoin', 'self', 'adjoint', 'center', 'comp', 'comm', 'symm', 'prod', 'centralizer', 'ring', 'part', 'subtype', 'range', 'inclusion', 'equiv', 'zero', 'smul', 'copy'],
-        nombres=['Star', 'StarMemClass', 'InvolutiveStar', 'TrivialStar', 'StarMul'],
+        nombres=['IsSelfAdjoint', 'StarRing', 'NonUnitalStarSubalgebra', 'StarSubalgebra', 'StarAddMonoid'],
     ),
     NodoCobertura(
         id='mathlib-grouptheory-perm',
@@ -308,7 +345,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.GroupTheory.Perm', teoremas=681,
         dependencies=['mathlib-algebra-order', 'mathlib-data-finset', 'mathlib-data-int', 'mathlib-data-list', 'mathlib-data-set', 'mathlib-grouptheory-groupaction'],
         keywords=['perm', 'support', 'cycle', 'sign', 'apply', 'swap', 'range', 'form', 'disjoint', 'card', 'prod', 'stabilizer', 'symm', 'closure', 'subtype', 'self', 'conj', 'zpow', 'trans', 'centralizer', 'type', 'zero', 'decompose', 'rotate'],
-        nombres=['Perm', 'Basis', 'Disjoint', 'IsSwap'],
+        nombres=['Equiv.Perm.Disjoint', 'Equiv.Perm.Basis', 'Equiv.Perm.IsCycle', 'Equiv.Perm.SameCycle', 'Equiv.Perm.IsSwap'],
     ),
     NodoCobertura(
         id='mathlib-data-matrix',
@@ -318,7 +355,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Matrix', teoremas=665,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-fin', 'mathlib-data-finset', 'mathlib-data-int', 'mathlib-data-nat'],
         keywords=['block', 'from', 'matrix', 'single', 'diagonal', 'linear', 'diag', 'transpose', 'blocks', 'apply', 'rows', 'cols', "diagonal'", 'zero', 'scalar', 'equiv', 'comp', 'monoid', 'symm', 'entry', "diag'", 'smul', 'left', 'right'],
-        nombres=['Matrix', 'IsTwoBlockDiagonal', 'IsSimplyLaced'],
+        nombres=['Matrix.Forall', 'DMatrix', 'Matrix.Exists', 'IsStablyFiniteRing', 'Matrix.IsTwoBlockDiagonal'],
     ),
     NodoCobertura(
         id='mathlib-data-fin',
@@ -328,7 +365,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Fin', teoremas=660,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-data-finset', 'mathlib-data-int', 'mathlib-data-nat', 'mathlib-logic-equiv', 'mathlib-logic-function'],
         keywords=['succ', 'cast', 'pred', 'above', 'zero', 'cons', 'last', 'even', 'injective', 'range', 'empty', 'self', 'apply', 'exists', 'order', 'append', 'left', 'right', 'congr', 'symm', 'head', 'alt0', 'alt1', 'equiv'],
-        nombres=['Fin', 'IsLT'],
+        nombres=['FinVec.Forall', 'Fin2', 'FinVec.Exists', 'Fin2.IsLT', 'Flag.rangeFin'],
     ),
     NodoCobertura(
         id='mathlib-logic-equiv',
@@ -338,7 +375,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Logic.Equiv', teoremas=659,
         dependencies=['mathlib-data-fin', 'mathlib-data-finset', 'mathlib-data-int', 'mathlib-data-multiset', 'mathlib-data-nat', 'mathlib-data-set'],
         keywords=['equiv', 'congr', 'apply', 'symm', 'subtype', 'sigma', 'swap', 'refl', 'right', 'trans', 'left', 'comp', 'arrow', 'unique', 'punit', 'self', 'extend', "congr'", 'perm', 'exists', 'embedding', 'bijective', 'injective', 'conj'],
-        nombres=['Equiv', 'Perm'],
+        nombres=['Equiv', 'Equiv.Perm', 'PartialEquiv', 'PartialEquiv.IsImage', 'Equiv.embeddingFinSucc'],
     ),
     NodoCobertura(
         id='mathlib-data-ennreal',
@@ -348,7 +385,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.ENNReal', teoremas=649,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-finset', 'mathlib-data-nnreal', 'mathlib-order-interval'],
         keywords=['nnreal', 'real', 'zero', 'exists', 'cast', 'zpow', 'cancel', 'right', 'smul', 'ennreal', 'forall', 'left', 'prod', 'order', 'union', 'self', 'half', 'finset', 'distrib', 'holder', "inv'", 'comm', "div'", 'apply'],
-        nombres=['ENNReal', 'HolderTriple', 'HolderConjugate'],
+        nombres=['ENNReal', 'ENNReal.HolderConjugate', 'ENNReal.HolderTriple'],
     ),
     NodoCobertura(
         id='mathlib-data-finsupp',
@@ -358,7 +395,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Finsupp', teoremas=617,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-dfinsupp', 'mathlib-data-finset', 'mathlib-data-list', 'mathlib-data-multiset'],
         keywords=['domain', 'finsupp', 'support', 'equiv', 'zero', 'apply', 'range', 'prod', 'multiset', 'filter', 'locus', 'single', 'subtype', 'symm', 'comap', 'finset', 'graph', 'curry', 'cons', 'lookup', 'left', 'card', 'injective', 'subset'],
-        nombres=['Finsupp', 'Lex', 'MonomialOrder'],
+        nombres=['Finsupp', 'DegLex', 'Finsupp.Lex', 'MonomialOrder', 'Finsupp.NonTorsionWeight'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-rootsystem',
@@ -368,7 +405,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.LinearAlgebra.RootSystem', teoremas=590,
         dependencies=['mathlib-algebra-lie', 'mathlib-linearalgebra-dimension', 'mathlib-linearalgebra-span', 'mathlib-order-interval'],
         keywords=['root', 'reflection', 'coroot', 'chain', 'pairing', 'coeff', 'apply', 'span', 'perm', 'weight', 'equiv', 'coweight', 'zero', 'range', 'coreflection', 'cartan', 'matrix', 'smul', 'comp', 'support', 'flip', 'linear', 'self', 'base'],
-        nombres=['RootSystem', 'Base', 'IsPos', 'IsBalanced', 'RootPairing'],
+        nombres=['RootPairing.Equiv', 'RootPairing.IsReduced', 'RootPairing', 'RootPairing.IsIrreducible', 'RootPairing.IsOrthogonal'],
     ),
     NodoCobertura(
         id='mathlib-grouptheory-groupaction',
@@ -378,7 +415,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.GroupTheory.GroupAction', teoremas=566,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-fin', 'mathlib-data-nat', 'mathlib-data-set', 'mathlib-grouptheory-specificgroups'],
         keywords=['smul', 'orbit', 'stabilizer', 'fixed', 'subgroup', 'conj', 'block', 'pretransitive', 'action', 'multiply', 'fixing', 'equiv', 'apply', 'preprimitive', 'comp', 'points', 'card', 'submonoid', 'subset', 'disjoint', 'zero', 'quotient', 'embedding', 'univ'],
-        nombres=['GroupAction', 'IsFixedBlock', 'IsInvariantBlock', 'IsTrivialBlock', 'IsBlock'],
+        nombres=['ConjAct', 'MulAction.IsBlock', 'SubMulAction', 'SMulMemClass', 'MulAction.IsPreprimitive'],
     ),
     NodoCobertura(
         id='mathlib-order-hom',
@@ -388,7 +425,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.Hom', teoremas=555,
         dependencies=['mathlib-data-finset', 'mathlib-data-set', 'mathlib-data-sum', 'mathlib-logic-equiv', 'mathlib-logic-function', 'mathlib-order-interval'],
         keywords=['comp', 'apply', 'dual', 'symm', 'order', 'copy', 'cancel', 'right', 'lattice', 'class', 'left', 'subtype', 'prod', 'embedding', 'assoc', 'mono', 'trans', 'bounded', 'ulift', 'refl', 'strict', 'equiv', 'preimage', 'monotone'],
-        nombres=['Hom', 'OrderHom', 'OrderEmbedding', 'OrderIso', 'OrderHomClass'],
+        nombres=['OrderIso.Set.univ', 'OrderHom.Subtype.val', 'LatticeHom', 'BoundedLatticeHom', 'InfHom'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-powerseries',
@@ -398,7 +435,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.PowerSeries', teoremas=554,
         dependencies=['mathlib-algebra-charp', 'mathlib-algebra-mvpolynomial', 'mathlib-algebra-polynomial', 'mathlib-analysis-rclike', 'mathlib-data-enat', 'mathlib-data-finsupp'],
         keywords=['coeff', 'order', 'zero', 'constant', 'derivative', 'unit', 'expand', 'series', 'monomial', 'rescale', 'ideal', 'xpow', 'eval₂', 'span', 'apply', 'smul', 'injective', 'eval', 'aeval', 'divided', 'prod', 'continuous', 'power', 'comp'],
-        nombres=['PowerSeries', 'HasEval', 'IsRestricted'],
+        nombres=['PowerSeries', 'PowerSeries.HasSubst', 'PowerSeries.HasEval', 'PowerSeries.IsRestricted', 'PowerSeries.X'],
     ),
     NodoCobertura(
         id='mathlib-topology-instances',
@@ -408,7 +445,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.Instances', teoremas=554,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-analysis-complex', 'mathlib-analysis-real', 'mathlib-data-enat', 'mathlib-data-ennreal'],
         keywords=['continuous', 'matrix', 'nhds', 'tendsto', 'cantor', 'zero', 'real', 'equiv', 'cast', 'dist', 'lift', 'embedding', 'closed', 'block', 'circle', 'const', 'uniform', 'order', 'eventually', 'apply', 'nnreal', 'liminf', 'ball', 'transpose'],
-        nombres=['Instances', 'AddCircle', 'UnitAddCircle'],
+        nombres=['AddCircle', 'UnitAddCircle', 'AddCircle.EndpointIdent', 'AddEquiv.toRealLinearEquiv'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-localization',
@@ -418,7 +455,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.Localization', teoremas=551,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-dimension', 'mathlib-ringtheory-spectrum'],
         keywords=['equiv', 'localization', 'ring', 'algebra', 'lift', 'zero', 'integer', 'field', 'integral', 'injective', 'fraction', 'exists', 'apply', 'submonoid', 'surjective', 'tensor', 'smul', 'normalization', 'comp', 'divisors', 'multiple', 'span', 'range', 'symm'],
-        nombres=['Localization', "IsLocalization'", 'IsLocalization', 'IsFractionRing', 'FractionRing'],
+        nombres=['IsLocalization', 'IsFractionRing', 'IsLocalization.Away', 'FractionRing', 'Localization.AtPrime'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-tensorproduct',
@@ -426,9 +463,9 @@ NODOS_MATHLIB = [
         description='Universal property of the tensor product Given any bilinear map f : M →ₛₗ[σ₁₂] N →ₛₗ[σ₁₂] P₂ , there is a unique semilinear map TensorProduct.lift f : TensorProduct R M N →ₛₗ[σ₁₂] P₂ whose composition with the canonical bilinear map TensorProduct.mk is the given bilinear map f . ',
         pillar='SET', level=2, category='algebra',
         modulo='Mathlib.LinearAlgebra.TensorProduct', teoremas=546,
-        dependencies=['mathlib-algebra-directsum', 'mathlib-data-int', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-finsupp', 'mathlib-ringtheory-gradedalgebra', 'mathlib-ringtheory-tensorproduct'],
+        dependencies=['mathlib-algebra-directsum', 'mathlib-data-int', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-finsupp', 'mathlib-ringtheory-tensorproduct'],
         keywords=['tensor', 'tmul', 'right', 'equiv', 'apply', 'comm', 'symm', 'comp', 'smul', 'left', 'quot', 'basis', 'inverse', 'trans', 'assoc', 'congr', 'finsupp', 'quotient', 'lift', 'exists', 'direct', 'limit', 'range', 'zero'],
-        nombres=['TensorProduct', 'CompatibleSMul'],
+        nombres=['TensorProduct', 'TensorProduct.CompatibleSMul', 'TensorProduct.VanishesTrivially', 'TensorProduct.equivFinsuppOfBasisLeft', 'TensorProduct.equivFinsuppOfBasisRight'],
     ),
     NodoCobertura(
         id='mathlib-topology-continuousmap',
@@ -438,7 +475,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.ContinuousMap', teoremas=541,
         dependencies=['mathlib-algebra-order', 'mathlib-algebra-star', 'mathlib-analysis-complex', 'mathlib-analysis-rclike', 'mathlib-analysis-specialfunctions', 'mathlib-data-real'],
         keywords=['continuous', 'apply', 'comp', 'linear', 'ideal', 'compact', 'norm', 'nnreal', 'real', 'equiv', 'left', 'dist', 'smul', 'bounded', 'part', 'eval', 'const', 'lift', 'compactly', 'supported', 'copy', 'isometry', 'zero', 'concat'],
-        nombres=['ContinuousMap', 'SeparatesPoints', 'SeparatesPointsStrongly', 'CocompactMap', 'CocompactMapClass'],
+        nombres=['ContinuousMap', 'ContinuousMapClass', 'ContinuousMap.IccExtend', 'CocompactMap', 'ContinuousMapZero'],
     ),
     NodoCobertura(
         id='mathlib-algebraictopology-simplicialset',
@@ -448,7 +485,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.AlgebraicTopology.SimplicialSet', teoremas=520,
         dependencies=['mathlib-categorytheory-limits', 'mathlib-categorytheory-monoidal', 'mathlib-categorytheory-morphismproperty', 'mathlib-data-fin', 'mathlib-logic-equiv'],
         keywords=['comp', 'degenerate', 'nerve', 'functor', 'edge', 'inverse', 'equiv', 'dimension', 'apply', 'simplex', 'homotopy', 'category', 'finite', 'prod', 'right', 'mono', 'exists', 'tensor', 'truncated', 'lift', 'zero', 'multicofork', 'desc', 'range'],
-        nombres=['SimplicialSet', 'SSet', 'Truncated', 'Augmented', 'Edge'],
+        nombres=['SSet.Finite', 'SSet.Path', 'SSet.Subcomplex.Pairing.IsRegular', 'SSet', 'SSet.RelativeMorphism.Homotopy'],
     ),
     NodoCobertura(
         id='mathlib-numbertheory-modularforms',
@@ -458,7 +495,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.NumberTheory.ModularForms', teoremas=514,
         dependencies=['mathlib-algebra-directsum', 'mathlib-analysis-asymptotics', 'mathlib-analysis-complex', 'mathlib-analysis-rclike', 'mathlib-analysis-specialfunctions', 'mathlib-numbertheory-lseries'],
         keywords=['zero', 'slash', 'infty', 'cusp', 'apply', 'gamma', 'expansion', 'strict', 'smul', 'periods', 'width', 'function', 'invariant', 'exists', 'petersson', 'const', 'series', 'conj', 'adjoin', 'form', 'norm', 'deriv', 'comp', 'decay'],
-        nombres=['ModularForms', 'HasDetPlusMinusOne', 'HasDetOne', 'IsArithmetic', 'ModularForm'],
+        nombres=['CongruenceSubgroup.Gamma', 'ModularForm', 'ModularFormClass', 'Subgroup.HasDetPlusMinusOne', 'SlashInvariantForm'],
     ),
     NodoCobertura(
         id='mathlib-data-int',
@@ -468,7 +505,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Int', teoremas=510,
         dependencies=['mathlib-algebra-order', 'mathlib-data-nat', 'mathlib-data-nnreal', 'mathlib-data-rat', 'mathlib-data-set', 'mathlib-logic-function'],
         keywords=['right', 'succ', 'left', 'cast', 'zero', 'card', 'clog', 'modulus', 'shift', 'bodd', 'filter', 'zpow', 'self', 'exists', 'pred', 'induction', 'bitwise', 'test', 'xgcd', 'greatest', 'least', 'coprime', 'nonneg', 'emod'],
-        nombres=['Int', 'ModEq'],
+        nombres=['AddGroupWithOne', 'AddCommGroupWithOne', 'Int.ModEq', 'Int.castDef'],
     ),
     NodoCobertura(
         id='mathlib-probability-independence',
@@ -478,7 +515,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Probability.Independence', teoremas=500,
         dependencies=['mathlib-measuretheory-group', 'mathlib-measuretheory-integral'],
         keywords=['indep', 'cond', 'prod', 'sets', 'inter', 'process', 'right', 'left', 'limsup', 'measure', 'zero', 'char', 'precomp', 'union', 'lintegral', 'congr', 'self', 'meas', 'measurable', 'singleton', 'integral', 'generate', 'from', 'comap'],
-        nombres=['Independence', 'IndepSets', 'Indep', 'IndepSet', 'IndepFun'],
+        nombres=['ProbabilityTheory.Indep', 'ProbabilityTheory.IndepFun', 'ProbabilityTheory.IndepSets', 'ProbabilityTheory.CondIndep', 'ProbabilityTheory.CondIndepFun'],
     ),
     NodoCobertura(
         id='mathlib-numbertheory-lseries',
@@ -488,7 +525,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.NumberTheory.LSeries', teoremas=485,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-analysis-asymptotics', 'mathlib-analysis-complex', 'mathlib-analysis-fourier', 'mathlib-analysis-specialfunctions', 'mathlib-data-ereal'],
         keywords=['zeta', 'lseries', 'hurwitz', 'completed', 'even', 'kernel', 'zero', 'lfunction', 'differentiable', 'summable', 'term', 'conv', 'abscissa', 'convolution', 'riemann', 'delta', 'apply', 'deriv', 'smul', 'triv', 'mangoldt', 'fepair', 'mellin', 'congr'],
-        nombres=['LSeries', 'WeakFEPair', 'StrongFEPair', 'LSeriesSummable', 'LSeriesHasSum'],
+        nombres=['LSeriesSummable', 'LSeries', 'ZMod.LFunction', 'LSeriesHasSum', 'DirichletCharacter.LFunctionTrivChar'],
     ),
     NodoCobertura(
         id='mathlib-order-completelattice',
@@ -498,7 +535,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.CompleteLattice', teoremas=468,
         dependencies=['mathlib-algebra-order', 'mathlib-categorytheory-limits', 'mathlib-data-finset', 'mathlib-data-nat', 'mathlib-data-set', 'mathlib-order-bounds'],
         keywords=['union', 'inter', 'insert', 'singleton', 'sup₂', 'inf₂', 'finset', 'comp', 'congr', 'complete', 'forall', 'mono', 'const', 'image', 'option', 'chain', 'exists', 'prod', 'lattice', 'empty', 'subset', 'prop', 'univ', 'pair'],
-        nombres=['CompleteLattice', 'CompleteSemilatticeSup', 'CompleteSemilatticeInf', 'CompleteLinearOrder'],
+        nombres=['CompleteLattice', 'CompleteLinearOrder', 'ChainClosure', 'CompleteSemilatticeInf', 'CompleteSemilatticeSup'],
     ),
     NodoCobertura(
         id='mathlib-analysis-boxintegral',
@@ -508,7 +545,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.BoxIntegral', teoremas=422,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-data-nnreal', 'mathlib-data-set', 'mathlib-measuretheory-integral', 'mathlib-order-interval', 'mathlib-topology-order'],
         keywords=['union', 'integral', 'split', 'filter', 'index', 'upper', 'lower', 'tendsto', 'distortion', 'boxes', 'partition', 'smul', 'mono', 'disjoint', 'subset', 'many', 'with', 'restrict', 'integrable', 'exists', 'base', 'face', 'card', 'center'],
-        nombres=['BoxIntegral', 'HasIntegral', 'Integrable', 'Box', 'Icc'],
+        nombres=['BoxIntegral.Integrable', 'BoxIntegral.Prepartition', 'BoxIntegral.Prepartition.IsPartition', 'BoxIntegral.TaggedPrepartition', 'BoxIntegral.IntegrationParams'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-mvpolynomial',
@@ -518,7 +555,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.MvPolynomial', teoremas=404,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-charp', 'mathlib-algebra-directsum', 'mathlib-algebra-monoidalgebra', 'mathlib-algebra-mvpolynomial', 'mathlib-algebra-order'],
         keywords=['degree', 'zero', 'homogeneous', 'leading', 'coeff', 'weighted', 'component', 'support', 'total', 'polynomial', 'term', 'esymm', 'restrict', 'span', 'monomial', 'ideal', 'submodule', 'rename', 'prod', 'smul', 'aeval', 'left', 'vars', 'symmetric'],
-        nombres=['MvPolynomial', 'IsHomogeneous', 'Monic', 'IsWeightedHomogeneous', 'NonTorsionWeight'],
+        nombres=['MonomialOrder.Monic', 'MvPolynomial.IsHomogeneous', 'MvPolynomial.IsSymmetric', 'MvPolynomial.IsWeightedHomogeneous', 'MvPolynomial.NonTorsionWeight'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-mvpowerseries',
@@ -528,7 +565,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.MvPowerSeries', teoremas=403,
         dependencies=['mathlib-algebra-charp', 'mathlib-algebra-mvpolynomial', 'mathlib-algebra-order', 'mathlib-data-enat', 'mathlib-data-finsupp', 'mathlib-order-filter'],
         keywords=['coeff', 'order', 'zero', 'subst', 'weighted', 'monomial', 'constant', 'expand', 'homogeneous', 'smul', 'comp', 'rescale', 'apply', 'component', 'eval₂', 'prod', 'tendsto', 'nilpotent', 'unit', 'continuous', 'aeval', 'nhds', 'divisors', 'inst'],
-        nombres=['MvPowerSeries', 'HasEval', 'IsWeightedHomogeneous', 'IsHomogeneous', 'HasSubst'],
+        nombres=['MvPowerSeries', 'MvPowerSeries.HasSubst', 'MvPowerSeries.IsHomogeneous', 'MvPowerSeries.HasEval', 'MvPowerSeries.IsWeightedHomogeneous'],
     ),
     NodoCobertura(
         id='mathlib-categorytheory-triangulated',
@@ -538,7 +575,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.Triangulated', teoremas=400,
         dependencies=['mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-localization', 'mathlib-categorytheory-morphismproperty', 'mathlib-categorytheory-objectproperty', 'mathlib-categorytheory-shift'],
         keywords=['shift', 'triangle', 'trunc', 'functor', 'distinguished', 'equivalence', 'triangulated', 'zero', 'comp', 'rotate', 'homology', 'product', 'unop', 'dist', 'counit', 'unit', 'sequence', 'triang', 'naturality', 'extension', 'binary', 'comm', 'morphism', 'kernel'],
-        nombres=['Triangulated', 'IsTriangulated', 'Triangle', 'TriangleMorphism', 'IsHomological'],
+        nombres=['CategoryTheory.Pretriangulated.Triangle', 'CategoryTheory.Pretriangulated.Triangle.mk', 'CategoryTheory.IsTriangulated', 'CategoryTheory.Pretriangulated', 'CategoryTheory.Triangulated.TStructure.IsGE'],
     ),
     NodoCobertura(
         id='mathlib-data-real',
@@ -548,7 +585,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Real', teoremas=399,
         dependencies=['mathlib-algebra-order', 'mathlib-algebra-star', 'mathlib-data-enat', 'mathlib-data-ennreal', 'mathlib-data-nnreal', 'mathlib-data-rat'],
         keywords=['sqrt', 'cauchy', 'zero', 'ennreal', 'real', 'nonneg', 'conj', 'holder', 'conjugate', 'exponent', 'sign', 'nonpos', 'cast', 'smul', 'nnreal', "nonneg'", "zero'", 'embed', 'self', 'exists', "pos'", 'above', 'apply', 'triple'],
-        nombres=['Real', 'IsPowMul', 'IsBoundedWrt', 'HolderTriple', 'HolderConjugate'],
+        nombres=['Real', 'Real.HolderConjugate', 'Real.HolderTriple', 'IsPowMul', 'RingHom.IsBoundedWrt'],
     ),
     NodoCobertura(
         id='mathlib-probability-moments',
@@ -558,7 +595,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Probability.Moments', teoremas=395,
         dependencies=['mathlib-analysis-complex', 'mathlib-analysis-locallyconvex', 'mathlib-analysis-specialfunctions', 'mathlib-measuretheory-integral', 'mathlib-probability-independence'],
         keywords=['covariance', 'integrable', 'zero', 'variance', 'bilin', 'const', 'measure', 'integral', 'deriv', 'complex', 'dual', 'apply', 'left', 'tilted', 'interior', 'right', 'subgaussian', 'rpow', 'evariance', 'moment', 'real', 'analytic', 'iterated', 'congr'],
-        nombres=['Moments', 'HasSubgaussianMGF', 'HasCondSubgaussianMGF'],
+        nombres=['ProbabilityTheory.HasSubgaussianMGF', 'ProbabilityTheory.HasCondSubgaussianMGF', 'ProbabilityTheory.Kernel.HasSubgaussianMGF'],
     ),
     NodoCobertura(
         id='mathlib-topology-constructions',
@@ -568,7 +605,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.Constructions', teoremas=395,
         dependencies=['mathlib-data-fin', 'mathlib-data-finset', 'mathlib-order-filter'],
         keywords=['prod', 'continuous', 'nhds', 'open', 'subtype', 'closed', 'restrict', 'sigma', 'elim', 'preimage', 'quotient', 'comm', 'range', 'embedding', 'apply', 'dual', 'inducing', 'right', 'left', 'within', 'inclusion', 'induced', 'congr', 'symm'],
-        nombres=['Constructions', 'IsDiscrete', 'CofiniteTopology'],
+        nombres=['IsDiscrete', 'CofiniteTopology', 'Homeomorph.ofEqSubtypes', 'Homeomorph.piCurry', 'ContinuousMap.uliftEquiv'],
     ),
     NodoCobertura(
         id='mathlib-order-succpred',
@@ -578,7 +615,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.SuccPred', teoremas=385,
         dependencies=['mathlib-algebra-order', 'mathlib-data-finset', 'mathlib-data-nat', 'mathlib-data-set', 'mathlib-order-conditionallycompletelattice', 'mathlib-order-interval'],
         keywords=['succ', 'pred', 'prelimit', 'limit', 'order', 'right', 'iterate', 'exists', 'left', 'disjoint', 'trans', 'subset', 'apply', 'pairwise', 'strict', 'insert', 'atom', 'linear', 'mono', 'find', 'range', 'archimedean', 'nonempty', 'refl'],
-        nombres=['SuccPred', 'IsSuccArchimedean', 'IsPredArchimedean', 'NaiveSuccOrder', 'SuccOrder'],
+        nombres=['Order.IsSuccLimit', 'Order.IsSuccPrelimit', 'SuccOrder', 'PredOrder', 'IsSuccArchimedean'],
     ),
     NodoCobertura(
         id='mathlib-topology-category',
@@ -588,7 +625,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.Category', teoremas=382,
         dependencies=['mathlib-algebra-category', 'mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-monoidal', 'mathlib-data-finset', 'mathlib-data-set'],
         keywords=['comp', 'proj', 'limit', 'cone', 'profinite', 'haus', 'eval', 'light', 'surjective', 'functor', 'span', 'closed', 'diagram', 'good', 'homeo', 'equiv', 'continuous', 'effective', 'fully', 'faithful', 'injective', 'transition', 'exists', 'linear'],
-        nombres=['Category', 'Born', 'CompactlyGenerated', 'Compactum', 'DeltaGenerated'],
+        nombres=['TopCat', 'TopCat.Hom.hom', 'LightProfinite', 'Profinite', 'CompHausLike'],
     ),
     NodoCobertura(
         id='mathlib-algebraicgeometry-morphisms',
@@ -598,7 +635,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.AlgebraicGeometry.Morphisms', teoremas=379,
         dependencies=['mathlib-algebra-category', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-morphismproperty', 'mathlib-data-list', 'mathlib-ringtheory-spectrum'],
         keywords=['affine', 'open', 'quasi', 'comp', 'compact', 'locally', 'local', 'exists', 'finite', 'separated', 'immersion', 'source', 'zariski', 'cover', 'surjective', 'smooth', 'closed', 'flat', 'target', 'diagonal', 'spec', 'space', 'range', 'preimage'],
-        nombres=['Morphisms', 'IsAffineHom', 'IsZariskiLocalAtTarget', 'IsZariskiLocalAtSource', 'AffineTargetMorphismProperty'],
+        nombres=['AlgebraicGeometry.Surjective', 'AlgebraicGeometry.Flat', 'AlgebraicGeometry.QuasiCompact', 'AlgebraicGeometry.IsSeparated', 'AlgebraicGeometry.FormallyUnramified'],
     ),
     NodoCobertura(
         id='mathlib-measuretheory-group',
@@ -608,7 +645,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.MeasureTheory.Group', teoremas=374,
         dependencies=['mathlib-analysis-convex', 'mathlib-grouptheory-groupaction', 'mathlib-measuretheory-integral', 'mathlib-order-filter', 'mathlib-topology-continuousmap'],
         keywords=['measure', 'smul', 'right', 'measurable', 'left', 'preserving', 'invariant', 'const', 'fundamental', 'prod', 'self', 'lintegral', 'mconv', 'preimage', 'zero', 'integral', 'interior', 'comp', 'quasi', 'symm', 'frontier', 'quotient', 'aemeasurable', 'embedding'],
-        nombres=['Group', 'MeasurableAdd', 'MeasurableAdd₂', 'MeasurableMul', 'MeasurableMul₂'],
+        nombres=['MeasureTheory.Measure.IsMulLeftInvariant', 'MeasurableMul', 'MeasureTheory.IsFundamentalDomain', 'MeasureTheory.Measure.IsHaarMeasure', 'MeasureTheory.Measure.IsMulRightInvariant'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-hahnseries',
@@ -618,7 +655,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.HahnSeries', teoremas=373,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-analysis-rclike', 'mathlib-data-finset', 'mathlib-data-finsupp', 'mathlib-data-rat'],
         keywords=['order', 'coeff', 'zero', 'single', 'smul', 'support', 'supp', 'card', 'hsum', 'domain', 'series', 'leading', 'power', 'family', 'subset', 'apply', 'archimedean', 'class', 'finite', 'trunc', 'equiv', 'symm', 'powers', 'injective'],
-        nombres=['HahnSeries', 'HahnModule', 'SummableFamily', 'Equiv'],
+        nombres=['HahnSeries.SummableFamily.Equiv', 'HahnSeries.SummableFamily', 'HahnModule', 'HahnSeries', 'HahnSeries.C'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-dimension',
@@ -628,7 +665,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.LinearAlgebra.Dimension', teoremas=372,
         dependencies=['mathlib-data-set', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-tensorproduct', 'mathlib-logic-equiv', 'mathlib-ringtheory-localization'],
         keywords=['rank', 'finrank', 'linear', 'card', 'lift', 'zero', 'exists', 'independent', 'span', 'basis', 'finite', 'injective', 'equiv', 'finset', 'quotient', 'aleph0', 'range', 'nonempty', 'cardinal', 'surjective', 'finsupp', 'submodule', 'quot', 'index'],
-        nombres=['Dimension', 'HasRankNullity', 'IsQuadraticExtension'],
+        nombres=['Algebra.IsQuadraticExtension', 'Set.finrank', 'HasRankNullity', 'Basis.ofRankEqZero', 'LinearEquiv.ofRankEq'],
     ),
     NodoCobertura(
         id='mathlib-data-ereal',
@@ -638,7 +675,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.EReal', teoremas=370,
         dependencies=['mathlib-data-ennreal', 'mathlib-data-nat'],
         keywords=['ennreal', 'real', 'zero', 'nonneg', 'right', 'nonpos', 'preimage', 'sign', 'exists', 'left', 'cast', 'image', 'forall', 'cancel', 'strict', 'ereal', 'comm', 'nnreal', 'distrib', 'induction₂', 'mono', 'range', 'nsmul', 'btwn'],
-        nombres=['EReal'],
+        nombres=['EReal', 'Real.toEReal'],
     ),
     NodoCobertura(
         id='mathlib-combinatorics-additive',
@@ -648,7 +685,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Combinatorics.Additive', teoremas=366,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-charp', 'mathlib-algebra-order', 'mathlib-analysis-complex', 'mathlib-analysis-fourier', 'mathlib-data-fin'],
         keywords=['card', 'const', 'smul', 'subset', 'roth', 'number', 'energy', 'three', 'freiman', 'ruzsa', 'right', 'inequality', 'triangle', 'zero', 'empty', 'convolution', 'left', 'gpfree', 'mono', 'cast', 'doubling', 'sphere', 'subgroup', 'small'],
-        nombres=['Additive', 'IsApproximateAddSubgroup', 'IsApproximateSubgroup', 'DevosMulRel', 'CovBySMul'],
+        nombres=['ThreeGPFree', 'IsMulFreimanHom', 'IsMulFreimanIso', 'IsApproximateSubgroup', 'CovBySMul'],
     ),
     NodoCobertura(
         id='mathlib-topology-compactness',
@@ -658,7 +695,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.Compactness', teoremas=366,
         dependencies=['mathlib-analysis-locallyconvex', 'mathlib-data-ereal', 'mathlib-data-finset', 'mathlib-data-set', 'mathlib-order-filter', 'mathlib-topology-category'],
         keywords=['compact', 'lindelof', 'space', 'nhds', 'generated', 'closed', 'sigma', 'union', 'exists', 'countable', 'finite', 'cocompact', 'elim', 'open', 'inter', 'compactly', 'subcover', 'univ', 'subset', 'basis', 'nonempty', 'delta', 'continuous', 'locally'],
-        nombres=['Compactness', 'CompactlyCoherentSpace', 'UCompactlyGeneratedSpace', 'CompactlyGeneratedSpace', 'DeltaGeneratedSpace'],
+        nombres=['IsLindelof', 'SigmaCompactSpace', 'IsSigmaCompact', 'LindelofSpace', 'CompactlyGeneratedSpace'],
     ),
     NodoCobertura(
         id='mathlib-analysis-locallyconvex',
@@ -668,7 +705,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.LocallyConvex', teoremas=365,
         dependencies=['mathlib-analysis-convex', 'mathlib-analysis-rclike', 'mathlib-data-real', 'mathlib-grouptheory-groupaction', 'mathlib-linearalgebra-dual', 'mathlib-linearalgebra-finsupp'],
         keywords=['convex', 'balanced', 'hull', 'nbounded', 'polar', 'zero', 'closed', 'continuous', 'basis', 'subset', 'nhds', 'bounded', 'seminorm', 'core', 'smul', 'with', 'space', 'banach', 'seminorms', 'apply', 'geometric', 'hahn', 'open', 'sets'],
-        nombres=['LocallyConvex', 'AbsConvex', 'AbsConvexOpenSets', 'BarrelledSpace', 'Balanced'],
+        nombres=['Seminorm.IsBounded', 'Balanced', 'Bornology.IsVonNBounded', 'WithSeminorms', 'SeminormFamily'],
     ),
     NodoCobertura(
         id='mathlib-order-upperlower',
@@ -678,7 +715,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.UpperLower', teoremas=361,
         dependencies=['mathlib-data-set', 'mathlib-logic-equiv', 'mathlib-order-hom', 'mathlib-order-interval'],
         keywords=['closure', 'upper', 'prod', 'lower', 'compl', 'sdiff', 'erase', 'union', 'image', 'mono', 'inter', 'left', 'self', 'empty', 'subset', 'sup₂', 'inf₂', 'univ', 'disjoint', 'fibration', 'preimage', 'above', 'singleton', 'right'],
-        nombres=['UpperLower'],
+        nombres=['LowerSet.compl', 'UpperSet.compl', 'LowerSet.Simps.coe'],
     ),
     NodoCobertura(
         id='mathlib-categorytheory-localization',
@@ -688,7 +725,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.Localization', teoremas=357,
         dependencies=['mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-monoidal', 'mathlib-categorytheory-morphismproperty', 'mathlib-categorytheory-objectproperty', 'mathlib-categorytheory-shift'],
         keywords=['comp', 'equiv', 'small', 'left', 'equivalence', 'localization', 'fraction', 'localized', 'trans', 'right', 'local', 'colocal', 'functor', 'lift', 'shifted', 'property', 'uniq', 'target', 'unop', 'prod', 'resolutions', 'image', 'whiskering', 'strict'],
-        nombres=['Localization', 'IsInvertedBy₂', 'Lifting₂', 'LeftFraction', 'RightFraction'],
+        nombres=['CategoryTheory.Functor.IsLocalization', 'CategoryTheory.MorphismProperty.Localization', 'CategoryTheory.LocalizerMorphism.LeftResolution.Hom.id', 'CategoryTheory.LocalizedMonoidal', 'CategoryTheory.Localization.Lifting'],
     ),
     NodoCobertura(
         id='mathlib-categorytheory-morphismproperty',
@@ -698,7 +735,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.MorphismProperty', teoremas=353,
         dependencies=['mathlib-categorytheory-limits', 'mathlib-categorytheory-objectproperty', 'mathlib-order-interval'],
         keywords=['under', 'pullback', 'stable', 'shape', 'closure', 'comp', 'inverse', 'change', 'coproducts', 'arrow', 'factorization', 'along', 'colimits', 'image', 'isomorphisms', 'forget', 'left', 'pushout', 'pushouts', 'property', 'over', 'multiplicative', 'monotone', 'respects'],
-        nombres=['MorphismProperty', 'RespectsRight', 'RespectsLeft', 'Respects', 'RespectsIso'],
+        nombres=['CategoryTheory.MorphismProperty', 'CategoryTheory.MorphismProperty.Over', 'CategoryTheory.MorphismProperty.CostructuredArrow', 'CategoryTheory.MorphismProperty.RespectsIso', 'CategoryTheory.MorphismProperty.HasPullbacks'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-spectrum',
@@ -708,7 +745,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.Spectrum', teoremas=351,
         dependencies=['mathlib-algebra-order', 'mathlib-algebra-polynomial', 'mathlib-data-dfinsupp', 'mathlib-order-heyting', 'mathlib-order-succpred', 'mathlib-ringtheory-localization'],
         keywords=['zero', 'locus', 'comap', 'open', 'localization', 'ideal', 'basic', 'vanishing', 'closed', 'surjective', 'equiv', 'range', 'prime', 'image', 'spectrum', 'singleton', 'bound', 'rank', 'stalk', 'idempotent', 'free', 'elem', 'exists', 'maximal'],
-        nombres=['Spectrum', 'MaximalSpectrum', 'PiLocalization', 'DegreeType', 'InductionObj'],
+        nombres=['PrimeSpectrum', 'PrimeSpectrum.comap', 'MaximalSpectrum', 'PrimeSpectrum.ConstructibleSetData', 'PrimeSpectrum.BasicConstructibleSetData'],
     ),
     NodoCobertura(
         id='mathlib-topology-emetricspace',
@@ -718,7 +755,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.EMetricSpace', teoremas=348,
         dependencies=['mathlib-algebra-order', 'mathlib-analysis-specialfunctions', 'mathlib-data-ennreal', 'mathlib-data-nat', 'mathlib-order-interval', 'mathlib-topology-compactness'],
         keywords=['edist', 'eball', 'variation', 'continuous', 'size', 'tendsto', 'zero', 'ediam', 'ball', 'lipschitz', 'closed', 'prod', 'nhds', 'uniformity', 'locally', 'comp', 'subset', 'basis', 'bounded', 'within', 'with', 'radius', 'left', 'uniform'],
-        nombres=['EMetricSpace', 'BoundedVariationOn', 'LocallyBoundedVariationOn', 'EDist', 'PseudoEMetricSpace'],
+        nombres=['LipschitzWith', 'LipschitzOnWith', 'PseudoEMetricSpace', 'BoundedVariationOn', 'EMetricSpace'],
     ),
     NodoCobertura(
         id='mathlib-representationtheory-homological',
@@ -728,7 +765,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RepresentationTheory.Homological', teoremas=344,
         dependencies=['mathlib-algebra-category', 'mathlib-ringtheory-integralclosure'],
         keywords=['comp', 'short', 'single', 'complex', 'cocycles', 'chains', 'cycles', 'group', 'cochains', 'zero', 'trivial', 'cocycles₁', 'cycles₁', 'cocycles₂', 'cycles₂', 'apply', 'iso₀', 'coinvariants', 'exact', 'cocycle₂', 'cocycle₁', 'cohomology', 'induction', 'coboundaries'],
-        nombres=['Homological', 'H1InfRes', 'IsCocycle₁', 'IsCocycle₂', 'IsCoboundary₁'],
+        nombres=['groupHomology.H0Iso', 'groupHomology.H0IsoOfIsTrivial', 'groupCohomology.H1IsoOfIsTrivial', 'groupHomology.H1AddEquivOfIsTrivial', 'groupHomology.H1CoresCoinfOfTrivial'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-dedekinddomain',
@@ -738,7 +775,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.DedekindDomain', teoremas=344,
         dependencies=['mathlib-algebra-order', 'mathlib-algebra-polynomial', 'mathlib-data-int', 'mathlib-order-filter', 'mathlib-ringtheory-fractionalideal', 'mathlib-ringtheory-polynomial'],
         keywords=['dual', 'ideal', 'valuation', 'adic', 'factors', 'count', 'different', 'equiv', 'prime', 'zero', 'trace', 'span', 'normalized', 'unit', 'dedekind', 'exists', 'completion', 'finite', 'domain', 'over', 'primes', 'coprime', 'singleton', 'algebra'],
-        nombres=['DedekindDomain', 'DimensionLEOne', 'IsDedekindRing', 'IsDedekindDomain', 'IsDedekindDomainDvr'],
+        nombres=['IsDedekindDomain', 'IsDedekindDomain.HeightOneSpectrum', 'Ring.DimensionLEOne', 'IsDedekindDomainDvr', 'IsDedekindDomainInv'],
     ),
     NodoCobertura(
         id='mathlib-probability-distributions',
@@ -748,7 +785,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Probability.Distributions', teoremas=340,
         dependencies=['mathlib-algebra-order', 'mathlib-analysis-specialfunctions', 'mathlib-measuretheory-integral', 'mathlib-probability-independence', 'mathlib-probability-moments'],
         keywords=['gaussian', 'real', 'measure', 'pdfreal', 'dual', 'zero', 'measurable', 'apply', 'lintegral', 'cauchy', 'uniform', 'char', 'beta', 'integral', 'integrable', 'gamma', 'covariance', 'pareto', 'indep', 'norm', 'pmfreal', 'strong', 'const', 'exponential'],
-        nombres=['Distributions', 'IsSetBernoulli', 'IsUniform', 'IsGaussian'],
+        nombres=['ProbabilityTheory.IsGaussian', 'MeasureTheory.pdf.IsUniform', 'ProbabilityTheory.IsSetBernoulli'],
     ),
     NodoCobertura(
         id='mathlib-data-dfinsupp',
@@ -758,7 +795,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.DFinsupp', teoremas=331,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-finsupp', 'mathlib-data-set', 'mathlib-order-conditionallycompletelattice', 'mathlib-order-interval'],
         keywords=['single', 'dfinsupp', 'support', 'apply', 'zero', 'prod', 'locus', 'erase', 'domain', 'filter', 'range', 'equiv', 'subtype', 'sigma', 'smul', 'with', 'comap', 'multiset', 'index', 'update', 'card', 'monoid', 'left', 'subset'],
-        nombres=['DFinsupp', 'Lex'],
+        nombres=['DFinsupp', 'DFinsupp.Lex'],
     ),
     NodoCobertura(
         id='mathlib-data-seq',
@@ -768,7 +805,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Seq', teoremas=330,
         dependencies=['mathlib-data-enat', 'mathlib-data-nat'],
         keywords=['cons', 'think', 'lift', 'terminates', 'bind', 'length', 'pure', 'list', 'join', 'head', 'destruct', 'results', "length'", 'append', 'left', 'empty', 'tail', 'drop', 'zero', 'right', 'terminated', 'take', 'promises', 'equiv'],
-        nombres=['Seq', 'Computation', 'BisimO', 'IsBisimulation', 'Mem'],
+        nombres=['Computation.Equiv', "Stream'.Seq.Pairwise", 'Computation', 'Computation.LiftRel', 'Computation.Terminates'],
     ),
     NodoCobertura(
         id='mathlib-settheory-zfc',
@@ -778,7 +815,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.SetTheory.ZFC', teoremas=329,
         dependencies=['mathlib-data-fin', 'mathlib-data-set'],
         keywords=['rank', 'union', 'subset', 'empty', 'neumann', 'zfset', 'inter', 'card', 'nonempty', 'insert', 'pair', 'singleton', 'powerset', 'ordinal', 'equiv', 'univ', 'succ', 'range', 'transitive', 'image', 'func', 'injective', 'mono', 'class'],
-        nombres=['ZFC', 'ZFSet', 'Definable', 'Definable₁', 'Definable₂'],
+        nombres=['PSet.Nonempty', 'PSet.Equiv', 'ZFSet', 'PSet', 'Class'],
     ),
     NodoCobertura(
         id='mathlib-analysis-distribution',
@@ -788,7 +825,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.Distribution', teoremas=314,
         dependencies=['mathlib-algebra-order', 'mathlib-analysis-fourier', 'mathlib-analysis-locallyconvex', 'mathlib-analysis-specialfunctions', 'mathlib-data-fin', 'mathlib-data-nat'],
         keywords=['apply', 'deriv', 'line', 'smul', 'left', 'fourier', 'integral', 'zero', 'continuous', 'seminorm', 'iterated', 'fderiv', 'distribution', 'tempered', 'function', 'bounded', 'comp', 'norm', 'right', 'laplacian', 'structure', 'temperate', 'growth', 'cont'],
-        nombres=['Distribution', 'ContDiffMapSupportedIn', 'ContDiffMapSupportedInClass', 'LineDeriv', 'LineDerivAdd'],
+        nombres=['Function.HasTemperateGrowth', 'SchwartzMap', 'Laplacian', 'ContDiffMapSupportedIn', 'LineDeriv'],
     ),
     NodoCobertura(
         id='mathlib-order-monotone',
@@ -798,7 +835,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.Monotone', teoremas=312,
         dependencies=['mathlib-algebra-order', 'mathlib-data-int', 'mathlib-data-nat', 'mathlib-data-set', 'mathlib-logic-function', 'mathlib-order-bounds'],
         keywords=['strict', 'monotone', 'comp', 'antitone', 'dual', 'mono', 'monovary', 'antivary', 'anti', 'right', 'left', 'exists', 'succ', 'const', 'forall', 'prod', 'trans', 'union', 'injective', 'univ', 'compares', 'self', 'reflect', 'symm'],
-        nombres=['Monotone', 'Antitone', 'MonotoneOn', 'AntitoneOn', 'StrictMono'],
+        nombres=['Monotone', 'StrictMono', 'Antitone', 'MonotoneOn', 'AntitoneOn'],
     ),
     NodoCobertura(
         id='mathlib-analysis-rclike',
@@ -808,7 +845,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.RCLike', teoremas=311,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-analysis-specialfunctions', 'mathlib-data-real', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-dual'],
         keywords=['real', 'norm', 'conj', 'inner', 'sqrt', 'zero', 'rclike', 'smul', 'apply', 'cast', 'nonneg', 'extend', 'left', 'continuous', 'right', 'self', 'nnnorm', 'exists', 'weight', 'const', 'equiv', 'linear', 'normed', 'field'],
-        nombres=['RCLike', 'IsRCLikeNormedField'],
+        nombres=['RCLike', 'IsRCLikeNormedField', 'RCLike.sqrt', 'Complex.sqrt', 'IsRCLikeNormedField.rclike'],
     ),
     NodoCobertura(
         id='mathlib-topology-semicontinuity',
@@ -818,7 +855,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.Semicontinuity', teoremas=311,
         dependencies=['mathlib-topology-compactness'],
         keywords=['semicontinuous', 'upper', 'lower', 'within', 'hemicontinuous', 'comp', 'preimage', 'frequently', 'const', 'indicator', 'closed', 'open', 'inter', 'mono', 'univ', 'antitone', "add'", 'exists', 'congr', 'eventually', 'restrict', 'singleton', 'compact', 'liminf'],
-        nombres=['Semicontinuity', 'SemicontinuousWithinAt', 'SemicontinuousOn', 'SemicontinuousAt', 'Semicontinuous'],
+        nombres=['LowerSemicontinuous', 'LowerSemicontinuousOn', 'UpperSemicontinuous', 'UpperSemicontinuousOn', 'LowerSemicontinuousWithinAt'],
     ),
     NodoCobertura(
         id='mathlib-data-rat',
@@ -828,7 +865,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Rat', teoremas=308,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-int', 'mathlib-data-nat', 'mathlib-data-pnat', 'mathlib-data-real'],
         keywords=['cast', 'zero', 'preimage', 'sqrt', 'floor', 'nnrat', 'ceil', 'fract', 'self', 'pnat', 'injective', 'round', 'coprime', 'square', 'submonoid', 'closure', 'range', 'commute', 'mono', 'prod', "def'", "den'", 'nonneg', 'zpow'],
-        nombres=['Rat', 'NNRat', 'NNRatCast'],
+        nombres=['NNRatCast', 'NNRat', 'NNRat.cast'],
     ),
     NodoCobertura(
         id='mathlib-logic-function',
@@ -838,7 +875,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Logic.Function', teoremas=306,
         dependencies=['mathlib-data-fin', 'mathlib-data-nat', 'mathlib-data-set', 'mathlib-logic-basic'],
         keywords=['comp', 'iterate', 'injective', 'right', 'update', 'left', 'inverse', 'surjective', 'apply', 'const', 'extend', 'bijective', 'self', 'from', 'types', 'exists', 'succ', 'image', 'forall', 'uncurry', 'zero', 'unique', 'partial', 'subsingleton'],
-        nombres=['Function', 'IsPartialInv', 'FactorsThrough', 'HasUncurry', 'Involutive'],
+        nombres=['Function.Commute', 'Function.Bijective', 'Function.Semiconj', 'Function.IsFixedPt', 'Function.Involutive'],
     ),
     NodoCobertura(
         id='mathlib-algebra-monoidalgebra',
@@ -846,19 +883,9 @@ NODOS_MATHLIB = [
         description='Algebra structure on monoid algebras',
         pillar='SET', level=2, category='algebra',
         modulo='Mathlib.Algebra.MonoidAlgebra', teoremas=303,
-        dependencies=['mathlib-algebra-directsum', 'mathlib-data-finsupp', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-finsupp', 'mathlib-order-filter', 'mathlib-ringtheory-gradedalgebra'],
+        dependencies=['mathlib-algebra-directsum', 'mathlib-data-finsupp', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-finsupp', 'mathlib-order-filter'],
         keywords=['single', 'equiv', 'ring', 'lift', 'apply', 'degree', 'algebra', 'domain', 'range', 'support', 'zero', 'monoid', 'direct', 'symm', 'leading', 'coeff', 'comp', "ext'", 'comm', 'grade', 'congr', 'prod', 'span', 'unital'],
-        nombres=['MonoidAlgebra', 'Monic'],
-    ),
-    NodoCobertura(
-        id='mathlib-ringtheory-gradedalgebra',
-        name='RingTheory · GradedAlgebra',
-        description='Internally-graded rings and algebras This file defines the typeclass GradedAlgebra 𝒜 , for working with an algebra A that is internally graded by a collection of submodules 𝒜 : ι → Submodule R A . See the docstring of that typeclass for more information. Main definitions GradedRi',
-        pillar='SET', level=2, category='algebra',
-        modulo='Mathlib.RingTheory.GradedAlgebra', teoremas=302,
-        dependencies=['mathlib-algebra-directsum', 'mathlib-linearalgebra-finsupp', 'mathlib-linearalgebra-tensorproduct', 'mathlib-order-filter', 'mathlib-ringtheory-localization', 'mathlib-ringtheory-tensorproduct'],
-        keywords=['homogeneous', 'ideal', 'decompose', 'ring', 'zero', 'comp', 'apply', 'injective', 'away', 'proj', 'core', 'irrelevant', 'graded', 'right', 'comap', 'left', 'equiv', 'algebra', 'hull', 'smul', 'class', 'mono', 'restrict', 'scalars'],
-        nombres=['GradedAlgebra', 'GradedAlgHom', 'GradedRing', 'NumDenSameDeg', 'HomogeneousLocalization'],
+        nombres=['AddMonoidAlgebra.Monic', 'MonoidAlgebra', 'MonoidAlgebra.GroupSMul.linearMap', 'MonoidAlgebra.toAdditive', 'AddMonoidAlgebra.toDirectSum'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-wittvector',
@@ -868,7 +895,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.WittVector', teoremas=299,
         dependencies=['mathlib-algebra-charp', 'mathlib-algebra-mvpolynomial', 'mathlib-algebra-order', 'mathlib-data-nat'],
         keywords=['coeff', 'witt', 'zero', 'frobenius', 'poly', 'truncate', 'verschiebung', 'ghost', 'polynomial', 'vars', 'structure', 'constant', 'teichmuller', 'init', 'component', 'bind₁', 'equiv', 'zmod', 'padic', 'succ', 'iterate', 'interest', 'terms', 'nsmul'],
-        nombres=['WittVector', 'IsPoly', 'IsPoly₂', 'Isocrystal', 'IsocrystalHom'],
+        nombres=['WittVector.IsPoly', 'TruncatedWittVector', 'WittVector', 'WittVector.FractionRing.frobenius', 'WittVector.StandardOneDimIsocrystal'],
     ),
     NodoCobertura(
         id='mathlib-topology-sets',
@@ -878,7 +905,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.Sets', teoremas=284,
         dependencies=['mathlib-order-hom', 'mathlib-topology-compactness', 'mathlib-topology-continuousmap'],
         keywords=['open', 'singleton', 'compact', 'nonempty', 'compacts', 'closed', 'injective', 'closeds', 'prod', 'comap', 'compl', 'union', 'empty', 'finset', 'opens', 'equiv', 'exists', 'basis', 'inter', 'closure', 'finite', 'comp', 'embedding', 'subsets'],
-        nombres=['Sets', 'Closeds', 'Clopens', 'IrreducibleCloseds', 'IsCompactOpenCovered'],
+        nombres=['TopologicalSpace.Opens', 'TopologicalSpace.Compacts', 'TopologicalSpace.Closeds', 'TopologicalSpace.NonemptyCompacts', 'TopologicalSpace.Opens.IsBasis'],
     ),
     NodoCobertura(
         id='mathlib-analysis-real',
@@ -888,7 +915,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.Real', teoremas=283,
         dependencies=['mathlib-algebra-order', 'mathlib-analysis-complex', 'mathlib-analysis-specialfunctions', 'mathlib-data-rat', 'mathlib-measuretheory-integral', 'mathlib-order-filter'],
         keywords=['infinite', 'infinitesimal', 'digits', 'real', 'tendsto', 'zero', 'cantor', 'function', 'nonneg', 'omega', 'epsilon', 'nnreal', 'class', 'term', 'archimedean', 'part', 'exists', 'poly', 'countable', 'hyperreal', 'sqrt', 'series', 'chudnovsky', 'succ'],
-        nombres=['Real', 'Hyperreal', 'IsSt', 'Infinitesimal', 'InfinitePos'],
+        nombres=['Hyperreal.Infinite', 'Hyperreal.Infinitesimal', 'Hyperreal.InfinitePos', 'Hyperreal.IsSt', 'Hyperreal.InfiniteNeg'],
     ),
     NodoCobertura(
         id='mathlib-order-heyting',
@@ -898,7 +925,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.Heyting', teoremas=280,
         dependencies=['mathlib-order-booleanalgebra', 'mathlib-order-hom'],
         keywords=['sdiff', 'himp', 'compl', 'hnot', 'left', 'right', 'boundary', 'self', 'comp', 'cancel', 'disjoint', 'algebra', 'regular', 'distrib', 'comm', 'copy', 'apply', 'codisjoint', 'heyting', 'coheyting', 'dual', 'biheyting', 'generalized', 'idem'],
-        nombres=['Heyting', 'GeneralizedHeytingAlgebra', 'GeneralizedCoheytingAlgebra', 'HeytingAlgebra', 'CoheytingAlgebra'],
+        nombres=['Heyting.IsRegular', 'Heyting.Regular', 'HeytingHom', 'BiheytingHom', 'CoheytingHom'],
     ),
     NodoCobertura(
         id='mathlib-analysis-fourier',
@@ -908,7 +935,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.Fourier', teoremas=277,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-directsum', 'mathlib-algebra-monoidalgebra', 'mathlib-analysis-complex', 'mathlib-analysis-distribution', 'mathlib-analysis-rclike'],
         keywords=['fourier', 'integral', 'smul', 'apply', 'char', 'zero', 'coeff', 'right', 'fderiv', 'norm', 'deriv', 'tsum', 'continuous', 'iterated', 'zmod', 'double', 'dual', 'const', 'convolution', 'equiv', 'basis', 'comp', 'subalgebra', 'series'],
-        nombres=['Fourier', 'UnitAddTorus', 'FourierTransform', 'FourierTransformInv', 'FourierAdd'],
+        nombres=['UnitAddTorus', 'FourierTransform', 'FourierTransformInv', 'FourierAdd', 'FourierPair'],
     ),
     NodoCobertura(
         id='mathlib-order-category',
@@ -918,7 +945,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.Category', teoremas=268,
         dependencies=['mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-data-set', 'mathlib-order-heyting', 'mathlib-order-hom'],
         keywords=['comp', 'apply', 'dual', 'forget', 'part', 'equiv', 'dist', 'preord', 'semilat', 'bool', 'nonempty', 'cocone', 'adjunction', 'complete', 'injective', 'product', 'equalizer', 'bipointed', 'type', 'fintype', 'heyt', 'mono', 'surjective', 'succ'],
-        nombres=['Category', 'BddDistLat', 'Hom', 'BddLat', 'BddOrd'],
+        nombres=['Frm.Hom.hom', 'PartOrd', 'BddOrd', 'BoolAlg', 'BddDistLat'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-cliffordalgebra',
@@ -926,9 +953,9 @@ NODOS_MATHLIB = [
         description='Clifford Algebras We construct the Clifford algebra of a module M over a commutative ring R , equipped with a quadratic form Q . Notation The Clifford algebra of the R -module M equipped with a quadratic form Q is an R -algebra denoted CliffordAlgebra Q . Given a linear morphism ',
         pillar='SET', level=2, category='algebra',
         modulo='Mathlib.LinearAlgebra.CliffordAlgebra', teoremas=266,
-        dependencies=['mathlib-algebra-category', 'mathlib-algebra-star', 'mathlib-grouptheory-groupaction', 'mathlib-linearalgebra-dual', 'mathlib-linearalgebra-tensorproduct', 'mathlib-ringtheory-gradedalgebra'],
+        dependencies=['mathlib-algebra-category', 'mathlib-algebra-star', 'mathlib-grouptheory-groupaction', 'mathlib-linearalgebra-dual', 'mathlib-linearalgebra-tensorproduct', 'mathlib-ringtheory-tensorproduct'],
         keywords=['change', 'reverse', 'even', 'involute', 'star', 'contract', 'comp', 'equiv', 'base', 'left', 'form', 'self', 'quaternion', 'algebra', 'prod', 'right', 'complex', 'range', 'apply', 'lift', 'conj', 'units', 'submodule', 'fold'],
-        nombres=['CliffordAlgebra', 'EvenHom'],
+        nombres=['CliffordAlgebra', 'CliffordAlgebra.Rel', 'CliffordAlgebra.EvenHom', 'CliffordAlgebraComplex.Q', "CliffordAlgebra.EquivEven.Q'"],
     ),
     NodoCobertura(
         id='mathlib-measuretheory-vectormeasure',
@@ -938,7 +965,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.MeasureTheory.VectorMeasure', teoremas=264,
         dependencies=['mathlib-topology-emetricspace'],
         keywords=['measure', 'restrict', 'zero', 'signed', 'with', 'smul', 'part', 'densityᵥ', 'decomposition', 'exists', 'vector', 'apply', 'singular', 'jordan', 'deriv', 'ennreal', 'measurable', 'union', 'nonpos', 'real', 'diff', 'subset', 'variation', 'negative'],
-        nombres=['VectorMeasure', 'SignedMeasure', 'AbsolutelyContinuous', 'MutuallySingular', 'ExistsOneDivLT'],
+        nombres=['MeasureTheory.VectorMeasure', 'MeasureTheory.SignedMeasure.HaveLebesgueDecomposition', 'MeasureTheory.SignedMeasure', 'MeasureTheory.JordanDecomposition', 'MeasureTheory.VectorMeasure.MutuallySingular'],
     ),
     NodoCobertura(
         id='mathlib-measuretheory-outermeasure',
@@ -948,7 +975,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.MeasureTheory.OuterMeasure', teoremas=259,
         dependencies=['mathlib-algebra-order', 'mathlib-data-ennreal', 'mathlib-data-fin', 'mathlib-topology-order'],
         keywords=['measure', 'union', 'caratheodory', 'trim', 'function', 'outer', 'extend', 'apply', 'restrict', 'zero', 'bounded', 'induced', 'comap', 'null', 'inter', 'mono', 'empty', 'univ', 'smul', 'diff', 'compl', 'right', 'exists', 'nonempty'],
-        nombres=['OuterMeasure', 'IsCaratheodory', 'OuterMeasureClass'],
+        nombres=['MeasureTheory.OuterMeasure', 'MeasureTheory.OuterMeasure.IsCaratheodory', 'MeasureTheory.OuterMeasureClass'],
     ),
     NodoCobertura(
         id='mathlib-order-booleanalgebra',
@@ -958,7 +985,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.BooleanAlgebra', teoremas=252,
         dependencies=['mathlib-data-set', 'mathlib-order-heyting'],
         keywords=['compl', 'diff', 'sdiff', 'subset', 'inter', 'right', 'union', 'self', 'left', 'disjoint', 'comm', 'singleton', 'insert', 'empty', 'himp', 'cancel', 'distrib', 'boolean', 'algebra', 'univ', 'nonempty', 'codisjoint', 'ssubset', 'unique'],
-        nombres=['BooleanAlgebra', 'GeneralizedBooleanAlgebra'],
+        nombres=['BooleanAlgebra', 'GeneralizedBooleanAlgebra', 'Function.Injective.booleanAlgebra', 'GeneralizedBooleanAlgebra.toBooleanAlgebra', 'Function.Injective.generalizedBooleanAlgebra'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-tensorproduct',
@@ -968,7 +995,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.TensorProduct', teoremas=249,
         dependencies=['mathlib-algebra-category', 'mathlib-algebra-monoidalgebra', 'mathlib-algebra-mvpolynomial', 'mathlib-algebra-star', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-finsupp'],
         keywords=['tensor', 'tmul', 'equiv', 'apply', 'right', 'left', 'comp', 'include', 'linear', 'symm', 'comm', 'base', 'change', 'product', 'lift', 'algebra', 'scalar', 'basis', 'smul', 'quot', 'range', 'direct', 'exists', 'compatible'],
-        nombres=['TensorProduct', 'IsEffective'],
+        nombres=['Algebra.IsEffective', 'Submodule.FG.lTensor.directLimit', 'Submodule.FG.rTensor.directLimit', 'Subalgebra.baseChange', 'Submodule.FG.directLimit'],
     ),
     NodoCobertura(
         id='mathlib-order-conditionallycompletelattice',
@@ -978,7 +1005,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.ConditionallyCompleteLattice', teoremas=248,
         dependencies=['mathlib-algebra-order', 'mathlib-data-finset', 'mathlib-data-set', 'mathlib-order-bounds'],
         keywords=['image', 'exists', 'forall', "sup'", 'empty', "inf'", 'univ', "iff'", 'image2', 'conditionally', 'complete', 'lattice', 'bounds', 'union', 'above', 'below', 'subset', 'linear', 'order', "max'", 'lower', 'upper', 'range', 'pair'],
-        nombres=['ConditionallyCompleteLattice', 'ConditionallyCompleteLinearOrder', 'ConditionallyCompleteLinearOrderBot'],
+        nombres=['ConditionallyCompleteLattice', 'ConditionallyCompleteLinearOrder', 'ConditionallyCompleteLinearOrderBot', 'WellFoundedLT.conditionallyCompleteLinearOrderBot'],
     ),
     NodoCobertura(
         id='mathlib-analysis-meromorphic',
@@ -988,7 +1015,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Analysis.Meromorphic', teoremas=246,
         dependencies=['mathlib-algebra-order', 'mathlib-analysis-specialfunctions'],
         keywords=['meromorphic', 'order', 'divisor', 'zero', 'trailing', 'coeff', 'analytic', 'nfon', 'eventually', 'nfat', 'const', 'codiscrete', 'nhds', 'smul', 'congr', 'deriv', 'within', 'zpow', 'tendsto', 'compl', 'right', 'prod', 'nonneg', 'left'],
-        nombres=['Meromorphic', 'MeromorphicAt', 'MeromorphicOn', 'Gamma', 'MeromorphicNFAt'],
+        nombres=['MeromorphicAt', 'MeromorphicOn', 'Meromorphic', 'MeromorphicNFAt', 'MeromorphicNFOn'],
     ),
     NodoCobertura(
         id='mathlib-algebra-quaternion',
@@ -998,7 +1025,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.Quaternion', teoremas=241,
         dependencies=['mathlib-algebra-star', 'mathlib-linearalgebra-dimension'],
         keywords=['star', 'cast', 'norm', 'smul', 'equiv', 'self', 'zero', 'quaternion', 'algebra', 'tuple', 'nnrat', 'prod', 'four', 'injective', 'infinite', 'univ', 'symm', 'linear', 'apply', 'idem', 'basis', 'rank', 'finrank', 'commutes'],
-        nombres=['Quaternion', 'QuaternionAlgebra'],
+        nombres=['Quaternion', 'Quaternion.equivTuple', 'QuaternionAlgebra', 'Quaternion.equivProd'],
     ),
     NodoCobertura(
         id='mathlib-algebra-charp',
@@ -1008,7 +1035,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.CharP', teoremas=240,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-data-int', 'mathlib-data-nat', 'mathlib-grouptheory-perm', 'mathlib-order-interval', 'mathlib-ringtheory-localization'],
         keywords=['char', 'zero', 'frobenius', 'cast', 'prime', 'ring', 'iterate', 'commute', 'algebra', 'injective', 'unit', 'exists', 'self', 'mixed', 'card', 'apply', 'invertible', 'list', 'multiset', 'split', 'quotient', 'pnat', 'characteristic', "map'"],
-        nombres=['CharP', 'MixedCharZero'],
+        nombres=['MixedCharZero'],
     ),
     NodoCobertura(
         id='mathlib-data-pnat',
@@ -1018,7 +1045,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.PNat', teoremas=239,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-int', 'mathlib-data-multiset', 'mathlib-data-nat', 'mathlib-logic-equiv'],
         keywords=['pnat', 'multiset', 'factor', 'succ', 'prime', 'prod', 'pred', 'find', 'right', 'card', 'left', 'subtype', 'flip', 'reduce', 'special', 'injective', 'monoid', 'list', "pnat'", 'finset', 'embedding', 'fintype', 'coprime', 'reduced'],
-        nombres=['PNat', 'PrimeMultiset', 'Prime', 'Coprime', 'XgcdType'],
+        nombres=['PNat.Prime', 'PNat.Coprime', 'PNat.XgcdType.IsReduced', 'PNat', 'PrimeMultiset'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-fractionalideal',
@@ -1038,7 +1065,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.Shift', teoremas=236,
         dependencies=['mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-localization', 'mathlib-categorytheory-monoidal', 'mathlib-categorytheory-triangulated'],
         keywords=['shift', 'functor', 'zero', 'comm', 'comp', "add'", 'compatibility', 'unit', 'symm', 'induced', 'assoc', 'naturality', "equiv'", 'pullback', 'equiv', 'counit', "zero'", 'opposite', 'right', 'left', 'core', 'postcomp', 'adjoint', 'cancel'],
-        nombres=['Shift', 'CompatibilityUnit', 'CompatibilityCounit', 'CommShift', 'HasShift'],
+        nombres=['CategoryTheory.TwistShiftData.Category', 'CategoryTheory.ShiftedHom', 'CategoryTheory.Functor.CommShift', 'CategoryTheory.HasShift', 'CategoryTheory.ShiftMkCore'],
     ),
     NodoCobertura(
         id='mathlib-combinatorics-setfamily',
@@ -1048,7 +1075,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Combinatorics.SetFamily', teoremas=229,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-finset', 'mathlib-data-nat', 'mathlib-data-rat', 'mathlib-logic-function'],
         keywords=['shadow', 'card', 'truncated', 'compression', 'member', 'subfamily', 'exists', 'union', 'compress', 'shatterer', 'empty', 'subset', 'collapse', 'insert', 'intersecting', 'sdiff', 'inter', 'falling', 'iterate', 'singleton', 'mono', 'disjoint', 'shatters', 'infs'],
-        nombres=['SetFamily', 'Intersecting', 'IsIntersectingOf', 'UsefulCompression', 'Shatters'],
+        nombres=['Finset.Shatters', 'Set.Intersecting', 'UV.IsCompressed', 'Set.IsIntersectingOf'],
     ),
     NodoCobertura(
         id='mathlib-categorytheory-adjunction',
@@ -1058,7 +1085,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.Adjunction', teoremas=228,
         dependencies=['mathlib-categorytheory-limits', 'mathlib-categorytheory-morphismproperty', 'mathlib-categorytheory-subobject'],
         keywords=['adjoint', 'left', 'right', 'equiv', 'comp', 'unit', 'counit', 'symm', 'conjugate', 'partial', 'uniq', 'adjunction', 'naturality', 'mono', 'equivalence', 'defined', 'triple', 'mate', 'faithful', 'arrow', 'apply', 'limits', 'square', 'whisker'],
-        nombres=['Adjunction', 'SolutionSetCondition', 'IsLeftAdjoint', 'IsRightAdjoint', 'CoreHomEquivUnitCounit'],
+        nombres=['CategoryTheory.Reflective', 'CategoryTheory.Coreflective', 'CategoryTheory.Functor.IsRightAdjoint', 'CategoryTheory.Functor.IsLeftAdjoint', 'CategoryTheory.Adjunction.ofIsRightAdjoint'],
     ),
     NodoCobertura(
         id='mathlib-categorytheory-subobject',
@@ -1068,7 +1095,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.Subobject', teoremas=228,
         dependencies=['mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-objectproperty', 'mathlib-data-finset', 'mathlib-data-set'],
         keywords=['subobject', 'comp', 'arrow', 'factors', 'image', 'pullback', 'kernel', 'mono', 'factor', 'thru', 'object', 'zero', 'left', 'self', 'comm', 'lemk', 'lift', 'artinian', 'right', 'noetherian', 'equalizer', 'underlying', 'project', 'exists'],
-        nombres=['Subobject', 'IsArtinianObject', 'Factors', 'MonoOver', 'IsNoetherianObject'],
+        nombres=['CategoryTheory.Subobject', 'CategoryTheory.MonoOver', 'CategoryTheory.MonoOver.Factors', 'CategoryTheory.IsArtinianObject', 'CategoryTheory.IsNoetherianObject'],
     ),
     NodoCobertura(
         id='mathlib-grouptheory-specificgroups',
@@ -1078,7 +1105,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.GroupTheory.SpecificGroups', teoremas=226,
         dependencies=['mathlib-algebra-order', 'mathlib-data-nat', 'mathlib-grouptheory-groupaction', 'mathlib-grouptheory-perm', 'mathlib-logic-equiv'],
         keywords=['card', 'cyclic', 'equiv', 'group', 'alternating', 'order', 'four', 'commutator', 'zpowers', 'generator', 'zmod', 'prime', 'apply', 'exists', 'klein', 'cycle', 'exponent', 'symm', 'stabilizer', 'monoid', 'index', 'self', 'prod', 'three'],
-        nombres=['SpecificGroups', 'IsAddKleinFour', 'IsKleinFour', 'IsZGroup'],
+        nombres=['DihedralGroup', 'IsZGroup', 'QuaternionGroup', 'IsKleinFour', 'IsAddKleinFour'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-extension',
@@ -1088,7 +1115,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.Extension', teoremas=225,
         dependencies=['mathlib-algebra-mvpolynomial', 'mathlib-linearalgebra-basis', 'mathlib-linearalgebra-tensorproduct', 'mathlib-ringtheory-localization', 'mathlib-ringtheory-mvpolynomial', 'mathlib-ringtheory-tensorproduct'],
         keywords=['comp', 'cotangent', 'coeffs', 'equiv', 'jacobian', 'away', 'localization', 'relation', 'aeval', 'tensor', 'base', 'change', 'apply', 'basis', 'matrix', 'jacobi', 'algebra', 'tmul', 'presentation', 'finite', 'complex', 'surjective', 'naive', 'bijective'],
-        nombres=['Extension', 'Hom', 'Cotangent', 'Generators', 'Ring'],
+        nombres=['Algebra.Generators.Ring', 'Algebra.Presentation.Quotient', 'Algebra.Extension.Hom.id', 'Algebra.Presentation.Core', 'Algebra.H1Cotangent'],
     ),
     NodoCobertura(
         id='mathlib-data-sym',
@@ -1098,7 +1125,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Sym', teoremas=223,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-finset', 'mathlib-data-finsupp'],
         keywords=['diag', 'from', 'sym2', 'cons', 'card', 'equiv', 'replicate', 'other', 'pmap', 'attach', 'fill', 'image', 'lift', 'multiset', 'right', 'cast', 'append', 'subset', 'finset', 'injective', 'erase', 'congr', 'filter', 'encode'],
-        nombres=['Sym', "Sym'", 'Sym2', 'Mem', 'IsDiag'],
+        nombres=['Sym2', 'Sym2.IsDiag', 'Sym', 'Sym2.mk', 'Sym2.Mem.other'],
     ),
     NodoCobertura(
         id='mathlib-algebra-directsum',
@@ -1108,17 +1135,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Algebra.DirectSum', teoremas=221,
         dependencies=['mathlib-algebra-order', 'mathlib-data-dfinsupp', 'mathlib-data-finsupp', 'mathlib-linearalgebra-basis'],
         keywords=['apply', 'linear', 'decompose', 'equiv', 'zero', 'monoid', 'symm', 'lmap', 'direct', 'congr', 'prod', 'sigma', 'lequiv', 'support', 'trace', 'submodule', 'internal', 'smul', 'ring', 'collected', 'basis', 'injective', 'algebra', 'left'],
-        nombres=['DirectSum', 'GAlgebra', 'IsInternal', 'Decomposition', 'IsHomogeneous'],
-    ),
-    NodoCobertura(
-        id='mathlib-computability-primrec',
-        name='Computability · Primrec',
-        description='The primitive recursive functions The primitive recursive functions are the least collection of functions ℕ → ℕ which are closed under projections (using the pair pairing function), composition, zero, successor, and primitive recursion (i.e. Nat.rec where the motive is C n := ℕ )',
-        pillar='TYPE', level=2, category='computation',
-        modulo='Mathlib.Computability.Primrec', teoremas=221,
-        dependencies=['mathlib-algebra-order', 'mathlib-logic-function'],
-        keywords=['list', 'option', 'primrec', 'vector', 'cases', 'pred', 'prim', 'equiv', 'encode', 'const', 'some', 'comp', 'pair', 'comp₂', 'decide', 'subtype', 'head', 'filter', 'exists', 'forall', 'swap', 'decode', 'succ', 'find'],
-        nombres=['Primrec', 'Primcodable', 'Primrec₂', 'PrimrecPred', 'PrimrecRel'],
+        nombres=['DirectSum', 'DirectSum.IsInternal', 'DirectSum.GAlgebra', 'DirectSum.GSemiring', 'DirectSum.SetLike.IsHomogeneous'],
     ),
     NodoCobertura(
         id='mathlib-fieldtheory-ratfunc',
@@ -1128,7 +1145,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.FieldTheory.RatFunc', teoremas=218,
         dependencies=['mathlib-algebra-charp', 'mathlib-algebra-polynomial', 'mathlib-ringtheory-dedekinddomain', 'mathlib-ringtheory-localization', 'mathlib-ringtheory-polynomial'],
         keywords=['ring', 'denom', 'zero', 'lift', 'degree', 'fraction', 'algebra', 'apply', 'valuation', 'minpoly', 'eval', 'equiv', 'injective', 'transcendental', 'smul', 'monoid', 'with', 'aeval', "div'", 'func', 'adjoin', 'coeff', 'monomial', 'generator'],
-        nombres=['RatFunc'],
+        nombres=['RatFunc', 'RatFunc.X', 'RatFunc.C', 'RatFunc.Luroth.Q₀', 'RatFunc.Luroth.Q₁'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-linearindependent',
@@ -1138,7 +1155,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.LinearAlgebra.LinearIndependent', teoremas=217,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-order', 'mathlib-data-fin', 'mathlib-linearalgebra-dual', 'mathlib-linearalgebra-finsupp', 'mathlib-logic-equiv'],
         keywords=['linear', 'independent', 'indep', 'span', 'pair', 'smul', 'image', 'union', 'zero', 'injective', 'finset', 'iffₛ', 'combination', 'repr', 'insert', 'exists', 'extend', 'comp', 'finite', 'range', 'subsingleton', 'iffₒₛ', "iff'", 'restrict'],
-        nombres=['LinearIndependent', 'LinearIndepOn', 'Maximal'],
+        nombres=['LinearIndependent', 'LinearIndepOn', 'LinearIndepOn.extend', 'LinearIndependent.repr', 'LinearIndependent.Maximal'],
     ),
     NodoCobertura(
         id='mathlib-data-enat',
@@ -1148,7 +1165,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.ENat', teoremas=214,
         dependencies=['mathlib-algebra-order', 'mathlib-data-nat'],
         keywords=['zero', 'cast', 'epow', 'lift', 'right', 'left', 'cancel', 'enat', 'exists', 'forall', 'mono', 'self', 'strict', 'with', 'lecancellable', 'injective', 'monotone', "mul'", 'succ', 'smul', 'some', "top'", 'apply', "iff'"],
-        nombres=['ENat', 'ENatMap'],
+        nombres=['ENat'],
     ),
     NodoCobertura(
         id='mathlib-data-num',
@@ -1158,7 +1175,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Num', teoremas=213,
         dependencies=['mathlib-algebra-order', 'mathlib-data-int', 'mathlib-data-nat'],
         keywords=['cast', 'succ', 'znum', 'bit1', 'bit0', 'zero', 'size', 'zneg', 'pred', "nat'", "int'", "sub'", 'shiftl', 'shift', "succ'", "pred'", "znum'", 'land', 'lxor', 'test', 'shiftr', 'bitm1', 'ldiff', 'bits'],
-        nombres=['Num', 'Prime'],
+        nombres=['Num.Prime', 'PosNum', 'ZNum', 'Num', 'SNum'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-span',
@@ -1168,7 +1185,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.LinearAlgebra.Span', teoremas=211,
         dependencies=['mathlib-combinatorics-matroid', 'mathlib-data-nat', 'mathlib-data-sym', 'mathlib-linearalgebra-dimension', 'mathlib-linearalgebra-finsupp'],
         keywords=['span', 'singleton', 'range', 'comap', 'apply', 'smul', 'prod', 'closure', 'zero', 'subset', 'tensor', 'image', 'surjective', 'submodule', 'restrict', 'linear', 'inclusion', 'injective', 'equiv', 'nonzero', 'principal', 'subtype', 'submonoid', 'mono'],
-        nombres=['Span', 'IsPrincipal'],
+        nombres=['Submodule.IsPrincipal', 'Module.IsPrincipal'],
     ),
     NodoCobertura(
         id='mathlib-order-bounds',
@@ -1178,7 +1195,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Order.Bounds', teoremas=211,
         dependencies=['mathlib-data-set', 'mathlib-order-hom', 'mathlib-order-interval'],
         keywords=['bounds', 'upper', 'above', 'image', 'lower', 'image2', 'greatest', 'least', 'subset', 'union', 'mono', 'exists', 'below', 'prod', 'univ', 'dual', 'insert', 'preimage', 'cofinal', 'inter', 'singleton', 'empty', 'range', 'nonempty'],
-        nombres=['Bounds', 'BddAbove', 'IsLeast', 'IsLUB', 'IsCofinalFor'],
+        nombres=['BddAbove', 'IsLUB', 'IsLeast', 'IsCofinal', 'IsCofinalFor'],
     ),
     NodoCobertura(
         id='mathlib-topology-openpartialhomeomorph',
@@ -1188,7 +1205,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Topology.OpenPartialHomeomorph', teoremas=211,
         dependencies=['mathlib-logic-equiv', 'mathlib-topology-sets'],
         keywords=['symm', 'open', 'trans', 'source', 'restr', 'partial', 'target', 'homeomorph', 'image', 'continuous', 'inter', 'preimage', 'subtype', 'nhds', 'embedding', 'within', 'refl', 'equiv', 'left', 'apply', 'prod', 'lift', 'eventually', 'right'],
-        nombres=['OpenPartialHomeomorph', 'IsImage', 'EqOnSource'],
+        nombres=['OpenPartialHomeomorph', 'OpenPartialHomeomorph.IsImage', 'OpenPartialHomeomorph.EqOnSource', 'OpenPartialHomeomorph.Simps.apply'],
     ),
     NodoCobertura(
         id='mathlib-logic-basic',
@@ -1198,7 +1215,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Logic.Basic', teoremas=209,
         dependencies=[],
         keywords=['exists', 'forall', 'left', 'right', 'dite', 'congr', 'apply', 'comm', 'true', 'forall₂', 'prop', "iff'", 'cast', 'swap', 'intro', 'symm', 'false', 'refl', 'cancel', 'fact', 'elim', 'cases', 'self', 'forall₃'],
-        nombres=['Basic', 'Fact', "Xor'"],
+        nombres=['Fact', "Xor'", 'Function.swap₂', 'Exists.classicalRecOn'],
     ),
     NodoCobertura(
         id='mathlib-ringtheory-integralclosure',
@@ -1208,7 +1225,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.RingTheory.IntegralClosure', teoremas=209,
         dependencies=['mathlib-algebra-polynomial', 'mathlib-ringtheory-dedekinddomain', 'mathlib-ringtheory-localization', 'mathlib-ringtheory-polynomial', 'mathlib-ringtheory-tensorproduct'],
         keywords=['integral', 'closure', 'algebra', 'integrally', 'closed', 'norm', 'finite', 'lift', 'zero', 'adjoin', 'apply', 'equiv', 'restrict', 'trace', 'exists', 'tower', 'field', "restrict'", 'elem', 'coeff', 'comp', 'smul', 'almost', 'localization'],
-        nombres=['IntegralClosure', 'IsIntegrallyClosedIn', 'IsIntegrallyClosed', 'IsIntegral', 'IsAlmostIntegral'],
+        nombres=['IsIntegral', 'Algebra.IsIntegral', 'IsIntegrallyClosed', 'IsIntegrallyClosedIn', 'IsIntegralClosure'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-basis',
@@ -1218,7 +1235,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.LinearAlgebra.Basis', teoremas=207,
         dependencies=['mathlib-data-fin', 'mathlib-linearalgebra-dual', 'mathlib-linearalgebra-finsupp', 'mathlib-linearalgebra-linearindependent', 'mathlib-linearalgebra-span'],
         keywords=['repr', 'apply', 'flag', 'range', 'span', 'equiv', 'reindex', 'self', 'smul', 'extend', 'linear', 'prod', 'basis', 'coord', 'symm', 'constr', 'exists', 'zero', 'exact', 'fintype', 'coords', 'subset', 'independent', 'singleton'],
-        nombres=['Basis'],
+        nombres=['Module.Basis', 'Module.Basis.ofEquivFun', 'LinearMap.leftInverse', 'Module.Basis.equivFun', 'Module.Basis.ofSplitExact'],
     ),
     NodoCobertura(
         id='mathlib-categorytheory-objectproperty',
@@ -1228,7 +1245,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.CategoryTheory.ObjectProperty', teoremas=206,
         dependencies=['mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-categorytheory-morphismproperty', 'mathlib-categorytheory-shift', 'mathlib-order-booleanalgebra', 'mathlib-order-completelattice'],
         keywords=['closure', 'shape', 'limits', 'prop', 'colimits', 'under', 'closed', 'strict', 'unop', 'shift', 'preserves', 'monotone', 'small', 'retract', 'equivalence', 'zero', 'colimit', 'congr', 'limit', 'singleton', 'self', 'cardinal', 'exists', 'finite'],
-        nombres=['ObjectProperty', 'IsClosedUnderIsomorphisms', 'ColimitOfShape', 'IsClosedUnderColimitsOfShape', 'ContainsZero'],
+        nombres=['CategoryTheory.ObjectProperty.Small', 'CategoryTheory.ObjectProperty', 'CategoryTheory.ObjectProperty.HasCardinalLT', 'CategoryTheory.ObjectProperty.IsLocal', 'CategoryTheory.ObjectProperty.IsStableUnderRetracts'],
     ),
     NodoCobertura(
         id='mathlib-data-nnreal',
@@ -1248,7 +1265,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Geometry.RingedSpace', teoremas=203,
         dependencies=['mathlib-algebra-category', 'mathlib-algebra-order', 'mathlib-categorytheory-adjunction', 'mathlib-categorytheory-limits', 'mathlib-topology-category'],
         keywords=['restrict', 'stalk', 'space', 'open', 'basic', 'comp', 'base', 'pullback', 'sheafed', 'colimit', 'zero', 'germ', 'cone', 'presheaf', 'lift', 'image', 'ringed', 'apply', 'congr', 'left', 'preimage', 'limit', 'unit', 'locally'],
-        nombres=['RingedSpace', 'LocallyRingedSpace', 'Hom', 'IsOpenImmersion', 'SheafedSpace'],
+        nombres=['AlgebraicGeometry.SheafedSpace', 'AlgebraicGeometry.SheafedSpace.IsOpenImmersion', 'AlgebraicGeometry.LocallyRingedSpace', 'AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion', 'AlgebraicGeometry.PresheafedSpace.IsOpenImmersion'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-finsupp',
@@ -1258,7 +1275,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.LinearAlgebra.Finsupp', teoremas=203,
         dependencies=['mathlib-algebra-bigoperators', 'mathlib-algebra-monoidalgebra', 'mathlib-algebra-order', 'mathlib-algebra-polynomial', 'mathlib-data-finsupp', 'mathlib-linearalgebra-basis'],
         keywords=['linear', 'combination', 'apply', 'finsupp', 'single', 'equiv', 'supported', 'span', 'domain', 'range', 'symm', 'comp', 'surjective', 'lmap', 'lsingle', 'lcongr', 'exists', 'prod', 'lsum', 'left', 'splitting', 'fintype', 'lequiv', 'smul'],
-        nombres=['Finsupp'],
+        nombres=['Fintype.linearCombination', 'Fintype.bilinearCombination', 'Finsupp.LinearEquiv.finsuppUnique', 'Finsupp.addSingleEquiv', 'Module.subsingletonEquiv'],
     ),
     NodoCobertura(
         id='mathlib-linearalgebra-dual',
@@ -1268,7 +1285,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.LinearAlgebra.Dual', teoremas=201,
         dependencies=['mathlib-linearalgebra-basis', 'mathlib-linearalgebra-dimension', 'mathlib-linearalgebra-span', 'mathlib-ringtheory-tensorproduct'],
         keywords=['dual', 'annihilator', 'apply', 'equiv', 'coannihilator', 'eval', 'range', 'basis', 'quot', 'distrib', 'flip', 'injective', 'surjective', 'finrank', 'base', 'change', 'span', 'linear', 'pairing', 'restrict', 'zero', 'comp', 'symm', 'bijective'],
-        nombres=['Dual', 'DualBases', 'IsReflexive'],
+        nombres=['Module.Dual', 'Module.IsReflexive', 'LinearEquiv.dualMap', 'Module.DualBases', 'LinearMap.dualMap'],
     ),
     NodoCobertura(
         id='mathlib-data-sum',
@@ -1278,7 +1295,7 @@ NODOS_MATHLIB = [
         modulo='Mathlib.Data.Sum', teoremas=200,
         dependencies=['mathlib-data-finset', 'mathlib-logic-function', 'mathlib-order-heyting', 'mathlib-order-hom', 'mathlib-order-interval'],
         keywords=['apply', 'symm', 'left', 'right', 'update', 'assoc', 'mono', 'order', 'congr', 'lift', 'dual', 'punit', 'elim', 'swap', 'lift₂', 'injective', 'empty', 'exists', 'strict', 'distrib', 'antidistrib', 'comp', 'refl', 'trans'],
-        nombres=['Sum'],
+        nombres=[],
     ),
     NodoCobertura(
         id='mathlib-numbertheory-arithmeticfunction',
@@ -1288,6 +1305,6 @@ NODOS_MATHLIB = [
         modulo='Mathlib.NumberTheory.ArithmeticFunction', teoremas=200,
         dependencies=['mathlib-algebra-order', 'mathlib-analysis-specialfunctions', 'mathlib-data-nat'],
         keywords=['apply', 'factors', 'moebius', 'zeta', 'card', 'prime', 'prod', 'zero', 'sigma', 'carmichael', 'mangoldt', 'distinct', 'squarefree', 'multiplicative', 'dirichlet', 'inverse', 'divisors', 'pmul', 'ppow', 'smul', 'unit', 'factorization', 'pdiv', 'totient'],
-        nombres=['ArithmeticFunction', 'Carmichael', 'IsMultiplicative'],
+        nombres=['ArithmeticFunction', 'ArithmeticFunction.IsMultiplicative', 'ArithmeticFunction.Carmichael'],
     ),
 ]

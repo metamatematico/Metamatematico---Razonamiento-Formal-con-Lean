@@ -171,7 +171,9 @@ def recorrer():
 def verificar(filas, n, semilla=20260904):
     """`#check` sobre una muestra. Existe porque leer del fuente NO basta.
 
-    §7.7 de este proyecto: 95 de 447 nombres deducidos de la ruta no existian.
+    §7.7 de este proyecto: 226 de 447 nombres deducidos de la ruta no eran un
+    termino (primero se conto 95: el verificador se saturaba en los 100
+    errores de Lean).
     Aqui los nombres se leen de la declaracion, que es otra cosa — pero
     «declarado en el fuente» y «accesible en el entorno» tampoco coinciden
     siempre. Se comprueba en vez de suponerlo.
@@ -184,10 +186,14 @@ def verificar(filas, n, semilla=20260904):
     io.open(ruta, "w", encoding="utf-8").write(src)
     t0 = time.time()
     try:
-        p = subprocess.run(["lake", "env", "lean", ruta], cwd=RAIZ,
+        p = subprocess.run(["lake", "env", "lean", "-DmaxErrors=100000", ruta], cwd=RAIZ,
                            capture_output=True, text=True, encoding="utf-8",
                            errors="replace", timeout=1800)
         salida = (p.stdout or "") + (p.stderr or "")
+        # Lean se para a los 100 errores y lo de detras contaria como valido:
+        # asi dio `verificar_nombres_generados.py` 95 fallos de 226 (28-09).
+        if "maximum number of errors" in salida:
+            raise SystemExit("Lean se paro en maxErrors: resultado no fiable")
     except Exception as e:                       # noqa: BLE001
         return None, "no se pudo correr Lean: %s" % type(e).__name__
     finally:

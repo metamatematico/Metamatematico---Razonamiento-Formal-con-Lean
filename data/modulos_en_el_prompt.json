@@ -1,0 +1,234 @@
+{
+ "grafo": {
+  "nodos": 351,
+  "morfismos": 1580,
+  "hash": "3996bde8593857b3"
+ },
+ "fecha": "2026-09-28",
+ "semilla": 20260928,
+ "contexto": 5,
+ "bancos": {
+  "proofnet": {
+   "filas": 329,
+   "sin_verdad": 42,
+   "con_algun_modulo_en_el_contexto": 216,
+   "solo_modulos_o_areas_en_el_contexto": 35,
+   "MODULO": {
+    "apariciones": 557,
+    "filas_con_alguna": 216,
+    "acierto": 3.1,
+    "nulo": 0.8,
+    "razon": 3.66,
+    "ic95_diferencia_puntos": [
+     1.0,
+     3.6
+    ],
+    "nodos_distintos": 88,
+    "mas_frecuentes": [
+     [
+      "mathlib-topology-order",
+      43
+     ],
+     [
+      "mathlib-order-interval",
+      32
+     ],
+     [
+      "mathlib-topology-compactness",
+      29
+     ],
+     [
+      "mathlib-grouptheory-specificgroups",
+      23
+     ],
+     [
+      "mathlib-data-set",
+      21
+     ]
+    ]
+   },
+   "MODULO_cuando_no_hay_concepto": {
+    "apariciones": 119,
+    "filas_con_alguna": 33,
+    "acierto": 1.7,
+    "nulo": 0.6,
+    "razon": 2.8,
+    "ic95_diferencia_puntos": [
+     -0.7,
+     3.6
+    ],
+    "nodos_distintos": 51,
+    "mas_frecuentes": [
+     [
+      "mathlib-topology-order",
+      8
+     ],
+     [
+      "mathlib-order-interval",
+      8
+     ],
+     [
+      "mathlib-data-set",
+      8
+     ],
+     [
+      "mathlib-topology-compactness",
+      7
+     ],
+     [
+      "mathlib-measuretheory-integral",
+      7
+     ]
+    ]
+   },
+   "CONCEPTO": {
+    "apariciones": 727,
+    "filas_con_alguna": 275,
+    "acierto": 45.3,
+    "nulo": 12.2,
+    "razon": 3.71,
+    "ic95_diferencia_puntos": [
+     29.6,
+     36.4
+    ],
+    "nodos_distintos": 76,
+    "mas_frecuentes": [
+     [
+      "group-theory",
+      66
+     ],
+     [
+      "subgroups-cosets",
+      45
+     ],
+     [
+      "abelian-groups",
+      25
+     ],
+     [
+      "real-analysis",
+      23
+     ],
+     [
+      "hereditarily-finite-sets",
+      21
+     ]
+    ]
+   },
+   "veredicto_MODULO": "APORTAN",
+   "veredicto_CONCEPTO": "APORTAN"
+  },
+  "herald": {
+   "filas": 5000,
+   "sin_verdad": 970,
+   "con_algun_modulo_en_el_contexto": 2144,
+   "solo_modulos_o_areas_en_el_contexto": 92,
+   "MODULO": {
+    "apariciones": 5313,
+    "filas_con_alguna": 2144,
+    "acierto": 8.5,
+    "nulo": 0.7,
+    "razon": 11.34,
+    "ic95_diferencia_puntos": [
+     7.1,
+     8.4
+    ],
+    "nodos_distintos": 121,
+    "mas_frecuentes": [
+     [
+      "mathlib-analysis-real",
+      197
+     ],
+     [
+      "mathlib-analysis-complex",
+      186
+     ],
+     [
+      "mathlib-geometry-euclidean",
+      177
+     ],
+     [
+      "mathlib-topology-order",
+      164
+     ],
+     [
+      "mathlib-data-real",
+      144
+     ]
+    ]
+   },
+   "MODULO_cuando_no_hay_concepto": {
+    "apariciones": 431,
+    "filas_con_alguna": 92,
+    "acierto": 3.7,
+    "nulo": 0.5,
+    "razon": 7.37,
+    "ic95_diferencia_puntos": [
+     1.7,
+     4.8
+    ],
+    "nodos_distintos": 97,
+    "mas_frecuentes": [
+     [
+      "mathlib-numbertheory-modularforms",
+      17
+     ],
+     [
+      "mathlib-order-interval",
+      17
+     ],
+     [
+      "mathlib-data-set",
+      16
+     ],
+     [
+      "mathlib-topology-order",
+      16
+     ],
+     [
+      "mathlib-algebra-order",
+      15
+     ]
+    ]
+   },
+   "CONCEPTO": {
+    "apariciones": 16361,
+    "filas_con_alguna": 4714,
+    "acierto": 9.2,
+    "nulo": 0.9,
+    "razon": 10.14,
+    "ic95_diferencia_puntos": [
+     7.9,
+     8.8
+    ],
+    "nodos_distintos": 142,
+    "mas_frecuentes": [
+     [
+      "ring-theory",
+      732
+     ],
+     [
+      "nat-trans",
+      681
+     ],
+     [
+      "linear-algebra",
+      669
+     ],
+     [
+      "commutative-algebra",
+      642
+     ],
+     [
+      "group-homomorphisms",
+      620
+     ]
+    ]
+   },
+   "veredicto_MODULO": "APORTAN",
+   "veredicto_CONCEPTO": "APORTAN"
+  }
+ },
+ "decide": "APORTAN",
+ "segundos": 561
+}

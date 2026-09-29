@@ -341,6 +341,11 @@ MEDICIONES = (
     "funtor_mathlib.json",
     "fibracion_del_grafo.json",
     "viajes.json",
+    # lo que Lean dice del grafo; se rehacen con `python -m scripts.anclas
+    # --sondear`
+    "contrapartes_formales.json",
+    "categorias_del_grafo.json",
+    "anclas.json",
 )
 
 
