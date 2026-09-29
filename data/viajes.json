@@ -1,74 +1,74 @@
 {
   "grafo": {
-    "nodos": 353,
-    "morfismos": 1586,
-    "hash": "76eb8e1b702025db"
+    "nodos": 351,
+    "morfismos": 1580,
+    "hash": "3996bde8593857b3"
   },
-  "pares": 1436,
-  "con_viaje": 105,
-  "tasa": 0.0731,
+  "pares": 1439,
+  "con_viaje": 108,
+  "tasa": 0.0751,
   "nulo_base_directa": 0.068,
   "ventaja_sobre_el_nulo": 1.1,
   "por_area": {
     "Logic": {
       "con_viaje": 8,
-      "pares": 34
+      "pares": 33
+    },
+    "Topology": {
+      "con_viaje": 13,
+      "pares": 191
     },
     "MeasureTheory": {
       "con_viaje": 9,
       "pares": 72
     },
-    "Topology": {
+    "Algebra": {
       "con_viaje": 13,
-      "pares": 164
-    },
-    "Geometry": {
-      "con_viaje": 1,
-      "pares": 73
+      "pares": 163
     },
     "AlgebraicTopology": {
       "con_viaje": 7,
       "pares": 46
     },
-    "Algebra": {
-      "con_viaje": 11,
-      "pares": 163
-    },
-    "ModelTheory": {
+    "Geometry": {
       "con_viaje": 1,
-      "pares": 13
+      "pares": 73
     },
     "OrderTheory": {
       "con_viaje": 2,
       "pares": 57
     },
-    "RepresentationTheory": {
-      "con_viaje": 2,
-      "pares": 55
+    "ModelTheory": {
+      "con_viaje": 1,
+      "pares": 13
     },
     "RingTheory": {
       "con_viaje": 10,
       "pares": 104
     },
+    "Analysis": {
+      "con_viaje": 14,
+      "pares": 121
+    },
     "GroupTheory": {
       "con_viaje": 5,
       "pares": 55
     },
-    "FieldTheory": {
-      "con_viaje": 4,
-      "pares": 55
+    "CategoryTheory": {
+      "con_viaje": 2,
+      "pares": 146
     },
     "LinearAlgebra": {
       "con_viaje": 7,
       "pares": 123
     },
-    "Analysis": {
-      "con_viaje": 14,
-      "pares": 121
+    "RepresentationTheory": {
+      "con_viaje": 2,
+      "pares": 55
     },
-    "CategoryTheory": {
-      "con_viaje": 1,
-      "pares": 146
+    "FieldTheory": {
+      "con_viaje": 4,
+      "pares": 55
     },
     "AlgebraicGeometry": {
       "con_viaje": 6,
@@ -77,10 +77,6 @@
     "Combinatorics": {
       "con_viaje": 0,
       "pares": 44
-    },
-    "NumberTheory": {
-      "con_viaje": 0,
-      "pares": 23
     },
     "Probability": {
       "con_viaje": 1,
@@ -125,7 +121,7 @@
       "area_origen": "Algebra",
       "destino": "Topology",
       "soporte": "algebraic-topology",
-      "candidatos": 20
+      "candidatos": 21
     },
     {
       "origen": "different-ideal",
@@ -182,6 +178,13 @@
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
       "candidatos": 2
+    },
+    {
+      "origen": "homological-algebra",
+      "area_origen": "Algebra",
+      "destino": "CategoryTheory",
+      "soporte": "homological-algebra-cat",
+      "candidatos": 12
     },
     {
       "origen": "ideals-quotient-rings",
@@ -350,6 +353,13 @@
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
       "candidatos": 2
+    },
+    {
+      "origen": "homological-algebra-cat",
+      "area_origen": "CategoryTheory",
+      "destino": "Algebra",
+      "soporte": "homological-algebra",
+      "candidatos": 18
     },
     {
       "origen": "algebraic-combinatorics",
@@ -805,6 +815,13 @@
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
       "candidatos": 2
+    },
+    {
+      "origen": "sheafed-space-complexes",
+      "area_origen": "Topology",
+      "destino": "Algebra",
+      "soporte": "homological-algebra",
+      "candidatos": 19
     },
     {
       "origen": "simplex-category",

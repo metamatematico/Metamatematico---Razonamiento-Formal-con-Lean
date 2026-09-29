@@ -1,32 +1,32 @@
 {
  "grafo": {
-  "nodos": 353,
-  "morfismos": 1586,
-  "hash": "76eb8e1b702025db"
+  "nodos": 351,
+  "morfismos": 1580,
+  "hash": "3996bde8593857b3"
  },
- "medibles": 430,
+ "medibles": 428,
  "confirmadas": 263,
- "invertidas": 66,
+ "invertidas": 65,
  "por_clase": {
   "curada": {
    "medibles": 152,
-   "confirmadas": 112,
-   "invertidas": 10,
+   "confirmadas": 113,
+   "invertidas": 9,
    "independientes": 30,
-   "tasa_pct": 73.68421052631578,
-   "nulo_pct": 31.303306898099652,
-   "factor": 2.3538794404749925,
-   "pares_del_nulo": 6683
+   "tasa_pct": 74.3421052631579,
+   "nulo_pct": 30.63235294117647,
+   "factor": 2.4269146221290145,
+   "pares_del_nulo": 6800
   },
   "jerarquia": {
-   "medibles": 269,
-   "confirmadas": 142,
+   "medibles": 267,
+   "confirmadas": 141,
    "invertidas": 56,
-   "independientes": 71,
-   "tasa_pct": 52.78810408921933,
-   "nulo_pct": 24.846427416747492,
-   "factor": 2.124575223786017,
-   "pares_del_nulo": 6186
+   "independientes": 70,
+   "tasa_pct": 52.80898876404494,
+   "nulo_pct": 24.88599348534202,
+   "factor": 2.1220365903876695,
+   "pares_del_nulo": 6140
   },
   "cobertura": {
    "medibles": 9,
@@ -39,8 +39,8 @@
    "pares_del_nulo": 9
   }
  },
- "independientes": 101,
- "azar_pct": 29.35893001268304,
+ "independientes": 100,
+ "azar_pct": 29.579456730094908,
  "skills_envoltorio_categorico": [
   "cat-basics",
   "mathlib-algebra-category",
@@ -49,10 +49,10 @@
   "module-theory"
  ],
  "sin_envoltorio": {
-  "medibles": 406,
+  "medibles": 404,
   "confirmadas": 245,
-  "invertidas": 65,
-  "azar_pct": 29.82221691922205
+  "invertidas": 64,
+  "azar_pct": 30.049845141308555
  },
  "lista_invertidas": [
   [
@@ -294,10 +294,6 @@
   [
    "exact-sequences",
    "abelian-categories"
-  ],
-  [
-   "homological-algebra",
-   "homological-algebra-cat"
   ],
   [
    "module-theory",
@@ -576,10 +572,6 @@
   [
    "area-ringtheory",
    "localization"
-  ],
-  [
-   "area-ringtheory",
-   "mathlib-ringtheory-gradedalgebra"
   ],
   [
    "area-ringtheory",

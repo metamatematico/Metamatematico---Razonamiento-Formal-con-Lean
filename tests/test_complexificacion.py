@@ -315,12 +315,23 @@ class TestComplexificacionEnchufada:
         # `schemes` pasa a depender de `algebraic-geometry` en vez de
         # `projective-varieties`, que iba contra la convencion
         # general->especifico del grafo.
-        assert len(res.colimites_preservados) == 24
+        # 24 -> 30 por las dos flechas corregidas el 28-09-2026 (ver
+        # test_interpretacion::test_casi_todas_son_coproducto).
+        assert len(res.colimites_preservados) == 30
 
-    def test_los_huecos_bajan(self, corrida):
-        _g, _pm, _cb, _cong, antes, _res, _cn, gaps1 = corrida
+    def test_cierra_dos_huecos_y_abre_dos(self, corrida):
+        """Antes cerraba dos de tres y quedaba uno. Desde el 28-09-2026 cierra
+        los mismos dos pero ABRE otros dos, y los dos nuevos contienen el
+        objeto que acaba de insertar: `join[homological-algebra,
+        point-set-topology]` pasa a ser componente de patrones que no tienen
+        colimite. La torre no se cierra en una pasada."""
+        _g, _pm, _cb, _cong, antes, res, _cn, gaps1 = corrida
         assert antes[2] == 3
-        assert len(gaps1) == 1
+        assert res.huecos_cerrados == 2
+        assert len(gaps1) == 3
+        nuevo = next(x.skill_id for x in res.nuevos
+                     if "homological-algebra" in str(x))
+        assert sum(nuevo in g.component_ids for g in gaps1) == 2
 
     def test_declara_la_congruencia_constitutiva(self, corrida):
         """Un colimite viene CON su co-cono: que las patas de eta(P) conmuten
@@ -346,37 +357,47 @@ class TestComplexificacionEnchufada:
 
     # ── LO QUE NO CONSIGUE, dicho con la misma claridad ──────────────────
 
-    def test_no_produce_ni_un_solo_objeto_emergente(self, corrida):
-        """El resultado honesto, y hay que dejarlo escrito.
+    def test_produce_un_objeto_emergente_de_orden_dos(self, corrida):
+        """El resultado honesto cambio, y hay que dejarlo escrito.
 
         `eta(P)` se inserta justo encima de las componentes de P, luego su
         orden irreducible es `1 + max(orden de las componentes)`. Con todas las
-        componentes en orden 0 sale orden 1, siempre. La complexificacion
-        cierra huecos; no crea emergencia.
+        componentes en orden 0 sale orden 1, siempre; y hasta el 28-09-2026
+        todas lo estaban, asi que la complexificacion cerraba huecos sin crear
+        emergencia.
+
+        Al corregir `homological-algebra-cat -> homological-algebra`,
+        homological-algebra pasa a ser colimite —de {exact-sequences,
+        homological-algebra-cat}—, o sea de orden 1. Y el hueco
+        {homological-algebra, point-set-topology}, que tiene cotas pero no un
+        minimo (`sheafed-space-complexes` y `derived-category` estan encima y
+        no se comparan), se cierra con un objeto de orden 1 + 1 = 2. Es la
+        primera vez que el paso produce emergencia. Su contenido es «un
+        espacio con complejos por debajo de los haces y de la categoria
+        derivada»: lo que `sheafed-space-complexes` queria ser.
         """
         from nucleo.graph.complexity import orden_irreducible
-        g, _pm, cb, _c, _a, res, _cn, _gaps = corrida
+        g, pm, cb, _c, _a, res, _cn, _gaps = corrida
         orden = orden_irreducible(g, cb)
+        por_orden = {}
         for obj in res.nuevos:
-            assert orden.get(obj.skill_id) <= 1, (
-                f"{obj.skill_id} salio de orden {orden.get(obj.skill_id)}: si "
-                "la complexificacion empieza a producir emergencia, este test "
-                "hay que reescribirlo, que seria una buena noticia"
-            )
+            comps = frozenset(c for p in obj.patrones if pm.get_pattern(p)
+                              for c in pm.get_pattern(p).component_ids)
+            por_orden[comps] = orden.get(obj.skill_id)
+        assert por_orden == {
+            frozenset({"field-theory", "ring-theory"}): 1,
+            frozenset({"homological-algebra", "point-set-topology"}): 2,
+        }
 
-    def test_los_emergentes_siguen_siendo_los_dos_del_grafo_curado(self, corrida):
-        """Antes y despues del paso: los mismos dos, y ninguno es emergente."""
+    def test_los_emergentes_son_dos_curados_y_uno_complexificado(self, corrida):
+        """Despues del paso: los dos del grafo curado —`affine-varieties` y
+        `graded-objects`— y el que acaba de producir la complexificacion."""
         from nucleo.graph.complexity import objetos_emergentes
         g, _pm, cb, *_ = corrida
-        em = objetos_emergentes(g, cb)
-        assert set(em) == {"arithmetic-geometry", "affine-varieties",
-                           "sheafed-space-complexes", "graded-objects"}
-        for k in em:
-            sk = g.get_skill(k)
-            assert not sk.metadata.get("emergente"), (
-                f"{k} lo produjo la complexificacion: si eso pasa, el paso SI "
-                "genera emergencia y hay que reescribir este test"
-            )
+        em = set(objetos_emergentes(g, cb))
+        producidos = {k for k in em if g.get_skill(k).metadata.get("emergente")}
+        assert em - producidos == {"affine-varieties", "graded-objects"}
+        assert len(producidos) == 1
 
     def test_la_palanca_esta_identificada(self, corrida):
         """Donde estaria el orden >= 2, y por que no se alcanza hoy.
@@ -406,10 +427,19 @@ class TestComplexificacionEnchufada:
         # functors, homological-algebra, operator-theory}`, donde dos patas de
         # cuatro no son canonicas—.
         #
-        # Lo que el test sigue vigilando es la forma del limite: si un hueco
-        # que daria orden >= 2 GANARA cotas superiores, el paso si produciria
-        # emergencia y habria que reescribir esto.
-        assert sin_cotas == darian_2, (
-            "un hueco que daria orden >= 2 tiene ahora cotas superiores: la "
-            "complexificacion podria cerrarlo y producir emergencia"
-        )
+        # Lo que el test vigilaba es la forma del limite: si un hueco que daria
+        # orden >= 2 GANABA cotas superiores, el paso produciria emergencia.
+        #
+        # PASO el 28-09-2026. Tras una pasada quedan tres huecos que darian
+        # orden >= 2: el espurio, sin cotas, y DOS con cotas, los dos con el
+        # objeto emergente recien insertado entre sus componentes. Una segunda
+        # pasada los podria cerrar y seguir la torre. Queda escrito como el
+        # siguiente experimento, no como un hecho.
+        assert darian_2 == 3
+        assert sin_cotas == 1
+        con_cotas = [gap for gap in gaps
+                     if not all(orden.get(c, 0) == 0 for c in gap.component_ids)
+                     and find_cocones(list(gap.component_ids), g)]
+        assert len(con_cotas) == 2
+        assert all(any(g.get_skill(c).metadata.get("emergente")
+                       for c in gap.component_ids) for gap in con_cotas)

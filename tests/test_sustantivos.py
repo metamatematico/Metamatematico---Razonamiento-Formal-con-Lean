@@ -7,7 +7,7 @@ Dos cosas distintas, y conviene no confundirlas:
 
   · la LISTA es correcta y se guarda. 34 084 sustantivos leidos de la
     declaracion en el fuente de Mathlib, no deducidos de la ruta. Verificado
-    con `#check`: 200 de 200 existen, frente al 77,4 % de los deducidos.
+    con `#check`: 200 de 200 existen, frente al 49,4 % de los deducidos.
 
   · la VIA de inyectarlos —los sustantivos del modulo de cada nodo— se midio
     y PIERDE. A volumen igualado contra ProofNet:

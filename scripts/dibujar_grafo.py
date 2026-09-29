@@ -186,13 +186,23 @@ def main(_):
            and m.source_id in pos and m.target_id in pos]
 
     COL = {"SET": "g", "CAT": "c", "LOG": "l", "TYPE": "t"}
+    # LAS TACTICAS SI EMITEN. Esto decia «no emiten ninguna» y emiten 11,
+    # todas hacia las estrategias; la frase se corrigio a mano en dos
+    # documentos y seguia saliendo mal de aqui. Se cuenta.
+    tacs = set(tac)
+    entran = sum(1 for m in g.morphisms if m.target_id in tacs
+                 and m.source_id not in tacs and m.morphism_type != MT.IDENTITY)
+    salen = [m.target_id for m in g.morphisms if m.source_id in tacs
+             and m.target_id not in tacs and m.morphism_type != MT.IDENTITY]
     aria = ("El grafo del runtime como arbol radial: %d nodos que salen de los "
             "%d pilares fundacionales del centro hacia las sub-ramas de fuera, "
             "con el angulo repartido por tamaño de subarbol. Los %d generados "
             "desde Mathlib y los %d de area van en tono mas claro porque no "
             "estan interpretados categoricamente. Las %d tacticas se dibujan "
-            "aparte porque son sumideros: reciben aristas y no emiten ninguna."
-            % (len(S), len(raices), len(gen), len(areas), len(tac)))
+            "aparte porque casi no emiten: reciben %d aristas y solo emiten "
+            "%d, todas hacia %d estrategias."
+            % (len(S), len(raices), len(gen), len(areas), len(tac),
+               entran, len(salen), len(set(salen))))
     p = ['<svg xmlns="http://www.w3.org/2000/svg" role="img" '
          'id="fig-grafo" aria-label="%s" viewBox="0 0 %d %d">'
          % (aria, W, H)]

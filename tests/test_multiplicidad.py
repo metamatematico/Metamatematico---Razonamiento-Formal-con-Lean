@@ -163,9 +163,12 @@ class TestMultiplicidadDisponible:
         multiplicidad perdida por error, es una arista verdadera haciendo su
         trabajo.
 
-        Y la multiplicidad no desaparecio: se MUDO. Las dos que quedan estan en
-        `sheafed-space-complexes` —el vertice nuevo, el de orden 3— y en
-        `homological-algebra-cat`.
+        Y la multiplicidad no desaparecio: se MUDO. Estuvo en
+        `sheafed-space-complexes` —entonces de orden 3— y en
+        `homological-algebra-cat`. El 28-09-2026 se corrigio la flecha
+        `arithmetic-geometry -> sheafed-space-complexes`, que estaba al reves;
+        el vertice dejo de ser colimite y la pareja libre que queda vive en
+        `ergodic-theory`.
         """
         import itertools
         from nucleo.graph.category import SkillCategory
@@ -190,7 +193,7 @@ class TestMultiplicidadDisponible:
             "ella la condicion necesaria para los enlaces complejos."
         )
         apices = {j for j, _S, _T in libres}
-        assert "sheafed-space-complexes" in apices, (
-            "la multiplicidad ya no vive en el vertice de orden 3: si eso "
-            "cambio, revisa que la emergencia sigue en pie"
+        assert apices == {"ergodic-theory"}, (
+            "la multiplicidad se mudo otra vez (%s): mirar que arista la "
+            "movio antes de actualizar esto" % sorted(apices)
         )

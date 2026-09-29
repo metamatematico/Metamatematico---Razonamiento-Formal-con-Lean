@@ -252,7 +252,7 @@ def main(_):
     p.append(txt(186, 298, "1 · EL GRAFO PREPARA EL PROMPT", "b"))
     p.append(txt(186, 318, "conceptos activados · nombres de Mathlib "
                            "comprobados con #check · ejemplos few-shot", "s"))
-    p.append(txt(186, 336, "APORTA · 16,5× sobre el azar, medido contra ProofNet",
+    p.append(txt(186, 336, "APORTA · 16,4× sobre el azar, medido contra ProofNet",
                  "s"))
 
     # ── 2 · el LLM formaliza ───────────────────────────────────────────────

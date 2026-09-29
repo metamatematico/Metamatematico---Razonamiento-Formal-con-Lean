@@ -4,7 +4,7 @@
 POR QUE ESTA Y NO EL GRAFO DE SKILLS
 ------------------------------------
 El grafo de skills es un ÍNDICE DE VOCABULARIO y como tal funciona: ofrece
-nombres de Mathlib al prompt y bate a su nulo 16,5×. Lo que no es, y las
+nombres de Mathlib al prompt y bate a su nulo 16,4×. Lo que no es, y las
 mediciones lo dicen, es el sustrato de un lazo generador-verificador: la
 fibración sobre áreas mide 0,1 % contra un nulo de 4,3 %, y el viaje entre
 áreas 1,1× sobre el azar.

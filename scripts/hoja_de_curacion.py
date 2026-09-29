@@ -13,7 +13,7 @@ la decision. Y con todo lo que si se puede, ya resuelto.
 QUE TRAE CADA ENTRADA
 ---------------------
   · los sustantivos mas citados del modulo, LEIDOS DE SU DECLARACION
-    (no deducidos de la ruta: de los deducidos, 95 de 447 no existian)
+    (no deducidos de la ruta: de los deducidos, 226 de 447 no son un termino)
   · los conceptos que el grafo ya tiene en esa area, como padres candidatos
   · si el area tiene rama en Mathlib
 

@@ -1,16 +1,16 @@
 {
  "nivel": 2,
  "conceptos": 1139,
- "conceptos_cubiertos": 211,
+ "conceptos_cubiertos": 228,
  "teoremas": 173636,
- "teoremas_cubiertos": 137476,
+ "teoremas_cubiertos": 138509,
  "por_area": {
   "Algebra": {
    "cubiertos": 25410,
    "totales": 27560
   },
   "AlgebraicGeometry": {
-   "cubiertos": 1643,
+   "cubiertos": 1804,
    "totales": 2906
   },
   "AlgebraicTopology": {
@@ -30,7 +30,7 @@
    "totales": 5153
   },
   "Computability": {
-   "cubiertos": 221,
+   "cubiertos": 450,
    "totales": 1130
   },
   "Condensed": {
@@ -42,15 +42,15 @@
    "totales": 189
   },
   "Data": {
-   "cubiertos": 16552,
+   "cubiertos": 16640,
    "totales": 19303
   },
   "Dynamics": {
-   "cubiertos": 245,
+   "cubiertos": 276,
    "totales": 666
   },
   "FieldTheory": {
-   "cubiertos": 812,
+   "cubiertos": 843,
    "totales": 2113
   },
   "Geometry": {
@@ -58,7 +58,7 @@
    "totales": 3846
   },
   "GroupTheory": {
-   "cubiertos": 1944,
+   "cubiertos": 2027,
    "totales": 3864
   },
   "InformationTheory": {
@@ -78,11 +78,11 @@
    "totales": 9011
   },
   "ModelTheory": {
-   "cubiertos": 168,
+   "cubiertos": 277,
    "totales": 972
   },
   "NumberTheory": {
-   "cubiertos": 2648,
+   "cubiertos": 2793,
    "totales": 4906
   },
   "Order": {
@@ -94,15 +94,15 @@
    "totales": 3117
   },
   "RepresentationTheory": {
-   "cubiertos": 454,
+   "cubiertos": 474,
    "totales": 673
   },
   "RingTheory": {
-   "cubiertos": 7371,
+   "cubiertos": 7483,
    "totales": 12864
   },
   "SetTheory": {
-   "cubiertos": 2487,
+   "cubiertos": 2511,
    "totales": 2532
   },
   "Topology": {
@@ -132,7 +132,6 @@
   "NumberTheory.LegendreSymbol": 170,
   "Topology.ContinuousOn": 169,
   "Data.Vector": 166,
-  "AlgebraicGeometry.ProjectiveSpectrum": 161,
   "Analysis.Seminorm": 159,
   "FieldTheory.Minpoly": 157,
   "RingTheory.Coalgebra": 157,
@@ -148,7 +147,6 @@
   "Data.Stream": 147,
   "LinearAlgebra.Multilinear": 147,
   "CategoryTheory.Generator": 146,
-  "NumberTheory.Real": 145,
   "Data.WSeq": 142,
   "NumberTheory.Zsqrtd": 141,
   "Topology.Homeomorph": 141,
@@ -197,7 +195,6 @@
   "Computability.AkraBazzi": 113,
   "LinearAlgebra.Alternating": 112,
   "Order.Defs": 110,
-  "ModelTheory.Arithmetic": 109,
   "Topology.CWComplex": 109,
   "CategoryTheory.Galois": 108,
   "Analysis.Polynomial": 107,
@@ -215,7 +212,6 @@
   "LinearAlgebra.SesquilinearForm": 101,
   "Order.BooleanSubalgebra": 99,
   "RingTheory.DividedPowers": 99,
-  "Computability.Partrec": 98,
   "Order.Preorder": 98,
   "RingTheory.KrullDimension": 96,
   "Data.Setoid": 95,
@@ -230,6 +226,10 @@
   "Data.QPF": 90,
   "GroupTheory.Complement": 90,
   "Algebra.CubicDiscriminant": 89,
-  "Algebra.Regular": 89
+  "Algebra.Regular": 89,
+  "NumberTheory.RamificationInertia": 89,
+  "Topology.LocallyConstant": 88,
+  "AlgebraicTopology.SimplicialObject": 86,
+  "LinearAlgebra.PiTensorProduct": 86
  }
 }

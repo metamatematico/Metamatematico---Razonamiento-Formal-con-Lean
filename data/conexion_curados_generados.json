@@ -1,10 +1,10 @@
 {
- "curados": 195,
- "generados": 125,
+ "curados": 228,
+ "generados": 123,
  "cruzan": {
-  "curado->generado": 125
+  "curado->generado": 123
  },
- "costura_al_pilar": 125,
+ "costura_al_pilar": 123,
  "sin_curado_en_su_cierre": [],
  "cuelgan_solo_del_pilar": [],
  "aristas_que_faltan": []

@@ -4752,6 +4752,10 @@ class Nucleo:
     #: Nombres que NO se ofrecen: namespaces y conceptos que esta version de
     #: Mathlib no tiene. Ofrecerlos seria reintroducir el problema que se
     #: viene a resolver.
+    #:
+    #: A esto se suma `interpretacion.SIN_VERIFICAR_EN_ESTE_ARBOL` (ver
+    #: `_nombres_mathlib`). `tests/test_anclas.py` comprueba contra la ficha de
+    #: Lean que ningun nombre que no sea una constante se escape de los dos.
     _MATHLIB_INVALIDOS = frozenset({
         "EuclideanGeometry", "Ideal.Quotient", "QuotientGroup",
         "RelCWComplex", "Turing.TM0", "Turing.TM1",
@@ -4982,7 +4986,8 @@ class Nucleo:
         # peor que ninguna respuesta sólo para la medicion, no para el alumno.
         # Pero tiene que quedar en el log, y en `error`, no en `debug`.
         try:
-            from nucleo.graph.interpretacion import nombres_de_trabajo
+            from nucleo.graph.interpretacion import (
+                nombres_de_trabajo, SIN_VERIFICAR_EN_ESTE_ARBOL)
         except Exception as exc:                                # noqa: BLE001
             logger.error(
                 "SIN VOCABULARIO DE MATHLIB: no se pudo importar "
@@ -5018,8 +5023,16 @@ class Nucleo:
             nombres = nombres_de_trabajo(s)
             if not nombres:
                 continue
+            # LO QUE ESTE ARBOL NO PUEDE COMPILAR TAMPOCO SE OFRECE.
+            #
+            # `SIN_VERIFICAR_EN_ESTE_ARBOL` se escribio «para que no contamine
+            # el vocabulario verificado», pero nada lo leia: `brownian-motion`
+            # seguia ofreciendo `ProbabilityTheory.IsBrownianReal` como
+            # comprobado, y la Mathlib de este repositorio no lo tiene. Lo
+            # destapo la sonda de `scripts/categorias_del_grafo.py` (28-09).
             piezas = [p.strip() for p in nombres.replace("+", ",").split(",")
-                      if p.strip() and p.strip() not in self._MATHLIB_INVALIDOS]
+                      if p.strip() and p.strip() not in self._MATHLIB_INVALIDOS
+                      and p.strip() not in SIN_VERIFICAR_EN_ESTE_ARBOL]
             if piezas:
                 fuera[s] = ", ".join(piezas[:3])
         return fuera

@@ -10,11 +10,11 @@
   },
   "resultados": {
     "grafo": {
-      "precision": 10.56798519927794,
+      "precision": 10.564424344075716,
       "cobertura": 6.635126809975499,
       "con_algo": 34047,
       "tp": 14109,
-      "fp": 119398,
+      "fp": 119443,
       "fn": 198532
     },
     "sin_tanda": {
@@ -35,9 +35,9 @@
     }
   },
   "grafo": {
-    "nodos": 353,
-    "morfismos": 1586,
-    "hash": "76eb8e1b702025db"
+    "nodos": 351,
+    "morfismos": 1580,
+    "hash": "3996bde8593857b3"
   },
   "muestra": [
     {

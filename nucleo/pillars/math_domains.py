@@ -293,7 +293,10 @@ NUMBER_THEORY_SKILLS = [
         id="arithmetic-geometry", name="Arithmetic Geometry",
         description="Elliptic curves, modular forms, Langlands program, etale cohomology",
         pillar=PillarType.SET, level=2,
-        dependencies=["algebraic-geometry", "algebraic-number-theory", "field-theory"],
+        # `sheafed-space-complexes` va DEBAJO: un esquema es un espacio con haz
+        # (`Scheme` extiende `SheafedSpace`). Estuvo al reves; ver alli.
+        dependencies=["algebraic-geometry", "algebraic-number-theory", "field-theory",
+                      "sheafed-space-complexes"],
         category="number-theory",
     ),
 ]
@@ -1175,10 +1178,19 @@ SUBBRANCH_SKILLS = [
          "graduacion", "graded object", "graded"],
         pillar=PillarType.CAT),
 
+    # SIN `arithmetic-geometry` DEBAJO (28-09-2026). Estaba como tercera pata,
+    # y con ella este vertice salia como colimite de {arithmetic-geometry,
+    # homological-algebra, point-set-topology} y «el primer objeto de orden
+    # 3». La flecha iba al reves segun la propia convencion (A) de
+    # `no_delgado.py` —a -> b pide un funtor I(b) -> I(a), y de un espacio con
+    # un haz de complejos no se extrae un esquema aritmetico— y segun Mathlib:
+    # `AlgebraicGeometry.Scheme` EXTIENDE `SheafedSpace`. Lo que existe es el
+    # olvido Sch -> SheafedSpace, o sea la flecha contraria, que ahora esta en
+    # `arithmetic-geometry`. El orden 3 era un artefacto de esa inversion.
     _sb("sheafed-space-complexes", "Sheafed Spaces of Complexes",
         "Spaces with a sheaf of chain complexes; where sheaf cohomology lives "
         "before taking cohomology",
-        ["point-set-topology", "homological-algebra", "arithmetic-geometry"],
+        ["point-set-topology", "homological-algebra"],
         "topology",
         ["espacio anillado", "espacios anillados", "haz de complejos",
          "haces de complejos", "cohomologia de haces", "espacio con haz",
@@ -1831,8 +1843,17 @@ INTER_PILLAR_TRANSLATIONS = [
     # Las que SALIAN de homology/cohomology salen ahora del codominio.
     ("graded-objects", "tactic-simp", MorphismType.TRANSLATION,
      {"relation": "graded-computations-normalize-by-simp"}),
-    ("homological-algebra", "homological-algebra-cat", MorphismType.DEPENDENCY,
-     {"relation": "module-version-precedes-categorical-version"}),
+    # AL REVES HASTA EL 28-09-2026: iba homological-algebra -> ...-cat, «la
+    # version de modulos precede a la categorica», que es un orden de
+    # ENSEÑANZA. Bajo la convencion (A) la arista pide un funtor I(b) -> I(a),
+    # y el que existe es el de un complejo sobre una categoria abeliana a esa
+    # categoria: `DerivedCategory` pide `[Abelian C]`, y el veredicto de
+    # `homological-algebra` dice «un complejo de cadenas sobre una categoria
+    # abeliana». Lo mismo que ya decia el comentario de arriba: las
+    # categorias abelianas son mas primitivas. La TRADUCCION de abajo no es un
+    # morfismo de orden y se queda como estaba.
+    ("homological-algebra-cat", "homological-algebra", MorphismType.DEPENDENCY,
+     {"relation": "complexes-live-over-an-abelian-category"}),
     # Algebra <-> Category Theory
     ("homological-algebra", "algebraic-topology", MorphismType.ANALOGY,
      {"analogy": "homology-in-algebra-and-topology"}),

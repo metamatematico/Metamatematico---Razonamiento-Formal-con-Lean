@@ -203,7 +203,7 @@ svg .ln{stroke:var(--muted);fill:none}
     <li><a href="#objetos">Los objetos: cinco sorts</a></li>
     <li><a href="#pilares">Los diez fundacionales</a></li>
     <li><a href="#curados">Los 189 conceptos curados</a></li>
-    <li><a href="#derivados">Los 147 leídos de Mathlib</a></li>
+    <li><a href="#derivados">Los 145 leídos de Mathlib</a></li>
     <li><a href="#flechas">Las flechas, una por una</a></li>
     <li><a href="#vocabulario">El vocabulario</a></li>
     <li><a href="#nombres">Los nombres de Mathlib</a></li>
@@ -215,9 +215,9 @@ svg .ln{stroke:var(--muted);fill:none}
     <li><a href="#lazo">El grafo en el lazo por pasos</a></li>
   </ol>
   <p class="toc-f">
-    353 objetos · 1586 morfismos<br>
-    206 curados · 147 derivados<br>
-    4687 palabras clave<br>
+    351 objetos · 1580 morfismos<br>
+    206 curados · 145 derivados<br>
+    4639 palabras clave<br>
     217 nombres de Mathlib<br>
     0 ciclos de dependencia
   </p>
@@ -226,7 +226,7 @@ svg .ln{stroke:var(--muted);fill:none}
 <main>
   <header class="hero">
     <p class="hero-k"><span class="dot"></span>El grafo de conocimiento, en detalle · 21-09-2026</p>
-    <h1>353 objetos, 1 586 flechas, y de dónde sale <em>cada una</em></h1>
+    <h1>351 objetos, 1 580 flechas, y de dónde sale <em>cada una</em></h1>
     <p class="lede">Es el grafo que <strong>Metamatemático</strong> consulta
     para convertir una pregunta en castellano o en inglés en un enunciado de
     Lean&nbsp;4 que el kernel pueda verificar. Ocupa las tres capas que actúan
@@ -238,10 +238,10 @@ svg .ln{stroke:var(--muted);fill:none}
     quién escribió cada parte, qué evidencia respalda cada flecha y qué se ha
     medido de él — incluido lo que no funciona.</p>
     <div class="cifras">
-      <div><div class="n">353</div><div class="l">objetos</div></div>
-      <div><div class="n">1 586</div><div class="l">morfismos</div></div>
+      <div><div class="n">351</div><div class="l">objetos</div></div>
+      <div><div class="n">1 580</div><div class="l">morfismos</div></div>
       <div><div class="n">206</div><div class="l">hechos a mano</div></div>
-      <div><div class="n">147</div><div class="l">leídos de Mathlib</div></div>
+      <div><div class="n">145</div><div class="l">leídos de Mathlib</div></div>
       <div><div class="n">217</div><div class="l">nombres de Mathlib</div></div>
     </div>
   </header>
@@ -249,9 +249,9 @@ svg .ln{stroke:var(--muted);fill:none}
   <section id="que">
     <div class="head"><span class="num">01</span><h2>Qué es, y qué no es</h2></div>
 
-    <p>Es una <strong>categoría finita</strong>: 353 objetos, 1 586 morfismos,
+    <p>Es una <strong>categoría finita</strong>: 351 objetos, 1 580 morfismos,
     identidad en cada objeto y composición por transitividad. No es un grafo de
-    etiquetas al que se le llame categoría — las 353 identidades están
+    etiquetas al que se le llame categoría — las 351 identidades están
     explícitas porque la definición las exige, y el constructor rechaza
     morfismos mal tipados.</p>
 
@@ -266,7 +266,7 @@ svg .ln{stroke:var(--muted);fill:none}
     <div class="nota v">
       <b>Lo que NO es</b>
       <p><strong>No es el grafo de Mathlib.</strong> Mathlib son 7 747 módulos y
-      21 378 aristas de import; aquí hay 353 objetos. Los 125 nodos de módulo
+      21 446 aristas de import; aquí hay 351 objetos. Los 123 nodos de módulo
       que sí vienen de Mathlib son una selección por umbral de teoremas, no una
       copia reducida.</p>
       <p><strong>No contiene los hechos.</strong> Los 183 433 teoremas y lemas
@@ -283,7 +283,7 @@ svg .ln{stroke:var(--muted);fill:none}
       <b>Se puede recorrer entero</b>
       <p>Todo lo que describe este documento está en
       <strong><a href="https://claude.ai/code/artifact/eeb735d8-9854-490b-91e1-53c2ff9bad09">el
-      explorador interactivo</a></strong>: los 353 nodos con su ficha completa,
+      explorador interactivo</a></strong>: los 351 nodos con su ficha completa,
       filtro por sort y área, búsqueda por identificador, nombre o palabra
       clave, y las dos vecindades de cada nodo navegables.</p>
     </div>
@@ -298,15 +298,15 @@ svg .ln{stroke:var(--muted);fill:none}
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Reparto de los 353 objetos del grafo por procedencia. 206 son nuestros, escritos a mano: 189 conceptos con veredicto categórico, 9 tácticas, 6 estrategias y 2 nodos que el veredicto movió a la capa de área, y ninguno lleva campo origen. 147 vienen de Mathlib: 125 nodos de módulo con origen igual a mathlib y 22 nodos de área con origen igual a jerarquia-mathlib, y los dos grupos van marcados interpretado igual a False porque nadie los ha leído categóricamente. Debajo, el mismo reparto aplicado a las flechas: de los 1233 morfismos que no son identidades, 818 van enteramente entre nodos nuestros, 290 salen de un nodo nuestro hacia uno de Mathlib o al revés, y 125 son internas a los nodos de Mathlib y reproducen su anidamiento de módulos." viewBox="0 0 1000 320" style="min-width:660px">
-  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">LOS 353 OBJETOS</text>
+<svg role="img" aria-label="Reparto de los 351 objetos del grafo por procedencia. 206 son nuestros, escritos a mano: 189 conceptos con veredicto categórico, 9 tácticas, 6 estrategias y 2 nodos que el veredicto movió a la capa de área, y ninguno lleva campo origen. 145 vienen de Mathlib: 123 nodos de módulo con origen igual a mathlib y 22 nodos de área con origen igual a jerarquia-mathlib, y los dos grupos van marcados interpretado igual a False porque nadie los ha leído categóricamente. Debajo, el mismo reparto aplicado a las flechas: de los 1229 morfismos que no son identidades, 818 van enteramente entre nodos nuestros, 288 salen de un nodo nuestro hacia uno de Mathlib o al revés, y 123 son internas a los nodos de Mathlib y reproducen su anidamiento de módulos." viewBox="0 0 1000 320" style="min-width:660px">
+  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">LOS 351 OBJETOS</text>
 
   <rect x="16" y="30" width="556" height="42" rx="7" fill="var(--nuestro)" opacity=".92"/>
   <text x="34" y="56" font-size="13.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">NUESTROS · 206</text>
   <text x="196" y="56" font-size="11.5" fill="#fff" opacity=".85" font-family="'IBM Plex Mono',monospace">origen = None</text>
 
   <rect x="580" y="30" width="404" height="42" rx="7" fill="var(--mathlib)" opacity=".92"/>
-  <text x="598" y="56" font-size="13.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">DE MATHLIB · 147</text>
+  <text x="598" y="56" font-size="13.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">DE MATHLIB · 145</text>
   <text x="768" y="56" font-size="11.5" fill="#fff" opacity=".85" font-family="'IBM Plex Mono',monospace">interpretado = False</text>
 
   <rect x="16" y="80" width="515" height="30" rx="5" fill="var(--nuestro)" opacity=".55"/>
@@ -314,39 +314,39 @@ svg .ln{stroke:var(--muted);fill:none}
   <rect x="535" y="80" width="24" height="30" rx="5" fill="var(--tactica)" opacity=".8"/>
   <rect x="563" y="80" width="16" height="30" rx="5" fill="var(--estr)" opacity=".8"/>
   <rect x="583" y="80" width="344" height="30" rx="5" fill="var(--mathlib)" opacity=".5"/>
-  <text class="t" x="597" y="100" font-size="11.5" font-weight="600">MODULO · 125</text>
+  <text class="t" x="597" y="100" font-size="11.5" font-weight="600">MODULO · 123</text>
   <rect x="931" y="80" width="53" height="30" rx="5" fill="var(--mathlib)" opacity=".78"/>
 
   <text class="d" x="16" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">CONCEPTO 189</text>
   <text class="d" x="150" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">TACTICA 9</text>
   <text class="d" x="250" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">ESTRATEGIA 6</text>
-  <text class="d" x="390" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">MODULO 125</text>
+  <text class="d" x="390" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">MODULO 123</text>
   <text class="d" x="520" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">AREA 24</text>
 
   <line x1="16" y1="150" x2="984" y2="150" stroke="var(--border)" stroke-width="1"/>
-  <text class="m d" x="16" y="176" font-size="10.5" letter-spacing="1.3">LAS 1 233 FLECHAS QUE NO SON IDENTIDADES</text>
+  <text class="m d" x="16" y="176" font-size="10.5" letter-spacing="1.3">LAS 1 229 FLECHAS QUE NO SON IDENTIDADES</text>
 
   <rect x="16" y="190" width="641" height="38" rx="7" fill="var(--nuestro)" opacity=".85"/>
   <text x="34" y="214" font-size="12.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">entre nodos nuestros · 818</text>
 
   <rect x="661" y="190" width="227" height="38" rx="7" fill="var(--estr)" opacity=".82"/>
-  <text x="676" y="214" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">la costura · 290</text>
+  <text x="676" y="214" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">la costura · 288</text>
 
   <rect x="892" y="190" width="92" height="38" rx="7" fill="var(--mathlib)" opacity=".85"/>
-  <text x="900" y="214" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">Mathlib · 125</text>
+  <text x="900" y="214" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">Mathlib · 123</text>
 
   <text class="d" x="16" y="250" font-size="11">538 traducción · 273 dependencia · 7 analogía</text>
-  <text class="d" x="676" y="250" font-size="11">147 hacia Mathlib</text>
+  <text class="d" x="676" y="250" font-size="11">145 hacia Mathlib</text>
   <text class="d" x="676" y="266" font-size="11">143 de vuelta</text>
   <text class="d" x="892" y="250" font-size="11">anidamiento</text>
   <text class="d" x="892" y="266" font-size="11">de módulos</text>
 
   <rect x="16" y="284" width="968" height="30" rx="7" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.1"/>
-  <text class="t" x="34" y="304" font-size="11.5">Sólo <tspan font-weight="600">125 flechas de 1 233</tspan> vienen tal cual de Mathlib. Las otras 1 108 las pusimos nosotros — 533 de ellas con una cuota medida sobre Mathlib que las respalda.</text>
+  <text class="t" x="34" y="304" font-size="11.5">Sólo <tspan font-weight="600">123 flechas de 1 229</tspan> vienen tal cual de Mathlib. Las otras 1 106 las pusimos nosotros — 533 de ellas con una cuota medida sobre Mathlib que las respalda.</text>
 </svg>
       </div>
       <figcaption><b>Fig. 1 —</b> Procedencia de objetos y flechas. El campo
-      <code>origen</code> distingue los tres grupos, y los 147 derivados llevan
+      <code>origen</code> distingue los tres grupos, y los 145 derivados llevan
       además <code>interpretado=False</code> precisamente para que no se
       confundan con los curados: dicen <em>dónde vive</em> algo en el código,
       no <em>qué es</em>.</figcaption>
@@ -360,7 +360,7 @@ svg .ln{stroke:var(--muted);fill:none}
           <tr><td><strong>AREA</strong> movidos</td><td class="mono">2</td><td class="mono">—</td><td>a mano: <code>zfc-axioms</code> y <code>lean-kernel</code>, que el veredicto pasó a la capa de área</td></tr>
           <tr><td><strong>TACTICA</strong></td><td class="mono">9</td><td class="mono">—</td><td>a mano — las herramientas de prueba de Lean</td></tr>
           <tr><td><strong>ESTRATEGIA</strong></td><td class="mono">6</td><td class="mono">—</td><td>a mano — formas de demostrar</td></tr>
-          <tr><td><strong>MODULO</strong></td><td class="mono">125</td><td class="mono">mathlib</td><td>generado desde la taxonomía de módulos, con umbral de teoremas</td></tr>
+          <tr><td><strong>MODULO</strong></td><td class="mono">123</td><td class="mono">mathlib</td><td>generado desde la taxonomía de módulos, con umbral de teoremas</td></tr>
           <tr><td><strong>AREA</strong></td><td class="mono">22</td><td class="mono">jerarquia-mathlib</td><td>generado desde los nombres de rama de Mathlib</td></tr>
         </tbody>
       </table>
@@ -384,10 +384,10 @@ svg .ln{stroke:var(--muted);fill:none}
         <span class="kv">147 con nombres · 42 sin<br>1 283 palabras clave · 6,8 de media</span>
       </div>
       <div class="tarj">
-        <h4 style="color:var(--mathlib)">MODULO · 125</h4>
+        <h4 style="color:var(--mathlib)">MODULO · 123</h4>
         <p>Dice dónde vive algo en el código de Mathlib, no qué es. Aporta
         estructura, no vocabulario verificado.</p>
-        <span class="kv">0 con nombres<br>3 000 palabras clave · 24,0 de media</span>
+        <span class="kv">0 con nombres<br>2 952 palabras clave · 24,0 de media</span>
       </div>
       <div class="tarj">
         <h4 style="color:var(--mathlib)">AREA · 24</h4>
@@ -457,8 +457,8 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Alcance de cada uno de los diez nodos fundacionales, medido siguiendo flechas hacia delante sin límite de saltos, sobre un total de 353 nodos. fol-deduction alcanza 352, es decir todo el grafo salvo él mismo. zfc-axioms alcanza 317. cat-basics 48, functors 37, cic 30, fol-metatheory 22, lean-kernel 19, limits 9, y ordinals y nat-trans 7 cada uno. La lectura es que la lógica de primer orden es la raíz efectiva del grafo entero, y lo es por una sola arista curada que va de fol-deduction a zfc-axioms." viewBox="0 0 1000 270" style="min-width:620px">
-  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">NODOS QUE ALCANZA · SOBRE 353</text>
+<svg role="img" aria-label="Alcance de cada uno de los diez nodos fundacionales, medido siguiendo flechas hacia delante sin límite de saltos, sobre un total de 351 nodos. fol-deduction alcanza 350, es decir todo el grafo salvo él mismo. zfc-axioms alcanza 316. cat-basics 48, functors 37, cic 29, limits 23, fol-metatheory 22, lean-kernel 19, y ordinals y nat-trans 7 cada uno. La lectura es que la lógica de primer orden es la raíz efectiva del grafo entero, y lo es por una sola arista curada que va de fol-deduction a zfc-axioms." viewBox="0 0 1000 270" style="min-width:620px">
+  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">NODOS QUE ALCANZA · SOBRE 351</text>
   <line x1="228" y1="26" x2="228" y2="230" stroke="var(--border)" stroke-width="1"/>
   <line x1="452" y1="26" x2="452" y2="230" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>
   <line x1="676" y1="26" x2="676" y2="230" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>
@@ -468,12 +468,12 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
   <text class="d" x="900" y="248" font-size="10" text-anchor="middle" font-family="'IBM Plex Mono',monospace">300</text>
 
   <text class="m" x="16" y="44" font-size="11.5">fol-deduction</text>
-  <rect x="228" y="34" width="786" height="14" rx="3" fill="var(--nuestro)" opacity=".92"/>
-  <text class="m" x="1022" y="45" font-size="11" fill="var(--nuestro)">352</text>
+  <rect x="228" y="34" width="784" height="14" rx="3" fill="var(--nuestro)" opacity=".92"/>
+  <text class="m" x="1020" y="45" font-size="11" fill="var(--nuestro)">350</text>
 
   <text class="m" x="16" y="66" font-size="11.5">zfc-axioms</text>
-  <rect x="228" y="56" width="706" height="14" rx="3" fill="var(--nuestro)" opacity=".92"/>
-  <text class="m" x="942" y="67" font-size="11" fill="var(--nuestro)">317</text>
+  <rect x="228" y="56" width="708" height="14" rx="3" fill="var(--nuestro)" opacity=".92"/>
+  <text class="m" x="944" y="67" font-size="11" fill="var(--nuestro)">316</text>
 
   <text class="m" x="16" y="88" font-size="11.5">cat-basics</text>
   <rect x="228" y="78" width="108" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
@@ -484,8 +484,8 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
   <text class="m d" x="319" y="111" font-size="11">37</text>
 
   <text class="m" x="16" y="132" font-size="11.5">cic</text>
-  <rect x="228" y="122" width="69" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
-  <text class="m d" x="305" y="133" font-size="11">30</text>
+  <rect x="228" y="122" width="65" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
+  <text class="m d" x="301" y="133" font-size="11">29</text>
 
   <text class="m" x="16" y="154" font-size="11.5">lean-kernel</text>
   <rect x="228" y="144" width="45" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
@@ -496,8 +496,8 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
   <text class="m d" x="285" y="177" font-size="11">22</text>
 
   <text class="m" x="16" y="198" font-size="11.5">limits</text>
-  <rect x="228" y="188" width="20" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
-  <text class="m d" x="256" y="199" font-size="11">9</text>
+  <rect x="228" y="188" width="52" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
+  <text class="m d" x="288" y="199" font-size="11">23</text>
 
   <text class="m" x="16" y="220" font-size="11.5">ordinals · nat-trans</text>
   <rect x="228" y="210" width="16" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
@@ -505,7 +505,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
 </svg>
       </div>
       <figcaption><b>Fig. 2 —</b> Alcance de los pilares.
-      <code>fol-deduction</code> llega a 352 de 353 nodos: la lógica de primer
+      <code>fol-deduction</code> llega a 350 de 351 nodos: la lógica de primer
       orden es la raíz efectiva del grafo entero.</figcaption>
     </figure>
 
@@ -596,7 +596,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
   </section>
 
   <section id="derivados">
-    <div class="head"><span class="num">06</span><h2>Los 147 leídos de <span class="v">Mathlib</span></h2></div>
+    <div class="head"><span class="num">06</span><h2>Los 145 leídos de <span class="v">Mathlib</span></h2></div>
 
     <p>No están copiados: están <em>generados</em> por un script que lee la
     taxonomía de módulos de Mathlib y se queda con los que superan un umbral de
@@ -623,20 +623,20 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
       no identificadores». En <code>mathlib-geometry-euclidean</code> son
       <code>excenter</code>, <code>point</code>, <code>dist</code>,
       <code>vsub</code>, <code>touchpoint</code>.</p>
-      <p>De ahí que aporten 3 000 de las 4 687 palabras clave del grafo — 24 por
+      <p>De ahí que aporten 2 952 de las 4 639 palabras clave del grafo — 24 por
       nodo frente a 6,3 de los nuestros — y ningún nombre de Mathlib.</p>
     </div>
 
     <div class="nota a">
       <b>Por qué no inyectan vocabulario, con la cifra</b>
       <p>De los 447 identificadores que estos nodos proponían, comprobados uno a
-      uno con <code>#check</code>: <strong>346 existen y 95 no existen en
-      absoluto</strong>, más 6 que son espacios de nombres. Estaban
+      uno al entorno de Lean: <strong>221 existen y 206 no existen en
+      absoluto</strong>, más 20 que son sólo espacios de nombres. Estaban
       <em>deducidos</em> de la ruta del módulo, y el filtro dejaba pasar
       <code>Basic</code> —un nombre de fichero— igual que
       <code>Polynomial</code> —un tipo—. La forma no distingue; sólo Lean lo
       hace.</p>
-      <p>Cuatro nodos se quedaban sin ningún nombre válido. Por eso la
+      <p>28 nodos se quedaban sin ningún nombre válido. Durante un mes esta ficha dijo «95»: el verificador contaba los errores de <code>#check</code> y Lean se para a los 100. Por eso la
       inyección de vocabulario está restringida a los <code>CONCEPTO</code>.</p>
     </div>
 
@@ -668,12 +668,12 @@ area-geometry         10 · 22              area-representationtheory 3 · 11</p
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Desglose de los 1586 morfismos del grafo por tipo y por procedencia. Las 688 dependencias se reparten en 259 curadas a mano sin metadatos de construcción, 290 derivadas de la jerarquía de módulos de Mathlib, 125 de cobertura que cosen los nodos generados a su área, y 14 con una construcción matemática nombrada explícitamente como localización, colapso, cadenas singulares u homología. Las 538 traducciones son sólo 4 traducciones reales entre pilares; las otras 534 son aristas de concepto a táctica o estrategia, y 533 de ellas llevan una cuota medida sobre Mathlib que dice qué porcentaje de las pruebas de esa área usan esa táctica. Las 7 analogías son correspondencias débiles marcadas explícitamente como tales. Y las 353 identidades son una por objeto, como exige la definición de categoría." viewBox="0 0 1000 400" style="min-width:680px">
-  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">DEPENDENCY · 688 — el orden del grafo</text>
+<svg role="img" aria-label="Desglose de los 1580 morfismos del grafo por tipo y por procedencia. Las 684 dependencias se reparten en 259 curadas a mano sin metadatos de construcción, 288 derivadas de la jerarquía de módulos de Mathlib, 123 de cobertura que cosen los nodos generados a su área, y 14 con una construcción matemática nombrada explícitamente como localización, colapso, cadenas singulares u homología. Las 538 traducciones son sólo 4 traducciones reales entre pilares; las otras 534 son aristas de concepto a táctica o estrategia, y 533 de ellas llevan una cuota medida sobre Mathlib que dice qué porcentaje de las pruebas de esa área usan esa táctica. Las 7 analogías son correspondencias débiles marcadas explícitamente como tales. Y las 351 identidades son una por objeto, como exige la definición de categoría." viewBox="0 0 1000 400" style="min-width:680px">
+  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">DEPENDENCY · 684 — el orden del grafo</text>
   <rect x="16" y="28" width="364" height="34" rx="6" fill="var(--nuestro)" opacity=".9"/>
   <text x="30" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">curadas a mano · 259</text>
   <rect x="384" y="28" width="408" height="34" rx="6" fill="var(--mathlib)" opacity=".82"/>
-  <text x="398" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">jerarquía de módulos · 290</text>
+  <text x="398" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">jerarquía de módulos · 288</text>
   <rect x="796" y="28" width="177" height="34" rx="6" fill="var(--mathlib)" opacity=".55"/>
   <text class="t" x="810" y="50" font-size="12" font-weight="600">cobertura · 125</text>
   <rect x="977" y="28" width="7" height="34" rx="6" fill="var(--estr)" opacity=".85"/>
@@ -702,15 +702,15 @@ area-geometry         10 · 22              area-representationtheory 3 · 11</p
   <rect x="16" y="268" width="120" height="26" rx="6" fill="var(--estr)" opacity=".75"/>
   <text class="t" x="146" y="286" font-size="11.5">homología en álgebra y en topología · definibilidad ↔ computabilidad · cohomología étale…</text>
 
-  <text class="m d" x="16" y="326" font-size="10.5" letter-spacing="1.3">IDENTITY · 353 — una por objeto</text>
+  <text class="m d" x="16" y="326" font-size="10.5" letter-spacing="1.3">IDENTITY · 351 — una por objeto</text>
   <rect x="16" y="338" width="968" height="26" rx="6" fill="var(--nulo)" opacity=".45"/>
   <text class="t" x="30" y="356" font-size="11.5" font-weight="600">no son decorativas: la definición de categoría las exige, y sin ellas la composición no tiene neutro</text>
 
   <rect x="16" y="376" width="968" height="22" rx="5" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
-  <text class="t" x="30" y="391" font-size="11">688 + 538 + 7 + 353 = <tspan font-family="'IBM Plex Mono',monospace" font-weight="600">1 586</tspan></text>
+  <text class="t" x="30" y="391" font-size="11">684 + 538 + 7 + 351 = <tspan font-family="'IBM Plex Mono',monospace" font-weight="600">1 580</tspan></text>
 </svg>
       </div>
-      <figcaption><b>Fig. 3 —</b> Los 1 586 morfismos por tipo y procedencia. El
+      <figcaption><b>Fig. 3 —</b> Los 1 580 morfismos por tipo y procedencia. El
       tipo <code>TRANSLATION</code> está dominado por aristas
       concepto&nbsp;→&nbsp;táctica: sólo cuatro son traducciones entre pilares en
       el sentido de Curry-Howard.</figcaption>
@@ -777,8 +777,8 @@ probability    simp <b>52 %</b> · rewrite 28 % · aesop     11 %</pre>
     palabra clave que case, un nodo sólo se alcanza recorriendo flechas desde
     otro.</p>
 
-    <pre>palabras clave declaradas   <b>4 687</b>
-distintas                   <b>2 243</b>   → 2 444 son repeticiones entre nodos
+    <pre>palabras clave declaradas   <b>4 639</b>
+distintas                   <b>2 237</b>   → 2 402 son repeticiones entre nodos
 frases de varias palabras     <b>619</b>   valen más que un token suelto
 con acento                     <b>66</b>   el alumno escribe con ellos
 nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y nada más</pre>
@@ -787,7 +787,7 @@ nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y na
       <table>
         <thead><tr><th>sort</th><th class="mono">nodos</th><th class="mono">palabras clave</th><th class="mono">media</th><th>de dónde salen</th></tr></thead>
         <tbody>
-          <tr><td class="mono">MODULO</td><td class="mono">125</td><td class="mono">3 000</td><td class="mono">24,0</td><td>contadas por frecuencia en los nombres de declaración</td></tr>
+          <tr><td class="mono">MODULO</td><td class="mono">123</td><td class="mono">2 952</td><td class="mono">24,0</td><td>contadas por frecuencia en los nombres de declaración</td></tr>
           <tr><td class="mono">CONCEPTO</td><td class="mono">189</td><td class="mono">1 283</td><td class="mono">6,8</td><td><strong>elegidas a mano</strong>, en castellano y en inglés</td></tr>
           <tr><td class="mono">AREA</td><td class="mono">24</td><td class="mono">404</td><td class="mono">16,8</td><td>los nombres de rama y sus sinónimos</td></tr>
           <tr><td class="mono">TACTICA · ESTRATEGIA</td><td class="mono">15</td><td class="mono">0</td><td class="mono">—</td><td>ninguna</td></tr>
@@ -797,7 +797,7 @@ nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y na
 
     <div class="nota a">
       <b>El 64 % del vocabulario no lo eligió nadie</b>
-      <p>3 000 de las 4 687 palabras clave son frecuencias contadas
+      <p>2 952 de las 4 639 palabras clave son frecuencias contadas
       automáticamente, y viven en los nodos que <em>no aportan ningún nombre de
       Mathlib</em>. Pueden ganar sitio en el ranking del emparejador sin llevar
       un solo identificador al prompt.</p>
@@ -865,7 +865,7 @@ Module           <b>7</b>      SimpleGraph       4</pre>
       <table>
         <thead><tr><th>propiedad</th><th class="mono">valor</th><th>lectura</th></tr></thead>
         <tbody>
-          <tr><td><strong>sumideros</strong><span class="sub">no emiten ninguna flecha</span></td><td class="mono">134</td><td>125 hojas de la taxonomía, 5 estrategias y 4 de las 9 tácticas. Un recorrido que llegue ahí termina</td></tr>
+          <tr><td><strong>sumideros</strong><span class="sub">no emiten ninguna flecha</span></td><td class="mono">132</td><td>123 hojas de la taxonomía, 5 estrategias y 4 de las 9 tácticas. Un recorrido que llegue ahí termina</td></tr>
           <tr><td><strong>fuentes</strong><span class="sub">no reciben ninguna</span></td><td class="mono">1</td><td><code>fol-deduction</code> — la raíz efectiva</td></tr>
           <tr><td><strong>aislados</strong></td><td class="mono">0</td><td>no hay ningún nodo desconectado</td></tr>
           <tr><td><strong>aristas de retorno</strong><span class="sub">en la relación de dependencia</span></td><td class="mono">0</td><td><strong>el orden es acíclico</strong></td></tr>
@@ -911,12 +911,12 @@ tactic-omega         7                area-categorytheory 19</pre>
       <table>
         <thead><tr><th>propiedad</th><th>estado en el grafo real</th><th>demostrado en Lean</th></tr></thead>
         <tbody>
-          <tr><td><strong>Identidad</strong><span class="sub">id en cada objeto</span></td><td class="mono">353 de 353 <span class="pill v">se cumple</span></td><td><code>preorder_is_thin</code></td></tr>
+          <tr><td><strong>Identidad</strong><span class="sub">id en cada objeto</span></td><td class="mono">351 de 351 <span class="pill v">se cumple</span></td><td><code>preorder_is_thin</code></td></tr>
           <tr><td><strong>Composición asociativa</strong><span class="sub">por transitividad</span></td><td class="mono"><span class="pill v">se cumple</span></td><td><code>preorder_comp_trans</code></td></tr>
           <tr><td><strong>Delgadez</strong><span class="sub">≤ 1 flecha por par, en la subcategoría de orden</span></td><td class="mono"><span class="pill v">se cumple</span></td><td><code>JoinColimit.lean</code></td></tr>
           <tr><td><strong>Colímites</strong><span class="sub">propiedad universal y unicidad del mediador</span></td><td class="mono"><span class="pill v">verificado</span></td><td><code>ColimitVerifier</code> · <code>JoinColimit</code> · <code>IsColimitBridge</code></td></tr>
           <tr><td><strong>Funtor π : Skills → Áreas</strong></td><td class="mono"><span class="pill v">cumple las dos leyes</span></td><td><code>QuotientFunctor.lean</code></td></tr>
-          <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">10 de 6753 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
+          <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">24 de 6390 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
         </tbody>
       </table>
     </div>
@@ -927,21 +927,21 @@ tactic-omega         7                area-categorytheory 19</pre>
       basta</strong>: un funtor que manda todo a un punto también las cumple. La
       condición que dice que la base <em>sirve</em> —que se pueda mover una
       pregunta de un área a otra— es la de fibración, y sobre el grafo real
-      falla: <strong>10 de 6753 pares (0,1 %) admiten levantamiento cartesiano,
-      frente al 4,3 % de barajar las áreas al azar</strong>.</p>
+      falla: <strong>24 de 6390 pares (0,4 %) admiten levantamiento cartesiano,
+      frente al 4,2 % de barajar las áreas al azar</strong>.</p>
       <p>La causa no es la formalización, que está completa y sin
-      <code>sorry</code>. De los <strong>688 morfismos de orden</strong> sólo
-      <strong>105 cruzan de área</strong> —403 se quedan dentro y 180 van al
-      fundacional— y el 93 % de los objetos no tiene ni un skill del área de
+      <code>sorry</code>. De los <strong>684 morfismos de orden</strong> sólo
+      <strong>105 cruzan de área</strong> —401 se quedan dentro y 178 van al
+      fundacional— y el 92 % de los objetos no tiene ni un skill del área de
       abajo por debajo.</p>
       <p><strong>Pero añadir morfismos no puede arreglarlo, y eso está
       demostrado.</strong> Este documento llegó a concluir «faltan morfismos que
       crucen de área», y es falso: la base se cierra transitivamente, y la
       clausura es <em>monótona</em> — una arista nueva sólo puede añadir
-      relaciones, nunca quitarlas. Comprobado añadiéndolas: con +10 aristas
+      relaciones, nunca quitarlas. Comprobado añadiéndolas, sobre el grafo de antes de la corrección del 28-09: con +10 aristas
       cruzadas la clausura sube al 96 %, con +60 al 100 %, y la mayor
       componente fuertemente conexa pasa de 21 a 23 de las 23 áreas.</p>
-      <p>Sobre un preorden con 21 áreas mutuamente equivalentes, la fibración
+      <p>Sobre un preorden con 20 áreas mutuamente equivalentes, la fibración
       exigiría que <em>todo</em> concepto de álgebra dependa de uno de
       probabilidad. Eso es falso, y ninguna curación lo va a arreglar:
       <strong>lo que no sirve es el área como base</strong>. Qué base
@@ -971,14 +971,14 @@ tactic-omega         7                area-categorytheory 19</pre>
       <table>
         <thead><tr><th>qué se mide del grafo</th><th class="mono">resultado</th><th class="mono">modelo nulo</th><th>veredicto</th></tr></thead>
         <tbody>
-          <tr><td><strong>El vocabulario que inyecta</strong><span class="sub">371 ejercicios de ProofNet con formalización de oro, k=2</span></td><td class="mono">23,9 % precisión<br>16,5 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">16,5× · aporta</span></td></tr>
-          <tr><td><strong>Sus dependencias <em>curadas</em></strong><span class="sub">152 aristas <code>skill→skill</code> medibles · nulo emparejado</span></td><td class="mono">112 confirmadas<br>73,7 %</td><td class="mono">31,3 %</td><td><span class="pill v">2,35× · aporta</span></td></tr>
+          <tr><td><strong>El vocabulario que inyecta</strong><span class="sub">371 ejercicios de ProofNet con formalización de oro, k=2</span></td><td class="mono">23,9 % precisión<br>16,5 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">16,4× · aporta</span></td></tr>
+          <tr><td><strong>Sus dependencias <em>curadas</em></strong><span class="sub">152 aristas <code>skill→skill</code> medibles · nulo emparejado</span></td><td class="mono">113 confirmadas<br>74,3 %</td><td class="mono">30,6 %</td><td><span class="pill v">2,43× · aporta</span></td></tr>
           <tr><td><strong>Su costura de <em>cobertura</em></strong><span class="sub">9 aristas <code>skill→módulo</code> medibles contra el mismo DAG</span></td><td class="mono">9 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
-          <tr><td><strong>El vocabulario, sobre Mathlib entero</strong><span class="sub">53 613 docstrings limpios — dónde el grafo tiene nodo y dónde no</span></td><td class="mono">5,0 % precisión<br>2,2 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,2× · aporta</span></td></tr>
+          <tr><td><strong>El vocabulario, sobre Mathlib entero</strong><span class="sub">53 613 docstrings limpios — dónde el grafo tiene nodo y dónde no</span></td><td class="mono">5,0 % precisión<br>2,2 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,1× · aporta</span></td></tr>
           <tr><td><strong>El vocabulario, contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control independiente</span></td><td class="mono">10,6 % precisión<br>6,6 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,0× · aporta</span></td></tr>
           <tr><td><strong>El área que acierta</strong><span class="sub">3 000 consultas etiquetadas · exactitud equilibrada</span></td><td class="mono">38,9 %</td><td class="mono">33,3 %</td><td><span class="pill">+7,6 · por encima del azar</span></td></tr>
           <tr><td><strong>Su cobertura de Mathlib</strong><span class="sub">teoremas alcanzados por concepto</span></td><td class="mono">137 476<br>de 173 636</td><td class="mono">—</td><td><span class="pill">79,2 %</span></td></tr>
-          <tr><td><strong>La fibración</strong><span class="sub">6753 pares (objeto, área por debajo)</span></td><td class="mono">10 se levantan<br>0,1 %</td><td class="mono">4,3 %</td><td><span class="pill a">peor que el azar</span></td></tr>
+          <tr><td><strong>La fibración</strong><span class="sub">6390 pares (objeto, área por debajo)</span></td><td class="mono">24 se levantan<br>0,4 %</td><td class="mono">4,2 %</td><td><span class="pill a">peor que el azar</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -998,7 +998,7 @@ tactic-omega         7                area-categorytheory 19</pre>
     </div>
 
     <p>Además, en 3 000 consultas reales el grafo <strong>guarda silencio total
-    en el 7,7 %</strong> y activa <strong>7,00 conceptos por consulta</strong>
+    en el 7,7 %</strong> y activa <strong>7,03 conceptos por consulta</strong>
     de media.</p>
   </section>
 
@@ -1029,8 +1029,8 @@ tactic-omega         7                area-categorytheory 19</pre>
       Mathlib.</strong> Abren el cono de su área pero no llevan vocabulario
       verificado al prompt, que es la contribución medida del grafo.</li>
 
-      <li><strong>La fibración no se cumple</strong> — 10 de 6753 pares se
-      levantan, frente al 4,3 % del azar. Y no por falta de morfismos: está
+      <li><strong>La fibración no se cumple</strong> — 24 de 6390 pares se
+      levantan, frente al 4,2 % del azar. Y no por falta de morfismos: está
       demostrado que añadirlos empeora la clausura. Lo que falla es el área
       como base.</li>
 
@@ -1081,7 +1081,7 @@ tactic-omega         7                area-categorytheory 19</pre>
         <thead><tr><th class="mono">fichero</th><th>qué aporta</th></tr></thead>
         <tbody>
           <tr><td class="mono">nucleo/pillars/math_domains.py</td><td>los 206 nodos curados, sus dependencias, las traducciones entre pilares y las 534 aristas a tácticas con su cuota</td></tr>
-          <tr><td class="mono">nucleo/pillars/mathlib_taxonomy.py</td><td>los 125 nodos de módulo — <strong>generado, no se edita a mano</strong></td></tr>
+          <tr><td class="mono">nucleo/pillars/mathlib_taxonomy.py</td><td>los 123 nodos de módulo — <strong>generado, no se edita a mano</strong></td></tr>
           <tr><td class="mono">nucleo/pillars/areas.py</td><td>los 22 nodos de área, y el mapa categoría → área → sort</td></tr>
           <tr><td class="mono">nucleo/graph/category.py</td><td>la categoría: objetos, morfismos, identidades, composición y el tipado que rechaza aristas mal formadas</td></tr>
           <tr><td class="mono">Nucleo._load_foundational_skills</td><td>el ensamblaje — es lo que corre al arrancar</td></tr>
@@ -1089,7 +1089,7 @@ tactic-omega         7                area-categorytheory 19</pre>
       </table>
     </div>
 
-    <pre>python scripts/generar_nodos_mathlib.py    # regenera los 125 desde Mathlib
+    <pre>python scripts/generar_nodos_mathlib.py    # regenera los 123 desde Mathlib
 python scripts/dibujar_grafo.py           # el árbol radial, con sus cifras
 python scripts/exportar_grafo_web.py      # el grafo a JSON, con posiciones
 python scripts/incrustar_grafo_web.py     # lo mete en el explorador
@@ -1168,7 +1168,7 @@ python scripts/auditar_respaldo_lean.py   # comprueba el mapeo Python ↔ teorem
     formalización de oro escrita por matemáticos. Las dependencias curadas: contra el
     DAG de imports escaneado de los 7 746 ficheros <code>.lean</code>, 24 209
     aristas. El
-    área: 3 000 consultas etiquetadas de MATH y GSM8K. La fibración: 6753 pares
+    área: 3 000 consultas etiquetadas de MATH y GSM8K. La fibración: 6390 pares
     (objeto, área por debajo), con las áreas barajadas como modelo nulo. El
     respaldo formal: auditoría del mapeo operación ↔ teorema sobre 63
     operaciones.</p>

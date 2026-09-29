@@ -9,11 +9,12 @@ Son un segundo grafo dentro del mismo `SkillCategory`, y se construyeron para
 dar ALCANCE: el curado nombra 158 conceptos y la taxonomía de Mathlib tiene
 1 139, de los que se cubren 211.
 
-Sus 447 nombres se dedujeron de la ruta del módulo, y SE COMPROBARON: 346
-válidos con `#check`, 95 inexistentes, 6 namespaces, y sólo 4 nodos sin ningún
-nombre válido (`data/nombres_generados_verificados.json`). O sea que la
-objeción de la primera hora —«deducir no es comprobar»— está contestada: la
-mayoría existe.
+Sus 447 nombres se dedujeron de la ruta del módulo, y SE COMPROBARON: 221
+válidos, 206 inexistentes, 20 namespaces, y 28 nodos sin ningún nombre válido
+(`data/nombres_generados_verificados.json`). O sea que la objeción de la
+primera hora —«deducir no es comprobar»— sigue en pie: no existe ni la mitad.
+(Durante un mes aquí ponía 346 válidos y «la mayoría existe»: el verificador
+contaba errores de `#check` y Lean se para a los 100.)
 
 Hoy esos nodos SÍ están en el grafo y SÍ ayudan al emparejador a reconocer el
 tema, pero rankean detrás y su VOCABULARIO está apagado.

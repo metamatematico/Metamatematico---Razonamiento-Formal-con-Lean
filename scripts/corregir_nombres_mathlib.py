@@ -107,10 +107,14 @@ def verificar(nombres):
     io.open(ruta, "w", encoding="utf-8").write(
         "import Mathlib\n" + "\n".join("#check @" + n for n in nombres) + "\n")
     try:
-        p = subprocess.run(["lake", "env", "lean", ruta], cwd=RAIZ,
+        p = subprocess.run(["lake", "env", "lean", "-DmaxErrors=100000", ruta], cwd=RAIZ,
                            capture_output=True, text=True, encoding="utf-8",
                            errors="replace", timeout=1800)
         salida = (p.stdout or "") + (p.stderr or "")
+        # Lean se para a los 100 errores y lo de detras contaria como valido:
+        # asi dio `verificar_nombres_generados.py` 95 fallos de 226 (28-09).
+        if "maximum number of errors" in salida:
+            raise SystemExit("Lean se paro en maxErrors: resultado no fiable")
     except Exception:
         return set()
     finally:
