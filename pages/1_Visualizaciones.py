@@ -2590,7 +2590,7 @@ with tab6:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1332", "69 suites")
+    col3.metric("Tests", "1344", "71 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
@@ -3237,6 +3237,11 @@ with tab11:
     if not _vj:
         st.info("Corre `scripts/viajes_del_grafo.py`.")
     else:
+        # la lectura sale de la cifra: decia «casi ninguna» fijo, y la cifra
+        # ha sido 0,91x (por debajo del azar) y 1,45x con dos grafos seguidos
+        _vt = _vj["ventaja_sobre_el_nulo"]
+        _lect = ("por debajo del azar" if _vt < 1 else
+                 "o sea casi ninguna" if _vt < 1.2 else "modesta")
         st.caption(
             "La fibración global no vale, pero **los levantamientos que "
             "existen son correctos uno a uno**, y son la respuesta a «¿qué "
@@ -3244,7 +3249,7 @@ with tab11:
             f"Hay **{_vj['con_viaje']} de {_vj['pares']}** pares que la base "
             f"promete ({100 * _vj['tasa']:.1f} %), contra un azar de "
             f"{100 * _vj['nulo_base_directa']:.1f} % — ventaja "
-            f"**{_vj['ventaja_sobre_el_nulo']}×**, o sea casi ninguna. "
+            f"**{_vt}×**, {_lect}. "
             "Se enseñan porque cada uno es cierto, no porque el sistema sepa "
             "viajar en general.")
         _por_origen = {}

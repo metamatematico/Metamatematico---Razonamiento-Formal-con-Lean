@@ -1,14 +1,14 @@
 {
  "grafo": {
-  "nodos": 351,
-  "morfismos": 1580,
-  "hash": "3996bde8593857b3"
+  "nodos": 362,
+  "morfismos": 1652,
+  "hash": "b4bcecf70a9722ea"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-09-28",
+ "fecha": "2026-09-29",
  "fuentes": {
-  "contrapartes_formales": "2026-09-28",
-  "categorias_del_grafo": "2026-09-28"
+  "contrapartes_formales": "2026-09-29",
+  "categorias_del_grafo": "2026-09-29"
  },
  "conceptos": {
   "abelian-categories": {
@@ -1293,6 +1293,36 @@
     "empaquetada_como": []
    }
   },
+  "convexity": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "S",
+   "nombres": {
+    "Convex": "def",
+    "ConvexOn": "def",
+    "ConcaveOn": "def"
+   },
+   "que_es": [
+    "Prop"
+   ],
+   "modulos": [
+    "Mathlib.Analysis.Convex.Basic",
+    "Mathlib.Analysis.Convex.Function"
+   ],
+   "area_declarada": "Analysis",
+   "areas_de_sus_modulos": [
+    "Analysis"
+   ],
+   "areas_en_el_grafo": [
+    "area-analysis"
+   ],
+   "categoria": {
+    "formalizacion": "propiedad formalizada; la subcategoría no tiene nombre propio",
+    "parte_de": "subcategoría plena de estructuras con AddCommMonoid, PartialOrder, SMul, Semiring (ambiente ambiguo)",
+    "instancias": [],
+    "empaquetada_como": []
+   }
+  },
   "covering-spaces": {
    "sort": "CONCEPTO",
    "origen": "curado",
@@ -1813,6 +1843,36 @@
     "empaquetada_como": []
    }
   },
+  "exponential-logarithm": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "F",
+   "nombres": {
+    "Real.exp": "def",
+    "Real.log": "def",
+    "Real.rpow": "def"
+   },
+   "que_es": [
+    "termino"
+   ],
+   "modulos": [
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+   ],
+   "area_declarada": "Analysis",
+   "areas_de_sus_modulos": [
+    "Analysis"
+   ],
+   "areas_en_el_grafo": [
+    "area-analysis"
+   ],
+   "categoria": {
+    "formalizacion": "formalizado",
+    "parte_de": "es una función o una flecha concreta — en este grafo, arista",
+    "instancias": [],
+    "empaquetada_como": []
+   }
+  },
   "extremal-combinatorics": {
    "sort": "CONCEPTO",
    "origen": "curado",
@@ -1976,6 +2036,69 @@
    "categoria": {
     "formalizacion": "formalizado",
     "parte_de": "subcategoría plena de estructuras con Fact",
+    "instancias": [],
+    "empaquetada_como": []
+   }
+  },
+  "finite-sets": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "C",
+   "nombres": {
+    "Finset": "estructura",
+    "Fintype": "clase",
+    "Finset.card": "def",
+    "FintypeCat": "estructura"
+   },
+   "que_es": [
+    "Type",
+    "termino"
+   ],
+   "modulos": [
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Defs",
+    "Mathlib.Data.Fintype.Defs"
+   ],
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_modulos": [
+    "Combinatorics"
+   ],
+   "areas_en_el_grafo": [
+    "area-combinatorics"
+   ],
+   "categoria": {
+    "formalizacion": "categoría en Mathlib",
+    "parte_de": "es ella misma una categoría",
+    "instancias": [
+     "FintypeCat.instCategory"
+    ],
+    "empaquetada_como": []
+   }
+  },
+  "finite-sums": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "F",
+   "nombres": {
+    "Finset.sum": "def",
+    "Finset.prod": "def"
+   },
+   "que_es": [
+    "termino"
+   ],
+   "modulos": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Defs"
+   ],
+   "area_declarada": "Algebra",
+   "areas_de_sus_modulos": [
+    "Algebra"
+   ],
+   "areas_en_el_grafo": [
+    "area-algebra"
+   ],
+   "categoria": {
+    "formalizacion": "formalizado",
+    "parte_de": "es una función o una flecha concreta — en este grafo, arista",
     "instancias": [],
     "empaquetada_como": []
    }
@@ -2956,6 +3079,36 @@
    "categoria": {
     "formalizacion": "la estructura existe; la categoría no está en Mathlib",
     "parte_de": "es ella misma una categoría",
+    "instancias": [],
+    "empaquetada_como": []
+   }
+  },
+  "intervals": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "F",
+   "nombres": {
+    "Set.Icc": "def",
+    "Set.Ioo": "def",
+    "Set.Ico": "def",
+    "Set.Ioc": "def"
+   },
+   "que_es": [
+    "Prop"
+   ],
+   "modulos": [
+    "Mathlib.Order.Interval.Set.Defs"
+   ],
+   "area_declarada": "SetTheory",
+   "areas_de_sus_modulos": [
+    "OrderTheory"
+   ],
+   "areas_en_el_grafo": [
+    "area-ordertheory"
+   ],
+   "categoria": {
+    "formalizacion": "formalizado",
+    "parte_de": "es una propiedad de flechas o de construcciones — en este grafo, arista",
     "instancias": [],
     "empaquetada_como": []
    }
@@ -6892,6 +7045,71 @@
     "empaquetada_como": []
    }
   },
+  "monoidal-categories": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "C",
+   "nombres": {
+    "CategoryTheory.MonoidalCategory": "clase",
+    "CategoryTheory.BraidedCategory": "clase",
+    "CategoryTheory.MonObj": "clase"
+   },
+   "que_es": [
+    "Type"
+   ],
+   "modulos": [
+    "Mathlib.CategoryTheory.Monoidal.Braided.Basic",
+    "Mathlib.CategoryTheory.Monoidal.Category",
+    "Mathlib.CategoryTheory.Monoidal.Mon_"
+   ],
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_modulos": [
+    "CategoryTheory"
+   ],
+   "areas_en_el_grafo": [
+    "area-categorytheory"
+   ],
+   "categoria": {
+    "formalizacion": "Mathlib la tiene empaquetada con otro nombre",
+    "parte_de": "es ella misma una categoría",
+    "instancias": [],
+    "empaquetada_como": [
+     "CategoryTheory.Mon",
+     "CategoryTheory.CommMon"
+    ]
+   }
+  },
+  "monoids": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "C",
+   "nombres": {
+    "Monoid": "clase",
+    "CommMonoid": "clase",
+    "MonCat": "estructura"
+   },
+   "que_es": [
+    "Type"
+   ],
+   "modulos": [
+    "Mathlib.Algebra.Group.Defs"
+   ],
+   "area_declarada": "Algebra",
+   "areas_de_sus_modulos": [
+    "Algebra"
+   ],
+   "areas_en_el_grafo": [
+    "area-algebra"
+   ],
+   "categoria": {
+    "formalizacion": "categoría en Mathlib",
+    "parte_de": "es ella misma una categoría",
+    "instancias": [
+     "MonCat.instCategory"
+    ],
+    "empaquetada_como": []
+   }
+  },
   "nat-trans": {
    "sort": "CONCEPTO",
    "origen": "curado",
@@ -7020,6 +7238,34 @@
     "empaquetada_como": []
    }
   },
+  "ordered-rings": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "S",
+   "nombres": {
+    "IsStrictOrderedRing": "clase",
+    "IsOrderedRing": "clase"
+   },
+   "que_es": [
+    "Prop"
+   ],
+   "modulos": [
+    "Mathlib.Algebra.Order.Ring.Defs"
+   ],
+   "area_declarada": "Algebra",
+   "areas_de_sus_modulos": [
+    "Algebra"
+   ],
+   "areas_en_el_grafo": [
+    "area-algebra"
+   ],
+   "categoria": {
+    "formalizacion": "propiedad formalizada; la subcategoría no tiene nombre propio",
+    "parte_de": "subcategoría plena de estructuras con PartialOrder, Semiring (ambiente ambiguo)",
+    "instancias": [],
+    "empaquetada_como": []
+   }
+  },
   "ordinals": {
    "sort": "CONCEPTO",
    "origen": "curado",
@@ -7102,6 +7348,38 @@
     "formalizacion": "formalizado",
     "parte_de": "construye un objeto nuevo — en este grafo, arista",
     "instancias": [],
+    "empaquetada_como": []
+   }
+  },
+  "partial-orders": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "C",
+   "nombres": {
+    "PartialOrder": "clase",
+    "LinearOrder": "clase",
+    "PartOrd": "estructura"
+   },
+   "que_es": [
+    "Type"
+   ],
+   "modulos": [
+    "Mathlib.Order.Defs.LinearOrder",
+    "Mathlib.Order.Defs.PartialOrder"
+   ],
+   "area_declarada": "SetTheory",
+   "areas_de_sus_modulos": [
+    "OrderTheory"
+   ],
+   "areas_en_el_grafo": [
+    "area-ordertheory"
+   ],
+   "categoria": {
+    "formalizacion": "categoría en Mathlib",
+    "parte_de": "es ella misma una categoría",
+    "instancias": [
+     "PartOrd.instCategory"
+    ],
     "empaquetada_como": []
    }
   },
@@ -7960,6 +8238,40 @@
     "empaquetada_como": []
    }
   },
+  "sets": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "C",
+   "nombres": {
+    "Set": "def",
+    "Set.image": "def",
+    "Set.preimage": "def"
+   },
+   "que_es": [
+    "Prop",
+    "Type"
+   ],
+   "modulos": [
+    "Mathlib.Data.Set.Defs",
+    "Mathlib.Data.Set.Operations"
+   ],
+   "area_declarada": "SetTheory",
+   "areas_de_sus_modulos": [
+    "SetTheory"
+   ],
+   "areas_en_el_grafo": [
+    "area-settheory",
+    "zfc-axioms"
+   ],
+   "categoria": {
+    "formalizacion": "categoría delgada en Mathlib, y el veredicto dice lo mismo",
+    "parte_de": "es ella misma una categoría",
+    "instancias": [
+     "Preorder.smallCategory"
+    ],
+    "empaquetada_como": []
+   }
+  },
   "sheafed-space-complexes": {
    "sort": "CONCEPTO",
    "origen": "curado",
@@ -8655,6 +8967,29 @@
     "empaquetada_como": []
    }
   },
+  "trigonometric-functions": {
+   "sort": "CONCEPTO",
+   "origen": "curado",
+   "marca": "F",
+   "nombres": {
+    "Real.sin": "def",
+    "Real.cos": "def",
+    "Real.tan": "def"
+   },
+   "que_es": [
+    "termino"
+   ],
+   "modulos": [],
+   "area_declarada": "Analysis",
+   "areas_de_sus_modulos": [],
+   "areas_en_el_grafo": [],
+   "categoria": {
+    "formalizacion": "formalizado",
+    "parte_de": "es una función o una flecha concreta — en este grafo, arista",
+    "instancias": [],
+    "empaquetada_como": []
+   }
+  },
   "turing-degrees": {
    "sort": "CONCEPTO",
    "origen": "curado",
@@ -9037,6 +9372,15 @@
    "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
+   "de": "monoids",
+   "a": "group-theory",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "confirma",
+   "por": "Group extiende Monoid"
+  },
+  {
    "de": "zfc-axioms",
    "a": "ring-theory",
    "tipo": "DEPENDENCY",
@@ -9125,6 +9469,15 @@
    "contraparte": "sin nombres",
    "direccion": null,
    "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "ordered-rings",
+   "a": "real-analysis",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "sin dirección",
+   "por": "de IsOrderedRing se construye Real: 1 (ArchimedeanClass.stdPart)"
   },
   {
    "de": "real-analysis",
@@ -9254,6 +9607,15 @@
   },
   {
    "de": "real-analysis",
+   "a": "convex-optimization",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "convexity",
    "a": "convex-optimization",
    "tipo": "DEPENDENCY",
    "grupo": "dependencia a mano",
@@ -9440,6 +9802,42 @@
    "contraparte": "sin nombres",
    "direccion": null,
    "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "sets",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "sets",
+   "a": "monoids",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "sin dirección",
+   "por": "de Monoid se construye Set: 7 (ConjClasses.carrier, MulAction.fixedBy)"
+  },
+  {
+   "de": "sets",
+   "a": "partial-orders",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "sin dirección",
+   "por": "de PartialOrder se construye Set: 18 (HahnSeries.support, affineSegment)"
+  },
+  {
+   "de": "sets",
+   "a": "finite-sets",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "sin dirección",
+   "por": "de Finset se construye Set: 5 (hallMatchingsOn, MeasureTheory.cylinder)"
   },
   {
    "de": "module-theory",
@@ -10063,6 +10461,96 @@
    "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
+   "de": "ring-theory",
+   "a": "ordered-rings",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "sin dirección",
+   "por": "de IsStrictOrderedRing se construye Ring: 2 (CauSeq.ring, CauSeq.Completion.Cauchy.ring)"
+  },
+  {
+   "de": "partial-orders",
+   "a": "ordered-rings",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "confirma",
+   "por": "de IsOrderedRing se construye PartialOrder: 1 (ProperCone.instPartialOrder)"
+  },
+  {
+   "de": "real-analysis",
+   "a": "exponential-logarithm",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N2",
+   "direccion": "confirma",
+   "por": "la definición de Real.exp usa Real"
+  },
+  {
+   "de": "real-analysis",
+   "a": "trigonometric-functions",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N2",
+   "direccion": "confirma",
+   "por": "la definición de Real.sin usa Real"
+  },
+  {
+   "de": "finite-sets",
+   "a": "finite-sums",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N2",
+   "direccion": "confirma",
+   "por": "la definición de Finset.sum usa Finset"
+  },
+  {
+   "de": "monoids",
+   "a": "finite-sums",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N2",
+   "direccion": "confirma",
+   "por": "la definición de Finset.prod usa CommMonoid"
+  },
+  {
+   "de": "partial-orders",
+   "a": "intervals",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "puente",
+   "direccion": "sin dirección",
+   "por": "se ve en Set.neg_Ioo, Ioc_mem_nhdsLE"
+  },
+  {
+   "de": "linear-algebra",
+   "a": "convexity",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "puente",
+   "direccion": "sin dirección",
+   "por": "se ve en ConvexOn.smul'', ConvexCone.convex"
+  },
+  {
+   "de": "ordered-rings",
+   "a": "convexity",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "puente",
+   "direccion": "sin dirección",
+   "por": "se ve en ConvexOn.smul'', ProperCone.convex"
+  },
+  {
+   "de": "cat-basics",
+   "a": "monoidal-categories",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "confirma",
+   "por": "de CategoryTheory.MonoidalCategory se construye CategoryTheory.Category: 16 (CategoryTheory.CommComon.instCategory, Bimod.instCategory)"
+  },
+  {
    "de": "linear-algebra",
    "a": "bases-and-dimension",
    "tipo": "DEPENDENCY",
@@ -10511,6 +10999,15 @@
    "contraparte": "puente",
    "direccion": "sin dirección",
    "por": "se ve en HasSum.exp, Filter.Tendsto.exp"
+  },
+  {
+   "de": "finite-sums",
+   "a": "sequences-series",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N2",
+   "direccion": "confirma",
+   "por": "la definición de HasSum usa Finset.sum"
   },
   {
    "de": "real-analysis",
@@ -16255,6 +16752,303 @@
    "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
+   "de": "sets",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "sets",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "sets",
+   "a": "tactic-induction",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "monoids",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "monoids",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "monoids",
+   "a": "tactic-aesop",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "partial-orders",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "partial-orders",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "partial-orders",
+   "a": "tactic-induction",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "ordered-rings",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "ordered-rings",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "ordered-rings",
+   "a": "tactic-aesop",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "exponential-logarithm",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "exponential-logarithm",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "exponential-logarithm",
+   "a": "tactic-aesop",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "trigonometric-functions",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "trigonometric-functions",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "trigonometric-functions",
+   "a": "tactic-aesop",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "finite-sets",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "finite-sets",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "finite-sets",
+   "a": "tactic-aesop",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "finite-sums",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "finite-sums",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "finite-sums",
+   "a": "tactic-aesop",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "intervals",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "intervals",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "intervals",
+   "a": "tactic-induction",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "convexity",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "convexity",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "convexity",
+   "a": "tactic-aesop",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "monoidal-categories",
+   "a": "tactic-simp",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "monoidal-categories",
+   "a": "tactic-rewrite",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
+   "de": "monoidal-categories",
+   "a": "tactic-aesop",
+   "tipo": "TRANSLATION",
+   "grupo": "traducción",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
+  },
+  {
    "de": "zfc-axioms",
    "a": "mathlib-algebra-order",
    "tipo": "DEPENDENCY",
@@ -17453,6 +18247,15 @@
   },
   {
    "de": "area-algebra",
+   "a": "finite-sums",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-algebra",
    "a": "group-actions",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
@@ -17616,6 +18419,24 @@
   {
    "de": "area-algebra",
    "a": "module-theory",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-algebra",
+   "a": "monoids",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-algebra",
+   "a": "ordered-rings",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
    "contraparte": "estructural",
@@ -17840,6 +18661,15 @@
   },
   {
    "de": "area-analysis",
+   "a": "convexity",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-analysis",
    "a": "differentiation",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
@@ -17850,6 +18680,15 @@
   {
    "de": "area-analysis",
    "a": "euclidean-geometry",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-analysis",
+   "a": "exponential-logarithm",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
    "contraparte": "estructural",
@@ -18236,6 +19075,15 @@
   },
   {
    "de": "area-categorytheory",
+   "a": "monoidal-categories",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-categorytheory",
    "a": "nat-trans",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
@@ -18264,6 +19112,15 @@
   {
    "de": "area-combinatorics",
    "a": "extremal-graphs",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "finite-sets",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
    "contraparte": "estructural",
@@ -19199,6 +20056,15 @@
   },
   {
    "de": "area-ordertheory",
+   "a": "intervals",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-ordertheory",
    "a": "mathlib-order-booleanalgebra",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
@@ -19299,6 +20165,15 @@
   {
    "de": "area-ordertheory",
    "a": "mathlib-order-upperlower",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "partial-orders",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
    "contraparte": "estructural",
@@ -19730,6 +20605,15 @@
   },
   {
    "de": "area-settheory",
+   "a": "sets",
+   "tipo": "DEPENDENCY",
+   "grupo": "jerarquía de módulos",
+   "contraparte": "estructural",
+   "direccion": null,
+   "por": "por construcción"
+  },
+  {
+   "de": "area-settheory",
    "a": "zfc-classes",
    "tipo": "DEPENDENCY",
    "grupo": "jerarquía de módulos",
@@ -20016,12 +20900,12 @@
  ],
  "resumen": {
   "conceptos": {
-   "curado": 204,
+   "curado": 215,
    "area": 24,
    "mathlib": 123
   },
   "con_nombres": {
-   "curado": 147,
+   "curado": 158,
    "mathlib": 122
   },
   "nombres_que_no_son_constante": {
@@ -20040,6 +20924,7 @@
    "commutative-algebra",
    "derived-category",
    "field-extensions",
+   "finite-sets",
    "fol-metatheory",
    "formal-languages",
    "functors",
@@ -20050,12 +20935,16 @@
    "measure-theory",
    "module-theory",
    "monads",
+   "monoidal-categories",
+   "monoids",
    "ordinals",
+   "partial-orders",
    "partitions",
    "point-set-topology",
    "representation-theory",
    "ring-theory",
    "schemes",
+   "sets",
    "sheafed-space-complexes",
    "simplex-category",
    "subgroups-cosets",
@@ -20072,18 +20961,18 @@
     "estructural": 123
    },
    "dependencia a mano": {
-    "sin nombres": 113,
-    "N3": 63,
+    "sin nombres": 115,
+    "N3": 71,
     "N0": 43,
-    "puente": 35,
-    "N2": 13,
+    "puente": 38,
+    "N2": 18,
     "N4": 6
    },
    "jerarquía de módulos": {
-    "estructural": 288
+    "estructural": 298
    },
    "traducción": {
-    "sin nombres": 537,
+    "sin nombres": 570,
     "N3": 1
    }
   },

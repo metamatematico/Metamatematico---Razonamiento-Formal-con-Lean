@@ -1,0 +1,1216 @@
+{
+ "grafo": {
+  "nodos": 351,
+  "morfismos": 1580,
+  "hash": "3996bde8593857b3"
+ },
+ "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
+ "fecha": "2026-09-29",
+ "segundos_lean": 65.09133243560791,
+ "candidatos": {
+  "monoids": {
+   "nombre": "Monoids",
+   "ramas": [
+    "Algebra.Group"
+   ],
+   "descripcion": "Monoids and submonoids: an associative operation with identity; units",
+   "marca": "C",
+   "objeto": "un monoide",
+   "morfismos": "homomorfismos de monoides",
+   "lean": "MonCat",
+   "teoria": "Monoid, Submonoid, MonoidHom, IsUnit",
+   "categoria": "algebra",
+   "pilar": "SET",
+   "padres": [
+    "zfc-axioms"
+   ],
+   "keywords": [
+    "monoide",
+    "monoides",
+    "submonoide",
+    "submonoides",
+    "semigrupo",
+    "semigrupos",
+    "elemento invertible",
+    "monoid",
+    "monoids",
+    "submonoid",
+    "semigroup"
+   ],
+   "nombres": {
+    "MonCat": {
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "si:MonCat.instCategory"
+    },
+    "Monoid": {
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "no"
+    },
+    "Submonoid": {
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [
+      "MulOneClass"
+     ],
+     "categoria": "si:Preorder.smallCategory"
+    },
+    "MonoidHom": {
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [
+      "MulOne",
+      "MulOne"
+     ],
+     "categoria": "no"
+    },
+    "IsUnit": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Monoid"
+     ],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.Algebra.Category.MonCat.Basic",
+    "Mathlib.Algebra.Group.Defs",
+    "Mathlib.Algebra.Group.Hom.Defs",
+    "Mathlib.Algebra.Group.Submonoid.Defs",
+    "Mathlib.Algebra.Group.Units.Defs"
+   ],
+   "teoremas_sin_ancla_que_gana": 165,
+   "padres_con_evidencia": {
+    "elementary-number-theory": [
+     "Monoid usa Nat"
+    ],
+    "sets": [
+     "Submonoid usa Set"
+    ],
+    "group-homomorphisms": [
+     "MonoidHom usa MonoidHom"
+    ],
+    "group-theory": [
+     "MonoidHom usa MonoidHom"
+    ]
+   },
+   "hijos_con_evidencia": {
+    "abelian-groups": [
+     "CommGroup extiende Monoid"
+    ],
+    "representation-theory": [
+     "Rep usa Monoid",
+     "Representation usa Monoid",
+     "FDRep usa Monoid"
+    ],
+    "group-actions": [
+     "Action usa Monoid",
+     "MulAction usa Monoid",
+     "Action usa MonoidHom"
+    ],
+    "ring-theory": [
+     "Ring extiende Monoid",
+     "RingHom extiende MonoidHom"
+    ],
+    "harmonic-analysis": [
+     "PontryaginDual usa Monoid"
+    ],
+    "character-theory": [
+     "FDRep.character usa Monoid",
+     "FDRep.character usa MonoidHom"
+    ],
+    "operator-theory": [
+     "CStarAlgebra extiende Monoid"
+    ],
+    "commutative-algebra": [
+     "CommRing extiende Monoid"
+    ],
+    "left-invariant-derivations": [
+     "LeftInvariantDerivation usa Monoid"
+    ],
+    "finite-fields": [
+     "Field extiende Monoid"
+    ],
+    "field-theory": [
+     "Field extiende Monoid"
+    ],
+    "divisibility-gcd": [
+     "Associates usa Monoid"
+    ],
+    "group-theory": [
+     "Group extiende Monoid",
+     "Subgroup extiende Submonoid",
+     "MonoidHom usa MonoidHom"
+    ],
+    "unit-circle": [
+     "Circle usa Submonoid"
+    ],
+    "galois-theory": [
+     "IntermediateField extiende Submonoid"
+    ],
+    "field-extensions": [
+     "IntermediateField extiende Submonoid"
+    ],
+    "localization": [
+     "IsLocalization usa Submonoid"
+    ],
+    "homogeneous-localization": [
+     "HomogeneousLocalization usa Submonoid"
+    ],
+    "subgroups-cosets": [
+     "Subgroup extiende Submonoid"
+    ],
+    "sylow-theory": [
+     "Sylow extiende Submonoid"
+    ],
+    "quotient-groups": [
+     "QuotientGroup.mk' usa MonoidHom"
+    ],
+    "group-homomorphisms": [
+     "MonoidHom usa MonoidHom"
+    ],
+    "p-adic-valuations": [
+     "Valuation extiende MonoidHom"
+    ]
+   },
+   "nombres_ya_ofrecidos_por": {
+    "MonoidHom": [
+     "group-theory",
+     "group-homomorphisms"
+    ]
+   },
+   "palabras_que_ya_declara_otro": {
+    "monoid": [
+     "mathlib-data-matrix",
+     "mathlib-data-dfinsupp",
+     "mathlib-algebra-monoidalgebra",
+     "mathlib-data-pnat",
+     "mathlib-grouptheory-specificgroups",
+     "mathlib-algebra-directsum",
+     "mathlib-fieldtheory-ratfunc"
+    ],
+    "submonoid": [
+     "mathlib-grouptheory-groupaction",
+     "mathlib-ringtheory-localization",
+     "mathlib-data-rat",
+     "mathlib-linearalgebra-span"
+    ]
+   },
+   "lean_sugiere": "C: hay instancia de categoria (si:MonCat.instCategory)"
+  },
+  "partial-orders": {
+   "nombre": "Partial Orders and Lattices",
+   "ramas": [
+    "Order.Basic",
+    "Order.Lattice"
+   ],
+   "descripcion": "Partial and linear orders, monotone maps, lattices, suprema and infima",
+   "marca": "C",
+   "objeto": "un conjunto parcialmente ordenado",
+   "morfismos": "funciones monotonas",
+   "lean": "PartOrd",
+   "teoria": "PartialOrder, LinearOrder, Lattice, Monotone",
+   "categoria": "set-theory",
+   "pilar": "SET",
+   "padres": [
+    "zfc-axioms"
+   ],
+   "keywords": [
+    "orden parcial",
+    "ordenes parciales",
+    "orden total",
+    "orden lineal",
+    "reticulo",
+    "reticulos",
+    "monotona",
+    "supremo",
+    "infimo",
+    "partial order",
+    "linear order",
+    "lattice",
+    "monotone"
+   ],
+   "nombres": {
+    "PartOrd": {
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "si:PartOrd.instCategory"
+    },
+    "PartialOrder": {
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "no"
+    },
+    "LinearOrder": {
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "no"
+    },
+    "Lattice": {
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "no"
+    },
+    "Monotone": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder",
+      "Preorder"
+     ],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.Order.Category.PartOrd",
+    "Mathlib.Order.Defs.LinearOrder",
+    "Mathlib.Order.Defs.PartialOrder",
+    "Mathlib.Order.Lattice",
+    "Mathlib.Order.Monotone.Defs"
+   ],
+   "teoremas_sin_ancla_que_gana": 307,
+   "padres_con_evidencia": {},
+   "hijos_con_evidencia": {
+    "ordered-rings": [
+     "IsOrderedRing usa PartialOrder",
+     "IsStrictOrderedRing usa PartialOrder",
+     "abs usa Lattice"
+    ],
+    "convexity": [
+     "ConcaveOn usa PartialOrder",
+     "Convex usa PartialOrder",
+     "ConvexOn usa PartialOrder"
+    ],
+    "martingale-theory": [
+     "MeasureTheory.Filtration usa Monotone"
+    ],
+    "stochastic-processes": [
+     "MeasureTheory.Filtration usa Monotone"
+    ]
+   },
+   "nombres_ya_ofrecidos_por": {},
+   "palabras_que_ya_declara_otro": {
+    "reticulo": [
+     "area-ordertheory",
+     "area-ordertheory"
+    ],
+    "supremo": [
+     "real-analysis",
+     "area-ordertheory"
+    ],
+    "infimo": [
+     "real-analysis",
+     "area-ordertheory",
+     "area-ordertheory"
+    ],
+    "partial order": [
+     "area-ordertheory"
+    ],
+    "lattice": [
+     "mathlib-order-hom",
+     "mathlib-order-completelattice",
+     "mathlib-order-conditionallycompletelattice",
+     "area-ordertheory"
+    ],
+    "monotone": [
+     "mathlib-order-hom",
+     "mathlib-categorytheory-morphismproperty",
+     "mathlib-order-monotone",
+     "mathlib-data-enat",
+     "mathlib-categorytheory-objectproperty",
+     "area-ordertheory"
+    ]
+   },
+   "lean_sugiere": "C: hay instancia de categoria (si:PartOrd.instCategory)"
+  },
+  "ordered-rings": {
+   "nombre": "Ordered Rings and Fields",
+   "ramas": [
+    "Algebra.Order"
+   ],
+   "descripcion": "Ordered semirings, rings and fields; absolute value; algebraic inequalities",
+   "marca": "S",
+   "objeto": "un anillo con un orden compatible",
+   "morfismos": "homomorfismos de anillos monotonos",
+   "lean": "IsStrictOrderedRing",
+   "teoria": "IsStrictOrderedRing, IsOrderedRing, abs",
+   "categoria": "algebra",
+   "pilar": "SET",
+   "padres": [
+    "ring-theory",
+    "partial-orders"
+   ],
+   "keywords": [
+    "cuerpo ordenado",
+    "cuerpos ordenados",
+    "anillo ordenado",
+    "desigualdad",
+    "desigualdades",
+    "valor absoluto",
+    "positivo",
+    "no negativo",
+    "ordered field",
+    "ordered ring",
+    "inequality",
+    "absolute value"
+   ],
+   "nombres": {
+    "IsStrictOrderedRing": {
+     "clase": "clase",
+     "que_es": "Prop",
+     "sobre": [
+      "Semiring",
+      "PartialOrder"
+     ],
+     "categoria": "no aplica"
+    },
+    "IsOrderedRing": {
+     "clase": "clase",
+     "que_es": "Prop",
+     "sobre": [
+      "Semiring",
+      "PartialOrder"
+     ],
+     "categoria": "no aplica"
+    },
+    "abs": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [
+      "Lattice",
+      "AddGroup"
+     ],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.Algebra.Order.Ring.Defs"
+   ],
+   "teoremas_sin_ancla_que_gana": 7,
+   "padres_con_evidencia": {
+    "partial-orders": [
+     "IsStrictOrderedRing usa PartialOrder",
+     "IsOrderedRing usa PartialOrder",
+     "abs usa Lattice"
+    ]
+   },
+   "hijos_con_evidencia": {
+    "elementary-functions": [
+     "Real.log usa abs"
+    ],
+    "real-analysis": [
+     "Real usa abs"
+    ]
+   },
+   "nombres_ya_ofrecidos_por": {},
+   "palabras_que_ya_declara_otro": {
+    "inequality": [
+     "mathlib-combinatorics-additive"
+    ]
+   },
+   "lean_sugiere": "C o S: es un tipo sin categoria propia"
+  },
+  "elementary-functions": {
+   "nombre": "Elementary Functions",
+   "ramas": [
+    "Analysis.SpecialFunctions"
+   ],
+   "descripcion": "Exponential, logarithm, trigonometric functions and real powers",
+   "marca": "F",
+   "objeto": "",
+   "morfismos": "funciones concretas R -> R: exp, log, sin, cos, x^y",
+   "lean": "Real.exp, Real.log, Real.sin, Real.cos, Real.rpow",
+   "teoria": "",
+   "categoria": "analysis",
+   "pilar": "SET",
+   "padres": [
+    "real-analysis"
+   ],
+   "keywords": [
+    "exponencial",
+    "logaritmo",
+    "logaritmos",
+    "seno",
+    "coseno",
+    "tangente",
+    "trigonometrica",
+    "trigonometricas",
+    "potencia real",
+    "exponential",
+    "logarithm",
+    "sine",
+    "cosine",
+    "trigonometric"
+   ],
+   "nombres": {
+    "Real.exp": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "categoria": "no aplica"
+    },
+    "Real.log": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "categoria": "no aplica"
+    },
+    "Real.sin": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "categoria": "no aplica"
+    },
+    "Real.cos": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "categoria": "no aplica"
+    },
+    "Real.rpow": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+   ],
+   "teoremas_sin_ancla_que_gana": 310,
+   "padres_con_evidencia": {
+    "real-analysis": [
+     "Real.exp usa Real",
+     "Real.log usa Real",
+     "Real.sin usa Real"
+    ],
+    "sets": [
+     "Real.log usa Set"
+    ],
+    "ordered-rings": [
+     "Real.log usa abs"
+    ]
+   },
+   "hijos_con_evidencia": {},
+   "nombres_ya_ofrecidos_por": {},
+   "palabras_que_ya_declara_otro": {
+    "tangente": [
+     "smooth-manifolds",
+     "circle-geometry"
+    ],
+    "exponential": [
+     "mathlib-probability-distributions"
+    ]
+   },
+   "lean_sugiere": "F u O: son terminos"
+  },
+  "sets": {
+   "nombre": "Sets and Subsets",
+   "ramas": [
+    "Data.Set"
+   ],
+   "descripcion": "Sets as predicates on a type: subsets, union, intersection, image, preimage",
+   "marca": "C",
+   "objeto": "un subconjunto de un tipo",
+   "morfismos": "la inclusion",
+   "lean": "Set",
+   "teoria": "Set, Set.image, Set.preimage, Set.Nonempty",
+   "categoria": "set-theory",
+   "pilar": "SET",
+   "padres": [
+    "cic"
+   ],
+   "keywords": [
+    "subconjunto",
+    "subconjuntos",
+    "union",
+    "interseccion",
+    "complemento",
+    "imagen",
+    "preimagen",
+    "imagen inversa",
+    "subset",
+    "intersection",
+    "preimage"
+   ],
+   "nombres": {
+    "Set": {
+     "clase": "def",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "si:Preorder.smallCategory"
+    },
+    "Set.image": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [],
+     "categoria": "no aplica"
+    },
+    "Set.preimage": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [],
+     "categoria": "no aplica"
+    },
+    "Set.Nonempty": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.Data.Set.Defs",
+    "Mathlib.Data.Set.Operations"
+   ],
+   "teoremas_sin_ancla_que_gana": 43,
+   "padres_con_evidencia": {},
+   "hijos_con_evidencia": {
+    "random-variables": [
+     "Measurable usa Set",
+     "Measurable usa Set.preimage"
+    ],
+    "covering-spaces": [
+     "IsCoveringMap usa Set",
+     "IsCoveringMap usa Set.preimage"
+    ],
+    "finite-automata": [
+     "DFA usa Set"
+    ],
+    "matchings": [
+     "SimpleGraph.Subgraph.IsMatching usa Set"
+    ],
+    "intervals": [
+     "Set.Ioo usa Set",
+     "Set.Ioc usa Set",
+     "Set.Ico usa Set"
+    ],
+    "algebraic-topology": [
+     "Path.Homotopy usa Set"
+    ],
+    "elementary-functions": [
+     "Real.log usa Set"
+    ],
+    "formal-languages": [
+     "Language usa Set"
+    ],
+    "galois-theory": [
+     "IntermediateField usa Set"
+    ],
+    "field-extensions": [
+     "IntermediateField usa Set"
+    ],
+    "complex-analysis": [
+     "DifferentiableOn usa Set",
+     "AnalyticOnNhd usa Set"
+    ],
+    "collinearity-coplanarity": [
+     "Coplanar usa Set",
+     "Collinear usa Set"
+    ],
+    "convexity": [
+     "Convex usa Set",
+     "ConcaveOn usa Set",
+     "ConvexOn usa Set"
+    ],
+    "separation-axioms": [
+     "T2Space usa Set"
+    ],
+    "monoids": [
+     "Submonoid usa Set"
+    ],
+    "holder-continuity": [
+     "HolderOnWith usa Set"
+    ],
+    "semilinear-sets": [
+     "IsLinearSet usa Set",
+     "IsSemilinearSet usa Set"
+    ],
+    "holomorphic-functions": [
+     "AnalyticOnNhd usa Set"
+    ],
+    "fol-metatheory": [
+     "FirstOrder.Language.Theory usa Set"
+    ],
+    "measure-theory": [
+     "MeasurableSpace usa Set",
+     "MeasureTheory.Measure usa Set"
+    ],
+    "point-set-topology": [
+     "TopologicalSpace usa Set",
+     "Continuous usa Set",
+     "IsOpen usa Set"
+    ],
+    "real-analysis": [
+     "Irrational usa Set"
+    ],
+    "spectral-theory": [
+     "ContinuousFunctionalCalculus usa Set",
+     "spectrum usa Set",
+     "ContinuousFunctionalCalculus usa Set.Nonempty"
+    ],
+    "commutative-algebra": [
+     "Ideal.span usa Set"
+    ],
+    "subgroups-cosets": [
+     "Subgroup usa Set"
+    ],
+    "group-theory": [
+     "Subgroup usa Set"
+    ],
+    "zfc-classes": [
+     "Class usa Set"
+    ],
+    "compactness": [
+     "IsCompact usa Set"
+    ]
+   },
+   "nombres_ya_ofrecidos_por": {},
+   "palabras_que_ya_declara_otro": {
+    "subconjunto": [
+     "area-settheory"
+    ],
+    "union": [
+     "mathlib-data-set",
+     "mathlib-data-finset",
+     "mathlib-order-filter",
+     "mathlib-order-interval",
+     "mathlib-measuretheory-integral",
+     "mathlib-data-list",
+     "mathlib-combinatorics-matroid",
+     "mathlib-algebra-bigoperators",
+     "mathlib-data-ennreal",
+     "mathlib-probability-independence",
+     "mathlib-order-completelattice",
+     "mathlib-analysis-boxintegral",
+     "mathlib-topology-compactness",
+     "mathlib-order-upperlower",
+     "mathlib-settheory-zfc",
+     "mathlib-order-monotone",
+     "mathlib-topology-sets",
+     "mathlib-measuretheory-vectormeasure",
+     "mathlib-measuretheory-outermeasure",
+     "mathlib-order-booleanalgebra",
+     "mathlib-order-conditionallycompletelattice",
+     "mathlib-combinatorics-setfamily",
+     "mathlib-linearalgebra-linearindependent",
+     "mathlib-order-bounds",
+     "area-settheory",
+     "area-settheory"
+    ],
+    "interseccion": [
+     "area-settheory",
+     "area-settheory"
+    ],
+    "imagen": [
+     "group-homomorphisms"
+    ],
+    "subset": [
+     "mathlib-data-set",
+     "mathlib-data-finset",
+     "mathlib-order-interval",
+     "mathlib-topology-order",
+     "mathlib-combinatorics-matroid",
+     "mathlib-algebra-bigoperators",
+     "mathlib-data-multiset",
+     "mathlib-data-finsupp",
+     "mathlib-grouptheory-groupaction",
+     "mathlib-order-completelattice",
+     "mathlib-analysis-boxintegral",
+     "mathlib-order-succpred",
+     "mathlib-ringtheory-hahnseries",
+     "mathlib-combinatorics-additive",
+     "mathlib-topology-compactness",
+     "mathlib-analysis-locallyconvex",
+     "mathlib-order-upperlower",
+     "mathlib-topology-emetricspace",
+     "mathlib-data-dfinsupp",
+     "mathlib-settheory-zfc",
+     "mathlib-measuretheory-vectormeasure",
+     "mathlib-order-booleanalgebra",
+     "mathlib-order-conditionallycompletelattice",
+     "mathlib-combinatorics-setfamily",
+     "mathlib-data-sym",
+     "mathlib-linearalgebra-span",
+     "mathlib-order-bounds",
+     "mathlib-linearalgebra-basis",
+     "area-settheory"
+    ],
+    "intersection": [
+     "area-settheory"
+    ],
+    "preimage": [
+     "mathlib-data-set",
+     "mathlib-analysis-convex",
+     "mathlib-order-hom",
+     "mathlib-topology-constructions",
+     "mathlib-algebraicgeometry-morphisms",
+     "mathlib-measuretheory-group",
+     "mathlib-data-ereal",
+     "mathlib-order-upperlower",
+     "mathlib-topology-semicontinuity",
+     "mathlib-data-rat",
+     "mathlib-order-bounds",
+     "mathlib-topology-openpartialhomeomorph",
+     "mathlib-data-nnreal",
+     "mathlib-geometry-ringedspace"
+    ]
+   },
+   "lean_sugiere": "C: hay instancia de categoria (si:Preorder.smallCategory)"
+  },
+  "finite-sets": {
+   "nombre": "Finite Sets",
+   "ramas": [
+    "Data.Finset",
+    "Data.Fintype"
+   ],
+   "descripcion": "Finite sets and finite types; cardinality of finite sets",
+   "marca": "C",
+   "objeto": "un conjunto finito",
+   "morfismos": "funciones entre ellos",
+   "lean": "FintypeCat",
+   "teoria": "Finset, Fintype, Finset.card",
+   "categoria": "combinatorics",
+   "pilar": "SET",
+   "padres": [
+    "sets"
+   ],
+   "keywords": [
+    "conjunto finito",
+    "conjuntos finitos",
+    "cardinal",
+    "cardinalidad",
+    "numero de elementos",
+    "finite set",
+    "finite sets",
+    "cardinality"
+   ],
+   "nombres": {
+    "FintypeCat": {
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "si:FintypeCat.instCategory"
+    },
+    "Finset": {
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "si:Preorder.smallCategory"
+    },
+    "Fintype": {
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [],
+     "categoria": "no"
+    },
+    "Finset.card": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.CategoryTheory.FintypeCat",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Defs",
+    "Mathlib.Data.Fintype.Defs"
+   ],
+   "teoremas_sin_ancla_que_gana": 206,
+   "padres_con_evidencia": {
+    "finite-fields": [
+     "FintypeCat usa Fintype",
+     "Fintype usa Fintype"
+    ],
+    "elementary-number-theory": [
+     "Finset.card usa Nat"
+    ]
+   },
+   "hijos_con_evidencia": {
+    "partitions": [
+     "YoungDiagram usa Finset"
+    ],
+    "finite-sums": [
+     "Finset.sum usa Finset",
+     "Finset.prod usa Finset"
+    ],
+    "sequences-series": [
+     "HasSum usa Finset"
+    ],
+    "finite-fields": [
+     "Fintype usa Finset",
+     "Fintype usa Fintype"
+    ],
+    "riemann-integration": [
+     "BoxIntegral.integral usa Fintype"
+    ],
+    "extremal-graphs": [
+     "SimpleGraph.IsExtremal usa Fintype",
+     "SimpleGraph.extremalNumber usa Finset.card",
+     "SimpleGraph.IsExtremal usa Finset.card"
+    ],
+    "finite-automata": [
+     "Language.IsRegular usa Fintype"
+    ]
+   },
+   "nombres_ya_ofrecidos_por": {
+    "Fintype": [
+     "finite-fields"
+    ]
+   },
+   "palabras_que_ya_declara_otro": {
+    "cardinal": [
+     "cardinals",
+     "mathlib-order-filter",
+     "mathlib-linearalgebra-dimension",
+     "mathlib-categorytheory-objectproperty",
+     "area-settheory"
+    ],
+    "cardinalidad": [
+     "cardinals",
+     "area-settheory"
+    ],
+    "cardinality": [
+     "cardinals",
+     "area-settheory"
+    ]
+   },
+   "lean_sugiere": "C: hay instancia de categoria (si:FintypeCat.instCategory)"
+  },
+  "finite-sums": {
+   "nombre": "Finite Sums and Products",
+   "ramas": [
+    "Algebra.BigOperators"
+   ],
+   "descripcion": "Sums and products over finite sets: the big operators",
+   "marca": "F",
+   "objeto": "",
+   "morfismos": "la suma y el producto sobre un Finset",
+   "lean": "Finset.sum, Finset.prod",
+   "teoria": "",
+   "categoria": "algebra",
+   "pilar": "SET",
+   "padres": [
+    "finite-sets",
+    "monoids"
+   ],
+   "keywords": [
+    "sumatoria",
+    "sumatorio",
+    "suma finita",
+    "productorio",
+    "producto finito",
+    "suma de los primeros",
+    "summation",
+    "finite sum",
+    "finite product"
+   ],
+   "nombres": {
+    "Finset.sum": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [
+      "AddCommMonoid"
+     ],
+     "categoria": "no aplica"
+    },
+    "Finset.prod": {
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [
+      "CommMonoid"
+     ],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Defs"
+   ],
+   "teoremas_sin_ancla_que_gana": 77,
+   "padres_con_evidencia": {
+    "finite-sets": [
+     "Finset.sum usa Finset",
+     "Finset.prod usa Finset"
+    ]
+   },
+   "hijos_con_evidencia": {
+    "sequences-series": [
+     "HasSum usa Finset.sum"
+    ]
+   },
+   "nombres_ya_ofrecidos_por": {},
+   "palabras_que_ya_declara_otro": {},
+   "lean_sugiere": "F u O: son terminos"
+  },
+  "intervals": {
+   "nombre": "Intervals",
+   "ramas": [
+    "Order.Interval"
+   ],
+   "descripcion": "Closed, open and half-open intervals in an ordered type",
+   "marca": "F",
+   "objeto": "",
+   "morfismos": "a, b |-> [a, b], (a, b), [a, b), (a, b]",
+   "lean": "Set.Icc, Set.Ioo, Set.Ico, Set.Ioc",
+   "teoria": "",
+   "categoria": "set-theory",
+   "pilar": "SET",
+   "padres": [
+    "partial-orders",
+    "sets"
+   ],
+   "keywords": [
+    "intervalo",
+    "intervalos",
+    "intervalo cerrado",
+    "intervalo abierto",
+    "interval",
+    "closed interval",
+    "open interval"
+   ],
+   "nombres": {
+    "Set.Icc": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder"
+     ],
+     "categoria": "no aplica"
+    },
+    "Set.Ioo": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder"
+     ],
+     "categoria": "no aplica"
+    },
+    "Set.Ico": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder"
+     ],
+     "categoria": "no aplica"
+    },
+    "Set.Ioc": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder"
+     ],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.Order.Interval.Set.Defs"
+   ],
+   "teoremas_sin_ancla_que_gana": 12,
+   "padres_con_evidencia": {
+    "sets": [
+     "Set.Icc usa Set",
+     "Set.Ioo usa Set",
+     "Set.Ico usa Set"
+    ]
+   },
+   "hijos_con_evidencia": {
+    "riemann-integration": [
+     "intervalIntegral usa Set.Ioc"
+    ]
+   },
+   "nombres_ya_ofrecidos_por": {},
+   "palabras_que_ya_declara_otro": {},
+   "lean_sugiere": "S: es una propiedad (Prop)"
+  },
+  "convexity": {
+   "nombre": "Convexity",
+   "ramas": [
+    "Analysis.Convex"
+   ],
+   "descripcion": "Convex sets and convex and concave functions; Jensen",
+   "marca": "S",
+   "objeto": "un conjunto convexo de un espacio vectorial",
+   "morfismos": "la inclusion",
+   "lean": "Convex",
+   "teoria": "Convex, ConvexOn, ConcaveOn",
+   "categoria": "analysis",
+   "pilar": "SET",
+   "padres": [
+    "linear-algebra",
+    "ordered-rings"
+   ],
+   "keywords": [
+    "convexo",
+    "convexa",
+    "convexos",
+    "convexas",
+    "concava",
+    "concavo",
+    "jensen",
+    "envolvente convexa",
+    "convex",
+    "concave",
+    "convex hull"
+   ],
+   "nombres": {
+    "Convex": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Semiring",
+      "PartialOrder",
+      "AddCommMonoid",
+      "SMul"
+     ],
+     "categoria": "no aplica"
+    },
+    "ConvexOn": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Semiring",
+      "PartialOrder",
+      "AddCommMonoid",
+      "AddCommMonoid",
+      "PartialOrder",
+      "SMul",
+      "SMul"
+     ],
+     "categoria": "no aplica"
+    },
+    "ConcaveOn": {
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Semiring",
+      "PartialOrder",
+      "AddCommMonoid",
+      "AddCommMonoid",
+      "PartialOrder",
+      "SMul",
+      "SMul"
+     ],
+     "categoria": "no aplica"
+    }
+   },
+   "modulos": [
+    "Mathlib.Analysis.Convex.Basic",
+    "Mathlib.Analysis.Convex.Function"
+   ],
+   "teoremas_sin_ancla_que_gana": 132,
+   "padres_con_evidencia": {
+    "sets": [
+     "Convex usa Set",
+     "ConvexOn usa Set",
+     "ConcaveOn usa Set"
+    ],
+    "partial-orders": [
+     "Convex usa PartialOrder",
+     "ConvexOn usa PartialOrder",
+     "ConcaveOn usa PartialOrder"
+    ]
+   },
+   "hijos_con_evidencia": {},
+   "nombres_ya_ofrecidos_por": {},
+   "palabras_que_ya_declara_otro": {
+    "convexo": [
+     "convex-optimization"
+    ],
+    "convexa": [
+     "convex-optimization"
+    ],
+    "convex": [
+     "convex-optimization",
+     "mathlib-analysis-convex",
+     "mathlib-analysis-complex",
+     "mathlib-analysis-locallyconvex",
+     "area-analysis"
+    ]
+   },
+   "lean_sugiere": "S: es una propiedad (Prop)"
+  },
+  "monoidal-categories": {
+   "nombre": "Monoidal Categories",
+   "ramas": [
+    "CategoryTheory.Monoidal"
+   ],
+   "descripcion": "Monoidal and braided categories; monoid objects",
+   "marca": "C",
+   "objeto": "una categoria monoidal",
+   "morfismos": "funtores monoidales",
+   "lean": "CategoryTheory.MonoidalCategory",
+   "teoria": "CategoryTheory.MonoidalCategory, CategoryTheory.BraidedCategory, CategoryTheory.MonObj",
+   "categoria": "category-theory",
+   "pilar": "CAT",
+   "padres": [
+    "cat-basics",
+    "functors"
+   ],
+   "keywords": [
+    "categoria monoidal",
+    "categorias monoidales",
+    "producto tensorial de categorias",
+    "trenzada",
+    "objeto monoide",
+    "monoidal category",
+    "braided category",
+    "monoid object"
+   ],
+   "nombres": {
+    "CategoryTheory.MonoidalCategory": {
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [
+      "CategoryTheory.Category"
+     ],
+     "categoria": "no"
+    },
+    "CategoryTheory.BraidedCategory": {
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [
+      "CategoryTheory.Category",
+      "CategoryTheory.MonoidalCategory"
+     ],
+     "categoria": "no"
+    },
+    "CategoryTheory.MonObj": {
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [
+      "CategoryTheory.Category",
+      "CategoryTheory.MonoidalCategory"
+     ],
+     "categoria": "no"
+    }
+   },
+   "modulos": [
+    "Mathlib.CategoryTheory.Monoidal.Braided.Basic",
+    "Mathlib.CategoryTheory.Monoidal.Category",
+    "Mathlib.CategoryTheory.Monoidal.Mon_"
+   ],
+   "teoremas_sin_ancla_que_gana": 137,
+   "padres_con_evidencia": {
+    "cat-basics": [
+     "CategoryTheory.MonoidalCategory usa CategoryTheory.Category",
+     "CategoryTheory.BraidedCategory usa CategoryTheory.Category",
+     "CategoryTheory.MonObj usa CategoryTheory.Category"
+    ]
+   },
+   "hijos_con_evidencia": {},
+   "nombres_ya_ofrecidos_por": {},
+   "palabras_que_ya_declara_otro": {},
+   "lean_sugiere": "C o S: es un tipo sin categoria propia"
+  }
+ }
+}

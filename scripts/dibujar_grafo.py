@@ -234,13 +234,13 @@ def main(_):
         p.append('<text class="%s"%s x="%.0f" y="%.0f" text-anchor="%s">%s'
                  '</text>' % (cl, pinta(cl), x + dx, y - 8, anc, txt))
 
-    # las tacticas, aparte
-    entran = sum(1 for m in g.morphisms
-                 if m.target_id in tac and m.source_id not in tac)
+    # las tacticas, aparte. La etiqueta decia «0 salen» escrito a mano
+    # mientras el aria de arriba, contado, decia 11: se usan las mismas
+    # dos cuentas en los dos sitios.
     p.append('<text class="tt"%s x="%d" y="%d">las %d tácticas, aparte'
              '</text>' % (pinta("tt"), 966, 620, len(tac)))
-    p.append('<text class="sm"%s x="%d" y="%d">%d aristas entran · 0 '
-             'salen</text>' % (pinta("sm"), 966, 638, entran))
+    p.append('<text class="sm"%s x="%d" y="%d">%d aristas entran · %d '
+             'salen</text>' % (pinta("sm"), 966, 638, entran, len(salen)))
     for k, t in enumerate(sorted(tac)):
         p.append('<circle class="n t"%s cx="%d" cy="%d" r="3.2"/>'
                  % (pinta("n", "t"), 972, 660 + k * 13))

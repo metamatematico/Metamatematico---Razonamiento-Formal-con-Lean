@@ -346,6 +346,12 @@ MEDICIONES = (
     "contrapartes_formales.json",
     "categorias_del_grafo.json",
     "anclas.json",
+    # sin huella hasta el 29-09-2026: el 7,7 % y los 7,03 conceptos por
+    # consulta se citaron tres grafos despues de medirse
+    "emparejamiento.json",
+    # la verdad del grafo decidida por Lean; se rehace con
+    # `python -m scripts.verdad_en_lean`, y con ella los certificados
+    "verdad.json",
 )
 
 

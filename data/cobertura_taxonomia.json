@@ -1,9 +1,9 @@
 {
  "nivel": 2,
  "conceptos": 1139,
- "conceptos_cubiertos": 228,
+ "conceptos_cubiertos": 229,
  "teoremas": 173636,
- "teoremas_cubiertos": 138509,
+ "teoremas_cubiertos": 138619,
  "por_area": {
   "Algebra": {
    "cubiertos": 25410,
@@ -86,7 +86,7 @@
    "totales": 4906
   },
   "Order": {
-   "cubiertos": 7582,
+   "cubiertos": 7692,
    "totales": 12128
   },
   "Probability": {
@@ -194,7 +194,6 @@
   "Algebra.TrivSqZeroExt": 113,
   "Computability.AkraBazzi": 113,
   "LinearAlgebra.Alternating": 112,
-  "Order.Defs": 110,
   "Topology.CWComplex": 109,
   "CategoryTheory.Galois": 108,
   "Analysis.Polynomial": 107,
@@ -230,6 +229,7 @@
   "NumberTheory.RamificationInertia": 89,
   "Topology.LocallyConstant": 88,
   "AlgebraicTopology.SimplicialObject": 86,
-  "LinearAlgebra.PiTensorProduct": 86
+  "LinearAlgebra.PiTensorProduct": 86,
+  "Order.Fin": 86
  }
 }

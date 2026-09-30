@@ -316,8 +316,9 @@ class TestComplexificacionEnchufada:
         # `projective-varieties`, que iba contra la convencion
         # general->especifico del grafo.
         # 24 -> 30 por las dos flechas corregidas el 28-09-2026 (ver
-        # test_interpretacion::test_casi_todas_son_coproducto).
-        assert len(res.colimites_preservados) == 30
+        # test_interpretacion::test_casi_todas_son_coproducto). 30 -> 32 con
+        # la tanda 2 (29-09-2026): ordered-rings y convexity son colimites.
+        assert len(res.colimites_preservados) == 32
 
     def test_cierra_dos_huecos_y_abre_dos(self, corrida):
         """Antes cerraba dos de tres y quedaba uno. Desde el 28-09-2026 cierra
@@ -389,14 +390,16 @@ class TestComplexificacionEnchufada:
             frozenset({"homological-algebra", "point-set-topology"}): 2,
         }
 
-    def test_los_emergentes_son_dos_curados_y_uno_complexificado(self, corrida):
-        """Despues del paso: los dos del grafo curado —`affine-varieties` y
-        `graded-objects`— y el que acaba de producir la complexificacion."""
+    def test_los_emergentes_son_tres_curados_y_uno_complexificado(self, corrida):
+        """Despues del paso: los tres del grafo curado —`affine-varieties`,
+        `graded-objects` y, desde la tanda 2, `convexity`— y el que acaba de
+        producir la complexificacion."""
         from nucleo.graph.complexity import objetos_emergentes
         g, _pm, cb, *_ = corrida
         em = set(objetos_emergentes(g, cb))
         producidos = {k for k in em if g.get_skill(k).metadata.get("emergente")}
-        assert em - producidos == {"affine-varieties", "graded-objects"}
+        assert em - producidos == {"affine-varieties", "graded-objects",
+                                   "convexity"}
         assert len(producidos) == 1
 
     def test_la_palanca_esta_identificada(self, corrida):

@@ -41,6 +41,7 @@ defecto de SVG —relleno negro, sin trazo— y el diagrama sale como una mancha
 """
 import argparse
 import io
+import json
 import os
 import re
 import sys
@@ -48,6 +49,18 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
 SALIDA = "E:/Metamatematico/docs/img/00-flujo-real.svg"
+
+
+def factor_proofnet():
+    """El factor del paso 1, leido de su medicion y no escrito a mano.
+
+    Escrito a mano paso de 16,5x a 16,4x el 28-09-2026 y de vuelta a 16,5x
+    al dia siguiente: el exacto ronda 16,45 y un acierto de mas lo cruza.
+    """
+    d = json.load(io.open("E:/Metamatematico/data/recuperacion_proofnet.json",
+                          encoding="utf-8"))["resultados"]
+    f = d["lexico"]["precision"] / d["nulo"]["precision"]
+    return ("%.1f" % f).replace(".", ",")
 W, H = 1180, 1100
 
 SANS = "ui-sans-serif,system-ui,sans-serif"
@@ -252,8 +265,8 @@ def main(_):
     p.append(txt(186, 298, "1 · EL GRAFO PREPARA EL PROMPT", "b"))
     p.append(txt(186, 318, "conceptos activados · nombres de Mathlib "
                            "comprobados con #check · ejemplos few-shot", "s"))
-    p.append(txt(186, 336, "APORTA · 16,4× sobre el azar, medido contra ProofNet",
-                 "s"))
+    p.append(txt(186, 336, "APORTA · %s× sobre el azar, medido contra ProofNet"
+                 % factor_proofnet(), "s"))
 
     # ── 2 · el LLM formaliza ───────────────────────────────────────────────
     p.append(ruta((432, 348), (432, 360)))

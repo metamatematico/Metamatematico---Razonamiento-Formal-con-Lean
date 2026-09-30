@@ -1,0 +1,286 @@
+{
+ "fecha": "2026-09-29 21:40",
+ "k": 2,
+ "semilla": 20260929,
+ "muestra": 4000,
+ "resultados": {
+  "A'": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 334,
+    "fp": 4174,
+    "fn": 8725,
+    "precision": 7.41,
+    "cobertura": 3.69,
+    "reconstruido": "del registro tras el apagon"
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "precision": 23.88,
+    "reconstruido": "del registro"
+   }
+  },
+  "convexity": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 334,
+    "fp": 4180,
+    "fn": 8725,
+    "precision": 7.4,
+    "cobertura": 3.69,
+    "reconstruido": "del registro tras el apagon"
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "precision": 23.88,
+    "reconstruido": "del registro"
+   }
+  },
+  "exponential-logarithm": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 339,
+    "fp": 4191,
+    "fn": 8720,
+    "precision": 7.48,
+    "cobertura": 3.74,
+    "reconstruido": "del registro tras el apagon"
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "precision": 23.88,
+    "reconstruido": "del registro"
+   }
+  },
+  "finite-sets": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 337,
+    "fp": 4183,
+    "fn": 8722,
+    "precision": 7.46,
+    "cobertura": 3.72,
+    "reconstruido": "del registro tras el apagon"
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 231,
+    "fp": 735,
+    "precision": 23.91,
+    "reconstruido": "del registro"
+   }
+  },
+  "finite-sums": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 367,
+    "fp": 4240,
+    "fn": 8692,
+    "precision": 7.97,
+    "cobertura": 4.05,
+    "reconstruido": "del registro tras el apagon"
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "precision": 23.88,
+    "reconstruido": "del registro"
+   }
+  },
+  "intervals": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 335,
+    "fp": 4198,
+    "fn": 8724,
+    "con_algo": 1388,
+    "precision": 7.39,
+    "cobertura": 3.7
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "fn": 1166,
+    "con_algo": 273,
+    "precision": 23.88,
+    "cobertura": 16.48
+   }
+  },
+  "monoidal-categories": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 334,
+    "fp": 4174,
+    "fn": 8725,
+    "con_algo": 1388,
+    "precision": 7.41,
+    "cobertura": 3.69
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "fn": 1166,
+    "con_algo": 273,
+    "precision": 23.88,
+    "cobertura": 16.48
+   }
+  },
+  "monoids": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 334,
+    "fp": 4174,
+    "fn": 8725,
+    "con_algo": 1388,
+    "precision": 7.41,
+    "cobertura": 3.69
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "fn": 1166,
+    "con_algo": 273,
+    "precision": 23.88,
+    "cobertura": 16.48
+   }
+  },
+  "ordered-rings": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 334,
+    "fp": 4174,
+    "fn": 8725,
+    "con_algo": 1388,
+    "precision": 7.41,
+    "cobertura": 3.69
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "fn": 1166,
+    "con_algo": 273,
+    "precision": 23.88,
+    "cobertura": 16.48
+   }
+  },
+  "partial-orders": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 334,
+    "fp": 4174,
+    "fn": 8725,
+    "con_algo": 1388,
+    "precision": 7.41,
+    "cobertura": 3.69
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "fn": 1166,
+    "con_algo": 273,
+    "precision": 23.88,
+    "cobertura": 16.48
+   }
+  },
+  "sets": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 334,
+    "fp": 4174,
+    "fn": 8725,
+    "con_algo": 1388,
+    "precision": 7.41,
+    "cobertura": 3.69
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "fn": 1166,
+    "con_algo": 273,
+    "precision": 23.88,
+    "cobertura": 16.48
+   }
+  },
+  "trigonometric-functions": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 347,
+    "fp": 4213,
+    "fn": 8712,
+    "con_algo": 1398,
+    "precision": 7.61,
+    "cobertura": 3.83
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 230,
+    "fp": 733,
+    "fn": 1166,
+    "con_algo": 273,
+    "precision": 23.88,
+    "cobertura": 16.48
+   }
+  },
+  "B": {
+   "leanworkbook": {
+    "n": 4000,
+    "tp": 389,
+    "fp": 4335,
+    "fn": 8670,
+    "con_algo": 1429,
+    "precision": 8.23,
+    "cobertura": 4.29
+   },
+   "proofnet": {
+    "n": 352,
+    "tp": 231,
+    "fp": 735,
+    "fn": 1165,
+    "con_algo": 273,
+    "precision": 23.91,
+    "cobertura": 16.55
+   }
+  }
+ },
+ "veredicto": {
+  "convexity": "no",
+  "exponential-logarithm": "pasa",
+  "finite-sets": "pasa",
+  "finite-sums": "pasa",
+  "intervals": "no",
+  "monoidal-categories": "no",
+  "monoids": "no",
+  "ordered-rings": "no",
+  "partial-orders": "no",
+  "sets": "no",
+  "trigonometric-functions": "pasa"
+ },
+ "filas": {
+  "en": "data/_puerta_concurso_filas.json",
+  "n": 4000
+ },
+ "final_5_hablan": {
+  "leanworkbook": {
+   "n": 4000,
+   "tp": 388,
+   "fp": 4311,
+   "fn": 8671,
+   "con_algo": 1429,
+   "precision": 8.26,
+   "cobertura": 4.28
+  }
+ }
+}

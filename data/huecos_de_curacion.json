@@ -1,29 +1,25 @@
 {
  "grafo": {
-  "nodos": 351,
-  "morfismos": 1580,
-  "hash": "3996bde8593857b3"
+  "nodos": 362,
+  "morfismos": 1652,
+  "hash": "b4bcecf70a9722ea"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-09-28",
+ "fecha": "2026-09-29",
  "umbral_teoremas": 200,
  "teoremas": 134167,
- "teoremas_bajo_ancla_curada": 8380,
+ "teoremas_bajo_ancla_curada": 9487,
  "ramas": [
   {
    "rama": "Algebra.Order",
    "teoremas": 5140,
-   "curados": [],
-   "cobertura_curada": 0.0,
-   "teoremas_sin_ancla": 5140,
+   "curados": [
+    "ordered-rings"
+   ],
+   "cobertura_curada": 0.1,
+   "teoremas_sin_ancla": 5135,
    "nodo_generado": "mathlib-algebra-order",
    "candidatos": [
-    {
-     "nombre": "IsStrictOrderedRing",
-     "tipo": "class",
-     "citas": 192,
-     "modulo": "Mathlib.Algebra.Order.Ring.Defs"
-    },
     {
      "nombre": "CauSeq",
      "tipo": "def",
@@ -65,15 +61,88 @@
      "tipo": "abbrev",
      "citas": 102,
      "modulo": "Mathlib.Algebra.Order.Monoid.Unbundled.Defs"
+    },
+    {
+     "nombre": "ExistsAddOfLE",
+     "tipo": "class",
+     "citas": 101,
+     "modulo": "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE"
+    }
+   ]
+  },
+  {
+   "rama": "Algebra.Group",
+   "teoremas": 4102,
+   "curados": [
+    "group-theory",
+    "abelian-groups",
+    "group-actions",
+    "group-homomorphisms",
+    "subgroups-cosets",
+    "monoids"
+   ],
+   "cobertura_curada": 7.7,
+   "teoremas_sin_ancla": 3786,
+   "nodo_generado": null,
+   "candidatos": [
+    {
+     "nombre": "IsUnit",
+     "tipo": "def",
+     "citas": 1042,
+     "modulo": "Mathlib.Algebra.Group.Units.Defs"
+    },
+    {
+     "nombre": "IsScalarTower",
+     "tipo": "class",
+     "citas": 881,
+     "modulo": "Mathlib.Algebra.Group.Action.Defs"
+    },
+    {
+     "nombre": "AddCommMonoid",
+     "tipo": "class",
+     "citas": 779,
+     "modulo": "Mathlib.Algebra.Group.Defs"
+    },
+    {
+     "nombre": "Submonoid",
+     "tipo": "structure",
+     "citas": 574,
+     "modulo": "Mathlib.Algebra.Group.Submonoid.Defs"
+    },
+    {
+     "nombre": "Commute",
+     "tipo": "def",
+     "citas": 518,
+     "modulo": "Mathlib.Algebra.Group.Commute.Defs"
+    },
+    {
+     "nombre": "SMulCommClass",
+     "tipo": "class",
+     "citas": 476,
+     "modulo": "Mathlib.Algebra.Group.Action.Defs"
+    },
+    {
+     "nombre": "Irreducible",
+     "tipo": "structure",
+     "citas": 351,
+     "modulo": "Mathlib.Algebra.Group.Irreducible.Defs"
+    },
+    {
+     "nombre": "AddMonoid",
+     "tipo": "class",
+     "citas": 319,
+     "modulo": "Mathlib.Algebra.Group.Defs"
     }
    ]
   },
   {
    "rama": "Analysis.SpecialFunctions",
    "teoremas": 3906,
-   "curados": [],
-   "cobertura_curada": 0.0,
-   "teoremas_sin_ancla": 3906,
+   "curados": [
+    "exponential-logarithm"
+   ],
+   "cobertura_curada": 7.9,
+   "teoremas_sin_ancla": 3597,
    "nodo_generado": "mathlib-analysis-specialfunctions",
    "candidatos": [
     {
@@ -123,70 +192,6 @@
      "tipo": "def",
      "citas": 0,
      "modulo": "Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass"
-    }
-   ]
-  },
-  {
-   "rama": "Algebra.Group",
-   "teoremas": 4102,
-   "curados": [
-    "group-theory",
-    "abelian-groups",
-    "group-actions",
-    "group-homomorphisms",
-    "subgroups-cosets"
-   ],
-   "cobertura_curada": 7.7,
-   "teoremas_sin_ancla": 3786,
-   "nodo_generado": null,
-   "candidatos": [
-    {
-     "nombre": "IsUnit",
-     "tipo": "def",
-     "citas": 1042,
-     "modulo": "Mathlib.Algebra.Group.Units.Defs"
-    },
-    {
-     "nombre": "IsScalarTower",
-     "tipo": "class",
-     "citas": 881,
-     "modulo": "Mathlib.Algebra.Group.Action.Defs"
-    },
-    {
-     "nombre": "AddCommMonoid",
-     "tipo": "class",
-     "citas": 779,
-     "modulo": "Mathlib.Algebra.Group.Defs"
-    },
-    {
-     "nombre": "Monoid",
-     "tipo": "class",
-     "citas": 662,
-     "modulo": "Mathlib.Algebra.Group.Defs"
-    },
-    {
-     "nombre": "Submonoid",
-     "tipo": "structure",
-     "citas": 574,
-     "modulo": "Mathlib.Algebra.Group.Submonoid.Defs"
-    },
-    {
-     "nombre": "Commute",
-     "tipo": "def",
-     "citas": 518,
-     "modulo": "Mathlib.Algebra.Group.Commute.Defs"
-    },
-    {
-     "nombre": "SMulCommClass",
-     "tipo": "class",
-     "citas": 476,
-     "modulo": "Mathlib.Algebra.Group.Action.Defs"
-    },
-    {
-     "nombre": "CommMonoid",
-     "tipo": "class",
-     "citas": 415,
-     "modulo": "Mathlib.Algebra.Group.Defs"
     }
    ]
   },
@@ -379,17 +384,13 @@
   {
    "rama": "Data.Set",
    "teoremas": 2852,
-   "curados": [],
-   "cobertura_curada": 0.0,
-   "teoremas_sin_ancla": 2852,
+   "curados": [
+    "sets"
+   ],
+   "cobertura_curada": 1.5,
+   "teoremas_sin_ancla": 2809,
    "nodo_generado": "mathlib-data-set",
    "candidatos": [
-    {
-     "nombre": "Set",
-     "tipo": "def",
-     "citas": 2901,
-     "modulo": "Mathlib.Data.Set.Defs"
-    },
     {
      "nombre": "Set.Nonempty",
      "tipo": "def",
@@ -430,6 +431,12 @@
      "nombre": "Set.InjOn",
      "tipo": "def",
      "citas": 208,
+     "modulo": "Mathlib.Data.Set.Operations"
+    },
+    {
+     "nombre": "Set.SurjOn",
+     "tipo": "def",
+     "citas": 106,
      "modulo": "Mathlib.Data.Set.Operations"
     }
    ]
@@ -555,64 +562,6 @@
    ]
   },
   {
-   "rama": "Data.Finset",
-   "teoremas": 2292,
-   "curados": [],
-   "cobertura_curada": 0.0,
-   "teoremas_sin_ancla": 2292,
-   "nodo_generado": "mathlib-data-finset",
-   "candidatos": [
-    {
-     "nombre": "Finset",
-     "tipo": "structure",
-     "citas": 4813,
-     "modulo": "Mathlib.Data.Finset.Defs"
-    },
-    {
-     "nombre": "Finset.Nonempty",
-     "tipo": "def",
-     "citas": 2513,
-     "modulo": "Mathlib.Data.Finset.Empty"
-    },
-    {
-     "nombre": "Finset.Nontrivial",
-     "tipo": "abbrev",
-     "citas": 1234,
-     "modulo": "Mathlib.Data.Finset.Insert"
-    },
-    {
-     "nombre": "Set.Sized",
-     "tipo": "def",
-     "citas": 55,
-     "modulo": "Mathlib.Data.Finset.Slice"
-    },
-    {
-     "nombre": "Finset.Pi.cons",
-     "tipo": "def",
-     "citas": 10,
-     "modulo": "Mathlib.Data.Finset.Pi"
-    },
-    {
-     "nombre": "Finset.SMulAntidiagonal",
-     "tipo": "def",
-     "citas": 6,
-     "modulo": "Mathlib.Data.Finset.SMulAntidiagonal"
-    },
-    {
-     "nombre": "Equiv.Finset.union",
-     "tipo": "def",
-     "citas": 4,
-     "modulo": "Mathlib.Data.Finset.Basic"
-    },
-    {
-     "nombre": "Equiv.Finset.disjUnionEquiv",
-     "tipo": "def",
-     "citas": 4,
-     "modulo": "Mathlib.Data.Finset.Basic"
-    }
-   ]
-  },
-  {
    "rama": "Combinatorics.SimpleGraph",
    "teoremas": 2447,
    "curados": [
@@ -732,6 +681,66 @@
      "tipo": "def",
      "citas": 17,
      "modulo": "Mathlib.Algebra.Polynomial.Module.AEval"
+    }
+   ]
+  },
+  {
+   "rama": "Data.Finset",
+   "teoremas": 2292,
+   "curados": [
+    "finite-sets"
+   ],
+   "cobertura_curada": 8.2,
+   "teoremas_sin_ancla": 2104,
+   "nodo_generado": "mathlib-data-finset",
+   "candidatos": [
+    {
+     "nombre": "Finset.Nonempty",
+     "tipo": "def",
+     "citas": 2513,
+     "modulo": "Mathlib.Data.Finset.Empty"
+    },
+    {
+     "nombre": "Finset.Nontrivial",
+     "tipo": "abbrev",
+     "citas": 1234,
+     "modulo": "Mathlib.Data.Finset.Insert"
+    },
+    {
+     "nombre": "Set.Sized",
+     "tipo": "def",
+     "citas": 55,
+     "modulo": "Mathlib.Data.Finset.Slice"
+    },
+    {
+     "nombre": "Finset.Pi.cons",
+     "tipo": "def",
+     "citas": 10,
+     "modulo": "Mathlib.Data.Finset.Pi"
+    },
+    {
+     "nombre": "Finset.SMulAntidiagonal",
+     "tipo": "def",
+     "citas": 6,
+     "modulo": "Mathlib.Data.Finset.SMulAntidiagonal"
+    },
+    {
+     "nombre": "Equiv.Finset.union",
+     "tipo": "def",
+     "citas": 4,
+     "modulo": "Mathlib.Data.Finset.Basic"
+    },
+    {
+     "nombre": "Equiv.Finset.disjUnionEquiv",
+     "tipo": "def",
+     "citas": 4,
+     "modulo": "Mathlib.Data.Finset.Basic"
+    },
+    {
+     "nombre": "Finset.Pi.empty",
+     "tipo": "def",
+     "citas": 2,
+     "modulo": "Mathlib.Data.Finset.Pi"
     }
    ]
   },
@@ -991,17 +1000,13 @@
   {
    "rama": "Order.Interval",
    "teoremas": 1916,
-   "curados": [],
-   "cobertura_curada": 0.0,
-   "teoremas_sin_ancla": 1916,
+   "curados": [
+    "intervals"
+   ],
+   "cobertura_curada": 0.6,
+   "teoremas_sin_ancla": 1905,
    "nodo_generado": "mathlib-order-interval",
    "candidatos": [
-    {
-     "nombre": "Set.Icc",
-     "tipo": "def",
-     "citas": 140,
-     "modulo": "Mathlib.Order.Interval.Set.Defs"
-    },
     {
      "nombre": "Set.OrdConnected",
      "tipo": "class",
@@ -1015,27 +1020,9 @@
      "modulo": "Mathlib.Order.Interval.Finset.Defs"
     },
     {
-     "nombre": "Set.Ioc",
-     "tipo": "def",
-     "citas": 67,
-     "modulo": "Mathlib.Order.Interval.Set.Defs"
-    },
-    {
      "nombre": "Set.Iic",
      "tipo": "def",
      "citas": 59,
-     "modulo": "Mathlib.Order.Interval.Set.Defs"
-    },
-    {
-     "nombre": "Set.Ioo",
-     "tipo": "def",
-     "citas": 58,
-     "modulo": "Mathlib.Order.Interval.Set.Defs"
-    },
-    {
-     "nombre": "Set.Ico",
-     "tipo": "def",
-     "citas": 54,
      "modulo": "Mathlib.Order.Interval.Set.Defs"
     },
     {
@@ -1043,6 +1030,30 @@
      "tipo": "structure",
      "citas": 53,
      "modulo": "Mathlib.Order.Interval.Basic"
+    },
+    {
+     "nombre": "Interval",
+     "tipo": "abbrev",
+     "citas": 50,
+     "modulo": "Mathlib.Order.Interval.Basic"
+    },
+    {
+     "nombre": "Set.Iio",
+     "tipo": "def",
+     "citas": 45,
+     "modulo": "Mathlib.Order.Interval.Set.Defs"
+    },
+    {
+     "nombre": "Finset.Ico",
+     "tipo": "def",
+     "citas": 39,
+     "modulo": "Mathlib.Order.Interval.Finset.Defs"
+    },
+    {
+     "nombre": "LocallyFiniteOrderBot",
+     "tipo": "class",
+     "citas": 33,
+     "modulo": "Mathlib.Order.Interval.Finset.Defs"
     }
    ]
   },
@@ -1289,64 +1300,6 @@
    ]
   },
   {
-   "rama": "Analysis.Convex",
-   "teoremas": 1708,
-   "curados": [],
-   "cobertura_curada": 0.0,
-   "teoremas_sin_ancla": 1708,
-   "nodo_generado": "mathlib-analysis-convex",
-   "candidatos": [
-    {
-     "nombre": "Convex",
-     "tipo": "def",
-     "citas": 455,
-     "modulo": "Mathlib.Analysis.Convex.Basic"
-    },
-    {
-     "nombre": "ConvexOn",
-     "tipo": "def",
-     "citas": 194,
-     "modulo": "Mathlib.Analysis.Convex.Function"
-    },
-    {
-     "nombre": "ConcaveOn",
-     "tipo": "def",
-     "citas": 131,
-     "modulo": "Mathlib.Analysis.Convex.Function"
-    },
-    {
-     "nombre": "Wbtw",
-     "tipo": "def",
-     "citas": 123,
-     "modulo": "Mathlib.Analysis.Convex.Between"
-    },
-    {
-     "nombre": "Sbtw",
-     "tipo": "def",
-     "citas": 105,
-     "modulo": "Mathlib.Analysis.Convex.Between"
-    },
-    {
-     "nombre": "StrictConcaveOn",
-     "tipo": "def",
-     "citas": 71,
-     "modulo": "Mathlib.Analysis.Convex.Function"
-    },
-    {
-     "nombre": "StrictConvexOn",
-     "tipo": "def",
-     "citas": 69,
-     "modulo": "Mathlib.Analysis.Convex.Function"
-    },
-    {
-     "nombre": "StarConvex",
-     "tipo": "def",
-     "citas": 61,
-     "modulo": "Mathlib.Analysis.Convex.Star"
-    }
-   ]
-  },
-  {
    "rama": "MeasureTheory.Integral",
    "teoremas": 1871,
    "curados": [
@@ -1527,6 +1480,66 @@
    ]
   },
   {
+   "rama": "Analysis.Convex",
+   "teoremas": 1708,
+   "curados": [
+    "convexity"
+   ],
+   "cobertura_curada": 13.5,
+   "teoremas_sin_ancla": 1477,
+   "nodo_generado": "mathlib-analysis-convex",
+   "candidatos": [
+    {
+     "nombre": "Wbtw",
+     "tipo": "def",
+     "citas": 123,
+     "modulo": "Mathlib.Analysis.Convex.Between"
+    },
+    {
+     "nombre": "Sbtw",
+     "tipo": "def",
+     "citas": 105,
+     "modulo": "Mathlib.Analysis.Convex.Between"
+    },
+    {
+     "nombre": "StrictConcaveOn",
+     "tipo": "def",
+     "citas": 71,
+     "modulo": "Mathlib.Analysis.Convex.Function"
+    },
+    {
+     "nombre": "StrictConvexOn",
+     "tipo": "def",
+     "citas": 69,
+     "modulo": "Mathlib.Analysis.Convex.Function"
+    },
+    {
+     "nombre": "StarConvex",
+     "tipo": "def",
+     "citas": 61,
+     "modulo": "Mathlib.Analysis.Convex.Star"
+    },
+    {
+     "nombre": "StrictConvex",
+     "tipo": "def",
+     "citas": 61,
+     "modulo": "Mathlib.Analysis.Convex.Strict"
+    },
+    {
+     "nombre": "ProperCone",
+     "tipo": "abbrev",
+     "citas": 24,
+     "modulo": "Mathlib.Analysis.Convex.Cone.Basic"
+    },
+    {
+     "nombre": "AffineSubspace.SSameSide",
+     "tipo": "def",
+     "citas": 19,
+     "modulo": "Mathlib.Analysis.Convex.Side"
+    }
+   ]
+  },
+  {
    "rama": "Algebra.Module",
    "teoremas": 1571,
    "curados": [
@@ -1586,64 +1599,6 @@
      "tipo": "class",
      "citas": 47,
      "modulo": "Mathlib.Algebra.Module.FinitePresentation"
-    }
-   ]
-  },
-  {
-   "rama": "CategoryTheory.Monoidal",
-   "teoremas": 1316,
-   "curados": [],
-   "cobertura_curada": 0.0,
-   "teoremas_sin_ancla": 1316,
-   "nodo_generado": "mathlib-categorytheory-monoidal",
-   "candidatos": [
-    {
-     "nombre": "CategoryTheory.MonoidalCategory",
-     "tipo": "class",
-     "citas": 44,
-     "modulo": "Mathlib.CategoryTheory.Monoidal.Category"
-    },
-    {
-     "nombre": "CategoryTheory.MonObj",
-     "tipo": "class",
-     "citas": 35,
-     "modulo": "Mathlib.CategoryTheory.Monoidal.Mon_"
-    },
-    {
-     "nombre": "CategoryTheory.GrpObj",
-     "tipo": "class",
-     "citas": 28,
-     "modulo": "Mathlib.CategoryTheory.Monoidal.Grp_"
-    },
-    {
-     "nombre": "CategoryTheory.BraidedCategory",
-     "tipo": "class",
-     "citas": 26,
-     "modulo": "Mathlib.CategoryTheory.Monoidal.Braided.Basic"
-    },
-    {
-     "nombre": "CategoryTheory.Closed",
-     "tipo": "class",
-     "citas": 23,
-     "modulo": "Mathlib.CategoryTheory.Monoidal.Closed.Basic"
-    },
-    {
-     "nombre": "CategoryTheory.Center",
-     "tipo": "def",
-     "citas": 21,
-     "modulo": "Mathlib.CategoryTheory.Monoidal.Center"
-    },
-    {
-     "nombre": "CategoryTheory.CommMon",
-     "tipo": "structure",
-     "citas": 19,
-     "modulo": "Mathlib.CategoryTheory.Monoidal.CommMon_"
-    },
-    {
-     "nombre": "CategoryTheory.MonoidalCategory.DayConvolution",
-     "tipo": "class",
-     "citas": 17,
-     "modulo": "Mathlib.CategoryTheory.Monoidal.DayConvolution"
     }
    ]
   },
@@ -2068,28 +2023,6 @@
    ]
   },
   {
-   "rama": "Algebra.BigOperators",
-   "teoremas": 1100,
-   "curados": [],
-   "cobertura_curada": 0.0,
-   "teoremas_sin_ancla": 1100,
-   "nodo_generado": "mathlib-algebra-bigoperators",
-   "candidatos": [
-    {
-     "nombre": "Finset.expect",
-     "tipo": "def",
-     "citas": 0,
-     "modulo": "Mathlib.Algebra.BigOperators.Expect"
-    },
-    {
-     "nombre": "Pi.monoidHomMulEquiv",
-     "tipo": "def",
-     "citas": 0,
-     "modulo": "Mathlib.Algebra.BigOperators.Pi"
-    }
-   ]
-  },
-  {
    "rama": "Topology.UniformSpace",
    "teoremas": 1204,
    "curados": [
@@ -2148,6 +2081,66 @@
      "tipo": "def",
      "citas": 70,
      "modulo": "Mathlib.Topology.UniformSpace.Cauchy"
+    }
+   ]
+  },
+  {
+   "rama": "CategoryTheory.Monoidal",
+   "teoremas": 1316,
+   "curados": [
+    "monoidal-categories"
+   ],
+   "cobertura_curada": 18.5,
+   "teoremas_sin_ancla": 1073,
+   "nodo_generado": "mathlib-categorytheory-monoidal",
+   "candidatos": [
+    {
+     "nombre": "CategoryTheory.GrpObj",
+     "tipo": "class",
+     "citas": 28,
+     "modulo": "Mathlib.CategoryTheory.Monoidal.Grp_"
+    },
+    {
+     "nombre": "CategoryTheory.Closed",
+     "tipo": "class",
+     "citas": 23,
+     "modulo": "Mathlib.CategoryTheory.Monoidal.Closed.Basic"
+    },
+    {
+     "nombre": "CategoryTheory.Center",
+     "tipo": "def",
+     "citas": 21,
+     "modulo": "Mathlib.CategoryTheory.Monoidal.Center"
+    },
+    {
+     "nombre": "CategoryTheory.CommMon",
+     "tipo": "structure",
+     "citas": 19,
+     "modulo": "Mathlib.CategoryTheory.Monoidal.CommMon_"
+    },
+    {
+     "nombre": "CategoryTheory.MonoidalCategory.DayConvolution",
+     "tipo": "class",
+     "citas": 17,
+     "modulo": "Mathlib.CategoryTheory.Monoidal.DayConvolution"
+    },
+    {
+     "nombre": "Bimod",
+     "tipo": "structure",
+     "citas": 16,
+     "modulo": "Mathlib.CategoryTheory.Monoidal.Bimod"
+    },
+    {
+     "nombre": "CategoryTheory.IsMonHom",
+     "tipo": "class",
+     "citas": 16,
+     "modulo": "Mathlib.CategoryTheory.Monoidal.Mon_"
+    },
+    {
+     "nombre": "CategoryTheory.IsCommMonObj",
+     "tipo": "class",
+     "citas": 16,
+     "modulo": "Mathlib.CategoryTheory.Monoidal.Mon_"
     }
    ]
   },
@@ -2268,6 +2261,30 @@
      "tipo": "class",
      "citas": 4,
      "modulo": "Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms"
+    }
+   ]
+  },
+  {
+   "rama": "Algebra.BigOperators",
+   "teoremas": 1100,
+   "curados": [
+    "finite-sums"
+   ],
+   "cobertura_curada": 7.0,
+   "teoremas_sin_ancla": 1023,
+   "nodo_generado": "mathlib-algebra-bigoperators",
+   "candidatos": [
+    {
+     "nombre": "Finset.expect",
+     "tipo": "def",
+     "citas": 0,
+     "modulo": "Mathlib.Algebra.BigOperators.Expect"
+    },
+    {
+     "nombre": "Pi.monoidHomMulEquiv",
+     "tipo": "def",
+     "citas": 0,
+     "modulo": "Mathlib.Algebra.BigOperators.Pi"
     }
    ]
   },
@@ -4602,7 +4619,8 @@
    "rama": "Data.Fintype",
    "teoremas": 403,
    "curados": [
-    "finite-fields"
+    "finite-fields",
+    "finite-sets"
    ],
    "cobertura_curada": 2.5,
    "teoremas_sin_ancla": 393,

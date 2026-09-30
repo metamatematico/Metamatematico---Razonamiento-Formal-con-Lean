@@ -147,14 +147,28 @@ def test_la_dependencia_del_grafo_real_es_un_orden():
 
 
 def test_entrar_por_un_area_poda_de_verdad():
-    """Los conos de area tienen que SEPARAR, o la puerta no sirve de nada.
+    """Las puertas de area tienen que SEPARAR, o no sirven de nada.
 
     Con las aristas de import agregado, `area-algebra` alcanzaba el 56 % del
     grafo y los conos se solapaban entre el 62 % y el 77 %. Un clasificador
     podia acertar el area y no servir para nada, porque el area acertada abria
-    media matematica. Esta guardia fija el criterio: ningun cono puede pasar
-    de un tercio del grafo, y un nodo no puede estar de media en mas de dos
-    areas.
+    media matematica. El criterio: ninguna puerta pasa de un tercio del grafo,
+    y un nodo no esta de media en mas de dos areas.
+
+    QUE SE MIDE CAMBIO EL 29-09-2026, Y LOS UMBRALES NO. Se median los CONOS
+    —todo lo alcanzable desde el area— porque los leia el reconocedor de area,
+    y ese reconocedor se quito el 21-09 (`data/descartado.json`). Desde
+    entonces nada en el runtime recorre el cono: `_find_relevant_context`
+    toma los prerrequisitos DIRECTOS y los vecinos inmediatos de lo emparejado,
+    y la Traza del alumno pinta lo emparejado y sus dependencias. De un area se
+    consume su PERTENENCIA DIRECTA: el area como puerta, con sus miembros.
+
+    Lo destapo la tanda 2: `ordered-rings -> real-analysis` —R es un cuerpo
+    ordenado, un prerrequisito verdadero— hace que el cono de `area-algebra`
+    contenga todo el analisis (132 de 362), sin mover ni un miembro directo de
+    ninguna puerta. El usuario decidio mantener la flecha y revisar la guardia
+    con evidencia; esta es la revision. Si vuelve a haber un consumidor del
+    cono completo, esta guardia tiene que volver a medir conos.
     """
     import networkx as nx
     from nucleo.core import Nucleo
@@ -178,13 +192,36 @@ def test_entrar_por_un_area_poda_de_verdad():
              if (s.metadata or {}).get("category") == "area"]
     assert areas, "el grafo ya no tiene capa de areas"
 
-    conos = {a: nx.descendants(G, a) for a in areas}
-    mayor = max(conos.items(), key=lambda kv: len(kv[1]))
+    puertas = {a: set(G.successors(a)) for a in areas}
+    mayor = max(puertas.items(), key=lambda kv: len(kv[1]))
     assert len(mayor[1]) <= len(G) // 3, (
-        "%s alcanza %d de %d nodos: entrar por ahi no poda nada"
-        % (mayor[0], len(mayor[1]), len(G)))
+        "%s tiene %d de %d nodos como miembros directos: entrar por ahi no "
+        "poda nada" % (mayor[0], len(mayor[1]), len(G)))
 
-    media = sum(len(c) for c in conos.values()) / len(G)
+    con_area = set().union(*puertas.values())
+    media = sum(len(p) for p in puertas.values()) / max(1, len(con_area))
     assert media <= 2.0, (
-        "un nodo pertenece a %.1f areas de media: los conos se solapan tanto "
+        "un nodo pertenece a %.1f areas de media: las puertas se solapan tanto "
         "que no separan" % media)
+
+
+def test_nadie_recorre_el_cono_completo_de_un_area():
+    """La premisa de la guardia de arriba, vigilada: si alguien vuelve a
+    recorrer TODO lo alcanzable desde un area en el runtime, la guardia tiene
+    que volver a medir conos y no puertas."""
+    import io
+    import os
+    import re
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sospechosos = []
+    for base, _d, fs in os.walk(os.path.join(raiz, "nucleo")):
+        for f in fs:
+            if not f.endswith(".py"):
+                continue
+            ruta = os.path.join(base, f)
+            for i, linea in enumerate(io.open(ruta, encoding="utf-8"), 1):
+                codigo = linea.split("#")[0]
+                if re.search(r"(descendants|reachable_from)\s*\(\s*[\w.]*area",
+                             codigo):
+                    sospechosos.append("%s:%d" % (os.path.relpath(ruta, raiz), i))
+    assert not sospechosos, sospechosos

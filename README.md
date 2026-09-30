@@ -2,10 +2,10 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1332_passing-brightgreen.svg)](#7-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1344_passing-brightgreen.svg)](#7-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
-[![Grafo](https://img.shields.io/badge/Grafo-351_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
+[![Grafo](https://img.shields.io/badge/Grafo-362_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Leonardo Jiménez Martínez · BIOMAT · Centro de Biomatemáticas**
@@ -56,7 +56,7 @@ idioma.
 
 | paso | quién | qué hace | ¿aporta? |
 |---|---|---|---|
-| 1 | **grafo** | nombres de Mathlib verificados al prompt | **sí — 16,4× sobre el azar** |
+| 1 | **grafo** | nombres de Mathlib verificados al prompt | **sí — 16,5× sobre el azar** |
 | 2 | LLM | escribe Lean 4 — no juzga si es correcto | — |
 | 3 | **grafo** | el módulo de cada nombre que el paso 1 ofreció | **imprescindible — sin él, 282 de 284** |
 | 4 | **Lean** | verifica · su veredicto es inapelable | — |
@@ -74,7 +74,7 @@ batió a su nulo y **ya no está en el código**. El detalle está en la
 ### La frontera del idioma
 
 Los seis pasos no llevan idioma propio: **lo llevan sus datos, y son todos
-ingleses** — las 4 639 palabras clave del grafo, los 183 433 hechos de Mathlib,
+ingleses** — las 4 751 palabras clave del grafo, los 183 433 hechos de Mathlib,
 los ejemplos few-shot de miniF2F y el propio Lean. Un alumno que escribe
 «¿Es 17 un número primo?» no toca ninguna de esas palabras.
 
@@ -115,8 +115,8 @@ que él escribió.
 |  | el grafo | la lista |
 |---|---|---|
 | **qué guarda** | conceptos — *de qué habla* | hechos — *qué es cierto* |
-| **tamaño** | 351 nodos | 183 433 entradas |
-| **cómo se hizo** | 206 a mano + 123 generados | extraída del fuente, entera |
+| **tamaño** | 362 nodos | 183 433 entradas |
+| **cómo se hizo** | 217 a mano + 123 generados | extraída del fuente, entera |
 | **¿puede equivocarse?** | **sí** — es curación humana | no sobre sí misma |
 | **estructura** | categórica: colímites, orden, pilares | plana, indexada |
 | **en el flujo** | pasos 1 y 3 — *el 3 reusa el emparejamiento del 1* | alimenta el índice de premisas, y se alcanza por `classify_query`, **no** por el grafo |
@@ -137,7 +137,7 @@ sobre 3 000 consultas etiquetadas, con su modelo nulo al lado:
 | | exactitud cruda | exactitud equilibrada |
 |---|---|---|
 | `classify_query` | 60,3 % | **62,1 %** |
-| área de la 1ª skill del grafo | 30,4 % | 38,9 % |
+| área de la 1ª skill del grafo | 31,5 % | 39,1 % |
 | *nulo: responder siempre «algebra», sin leer el enunciado* | *88,6 %* | *33,3 %* |
 
 El nulo es la fila que hay que mirar primero, y durante meses no estuvo puesta:
@@ -148,7 +148,7 @@ pone casi veintinueve puntos por encima.
 
 La conclusión no cambia, se refuerza: conectar la lista al grafo sería cambiar
 el clasificador bueno por el malo, y con la medida honesta la distancia entre
-los dos es *mayor* (62,1 contra 38,9), no menor. Lo que falta no es el cable,
+los dos es *mayor* (62,1 contra 39,1), no menor. Lo que falta no es el cable,
 es un motivo medido para tenderlo.
 
 ### Por qué hacen falta las dos
@@ -178,18 +178,18 @@ de su área, y a volumen igualado pierde. Está medido en §7 del reporte.
 ## 3. El grafo: de qué consta
 
 <p align="center">
-  <img src="docs/img/10-grafo-real.svg" alt="El grafo del runtime dibujado como árbol radial: 351 nodos que salen de los cuatro pilares fundacionales del centro hacia las sub-ramas de fuera, con el ángulo repartido por tamaño de subárbol para que ningún nodo tape a otro. Los 123 generados desde Mathlib y los 22 de área van en tono más claro porque no están interpretados categóricamente. Las nueve tácticas se dibujan aparte abajo porque son casi sumideros: reciben 552 aristas y sólo emiten 11, todas hacia las estrategias." width="100%">
+  <img src="docs/img/10-grafo-real.svg" alt="El grafo del runtime dibujado como árbol radial: 362 nodos que salen de los cuatro pilares fundacionales del centro hacia las sub-ramas de fuera, con el ángulo repartido por tamaño de subárbol para que ningún nodo tape a otro. Los 123 generados desde Mathlib y los 22 de área van en tono más claro porque no están interpretados categóricamente. Las nueve tácticas se dibujan aparte abajo porque son casi sumideros: reciben 585 aristas y sólo emiten 11, todas hacia las estrategias." width="100%">
 </p>
 
 | pieza | cuántos | qué es |
 |---|---|---|
-| nodos curados | 206 | con veredicto categórico: «un objeto es un grupo, las flechas son homomorfismos» |
-| nodos de área | 22 | la **puerta de entrada**: `Algebra`, `Topology`, `OrderTheory`… Entrar por una poda a 10 nodos de mediana |
+| nodos curados | 217 | con veredicto categórico: «un objeto es un grupo, las flechas son homomorfismos» |
+| nodos de área | 22 | la **puerta de entrada**: `Algebra`, `Topology`, `OrderTheory`… Cada una abre 9,5 miembros directos de mediana |
 | nodos generados | 123 | leídos de la taxonomía de Mathlib. Dicen *dónde vive* algo, no qué es. Marcados `interpretado=False` |
-| dependencias | 684 | prerrequisitos, y **acíclicas**: eran 1156 con 4 ciclos, el mayor de 80 nodos |
-| traducciones | 538 | entre pilares — Curry-Howard, conjuntos↔categorías |
+| dependencias | 712 | prerrequisitos, y **acíclicas**: eran 1156 con 4 ciclos, el mayor de 80 nodos |
+| traducciones | 571 | entre pilares — Curry-Howard, conjuntos↔categorías |
 | analogías | 7 | correspondencias débiles, marcadas como tales |
-| identidades | 351 | una por objeto, como exige la definición de categoría |
+| identidades | 362 | una por objeto, como exige la definición de categoría |
 
 ```bash
 python scripts/dibujar_grafo.py     # regenera la figura desde el grafo real
@@ -197,7 +197,7 @@ python scripts/dibujar_grafo.py     # regenera la figura desde el grafo real
 
 ### Las nueve tácticas son sumideros
 
-`tactic-simp`, `tactic-ring` y las otras siete reciben **552 aristas y sólo
+`tactic-simp`, `tactic-ring` y las otras siete reciben **585 aristas y sólo
 emiten 11**, todas hacia las seis estrategias. Por eso están dibujadas aparte: dentro convertían el grafo en un
 embudo donde cualquier recorrido terminaba.
 
@@ -221,7 +221,7 @@ de lo general a lo especial — la misma dirección que el grafo curado seguía 
                               antes    después
 aristas que cruzan                0        123
 generados con área curada      0/125    120/123
-la lógica alcanza               158     350 de 351
+la lógica alcanza               158     361 de 362
 ```
 
 **Dos de esas cifras bajaron al arreglar la puerta, y es correcto que bajen.**
@@ -233,7 +233,7 @@ mano**. Es un hueco de los curados, y se ve.
 
 Y faltaba **`fol-deduction → zfc-axioms`**: ZFC es una teoría de primer orden,
 sus axiomas son fórmulas de primer orden con igualdad. Sin esa arista, la lógica
-alcanza 44 de los 351 nodos: casi todo el grafo se queda sin ella detrás. Una arista en vez de
+alcanza 44 de los 362 nodos: casi todo el grafo se queda sin ella detrás. Una arista en vez de
 trescientas. Es *curada*, no derivada — Mathlib no construye ZFC sobre
 `Logic.Basic`.
 
@@ -322,6 +322,80 @@ sin Lean. Destapó dos cosas el día que se montó (28-09-2026):
   primera retiró **el único objeto de orden 3**, que descansaba en ella: el
   orden máximo del grafo es 2.
 
+### La verdad del grafo, decidida por Lean
+
+Lean ve lo que ya es Lean: módulos, declaraciones, estados, tácticas y
+enunciados. Hasta el 30-09-2026 verificaba la **forma** del modelo —orden,
+colímites— sobre la instancia que Python le pasaba, pero no su **verdad**.
+Ahora decide también la verdad, con dos condiciones:
+
+- **cada extremo está ligado a términos de Lean.** Un concepto se *denota*
+  por constantes (`finite-sums` es `Finset.sum` y `Finset.prod`) y un área por
+  prefijos de módulo (`area-algebra` es `Mathlib.Algebra`). El nodo **es** su
+  denotación; las palabras del emparejador son su índice, y ése se mide
+  contra bancos;
+- **cada arista es una relación que Lean comprueba.** Una dependencia
+  `a → b` es verdadera si alguna constante de `b` **extiende** o **usa** a
+  alguna de `a` (`Field` extiende `Ring`; la definición de `Finset.sum` usa
+  `Finset`). Una arista de un área a un concepto, si el concepto se
+  **declara** en un módulo del área.
+
+```bash
+python -m scripts.verdad_en_lean   # el informe (~1 min de Lean) y los certificados
+```
+
+Las relaciones están en `MetamathProver/Verdad/Relaciones.lean`. Lo que Lean
+da por verdadero queda en `MetamathProver/Verdad/Certificados.lean`, que entra
+en la compilación por defecto: si cambia Mathlib o un ancla y una flecha deja
+de ser verdad, `lake build` falla con su nombre.
+
+**La puerta se escribió antes de medir**: una relación que casi cualquier par
+cumple no certifica nada. Sobre 600 pares que el grafo no une, la relación sale
+verdadera en el 2,2 %; en las dependencias curadas, en el 38,5 % — factor
+17,4. Pasa, y el resultado es este:
+
+```
+dependencias a mano        284 pares
+  verdaderas                60     certificadas
+  al revés                   2     zfc-classes→zfc-sets, field-extensions→finite-fields
+  sin relación              94     Lean no ve que b necesite a a
+  sin denotación           128     69 en ramas, 42 en los fundacionales
+pertenencias área→concepto 153     todas verdaderas
+```
+
+Lo que dice, más allá del recuento:
+
+- **La narrativa conjuntista no es la de Lean.** `sets → monoids`,
+  `sets → partial-orders` y `sets → finite-sets` salen *sin relación*: en
+  Mathlib las estructuras viven sobre tipos, no sobre `Set`. Y `zfc-axioms`,
+  la raíz del pilar SET, no denota nada que Mathlib use para construir lo
+  demás.
+- **Muchas «sin relación» son de grano del ancla**, no de flecha mala:
+  `Set.Icc` pide `Preorder`, no `PartialOrder`; `IsStrictOrderedRing` pide
+  `Semiring`, no `Ring`; la definición de `Real` no necesita anillos
+  ordenados —que ℝ lo sea es una instancia aparte—.
+- **Ampliar la definición de verdad gana poco.** Admitir «b es instancia de a»
+  añadiría 5 flechas y doblaría el nulo (4,4 %); «de a se construye b», 9
+  (nulo 3,2 %); las dos juntas, 13, con un nulo del 5,4 % que ya no pasa la
+  puerta. Están medidas en `data/verdad.json` y no certifican nada.
+- **La proyección a la base, vista por Lean**: en 94 conceptos el área
+  declarada coincide con la de los módulos donde se declaran sus anclas; en 61
+  no, casi siempre porque la categoría curada es más gruesa (`algebra` frente a
+  `RingTheory`, `GroupTheory`, `LinearAlgebra`…).
+- **Forma y verdad juntas**: de los 32 colímites que el grafo registra, sólo
+  2 lo siguen siendo si el orden contiene únicamente aristas verdaderas
+  —`representation-theory` desde `group-actions` y `module-theory`—. En los
+  otros 30 alguna pata del co-cono es una arista que Lean no confirma; entre
+  ellos, los tres emergentes (`affine-varieties`, `convexity`,
+  `graded-objects`).
+- **La lista de hechos ya es una fibra** con la regla «el enunciado del lema
+  menciona la constante»: de 312 343 teoremas, cada concepto recibe los que
+  mencionan su ancla (mediana 573).
+
+Fuera de esta pasada, con su motivo: las 567 aristas de un concepto a una
+táctica afirman que la táctica *cierra* enunciados de ese concepto, y eso se
+decide ejecutándola en la categoría de estados de prueba.
+
 Y para **crecer el grafo curado desde Mathlib**, el mapa de huecos:
 
 ```bash
@@ -331,11 +405,107 @@ python -m scripts.huecos_de_curacion   # -> data/huecos_de_curacion.json
 Por cada rama de Mathlib con 200 teoremas o más, cuánto cubren *de verdad*
 los curados —los teoremas bajo sus módulos ancla, no la rama entera— y qué
 sustantivos de la rama, con nombre que existe, no ofrece aún ningún concepto.
-El 79,2 % de cobertura cuenta una rama como cubierta si un concepto toca un
-módulo dentro; bajo un ancla curada cae el **6,2 %**. Las ramas con más
-territorio sin ancla: `Algebra.Order`, `Analysis.SpecialFunctions`,
-`Algebra.Group`. Qué entra lo decide una persona: la marca, las palabras en
+El 79,8 % de cobertura cuenta una rama como cubierta si un concepto toca un
+módulo dentro; bajo un ancla curada cae el **7,1 %**. Las ramas con más
+territorio sin ancla: `Algebra.Order`, `Algebra.Group`,
+`Analysis.SpecialFunctions`. Qué entra lo decide una persona: la marca, las palabras en
 español y su sitio entre los demás son lo que Mathlib no puede dar.
+
+### La primera tanda desde el mapa: once conceptos, cinco hablan
+
+El mapa de huecos señaló el núcleo —conjuntos, órdenes, sumatorias, funciones
+elementales— y de ahí salieron **once conceptos**, cada uno con su veredicto
+categórico y sus nombres preguntados a Lean: `sets`, `monoids`,
+`partial-orders`, `ordered-rings`, `finite-sets`, `finite-sums`, `intervals`,
+`convexity`, `exponential-logarithm`, `trigonometric-functions` y
+`monoidal-categories`. Con sus padres entran cuatro flechas hacia conceptos que
+ya estaban: `monoids → group-theory`, `ordered-rings → real-analysis`,
+`convexity → convex-optimization` y `finite-sums → sequences-series`.
+
+**La puerta se escribió antes de medir, y dijo que no.** En los bancos
+restringidos a los 26 módulos de la tanda:
+
+```
+                        sin la tanda      con ella       aciertos
+docstrings de su zona      1,76 %    →     3,77 %        10 → 25
+Herald de su zona         20,45 %    →    19,75 %       246 → 280
+ProofNet                  23,88 %    →    23,91 %       230 → 231
+```
+
+La puerta pedía que ninguna precisión bajara, y la de Herald baja 0,70 puntos.
+Pero esos bancos casi no contienen el terreno de la tanda —sumatorias,
+exponenciales, desigualdades—, y **un banco que no contiene el fenómeno no
+puede medirlo**. Se midió entonces sobre 4 000 problemas de concurso de
+LeanWorkbook, concepto a concepto, con el resto de la tanda callado:
+
+```
+                                  precisión   aciertos
+la tanda entera, callada            7,41 %       334
+  + finite-sums                     7,97 %       367
+  + trigonometric-functions         7,61 %       347
+  + exponential-logarithm           7,48 %       339
+  + finite-sets                     7,46 %       337
+  + convexity                       7,40 %       334
+  + intervals                       7,39 %       335
+  + sets, monoids, partial-orders,
+    ordered-rings o monoidal-cat.   7,41 %       334     no cambian nada
+```
+
+**Hablan cinco y callan seis.** Lo decidió una persona con las dos mediciones
+delante, y quedó escrito con su coste en `data/puerta_tanda.json`: hablan
+`finite-sums`, `trigonometric-functions` y `exponential-logarithm`, que ganan
+en concurso, y `finite-sets` y `convexity`, que ganan en su zona. Los otros
+seis están en el grafo con sus flechas, su veredicto y sus palabras clave, pero
+**no ofrecen nombres al prompt** —`CALLAN_EN_EL_PROMPT`, que el runtime y los
+bancos leen con la misma función, `ofrece_nombres()`— hasta que un banco que
+contenga su terreno diga que aportan. Con los cinco, LeanWorkbook pasa de 334 a
+388 aciertos (7,41 → 8,26 %) a cambio de los 0,70 puntos de Herald.
+
+**Y en el global, la segunda condición del criterio de aceptación** —que la
+tanda no baje la cifra del banco entero—, sube en los dos:
+
+```
+                              sin la tanda   con ella    aciertos
+docstrings, Mathlib entero       5,01 %   →   5,18 %     6 029 → 6 336
+Herald entero                   10,56 %   →  11,02 %    14 109 → 15 519
+```
+
+La caída de Herald es local a la zona de la tanda; fuera de ella, lo que se
+gana en sumatorias, funciones elementales y conjuntos finitos pesa más.
+
+Lo que la tanda movió en el grafo, además del vocabulario:
+
+- **Un emergente nuevo.** `convexity` es colímite de `linear-algebra` y
+  `ordered-rings` —un conjunto convexo vive en un espacio vectorial sobre un
+  cuerpo ordenado— y es el tercer objeto de orden 2, con `affine-varieties` y
+  `graded-objects`. El orden máximo sigue en 2.
+- **Los conos de área crecieron, y la guardia se revisó.** `ordered-rings →
+  real-analysis` une álgebra y análisis: el cono de `area-algebra` pasó de 77
+  a 132 nodos, y un nodo cae de media en 2,22 conos de área (antes 1,54). La
+  guardia de `tests/test_aciclicidad.py` medía conos y se rompió; ahora mide lo
+  que el runtime usa —los miembros directos: 9,5 de mediana, 36 el mayor, 1,00
+  áreas por nodo— y otro test comprueba la premisa: nada en `nucleo/` recorre el
+  cono entero de un área.
+- **El DAG de imports no puede juzgar estas flechas.** Las 15 curadas nuevas que
+  se pueden medir salen todas confirmadas, y aun así el factor baja de 2,43× a
+  2,09×: a `sets`, `monoids` o `partial-orders` los importa el 100 % de los
+  módulos, así que su nulo es del 100 % y confirmarlas no dice nada, ni a favor
+  ni en contra.
+- **Los viajes dejaron de estar por debajo del azar.** Su nulo iba escrito a
+  mano; medido, eran 108 de 1 439 contra un 8,3 % de azar (0,91×) y son 166 de
+  1 651 contra un 7,0 % (1,45×). Los nuevos los sostienen `sets` y la puerta
+  `area-ordertheory`.
+- **Queda un desajuste abierto.** `partial-orders` e `intervals` cuelgan de la
+  puerta de `OrderTheory` pero declaran área `SetTheory`, porque ninguna
+  categoría curada da `OrderTheory`. Es el desajuste que ya tenían otros 60
+  conceptos; con estos, 62.
+
+```bash
+python -m scripts.proponer_tanda              # los candidatos, sondeados en Lean
+python -m scripts.puerta_de_tanda --antes     # la puerta, con el grafo de antes
+python -m scripts.puerta_de_tanda --despues   #   y con el de después
+python -m scripts.puerta_de_concurso          # LeanWorkbook, concepto a concepto
+```
 
 ---
 
@@ -432,8 +602,8 @@ lo mismo acierta el 79 %.
 
 | qué | resultado | modelo nulo | veredicto |
 |---|---|---|---|
-| Vocabulario contra ProofNet<br><sub>371 ejercicios con formalización de oro · `concepto`, k=2</sub> | 23,9 % precisión<br>16,5 % cobertura | 1,45 %<br>3,3 % | **16,4× · aporta** |
-| Dependencias **curadas** contra el DAG real<br><sub>152 aristas `skill→skill` medibles · DAG de 24 209 aristas</sub> | 74,3 % confirmadas<br><sub>113/152</sub> | 30,6 %<br><sub>nulo emparejado</sub> | **2,43× · aporta** |
+| Vocabulario contra ProofNet<br><sub>371 ejercicios con formalización de oro · `concepto`, k=2</sub> | 23,9 % precisión<br>16,5 % cobertura | 1,45 %<br>3,3 % | **16,5× · aporta** |
+| Dependencias **curadas** contra el DAG real<br><sub>167 aristas `skill→skill` medibles · DAG de 24 209 aristas</sub> | 76,6 % confirmadas<br><sub>128/167</sub> | 36,6 %<br><sub>nulo emparejado</sub> | **2,09× · aporta** |
 | Costura de **cobertura** contra el DAG<br><sub>9 aristas `skill→módulo` medibles</sub> | 100 % confirmadas<br><sub>9/9</sub> | **100 %** | **1,00× · no dice nada** |
 | Orden de la cascada — el TacticRanker<br><sub>1 530 casos que no vio · n-gramas + 74 rasgos del estado</sub> | 1,57 posiciones | **2,44** | **aporta · 3,7× menos compilados** |
 | La cascada sobre la sesión de Lean<br><sub>30 casos · los 21 que no cierran</sub> | 40,4 s | 276 s | **aporta · mismos cierres** |
@@ -442,7 +612,7 @@ lo mismo acierta el 79 %.
 | Nombres de los nodos generados<br><sub>447 identificadores, preguntados al entorno de Lean</sub> | 221 existen | — | **226 no son un término** |
 | Revisión de sintaxis de la consulta<br><sub>23 243 enunciados de LeanWorkbook, todos correctos</sub> | 3,6 % falsos positivos<br>60,8 % de caza | 3,6 % (moneda) | **+57,3 puntos · aporta** |
 | N-gramas **+** rasgos del árbol → premisas<br><sub>22 117 enunciados · el 80,9 % es de LAS DOS juntas: los 68 rasgos añaden +4,1 puntos sobre los n-gramas solos (76,8 %)</sub> | 80,9 % cobertura | 56,6 % (los 6 más citados) | **1,43× · aporta** |
-| Fibración π : Skills → Áreas<br><sub>6390 pares (objeto, área debajo)</sub> | 0,4 % se levanta | 4,2 % (áreas al azar) | **peor que el azar** |
+| Fibración π : Skills → Áreas<br><sub>6937 pares (objeto, área debajo)</sub> | 0,3 % se levanta | 3,9 % (áreas al azar) | **peor que el azar** |
 
 ```bash
 python scripts/recuperacion_contra_proofnet.py    # vocabulario
@@ -460,7 +630,7 @@ Todas sin API salvo la última.
 ```
 62/63  operaciones del Python con teorema Lean que las respalda
     0  sorry en todo el corpus (preguntado al compilador, no con grep)
-  405  teoremas en 23 archivos Lean
+  405  teoremas en 25 archivos Lean
 ```
 
 `collectAxioms` confirma que ninguna constante depende de `sorryAx`.
@@ -642,14 +812,14 @@ que manda todo a un punto también cumple las dos leyes. La condición que dice
 que la base *sirve* es la de fibración, demostrada en
 `MetamathProver/CategoryFoundations/Fibracion.lean` (0 sorry).
 
-Sobre el grafo real **no se cumple**: 24 de 6390 pares (0,4 %), contra el 4,2 %
+Sobre el grafo real **no se cumple**: 24 de 6937 pares (0,3 %), contra el 3,9 %
 de barajar las áreas al azar. Y la causa no es la que parecía.
 
 **La base no es un orden.** Se construye como la imagen de las flechas del
 grafo y luego se cierra transitivamente, y las flechas directas entre áreas
-forman una **componente fuertemente conexa de 20 de las 23 áreas** — quedan
-fuera `Computability`, `NumberTheory` y `SetTheory`. Al cerrar, 69 relaciones
-directas se convierten en **440 de las 506 posibles: el 87 %**.
+forman una **componente fuertemente conexa de 21 de las 23 áreas** — quedan
+fuera `Computability` y `NumberTheory`. Al cerrar, 73 relaciones
+directas se convierten en **462 de las 506 posibles: el 91 %**.
 
 Y los ciclos son matemática correcta, no errores de curación:
 
@@ -662,7 +832,7 @@ Geometry ↔ Topology       differential-geometry → differential-topology
                           point-set-topology → differential-geometry
 ```
 
-Sobre un preorden con una clase de equivalencia de 20 áreas, la fibración
+Sobre un preorden con una clase de equivalencia de 21 áreas, la fibración
 exige que *todo* objeto de cualquiera de ellas se levante a cualquier otra — y
 eso es falso: no todo concepto de álgebra depende de uno de probabilidad.
 
@@ -720,7 +890,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1332 tests en 69 suites.** Los que más valen no comprueban que el código
+**1344 tests en 71 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -997,13 +1167,13 @@ nucleo/
   lazo/                   el lazo por pasos: mediador, proponentes, φ
   sintaxis/               el árbol de la consulta, antes de gastar nada
   pillars/
-    math_domains.py       los 206 nodos curados
+    math_domains.py       los 217 nodos curados
     mathlib_taxonomy.py   los 123 generados (GENERADO — no editar a mano)
     grafo_curado.py       el grafo curado a solas, que miden los tests
 
 scripts/                  cada medición, con su método en el docstring
-MetamathProver/           405 teoremas Lean · 23 archivos
-tests/                    1332 tests en 69 suites
+MetamathProver/           405 teoremas Lean · 25 archivos
+tests/                    1344 tests en 71 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```
@@ -1027,7 +1197,7 @@ efecto techo, no concluyente.
 - **Los pasos 1 y 3 no son independientes.** El 3 reusa el `context` del 1
   (`core.py:2513`), así que si el emparejamiento falla, el 3 hereda el fallo. Se
   venían describiendo como tres actuaciones separadas y son dos más una.
-- Las tácticas como nodos: 552 aristas entrando en 9 sumideros. La categoría
+- Las tácticas como nodos: 585 aristas entrando en 9 sumideros. La categoría
   donde son flechas ya existe —la de estados de prueba— y el lazo por pasos la
   construye en vivo; el defecto es de este grafo, no del sistema.
 - Los nombres de los nodos generados estaban *deducidos* de la ruta del

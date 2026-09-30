@@ -231,7 +231,12 @@ def main():
     print("  En equilibrada ganan (%+.1f y %+.1f). Es la cifra que hay que citar."
           % (eq_area - nulo_eq, eq_skill - nulo_eq))
 
+    from nucleo.graph.huella import huella
     json.dump({"muestra": N, "semilla": SEMILLA,
+               # la medida B depende del grafo, y el fichero no decia de cual:
+               # el 7,7 % y los 7,03 se citaron durante diez dias y tres grafos
+               # distintos sin que nada avisara (29-09-2026)
+               "grafo": huella(g),
                "area_acierta": ok, "area_falla": mal, "area_excluidas": excl,
                "sin_skill": sin_skill, "skills_por_consulta": sum(n_skills) / N,
                "skill_area_ok": skill_ok, "skill_area_mal": skill_mal,

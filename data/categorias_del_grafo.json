@@ -1,11 +1,11 @@
 {
  "grafo": {
-  "nodos": 351,
-  "morfismos": 1580,
-  "hash": "3996bde8593857b3"
+  "nodos": 362,
+  "morfismos": 1652,
+  "hash": "b4bcecf70a9722ea"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-09-28",
+ "fecha": "2026-09-29",
  "importar": "Mathlib",
  "filas": [
   {
@@ -1135,6 +1135,34 @@
    ]
   },
   {
+   "nodo": "finite-sets",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "un conjunto finito",
+   "morfismos": "funciones entre conjuntos finitos",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "categoría en Mathlib",
+   "en_lean_es": [
+    "Type"
+   ],
+   "sobre": [],
+   "instancias_de_categoria": [
+    "FintypeCat.instCategory"
+   ],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "FintypeCat",
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "cabeza": "",
+     "categoria": "si",
+     "instancia": "FintypeCat.instCategory"
+    }
+   ]
+  },
+  {
    "nodo": "flows",
    "marca": "C",
    "sort": "CONCEPTO",
@@ -2216,6 +2244,67 @@
    ]
   },
   {
+   "nodo": "monoidal-categories",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "una categoria monoidal",
+   "morfismos": "funtores monoidales",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "Mathlib la tiene empaquetada con otro nombre",
+   "en_lean_es": [
+    "Type"
+   ],
+   "sobre": [
+    "CategoryTheory.Category"
+   ],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [
+    "CategoryTheory.Mon",
+    "CategoryTheory.CommMon"
+   ],
+   "nombres": [
+    {
+     "nombre": "CategoryTheory.MonoidalCategory",
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [
+      "CategoryTheory.Category"
+     ],
+     "cabeza": "",
+     "categoria": "no",
+     "instancia": ""
+    }
+   ]
+  },
+  {
+   "nodo": "monoids",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "un monoide",
+   "morfismos": "homomorfismos de monoides",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "categoría en Mathlib",
+   "en_lean_es": [
+    "Type"
+   ],
+   "sobre": [],
+   "instancias_de_categoria": [
+    "MonCat.instCategory"
+   ],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "MonCat",
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "cabeza": "",
+     "categoria": "si",
+     "instancia": "MonCat.instCategory"
+    }
+   ]
+  },
+  {
    "nodo": "number-fields",
    "marca": "C",
    "sort": "CONCEPTO",
@@ -2374,6 +2463,34 @@
      "cabeza": "",
      "categoria": "no",
      "instancia": ""
+    }
+   ]
+  },
+  {
+   "nodo": "partial-orders",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "un conjunto parcialmente ordenado",
+   "morfismos": "funciones monotonas",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "categoría en Mathlib",
+   "en_lean_es": [
+    "Type"
+   ],
+   "sobre": [],
+   "instancias_de_categoria": [
+    "PartOrd.instCategory"
+   ],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "PartOrd",
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "cabeza": "",
+     "categoria": "si",
+     "instancia": "PartOrd.instCategory"
     }
    ]
   },
@@ -2725,6 +2842,34 @@
      "cabeza": "",
      "categoria": "si",
      "instancia": "AlgebraicGeometry.Scheme.instCategory"
+    }
+   ]
+  },
+  {
+   "nodo": "sets",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "un subconjunto de un tipo",
+   "morfismos": "la inclusion",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "categoría delgada en Mathlib, y el veredicto dice lo mismo",
+   "en_lean_es": [
+    "Type"
+   ],
+   "sobre": [],
+   "instancias_de_categoria": [
+    "Preorder.smallCategory"
+   ],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "Set",
+     "clase": "def",
+     "que_es": "Type",
+     "sobre": [],
+     "cabeza": "",
+     "categoria": "si",
+     "instancia": "Preorder.smallCategory"
     }
    ]
   },
@@ -3353,6 +3498,42 @@
    ]
   },
   {
+   "nodo": "convexity",
+   "marca": "S",
+   "sort": "CONCEPTO",
+   "objeto": "un conjunto convexo de un espacio vectorial real",
+   "morfismos": "la inclusion",
+   "parte_de": "subcategoría plena de estructuras con AddCommMonoid, PartialOrder, SMul, Semiring (ambiente ambiguo)",
+   "formalizacion": "propiedad formalizada; la subcategoría no tiene nombre propio",
+   "en_lean_es": [
+    "Prop"
+   ],
+   "sobre": [
+    "AddCommMonoid",
+    "PartialOrder",
+    "SMul",
+    "Semiring"
+   ],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "Convex",
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Semiring",
+      "PartialOrder",
+      "AddCommMonoid",
+      "SMul"
+     ],
+     "cabeza": "",
+     "categoria": "no aplica",
+     "instancia": ""
+    }
+   ]
+  },
+  {
    "nodo": "exact-sequences",
    "marca": "S",
    "sort": "CONCEPTO",
@@ -3780,6 +3961,38 @@
      "que_es": "Prop",
      "sobre": [
       "Semiring"
+     ],
+     "cabeza": "",
+     "categoria": "no aplica",
+     "instancia": ""
+    }
+   ]
+  },
+  {
+   "nodo": "ordered-rings",
+   "marca": "S",
+   "sort": "CONCEPTO",
+   "objeto": "un anillo con un orden compatible con la suma y el producto",
+   "morfismos": "homomorfismos de anillos monotonos",
+   "parte_de": "subcategoría plena de estructuras con PartialOrder, Semiring (ambiente ambiguo)",
+   "formalizacion": "propiedad formalizada; la subcategoría no tiene nombre propio",
+   "en_lean_es": [
+    "Prop"
+   ],
+   "sobre": [
+    "PartialOrder",
+    "Semiring"
+   ],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "IsStrictOrderedRing",
+     "clase": "clase",
+     "que_es": "Prop",
+     "sobre": [
+      "Semiring",
+      "PartialOrder"
      ],
      "cabeza": "",
      "categoria": "no aplica",
@@ -4617,6 +4830,92 @@
    ]
   },
   {
+   "nodo": "exponential-logarithm",
+   "marca": "F",
+   "sort": "CONCEPTO",
+   "objeto": "",
+   "morfismos": "funciones concretas R -> R: exp, log, x |-> x^y",
+   "parte_de": "es una función o una flecha concreta — en este grafo, arista",
+   "formalizacion": "formalizado",
+   "en_lean_es": [
+    "termino"
+   ],
+   "sobre": [],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "Real.exp",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "cabeza": "Real",
+     "categoria": "no aplica",
+     "instancia": ""
+    },
+    {
+     "nombre": "Real.log",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "cabeza": "Real",
+     "categoria": "no aplica",
+     "instancia": ""
+    },
+    {
+     "nombre": "Real.rpow",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "cabeza": "Real",
+     "categoria": "no aplica",
+     "instancia": ""
+    }
+   ]
+  },
+  {
+   "nodo": "finite-sums",
+   "marca": "F",
+   "sort": "CONCEPTO",
+   "objeto": "",
+   "morfismos": "la suma y el producto sobre un Finset",
+   "parte_de": "es una función o una flecha concreta — en este grafo, arista",
+   "formalizacion": "formalizado",
+   "en_lean_es": [
+    "termino"
+   ],
+   "sobre": [
+    "AddCommMonoid",
+    "CommMonoid"
+   ],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "Finset.sum",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [
+      "AddCommMonoid"
+     ],
+     "cabeza": "",
+     "categoria": "no aplica",
+     "instancia": ""
+    },
+    {
+     "nombre": "Finset.prod",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [
+      "CommMonoid"
+     ],
+     "cabeza": "",
+     "categoria": "no aplica",
+     "instancia": ""
+    }
+   ]
+  },
+  {
    "nodo": "fundamental-group",
    "marca": "F",
    "sort": "CONCEPTO",
@@ -4907,6 +5206,69 @@
      ],
      "cabeza": "",
      "categoria": "no",
+     "instancia": ""
+    }
+   ]
+  },
+  {
+   "nodo": "intervals",
+   "marca": "F",
+   "sort": "CONCEPTO",
+   "objeto": "",
+   "morfismos": "a, b |-> [a, b], (a, b), [a, b), (a, b] en un orden",
+   "parte_de": "es una propiedad de flechas o de construcciones — en este grafo, arista",
+   "formalizacion": "formalizado",
+   "en_lean_es": [
+    "Prop"
+   ],
+   "sobre": [
+    "Preorder"
+   ],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "Set.Icc",
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder"
+     ],
+     "cabeza": "",
+     "categoria": "no aplica",
+     "instancia": ""
+    },
+    {
+     "nombre": "Set.Ioo",
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder"
+     ],
+     "cabeza": "",
+     "categoria": "no aplica",
+     "instancia": ""
+    },
+    {
+     "nombre": "Set.Ico",
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder"
+     ],
+     "cabeza": "",
+     "categoria": "no aplica",
+     "instancia": ""
+    },
+    {
+     "nombre": "Set.Ioc",
+     "clase": "def",
+     "que_es": "Prop",
+     "sobre": [
+      "Preorder"
+     ],
+     "cabeza": "",
+     "categoria": "no aplica",
      "instancia": ""
     }
    ]
@@ -5692,6 +6054,50 @@
      ],
      "cabeza": "",
      "categoria": "no",
+     "instancia": ""
+    }
+   ]
+  },
+  {
+   "nodo": "trigonometric-functions",
+   "marca": "F",
+   "sort": "CONCEPTO",
+   "objeto": "",
+   "morfismos": "funciones concretas R -> R: sin, cos, tan",
+   "parte_de": "es una función o una flecha concreta — en este grafo, arista",
+   "formalizacion": "formalizado",
+   "en_lean_es": [
+    "termino"
+   ],
+   "sobre": [],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "Real.sin",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "cabeza": "Real",
+     "categoria": "no aplica",
+     "instancia": ""
+    },
+    {
+     "nombre": "Real.cos",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "cabeza": "Real",
+     "categoria": "no aplica",
+     "instancia": ""
+    },
+    {
+     "nombre": "Real.tan",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [],
+     "cabeza": "Real",
+     "categoria": "no aplica",
      "instancia": ""
     }
    ]
@@ -6645,6 +7051,17 @@
    "categoria": "no",
    "instancia": ""
   },
+  "CategoryTheory.BraidedCategory": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category",
+    "CategoryTheory.MonoidalCategory"
+   ],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
   "CategoryTheory.Cat": {
    "clase": "def",
    "que_es": "Type",
@@ -6751,6 +7168,17 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "CategoryTheory.MonObj": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category",
+    "CategoryTheory.MonoidalCategory"
+   ],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
   "CategoryTheory.Monad": {
    "clase": "estructura",
    "que_es": "Type",
@@ -6760,6 +7188,16 @@
    "cabeza": "",
    "categoria": "si",
    "instancia": "CategoryTheory.instCategoryMonad"
+  },
+  "CategoryTheory.MonoidalCategory": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
   },
   "CategoryTheory.NatTrans": {
    "clase": "estructura",
@@ -6889,6 +7327,14 @@
    "categoria": "no",
    "instancia": ""
   },
+  "CommMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
   "CommRing": {
    "clase": "clase",
    "que_es": "Type",
@@ -6939,6 +7385,22 @@
    "sobre": [
     "Primcodable",
     "Primcodable"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "ConcaveOn": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [
+    "Semiring",
+    "PartialOrder",
+    "AddCommMonoid",
+    "AddCommMonoid",
+    "PartialOrder",
+    "SMul",
+    "SMul"
    ],
    "cabeza": "",
    "categoria": "no aplica",
@@ -7060,6 +7522,35 @@
     "CompleteSpace"
    ],
    "cabeza": "LinearIsometryEquiv",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Convex": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [
+    "Semiring",
+    "PartialOrder",
+    "AddCommMonoid",
+    "SMul"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "ConvexOn": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [
+    "Semiring",
+    "PartialOrder",
+    "AddCommMonoid",
+    "AddCommMonoid",
+    "PartialOrder",
+    "SMul",
+    "SMul"
+   ],
+   "cabeza": "",
    "categoria": "no aplica",
    "instancia": ""
   },
@@ -7247,6 +7738,42 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "Finset": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "si",
+   "instancia": "Preorder.smallCategory"
+  },
+  "Finset.card": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Nat",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Finset.prod": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "CommMonoid"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Finset.sum": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "AddCommMonoid"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
   "Fintype": {
    "clase": "clase",
    "que_es": "Type",
@@ -7254,6 +7781,14 @@
    "cabeza": "",
    "categoria": "no",
    "instancia": ""
+  },
+  "FintypeCat": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "si",
+   "instancia": "FintypeCat.instCategory"
   },
   "FirstOrder.Language": {
    "clase": "estructura",
@@ -7655,6 +8190,17 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "IsOrderedRing": {
+   "clase": "clase",
+   "que_es": "Prop",
+   "sobre": [
+    "Semiring",
+    "PartialOrder"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
   "IsRiemannianManifold": {
    "clase": "clase",
    "que_es": "Prop",
@@ -7686,6 +8232,17 @@
    "que_es": "Prop",
    "sobre": [
     "Group"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "IsStrictOrderedRing": {
+   "clase": "clase",
+   "que_es": "Prop",
+   "sobre": [
+    "Semiring",
+    "PartialOrder"
    ],
    "cabeza": "",
    "categoria": "no aplica",
@@ -7825,6 +8382,14 @@
     "AddCommMonoid",
     "Module"
    ],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
+  "LinearOrder": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
    "cabeza": "",
    "categoria": "no",
    "instancia": ""
@@ -8107,6 +8672,22 @@
    "categoria": "si",
    "instancia": "ModuleCat.moduleCategory"
   },
+  "MonCat": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "si",
+   "instancia": "MonCat.instCategory"
+  },
+  "Monoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
   "MonoidHom": {
    "clase": "estructura",
    "que_es": "Type",
@@ -8251,6 +8832,22 @@
    "sobre": [
     "Fact"
    ],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
+  "PartOrd": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "si",
+   "instancia": "PartOrd.instCategory"
+  },
+  "PartialOrder": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
    "cabeza": "",
    "categoria": "no",
    "instancia": ""
@@ -8450,6 +9047,54 @@
    "categoria": "si",
    "instancia": "Preorder.smallCategory"
   },
+  "Real.cos": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Real",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Real.exp": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Real",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Real.log": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Real",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Real.rpow": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Real",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Real.sin": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Real",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Real.tan": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Real",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
   "RelCWComplex": {
    "clase": "falta",
    "que_es": "",
@@ -8511,6 +9156,70 @@
   },
   "SSet.Quasicategory": {
    "clase": "clase",
+   "que_es": "Prop",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Set": {
+   "clase": "def",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "si",
+   "instancia": "Preorder.smallCategory"
+  },
+  "Set.Icc": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [
+    "Preorder"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Set.Ico": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [
+    "Preorder"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Set.Ioc": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [
+    "Preorder"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Set.Ioo": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [
+    "Preorder"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Set.image": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Set.preimage": {
+   "clase": "def",
    "que_es": "Prop",
    "sobre": [],
    "cabeza": "",
@@ -9458,17 +10167,6 @@
    "categoria": "no aplica",
    "instancia": ""
   },
-  "CategoryTheory.BraidedCategory": {
-   "clase": "clase",
-   "que_es": "Type",
-   "sobre": [
-    "CategoryTheory.Category",
-    "CategoryTheory.MonoidalCategory"
-   ],
-   "cabeza": "",
-   "categoria": "sin sondear",
-   "instancia": ""
-  },
   "CategoryTheory.Closed": {
    "clase": "clase",
    "que_es": "Type",
@@ -9684,17 +10382,6 @@
    "categoria": "no aplica",
    "instancia": ""
   },
-  "CategoryTheory.MonObj": {
-   "clase": "clase",
-   "que_es": "Type",
-   "sobre": [
-    "CategoryTheory.Category",
-    "CategoryTheory.MonoidalCategory"
-   ],
-   "cabeza": "",
-   "categoria": "sin sondear",
-   "instancia": ""
-  },
   "CategoryTheory.MonoOver": {
    "clase": "def",
    "que_es": "Type",
@@ -9713,16 +10400,6 @@
    ],
    "cabeza": "",
    "categoria": "no aplica",
-   "instancia": ""
-  },
-  "CategoryTheory.MonoidalCategory": {
-   "clase": "clase",
-   "que_es": "Type",
-   "sobre": [
-    "CategoryTheory.Category"
-   ],
-   "cabeza": "",
-   "categoria": "sin sondear",
    "instancia": ""
   },
   "CategoryTheory.MorphismProperty": {
@@ -10167,22 +10844,6 @@
    "categoria": "no aplica",
    "instancia": ""
   },
-  "ConcaveOn": {
-   "clase": "def",
-   "que_es": "Prop",
-   "sobre": [
-    "Semiring",
-    "PartialOrder",
-    "AddCommMonoid",
-    "AddCommMonoid",
-    "PartialOrder",
-    "SMul",
-    "SMul"
-   ],
-   "cabeza": "",
-   "categoria": "no aplica",
-   "instancia": ""
-  },
   "ConditionallyCompleteLattice": {
    "clase": "clase",
    "que_es": "Type",
@@ -10294,35 +10955,6 @@
    ],
    "cabeza": "",
    "categoria": "sin sondear",
-   "instancia": ""
-  },
-  "Convex": {
-   "clase": "def",
-   "que_es": "Prop",
-   "sobre": [
-    "Semiring",
-    "PartialOrder",
-    "AddCommMonoid",
-    "SMul"
-   ],
-   "cabeza": "",
-   "categoria": "no aplica",
-   "instancia": ""
-  },
-  "ConvexOn": {
-   "clase": "def",
-   "que_es": "Prop",
-   "sobre": [
-    "Semiring",
-    "PartialOrder",
-    "AddCommMonoid",
-    "AddCommMonoid",
-    "PartialOrder",
-    "SMul",
-    "SMul"
-   ],
-   "cabeza": "",
-   "categoria": "no aplica",
    "instancia": ""
   },
   "CovBySMul": {
@@ -10711,14 +11343,6 @@
    "sobre": [],
    "cabeza": "",
    "categoria": "no aplica",
-   "instancia": ""
-  },
-  "Finset": {
-   "clase": "estructura",
-   "que_es": "Type",
-   "sobre": [],
-   "cabeza": "",
-   "categoria": "sin sondear",
    "instancia": ""
   },
   "Finset.Nonempty": {
@@ -11558,17 +12182,6 @@
    "categoria": "no aplica",
    "instancia": ""
   },
-  "IsStrictOrderedRing": {
-   "clase": "clase",
-   "que_es": "Prop",
-   "sobre": [
-    "Semiring",
-    "PartialOrder"
-   ],
-   "cabeza": "",
-   "categoria": "no aplica",
-   "instancia": ""
-  },
   "IsSuccArchimedean": {
    "clase": "clase",
    "que_es": "Prop",
@@ -12367,14 +12980,6 @@
    "categoria": "no aplica",
    "instancia": ""
   },
-  "MonCat": {
-   "clase": "estructura",
-   "que_es": "Type",
-   "sobre": [],
-   "cabeza": "",
-   "categoria": "sin sondear",
-   "instancia": ""
-  },
   "MonoidAlgebra": {
    "clase": "def",
    "que_es": "Type",
@@ -12883,14 +13488,6 @@
   },
   "PartENat": {
    "clase": "def",
-   "que_es": "Type",
-   "sobre": [],
-   "cabeza": "",
-   "categoria": "sin sondear",
-   "instancia": ""
-  },
-  "PartOrd": {
-   "clase": "estructura",
    "que_es": "Type",
    "sobre": [],
    "cabeza": "",
@@ -13651,24 +14248,6 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
-  "Set": {
-   "clase": "def",
-   "que_es": "Type",
-   "sobre": [],
-   "cabeza": "",
-   "categoria": "sin sondear",
-   "instancia": ""
-  },
-  "Set.Icc": {
-   "clase": "def",
-   "que_es": "Prop",
-   "sobre": [
-    "Preorder"
-   ],
-   "cabeza": "",
-   "categoria": "no aplica",
-   "instancia": ""
-  },
   "Set.Iic": {
    "clase": "def",
    "que_es": "Prop",
@@ -13685,16 +14264,6 @@
    "sobre": [
     "SemilatticeInf",
     "OrderBot"
-   ],
-   "cabeza": "",
-   "categoria": "no aplica",
-   "instancia": ""
-  },
-  "Set.Ioc": {
-   "clase": "def",
-   "que_es": "Prop",
-   "sobre": [
-    "Preorder"
    ],
    "cabeza": "",
    "categoria": "no aplica",

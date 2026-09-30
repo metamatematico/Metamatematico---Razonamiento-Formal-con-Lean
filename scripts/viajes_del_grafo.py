@@ -48,6 +48,49 @@ if str(RAIZ) not in sys.path:
 
 SALIDA = RAIZ / "data" / "viajes.json"
 
+#: las mismas que el nulo de `fibracion_del_grafo.py`, para que los dos nulos
+#: se puedan poner uno al lado del otro
+REPETICIONES, SEMILLA = 5, 20260904
+
+
+def nulo(g, pi) -> list:
+    """La tasa de viajes con las areas barajadas, conservando cada fibra.
+
+    Iba ESCRITO A MANO —0,068 y «1,1x»— desde que la tasa era del 7,3 %. El
+    29-09-2026 la tasa estaba en el 10,0 % y el fichero seguia diciendo 1,1x
+    sobre un nulo que nadie habia vuelto a medir: la cifra coherente con su
+    comentario y rancia contra el grafo. Ahora se mide cada vez.
+    """
+    import collections
+    import random
+
+    from nucleo.graph.category import SkillCategory
+    from nucleo.graph.functor import CategoriaAgentes, Funtor, MorfismoAgente
+    from nucleo.graph.viaje import cobertura
+
+    tasas = []
+    for i in range(REPETICIONES):
+        rng = random.Random(SEMILLA + i)
+        ids = list(pi.en_objetos)
+        areas = list(pi.en_objetos.values())
+        rng.shuffle(areas)
+        mezcla = dict(zip(ids, areas))
+        cod = CategoriaAgentes(objetos=set(mezcla.values()))
+        agr = collections.defaultdict(list)
+        for m in g.morphisms:
+            if m.morphism_type not in SkillCategory.ORDER_MORPHISMS:
+                continue
+            x, y = mezcla.get(m.source_id), mezcla.get(m.target_id)
+            if x is None or y is None or x == y:
+                continue
+            agr[(x, y)].append(m)
+        for (x, y), ms in agr.items():
+            cod.morfismos[(x, y)] = MorfismoAgente(
+                source_id=x, target_id=y, multiplicidad=len(ms),
+                tipos=frozenset(str(m.morphism_type).split(".")[-1] for m in ms))
+        tasas.append(cobertura(g, Funtor(en_objetos=mezcla, codominio=cod)).tasa)
+    return tasas
+
 
 def main() -> int:
     import logging
@@ -104,17 +147,22 @@ def main() -> int:
         print("   %-26s [%-14s] <- %-20s = %s"
               % (v["origen"], v["area_origen"], v["destino"], v["soporte"]))
 
+    tasas = nulo(g, pi)
+    media = sum(tasas) / len(tasas)
+    print("\nnulo (areas barajadas, %d veces): %s  ->  media %.1f %%"
+          % (len(tasas), " ".join("%.1f" % (100 * t) for t in tasas), 100 * media))
+    print("real %.1f %%  ->  %.2fx sobre el nulo" % (100 * c.tasa, c.tasa / media))
+
     datos = {
         "grafo": huella(g),
         "pares": c.pares,
         "con_viaje": c.con_viaje,
         "tasa": round(c.tasa, 4),
-        # LA VENTAJA SOBRE EL AZAR VA AQUI Y NO EN UN COMENTARIO. Medida en
-        # `fibracion_del_grafo.py`: 7,3 % real contra 6,8 % del nulo. Es 1,1x,
-        # o sea nada. Quien lea este fichero tiene que tropezarse con eso
-        # antes de citar el 7,3 %.
-        "nulo_base_directa": 0.068,
-        "ventaja_sobre_el_nulo": 1.1,
+        # LA VENTAJA SOBRE EL AZAR VA AQUI Y NO EN UN COMENTARIO. Quien lea
+        # este fichero tiene que tropezarse con ella antes de citar la tasa.
+        "nulo_base_directa": round(media, 4),
+        "nulo_tasas": [round(t, 4) for t in tasas],
+        "ventaja_sobre_el_nulo": round(c.tasa / media, 2),
         "por_area": {k: {"con_viaje": v[0], "pares": v[1]}
                      for k, v in c.por_area.items()},
         "viajes": sorted(viajes, key=lambda v: (v["area_origen"], v["origen"])),

@@ -240,7 +240,11 @@ class TestLasClasesDeAristaNoSeMezclan:
         #     RETIRADAS_POR_COBERTURA en generar_nodos_mathlib.py). `curada`
         #     no se mueve: las dos flechas corregidas el mismo dia se
         #     invirtieron, no se añadieron.
-        assert dict(c) == {"curada": 273, "jerarquia": 288, "cobertura": 123}, (
+        #   273 -> 291 `curada` y 288 -> 298 `jerarquia`, por la TANDA 2
+        #     (29-09-2026): once conceptos con sus padres y cuatro flechas
+        #     hacia conceptos que ya estaban, y diez que se enganchan a su
+        #     puerta de area.
+        assert dict(c) == {"curada": 291, "jerarquia": 298, "cobertura": 123}, (
             "la composicion por clase cambio a %s. Vuelve a correr "
             "scripts/funtor_dag_mathlib.py: las cifras por clase del README "
             "y de los tres artefactos pueden haber dejado de valer." % dict(c))
@@ -303,8 +307,19 @@ class TestLasClasesDeAristaNoSeMezclan:
         # prompt) y la definicion en Mathlib: `DerivedCategory` pide
         # `[Abelian C]`. `zfc-classes -> zfc-sets`, la otra que el DAG ve al
         # reves, se quedo como esta: es una inclusion.
-        assert cur["medibles"] == 152 and cur["confirmadas"] == 113, (
-            "la fila curada cambio a %d/%d; el 74,3 %% del README ya no vale"
+        #
+        # 152/113 -> 167/128 el 29-09-2026, por la TANDA 2. Las 15 curadas
+        # nuevas que se pueden medir salen TODAS confirmadas, la tasa sube
+        # (74,3 % -> 76,6 %) y el FACTOR BAJA (2,43x -> 2,09x). No se
+        # contradice: sus fuentes —sets, monoids, partial-orders,
+        # ordered-rings, finite-sets, finite-sums— las importa el 100 % de
+        # los modulos destino, asi que su nulo propio es del 100 % y
+        # confirmarlas no dice nada, como la costura de cobertura de arriba.
+        # Sin esas fuentes el nulo vuelve al 30,5 %, el de antes. El DAG no
+        # puede juzgar las flechas de cimientos, ni a favor ni en contra: la
+        # subida del 74,3 al 76,6 NO es una mejora del grafo.
+        assert cur["medibles"] == 167 and cur["confirmadas"] == 128, (
+            "la fila curada cambio a %d/%d; el 76,6 %% del README ya no vale"
             % (cur["confirmadas"], cur["medibles"]))
         assert 1.5 < cur["factor"] < 2.6, (
             "el factor de las curadas es %.2fx, fuera del rango medido"

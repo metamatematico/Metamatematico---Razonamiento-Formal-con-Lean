@@ -25,6 +25,15 @@ no cerrar la base la tasa sube treinta y cinco veces, pero el modelo nulo sube
 con ella y la ventaja se queda en 1,1x. La subida era casi toda artefacto de
 achicar el denominador, no estructura.
 
+(29-09-2026. Ese 6,8 % iba escrito a mano en `viajes_del_grafo.py` y nadie lo
+volvio a medir. Medido ahora, con la misma baraja que la fibracion: antes de la
+tanda 2, 108 de 1 439 contra un nulo del 8,3 % —0,91x, POR DEBAJO del azar—;
+despues, 166 de 1 651 contra un 7,0 % —1,45x—. La subida la dan `sets`, que
+sostiene 39 viajes hacia SetTheory, y la puerta `area-ordertheory`, que al
+colgar de ella `partial-orders` sostiene 31 hacia OrderTheory. Y se pierden
+12, casi todos hacia Topology: no por falta de soporte, sino porque ahora hay
+siete u ocho candidatos por debajo y ninguno domina.)
+
 Y no se arregla añadiendo morfismos: `scripts/base_no_es_un_orden.py` demuestra
 que la clausura transitiva es monótona, así que una arista nueva sólo puede
 AÑADIR relaciones a la base, y las áreas ya forman una componente fuertemente

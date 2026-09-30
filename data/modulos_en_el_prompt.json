@@ -1,41 +1,41 @@
 {
  "grafo": {
-  "nodos": 351,
-  "morfismos": 1580,
-  "hash": "3996bde8593857b3"
+  "nodos": 362,
+  "morfismos": 1652,
+  "hash": "b4bcecf70a9722ea"
  },
- "fecha": "2026-09-28",
+ "fecha": "2026-09-30",
  "semilla": 20260928,
  "contexto": 5,
  "bancos": {
   "proofnet": {
    "filas": 329,
    "sin_verdad": 42,
-   "con_algun_modulo_en_el_contexto": 216,
+   "con_algun_modulo_en_el_contexto": 205,
    "solo_modulos_o_areas_en_el_contexto": 35,
    "MODULO": {
-    "apariciones": 557,
-    "filas_con_alguna": 216,
-    "acierto": 3.1,
-    "nulo": 0.8,
+    "apariciones": 539,
+    "filas_con_alguna": 205,
+    "acierto": 3.2,
+    "nulo": 0.9,
     "razon": 3.66,
     "ic95_diferencia_puntos": [
      1.0,
-     3.6
+     3.7
     ],
-    "nodos_distintos": 88,
+    "nodos_distintos": 84,
     "mas_frecuentes": [
      [
       "mathlib-topology-order",
-      43
+      42
      ],
      [
       "mathlib-order-interval",
-      32
+      31
      ],
      [
       "mathlib-topology-compactness",
-      29
+      28
      ],
      [
       "mathlib-grouptheory-specificgroups",
@@ -43,7 +43,7 @@
      ],
      [
       "mathlib-data-set",
-      21
+      20
      ]
     ]
    },
@@ -55,7 +55,7 @@
     "razon": 2.8,
     "ic95_diferencia_puntos": [
      -0.7,
-     3.6
+     3.5
     ],
     "nodos_distintos": 51,
     "mas_frecuentes": [
@@ -82,16 +82,16 @@
     ]
    },
    "CONCEPTO": {
-    "apariciones": 727,
+    "apariciones": 747,
     "filas_con_alguna": 275,
-    "acierto": 45.3,
-    "nulo": 12.2,
-    "razon": 3.71,
+    "acierto": 44.8,
+    "nulo": 12.6,
+    "razon": 3.55,
     "ic95_diferencia_puntos": [
-     29.6,
-     36.4
+     28.9,
+     35.7
     ],
-    "nodos_distintos": 76,
+    "nodos_distintos": 80,
     "mas_frecuentes": [
      [
       "group-theory",
@@ -102,16 +102,16 @@
       45
      ],
      [
+      "finite-sets",
+      28
+     ],
+     [
       "abelian-groups",
       25
      ],
      [
       "real-analysis",
       23
-     ],
-     [
-      "hereditarily-finite-sets",
-      21
      ]
     ]
    },
@@ -121,107 +121,107 @@
   "herald": {
    "filas": 5000,
    "sin_verdad": 970,
-   "con_algun_modulo_en_el_contexto": 2144,
-   "solo_modulos_o_areas_en_el_contexto": 92,
+   "con_algun_modulo_en_el_contexto": 1910,
+   "solo_modulos_o_areas_en_el_contexto": 65,
    "MODULO": {
-    "apariciones": 5313,
-    "filas_con_alguna": 2144,
-    "acierto": 8.5,
+    "apariciones": 4659,
+    "filas_con_alguna": 1910,
+    "acierto": 8.3,
     "nulo": 0.7,
-    "razon": 11.34,
+    "razon": 11.51,
     "ic95_diferencia_puntos": [
-     7.1,
-     8.4
+     6.9,
+     8.3
     ],
     "nodos_distintos": 121,
     "mas_frecuentes": [
      [
       "mathlib-analysis-real",
-      197
-     ],
-     [
-      "mathlib-analysis-complex",
-      186
+      180
      ],
      [
       "mathlib-geometry-euclidean",
-      177
+      167
+     ],
+     [
+      "mathlib-analysis-complex",
+      155
      ],
      [
       "mathlib-topology-order",
-      164
+      138
      ],
      [
       "mathlib-data-real",
-      144
+      134
      ]
     ]
    },
    "MODULO_cuando_no_hay_concepto": {
-    "apariciones": 431,
-    "filas_con_alguna": 92,
+    "apariciones": 301,
+    "filas_con_alguna": 65,
     "acierto": 3.7,
-    "nulo": 0.5,
-    "razon": 7.37,
+    "nulo": 0.4,
+    "razon": 8.76,
     "ic95_diferencia_puntos": [
-     1.7,
-     4.8
+     1.5,
+     5.1
     ],
-    "nodos_distintos": 97,
+    "nodos_distintos": 83,
     "mas_frecuentes": [
      [
-      "mathlib-numbertheory-modularforms",
-      17
-     ],
-     [
       "mathlib-order-interval",
-      17
+      14
      ],
      [
       "mathlib-data-set",
-      16
+      12
+     ],
+     [
+      "mathlib-order-filter",
+      12
      ],
      [
       "mathlib-topology-order",
-      16
+      12
      ],
      [
-      "mathlib-algebra-order",
-      15
+      "mathlib-data-finset",
+      12
      ]
     ]
    },
    "CONCEPTO": {
-    "apariciones": 16361,
-    "filas_con_alguna": 4714,
-    "acierto": 9.2,
-    "nulo": 0.9,
-    "razon": 10.14,
+    "apariciones": 17145,
+    "filas_con_alguna": 4776,
+    "acierto": 11.0,
+    "nulo": 1.0,
+    "razon": 10.57,
     "ic95_diferencia_puntos": [
-     7.9,
-     8.8
+     9.5,
+     10.4
     ],
-    "nodos_distintos": 142,
+    "nodos_distintos": 152,
     "mas_frecuentes": [
      [
       "ring-theory",
       732
      ],
      [
-      "nat-trans",
-      681
+      "finite-sets",
+      673
      ],
      [
       "linear-algebra",
-      669
+      653
      ],
      [
-      "commutative-algebra",
+      "nat-trans",
       642
      ],
      [
       "group-homomorphisms",
-      620
+      594
      ]
     ]
    },
@@ -230,5 +230,5 @@
   }
  },
  "decide": "APORTAN",
- "segundos": 561
+ "segundos": 620
 }

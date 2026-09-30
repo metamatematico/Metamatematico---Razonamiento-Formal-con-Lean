@@ -4987,7 +4987,7 @@ class Nucleo:
         # Pero tiene que quedar en el log, y en `error`, no en `debug`.
         try:
             from nucleo.graph.interpretacion import (
-                nombres_de_trabajo, SIN_VERIFICAR_EN_ESTE_ARBOL)
+                nombres_de_trabajo, SIN_VERIFICAR_EN_ESTE_ARBOL, ofrece_nombres)
         except Exception as exc:                                # noqa: BLE001
             logger.error(
                 "SIN VOCABULARIO DE MATHLIB: no se pudo importar "
@@ -5011,6 +5011,10 @@ class Nucleo:
                 break
             # LA PUERTA: sin evidencia declarada no se gasta plaza.
             if consulta and not self._evidencia_declarada(s, consulta, graph):
+                continue
+            # Y LOS QUE CALLAN TAMPOCO: conceptos de estructura que, medidos,
+            # desplazaban nombres mejores (`interpretacion.CALLAN_EN_EL_PROMPT`).
+            if not ofrece_nombres(s):
                 continue
             # LA TEORIA, NO LA CATEGORIA.
             #

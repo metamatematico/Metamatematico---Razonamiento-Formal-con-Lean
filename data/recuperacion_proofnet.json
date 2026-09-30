@@ -2,18 +2,18 @@
  "n": 371,
  "k": 2,
  "grafo": {
-  "nodos": 351,
-  "morfismos": 1580,
-  "hash": "3996bde8593857b3"
+  "nodos": 362,
+  "morfismos": 1652,
+  "hash": "b4bcecf70a9722ea"
  },
  "resultados": {
   "lexico": {
-   "precision": 23.883696780893043,
-   "cobertura": 16.4756446991404,
+   "precision": 23.91304347826087,
+   "cobertura": 16.54727793696275,
    "con_algo": 273,
-   "tp": 230,
-   "fp": 733,
-   "fn": 1166
+   "tp": 231,
+   "fp": 735,
+   "fn": 1165
   },
   "nulo": {
    "precision": 1.452020202020202,

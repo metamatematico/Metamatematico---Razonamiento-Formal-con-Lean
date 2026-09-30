@@ -127,13 +127,15 @@ def ofrecidos_de(nucleo, skills, k, consulta=""):
     la misma regla es una comparacion; con dos reglas parecidas, no lo es.
     """
     from nucleo.core import Nucleo
-    from nucleo.graph.interpretacion import nombres_de_trabajo
+    from nucleo.graph.interpretacion import nombres_de_trabajo, ofrece_nombres
     out = set()
     llenas = 0
     for s in skills:
         if llenas >= k:
             break
         if consulta and not Nucleo._evidencia_declarada(nucleo, s, consulta):
+            continue
+        if not ofrece_nombres(s):        # la misma regla que el runtime
             continue
         piezas = [p.strip() for p in
                   re.split(r"[,+]", nombres_de_trabajo(s) or "") if p.strip()]

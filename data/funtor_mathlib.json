@@ -1,32 +1,32 @@
 {
  "grafo": {
-  "nodos": 351,
-  "morfismos": 1580,
-  "hash": "3996bde8593857b3"
+  "nodos": 362,
+  "morfismos": 1652,
+  "hash": "b4bcecf70a9722ea"
  },
- "medibles": 428,
- "confirmadas": 263,
- "invertidas": 65,
+ "medibles": 453,
+ "confirmadas": 284,
+ "invertidas": 67,
  "por_clase": {
   "curada": {
-   "medibles": 152,
-   "confirmadas": 113,
+   "medibles": 167,
+   "confirmadas": 128,
    "invertidas": 9,
    "independientes": 30,
-   "tasa_pct": 74.3421052631579,
-   "nulo_pct": 30.63235294117647,
-   "factor": 2.4269146221290145,
-   "pares_del_nulo": 6800
+   "tasa_pct": 76.64670658682635,
+   "nulo_pct": 36.648385131017676,
+   "factor": 2.0914074743761564,
+   "pares_del_nulo": 8205
   },
   "jerarquia": {
-   "medibles": 267,
-   "confirmadas": 141,
-   "invertidas": 56,
-   "independientes": 70,
-   "tasa_pct": 52.80898876404494,
-   "nulo_pct": 24.88599348534202,
-   "factor": 2.1220365903876695,
-   "pares_del_nulo": 6140
+   "medibles": 277,
+   "confirmadas": 147,
+   "invertidas": 58,
+   "independientes": 72,
+   "tasa_pct": 53.068592057761734,
+   "nulo_pct": 24.693877551020407,
+   "factor": 2.149058686636632,
+   "pares_del_nulo": 6370
   },
   "cobertura": {
    "medibles": 9,
@@ -39,8 +39,8 @@
    "pares_del_nulo": 9
   }
  },
- "independientes": 100,
- "azar_pct": 29.579456730094908,
+ "independientes": 102,
+ "azar_pct": 30.864642755666296,
  "skills_envoltorio_categorico": [
   "cat-basics",
   "mathlib-algebra-category",
@@ -49,10 +49,10 @@
   "module-theory"
  ],
  "sin_envoltorio": {
-  "medibles": 404,
-  "confirmadas": 245,
-  "invertidas": 64,
-  "azar_pct": 30.049845141308555
+  "medibles": 428,
+  "confirmadas": 265,
+  "invertidas": 66,
+  "azar_pct": 31.34024811877161
  },
  "lista_invertidas": [
   [
@@ -134,6 +134,10 @@
   [
    "area-categorytheory",
    "nat-trans"
+  ],
+  [
+   "area-combinatorics",
+   "finite-sets"
   ],
   [
    "area-combinatorics",
@@ -284,6 +288,10 @@
    "mathlib-data-sum"
   ],
   [
+   "area-settheory",
+   "sets"
+  ],
+  [
    "derived-category",
    "graded-objects"
   ],
@@ -356,6 +364,10 @@
   [
    "area-analysis",
    "conformal-maps"
+  ],
+  [
+   "area-analysis",
+   "convexity"
   ],
   [
    "area-analysis",
@@ -432,6 +444,10 @@
   [
    "area-categorytheory",
    "monads"
+  ],
+  [
+   "area-categorytheory",
+   "monoidal-categories"
   ],
   [
    "area-combinatorics",
