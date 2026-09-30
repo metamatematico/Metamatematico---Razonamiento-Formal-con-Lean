@@ -1,0 +1,132 @@
+{
+ "k": 2,
+ "modulos": [
+  "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+  "Mathlib.Algebra.Category.MonCat.Basic",
+  "Mathlib.Algebra.Group.Defs",
+  "Mathlib.Algebra.Group.Hom.Defs",
+  "Mathlib.Algebra.Group.Submonoid.Defs",
+  "Mathlib.Algebra.Group.Units.Defs",
+  "Mathlib.Algebra.Order.Ring.Defs",
+  "Mathlib.Analysis.Convex.Basic",
+  "Mathlib.Analysis.Convex.Function",
+  "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+  "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+  "Mathlib.CategoryTheory.FintypeCat",
+  "Mathlib.CategoryTheory.Monoidal.Braided.Basic",
+  "Mathlib.CategoryTheory.Monoidal.Category",
+  "Mathlib.CategoryTheory.Monoidal.Mon_",
+  "Mathlib.Data.Finset.Card",
+  "Mathlib.Data.Finset.Defs",
+  "Mathlib.Data.Fintype.Defs",
+  "Mathlib.Data.Set.Defs",
+  "Mathlib.Data.Set.Operations",
+  "Mathlib.Order.Category.PartOrd",
+  "Mathlib.Order.Defs.LinearOrder",
+  "Mathlib.Order.Defs.PartialOrder",
+  "Mathlib.Order.Interval.Set.Defs",
+  "Mathlib.Order.Lattice",
+  "Mathlib.Order.Monotone.Defs"
+ ],
+ "filas": {
+  "en": "data/_puerta_tanda_filas.json",
+  "docstrings": 413,
+  "herald": 403
+ },
+ "A": {
+  "grafo": {
+   "nodos": 351,
+   "morfismos": 1580,
+   "hash": "3996bde8593857b3"
+  },
+  "fecha": "2026-09-29 00:55",
+  "proofnet": {
+   "n": 352,
+   "tp": 230,
+   "fp": 733,
+   "fn": 1166,
+   "con_algo": 273,
+   "precision": 23.88,
+   "cobertura": 16.48
+  },
+  "docstrings": {
+   "n": 413,
+   "tp": 10,
+   "fp": 557,
+   "fn": 2205,
+   "con_algo": 194,
+   "precision": 1.76,
+   "cobertura": 0.45
+  },
+  "herald": {
+   "n": 403,
+   "tp": 246,
+   "fp": 957,
+   "fn": 792,
+   "con_algo": 324,
+   "precision": 20.45,
+   "cobertura": 23.7
+  }
+ },
+ "B": {
+  "grafo": {
+   "nodos": 362,
+   "morfismos": 1652,
+   "hash": "b4bcecf70a9722ea"
+  },
+  "fecha": "2026-09-29 21:43",
+  "proofnet": {
+   "n": 352,
+   "tp": 231,
+   "fp": 735,
+   "fn": 1165,
+   "con_algo": 273,
+   "precision": 23.91,
+   "cobertura": 16.55
+  },
+  "docstrings": {
+   "n": 413,
+   "tp": 25,
+   "fp": 639,
+   "fn": 2190,
+   "con_algo": 212,
+   "precision": 3.77,
+   "cobertura": 1.13
+  },
+  "herald": {
+   "n": 403,
+   "tp": 280,
+   "fp": 1138,
+   "fn": 758,
+   "con_algo": 339,
+   "precision": 19.75,
+   "cobertura": 26.97
+  }
+ },
+ "veredicto": "NO ENTRA",
+ "fallos": [
+  "herald: la precision baja 20.45 -> 19.75"
+ ],
+ "decision": {
+  "fecha": "2026-09-29",
+  "quien": "el usuario, entre tres opciones y con las dos mediciones delante",
+  "hablan": [
+   "finite-sums",
+   "finite-sets",
+   "trigonometric-functions",
+   "exponential-logarithm",
+   "convexity"
+  ],
+  "callan": [
+   "sets",
+   "monoids",
+   "partial-orders",
+   "ordered-rings",
+   "intervals",
+   "monoidal-categories"
+  ],
+  "puerta_escrita": "NO ENTRA por la zona de Herald: la precision baja 20,45 -> 19,75",
+  "coste_aceptado": "-0,70 puntos de precision en la zona de Herald (enunciados reescritos por otro sistema sobre los 26 modulos de la tanda), a cambio de +34 aciertos en esa zona, +15 en docstrings y la ganancia en problemas de concurso (data/puerta_concurso.json)",
+  "porque": "exponential-logarithm y trigonometric-functions ganan en LeanWorkbook, que contiene su terreno, y restan en Herald, que casi no lo contiene"
+ }
+}

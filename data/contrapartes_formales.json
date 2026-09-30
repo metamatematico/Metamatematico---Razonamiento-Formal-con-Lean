@@ -1,13 +1,13 @@
 {
  "grafo": {
-  "nodos": 351,
-  "morfismos": 1580,
-  "hash": "3996bde8593857b3"
+  "nodos": 362,
+  "morfismos": 1652,
+  "hash": "b4bcecf70a9722ea"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-09-28",
+ "fecha": "2026-09-29",
  "importar": "Mathlib",
- "segundos_lean": 89.17246150970459,
+ "segundos_lean": 123.99770212173462,
  "semilla_nulo": 20260927,
  "portadores": [
   "Complex",
@@ -20,8 +20,8 @@
   "Set",
   "Type"
  ],
- "conceptos_con_nombres": 147,
- "nombres": 231,
+ "conceptos_con_nombres": 158,
+ "nombres": 263,
  "nombres_que_faltan": [
   "EuclideanGeometry",
   "Ideal.Quotient",
@@ -30,11 +30,11 @@
   "RelCWComplex"
  ],
  "sin_nombres_por_grupo": {
-  "dependencia a mano": 113,
-  "traducción": 537,
+  "dependencia a mano": 115,
+  "traducción": 570,
   "analogía": 4,
   "cosido a área": 123,
-  "jerarquía de módulos": 288
+  "jerarquía de módulos": 298
  },
  "resumen": {
   "analogía": {
@@ -59,22 +59,22 @@
   },
   "dependencia a mano": {
    "con portadores": {
-    "total": 160,
-    "N3": 43.1,
-    "N3 o N2": 51.2,
-    "alguna": 73.1,
-    "con puente": 71.2,
-    "confirma": 36.2,
-    "invierte": 1.2
+    "total": 176,
+    "N3": 43.8,
+    "N3 o N2": 54.0,
+    "alguna": 75.6,
+    "con puente": 73.9,
+    "confirma": 37.5,
+    "invierte": 1.1
    },
    "sin portadores": {
-    "total": 160,
-    "N3": 40.0,
-    "N3 o N2": 48.1,
-    "alguna": 68.1,
-    "con puente": 66.2,
-    "confirma": 35.6,
-    "invierte": 1.2
+    "total": 176,
+    "N3": 38.6,
+    "N3 o N2": 47.2,
+    "alguna": 69.9,
+    "con puente": 68.2,
+    "confirma": 35.2,
+    "invierte": 1.1
    }
   },
   "traducción": {
@@ -99,22 +99,22 @@
   },
   "NULO: pares que el grafo no une": {
    "con portadores": {
-    "total": 480,
-    "N3": 6.9,
-    "N3 o N2": 7.7,
-    "alguna": 13.8,
-    "con puente": 13.8,
-    "confirma": 1.2,
-    "invierte": 1.0
+    "total": 528,
+    "N3": 5.9,
+    "N3 o N2": 7.0,
+    "alguna": 20.8,
+    "con puente": 19.9,
+    "confirma": 1.9,
+    "invierte": 1.1
    },
    "sin portadores": {
-    "total": 480,
-    "N3": 5.0,
-    "N3 o N2": 5.6,
-    "alguna": 11.7,
-    "con puente": 11.7,
-    "confirma": 0.8,
-    "invierte": 0.8
+    "total": 528,
+    "N3": 4.0,
+    "N3 o N2": 5.1,
+    "alguna": 18.0,
+    "con puente": 17.2,
+    "confirma": 1.7,
+    "invierte": 0.6
    }
   }
  },
@@ -227,6 +227,52 @@
      "CategoryTheory.Limits.Cone.unop_ι",
      "TopCat.Presheaf.mono_of_stalk_mono",
      "CategoryTheory.Limits.Cone.whisker_π"
+    ]
+   }
+  },
+  {
+   "de": "monoids",
+   "a": "group-theory",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N3",
+   "nivel_sin_portadores": "N3",
+   "direccion": "confirma",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Monoid",
+    "CommMonoid",
+    "MonCat"
+   ],
+   "nombres_a": [
+    "Group",
+    "Subgroup",
+    "MonoidHom",
+    "GrpCat"
+   ],
+   "evidencia": {
+    "extiende": [
+     "Group extiende Monoid"
+    ],
+    "extiende_al_reves": [],
+    "construccion": [
+     "de Monoid se construye Group: 7 (Units.instGroup, groupOfIsUnit)",
+     "de Monoid se construye Subgroup: 3 (Submonoid.units, MonoidHom.eqLocus)",
+     "de MonoidHom se construye Monoid: 1 (Monoid.PushoutI.monoid)",
+     "de Monoid se construye MonoidHom: 63 (DistribMulAction.toModuleEnd, PresentedMonoid.lift)",
+     "de CommMonoid se construye Subgroup: 1 (rootsOfUnity)",
+     "de CommMonoid se construye MonoidHom: 28 (MonoidHom.flipHom, Submonoid.LocalizationMap.lift)",
+     "de MonCat se construye MonoidHom: 3 (MonCat.Hom.hom, MonCat.Hom.Simps.hom)"
+    ],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 1305,
+    "puentes_ejemplos": [
+     "MulChar.eq_iff",
+     "mem_rootsOfUnity",
+     "MonoidHom.mul.eq_1"
     ]
    }
   },
@@ -477,6 +523,42 @@
    }
   },
   {
+   "de": "ordered-rings",
+   "a": "real-analysis",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N3",
+   "nivel_sin_portadores": "N0",
+   "direccion": "sin dirección",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "IsStrictOrderedRing",
+    "IsOrderedRing"
+   ],
+   "nombres_a": [
+    "Real",
+    "Irrational",
+    "Rat"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [
+     "de IsOrderedRing se construye Real: 1 (ArchimedeanClass.stdPart)"
+    ],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 144,
+    "puentes_ejemplos": [
+     "Rat.intCast_lt_cast",
+     "exists_rat_pow_btwn",
+     "gauge_smul_of_nonneg"
+    ]
+   }
+  },
+  {
    "de": "real-analysis",
    "a": "complex-analysis",
    "tipo": "DEPENDENCY",
@@ -652,6 +734,125 @@
      "IsOpen.polishSpace",
      "IsOpen.isClopenable",
      "standardBorel_of_polish"
+    ]
+   }
+  },
+  {
+   "de": "sets",
+   "a": "monoids",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N3",
+   "nivel_sin_portadores": "puente",
+   "direccion": "sin dirección",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Set",
+    "Set.image",
+    "Set.preimage"
+   ],
+   "nombres_a": [
+    "Monoid",
+    "CommMonoid",
+    "MonCat"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [
+     "de Monoid se construye Set: 7 (ConjClasses.carrier, MulAction.fixedBy)",
+     "de Set se construye Monoid: 1 (instMonoidUniformOnFun)",
+     "de Set se construye CommMonoid: 2 (instCommMonoidUniformOnFun, Submonoid.closureCommMonoidOfComm)"
+    ],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 685,
+    "puentes_ejemplos": [
+     "tprod_image",
+     "Set.empty_pow",
+     "Finset.prod_preimage"
+    ]
+   }
+  },
+  {
+   "de": "sets",
+   "a": "partial-orders",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N3",
+   "nivel_sin_portadores": "puente",
+   "direccion": "sin dirección",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Set",
+    "Set.image",
+    "Set.preimage"
+   ],
+   "nombres_a": [
+    "PartialOrder",
+    "LinearOrder",
+    "PartOrd"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [
+     "de PartialOrder se construye Set: 18 (HahnSeries.support, affineSegment)",
+     "de Set se construye PartialOrder: 4 (SimpleGraph.instPartialOrderComponentCompl, Topology.RelCWComplex.Subcomplex.instPartialOrder)",
+     "de LinearOrder se construye Set: 23 (Profinite.NobelingProof.GoodProducts.smaller, Profinite.NobelingProof.C0)"
+    ],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 4885,
+    "puentes_ejemplos": [
+     "range_cfcₙ_nnreal",
+     "StrictConcaveOn.comp",
+     "Set.image_mul_left_Iio"
+    ]
+   }
+  },
+  {
+   "de": "sets",
+   "a": "finite-sets",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N3",
+   "nivel_sin_portadores": "puente",
+   "direccion": "sin dirección",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Set",
+    "Set.image",
+    "Set.preimage"
+   ],
+   "nombres_a": [
+    "Finset",
+    "Fintype",
+    "Finset.card",
+    "FintypeCat"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [
+     "de Finset se construye Set: 5 (hallMatchingsOn, MeasureTheory.cylinder)",
+     "de Set se construye Finset: 16 (MeasureTheory.closedCompactCylinders.finset, Finset.VAddAntidiagonal)",
+     "de Fintype se construye Set: 2 (stdSimplex, parallelepiped)",
+     "de Set se construye Fintype: 44 (Set.fintypeBiUnion', minpoly.Fintype.subtypeProd)"
+    ],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 3001,
+    "puentes_ejemplos": [
+     "sphere_pi",
+     "parallelepiped.eq_1",
+     "Finsupp.comapDomain_add"
     ]
    }
   },
@@ -1857,6 +2058,389 @@
      "TopCat.Sheaf.exact_iff_stalkFunctor_map_exact",
      "TopCat.Sheaf.isZero_iff_stalkFunctor_obj_isZero",
      "CategoryTheory.Abelian.has_injective_coseparator"
+    ]
+   }
+  },
+  {
+   "de": "ring-theory",
+   "a": "ordered-rings",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N3",
+   "nivel_sin_portadores": "N3",
+   "direccion": "sin dirección",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Ring",
+    "Ideal",
+    "RingHom",
+    "RingCat"
+   ],
+   "nombres_a": [
+    "IsStrictOrderedRing",
+    "IsOrderedRing"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [
+     "de IsStrictOrderedRing se construye Ring: 2 (CauSeq.ring, CauSeq.Completion.Cauchy.ring)",
+     "de IsStrictOrderedRing se construye RingHom: 2 (CauSeq.Completion.ofRatRingHom, HahnSeries.ofPowerSeries)"
+    ],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 728,
+    "puentes_ejemplos": [
+     "algebraMap_mono",
+     "CauSeq.const_one",
+     "algebraMap_nonneg"
+    ]
+   }
+  },
+  {
+   "de": "partial-orders",
+   "a": "ordered-rings",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N3",
+   "nivel_sin_portadores": "N3",
+   "direccion": "confirma",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "PartialOrder",
+    "LinearOrder",
+    "PartOrd"
+   ],
+   "nombres_a": [
+    "IsStrictOrderedRing",
+    "IsOrderedRing"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [
+     "de IsOrderedRing se construye PartialOrder: 1 (ProperCone.instPartialOrder)",
+     "de IsOrderedRing se construye LinearOrder: 2 (ArchimedeanClass.FiniteElement.instLinearOrder, ArchimedeanClass.FiniteResidueField.instLinearOrder)"
+    ],
+    "usa": [
+     "la definición de IsStrictOrderedRing usa PartialOrder",
+     "la definición de IsOrderedRing usa PartialOrder"
+    ],
+    "usa_al_reves": [],
+    "puentes": 3243,
+    "puentes_ejemplos": [
+     "half_lt_self",
+     "units_inv_smul",
+     "RingCone.mem_nonneg"
+    ]
+   }
+  },
+  {
+   "de": "real-analysis",
+   "a": "exponential-logarithm",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N2",
+   "nivel_sin_portadores": "N0",
+   "direccion": "confirma",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Real",
+    "Irrational",
+    "Rat"
+   ],
+   "nombres_a": [
+    "Real.exp",
+    "Real.log",
+    "Real.rpow"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [],
+    "usa": [
+     "la definición de Real.exp usa Real",
+     "la definición de Real.log usa Real",
+     "la definición de Real.rpow usa Real"
+    ],
+    "usa_al_reves": [],
+    "puentes": 1179,
+    "puentes_ejemplos": [
+     "Real.rpow_eq_pow",
+     "HasStrictFDerivAt.log",
+     "Behrend.roth_lower_bound"
+    ]
+   }
+  },
+  {
+   "de": "real-analysis",
+   "a": "trigonometric-functions",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N2",
+   "nivel_sin_portadores": "puente",
+   "direccion": "confirma",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Real",
+    "Irrational",
+    "Rat"
+   ],
+   "nombres_a": [
+    "Real.sin",
+    "Real.cos",
+    "Real.tan"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [],
+    "usa": [
+     "la definición de Real.sin usa Real",
+     "la definición de Real.cos usa Real",
+     "la definición de Real.tan usa Real"
+    ],
+    "usa_al_reves": [],
+    "puentes": 771,
+    "puentes_ejemplos": [
+     "niven_sin",
+     "Real.range_sin",
+     "Real.tan_pi_sub"
+    ]
+   }
+  },
+  {
+   "de": "finite-sets",
+   "a": "finite-sums",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N2",
+   "nivel_sin_portadores": "puente",
+   "direccion": "confirma",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Finset",
+    "Fintype",
+    "Finset.card",
+    "FintypeCat"
+   ],
+   "nombres_a": [
+    "Finset.sum",
+    "Finset.prod"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [],
+    "usa": [
+     "la definición de Finset.sum usa Finset",
+     "la definición de Finset.prod usa Finset"
+    ],
+    "usa_al_reves": [],
+    "puentes": 4026,
+    "puentes_ejemplos": [
+     "Finset.card_pi",
+     "Fintype.card_pi",
+     "Fintype.sum_empty"
+    ]
+   }
+  },
+  {
+   "de": "monoids",
+   "a": "finite-sums",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N2",
+   "nivel_sin_portadores": "N2",
+   "direccion": "confirma",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Monoid",
+    "CommMonoid",
+    "MonCat"
+   ],
+   "nombres_a": [
+    "Finset.sum",
+    "Finset.prod"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [],
+    "usa": [
+     "la definición de Finset.prod usa CommMonoid"
+    ],
+    "usa_al_reves": [],
+    "puentes": 690,
+    "puentes_ejemplos": [
+     "Action.sum_hom",
+     "Finset.smul_prod",
+     "AddChar.sum_apply"
+    ]
+   }
+  },
+  {
+   "de": "partial-orders",
+   "a": "intervals",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "puente",
+   "nivel_sin_portadores": "puente",
+   "direccion": "sin dirección",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "PartialOrder",
+    "LinearOrder",
+    "PartOrd"
+   ],
+   "nombres_a": [
+    "Set.Icc",
+    "Set.Ioo",
+    "Set.Ico",
+    "Set.Ioc"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 1590,
+    "puentes_ejemplos": [
+     "Set.neg_Ioo",
+     "Ioc_mem_nhdsLE",
+     "Set.Icc_union_Ici'"
+    ]
+   }
+  },
+  {
+   "de": "linear-algebra",
+   "a": "convexity",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "puente",
+   "nivel_sin_portadores": "puente",
+   "direccion": "sin dirección",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Module",
+    "LinearMap",
+    "Matrix",
+    "ModuleCat",
+    "FGModuleCat"
+   ],
+   "nombres_a": [
+    "Convex",
+    "ConvexOn",
+    "ConcaveOn"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 449,
+    "puentes_ejemplos": [
+     "ConvexOn.smul''",
+     "ConvexCone.convex",
+     "LinearMap.convexOn"
+    ]
+   }
+  },
+  {
+   "de": "ordered-rings",
+   "a": "convexity",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "puente",
+   "nivel_sin_portadores": "puente",
+   "direccion": "sin dirección",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "IsStrictOrderedRing",
+    "IsOrderedRing"
+   ],
+   "nombres_a": [
+    "Convex",
+    "ConvexOn",
+    "ConcaveOn"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [],
+    "usa": [],
+    "usa_al_reves": [],
+    "puentes": 158,
+    "puentes_ejemplos": [
+     "ConvexOn.smul''",
+     "ProperCone.convex",
+     "Convex.mem_of_wbtw"
+    ]
+   }
+  },
+  {
+   "de": "cat-basics",
+   "a": "monoidal-categories",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N3",
+   "nivel_sin_portadores": "N3",
+   "direccion": "confirma",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "CategoryTheory.Category",
+    "CategoryTheory.CategoryStruct",
+    "CategoryTheory.Cat"
+   ],
+   "nombres_a": [
+    "CategoryTheory.MonoidalCategory",
+    "CategoryTheory.BraidedCategory",
+    "CategoryTheory.MonObj"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [
+     "de CategoryTheory.MonoidalCategory se construye CategoryTheory.Category: 16 (CategoryTheory.CommComon.instCategory, Bimod.instCategory)",
+     "de CategoryTheory.Category se construye CategoryTheory.MonoidalCategory: 30 (CategoryTheory.Monoidal.Transported.instMonoidalCategory, CategoryTheory.Grp.instMonoidalCategory)",
+     "de CategoryTheory.BraidedCategory se construye CategoryTheory.Category: 6 (CategoryTheory.CommComon.instCategory, CategoryTheory.CommMon.instCategory)",
+     "de CategoryTheory.Category se construye CategoryTheory.BraidedCategory: 21 (CategoryTheory.Sheaf.braidedCategory, CategoryTheory.instBraidedCategoryOpposite)",
+     "de CategoryTheory.MonObj se construye CategoryTheory.Category: 1 (CategoryTheory.Mod_.instCategory)",
+     "de CategoryTheory.Category se construye CategoryTheory.MonObj: 23 (CategoryTheory.Functor.FullyFaithful.monObj, CategoryTheory.Grp.instMonObj)"
+    ],
+    "usa": [
+     "la definición de CategoryTheory.MonoidalCategory usa CategoryTheory.Category",
+     "la definición de CategoryTheory.BraidedCategory usa CategoryTheory.Category",
+     "la definición de CategoryTheory.MonObj usa CategoryTheory.Category"
+    ],
+    "usa_al_reves": [],
+    "puentes": 3992,
+    "puentes_ejemplos": [
+     "CategoryTheory.Grp.Hom.hom_div",
+     "CategoryTheory.Mod_.comap_obj_mod",
+     "CategoryTheory.ModObj.one_smul_assoc"
     ]
    }
   },
@@ -3387,6 +3971,43 @@
      "HasSum.exp",
      "Filter.Tendsto.exp",
      "Filter.Tendsto.logb"
+    ]
+   }
+  },
+  {
+   "de": "finite-sums",
+   "a": "sequences-series",
+   "tipo": "DEPENDENCY",
+   "grupo": "dependencia a mano",
+   "nivel": "N2",
+   "nivel_sin_portadores": "N2",
+   "direccion": "confirma",
+   "teorema_lean": null,
+   "construccion_declarada": null,
+   "imports": null,
+   "nombres_de": [
+    "Finset.sum",
+    "Finset.prod"
+   ],
+   "nombres_a": [
+    "Filter.Tendsto",
+    "Filter.atTop",
+    "CauchySeq",
+    "HasSum"
+   ],
+   "evidencia": {
+    "extiende": [],
+    "extiende_al_reves": [],
+    "construccion": [],
+    "usa": [
+     "la definición de HasSum usa Finset.sum"
+    ],
+    "usa_al_reves": [],
+    "puentes": 327,
+    "puentes_ejemplos": [
+     "hasSum_iff_hasSum",
+     "ENNReal.tendsto_nat_tsum",
+     "EulerProduct.eulerProduct"
     ]
    }
   },
@@ -6117,21 +6738,6 @@
    ]
   },
   {
-   "de": "linear-algebra",
-   "a": "duality-theory",
-   "nivel": "N3",
-   "por": [
-    "la definición de Module.Dual usa Module",
-    "la definición de Module.Dual usa LinearMap"
-   ],
-   "puentes": 1175,
-   "ejemplos": [
-    "FDRep.char_dual",
-    "toMatrix_dualTensorHom",
-    "Module.instNontrivialDual"
-   ]
-  },
-  {
    "de": "finite-fields",
    "a": "galois-theory",
    "nivel": "N3",
@@ -6279,21 +6885,6 @@
    ]
   },
   {
-   "de": "ring-theory",
-   "a": "operator-theory",
-   "nivel": "N3",
-   "por": [
-    "CStarAlgebra extiende Ring",
-    "la definición de ContinuousLinearMap usa RingHom"
-   ],
-   "puentes": 595,
-   "ejemplos": [
-    "TopModuleCat.hom_cokerπ",
-    "ContinuousLinearMap.comp_neg",
-    "ContinuousLinearMap.instT2Space"
-   ]
-  },
-  {
    "de": "abelian-groups",
    "a": "operator-theory",
    "nivel": "N3",
@@ -6305,20 +6896,6 @@
     "hasFDerivAt_iff_hasDerivAt",
     "ContinuousLinearMap.comp_neg",
     "LinearMap.det_toContinuousLinearMap"
-   ]
-  },
-  {
-   "de": "ring-theory",
-   "a": "functional-analysis",
-   "nivel": "N3",
-   "por": [
-    "la definición de ContinuousLinearMap usa RingHom"
-   ],
-   "puentes": 585,
-   "ejemplos": [
-    "TopModuleCat.hom_cokerπ",
-    "ContinuousLinearMap.comp_neg",
-    "ContinuousLinearMap.instT2Space"
    ]
   },
   {
@@ -6682,20 +7259,6 @@
    ]
   },
   {
-   "de": "ring-theory",
-   "a": "hilbert-spaces",
-   "nivel": "N3",
-   "por": [
-    "la definición de InnerProductSpace usa RingHom"
-   ],
-   "puentes": 158,
-   "ejemplos": [
-    "IsAdic.isPrecomplete_iff",
-    "IsAdic.isAdicComplete_iff",
-    "Isometry.extensionHom_coe"
-   ]
-  },
-  {
    "de": "algebraic-topology",
    "a": "compactness",
    "nivel": "N3",
@@ -6795,20 +7358,6 @@
    ]
   },
   {
-   "de": "group-theory",
-   "a": "modular-forms",
-   "nivel": "N3",
-   "por": [
-    "la definición de ModularForm usa Subgroup"
-   ],
-   "puentes": 60,
-   "ejemplos": [
-    "ModularForm.coe_mul",
-    "qExpansion_eq_zero_iff",
-    "ModularForm.mul.congr_simp"
-   ]
-  },
-  {
    "de": "subgroups-cosets",
    "a": "modular-forms",
    "nivel": "N3",
@@ -6834,20 +7383,6 @@
     "Ideal.IsHomogeneous.sInf",
     "HomogeneousIdeal.toIdeal_add",
     "HomogeneousIdeal.toIdeal_mul"
-   ]
-  },
-  {
-   "de": "group-theory",
-   "a": "slash-invariant-forms",
-   "nivel": "N3",
-   "por": [
-    "la definición de SlashInvariantForm usa Subgroup"
-   ],
-   "puentes": 55,
-   "ejemplos": [
-    "CuspForm.mk.sizeOf_spec",
-    "SlashInvariantForm.slash_action_eq'",
-    "SlashInvariantForm.coe_prodEqualWeights"
    ]
   },
   {
@@ -6907,6 +7442,20 @@
    ]
   },
   {
+   "de": "monoids",
+   "a": "divisibility-gcd",
+   "nivel": "N3",
+   "por": [
+    "la definición de Associates usa Monoid"
+   ],
+   "puentes": 38,
+   "ejemplos": [
+    "Associates.mk_zero",
+    "Associates.prod_le_prod",
+    "Associates.dvd_of_mk_le_mk"
+   ]
+  },
+  {
    "de": "random-variables",
    "a": "ergodic-theory",
    "nivel": "N3",
@@ -6918,20 +7467,6 @@
     "Ergodic.zero_measure",
     "Measurable.measurePreserving",
     "MeasureTheory.ergodicSMul_iterateMulAct"
-   ]
-  },
-  {
-   "de": "group-theory",
-   "a": "lie-groups",
-   "nivel": "N3",
-   "por": [
-    "la definición de LieGroup usa Group"
-   ],
-   "puentes": 36,
-   "ejemplos": [
-    "ContMDiffAt.inv",
-    "Prod.instLieGroup",
-    "smoothSheafGroup.eq_1"
    ]
   },
   {
@@ -7261,6 +7796,20 @@
    "ejemplos": []
   },
   {
+   "de": "sets",
+   "a": "point-set-topology",
+   "nivel": "N2",
+   "por": [
+    "la definición de Continuous usa Set.preimage"
+   ],
+   "puentes": 2018,
+   "ejemplos": [
+    "map_nhdsWithin",
+    "OnePoint.isOpen_def",
+    "IsLocallyClosed.image"
+   ]
+  },
+  {
    "de": "point-set-topology",
    "a": "sequences-series",
    "nivel": "N2",
@@ -7385,21 +7934,6 @@
     "contMDiff_congr",
     "contMDiff_prod_assoc",
     "MDifferentiable.mpullback_vectorField"
-   ]
-  },
-  {
-   "de": "ring-theory",
-   "a": "spectral-theory",
-   "nivel": "N2",
-   "por": [
-    "la definición de spectrum usa Ring",
-    "la definición de ContinuousFunctionalCalculus usa Ring"
-   ],
-   "puentes": 575,
-   "ejemplos": [
-    "cfc_apply_one",
-    "IsUnit.cfcRpow",
-    "isUnit_cfc_iff"
    ]
   },
   {
@@ -7693,6 +8227,20 @@
     "MeasureTheory.Martingale.smul",
     "MeasureTheory.predictablePart_add_ae_eq",
     "MeasureTheory.Martingale.stoppedValue_ae_eq_restrict_eq"
+   ]
+  },
+  {
+   "de": "intervals",
+   "a": "riemann-integration",
+   "nivel": "N2",
+   "por": [
+    "la definición de intervalIntegral usa Set.Ioc"
+   ],
+   "puentes": 105,
+   "ejemplos": [
+    "integral_le_sum_Ico_of_le",
+    "sum_Ico_le_integral_of_le",
+    "MonotoneOn.intervalIntegral_slope_le"
    ]
   },
   {
@@ -8225,6 +8773,21 @@
    ]
   },
   {
+   "de": "finite-sets",
+   "a": "extremal-graphs",
+   "nivel": "N2",
+   "por": [
+    "la definición de SimpleGraph.IsExtremal usa Finset.card",
+    "la definición de SimpleGraph.extremalNumber usa Finset.card"
+   ],
+   "puentes": 16,
+   "ejemplos": [
+    "SimpleGraph.IsExtremal.eq_1",
+    "SimpleGraph.extremalNumber.eq_1",
+    "SimpleGraph.isExtremal_free_iff"
+   ]
+  },
+  {
    "de": "random-variables",
    "a": "stochastic-processes",
    "nivel": "N2",
@@ -8320,6 +8883,20 @@
     "IsConformalMap.ne_zero",
     "LinearIsometry.isConformalMap",
     "conformalAt_iff_isConformalMap_fderiv"
+   ]
+  },
+  {
+   "de": "sets",
+   "a": "covering-spaces",
+   "nivel": "N2",
+   "por": [
+    "la definición de IsCoveringMap usa Set.preimage"
+   ],
+   "puentes": 11,
+   "ejemplos": [
+    "IsCoveringMap.eq_1",
+    "IsCoveringMapOn.isCoveringMap_restrictPreimage",
+    "IsCoveringMapOn.of_isCoveringMap_restrictPreimage"
    ]
   },
   {

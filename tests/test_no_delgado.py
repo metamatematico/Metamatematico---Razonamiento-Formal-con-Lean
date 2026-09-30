@@ -639,8 +639,9 @@ class TestMigracionACocono:
         # `projective-varieties`, que iba contra la convencion
         # general->especifico del grafo.
         # 24 -> 30 por las dos flechas corregidas el 28-09-2026 (ver
-        # test_interpretacion::test_casi_todas_son_coproducto).
-        assert len(descs) == 30
+        # test_interpretacion::test_casi_todas_son_coproducto). 30 -> 32 con
+        # la tanda 2 (29-09-2026).
+        assert len(descs) == 32
 
         hac = {frozenset(p.component_ids) for p, a in descs
                if a == "homological-algebra-cat"}

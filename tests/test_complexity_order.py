@@ -565,12 +565,17 @@ class TestOrdenIrreducible:
         (`arithmetic-geometry -> sheafed-space-complexes`), y corregida caen
         el vertice y `arithmetic-geometry`, que ahora admite una
         descomposicion de objetos de base.
+
+        Y `convexity` entra el 29-09-2026 con la tanda 2: es colimite de
+        {linear-algebra, ordered-rings}, y ordered-rings ya es colimite de
+        {partial-orders, ring-theory}. Orden 2, y con sentido: la convexidad
+        pide a la vez un modulo y un semianillo ordenado de escalares.
         """
         from nucleo.graph.complexity import objetos_emergentes
         g, _pm, cb, cn = sistema
         assert max(cn.values()) == 3
         assert set(objetos_emergentes(g, cb)) == {
-            "affine-varieties", "graded-objects",
+            "affine-varieties", "graded-objects", "convexity",
         }
         from nucleo.graph.complexity import orden_irreducible
         assert max(orden_irreducible(g, cb).values()) == 2

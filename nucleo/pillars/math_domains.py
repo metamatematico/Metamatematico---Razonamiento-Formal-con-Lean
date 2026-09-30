@@ -57,7 +57,8 @@ ALGEBRA_SKILLS = [
         id="group-theory", name="Group Theory",
         description="Groups, subgroups, homomorphisms, Sylow theorems, classification",
         pillar=PillarType.SET, level=1,
-        dependencies=["zfc-axioms"],
+        # `monoids` debajo (tanda 2, 29-09-2026): `Group` extiende `Monoid`.
+        dependencies=["zfc-axioms", "monoids"],
         category="algebra",
     ),
     DomainSkillDef(
@@ -158,7 +159,8 @@ ANALYSIS_SKILLS = [
         id="real-analysis", name="Real Analysis",
         description="Limits, continuity, differentiation, integration, measure theory",
         pillar=PillarType.SET, level=1,
-        dependencies=["zfc-axioms"],
+        # `ordered-rings` debajo (tanda 2): R es el cuerpo ordenado completo.
+        dependencies=["zfc-axioms", "ordered-rings"],
         category="analysis",
     ),
     DomainSkillDef(
@@ -461,7 +463,9 @@ OPTIMIZATION_SKILLS = [
         id="convex-optimization", name="Convex Optimization",
         description="Convex sets/functions, duality, KKT conditions, interior point methods",
         pillar=PillarType.SET, level=1,
-        dependencies=["real-analysis"],
+        # `convexity` debajo (tanda 2): la optimizacion convexa se construye
+        # sobre los conjuntos y funciones convexas, que ahora son un concepto.
+        dependencies=["real-analysis", "convexity"],
         category="optimization",
     ),
     DomainSkillDef(
@@ -929,9 +933,11 @@ SUBBRANCH_SKILLS = [
          "hipotesis de riemann", "l-function"]),
 
     # ---- Analisis real ----------------------------------------------------
+    # `finite-sums` debajo (tanda 2): una serie es el limite de sus sumas
+    # parciales; `HasSum` usa `Finset.sum`.
     _sb("sequences-series", "Sequences and Series",
         "Convergence, Cauchy sequences, series tests, power series",
-        ["real-analysis"], "analysis",
+        ["real-analysis", "finite-sums"], "analysis",
         ["sucesion", "sucesiones", "serie", "series", "convergencia",
          "convergente", "divergente", "cauchy", "serie de potencias",
          "sequence", "sequences", "convergence"]),
@@ -1608,6 +1614,117 @@ SUBBRANCH_SKILLS = [
 ]
 
 
+#: TANDA 2 DE CURACION (29-09-2026): la primera que se elige con el mapa de
+#: huecos (`scripts/huecos_de_curacion.py`) y no a ojo. Diez conceptos de las
+#: ramas de Mathlib con mas teoremas y ningun concepto curado que las ancle:
+#: `Algebra.Order`, `Analysis.SpecialFunctions`, `Data.Set`, `Data.Finset`,
+#: `Order.Interval`, `Analysis.Convex`, `CategoryTheory.Monoidal`, y los
+#: monoides dentro de `Algebra.Group`.
+#:
+#: Lo que Lean decidio: que los 38 nombres existen, que son y con que
+#: conceptos curados se relacionan por definicion (`scripts/proponer_tanda.py`
+#: -> `data/tanda_propuesta.json`). Lo que decidio una persona: la marca, las
+#: palabras y los padres. Y la entrada la decide la puerta
+#: (`scripts/puerta_de_tanda.py`): en ProofNet la precision no baja, y en su
+#: zona la cobertura sube sin que baje la precision.
+#:
+#: Las palabras van en FRASE donde una suelta competiria con un concepto
+#: curado: «cardinal» es de `cardinals`, «tangente» de las variedades, «imagen»
+#: de los homomorfismos. Y «positivo» no entra: robaria las consultas de
+#: «entero positivo» a la teoria de numeros.
+#:
+#: Se cargan AL FINAL para no mover el orden de los que ya estaban, que decide
+#: los empates del emparejador.
+TANDA_2_SKILLS = [
+    # LA PUERTA LA TUMBO LA PRIMERA VERSION DE ESTA TANDA, y por dos causas
+    # generales que valen para toda tanda futura:
+    #   · PALABRAS SUELTAS GENERICAS. La consulta llega en ingles y «subset»,
+    #     «interval» o «inequality» salen en todas partes: `sets` ganaba 30
+    #     plazas de ProofNet por «subset» con 7 aciertos y 113 sobrantes, y
+    #     bajaba la precision global de 23,9 % a 21,9 %. Solo frases o
+    #     terminos propios del concepto, como `_GENERICAS` en core.py.
+    #   · MAS DE TRES NOMBRES. El runtime ofrece `piezas[:3]` de cada nodo;
+    #     un cuarto nombre no llega nunca al prompt y el banco lo cuenta igual.
+    _sb("sets", "Sets and Subsets",
+        "Sets as predicates on a type: subsets, union, intersection, image, preimage",
+        ["zfc-axioms"], "set-theory",
+        ["subconjunto", "subconjuntos", "union de conjuntos",
+         "interseccion de conjuntos", "complemento de un conjunto",
+         "imagen de un conjunto", "imagen inversa", "preimagen",
+         "union of sets", "intersection of sets", "image of a set",
+         "inverse image"], level=1),
+    _sb("monoids", "Monoids",
+        "Monoids and submonoids: an associative operation with identity; units",
+        ["sets"], "algebra",
+        ["monoide", "monoides", "submonoide", "submonoides", "semigrupo",
+         "semigrupos", "elemento invertible", "monoid", "monoids",
+         "submonoid", "semigroup"], level=1),
+    _sb("partial-orders", "Partial Orders and Lattices",
+        "Partial and linear orders, monotone maps, lattices, suprema and infima",
+        ["sets"], "set-theory",
+        ["orden parcial", "ordenes parciales", "conjunto parcialmente ordenado",
+         "orden total", "orden lineal", "reticulo", "reticulos",
+         "funcion monotona", "funciones monotonas", "partial order",
+         "linear order", "lattice", "monotone function"], level=1),
+    _sb("ordered-rings", "Ordered Rings and Fields",
+        "Ordered semirings, rings and fields; absolute value; algebraic inequalities",
+        ["ring-theory", "partial-orders"], "algebra",
+        # sin «desigualdad» ni «valor absoluto»: ganaban 66 plazas de Herald
+        # por «inequality» con CERO aciertos. Una desigualdad concreta no se
+        # formaliza con `IsStrictOrderedRing`, sino con sus lemas.
+        ["cuerpo ordenado", "cuerpos ordenados", "anillo ordenado",
+         "anillos ordenados", "ordered field", "ordered fields",
+         "ordered ring", "ordered semiring"], level=2),
+    # PARTIDA EN DOS por la regla de los tres nombres: con cinco, `Real.cos`
+    # y `Real.rpow` no llegaban nunca al prompt.
+    _sb("exponential-logarithm", "Exponential and Logarithm",
+        "The real exponential and logarithm, and real powers x^y",
+        ["real-analysis"], "analysis",
+        ["funcion exponencial", "exponencial", "logaritmo", "logaritmos",
+         "logaritmo natural", "potencia real", "exponential function",
+         "logarithm", "natural logarithm", "real power"], level=2),
+    _sb("trigonometric-functions", "Trigonometric Functions",
+        "Sine, cosine and tangent as real functions",
+        ["real-analysis"], "analysis",
+        ["seno", "coseno", "funcion tangente", "funciones trigonometricas",
+         "trigonometrica", "trigonometricas", "sine", "cosine",
+         "trigonometric", "trigonometric function"], level=2),
+    _sb("finite-sets", "Finite Sets",
+        "Finite sets and finite types; the number of elements of a finite set",
+        ["sets"], "combinatorics",
+        ["conjunto finito", "conjuntos finitos", "numero de elementos",
+         "cuantos elementos", "tipo finito", "finite set", "finite sets",
+         "number of elements", "finite type"], level=1),
+    _sb("finite-sums", "Finite Sums and Products",
+        "Sums and products over finite sets: the big operators",
+        ["finite-sets", "monoids"], "algebra",
+        ["sumatoria", "sumatorio", "suma finita", "sumas finitas",
+         "productorio", "producto finito", "suma de los primeros",
+         "summation", "finite sum", "finite product", "sum of the first"],
+        level=2),
+    _sb("intervals", "Intervals",
+        "Closed, open and half-open intervals in an ordered type",
+        ["partial-orders"], "set-theory",
+        ["intervalo cerrado", "intervalo abierto", "intervalo semiabierto",
+         "intervalos cerrados", "intervalos abiertos", "closed interval",
+         "open interval", "half-open interval"], level=2),
+    _sb("convexity", "Convexity",
+        "Convex sets and convex and concave functions; Jensen's inequality",
+        ["linear-algebra", "ordered-rings"], "analysis",
+        ["conjunto convexo", "conjuntos convexos", "funcion convexa",
+         "funciones convexas", "funcion concava", "jensen",
+         "desigualdad de jensen", "envolvente convexa", "convex set",
+         "convex function", "concave function", "convex hull"], level=2),
+    _sb("monoidal-categories", "Monoidal Categories",
+        "Monoidal and braided categories; monoid objects",
+        ["cat-basics"], "category-theory",
+        ["categoria monoidal", "categorias monoidales", "trenzada",
+         "categoria trenzada", "objeto monoide", "monoidal category",
+         "braided category", "monoid object"],
+        pillar=PillarType.CAT, level=2),
+]
+
+
 ALL_DOMAIN_SKILLS: list[DomainSkillDef] = (
     ALGEBRA_SKILLS
     + SUBBRANCH_SKILLS
@@ -1624,6 +1741,7 @@ ALL_DOMAIN_SKILLS: list[DomainSkillDef] = (
     + OPTIMIZATION_SKILLS
     + LEAN_TACTICS_SKILLS
     + PROOF_STRATEGY_SKILLS
+    + TANDA_2_SKILLS
 )
 
 #: LA taxonomia de categorias matematicas del sistema, DERIVADA de las

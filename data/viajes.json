@@ -1,86 +1,97 @@
 {
   "grafo": {
-    "nodos": 351,
-    "morfismos": 1580,
-    "hash": "3996bde8593857b3"
+    "nodos": 362,
+    "morfismos": 1652,
+    "hash": "b4bcecf70a9722ea"
   },
-  "pares": 1439,
-  "con_viaje": 108,
-  "tasa": 0.0751,
-  "nulo_base_directa": 0.068,
-  "ventaja_sobre_el_nulo": 1.1,
+  "pares": 1651,
+  "con_viaje": 166,
+  "tasa": 0.1005,
+  "nulo_base_directa": 0.0695,
+  "nulo_tasas": [
+    0.0625,
+    0.0656,
+    0.0679,
+    0.0751,
+    0.0764
+  ],
+  "ventaja_sobre_el_nulo": 1.45,
   "por_area": {
     "Logic": {
       "con_viaje": 8,
       "pares": 33
     },
+    "OrderTheory": {
+      "con_viaje": 31,
+      "pares": 76
+    },
     "Topology": {
-      "con_viaje": 13,
-      "pares": 191
+      "con_viaje": 3,
+      "pares": 200
     },
     "MeasureTheory": {
       "con_viaje": 9,
-      "pares": 72
+      "pares": 78
     },
     "Algebra": {
-      "con_viaje": 13,
-      "pares": 163
-    },
-    "AlgebraicTopology": {
-      "con_viaje": 7,
-      "pares": 46
+      "con_viaje": 12,
+      "pares": 168
     },
     "Geometry": {
       "con_viaje": 1,
-      "pares": 73
+      "pares": 74
     },
-    "OrderTheory": {
-      "con_viaje": 2,
-      "pares": 57
+    "AlgebraicTopology": {
+      "con_viaje": 7,
+      "pares": 47
     },
     "ModelTheory": {
       "con_viaje": 1,
       "pares": 13
     },
-    "RingTheory": {
-      "con_viaje": 10,
-      "pares": 104
-    },
     "Analysis": {
       "con_viaje": 14,
-      "pares": 121
-    },
-    "GroupTheory": {
-      "con_viaje": 5,
-      "pares": 55
-    },
-    "CategoryTheory": {
-      "con_viaje": 2,
-      "pares": 146
+      "pares": 124
     },
     "LinearAlgebra": {
       "con_viaje": 7,
-      "pares": 123
+      "pares": 129
     },
-    "RepresentationTheory": {
-      "con_viaje": 2,
-      "pares": 55
+    "RingTheory": {
+      "con_viaje": 10,
+      "pares": 108
+    },
+    "SetTheory": {
+      "con_viaje": 41,
+      "pares": 81
+    },
+    "Combinatorics": {
+      "con_viaje": 0,
+      "pares": 105
+    },
+    "GroupTheory": {
+      "con_viaje": 5,
+      "pares": 58
+    },
+    "CategoryTheory": {
+      "con_viaje": 1,
+      "pares": 152
     },
     "FieldTheory": {
       "con_viaje": 4,
-      "pares": 55
+      "pares": 58
+    },
+    "RepresentationTheory": {
+      "con_viaje": 2,
+      "pares": 58
     },
     "AlgebraicGeometry": {
       "con_viaje": 6,
       "pares": 51
     },
-    "Combinatorics": {
-      "con_viaje": 0,
-      "pares": 44
-    },
     "Probability": {
       "con_viaje": 1,
-      "pares": 22
+      "pares": 23
     },
     "Dynamics": {
       "con_viaje": 3,
@@ -88,6 +99,13 @@
     }
   },
   "viajes": [
+    {
+      "origen": "abelian-groups",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
     {
       "origen": "bases-and-dimension",
       "area_origen": "Algebra",
@@ -103,11 +121,32 @@
       "candidatos": 2
     },
     {
+      "origen": "character-modules",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "character-theory",
       "area_origen": "Algebra",
       "destino": "RepresentationTheory",
       "soporte": "area-representationtheory",
       "candidatos": 2
+    },
+    {
+      "origen": "character-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "commutative-algebra",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
     },
     {
       "origen": "derivations",
@@ -117,11 +156,18 @@
       "candidatos": 2
     },
     {
+      "origen": "derivations",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "derived-category",
       "area_origen": "Algebra",
       "destino": "Topology",
       "soporte": "algebraic-topology",
-      "candidatos": 21
+      "candidatos": 23
     },
     {
       "origen": "different-ideal",
@@ -131,11 +177,39 @@
       "candidatos": 2
     },
     {
+      "origen": "different-ideal",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "exact-sequences",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "field-extensions",
       "area_origen": "Algebra",
       "destino": "FieldTheory",
       "soporte": "area-fieldtheory",
       "candidatos": 2
+    },
+    {
+      "origen": "field-extensions",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "field-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
     },
     {
       "origen": "finite-fields",
@@ -145,11 +219,32 @@
       "candidatos": 2
     },
     {
+      "origen": "finite-fields",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "finite-sums",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "free-groups",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
       "candidatos": 2
+    },
+    {
+      "origen": "free-groups",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
     },
     {
       "origen": "galois-theory",
@@ -164,6 +259,34 @@
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
       "candidatos": 2
+    },
+    {
+      "origen": "galois-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "group-actions",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "group-homomorphisms",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "group-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
     },
     {
       "origen": "homogeneous-ideals",
@@ -173,6 +296,13 @@
       "candidatos": 2
     },
     {
+      "origen": "homogeneous-ideals",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "homogeneous-localization",
       "area_origen": "Algebra",
       "destino": "RingTheory",
@@ -180,11 +310,18 @@
       "candidatos": 2
     },
     {
+      "origen": "homogeneous-localization",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "homological-algebra",
       "area_origen": "Algebra",
       "destino": "CategoryTheory",
       "soporte": "homological-algebra-cat",
-      "candidatos": 12
+      "candidatos": 14
     },
     {
       "origen": "ideals-quotient-rings",
@@ -194,11 +331,53 @@
       "candidatos": 2
     },
     {
+      "origen": "ideals-quotient-rings",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "lie-algebra-morphisms",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "lie-algebras",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "localization",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
       "candidatos": 2
+    },
+    {
+      "origen": "localization",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "module-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "monoids",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
     },
     {
       "origen": "noetherian-rings",
@@ -208,11 +387,46 @@
       "candidatos": 2
     },
     {
+      "origen": "noetherian-rings",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "ordered-rings",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "partial-orders",
+      "candidatos": 5
+    },
+    {
+      "origen": "polynomial-rings",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "projective-injective-modules",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "quotient-groups",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
       "candidatos": 2
+    },
+    {
+      "origen": "quotient-groups",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
     },
     {
       "origen": "representation-theory",
@@ -222,11 +436,32 @@
       "candidatos": 2
     },
     {
+      "origen": "representation-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "ring-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "solvable-groups",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
       "candidatos": 2
+    },
+    {
+      "origen": "solvable-groups",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
     },
     {
       "origen": "splitting-fields",
@@ -236,11 +471,32 @@
       "candidatos": 2
     },
     {
+      "origen": "splitting-fields",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "subgroups-cosets",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "sylow-theory",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
       "candidatos": 2
+    },
+    {
+      "origen": "sylow-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
     },
     {
       "origen": "tensor-products",
@@ -250,6 +506,13 @@
       "candidatos": 2
     },
     {
+      "origen": "tensor-products",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "unique-factorization",
       "area_origen": "Algebra",
       "destino": "RingTheory",
@@ -257,11 +520,60 @@
       "candidatos": 2
     },
     {
+      "origen": "unique-factorization",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "banach-spaces",
       "area_origen": "Analysis",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "complex-analysis",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "conformal-maps",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "contour-integration",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "convex-optimization",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "convexity",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "differentiation",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
     },
     {
       "origen": "duality-theory",
@@ -271,25 +583,39 @@
       "candidatos": 2
     },
     {
+      "origen": "duality-theory",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "exponential-logarithm",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
       "origen": "functional-analysis",
       "area_origen": "Analysis",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
     },
     {
       "origen": "harmonic-analysis",
       "area_origen": "Analysis",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
     },
     {
       "origen": "hilbert-spaces",
       "area_origen": "Analysis",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
     },
     {
       "origen": "holder-continuity",
@@ -299,10 +625,38 @@
       "candidatos": 3
     },
     {
+      "origen": "holomorphic-functions",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
       "origen": "lebesgue-integration",
       "area_origen": "Analysis",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "lebesgue-integration",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "limits-continuity",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "linear-programming",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
       "candidatos": 2
     },
     {
@@ -313,25 +667,53 @@
       "candidatos": 2
     },
     {
+      "origen": "measure-theory",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
       "origen": "metric-spaces",
       "area_origen": "Analysis",
-      "destino": "Topology",
-      "soporte": "area-topology",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
       "candidatos": 2
     },
     {
       "origen": "operator-theory",
       "area_origen": "Analysis",
-      "destino": "CategoryTheory",
-      "soporte": "functors",
-      "candidatos": 3
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
     },
     {
       "origen": "pde-techniques",
       "area_origen": "Analysis",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "real-analysis",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "residue-theorem",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "riemann-integration",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
     },
     {
       "origen": "sequences-series",
@@ -341,11 +723,32 @@
       "candidatos": 2
     },
     {
+      "origen": "spectral-theory",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "trigonometric-functions",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "upper-half-plane",
+      "area_origen": "Analysis",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
       "origen": "variational-methods",
       "area_origen": "Analysis",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
     },
     {
       "origen": "higher-category-theory",
@@ -359,13 +762,20 @@
       "area_origen": "CategoryTheory",
       "destino": "Algebra",
       "soporte": "homological-algebra",
-      "candidatos": 18
+      "candidatos": 23
     },
     {
       "origen": "algebraic-combinatorics",
       "area_origen": "Combinatorics",
-      "destino": "Algebra",
-      "soporte": "group-theory",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "finite-sets",
+      "area_origen": "Combinatorics",
+      "destino": "SetTheory",
+      "soporte": "sets",
       "candidatos": 3
     },
     {
@@ -376,10 +786,24 @@
       "candidatos": 2
     },
     {
+      "origen": "generating-functions",
+      "area_origen": "Combinatorics",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
       "origen": "probabilistic-method",
       "area_origen": "Combinatorics",
       "destino": "Probability",
       "soporte": "probability-theory",
+      "candidatos": 5
+    },
+    {
+      "origen": "probabilistic-method",
+      "area_origen": "Combinatorics",
+      "destino": "SetTheory",
+      "soporte": "partial-orders",
       "candidatos": 5
     },
     {
@@ -457,7 +881,7 @@
       "area_origen": "Geometry",
       "destino": "Algebra",
       "soporte": "derivations",
-      "candidatos": 8
+      "candidatos": 11
     },
     {
       "origen": "projective-geometry",
@@ -527,14 +951,14 @@
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-theory",
-      "candidatos": 5
+      "candidatos": 8
     },
     {
       "origen": "analytic-number-theory",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 4
+      "candidatos": 10
     },
     {
       "origen": "arithmetic-geometry",
@@ -569,7 +993,7 @@
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 7
+      "candidatos": 10
     },
     {
       "origen": "modular-arithmetic",
@@ -583,21 +1007,21 @@
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 4
+      "candidatos": 10
     },
     {
       "origen": "number-fields",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 7
+      "candidatos": 10
     },
     {
       "origen": "p-adic-valuations",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 7
+      "candidatos": 10
     },
     {
       "origen": "prime-factorization",
@@ -611,7 +1035,7 @@
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 4
+      "candidatos": 10
     },
     {
       "origen": "quadratic-residues",
@@ -625,28 +1049,28 @@
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 4
+      "candidatos": 10
     },
     {
       "origen": "slash-invariant-forms",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 4
+      "candidatos": 10
     },
     {
       "origen": "brownian-motion",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 3
+      "candidatos": 9
     },
     {
       "origen": "conditional-expectation",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "measure-theory",
-      "candidatos": 5
+      "candidatos": 11
     },
     {
       "origen": "conditional-expectation",
@@ -670,13 +1094,6 @@
       "candidatos": 2
     },
     {
-      "origen": "ergodic-theory",
-      "area_origen": "Probability",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
-    },
-    {
       "origen": "flows",
       "area_origen": "Probability",
       "destino": "Dynamics",
@@ -689,13 +1106,6 @@
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
       "candidatos": 2
-    },
-    {
-      "origen": "flows",
-      "area_origen": "Probability",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
     },
     {
       "origen": "limit-theorems",
@@ -709,21 +1119,21 @@
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 3
+      "candidatos": 9
     },
     {
       "origen": "martingale-theory",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 3
+      "candidatos": 9
     },
     {
       "origen": "probability-theory",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 3
+      "candidatos": 9
     },
     {
       "origen": "random-variables",
@@ -747,18 +1157,11 @@
       "candidatos": 2
     },
     {
-      "origen": "rotation-number",
-      "area_origen": "Probability",
-      "destino": "Topology",
-      "soporte": "point-set-topology",
-      "candidatos": 3
-    },
-    {
       "origen": "stochastic-processes",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 3
+      "candidatos": 9
     },
     {
       "origen": "descriptive-set-theory",
@@ -773,6 +1176,20 @@
       "destino": "Topology",
       "soporte": "point-set-topology",
       "candidatos": 3
+    },
+    {
+      "origen": "intervals",
+      "area_origen": "SetTheory",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
+    },
+    {
+      "origen": "partial-orders",
+      "area_origen": "SetTheory",
+      "destino": "OrderTheory",
+      "soporte": "area-ordertheory",
+      "candidatos": 2
     },
     {
       "origen": "algebraic-topology",
@@ -793,7 +1210,7 @@
       "area_origen": "Topology",
       "destino": "Geometry",
       "soporte": "differential-geometry",
-      "candidatos": 7
+      "candidatos": 12
     },
     {
       "origen": "fundamental-group",
@@ -821,7 +1238,7 @@
       "area_origen": "Topology",
       "destino": "Algebra",
       "soporte": "homological-algebra",
-      "candidatos": 19
+      "candidatos": 24
     },
     {
       "origen": "simplex-category",

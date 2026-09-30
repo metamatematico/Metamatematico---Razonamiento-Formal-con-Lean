@@ -121,6 +121,12 @@ CONSERVAR = {
     "Algebra.Category": 4.7, "Order.Filter": 4.5,
     "LinearAlgebra.Dimension": 4.3, "CategoryTheory.Limits": 4.1,
     "Data.Nat": 3.1,
+    # la tanda 2 (29-09-2026) cayo sobre ocho ramas generadas; su concepto
+    # se ancla en unos pocos ficheros de cada una, y el generado se queda
+    "CategoryTheory.Monoidal": 18.5, "Analysis.Convex": 13.5,
+    "Data.Finset": 8.2, "Analysis.SpecialFunctions": 7.9,
+    "Algebra.BigOperators": 7.0, "Data.Set": 1.5, "Order.Interval": 0.6,
+    "Algebra.Order": 0.1,
 }
 
 #: Las que el criterio retiro, con su cobertura. Se quedan escritas para que

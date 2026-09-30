@@ -57,6 +57,15 @@ MODULO_A_MANO = {
     # «variedad proyectiva», solo el Proj de un algebra graduada.
     "projective-varieties": [
         "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme"],
+    # `DECL` NO RECONOCE `nonrec def`, y asi se declaran las funciones reales
+    # que extienden a las complejas: `nonrec def exp (x : ℝ) : ℝ` en
+    # Analysis/Complex/Exponential, y `sin`, `cos`, `tan` en
+    # Analysis/Complex/Trigonometric. Los nombres existen (la ficha de anclas
+    # los comprueba con Lean); lo que falla es el lector. Tanda 2, 29-09-2026.
+    "exponential-logarithm": [
+        "Mathlib.Analysis.Complex.Exponential"],
+    "trigonometric-functions": [
+        "Mathlib.Analysis.Complex.Trigonometric"],
 }
 
 #: LA CLASE DE LA DECLARACION SE CAPTURA, no solo el nombre.

@@ -1207,6 +1207,69 @@ VEREDICTO: dict[str, Etiqueta] = {
         nota="son exactamente los definibles en la aritmetica de Presburger; "
              "los IsProper... son la variante normalizada que usa la "
              "demostracion"),
+
+    # ═══ TANDA 2 (29-09-2026) · elegida con el mapa de huecos ═════════════
+    # Los nombres los comprobo Lean (`scripts/proponer_tanda.py`); la marca
+    # la sugirio Lean y la decidio una persona.
+    "sets": _e(
+        C, "un subconjunto de un tipo", "la inclusion",
+        "Set", teoria="Set, Set.image, Set.preimage",
+        nota="la categoria es DELGADA: la de los subconjuntos de un tipo "
+             "ordenados por inclusion (Lean la encuentra como "
+             "Preorder.smallCategory). Set a := a -> Prop: son los conjuntos "
+             "de la teoria de tipos, no los de ZFC (`zfc-sets`)"),
+    "monoids": _e(
+        C, "un monoide", "homomorfismos de monoides",
+        # UN CONCEPTO DE ESTRUCTURA OFRECE SU CLASE. Con `Submonoid` e
+        # `IsUnit` ganaba 58 plazas de Herald con 16 aciertos: el enunciado
+        # dice «sea M un monoide» y lo que hace falta es `[Monoid M]`. Las
+        # subnociones seran conceptos propios si hacen falta.
+        "MonCat", teoria="Monoid, CommMonoid",
+        nota="Group, Ring y Field extienden Monoid en Mathlib: por eso va "
+             "debajo de group-theory"),
+    "partial-orders": _e(
+        C, "un conjunto parcialmente ordenado", "funciones monotonas",
+        "PartOrd", teoria="PartialOrder, LinearOrder"),
+    "ordered-rings": _e(
+        S, "un anillo con un orden compatible con la suma y el producto",
+        "homomorfismos de anillos monotonos",
+        "IsStrictOrderedRing", teoria="IsStrictOrderedRing, IsOrderedRing",
+        nota="en Mathlib actual un cuerpo ordenado se escribe [Field K] "
+             "[LinearOrder K] [IsStrictOrderedRing K]: la clase es una "
+             "propiedad (Prop), no una estructura con categoria propia"),
+    # `elementary-functions` se partio en dos: el runtime ofrece tres nombres
+    # por nodo, y con cinco `Real.cos` y `Real.rpow` no llegaban nunca.
+    "exponential-logarithm": _e(
+        F, "", "funciones concretas R -> R: exp, log, x |-> x^y",
+        "Real.exp, Real.log, Real.rpow",
+        nota="exp es un isomorfismo de (R, +) en (R>0, *) y log su inverso"),
+    "trigonometric-functions": _e(
+        F, "", "funciones concretas R -> R: sin, cos, tan",
+        "Real.sin, Real.cos, Real.tan"),
+    "finite-sets": _e(
+        C, "un conjunto finito", "funciones entre conjuntos finitos",
+        "FintypeCat", teoria="Finset, Fintype, Finset.card"),
+    "finite-sums": _e(
+        F, "", "la suma y el producto sobre un Finset",
+        "Finset.sum, Finset.prod",
+        nota="piden [AddCommMonoid b] y [CommMonoid b]: por eso cuelga de "
+             "monoids y de finite-sets"),
+    "intervals": _e(
+        F, "", "a, b |-> [a, b], (a, b), [a, b), (a, b] en un orden",
+        "Set.Icc, Set.Ioo, Set.Ico, Set.Ioc"),
+    "convexity": _e(
+        S, "un conjunto convexo de un espacio vectorial real",
+        "la inclusion", "Convex", teoria="Convex, ConvexOn, ConcaveOn",
+        nota="Convex pide un semianillo ordenado de escalares: por eso "
+             "cuelga de ordered-rings"),
+    "monoidal-categories": _e(
+        C, "una categoria monoidal", "funtores monoidales",
+        "CategoryTheory.MonoidalCategory",
+        teoria="CategoryTheory.MonoidalCategory, CategoryTheory.BraidedCategory, "
+               "CategoryTheory.MonObj",
+        nota="MonoidalCategory es una estructura SOBRE una categoria; la "
+             "categoria de las categorias monoidales no esta empaquetada "
+             "en Mathlib"),
 }
 
 
@@ -1557,6 +1620,44 @@ TANDA_CURACION: frozenset[str] = frozenset({
     # LinearAlgebra / ModelTheory
     "collinearity-coplanarity", "semilinear-sets",
 })
+
+#: LA TANDA 2 (29-09-2026), aparte por lo mismo que la primera: las guardias
+#: sobre las cifras del autor tienen que seguir siendo exactas.
+TANDA_CURACION_2: frozenset[str] = frozenset({
+    "sets", "monoids", "partial-orders", "ordered-rings",
+    "exponential-logarithm", "trigonometric-functions", "finite-sets",
+    "finite-sums", "intervals", "convexity", "monoidal-categories",
+})
+
+#: CONCEPTOS QUE ESTAN EN EL GRAFO PERO NO OFRECEN NOMBRES AL PROMPT.
+#:
+#: Tienen nodo, flechas, veredicto y anclas —sirven como prerrequisitos, para
+#: la explicabilidad y para la ficha de Lean—, pero no gastan ninguna de las
+#: dos plazas de nombres. Medido concepto a concepto el 29-09-2026
+#: (`scripts/puerta_de_tanda.py`, `scripts/puerta_de_concurso.py`): ninguno
+#: gana aciertos ni en la zona de Herald y docstrings ni en los problemas de
+#: concurso de LeanWorkbook, y en Herald desplazaban de la plaza a conceptos
+#: que acertaban mas. Son conceptos de ESTRUCTURA: el enunciado dice «sea M
+#: un monoide» y lo que hace falta es un lema concreto, no `Monoid`.
+#:
+#: Decidido por el usuario entre tres opciones, con las dos mediciones
+#: delante. Un concepto sale de aqui cuando una medicion con su nulo diga que
+#: sus nombres ayudan.
+CALLAN_EN_EL_PROMPT: frozenset[str] = frozenset({
+    "sets", "monoids", "partial-orders", "ordered-rings", "intervals",
+    "monoidal-categories",
+})
+
+
+def ofrece_nombres(clave: str) -> bool:
+    """¿Este concepto gasta plaza de nombres en el prompt?
+
+    UNA SOLA REGLA para las dos copias que la aplican: el runtime
+    (`Nucleo._nombres_mathlib`) y los bancos (`ofrecidos_de` en
+    `scripts/recuperacion_contra_proofnet.py`). Si divergen, la cifra habla
+    del medidor y no del sistema.
+    """
+    return clave not in CALLAN_EN_EL_PROMPT
 
 
 APICE_FALTANTE: dict[str, dict] = {

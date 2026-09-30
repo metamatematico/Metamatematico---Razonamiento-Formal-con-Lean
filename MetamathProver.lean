@@ -58,3 +58,10 @@ import MetamathProver.CategoryFoundations.MultiplicidadDelGrafo
 -- ambiente, no absoluta: las flechas de C son EXACTAMENTE los objetos de
 -- Arrow C, y los funtores son los objetos de C ⥤ D. Ambos casos son comas.
 import MetamathProver.CategoryFoundations.FlechasComoObjetos
+
+-- La VERDAD del grafo de conceptos, no solo su forma: cada concepto denotado
+-- por constantes de Lean, cada dependencia decidida como «alguna constante de
+-- b extiende o usa a alguna de a», cada area como prefijos de modulo. Generado
+-- por scripts/verdad_en_lean.py; si una flecha deja de ser verdad, esta
+-- compilacion falla con su nombre.
+import MetamathProver.Verdad.Certificados

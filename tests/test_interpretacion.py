@@ -18,7 +18,8 @@ from nucleo.graph.interpretacion import (
     cambia_de_valor, resolver, vertices_tras_fusionar,
     APICE_FALTANTE, NO_SON_DOS_COCIENTES, DEGRADADAS_A_FLECHA,
     PATRONES_ESPURIOS, VECINO_VERDADERO, FUNCTORS_SOBRA,
-    VERTICES_ANADIDOS, LAS_DEL_AUTOR, TANDA_CURACION,
+    VERTICES_ANADIDOS, LAS_DEL_AUTOR, TANDA_CURACION, TANDA_CURACION_2,
+    CALLAN_EN_EL_PROMPT, ofrece_nombres,
     RETIRADAS_DEL_GRAFO, DEL_VEREDICTO_48, RAMAS_DECLARADAS,
     A_LA_CAPA_DE_AREAS, nombres_de_trabajo, rol, RAMA,
 )
@@ -151,6 +152,7 @@ class TestCobertura:
         del_autor = {k: v for k, v in VEREDICTO.items()
                      if k not in VERTICES_ANADIDOS
                      and k not in TANDA_CURACION
+                     and k not in TANDA_CURACION_2
                      and k not in DEL_VEREDICTO_48}
         assert len(del_autor) == LAS_DEL_AUTOR
         cuenta: dict = {}
@@ -165,15 +167,31 @@ class TestCobertura:
         (8 marcas C y 6 S) y 28 -> 43 aristas (15 marcas F). Lo que NO se
         mueve, y es lo que esta guardia protege, es la cifra del autor.
         """
-        assert len(set(vertices()) - VERTICES_ANADIDOS
-                   - TANDA_CURACION - DEL_VEREDICTO_48) == 88
-        assert len(vertices()) == 109
-        assert len(aristas()) == 43
-        # y el reparto de la tanda, para que no se cuele una marca cambiada
-        cuenta: dict = {}
-        for k in TANDA_CURACION:
-            cuenta[VEREDICTO[k].marca] = cuenta.get(VEREDICTO[k].marca, 0) + 1
-        assert cuenta == {C: 8, S: 6, F: 15, O: 2}
+        assert len(set(vertices()) - VERTICES_ANADIDOS - TANDA_CURACION
+                   - TANDA_CURACION_2 - DEL_VEREDICTO_48) == 88
+        # 109 -> 116 y 43 -> 47 con la tanda 2 (29-09-2026): 5 C, 2 S y 4 F
+        assert len(vertices()) == 116
+        assert len(aristas()) == 47
+        # y el reparto de las tandas, para que no se cuele una marca cambiada
+        for tanda, esperado in ((TANDA_CURACION, {C: 8, S: 6, F: 15, O: 2}),
+                                (TANDA_CURACION_2, {C: 5, S: 2, F: 4})):
+            cuenta: dict = {}
+            for k in tanda:
+                cuenta[VEREDICTO[k].marca] = cuenta.get(VEREDICTO[k].marca, 0) + 1
+            assert cuenta == esperado
+
+    def test_los_que_callan_son_de_la_tanda_y_no_ofrecen_nombres(self):
+        """Callan los seis conceptos de estructura de la tanda 2, que medidos
+        no ganaban plaza en ningun banco. Tienen veredicto y nombres —sirven
+        para la ficha y la explicabilidad— pero no gastan plaza."""
+        assert CALLAN_EN_EL_PROMPT <= TANDA_CURACION_2
+        assert len(CALLAN_EN_EL_PROMPT) == 6
+        for k in CALLAN_EN_EL_PROMPT:
+            assert not ofrece_nombres(k)
+            assert nombres_de_trabajo(k), k
+        from nucleo.core import Nucleo
+        n = Nucleo.__new__(Nucleo)
+        assert Nucleo._nombres_mathlib(n, sorted(CALLAN_EN_EL_PROMPT)) == {}
 
 
 class TestCoherencia:
@@ -396,8 +414,12 @@ class TestFormaDelGrafoReal:
         # homological-algebra un colimite (+4); `sheafed-space-complexes ->
         # arithmetic-geometry` le da a esta seis mas y le quita a
         # sheafed-space-complexes las cuatro suyas.
-        assert len(descomposiciones) == 30
-        assert formas.count(FORMA_COPRODUCTO) == 21
+        #
+        # 30 -> 32 (21+9 -> 23+9) por la tanda 2 (29-09-2026): dos coproductos
+        # nuevos, `ordered-rings` = {partial-orders, ring-theory} y
+        # `convexity` = {linear-algebra, ordered-rings}.
+        assert len(descomposiciones) == 32
+        assert formas.count(FORMA_COPRODUCTO) == 23
         assert formas.count(FORMA_PUSHOUT) == 9
 
     def test_ninguna_pierde_su_colimite_por_las_decisiones(self, descomposiciones):
@@ -465,10 +487,10 @@ class TestFusiones:
         vertices en el propio veredicto: proof-theory y recursion-theory son T,
         nat-trans y limits son F. Nunca estuvieron en los 87.
         """
-        assert len(set(vertices()) - VERTICES_ANADIDOS
-                   - TANDA_CURACION - DEL_VEREDICTO_48) == 88
+        assert len(set(vertices()) - VERTICES_ANADIDOS - TANDA_CURACION
+                   - TANDA_CURACION_2 - DEL_VEREDICTO_48) == 88
         assert len(set(vertices_tras_fusionar()) - VERTICES_ANADIDOS
-                   - TANDA_CURACION - DEL_VEREDICTO_48) == 82
+                   - TANDA_CURACION - TANDA_CURACION_2 - DEL_VEREDICTO_48) == 82
         no_eran = [k for k in list(FUSIONES) + list(DEGRADADAS)
                    if marca(k) not in VERTICES]
         assert set(no_eran) == {"proof-theory", "recursion-theory",

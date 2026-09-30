@@ -510,6 +510,44 @@
     "semilinear-sets": [
       "Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs"
     ],
+    "sets": [
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Data.Set.Operations"
+    ],
+    "monoids": [
+      "Mathlib.Algebra.Group.Defs"
+    ],
+    "partial-orders": [
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Order.Defs.PartialOrder"
+    ],
+    "ordered-rings": [
+      "Mathlib.Algebra.Order.Ring.Defs"
+    ],
+    "exponential-logarithm": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "finite-sets": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Defs",
+      "Mathlib.Data.Fintype.Defs"
+    ],
+    "finite-sums": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Defs"
+    ],
+    "intervals": [
+      "Mathlib.Order.Interval.Set.Defs"
+    ],
+    "convexity": [
+      "Mathlib.Analysis.Convex.Basic",
+      "Mathlib.Analysis.Convex.Function"
+    ],
+    "monoidal-categories": [
+      "Mathlib.CategoryTheory.Monoidal.Braided.Basic",
+      "Mathlib.CategoryTheory.Monoidal.Category",
+      "Mathlib.CategoryTheory.Monoidal.Mon_"
+    ],
     "mathlib-algebra-order": [
       "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic"
     ],
@@ -1152,13 +1190,55 @@
     "Collinear": "def",
     "Coplanar": "def",
     "IsSemilinearSet": "def",
-    "IsLinearSet": "def"
+    "IsLinearSet": "def",
+    "Set": "def",
+    "Set.image": "def",
+    "Set.preimage": "def",
+    "Monoid": "class",
+    "CommMonoid": "class",
+    "PartialOrder": "class",
+    "LinearOrder": "class",
+    "IsStrictOrderedRing": "class",
+    "IsOrderedRing": "class",
+    "Real.log": "def",
+    "Real.rpow": "def",
+    "Finset": "structure",
+    "Finset.card": "def",
+    "Finset.prod": "def",
+    "Set.Icc": "def",
+    "Set.Ioo": "def",
+    "Set.Ico": "def",
+    "Set.Ioc": "def",
+    "Convex": "def",
+    "ConvexOn": "def",
+    "ConcaveOn": "def",
+    "CategoryTheory.MonoidalCategory": "class",
+    "CategoryTheory.BraidedCategory": "class",
+    "CategoryTheory.MonObj": "class"
   },
   "sin_modulo": [
     {
       "skill": "brownian-motion",
       "marca": "O",
       "nombre": "ProbabilityTheory.IsBrownianReal",
+      "causa": "el indice de Mathlib no lo declara"
+    },
+    {
+      "skill": "trigonometric-functions",
+      "marca": "F",
+      "nombre": "Real.sin",
+      "causa": "el indice de Mathlib no lo declara"
+    },
+    {
+      "skill": "trigonometric-functions",
+      "marca": "F",
+      "nombre": "Real.cos",
+      "causa": "el indice de Mathlib no lo declara"
+    },
+    {
+      "skill": "trigonometric-functions",
+      "marca": "F",
+      "nombre": "Real.tan",
       "causa": "el indice de Mathlib no lo declara"
     }
   ]

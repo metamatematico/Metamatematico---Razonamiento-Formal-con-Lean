@@ -161,3 +161,30 @@ class TestCobertura:
 
     def test_una_cobertura_vacia_no_divide_por_cero(self):
         assert Cobertura().tasa == 0.0
+
+
+class TestElNuloDeLosViajesSeMide:
+    """La ventaja de los viajes sobre el azar, medida y no escrita a mano.
+
+    `viajes_del_grafo.py` guardaba `nulo_base_directa: 0.068` y
+    `ventaja_sobre_el_nulo: 1.1` como constantes, medidas una vez cuando la
+    tasa era del 7,3 %. El 29-09-2026 la tasa estaba en el 10,0 % y el fichero
+    seguia diciendo 1,1x; medido de verdad, el grafo de antes de la tanda 2
+    daba 0,91x —por DEBAJO del azar— y el de despues 1,45x. La pagina de
+    visualizaciones leia esas constantes y las publicaba.
+    """
+
+    def test_el_fichero_trae_las_tasas_del_nulo_y_cuadran(self):
+        import io
+        import json
+        import pathlib
+        p = pathlib.Path(__file__).resolve().parent.parent / "data" / "viajes.json"
+        if not p.exists():
+            pytest.skip("falta la medicion; correr scripts/viajes_del_grafo.py")
+        d = json.load(io.open(p, encoding="utf-8"))
+        t = d.get("nulo_tasas")
+        assert t, ("viajes.json no trae las tasas del nulo: se escribio a mano "
+                   "o con una version vieja del script")
+        media = sum(t) / len(t)
+        assert abs(media - d["nulo_base_directa"]) < 1e-3
+        assert abs(d["tasa"] / media - d["ventaja_sobre_el_nulo"]) < 0.01

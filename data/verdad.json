@@ -1,0 +1,8255 @@
+{
+ "grafo": {
+  "nodos": 362,
+  "morfismos": 1652,
+  "hash": "b4bcecf70a9722ea"
+ },
+ "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
+ "fecha": "2026-09-30",
+ "puerta": {
+  "factor_minimo": 5.0,
+  "nulo_maximo": 0.05,
+  "flechas_juzgadas": 156,
+  "tasa_flechas": 0.3846,
+  "pares_nulos": 600,
+  "nulo_juzgados": 588,
+  "tasa_nulo": 0.0221,
+  "nulo_al_reves": 0.0136,
+  "factor": 17.4,
+  "pasa": true
+ },
+ "ampliaciones_medidas": {
+  "instancia": {
+   "ganadas": 5,
+   "tasa_flechas": 0.4167,
+   "tasa_nulo": 0.0442,
+   "factor": 9.42,
+   "pasaria": true
+  },
+  "construccion": {
+   "ganadas": 9,
+   "tasa_flechas": 0.4423,
+   "tasa_nulo": 0.0323,
+   "factor": 13.69,
+   "pasaria": true
+  },
+  "las dos": {
+   "ganadas": 13,
+   "tasa_flechas": 0.4679,
+   "tasa_nulo": 0.0544,
+   "factor": 8.6,
+   "pasaria": false
+  }
+ },
+ "resumen": {
+  "analogía": {
+   "sin denotación": 4,
+   "al revés": 1,
+   "sin relación": 2
+  },
+  "cosido a área": {
+   "sin denotación": 123
+  },
+  "dependencia a mano": {
+   "sin relación": 94,
+   "verdadera": 60,
+   "sin denotación": 128,
+   "al revés": 2
+  },
+  "jerarquía de módulos": {
+   "sin denotación": 298
+  },
+  "traducción": {
+   "sin denotación": 2,
+   "al revés": 1
+  }
+ },
+ "pertenencia": {
+  "jerarquía de módulos": {
+   "verdadera": 153,
+   "sin denotación": 123
+  }
+ },
+ "fuera_de_esta_pasada": {
+  "traducción a táctica o estrategia": 567
+ },
+ "ausentes": [
+  [
+   "algebraic-topology",
+   "RelCWComplex"
+  ],
+  [
+   "brownian-motion",
+   "ProbabilityTheory.IsBrownianReal"
+  ],
+  [
+   "ideals-quotient-rings",
+   "Ideal.Quotient"
+  ],
+  [
+   "subgroups-cosets",
+   "QuotientGroup"
+  ],
+  [
+   "triangle-geometry",
+   "EuclideanGeometry"
+  ]
+ ],
+ "proyeccion": {
+  "abelian-categories": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "abelian-groups": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "adjunctions": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "affine-varieties": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "AlgebraicGeometry"
+   ],
+   "coincide": false
+  },
+  "algebraic-geometry": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "AlgebraicGeometry"
+   ],
+   "coincide": false
+  },
+  "algebraic-number-theory": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
+  "algebraic-topology": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "AlgebraicTopology",
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "arithmetic-geometry": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "AlgebraicGeometry",
+    "CategoryTheory"
+   ],
+   "coincide": false
+  },
+  "banach-spaces": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis",
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "bases-and-dimension": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "LinearAlgebra"
+   ],
+   "coincide": false
+  },
+  "bilinear-forms": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "LinearAlgebra"
+   ],
+   "coincide": false
+  },
+  "brownian-motion": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [],
+   "coincide": null
+  },
+  "cardinals": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "SetTheory"
+   ],
+   "coincide": true
+  },
+  "cat-basics": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "character-modules": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "character-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RepresentationTheory"
+   ],
+   "coincide": false
+  },
+  "collinearity-coplanarity": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "LinearAlgebra"
+   ],
+   "coincide": false
+  },
+  "commutative-algebra": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "RingTheory"
+   ],
+   "coincide": true
+  },
+  "compactness": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "complex-analysis": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": true
+  },
+  "complex-geometry": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Geometry"
+   ],
+   "coincide": true
+  },
+  "conditional-expectation": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "MeasureTheory"
+   ],
+   "coincide": false
+  },
+  "conformal-maps": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": true
+  },
+  "congruence-transformations": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "connectedness": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "convexity": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": true
+  },
+  "covering-spaces": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "derivations": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "derived-category": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "descriptive-set-theory": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "MeasureTheory",
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "different-ideal": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "differential-forms": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "differential-geometry": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Geometry"
+   ],
+   "coincide": true
+  },
+  "differential-topology": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "Geometry"
+   ],
+   "coincide": false
+  },
+  "differentiation": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis",
+    "Geometry"
+   ],
+   "coincide": true
+  },
+  "divisibility-gcd": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": false
+  },
+  "duality-theory": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "LinearAlgebra"
+   ],
+   "coincide": false
+  },
+  "eigen-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "LinearAlgebra"
+   ],
+   "coincide": true
+  },
+  "elementary-number-theory": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
+  "ergodic-theory": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "Dynamics"
+   ],
+   "coincide": false
+  },
+  "euclidean-geometry": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": false
+  },
+  "exact-sequences": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "exponential-logarithm": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": true
+  },
+  "extremal-graphs": {
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_anclas": [
+    "Combinatorics"
+   ],
+   "coincide": true
+  },
+  "field-extensions": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "FieldTheory"
+   ],
+   "coincide": true
+  },
+  "field-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "finite-automata": {
+   "area_declarada": "Computability",
+   "areas_de_sus_anclas": [
+    "Computability"
+   ],
+   "coincide": true
+  },
+  "finite-fields": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "FieldTheory"
+   ],
+   "coincide": true
+  },
+  "finite-sets": {
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_anclas": [
+    "CategoryTheory",
+    "Combinatorics"
+   ],
+   "coincide": true
+  },
+  "finite-sums": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "flows": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "Dynamics"
+   ],
+   "coincide": false
+  },
+  "fol-metatheory": {
+   "area_declarada": "Logic",
+   "areas_de_sus_anclas": [
+    "ModelTheory"
+   ],
+   "coincide": false
+  },
+  "formal-languages": {
+   "area_declarada": "Computability",
+   "areas_de_sus_anclas": [
+    "Computability"
+   ],
+   "coincide": true
+  },
+  "free-groups": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "GroupTheory"
+   ],
+   "coincide": false
+  },
+  "functional-analysis": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "functors": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "fundamental-group": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "AlgebraicTopology"
+   ],
+   "coincide": false
+  },
+  "galois-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "FieldTheory"
+   ],
+   "coincide": false
+  },
+  "generating-functions": {
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "graded-objects": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": false
+  },
+  "graph-coloring": {
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_anclas": [
+    "Combinatorics"
+   ],
+   "coincide": true
+  },
+  "graph-theory": {
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_anclas": [
+    "Combinatorics"
+   ],
+   "coincide": true
+  },
+  "group-actions": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "group-homomorphisms": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "group-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "harmonic-analysis": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "hereditarily-finite-sets": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "SetTheory"
+   ],
+   "coincide": true
+  },
+  "higher-category-theory": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "AlgebraicTopology",
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "hilbert-spaces": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis",
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "holder-continuity": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "holomorphic-functions": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": true
+  },
+  "homogeneous-ideals": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "homogeneous-localization": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "homological-algebra": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "homological-algebra-cat": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "ideal-class-group": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "ideals-quotient-rings": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "infinite-places": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
+  "inner-product-spaces": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": false
+  },
+  "intervals": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "OrderTheory"
+   ],
+   "coincide": false
+  },
+  "kan-extensions": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "large-cardinals": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "SetTheory"
+   ],
+   "coincide": true
+  },
+  "lebesgue-integration": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "MeasureTheory"
+   ],
+   "coincide": false
+  },
+  "left-invariant-derivations": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Geometry"
+   ],
+   "coincide": true
+  },
+  "lie-algebra-morphisms": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "lie-algebras": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "lie-groups": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Geometry"
+   ],
+   "coincide": true
+  },
+  "limits": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "linear-algebra": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "LinearAlgebra"
+   ],
+   "coincide": true
+  },
+  "localization": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "markov-chains": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "Probability"
+   ],
+   "coincide": true
+  },
+  "martingale-theory": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "Probability"
+   ],
+   "coincide": true
+  },
+  "matchings": {
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_anclas": [
+    "Combinatorics"
+   ],
+   "coincide": true
+  },
+  "measure-theory": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "CategoryTheory",
+    "MeasureTheory"
+   ],
+   "coincide": false
+  },
+  "metric-spaces": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "model-theory": {
+   "area_declarada": "Logic",
+   "areas_de_sus_anclas": [
+    "ModelTheory"
+   ],
+   "coincide": false
+  },
+  "modular-arithmetic": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [],
+   "coincide": null
+  },
+  "modular-forms": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
+  "module-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "monads": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "monoidal-categories": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "monoids": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "nat-trans": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "noetherian-rings": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "number-fields": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
+  "operator-theory": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis",
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "ordered-rings": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "ordinals": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "SetTheory"
+   ],
+   "coincide": true
+  },
+  "p-adic-valuations": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory",
+    "RingTheory"
+   ],
+   "coincide": true
+  },
+  "partial-functions": {
+   "area_declarada": "Computability",
+   "areas_de_sus_anclas": [],
+   "coincide": null
+  },
+  "partial-orders": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "OrderTheory"
+   ],
+   "coincide": false
+  },
+  "partial-recursive-functions": {
+   "area_declarada": "Computability",
+   "areas_de_sus_anclas": [
+    "Computability"
+   ],
+   "coincide": true
+  },
+  "partitions": {
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_anclas": [
+    "Combinatorics"
+   ],
+   "coincide": true
+  },
+  "point-set-topology": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "polynomial-rings": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "primitive-recursive-functions": {
+   "area_declarada": "Computability",
+   "areas_de_sus_anclas": [
+    "Computability"
+   ],
+   "coincide": true
+  },
+  "probability-theory": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "Probability"
+   ],
+   "coincide": true
+  },
+  "projective-geometry": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "LinearAlgebra"
+   ],
+   "coincide": false
+  },
+  "projective-injective-modules": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "projective-spectrum": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "AlgebraicGeometry"
+   ],
+   "coincide": false
+  },
+  "projective-varieties": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "AlgebraicGeometry"
+   ],
+   "coincide": false
+  },
+  "quotient-groups": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "GroupTheory"
+   ],
+   "coincide": false
+  },
+  "random-variables": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "MeasureTheory",
+    "Probability"
+   ],
+   "coincide": true
+  },
+  "real-analysis": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis",
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
+  "representation-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RepresentationTheory"
+   ],
+   "coincide": false
+  },
+  "riemann-integration": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis",
+    "MeasureTheory"
+   ],
+   "coincide": true
+  },
+  "riemann-zeta": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
+  "riemannian-geometry": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Geometry",
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "ring-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "RingTheory"
+   ],
+   "coincide": true
+  },
+  "rotation-number": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "Dynamics"
+   ],
+   "coincide": false
+  },
+  "schemes": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "AlgebraicGeometry"
+   ],
+   "coincide": false
+  },
+  "semilinear-sets": {
+   "area_declarada": "Logic",
+   "areas_de_sus_anclas": [
+    "ModelTheory"
+   ],
+   "coincide": false
+  },
+  "separation-axioms": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": true
+  },
+  "sequences-series": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "OrderTheory",
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "sets": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "SetTheory"
+   ],
+   "coincide": true
+  },
+  "sheafed-space-complexes": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "Geometry"
+   ],
+   "coincide": false
+  },
+  "similarity-transformations": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": false
+  },
+  "simplex-category": {
+   "area_declarada": "Topology",
+   "areas_de_sus_anclas": [
+    "AlgebraicTopology"
+   ],
+   "coincide": false
+  },
+  "slash-invariant-forms": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
+  "smooth-manifolds": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Geometry"
+   ],
+   "coincide": true
+  },
+  "solvable-groups": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "GroupTheory"
+   ],
+   "coincide": false
+  },
+  "spectral-theory": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Algebra",
+    "Analysis"
+   ],
+   "coincide": true
+  },
+  "splitting-fields": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "FieldTheory"
+   ],
+   "coincide": false
+  },
+  "stochastic-processes": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "Probability"
+   ],
+   "coincide": true
+  },
+  "subgroups-cosets": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
+  "sylow-theory": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "GroupTheory"
+   ],
+   "coincide": false
+  },
+  "tensor-products": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "LinearAlgebra"
+   ],
+   "coincide": false
+  },
+  "topos-theory": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
+  "triangle-geometry": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "LinearAlgebra"
+   ],
+   "coincide": false
+  },
+  "trigonometric-functions": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": true
+  },
+  "turing-degrees": {
+   "area_declarada": "Computability",
+   "areas_de_sus_anclas": [
+    "Computability"
+   ],
+   "coincide": true
+  },
+  "turing-machines": {
+   "area_declarada": "Computability",
+   "areas_de_sus_anclas": [
+    "Computability"
+   ],
+   "coincide": true
+  },
+  "ultraproducts": {
+   "area_declarada": "Logic",
+   "areas_de_sus_anclas": [
+    "OrderTheory"
+   ],
+   "coincide": false
+  },
+  "unique-factorization": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "RingTheory"
+   ],
+   "coincide": false
+  },
+  "unit-circle": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": false
+  },
+  "upper-half-plane": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Analysis"
+   ],
+   "coincide": true
+  },
+  "zfc-classes": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "SetTheory"
+   ],
+   "coincide": true
+  },
+  "zfc-sets": {
+   "area_declarada": "SetTheory",
+   "areas_de_sus_anclas": [
+    "SetTheory"
+   ],
+   "coincide": true
+  }
+ },
+ "teoremas": 312343,
+ "fibra": {
+  "abelian-categories": 1812,
+  "abelian-groups": 14096,
+  "adjunctions": 600,
+  "affine-varieties": 16,
+  "algebraic-geometry": 3258,
+  "algebraic-number-theory": 884,
+  "algebraic-topology": 2182,
+  "arithmetic-geometry": 4173,
+  "banach-spaces": 12821,
+  "bases-and-dimension": 3082,
+  "bilinear-forms": 968,
+  "cardinals": 2319,
+  "cat-basics": 35438,
+  "character-modules": 26,
+  "character-theory": 12,
+  "collinearity-coplanarity": 86,
+  "commutative-algebra": 22099,
+  "compactness": 1695,
+  "complex-analysis": 517,
+  "complex-geometry": 371,
+  "conditional-expectation": 162,
+  "conformal-maps": 16,
+  "congruence-transformations": 37,
+  "connectedness": 28,
+  "convexity": 762,
+  "covering-spaces": 62,
+  "derivations": 283,
+  "derived-category": 141,
+  "descriptive-set-theory": 379,
+  "different-ideal": 34,
+  "differential-forms": 296,
+  "differential-geometry": 573,
+  "differential-topology": 371,
+  "differentiation": 1506,
+  "divisibility-gcd": 297,
+  "duality-theory": 8084,
+  "eigen-theory": 710,
+  "elementary-number-theory": 76869,
+  "ergodic-theory": 261,
+  "euclidean-geometry": 341,
+  "exact-sequences": 254,
+  "exponential-logarithm": 1122,
+  "extremal-graphs": 31,
+  "field-extensions": 11200,
+  "field-theory": 7703,
+  "finite-automata": 70,
+  "finite-fields": 14505,
+  "finite-sets": 18452,
+  "finite-sums": 5050,
+  "flows": 43,
+  "fol-metatheory": 1285,
+  "formal-languages": 142,
+  "free-groups": 142,
+  "functional-analysis": 4440,
+  "functors": 17661,
+  "fundamental-group": 40,
+  "galois-theory": 1113,
+  "generating-functions": 726,
+  "graded-objects": 265,
+  "graph-coloring": 32,
+  "graph-theory": 2762,
+  "group-actions": 1957,
+  "group-homomorphisms": 3818,
+  "group-theory": 10614,
+  "harmonic-analysis": 5,
+  "hereditarily-finite-sets": 33,
+  "higher-category-theory": 1510,
+  "hilbert-spaces": 5293,
+  "holder-continuity": 80,
+  "holomorphic-functions": 170,
+  "homogeneous-ideals": 141,
+  "homogeneous-localization": 60,
+  "homological-algebra": 1978,
+  "homological-algebra-cat": 1812,
+  "ideal-class-group": 41,
+  "ideals-quotient-rings": 4311,
+  "infinite-places": 574,
+  "inner-product-spaces": 3287,
+  "intervals": 2896,
+  "kan-extensions": 73,
+  "large-cardinals": 9,
+  "lebesgue-integration": 1298,
+  "left-invariant-derivations": 34,
+  "lie-algebra-morphisms": 463,
+  "lie-algebras": 1230,
+  "lie-groups": 40,
+  "limits": 734,
+  "linear-algebra": 27795,
+  "localization": 573,
+  "markov-chains": 1516,
+  "martingale-theory": 357,
+  "matchings": 25,
+  "measure-theory": 13652,
+  "metric-spaces": 1639,
+  "model-theory": 814,
+  "modular-arithmetic": 997,
+  "modular-forms": 66,
+  "module-theory": 1968,
+  "monads": 168,
+  "monoidal-categories": 3357,
+  "monoids": 6493,
+  "nat-trans": 541,
+  "noetherian-rings": 243,
+  "number-fields": 718,
+  "operator-theory": 4574,
+  "ordered-rings": 3192,
+  "ordinals": 1558,
+  "p-adic-valuations": 1069,
+  "partial-functions": 203,
+  "partial-orders": 14671,
+  "partial-recursive-functions": 95,
+  "partitions": 121,
+  "point-set-topology": 26346,
+  "polynomial-rings": 7437,
+  "primitive-recursive-functions": 128,
+  "probability-theory": 1388,
+  "projective-geometry": 93,
+  "projective-injective-modules": 174,
+  "projective-spectrum": 90,
+  "projective-varieties": 78,
+  "quotient-groups": 59,
+  "random-variables": 3310,
+  "real-analysis": 25886,
+  "representation-theory": 1204,
+  "riemann-integration": 432,
+  "riemann-zeta": 120,
+  "riemannian-geometry": 10,
+  "ring-theory": 19642,
+  "rotation-number": 130,
+  "schemes": 3258,
+  "semilinear-sets": 58,
+  "separation-axioms": 1496,
+  "sequences-series": 4164,
+  "sets": 47669,
+  "sheafed-space-complexes": 203,
+  "similarity-transformations": 49,
+  "simplex-category": 1423,
+  "slash-invariant-forms": 64,
+  "smooth-manifolds": 371,
+  "solvable-groups": 39,
+  "spectral-theory": 558,
+  "splitting-fields": 80,
+  "stochastic-processes": 356,
+  "subgroups-cosets": 3655,
+  "sylow-theory": 89,
+  "tensor-products": 2298,
+  "topos-theory": 899,
+  "triangle-geometry": 59,
+  "trigonometric-functions": 634,
+  "turing-machines": 10,
+  "ultraproducts": 167,
+  "unique-factorization": 278,
+  "unit-circle": 208,
+  "upper-half-plane": 560,
+  "zfc-classes": 46,
+  "zfc-sets": 286
+ },
+ "flechas": [
+  {
+   "de": "abelian-groups",
+   "a": "graded-objects",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "adjunctions",
+   "a": "kan-extensions",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "adjunctions",
+   "a": "monads",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "no",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "adjunctions",
+   "a": "topos-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "algebraic-combinatorics",
+   "a": "representation-theory",
+   "grupo": "analogía",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "algebraic-geometry",
+   "a": "affine-varieties",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "AlgebraicGeometry.AffineScheme",
+    "AlgebraicGeometry.Scheme"
+   ]
+  },
+  {
+   "de": "algebraic-geometry",
+   "a": "arithmetic-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "algebraic-geometry",
+   "a": "homological-algebra-cat",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "algebraic-geometry",
+   "a": "projective-spectrum",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "algebraic-geometry",
+   "a": "schemes",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "algebraic-number-theory",
+   "a": "arithmetic-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "algebraic-number-theory",
+   "a": "number-fields",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "algebraic-topology",
+   "a": "derived-category",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "algebraic-topology",
+   "a": "fundamental-group",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "algebraic-topology",
+   "a": "geometric-topology",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "algebraic-topology",
+   "a": "homotopy-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "algebraic-topology",
+   "a": "simplex-category",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "analytic-number-theory",
+   "a": "prime-number-theorem",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "analytic-number-theory",
+   "a": "riemann-zeta",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "analytic-number-theory",
+   "a": "slash-invariant-forms",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "area-algebra",
+   "a": "abelian-groups",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CommGroup",
+     "Mathlib.Algebra.Group.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "character-modules",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CharacterModule",
+     "Mathlib.Algebra.Module.CharacterModule"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "commutative-algebra",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CommRing",
+     "Mathlib.Algebra.Ring.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "derived-category",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "DerivedCategory",
+     "Mathlib.Algebra.Homology.DerivedCategory.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "divisibility-gcd",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "GCDMonoid",
+     "Mathlib.Algebra.GCDMonoid.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "eigen-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Module.End",
+     "Mathlib.Algebra.Module.LinearMap.End"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "exact-sequences",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.ShortComplex.Exact",
+     "Mathlib.Algebra.Homology.ShortComplex.Exact"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "field-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Field",
+     "Mathlib.Algebra.Field.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "finite-fields",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Field",
+     "Mathlib.Algebra.Field.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "finite-sums",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Finset.sum",
+     "Mathlib.Algebra.BigOperators.Group.Finset.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "group-actions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MulAction",
+     "Mathlib.Algebra.Group.Action.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "group-homomorphisms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MonoidHom",
+     "Mathlib.Algebra.Group.Hom.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "group-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Group",
+     "Mathlib.Algebra.Group.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "homological-algebra",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "HomologicalComplex",
+     "Mathlib.Algebra.Homology.HomologicalComplex"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "lie-algebra-morphisms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "LieHom",
+     "Mathlib.Algebra.Lie.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "lie-algebras",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "LieAlgebra",
+     "Mathlib.Algebra.Lie.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "linear-algebra",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Module",
+     "Mathlib.Algebra.Module.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-bigoperators",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-category",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-charp",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-directsum",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-lie",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-monoidalgebra",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-mvpolynomial",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-order",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-polynomial",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-quaternion",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "mathlib-algebra-star",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "module-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ModuleCat",
+     "Mathlib.Algebra.Category.ModuleCat.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "monoids",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Monoid",
+     "Mathlib.Algebra.Group.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "ordered-rings",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsStrictOrderedRing",
+     "Mathlib.Algebra.Order.Ring.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "polynomial-rings",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Polynomial",
+     "Mathlib.Algebra.Polynomial.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "projective-injective-modules",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Module.Projective",
+     "Mathlib.Algebra.Module.Projective"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "ring-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Ring",
+     "Mathlib.Algebra.Ring.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "spectral-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "spectrum",
+     "Mathlib.Algebra.Algebra.Spectrum.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "subgroups-cosets",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Subgroup",
+     "Mathlib.Algebra.Group.Subgroup.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraicgeometry",
+   "a": "affine-varieties",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "AlgebraicGeometry.AffineScheme",
+     "Mathlib.AlgebraicGeometry.AffineScheme"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraicgeometry",
+   "a": "algebraic-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "AlgebraicGeometry.Scheme",
+     "Mathlib.AlgebraicGeometry.Scheme"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraicgeometry",
+   "a": "arithmetic-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "AlgebraicGeometry.Scheme",
+     "Mathlib.AlgebraicGeometry.Scheme"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraicgeometry",
+   "a": "mathlib-algebraicgeometry-ellipticcurve",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebraicgeometry",
+   "a": "mathlib-algebraicgeometry-morphisms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebraicgeometry",
+   "a": "projective-spectrum",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ProjectiveSpectrum",
+     "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraicgeometry",
+   "a": "projective-varieties",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "AlgebraicGeometry.Proj",
+     "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraicgeometry",
+   "a": "schemes",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "AlgebraicGeometry.Scheme",
+     "Mathlib.AlgebraicGeometry.Scheme"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraictopology",
+   "a": "algebraic-topology",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "FundamentalGroupoid",
+     "Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraictopology",
+   "a": "fundamental-group",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "FundamentalGroup",
+     "Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraictopology",
+   "a": "higher-category-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "SSet.Quasicategory",
+     "Mathlib.AlgebraicTopology.Quasicategory.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebraictopology",
+   "a": "mathlib-algebraictopology-simplicialset",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-algebraictopology",
+   "a": "simplex-category",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "SimplexCategory",
+     "Mathlib.AlgebraicTopology.SimplexCategory.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "banach-spaces",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "NormedSpace",
+     "Mathlib.Analysis.Normed.Module.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "complex-analysis",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "AnalyticOnNhd",
+     "Mathlib.Analysis.Analytic.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "conformal-maps",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsConformalMap",
+     "Mathlib.Analysis.Normed.Operator.Conformal"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "convexity",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Convex",
+     "Mathlib.Analysis.Convex.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "differentiation",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "deriv",
+     "Mathlib.Analysis.Calculus.Deriv.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "euclidean-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "EuclideanSpace",
+     "Mathlib.Analysis.InnerProductSpace.PiL2"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "exponential-logarithm",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Real.exp",
+     "Mathlib.Analysis.Complex.Exponential"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "hilbert-spaces",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "InnerProductSpace",
+     "Mathlib.Analysis.InnerProductSpace.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "holomorphic-functions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "AnalyticOnNhd",
+     "Mathlib.Analysis.Analytic.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "inner-product-spaces",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "InnerProductSpace",
+     "Mathlib.Analysis.InnerProductSpace.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-asymptotics",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-boxintegral",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-complex",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-convex",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-distribution",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-fourier",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-locallyconvex",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-meromorphic",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-rclike",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-real",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-analysis-specialfunctions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-data-ennreal",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-data-ereal",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-data-nnreal",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-data-real",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "mathlib-data-seq",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "operator-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CStarAlgebra",
+     "Mathlib.Analysis.CStarAlgebra.Classes"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "real-analysis",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Real",
+     "Mathlib.Data.Real.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "riemann-integration",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "BoxIntegral.integral",
+     "Mathlib.Analysis.BoxIntegral.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "unit-circle",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Circle",
+     "Mathlib.Analysis.Complex.Circle"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
+   "a": "upper-half-plane",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "UpperHalfPlane",
+     "Mathlib.Analysis.Complex.UpperHalfPlane.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "abelian-categories",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.Abelian",
+     "Mathlib.CategoryTheory.Abelian.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "adjunctions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.Adjunction",
+     "Mathlib.CategoryTheory.Adjunction.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "functors",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.Functor",
+     "Mathlib.CategoryTheory.Functor.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "graded-objects",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.GradedObject",
+     "Mathlib.CategoryTheory.GradedObject"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "homological-algebra-cat",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.Abelian",
+     "Mathlib.CategoryTheory.Abelian.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "kan-extensions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.Functor.IsLeftKanExtension",
+     "Mathlib.CategoryTheory.Functor.KanExtension.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "limits",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.Limits.Cone",
+     "Mathlib.CategoryTheory.Limits.Cones"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-adjunction",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-limits",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-localization",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-monoidal",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-morphismproperty",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-objectproperty",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-shift",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-subobject",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-triangulated",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "monads",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.Monad",
+     "Mathlib.CategoryTheory.Monad.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "monoidal-categories",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.MonoidalCategory",
+     "Mathlib.CategoryTheory.Monoidal.Category"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "nat-trans",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.NatTrans",
+     "Mathlib.CategoryTheory.NatTrans"
+    ]
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "topos-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CategoryTheory.Classifier",
+     "Mathlib.CategoryTheory.Topos.Classifier"
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "extremal-graphs",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "SimpleGraph.IsExtremal",
+     "Mathlib.Combinatorics.SimpleGraph.Extremal.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "finite-sets",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Finset",
+     "Mathlib.Data.Finset.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "graph-coloring",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "SimpleGraph.Coloring",
+     "Mathlib.Combinatorics.SimpleGraph.Coloring"
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "graph-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "SimpleGraph",
+     "Mathlib.Combinatorics.SimpleGraph.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "matchings",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "SimpleGraph.Subgraph.IsMatching",
+     "Mathlib.Combinatorics.SimpleGraph.Matching"
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "mathlib-combinatorics-additive",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "mathlib-combinatorics-matroid",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "mathlib-combinatorics-setfamily",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "mathlib-data-finset",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "mathlib-data-list",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "mathlib-data-multiset",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "mathlib-data-sym",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-combinatorics",
+   "a": "partitions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Nat.Partition",
+     "Mathlib.Combinatorics.Enumerative.Partition.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-computability",
+   "a": "finite-automata",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "DFA",
+     "Mathlib.Computability.DFA"
+    ]
+   }
+  },
+  {
+   "de": "area-computability",
+   "a": "formal-languages",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Language",
+     "Mathlib.Computability.Language"
+    ]
+   }
+  },
+  {
+   "de": "area-computability",
+   "a": "partial-recursive-functions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Partrec",
+     "Mathlib.Computability.Partrec"
+    ]
+   }
+  },
+  {
+   "de": "area-computability",
+   "a": "primitive-recursive-functions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Primrec",
+     "Mathlib.Computability.Primrec.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-computability",
+   "a": "turing-degrees",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "TuringDegree",
+     "Mathlib.Computability.TuringDegree"
+    ]
+   }
+  },
+  {
+   "de": "area-computability",
+   "a": "turing-machines",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Turing.TM0.Machine",
+     "Mathlib.Computability.PostTuringMachine"
+    ]
+   }
+  },
+  {
+   "de": "area-dynamics",
+   "a": "ergodic-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MeasureTheory.MeasurePreserving",
+     "Mathlib.Dynamics.Ergodic.MeasurePreserving"
+    ]
+   }
+  },
+  {
+   "de": "area-dynamics",
+   "a": "flows",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Flow",
+     "Mathlib.Dynamics.Flow"
+    ]
+   }
+  },
+  {
+   "de": "area-dynamics",
+   "a": "rotation-number",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CircleDeg1Lift",
+     "Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber"
+    ]
+   }
+  },
+  {
+   "de": "area-fieldtheory",
+   "a": "field-extensions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IntermediateField",
+     "Mathlib.FieldTheory.IntermediateField.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-fieldtheory",
+   "a": "galois-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsGalois",
+     "Mathlib.FieldTheory.Galois.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-fieldtheory",
+   "a": "mathlib-fieldtheory-ratfunc",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-fieldtheory",
+   "a": "splitting-fields",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Polynomial.SplittingField",
+     "Mathlib.FieldTheory.SplittingField.Construction"
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "complex-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsManifold",
+     "Mathlib.Geometry.Manifold.IsManifold.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "differential-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsManifold",
+     "Mathlib.Geometry.Manifold.IsManifold.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "differential-topology",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsManifold",
+     "Mathlib.Geometry.Manifold.IsManifold.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "left-invariant-derivations",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "LeftInvariantDerivation",
+     "Mathlib.Geometry.Manifold.Algebra.LeftInvariantDerivation"
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "lie-groups",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "LieGroup",
+     "Mathlib.Geometry.Manifold.Algebra.LieGroup"
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "mathlib-geometry-euclidean",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "mathlib-geometry-ringedspace",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "riemannian-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsRiemannianManifold",
+     "Mathlib.Geometry.Manifold.Riemannian.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "sheafed-space-complexes",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "AlgebraicGeometry.SheafedSpace",
+     "Mathlib.Geometry.RingedSpace.SheafedSpace"
+    ]
+   }
+  },
+  {
+   "de": "area-geometry",
+   "a": "smooth-manifolds",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsManifold",
+     "Mathlib.Geometry.Manifold.IsManifold.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-grouptheory",
+   "a": "free-groups",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "FreeGroup",
+     "Mathlib.GroupTheory.FreeGroup.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-grouptheory",
+   "a": "mathlib-grouptheory-groupaction",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-grouptheory",
+   "a": "mathlib-grouptheory-perm",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-grouptheory",
+   "a": "mathlib-grouptheory-specificgroups",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-grouptheory",
+   "a": "quotient-groups",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "QuotientGroup.mk'",
+     "Mathlib.GroupTheory.QuotientGroup.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-grouptheory",
+   "a": "solvable-groups",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsSolvable",
+     "Mathlib.GroupTheory.Solvable"
+    ]
+   }
+  },
+  {
+   "de": "area-grouptheory",
+   "a": "sylow-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Sylow",
+     "Mathlib.GroupTheory.Sylow"
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "bases-and-dimension",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Module.Basis",
+     "Mathlib.LinearAlgebra.Basis.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "bilinear-forms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "LinearMap.BilinForm",
+     "Mathlib.LinearAlgebra.BilinearMap"
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "collinearity-coplanarity",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Collinear",
+     "Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional"
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "duality-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Module.Dual",
+     "Mathlib.LinearAlgebra.Dual.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-data-dfinsupp",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-data-finsupp",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-data-matrix",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-basis",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-cliffordalgebra",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-dimension",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-dual",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-finsupp",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-linearindependent",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-rootsystem",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-span",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "mathlib-linearalgebra-tensorproduct",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "projective-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Projectivization",
+     "Mathlib.LinearAlgebra.Projectivization.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "tensor-products",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "TensorProduct",
+     "Mathlib.LinearAlgebra.TensorProduct.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-linearalgebra",
+   "a": "triangle-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Affine.Triangle",
+     "Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-logic",
+   "a": "mathlib-logic-basic",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-logic",
+   "a": "mathlib-logic-equiv",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-logic",
+   "a": "mathlib-logic-function",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "conditional-expectation",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MeasureTheory.condExp",
+     "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "descriptive-set-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "StandardBorelSpace",
+     "Mathlib.MeasureTheory.Constructions.Polish.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "lebesgue-integration",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MeasureTheory.integral",
+     "Mathlib.MeasureTheory.Integral.Bochner.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "mathlib-measuretheory-group",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "mathlib-measuretheory-integral",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "mathlib-measuretheory-outermeasure",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "mathlib-measuretheory-vectormeasure",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "measure-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MeasurableSpace",
+     "Mathlib.MeasureTheory.MeasurableSpace.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-measuretheory",
+   "a": "random-variables",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Measurable",
+     "Mathlib.MeasureTheory.MeasurableSpace.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-modeltheory",
+   "a": "fol-metatheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "FirstOrder.Language",
+     "Mathlib.ModelTheory.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-modeltheory",
+   "a": "model-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "FirstOrder.Language.Structure",
+     "Mathlib.ModelTheory.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-modeltheory",
+   "a": "semilinear-sets",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsSemilinearSet",
+     "Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "algebraic-number-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "NumberField",
+     "Mathlib.NumberTheory.NumberField.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "elementary-number-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Nat.Prime",
+     "Mathlib.Data.Nat.Prime.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "infinite-places",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "NumberField.InfinitePlace",
+     "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-data-enat",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-data-int",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-data-nat",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-data-num",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-data-pnat",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-data-rat",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-numbertheory-arithmeticfunction",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-numbertheory-lseries",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "mathlib-numbertheory-modularforms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "modular-forms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ModularForm",
+     "Mathlib.NumberTheory.ModularForms.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "number-fields",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "NumberField",
+     "Mathlib.NumberTheory.NumberField.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "p-adic-valuations",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Padic",
+     "Mathlib.NumberTheory.Padics.PadicNumbers"
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "riemann-zeta",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "riemannZeta",
+     "Mathlib.NumberTheory.LSeries.RiemannZeta"
+    ]
+   }
+  },
+  {
+   "de": "area-numbertheory",
+   "a": "slash-invariant-forms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "SlashInvariantForm",
+     "Mathlib.NumberTheory.ModularForms.SlashInvariantForms"
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "intervals",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Set.Icc",
+     "Mathlib.Order.Interval.Set.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-booleanalgebra",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-bounds",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-category",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-completelattice",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-conditionallycompletelattice",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-filter",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-heyting",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-hom",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-interval",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-monotone",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-succpred",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "mathlib-order-upperlower",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "partial-orders",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "PartialOrder",
+     "Mathlib.Order.Defs.PartialOrder"
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "sequences-series",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Filter.Tendsto",
+     "Mathlib.Order.Filter.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-ordertheory",
+   "a": "ultraproducts",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Filter.Germ",
+     "Mathlib.Order.Filter.Germ.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-probability",
+   "a": "markov-chains",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ProbabilityTheory.Kernel",
+     "Mathlib.Probability.Kernel.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-probability",
+   "a": "martingale-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MeasureTheory.Martingale",
+     "Mathlib.Probability.Martingale.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-probability",
+   "a": "mathlib-probability-distributions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-probability",
+   "a": "mathlib-probability-independence",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-probability",
+   "a": "mathlib-probability-moments",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-probability",
+   "a": "probability-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ProbabilityTheory.Kernel",
+     "Mathlib.Probability.Kernel.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-probability",
+   "a": "stochastic-processes",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MeasureTheory.Filtration",
+     "Mathlib.Probability.Process.Filtration"
+    ]
+   }
+  },
+  {
+   "de": "area-representationtheory",
+   "a": "character-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "FDRep.character",
+     "Mathlib.RepresentationTheory.Character"
+    ]
+   }
+  },
+  {
+   "de": "area-representationtheory",
+   "a": "mathlib-representationtheory-homological",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-representationtheory",
+   "a": "representation-theory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Rep",
+     "Mathlib.RepresentationTheory.Rep"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "derivations",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Derivation",
+     "Mathlib.RingTheory.Derivation.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "different-ideal",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "differentIdeal",
+     "Mathlib.RingTheory.DedekindDomain.Different"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "generating-functions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "PowerSeries",
+     "Mathlib.RingTheory.PowerSeries.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "homogeneous-ideals",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "HomogeneousIdeal",
+     "Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "homogeneous-localization",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "HomogeneousLocalization",
+     "Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "ideal-class-group",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ClassGroup",
+     "Mathlib.RingTheory.ClassGroup"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "ideals-quotient-rings",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Ideal",
+     "Mathlib.RingTheory.Ideal.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "localization",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsLocalization",
+     "Mathlib.RingTheory.Localization.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-dedekinddomain",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-extension",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-fractionalideal",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-hahnseries",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-integralclosure",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-localization",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-mvpolynomial",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-mvpowerseries",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-polynomial",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-powerseries",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-spectrum",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-tensorproduct",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "mathlib-ringtheory-wittvector",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "noetherian-rings",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsNoetherianRing",
+     "Mathlib.RingTheory.Noetherian.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-ringtheory",
+   "a": "unique-factorization",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "UniqueFactorizationMonoid",
+     "Mathlib.RingTheory.UniqueFactorizationDomain.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "cardinals",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Cardinal",
+     "Mathlib.SetTheory.Cardinal.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "hereditarily-finite-sets",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Lists",
+     "Mathlib.SetTheory.Lists"
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "large-cardinals",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Cardinal.IsInaccessible",
+     "Mathlib.SetTheory.Cardinal.Regular"
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "mathlib-data-fin",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "mathlib-data-set",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "mathlib-data-sum",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "mathlib-settheory-zfc",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "ordinals",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Ordinal",
+     "Mathlib.SetTheory.Ordinal.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "sets",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Set",
+     "Mathlib.Data.Set.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "zfc-classes",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Class",
+     "Mathlib.SetTheory.ZFC.Class"
+    ]
+   }
+  },
+  {
+   "de": "area-settheory",
+   "a": "zfc-sets",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ZFSet",
+     "Mathlib.SetTheory.ZFC.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "compactness",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "CompactSpace",
+     "Mathlib.Topology.Defs.Filter"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "congruence-transformations",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Congruent",
+     "Mathlib.Topology.MetricSpace.Congruence"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "connectedness",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ConnectedSpace",
+     "Mathlib.Topology.Connected.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "covering-spaces",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "IsCoveringMap",
+     "Mathlib.Topology.Covering.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "differential-forms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ContinuousAlternatingMap",
+     "Mathlib.Topology.Algebra.Module.Alternating.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "functional-analysis",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "ContinuousLinearMap",
+     "Mathlib.Topology.Algebra.Module.LinearMap"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "harmonic-analysis",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "PontryaginDual",
+     "Mathlib.Topology.Algebra.PontryaginDual"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "holder-continuity",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "HolderWith",
+     "Mathlib.Topology.MetricSpace.Holder"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-category",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-compactness",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-constructions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-continuousmap",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-emetricspace",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-instances",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-openpartialhomeomorph",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-order",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-semicontinuity",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "mathlib-topology-sets",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "metric-spaces",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MetricSpace",
+     "Mathlib.Topology.MetricSpace.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "point-set-topology",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "TopologicalSpace",
+     "Mathlib.Topology.Defs.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "separation-axioms",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "T0Space",
+     "Mathlib.Topology.Separation.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-topology",
+   "a": "similarity-transformations",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Similar",
+     "Mathlib.Topology.MetricSpace.Similarity"
+    ]
+   }
+  },
+  {
+   "de": "arithmetic-geometry",
+   "a": "algebraic-topology",
+   "grupo": "analogía",
+   "veredicto": "al revés",
+   "relacion": "usa",
+   "testigo": [
+    "AlgebraicGeometry.Scheme",
+    "TopCat"
+   ]
+  },
+  {
+   "de": "cardinals",
+   "a": "forcing",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cardinals",
+   "a": "large-cardinals",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Cardinal.IsInaccessible",
+    "Cardinal"
+   ]
+  },
+  {
+   "de": "cat-basics",
+   "a": "area-categorytheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "functors",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "CategoryTheory.Functor",
+    "CategoryTheory.Category"
+   ]
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-adjunction",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-limits",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-localization",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-monoidal",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-morphismproperty",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-objectproperty",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-shift",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-subobject",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-triangulated",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cat-basics",
+   "a": "monoidal-categories",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "CategoryTheory.MonoidalCategory",
+    "CategoryTheory.Category"
+   ]
+  },
+  {
+   "de": "cic",
+   "a": "algorithm-analysis",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "area-computability",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "homotopy-type-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "lambda-calculus",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "lean-kernel",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-aesop",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-apply",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-calc",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-exact",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-induction",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-omega",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-rewrite",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-ring",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "cic",
+   "a": "tactic-simp",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "circle-geometry",
+   "a": "unit-circle",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "commutative-algebra",
+   "a": "algebraic-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "AlgebraicGeometry.Scheme",
+    "CommRingCat"
+   ]
+  },
+  {
+   "de": "commutative-algebra",
+   "a": "derivations",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "no",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "commutative-algebra",
+   "a": "different-ideal",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "differentIdeal",
+    "CommRing"
+   ]
+  },
+  {
+   "de": "commutative-algebra",
+   "a": "homogeneous-ideals",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Ideal.IsHomogeneous",
+    "Ideal"
+   ]
+  },
+  {
+   "de": "commutative-algebra",
+   "a": "homogeneous-localization",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "HomogeneousLocalization",
+    "CommRing"
+   ]
+  },
+  {
+   "de": "compactness-theorem",
+   "a": "ultraproducts",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "complex-analysis",
+   "a": "analytic-number-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "complex-analysis",
+   "a": "complex-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "complex-analysis",
+   "a": "holomorphic-functions",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "complex-analysis",
+   "a": "upper-half-plane",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "computability-theory",
+   "a": "computational-complexity",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "computability-theory",
+   "a": "formal-languages",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "computability-theory",
+   "a": "partial-functions",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "computability-theory",
+   "a": "partial-recursive-functions",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "computability-theory",
+   "a": "primitive-recursive-functions",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "computability-theory",
+   "a": "turing-degrees",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "computability-theory",
+   "a": "turing-machines",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "computational-complexity",
+   "a": "np-completeness",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "contour-integration",
+   "a": "residue-theorem",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "convex-optimization",
+   "a": "duality-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "convex-optimization",
+   "a": "linear-programming",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "convexity",
+   "a": "convex-optimization",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "derivations",
+   "a": "left-invariant-derivations",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "LeftInvariantDerivation",
+    "Derivation"
+   ]
+  },
+  {
+   "de": "derived-category",
+   "a": "graded-objects",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "differential-geometry",
+   "a": "complex-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "differential-geometry",
+   "a": "differential-topology",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "differential-geometry",
+   "a": "lie-groups",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "LieGroup",
+    "IsManifold"
+   ]
+  },
+  {
+   "de": "differential-geometry",
+   "a": "smooth-manifolds",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "differential-geometry",
+   "a": "symplectic-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "divisibility-gcd",
+   "a": "modular-arithmetic",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "divisibility-gcd",
+   "a": "prime-factorization",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "eigen-theory",
+   "a": "canonical-forms",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "elementary-number-theory",
+   "a": "analytic-number-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "elementary-number-theory",
+   "a": "divisibility-gcd",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "enumerative-combinatorics",
+   "a": "algebraic-combinatorics",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "enumerative-combinatorics",
+   "a": "discrete-optimization",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "enumerative-combinatorics",
+   "a": "generating-functions",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "enumerative-combinatorics",
+   "a": "inclusion-exclusion",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "enumerative-combinatorics",
+   "a": "partitions",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "enumerative-combinatorics",
+   "a": "probabilistic-method",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "enumerative-combinatorics",
+   "a": "ramsey-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "ergodic-theory",
+   "a": "flows",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "ergodic-theory",
+   "a": "rotation-number",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "euclidean-geometry",
+   "a": "circle-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "euclidean-geometry",
+   "a": "collinearity-coplanarity",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "euclidean-geometry",
+   "a": "projective-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "euclidean-geometry",
+   "a": "similarity-transformations",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "euclidean-geometry",
+   "a": "triangle-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "exact-sequences",
+   "a": "abelian-categories",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "exact-sequences",
+   "a": "derived-category",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "exact-sequences",
+   "a": "homological-algebra",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "extremal-combinatorics",
+   "a": "extremal-graphs",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "field-extensions",
+   "a": "finite-fields",
+   "grupo": "dependencia a mano",
+   "veredicto": "al revés",
+   "relacion": "usa",
+   "testigo": [
+    "IntermediateField",
+    "Field"
+   ],
+   "medidas": {
+    "instancia": "adelante",
+    "construccion": "no"
+   }
+  },
+  {
+   "de": "field-extensions",
+   "a": "galois-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "IsGalois",
+    "Algebra"
+   ]
+  },
+  {
+   "de": "field-extensions",
+   "a": "number-fields",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "field-extensions",
+   "a": "splitting-fields",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Polynomial.IsSplittingField",
+    "Algebra"
+   ]
+  },
+  {
+   "de": "field-theory",
+   "a": "algebraic-number-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "NumberField",
+    "Field"
+   ]
+  },
+  {
+   "de": "field-theory",
+   "a": "arithmetic-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "field-theory",
+   "a": "field-extensions",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "IntermediateField",
+    "Field"
+   ]
+  },
+  {
+   "de": "finite-sets",
+   "a": "finite-sums",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Finset.sum",
+    "Finset"
+   ]
+  },
+  {
+   "de": "finite-sums",
+   "a": "sequences-series",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "HasSum",
+    "Finset.sum"
+   ]
+  },
+  {
+   "de": "fol-deduction",
+   "a": "area-logic",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "area-modeltheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "cic",
+   "grupo": "traducción",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "fol-metatheory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "mathlib-logic-basic",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "mathlib-logic-equiv",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "mathlib-logic-function",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "proof-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "strategy-contradiction",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-deduction",
+   "a": "zfc-axioms",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-metatheory",
+   "a": "computability-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fol-metatheory",
+   "a": "model-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "FirstOrder.Language.Structure",
+    "FirstOrder.Language"
+   ]
+  },
+  {
+   "de": "functional-analysis",
+   "a": "banach-spaces",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "functional-analysis",
+   "a": "harmonic-analysis",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "functional-analysis",
+   "a": "hilbert-spaces",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "ContinuousLinearMap.adjoint",
+    "ContinuousLinearMap"
+   ]
+  },
+  {
+   "de": "functional-analysis",
+   "a": "operator-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "functional-analysis",
+   "a": "pde-techniques",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "functional-analysis",
+   "a": "variational-methods",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "functors",
+   "a": "adjunctions",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "CategoryTheory.Adjunction",
+    "CategoryTheory.Functor"
+   ]
+  },
+  {
+   "de": "functors",
+   "a": "algebraic-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "functors",
+   "a": "algebraic-topology",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "functors",
+   "a": "higher-category-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "functors",
+   "a": "homological-algebra",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "no",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "functors",
+   "a": "homological-algebra-cat",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "atrás",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "functors",
+   "a": "homotopy-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "functors",
+   "a": "limits",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "CategoryTheory.Limits.Cone",
+    "CategoryTheory.Functor"
+   ]
+  },
+  {
+   "de": "functors",
+   "a": "nat-trans",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "functors",
+   "a": "operator-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "functors",
+   "a": "yoneda-lemma",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "fundamental-group",
+   "a": "covering-spaces",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "graph-theory",
+   "a": "discrete-optimization",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "graph-theory",
+   "a": "extremal-combinatorics",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "graph-theory",
+   "a": "graph-coloring",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "SimpleGraph.Coloring",
+    "SimpleGraph"
+   ]
+  },
+  {
+   "de": "graph-theory",
+   "a": "matching-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "graph-theory",
+   "a": "planar-graphs",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "graph-theory",
+   "a": "ramsey-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "group-actions",
+   "a": "representation-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Rep",
+    "Action"
+   ]
+  },
+  {
+   "de": "group-actions",
+   "a": "sylow-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Sylow.mulAction",
+    "MulAction"
+   ]
+  },
+  {
+   "de": "group-homomorphisms",
+   "a": "quotient-groups",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "QuotientGroup.mk'",
+    "MonoidHom"
+   ]
+  },
+  {
+   "de": "group-theory",
+   "a": "abelian-groups",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "CommGroup",
+    "Group"
+   ]
+  },
+  {
+   "de": "group-theory",
+   "a": "algebraic-combinatorics",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "group-theory",
+   "a": "free-groups",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "adelante",
+    "construccion": "no"
+   }
+  },
+  {
+   "de": "group-theory",
+   "a": "group-actions",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Action",
+    "MonoidHom"
+   ]
+  },
+  {
+   "de": "group-theory",
+   "a": "group-homomorphisms",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "group-theory",
+   "a": "representation-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Representation",
+    "MonoidHom"
+   ]
+  },
+  {
+   "de": "group-theory",
+   "a": "ring-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "RingHom",
+    "MonoidHom"
+   ]
+  },
+  {
+   "de": "group-theory",
+   "a": "subgroups-cosets",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "hilbert-spaces",
+   "a": "spectral-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "holomorphic-functions",
+   "a": "conformal-maps",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "holomorphic-functions",
+   "a": "contour-integration",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "homological-algebra",
+   "a": "algebraic-topology",
+   "grupo": "analogía",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "homological-algebra",
+   "a": "derived-category",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "homological-algebra",
+   "a": "homological-algebra-cat",
+   "grupo": "traducción",
+   "veredicto": "al revés",
+   "relacion": "usa",
+   "testigo": [
+    "DerivedCategory",
+    "CategoryTheory.Abelian"
+   ]
+  },
+  {
+   "de": "homological-algebra",
+   "a": "sheafed-space-complexes",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "homological-algebra-cat",
+   "a": "homological-algebra",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "DerivedCategory",
+    "CategoryTheory.Abelian"
+   ]
+  },
+  {
+   "de": "homotopy-theory",
+   "a": "homotopy-type-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "ideals-quotient-rings",
+   "a": "affine-varieties",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "ideals-quotient-rings",
+   "a": "localization",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "ideals-quotient-rings",
+   "a": "noetherian-rings",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "ideals-quotient-rings",
+   "a": "unique-factorization",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "formal-verification",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-aesop",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-apply",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-calc",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-exact",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-induction",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-omega",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-rewrite",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-ring",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lean-kernel",
+   "a": "tactic-simp",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "lie-algebras",
+   "a": "lie-algebra-morphisms",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "LieHom",
+    "LieAlgebra"
+   ]
+  },
+  {
+   "de": "limits",
+   "a": "abelian-categories",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "limits",
+   "a": "homological-algebra-cat",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "limits",
+   "a": "universal-properties",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "limits-continuity",
+   "a": "differentiation",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "limits-continuity",
+   "a": "riemann-integration",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "linear-algebra",
+   "a": "bases-and-dimension",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Module.Basis",
+    "Module"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "bilinear-forms",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "LinearMap.BilinForm",
+    "Module"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "convexity",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "linear-algebra",
+   "a": "eigen-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Module.End",
+    "Module"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "inner-product-spaces",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "InnerProductSpace",
+    "Module"
+   ]
+  },
+  {
+   "de": "matching-theory",
+   "a": "matchings",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "measure-theory",
+   "a": "conditional-expectation",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "MeasureTheory.condExp",
+    "MeasurableSpace"
+   ]
+  },
+  {
+   "de": "measure-theory",
+   "a": "ergodic-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "MeasureTheory.MeasurePreserving",
+    "MeasurableSpace"
+   ]
+  },
+  {
+   "de": "measure-theory",
+   "a": "lebesgue-integration",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "MeasureTheory.integral",
+    "MeasurableSpace"
+   ]
+  },
+  {
+   "de": "model-theory",
+   "a": "compactness-theorem",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "model-theory",
+   "a": "computability-theory",
+   "grupo": "analogía",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "model-theory",
+   "a": "semilinear-sets",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "modular-arithmetic",
+   "a": "diophantine-equations",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "modular-arithmetic",
+   "a": "quadratic-residues",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "module-theory",
+   "a": "character-modules",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "module-theory",
+   "a": "commutative-algebra",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "module-theory",
+   "a": "exact-sequences",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "module-theory",
+   "a": "homological-algebra",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "module-theory",
+   "a": "lie-algebras",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "module-theory",
+   "a": "projective-injective-modules",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "module-theory",
+   "a": "representation-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Rep",
+    "ModuleCat"
+   ]
+  },
+  {
+   "de": "module-theory",
+   "a": "tensor-products",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "monoids",
+   "a": "finite-sums",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Finset.prod",
+    "CommMonoid"
+   ]
+  },
+  {
+   "de": "monoids",
+   "a": "group-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "Group",
+    "Monoid"
+   ]
+  },
+  {
+   "de": "nat-trans",
+   "a": "higher-category-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "number-fields",
+   "a": "ideal-class-group",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "number-fields",
+   "a": "infinite-places",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "number-fields",
+   "a": "p-adic-valuations",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "operator-theory",
+   "a": "homological-algebra-cat",
+   "grupo": "analogía",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "ordered-rings",
+   "a": "convexity",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "ordered-rings",
+   "a": "real-analysis",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "adelante",
+    "construccion": "no"
+   }
+  },
+  {
+   "de": "ordinals",
+   "a": "descriptive-set-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "partial-orders",
+   "a": "intervals",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "partial-orders",
+   "a": "ordered-rings",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "IsStrictOrderedRing",
+    "PartialOrder"
+   ]
+  },
+  {
+   "de": "pde-techniques",
+   "a": "variational-methods",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "point-set-topology",
+   "a": "algebraic-topology",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Path.Homotopy",
+    "TopologicalSpace"
+   ]
+  },
+  {
+   "de": "point-set-topology",
+   "a": "compactness",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "CompactSpace",
+    "TopologicalSpace"
+   ]
+  },
+  {
+   "de": "point-set-topology",
+   "a": "connectedness",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "ConnectedSpace",
+    "TopologicalSpace"
+   ]
+  },
+  {
+   "de": "point-set-topology",
+   "a": "descriptive-set-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "PolishSpace",
+    "TopologicalSpace"
+   ]
+  },
+  {
+   "de": "point-set-topology",
+   "a": "differential-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "IsManifold",
+    "TopologicalSpace"
+   ]
+  },
+  {
+   "de": "point-set-topology",
+   "a": "differential-topology",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "IsManifold",
+    "TopologicalSpace"
+   ]
+  },
+  {
+   "de": "point-set-topology",
+   "a": "ergodic-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "point-set-topology",
+   "a": "functional-analysis",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "ContinuousLinearMap",
+    "TopologicalSpace"
+   ]
+  },
+  {
+   "de": "point-set-topology",
+   "a": "geometric-topology",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "point-set-topology",
+   "a": "holder-continuity",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "point-set-topology",
+   "a": "separation-axioms",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "T0Space",
+    "TopologicalSpace"
+   ]
+  },
+  {
+   "de": "point-set-topology",
+   "a": "sheafed-space-complexes",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "no",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "probability-theory",
+   "a": "ergodic-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "probability-theory",
+   "a": "martingale-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "probability-theory",
+   "a": "probabilistic-method",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "probability-theory",
+   "a": "random-variables",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "probability-theory",
+   "a": "stochastic-processes",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "proof-theory",
+   "a": "algorithm-analysis",
+   "grupo": "traducción",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "proof-theory",
+   "a": "incompleteness",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "quotient-groups",
+   "a": "solvable-groups",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "random-variables",
+   "a": "conditional-expectation",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "random-variables",
+   "a": "limit-theorems",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "complex-analysis",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "convex-optimization",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "differential-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "exponential-logarithm",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Real.exp",
+    "Real"
+   ]
+  },
+  {
+   "de": "real-analysis",
+   "a": "functional-analysis",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "no",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "real-analysis",
+   "a": "harmonic-analysis",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "limits-continuity",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "measure-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "atrás",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "real-analysis",
+   "a": "metric-spaces",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "MetricSpace",
+    "Real"
+   ]
+  },
+  {
+   "de": "real-analysis",
+   "a": "pde-techniques",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "probability-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "sequences-series",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "symplectic-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "real-analysis",
+   "a": "trigonometric-functions",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Real.sin",
+    "Real"
+   ]
+  },
+  {
+   "de": "real-analysis",
+   "a": "variational-methods",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "representation-theory",
+   "a": "character-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "FDRep.character",
+    "FDRep"
+   ]
+  },
+  {
+   "de": "ring-theory",
+   "a": "algebraic-number-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "ring-theory",
+   "a": "commutative-algebra",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "CommRing",
+    "Ring"
+   ]
+  },
+  {
+   "de": "ring-theory",
+   "a": "field-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "Field",
+    "Ring"
+   ]
+  },
+  {
+   "de": "ring-theory",
+   "a": "generating-functions",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "adelante",
+    "construccion": "no"
+   }
+  },
+  {
+   "de": "ring-theory",
+   "a": "ideals-quotient-rings",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "ring-theory",
+   "a": "module-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "ModuleCat",
+    "Ring"
+   ]
+  },
+  {
+   "de": "ring-theory",
+   "a": "ordered-rings",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "ring-theory",
+   "a": "p-adic-valuations",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "Valuation",
+    "Ring"
+   ]
+  },
+  {
+   "de": "ring-theory",
+   "a": "polynomial-rings",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "adelante",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "schemes",
+   "a": "projective-varieties",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "usa",
+   "testigo": [
+    "AlgebraicGeometry.Proj",
+    "AlgebraicGeometry.Scheme"
+   ]
+  },
+  {
+   "de": "sets",
+   "a": "finite-sets",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "medidas": {
+    "instancia": "atrás",
+    "construccion": "adelante"
+   }
+  },
+  {
+   "de": "sets",
+   "a": "monoids",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "sets",
+   "a": "partial-orders",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "sheafed-space-complexes",
+   "a": "arithmetic-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "AlgebraicGeometry.Scheme",
+    "AlgebraicGeometry.SheafedSpace"
+   ]
+  },
+  {
+   "de": "similarity-transformations",
+   "a": "congruence-transformations",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "slash-invariant-forms",
+   "a": "modular-forms",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "relacion": "extiende",
+   "testigo": [
+    "ModularForm",
+    "SlashInvariantForm"
+   ]
+  },
+  {
+   "de": "smooth-manifolds",
+   "a": "differential-forms",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "smooth-manifolds",
+   "a": "riemannian-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "solvable-groups",
+   "a": "galois-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "stochastic-processes",
+   "a": "brownian-motion",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "stochastic-processes",
+   "a": "markov-chains",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "strategy-contradiction",
+   "a": "proof-theory",
+   "grupo": "analogía",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-apply",
+   "a": "strategy-backward",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-apply",
+   "a": "strategy-construction",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-apply",
+   "a": "strategy-forward",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-exact",
+   "a": "strategy-backward",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-exact",
+   "a": "strategy-construction",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-exact",
+   "a": "strategy-contradiction",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-induction",
+   "a": "strategy-cases",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-induction",
+   "a": "strategy-inductive",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-rewrite",
+   "a": "strategy-forward",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-simp",
+   "a": "strategy-cases",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "tactic-simp",
+   "a": "strategy-inductive",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "turing-machines",
+   "a": "finite-automata",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-algebra",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-algebraicgeometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-algebraictopology",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-analysis",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-combinatorics",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-dynamics",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-fieldtheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-geometry",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-grouptheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-linearalgebra",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-measuretheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-numbertheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-ordertheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-probability",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-representationtheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-ringtheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-settheory",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "area-topology",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "cardinals",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "cat-basics",
+   "grupo": "analogía",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "elementary-number-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "enumerative-combinatorics",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "euclidean-geometry",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "graph-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "group-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "linear-algebra",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-bigoperators",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-category",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-charp",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-directsum",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-lie",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-monoidalgebra",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-mvpolynomial",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-order",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-polynomial",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-quaternion",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebra-star",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebraicgeometry-ellipticcurve",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebraicgeometry-morphisms",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-algebraictopology-simplicialset",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-asymptotics",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-boxintegral",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-complex",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-convex",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-distribution",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-fourier",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-locallyconvex",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-meromorphic",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-rclike",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-real",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-analysis-specialfunctions",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-combinatorics-additive",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-combinatorics-matroid",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-combinatorics-setfamily",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-dfinsupp",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-enat",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-ennreal",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-ereal",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-fin",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-finset",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-finsupp",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-int",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-list",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-matrix",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-multiset",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-nat",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-nnreal",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-num",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-pnat",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-rat",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-real",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-seq",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-set",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-sum",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-data-sym",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-fieldtheory-ratfunc",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-geometry-euclidean",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-geometry-ringedspace",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-grouptheory-groupaction",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-grouptheory-perm",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-grouptheory-specificgroups",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-basis",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-cliffordalgebra",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-dimension",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-dual",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-finsupp",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-linearindependent",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-rootsystem",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-span",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-linearalgebra-tensorproduct",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-measuretheory-group",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-measuretheory-integral",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-measuretheory-outermeasure",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-measuretheory-vectormeasure",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-numbertheory-arithmeticfunction",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-numbertheory-lseries",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-numbertheory-modularforms",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-booleanalgebra",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-bounds",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-category",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-completelattice",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-conditionallycompletelattice",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-filter",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-heyting",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-hom",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-interval",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-monotone",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-succpred",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-order-upperlower",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-probability-distributions",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-probability-independence",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-probability-moments",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-representationtheory-homological",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-dedekinddomain",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-extension",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-fractionalideal",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-hahnseries",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-integralclosure",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-localization",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-mvpolynomial",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-mvpowerseries",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-polynomial",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-powerseries",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-spectrum",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-tensorproduct",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-ringtheory-wittvector",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-settheory-zfc",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-category",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-compactness",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-constructions",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-continuousmap",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-emetricspace",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-instances",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-openpartialhomeomorph",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-order",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-semicontinuity",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "mathlib-topology-sets",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "ordinals",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "point-set-topology",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "real-analysis",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "ring-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "sets",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "zfc-classes",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin denotación"
+  },
+  {
+   "de": "zfc-classes",
+   "a": "zfc-sets",
+   "grupo": "dependencia a mano",
+   "veredicto": "al revés",
+   "relacion": "usa",
+   "testigo": [
+    "Class",
+    "ZFSet"
+   ]
+  },
+  {
+   "de": "zfc-sets",
+   "a": "hereditarily-finite-sets",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación"
+  }
+ ],
+ "colimites_sobre_verdad": {
+  "registrados": 32,
+  "siguen": 2,
+  "filas": [
+   {
+    "apice": "descriptive-set-theory",
+    "componentes": [
+     "ordinals",
+     "point-set-topology"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "homological-algebra",
+    "componentes": [
+     "exact-sequences",
+     "functors",
+     "homological-algebra-cat",
+     "module-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "homological-algebra",
+    "componentes": [
+     "exact-sequences",
+     "homological-algebra-cat"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "homological-algebra",
+    "componentes": [
+     "exact-sequences",
+     "functors",
+     "homological-algebra-cat"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "homological-algebra",
+    "componentes": [
+     "exact-sequences",
+     "homological-algebra-cat",
+     "module-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "representation-theory",
+    "componentes": [
+     "group-actions",
+     "group-theory",
+     "module-theory"
+    ],
+    "veredicto": "colímite"
+   },
+   {
+    "apice": "representation-theory",
+    "componentes": [
+     "group-actions",
+     "module-theory"
+    ],
+    "veredicto": "colímite"
+   },
+   {
+    "apice": "algebraic-geometry",
+    "componentes": [
+     "commutative-algebra",
+     "functors"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "complex-geometry",
+    "componentes": [
+     "complex-analysis",
+     "differential-geometry"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "operator-theory",
+    "componentes": [
+     "functional-analysis",
+     "functors"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "homotopy-type-theory",
+    "componentes": [
+     "cic",
+     "homotopy-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "algebraic-geometry",
+     "algebraic-number-theory",
+     "field-theory",
+     "sheafed-space-complexes"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "algebraic-geometry",
+     "algebraic-number-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "algebraic-geometry",
+     "field-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "algebraic-number-theory",
+     "sheafed-space-complexes"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "field-theory",
+     "sheafed-space-complexes"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "algebraic-geometry",
+     "algebraic-number-theory",
+     "field-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "algebraic-geometry",
+     "algebraic-number-theory",
+     "sheafed-space-complexes"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "algebraic-geometry",
+     "field-theory",
+     "sheafed-space-complexes"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "arithmetic-geometry",
+    "componentes": [
+     "algebraic-number-theory",
+     "field-theory",
+     "sheafed-space-complexes"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "ergodic-theory",
+    "componentes": [
+     "measure-theory",
+     "point-set-topology",
+     "probability-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "ergodic-theory",
+    "componentes": [
+     "measure-theory",
+     "point-set-topology"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "ergodic-theory",
+    "componentes": [
+     "point-set-topology",
+     "probability-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "ordered-rings",
+    "componentes": [
+     "partial-orders",
+     "ring-theory"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "convexity",
+    "componentes": [
+     "linear-algebra",
+     "ordered-rings"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "galois-theory",
+    "componentes": [
+     "field-extensions",
+     "solvable-groups"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "number-fields",
+    "componentes": [
+     "algebraic-number-theory",
+     "field-extensions"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "derived-category",
+    "componentes": [
+     "algebraic-topology",
+     "exact-sequences",
+     "homological-algebra"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "derived-category",
+    "componentes": [
+     "algebraic-topology",
+     "exact-sequences"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "derived-category",
+    "componentes": [
+     "algebraic-topology",
+     "homological-algebra"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "graded-objects",
+    "componentes": [
+     "abelian-groups",
+     "derived-category"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   },
+   {
+    "apice": "affine-varieties",
+    "componentes": [
+     "algebraic-geometry",
+     "ideals-quotient-rings"
+    ],
+    "veredicto": "el ápice ya no es cota"
+   }
+  ]
+ }
+}

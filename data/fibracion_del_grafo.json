@@ -1,34 +1,34 @@
 {
   "grafo": {
-    "nodos": 351,
-    "morfismos": 1580,
-    "hash": "3996bde8593857b3"
+    "nodos": 362,
+    "morfismos": 1652,
+    "hash": "b4bcecf70a9722ea"
   },
-  "skills": 351,
-  "morfismos": 1580,
+  "skills": 362,
+  "morfismos": 1652,
   "areas": 23,
-  "flechas_base": 69,
-  "pares": 6390,
+  "flechas_base": 73,
+  "pares": 6937,
   "levantados": 24,
-  "tasa": 0.0038,
+  "tasa": 0.0035,
   "es_fibracion": false,
   "por_que_falla": {
-    "sin soporte del area de abajo": 5897,
-    "el mayor esta en otra fibra": 304,
-    "hay soporte pero ninguno domina": 165
+    "sin soporte del area de abajo": 6214,
+    "el mayor esta en otra fibra": 449,
+    "hay soporte pero ninguno domina": 250
   },
-  "morfismos_de_orden": 684,
-  "morfismos_dentro_de_area": 401,
-  "morfismos_que_cruzan": 105,
-  "morfismos_al_fundacional": 178,
-  "relaciones_entre_areas_por_clausura": 440,
-  "nulo_media": 0.0424,
+  "morfismos_de_orden": 712,
+  "morfismos_dentro_de_area": 418,
+  "morfismos_que_cruzan": 115,
+  "morfismos_al_fundacional": 179,
+  "relaciones_entre_areas_por_clausura": 462,
+  "nulo_media": 0.0387,
   "nulo_tasas": [
-    0.0446,
-    0.0446,
-    0.0483,
-    0.0374,
-    0.0369
+    0.0348,
+    0.0339,
+    0.0378,
+    0.0453,
+    0.0417
   ],
   "subbase_fibracion": [
     [
@@ -55,19 +55,19 @@
       "Algebra",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "Algebra",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "Algebra",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "Algebra",
@@ -157,7 +157,7 @@
       "Algebra",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "Algebra",
@@ -169,7 +169,7 @@
       "AlgebraicGeometry",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "AlgebraicGeometry",
@@ -181,19 +181,19 @@
       "AlgebraicGeometry",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "AlgebraicGeometry",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "AlgebraicGeometry",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "AlgebraicGeometry",
@@ -283,7 +283,7 @@
       "AlgebraicGeometry",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "AlgebraicGeometry",
@@ -295,7 +295,7 @@
       "AlgebraicTopology",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "AlgebraicTopology",
@@ -307,19 +307,19 @@
       "AlgebraicTopology",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "AlgebraicTopology",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "AlgebraicTopology",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "AlgebraicTopology",
@@ -409,7 +409,7 @@
       "AlgebraicTopology",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "AlgebraicTopology",
@@ -421,7 +421,7 @@
       "Analysis",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "Analysis",
@@ -439,13 +439,13 @@
       "Analysis",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "Analysis",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "Analysis",
@@ -535,7 +535,7 @@
       "Analysis",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "Analysis",
@@ -547,7 +547,7 @@
       "CategoryTheory",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "CategoryTheory",
@@ -565,13 +565,13 @@
       "CategoryTheory",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "CategoryTheory",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "CategoryTheory",
@@ -661,7 +661,7 @@
       "CategoryTheory",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "CategoryTheory",
@@ -673,7 +673,7 @@
       "Combinatorics",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "Combinatorics",
@@ -691,13 +691,13 @@
       "Combinatorics",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "Combinatorics",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "Combinatorics",
@@ -787,7 +787,7 @@
       "Combinatorics",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "Combinatorics",
@@ -799,7 +799,7 @@
       "Dynamics",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "Dynamics",
@@ -817,19 +817,19 @@
       "Dynamics",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "Dynamics",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "Dynamics",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "Dynamics",
@@ -913,7 +913,7 @@
       "Dynamics",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "Dynamics",
@@ -925,7 +925,7 @@
       "FieldTheory",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "FieldTheory",
@@ -943,19 +943,19 @@
       "FieldTheory",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "FieldTheory",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "FieldTheory",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "FieldTheory",
@@ -1039,7 +1039,7 @@
       "FieldTheory",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "FieldTheory",
@@ -1051,7 +1051,7 @@
       "Geometry",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "Geometry",
@@ -1069,19 +1069,19 @@
       "Geometry",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "Geometry",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "Geometry",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "Geometry",
@@ -1165,7 +1165,7 @@
       "Geometry",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "Geometry",
@@ -1177,7 +1177,7 @@
       "GroupTheory",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "GroupTheory",
@@ -1195,19 +1195,19 @@
       "GroupTheory",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "GroupTheory",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "GroupTheory",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "GroupTheory",
@@ -1291,7 +1291,7 @@
       "GroupTheory",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "GroupTheory",
@@ -1303,7 +1303,7 @@
       "LinearAlgebra",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "LinearAlgebra",
@@ -1321,19 +1321,19 @@
       "LinearAlgebra",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "LinearAlgebra",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "LinearAlgebra",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "LinearAlgebra",
@@ -1417,7 +1417,7 @@
       "LinearAlgebra",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "LinearAlgebra",
@@ -1429,7 +1429,7 @@
       "Logic",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "Logic",
@@ -1447,19 +1447,19 @@
       "Logic",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "Logic",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "Logic",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "Logic",
@@ -1537,7 +1537,7 @@
       "Logic",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "Logic",
@@ -1549,7 +1549,7 @@
       "MeasureTheory",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "MeasureTheory",
@@ -1567,19 +1567,19 @@
       "MeasureTheory",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "MeasureTheory",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "MeasureTheory",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "MeasureTheory",
@@ -1663,7 +1663,7 @@
       "MeasureTheory",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "MeasureTheory",
@@ -1675,7 +1675,7 @@
       "ModelTheory",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "ModelTheory",
@@ -1693,19 +1693,19 @@
       "ModelTheory",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "ModelTheory",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "ModelTheory",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "ModelTheory",
@@ -1789,7 +1789,7 @@
       "ModelTheory",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "ModelTheory",
@@ -1801,7 +1801,7 @@
       "OrderTheory",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "OrderTheory",
@@ -1819,19 +1819,19 @@
       "OrderTheory",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "OrderTheory",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "OrderTheory",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "OrderTheory",
@@ -1915,7 +1915,7 @@
       "OrderTheory",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "OrderTheory",
@@ -1927,7 +1927,7 @@
       "Probability",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "Probability",
@@ -1945,19 +1945,19 @@
       "Probability",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "Probability",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "Probability",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "Probability",
@@ -2041,7 +2041,7 @@
       "Probability",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "Probability",
@@ -2053,7 +2053,7 @@
       "RepresentationTheory",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "RepresentationTheory",
@@ -2071,19 +2071,19 @@
       "RepresentationTheory",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "RepresentationTheory",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "RepresentationTheory",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "RepresentationTheory",
@@ -2167,7 +2167,7 @@
       "RepresentationTheory",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "RepresentationTheory",
@@ -2179,7 +2179,7 @@
       "RingTheory",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "RingTheory",
@@ -2197,19 +2197,19 @@
       "RingTheory",
       "Analysis",
       0,
-      44
+      47
     ],
     [
       "RingTheory",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "RingTheory",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "RingTheory",
@@ -2293,7 +2293,7 @@
       "RingTheory",
       "SetTheory",
       0,
-      13
+      16
     ],
     [
       "RingTheory",
@@ -2302,10 +2302,136 @@
       23
     ],
     [
+      "SetTheory",
+      "Algebra",
+      0,
+      58
+    ],
+    [
+      "SetTheory",
+      "AlgebraicGeometry",
+      0,
+      3
+    ],
+    [
+      "SetTheory",
+      "AlgebraicTopology",
+      0,
+      2
+    ],
+    [
+      "SetTheory",
+      "Analysis",
+      0,
+      47
+    ],
+    [
+      "SetTheory",
+      "CategoryTheory",
+      0,
+      24
+    ],
+    [
+      "SetTheory",
+      "Combinatorics",
+      0,
+      23
+    ],
+    [
+      "SetTheory",
+      "Computability",
+      0,
+      14
+    ],
+    [
+      "SetTheory",
+      "Dynamics",
+      0,
+      1
+    ],
+    [
+      "SetTheory",
+      "FieldTheory",
+      0,
+      2
+    ],
+    [
+      "SetTheory",
+      "Geometry",
+      0,
+      24
+    ],
+    [
+      "SetTheory",
+      "GroupTheory",
+      0,
+      4
+    ],
+    [
+      "SetTheory",
+      "LinearAlgebra",
+      0,
+      13
+    ],
+    [
+      "SetTheory",
+      "Logic",
+      0,
+      13
+    ],
+    [
+      "SetTheory",
+      "MeasureTheory",
+      0,
+      5
+    ],
+    [
+      "SetTheory",
+      "ModelTheory",
+      0,
+      1
+    ],
+    [
+      "SetTheory",
+      "NumberTheory",
+      0,
+      27
+    ],
+    [
+      "SetTheory",
+      "OrderTheory",
+      0,
+      13
+    ],
+    [
+      "SetTheory",
+      "Probability",
+      0,
+      15
+    ],
+    [
+      "SetTheory",
+      "RepresentationTheory",
+      0,
+      2
+    ],
+    [
+      "SetTheory",
+      "RingTheory",
+      0,
+      14
+    ],
+    [
+      "SetTheory",
+      "Topology",
+      0,
+      23
+    ],
+    [
       "Topology",
       "Algebra",
       0,
-      55
+      58
     ],
     [
       "Topology",
@@ -2323,19 +2449,19 @@
       "Topology",
       "Analysis",
       1,
-      44
+      47
     ],
     [
       "Topology",
       "CategoryTheory",
       0,
-      23
+      24
     ],
     [
       "Topology",
       "Combinatorics",
       0,
-      22
+      23
     ],
     [
       "Topology",
@@ -2425,32 +2551,32 @@
       "Topology",
       "SetTheory",
       0,
-      13
+      16
     ]
   ],
   "fibras": {
-    "Analysis": 44,
-    "Algebra": 55,
-    "FieldTheory": 2,
-    "Logic": 13,
-    "ModelTheory": 1,
     "LinearAlgebra": 13,
-    "SetTheory": 13,
-    "Probability": 15,
-    "AlgebraicGeometry": 3,
-    "RingTheory": 14,
-    "OrderTheory": 13,
-    "Topology": 23,
-    "AlgebraicTopology": 2,
-    "Geometry": 24,
+    "CategoryTheory": 24,
+    "Combinatorics": 23,
     "Dynamics": 1,
+    "AlgebraicTopology": 2,
     "fundacional": 18,
+    "OrderTheory": 13,
+    "AlgebraicGeometry": 3,
     "NumberTheory": 27,
+    "Topology": 23,
+    "Analysis": 47,
     "MeasureTheory": 5,
     "RepresentationTheory": 2,
-    "Combinatorics": 22,
+    "RingTheory": 14,
+    "Logic": 13,
     "Computability": 14,
-    "CategoryTheory": 23,
-    "GroupTheory": 4
+    "GroupTheory": 4,
+    "FieldTheory": 2,
+    "ModelTheory": 1,
+    "Algebra": 58,
+    "SetTheory": 16,
+    "Geometry": 24,
+    "Probability": 15
   }
 }

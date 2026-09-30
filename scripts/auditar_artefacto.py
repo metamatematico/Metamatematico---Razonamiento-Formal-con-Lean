@@ -69,7 +69,10 @@ VERDAD = {
     "Herald prec": hg["precision"], "Herald cob": hg["cobertura"],
     "Herald nulo p": hn["precision"], "Herald factor": hg["precision"] / hn["precision"],
     "fibracion pares": fi["pares"], "fibracion levantados": fi["levantados"],
-    "fibracion tasa%": 100 * fi["tasa"], "fibracion nulo%": 100 * fi["nulo_media"],
+    # de la cuenta, no de `tasa`: el JSON la redondea a 4 decimales y 24/6937
+    # (0,346 %) se guarda 0,0035, que al imprimirse con un decimal da 0,4
+    "fibracion tasa%": 100 * fi["levantados"] / fi["pares"],
+    "fibracion nulo%": 100 * fi["nulo_media"],
     "morf de orden": fi["morfismos_de_orden"],
     "cruzan de area": fi["morfismos_que_cruzan"],
     "dentro de area": fi["morfismos_dentro_de_area"],
@@ -150,9 +153,11 @@ PARES = [
     ("DAG factor", ("%s×" % _c(V["DAG factor"], 2),)),
     ("docstrings factor", ("%s×" % _c(V["docstrings factor"]),)),
     ("Herald factor", ("%s×" % _c(V["Herald factor"]),)),
-    ("area 62,1 %", ("62,1 %",)),
-    ("area nulo 33,3 %", ("33,3 %",)),
-    ("skill area 38,9 %", ("38,9 %",)),
+    # del JSON y no a mano: «38,9 %» siguio aqui diez dias despues de que la
+    # medida se quedara vieja, y al volver a medir con la tanda 2 dio 39,1
+    ("area equilibrada", ("%s %%" % _c(V["area equilibrada"]),)),
+    ("area nulo", ("%s %%" % _c(V["area nulo"]),)),
+    ("skill area", ("%s %%" % _c(V["skill area"]),)),
     ("ranker 1,57", ("1,57",)),
     ("ranker nulo 2,44", ("2,44",)),
     ("ranker 0,621", ("0,621",)),
@@ -178,9 +183,28 @@ PARES = [
     ("IDENTITY", ("IDENTITY · %d" % V["IDENTITY"], "%d identidades" % V["IDENTITY"])),
     ("ANALOGY", ("ANALOGY · %d" % V["ANALOGY"], "%d analogias" % V["ANALOGY"],
                  "%d analogías" % V["ANALOGY"])),
-    ("552 entran 11 salen", ("552 aristas y solo emiten 11",
-                             "552 aristas y sólo emiten 11", "552 entran")),
-    ("147 aportan nombres", ("147 lo hacen",)),
+]
+# LAS TACTICAS Y LOS NOMBRES, contados como los cuenta quien los dibuja o los
+# ofrece. Iban escritos a mano —«552 entran», «147 lo hacen»— y la tanda 2 del
+# 29-09-2026 los dejo en 585 y 152 sin que nada avisara.
+from nucleo.graph.interpretacion import (                    # noqa: E402
+    nombres_de_trabajo as _ndt, ofrece_nombres as _ofrece)
+_tac = {x.id for x in g.skills if meta[x.id].get("category") == "lean-tactics"}
+_entran = sum(1 for m in g.morphisms if m.target_id in _tac
+              and m.source_id not in _tac and m.morphism_type.name != "IDENTITY")
+_salen = sum(1 for m in g.morphisms if m.source_id in _tac
+             and m.target_id not in _tac and m.morphism_type.name != "IDENTITY")
+_con_nombres = [x.id for x in g.skills
+                if (meta[x.id].get("sort") or "CONCEPTO") == "CONCEPTO"
+                and any(p.strip() for p in re.split(r"[,+]", _ndt(x.id) or ""))]
+#: los que TIENEN nombres pero callan en el prompt (CALLAN_EN_EL_PROMPT): no
+#: «lo hacen», aunque el inventario los cuente entre los nodos con nombres
+_ofrecen = [x for x in _con_nombres if _ofrece(x)]
+PARES += [
+    ("tácticas: entran y salen", ("%d aristas y solo emiten %d" % (_entran, _salen),
+                                  "%d aristas y sólo emiten %d" % (_entran, _salen),
+                                  "%d aristas y emiten %d" % (_entran, _salen))),
+    ("conceptos que ofrecen nombres", ("%d lo hacen" % len(_ofrecen),)),
 ]
 # ── EL LAZO POR PASOS (§18): cada cifra, CALCULADA de su JSON ───────────
 #: No escritas a mano como las de arriba: si se vuelve a medir, la forma
@@ -356,8 +380,22 @@ VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           "DEPENDENCY · 688", "688 morfismos de orden", "105 de 688",
           "MODULO · 125", "IDENTITY · 353", "353 identidades", "352 de 353",
           "73,7 %", "31,3 %", "2,35×", "112 confirmadas", "10 de 6753",
-          "6753 pares", "462 relaciones", "95 de 447", "346 existen", "19,2×",
-          "orden 3 del sistema"]
+          "6753 pares", "95 de 447", "346 existen", "19,2×",
+          "orden 3 del sistema",
+          # el grafo antes de la tanda 2 (29-09-2026), 351 nodos. «462
+          # relaciones» SALIO de esta lista: la clausura de la base volvio a
+          # dar 462 con la tanda, y la cifra vetada paso a ser la buena
+          "351 nodos", "351 objetos", "1 580", "1580 morfismos",
+          "DEPENDENCY · 684", "684 morfismos de orden", "105 de 684",
+          "TRANSLATION · 538", "538 traducciones", "IDENTITY · 351",
+          "351 identidades", "350 de 351", "CONCEPTO · 189", "189 conceptos",
+          "189 nodos", "(206)", "206 curados", "206 a mano", "74,3 %", "30,6 %",
+          "2,43×", "113 confirmadas", "24 de 6390", "6390 pares",
+          "440 de las 506", "552 aristas", "147 lo hacen", "4 639",
+          # el emparejamiento medido con un grafo de hace diez dias
+          "38,9 %", "7,03 conceptos",
+          # docstrings y Herald sobre el grafo de 351 nodos
+          "19,1×", "10,6 % precisión", "9,0× · aporta"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 
