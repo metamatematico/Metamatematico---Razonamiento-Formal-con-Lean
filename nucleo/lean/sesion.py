@@ -333,3 +333,14 @@ class SesionLean:
                 tope: int = TOPE_TACTICA) -> Respuesta:
         """Aplica una táctica a un estado. Es la flecha de la categoría E."""
         return self._pide({"tactic": tactica, "proofState": proof_state}, tope)
+
+    def pasos(self, codigo: str, env=GUARDADO) -> Respuesta:
+        """Elabora una prueba y devuelve, en `crudo["tactics"]`, CADA táctica
+        con los objetivos que tenía delante, su `proofState` y las constantes
+        que usó (`allTactics` del REPL). Es la cadena de la prueba: lo que
+        `nucleo/lean/cadena.py` enseña al alumno paso a paso."""
+        pet = {"cmd": codigo, "allTactics": True}
+        e = self.env if env is GUARDADO else env
+        if e is not None:
+            pet["env"] = e
+        return self._pide(pet, TOPE_CMD)

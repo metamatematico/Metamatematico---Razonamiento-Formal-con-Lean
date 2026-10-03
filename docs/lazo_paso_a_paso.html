@@ -1,0 +1,861 @@
+<title>El lazo paso a paso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ec; --surface:#ffffff; --surface-2:#efeade;
+  --border:#ddd6c2; --border-soft:#e8e2d2;
+  --text:#1b1e17; --text-dim:#4d5247; --muted:#7a7c6d;
+  --red:#514794;  --red-soft:#e8e5f4;
+  --lean:#146b5c; --lean-soft:#daeee8;
+  --llm:#a53a34;  --llm-soft:#f6e0dd;
+  --med:#a96e18;  --med-soft:#f5e8d2;
+  --nulo:#6a6f7d; --nulo-soft:#e7e8ea;
+  --code-bg:#efeade;
+  --shadow:0 1px 2px rgba(30,25,10,.06), 0 8px 24px rgba(30,25,10,.07);
+  --display:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --body:'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --mono:'IBM Plex Mono','SF Mono',Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10131a; --surface:#171b23; --surface-2:#1d222b;
+    --border:#2c323f; --border-soft:#242933;
+    --text:#e9e7df; --text-dim:#b6bbc7; --muted:#858c9e;
+    --red:#9c93e2;  --red-soft:#242038;
+    --lean:#4ec3ac; --lean-soft:#132723;
+    --llm:#e58b83;  --llm-soft:#331e1c;
+    --med:#e4ac54;  --med-soft:#332815;
+    --nulo:#9aa1b2; --nulo-soft:#20242d;
+    --code-bg:#1d222b;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10131a; --surface:#171b23; --surface-2:#1d222b;
+  --border:#2c323f; --border-soft:#242933;
+  --text:#e9e7df; --text-dim:#b6bbc7; --muted:#858c9e;
+  --red:#9c93e2;  --red-soft:#242038;
+  --lean:#4ec3ac; --lean-soft:#132723;
+  --llm:#e58b83;  --llm-soft:#331e1c;
+  --med:#e4ac54;  --med-soft:#332815;
+  --nulo:#9aa1b2; --nulo-soft:#20242d;
+  --code-bg:#1d222b;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+     font-size:17px;line-height:1.68;-webkit-font-smoothing:antialiased}
+a{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;color:var(--text);margin:0}
+code{font-family:var(--mono);font-size:.86em}
+
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1230px;margin:0 auto}
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .toc{position:static!important;height:auto!important;border-right:none!important;
+       border-bottom:1px solid var(--border)}
+}
+.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;height:100vh;overflow-y:auto;
+     padding:38px 20px 40px 30px;border-right:1px solid var(--border)}
+.toc-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+       color:var(--muted);margin:0 0 6px}
+.toc-t{font-family:var(--display);font-size:19px;font-weight:600;margin:0 0 4px}
+.toc-t span{color:var(--med)}
+.toc-s{font-family:var(--display);font-size:12px;color:var(--muted);margin:0 0 22px;line-height:1.45}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:10px;padding:6px 8px;margin:0 -8px;border-radius:6px;color:var(--text-dim);
+       text-decoration:none;font-family:var(--display);font-size:13px;line-height:1.32}
+.toc a:hover{background:var(--surface-2);color:var(--text)}
+.toc a::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);font-size:10.5px;
+               color:var(--muted);padding-top:2px}
+.leyenda{margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:grid;gap:7px;
+         font-family:var(--display);font-size:12px;color:var(--text-dim)}
+.leyenda span{display:flex;align-items:center;gap:8px}
+.leyenda i{width:10px;height:10px;border-radius:3px;flex:none}
+
+main{padding-block:50px 110px;padding-inline:clamp(16px,4vw,62px);min-width:0}
+.hero{margin-bottom:34px}
+.hero-k{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;
+        letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.hero-k .dot{width:7px;height:7px;border-radius:50%;background:var(--med);box-shadow:0 0 0 3px var(--med-soft)}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.07;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--med)}
+.lede{font-size:19px;color:var(--text-dim);max-width:64ch;margin:20px 0 0}
+
+section{padding-top:52px;max-width:960px}
+section+section{border-top:1px solid var(--border);margin-top:24px}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.num{font-family:var(--mono);font-size:13.5px;color:var(--muted)}
+h2{font-size:26px;letter-spacing:-.015em}
+h3{font-size:18px;margin:32px 0 10px;letter-spacing:-.01em}
+p{max-width:68ch;margin:0 0 15px;color:var(--text-dim)}
+p strong,li strong{color:var(--text);font-weight:600}
+ol.l{max-width:70ch;margin:0 0 18px;padding-left:24px;color:var(--text-dim)}
+ol.l li{margin-bottom:10px}
+
+.nota{border:1px solid var(--border);border-left:3px solid var(--med);background:var(--med-soft);
+      border-radius:0 10px 10px 0;padding:15px 19px;margin:22px 0;font-family:var(--display);
+      font-size:14.5px;line-height:1.6;color:var(--text);max-width:68ch}
+.nota.r{border-left-color:var(--red);background:var(--red-soft)}
+.nota.v{border-left-color:var(--lean);background:var(--lean-soft)}
+.nota.a{border-left-color:var(--llm);background:var(--llm-soft)}
+.nota b{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);
+        margin-bottom:7px;font-weight:600}
+.nota p{max-width:none;color:var(--text);margin:0 0 10px}
+.nota p:last-child{margin-bottom:0}
+
+figure{margin:28px 0 34px}
+.marco{border:1px solid var(--border);border-radius:14px;background:var(--surface);
+       padding:20px clamp(10px,2.6vw,26px);overflow-x:auto;box-shadow:var(--shadow)}
+.marco svg{display:block;max-width:100%;height:auto}
+figcaption{font-family:var(--display);font-size:13px;color:var(--muted);margin-top:11px;max-width:70ch;line-height:1.55}
+figcaption b{color:var(--text-dim);font-weight:600}
+
+.tabla{overflow-x:auto;margin:22px 0 30px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+thead th{text-align:left;font-family:var(--display);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+         color:var(--muted);font-weight:600;padding:11px 15px;background:var(--surface-2);
+         border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:11px 15px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--text-dim);line-height:1.5}
+tbody tr:last-child td{border-bottom:none}
+td.mono{font-family:var(--mono);font-size:12.5px;color:var(--text);font-variant-numeric:tabular-nums}
+td strong{color:var(--text);font-weight:600;font-family:var(--display);font-size:14px}
+td .sub{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:99px;
+      border:1px solid var(--border);white-space:nowrap;color:var(--text-dim)}
+.pill.v{color:var(--lean);border-color:var(--lean);background:var(--lean-soft)}
+.pill.a{color:var(--llm);border-color:var(--llm);background:var(--llm-soft)}
+.pill.m{color:var(--med);border-color:var(--med);background:var(--med-soft)}
+.pill.r{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.72;background:var(--code-bg);border:1px solid var(--border);
+    border-radius:10px;padding:15px 18px;overflow-x:auto;max-width:78ch;color:var(--text-dim);
+    font-variant-numeric:tabular-nums;margin:0 0 20px}
+pre b{color:var(--text);font-weight:600}
+pre i{font-style:normal;color:var(--muted)}
+
+.pasos{display:grid;gap:12px;margin:22px 0 28px;max-width:74ch;counter-reset:p;padding:0;list-style:none}
+.pasos li{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;border:1px solid var(--border);
+          border-radius:11px;background:var(--surface);padding:14px 17px}
+.pasos li::before{counter-increment:p;content:counter(p);grid-row:span 3;font-family:var(--mono);
+          font-size:15px;font-weight:600;color:var(--med);width:30px;height:30px;border-radius:50%;
+          border:1.5px solid var(--med);display:grid;place-items:center}
+.pasos h3{margin:2px 0 0;font-size:15.5px}
+.pasos p{font-size:14.5px;margin:0;line-height:1.55}
+.pasos .gate{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--border);font-family:var(--display);
+       font-size:13px;color:var(--muted);max-width:70ch;line-height:1.6}
+footer ul{padding-left:18px;margin:8px 0 14px}
+
+svg .t{font-family:'IBM Plex Sans',system-ui,sans-serif;fill:var(--text)}
+svg .m{font-family:'IBM Plex Mono',monospace;fill:var(--text)}
+svg .d{fill:var(--muted)}
+</style>
+
+<div class="shell">
+<nav class="toc">
+  <p class="toc-k">Metamatemático · diseño</p>
+  <p class="toc-t">El lazo <span>paso a paso</span></p>
+  <p class="toc-s">El modelo propone un paso, Lean lo evalúa,<br>la respuesta condiciona el siguiente.</p>
+  <ol>
+    <li><a href="#diagnostico">Por qué hoy no es un lazo por pasos</a></li>
+    <li><a href="#principio">Dos categorías y una frontera</a></li>
+    <li><a href="#arquitectura">Las piezas y quién habla con quién</a></li>
+    <li><a href="#lazo">El lazo, como algoritmo</a></li>
+    <li><a href="#retro">La retroalimentación</a></li>
+    <li><a href="#recuperacion">La recuperación de premisas y tácticas</a></li>
+    <li><a href="#red">Dónde intermedia la red</a></li>
+    <li><a href="#invariantes">Los invariantes</a></li>
+    <li><a href="#medir">Cómo se decide si entra</a></li>
+    <li><a href="#orden">Orden de construcción</a></li>
+    <li><a href="#construido">Lo que se construyó</a></li>
+  </ol>
+  <div class="leyenda">
+    <span><i style="background:var(--red)"></i>la red — el grafo de conceptos</span>
+    <span><i style="background:var(--llm)"></i>el LLM — propone, puede equivocarse</span>
+    <span><i style="background:var(--lean)"></i>Lean — lo único que decide</span>
+    <span><i style="background:var(--med)"></i>el mediador — pieza nueva</span>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <p class="hero-k"><span class="dot"></span>Propuesta de arquitectura · construida los cinco pasos · 21-09-2026</p>
+    <h1>Un paso, un veredicto de Lean, y <em>el siguiente paso sabe por qué</em></h1>
+    <p class="lede">Diseño del mediador entre el modelo de lenguaje y Lean&nbsp;4 en
+    Metamatemático. Está hecho sobre el repositorio tal como está hoy: cada pieza
+    nueva dice qué módulo existente reutiliza, y cada capacidad nueva llega con el
+    modelo nulo que tiene que batir para que el decisor la encienda.</p>
+    <div class="nota v">
+      <b>Estado a 21 de septiembre de 2026</b>
+      <p>Los cinco pasos de <a href="#orden">§10</a> están construidos y medidos
+      sin gastar API. <strong>En el camino servido entró uno:</strong> la cascada
+      por estado, sobre la sesión viva de Lean. El lazo por pasos está construido
+      y apagado hasta que corra su puerta con modelo. El texto de §1 a §10 es la
+      propuesta tal como se escribió; <a href="#construido">§11</a> dice qué salió
+      de cada paso y en qué se apartó de lo propuesto.</p>
+      <p><strong>Revisado el 24-09:</strong> el código de las dos fuentes que no
+      entraron —el índice denso (<code>densa.py</code>) y <code>apply?</code> como
+      sonda (D2)— se quitó el 21-09 (commit <code>49e9ab2</code>); su cifra queda
+      en <code>data/descartado.json</code>.</p>
+      <p><strong>Revisado el 02-10:</strong> ninguno de los cinco pasos cambió de
+      estado: la puerta del paso 3 sigue sin correr, y los 38 estados de la
+      muestra de φ, sin revisar. Lo que cambió alrededor es que, desde el 30-09,
+      Lean decide la verdad de las aristas de la red, y deja fuera, con su
+      motivo, las 567 que van de un concepto a una táctica. Esas sólo se pueden
+      decidir aquí, en E (<a href="#construido">§11</a>).</p>
+    </div>
+  </header>
+
+  <section id="diagnostico">
+    <div class="head"><span class="num">01</span><h2>Por qué hoy no es un lazo por pasos</h2></div>
+
+    <p>El camino servido, <code>_math_via_lean</code>, es un lazo por
+    <strong>intentos</strong>: el modelo escribe la prueba entera, Lean compila el
+    fichero, y si falla el modelo recibe los errores y reescribe la prueba entera,
+    hasta dos rondas. Los <code>sorry</code> que sobreviven van a la cascada. Ese
+    lazo ya triplica al modelo solo (12 de 20 frente a 4, <em>p</em>&nbsp;=&nbsp;0,0078),
+    pero tiene tres límites que ninguna mejora de prompt puede quitar.</p>
+
+    <ol class="l">
+      <li><strong>No hay entorno persistente.</strong> <code>LeanClient.check_code</code>
+      lanza <code>lake env lean fichero --json</code> en cada llamada. Medido en
+      <code>solver_cascade.py</code>: ~15,5&nbsp;s por compilación, y el coste está en
+      arrancar Lean y elaborar los imports, no en la táctica. Un paso cuesta lo mismo
+      que una prueba entera, así que un lazo de veinte pasos cuesta cinco minutos antes
+      de pensar en el modelo.</li>
+      <li><strong>El modelo nunca ve un estado de prueba.</strong> Recibe mensajes de
+      error de un fichero, no la lista de hipótesis y el <code>⊢</code> que quedan
+      tras su último paso. Sin estado no hay «siguiente paso»: sólo hay «otra
+      prueba».</li>
+      <li><strong>La recuperación que se midió buscaba desde el lado equivocado de la
+      frontera.</strong> El recuperador semántico de <code>medir_recuperacion_lemas.py</code>
+      codificaba el enunciado <em>en prosa</em> con un encoder general de paráfrasis
+      (<code>paraphrase-multilingual-MiniLM-L12-v2</code>) y sacó 0,37&nbsp;% de cobertura
+      a k&nbsp;=&nbsp;20 contra el 77,0&nbsp;% de los lemas más citados. Esa cifra dice que
+      prosa&nbsp;→&nbsp;lema no funciona; no dice nada de estado&nbsp;formal&nbsp;→&nbsp;lema,
+      que no se ha medido.</li>
+    </ol>
+
+    <div class="nota">
+      <b>La pieza que ya describe el objetivo</b>
+      <p><code>nucleo/graph/estados.py</code> lo dice en su cabecera: el lazo que el
+      sistema persigue «opera sobre otro objeto: el ESTADO DE PRUEBA». La categoría de
+      estados existe, con objeto terminal <code>no goals</code>, pero se construye
+      <em>fuera de línea</em> desde 25&nbsp;206 transiciones de LeanWorkbook, y registra
+      lo que alguien escribió, no lo que descartó: sólo 72 de 24&nbsp;752 estados tienen
+      dos tácticas distintas. El diseño la convierte en la estructura <em>viva</em> del
+      lazo, y el lazo produce justo lo que le falta: alternativas en el mismo estado,
+      con su veredicto.</p>
+    </div>
+  </section>
+
+  <section id="principio">
+    <div class="head"><span class="num">02</span><h2>Dos categorías y una frontera</h2></div>
+
+    <p>La ley empírica del repositorio —lo que el grafo hace antes de que exista un
+    enunciado formal gana; lo que hace después pierde o empata— fija el reparto.
+    Hay dos categorías con dueños distintos:</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>categoría</th><th>objetos</th><th>morfismos</th><th>quién los crea</th><th>dónde actúa</th></tr></thead>
+        <tbody>
+          <tr><td><strong>C</strong> · la red</td><td>353 conceptos, módulos, áreas</td><td>dependencia, traducción, analogía</td><td>curación y Mathlib, fuera de línea</td><td>antes de la frontera y al explicar</td></tr>
+          <tr><td><strong>E</strong> · estados</td><td>listas de objetivos que Lean devuelve</td><td><code>s --t--&gt; s′</code>, una táctica aceptada</td><td><strong>sólo Lean</strong>, en línea</td><td>después de la frontera</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>En E, <strong>demostrar un <code>sorry</code> es encontrar un morfismo compuesto
+    desde su estado hasta el terminal</strong>, y demostrar el teorema es encontrarlo
+    para todos los <code>sorry</code> del boceto. El lazo es, por tanto, una búsqueda de
+    morfismos en una categoría que se va construyendo: el LLM propone flechas
+    candidatas, y una flecha existe si y sólo si Lean ha aceptado la táctica en ese
+    estado.</p>
+
+    <p>Entre las dos categorías hay un mapa de objetos
+    <code>φ&nbsp;:&nbsp;Ob(E)&nbsp;→&nbsp;𝒫(Ob(C))</code>: los conceptos cuyos nombres
+    verificados de Mathlib aparecen en el estado, por coincidencia exacta y sin
+    expandir al espacio de nombres —la regla que hizo fiable a L4—. <strong>No es un
+    funtor</strong> y el diseño no lo trata como tal: una táctica
+    <code>s&nbsp;→&nbsp;s′</code> no obliga a que haya relación en C entre
+    <code>φ(s)</code> y <code>φ(s′)</code>. Qué fracción de flechas de E la respeta es
+    una pregunta medible, no una hipótesis del diseño.</p>
+  </section>
+
+  <section id="arquitectura">
+    <div class="head"><span class="num">03</span><h2>Las piezas y quién habla con quién</h2></div>
+
+    <figure>
+      <div class="marco">
+<svg role="img" aria-label="Arquitectura del lazo. A la izquierda de la frontera de la formalización, la consulta en prosa entra en la red, que entrega nombres verificados y módulos al formalizador, un LLM que produce el enunciado y un boceto con sorry. El boceto cruza la frontera hacia el mediador. El mediador envía el estado y su retroalimentación a cuatro proponentes ordenados por coste: la cascada rankeada, las premisas recuperadas, la búsqueda propia de Lean y el LLM de pasos; los proponentes devuelven candidatos. El mediador envía cada candidato a una sesión persistente de Lean, que devuelve un estado nuevo o un error tipado. Cada intento se escribe en el registro. Cuando todos los sorry se cierran, la prueba ensamblada va al verificador final, que compila el fichero entero y emite el veredicto. Una flecha discontinua devuelve el estado a la red, que lo etiqueta con conceptos para explicarlo." viewBox="0 0 1000 520" style="min-width:760px">
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+    <marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker>
+  </defs>
+
+  <text class="m d" x="16" y="18" font-size="10.5" letter-spacing="1.2">ANTES</text>
+  <text class="m d" x="240" y="18" font-size="10.5" letter-spacing="1.2">DESPUÉS DE LA FRONTERA</text>
+  <line x1="226" y1="8" x2="226" y2="490" stroke="var(--muted)" stroke-dasharray="4 5" stroke-width="1.2"/>
+
+  <rect x="16" y="40" width="180" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text class="t" x="106" y="67" font-size="13" text-anchor="middle">Consulta (ES/EN)</text>
+
+  <rect x="16" y="130" width="180" height="96" rx="8" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.4"/>
+  <text class="t" x="30" y="153" font-size="13.5" font-weight="600">La red</text>
+  <text class="m" x="30" y="174" font-size="11">L0 lengua</text>
+  <text class="m" x="30" y="192" font-size="11">L1 conceptos · nombres</text>
+  <text class="m" x="30" y="210" font-size="11">L2 territorio</text>
+
+  <rect x="16" y="290" width="180" height="60" rx="8" fill="var(--llm-soft)" stroke="var(--llm)" stroke-width="1.4"/>
+  <text class="t" x="30" y="314" font-size="13.5" font-weight="600">Formalizador · LLM</text>
+  <text class="m d" x="30" y="334" font-size="11">enunciado + boceto</text>
+
+  <line x1="106" y1="84" x2="106" y2="128" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="114" y="111" font-size="11" font-family="'IBM Plex Sans',sans-serif">prosa</text>
+  <line x1="106" y1="226" x2="106" y2="288" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="114" y="254" font-size="11" font-family="'IBM Plex Sans',sans-serif">nombres</text>
+  <text class="d" x="114" y="268" font-size="11" font-family="'IBM Plex Sans',sans-serif">y módulos</text>
+
+  <text class="m d" x="262" y="34" font-size="10" letter-spacing="1">PROPONENTES · DE MÁS BARATO A MÁS CARO</text>
+  <rect x="262" y="42" width="92" height="60" rx="7" fill="var(--surface)" stroke="var(--lean)" stroke-width="1.2"/>
+  <text class="t" x="308" y="66" font-size="12" font-weight="600" text-anchor="middle">D0 cascada</text>
+  <text class="d" x="308" y="84" font-size="10.5" text-anchor="middle" font-family="'IBM Plex Mono',monospace">rankeada</text>
+  <rect x="364" y="42" width="92" height="60" rx="7" fill="var(--surface)" stroke="var(--lean)" stroke-width="1.2"/>
+  <text class="t" x="410" y="66" font-size="12" font-weight="600" text-anchor="middle">D1 premisas</text>
+  <text class="d" x="410" y="84" font-size="10.5" text-anchor="middle" font-family="'IBM Plex Mono',monospace">recuperadas</text>
+  <rect x="466" y="42" width="92" height="60" rx="7" fill="var(--surface)" stroke="var(--lean)" stroke-width="1.2"/>
+  <text class="t" x="512" y="66" font-size="12" font-weight="600" text-anchor="middle">D2 Lean</text>
+  <text class="d" x="512" y="84" font-size="10.5" text-anchor="middle" font-family="'IBM Plex Mono',monospace">exact? apply?</text>
+  <rect x="568" y="42" width="92" height="60" rx="7" fill="var(--llm-soft)" stroke="var(--llm)" stroke-width="1.2"/>
+  <text class="t" x="614" y="66" font-size="12" font-weight="600" text-anchor="middle">D3 LLM</text>
+  <text class="d" x="614" y="84" font-size="10.5" text-anchor="middle" font-family="'IBM Plex Mono',monospace">k tácticas</text>
+
+  <rect x="262" y="150" width="398" height="130" rx="10" fill="var(--med-soft)" stroke="var(--med)" stroke-width="2"/>
+  <text class="t" x="280" y="178" font-size="15" font-weight="600">Mediador</text>
+  <text class="m" x="280" y="204" font-size="11.5">frontera de búsqueda · best-first</text>
+  <text class="m" x="280" y="226" font-size="11.5">E en línea · estados normalizados</text>
+  <text class="m" x="280" y="248" font-size="11.5">memoria de fallos por estado</text>
+  <text class="m" x="280" y="270" font-size="11.5">retro(s) · presupuesto</text>
+
+  <line x1="352" y1="104" x2="352" y2="148" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="360" y="131" font-size="11" font-family="'IBM Plex Sans',sans-serif">candidatos</text>
+  <line x1="560" y1="148" x2="560" y2="104" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="568" y="131" font-size="11" font-family="'IBM Plex Sans',sans-serif">s + retro(s)</text>
+
+  <line x1="198" y1="264" x2="260" y2="264" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="229" y="282" text-anchor="middle" font-size="10.5" font-family="'IBM Plex Sans',sans-serif">boceto</text>
+  <line x1="260" y1="180" x2="198" y2="180" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#flr)"/>
+  <text x="232" y="172" font-size="10.5" fill="var(--red)" font-family="'IBM Plex Mono',monospace">φ(s)</text>
+
+  <rect x="262" y="400" width="398" height="70" rx="10" fill="var(--lean-soft)" stroke="var(--lean)" stroke-width="1.6"/>
+  <text class="t" x="280" y="427" font-size="14" font-weight="600">Sesión Lean persistente</text>
+  <text class="m d" x="280" y="449" font-size="11">entorno cargado una vez · proofState por sorry</text>
+
+  <line x1="360" y1="282" x2="360" y2="398" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="368" y="344" font-size="11" font-family="'IBM Plex Mono',monospace">tactic(c, s)</text>
+  <line x1="560" y1="398" x2="560" y2="282" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="568" y="344" font-size="11" font-family="'IBM Plex Mono',monospace">s′ | error(kind)</text>
+
+  <rect x="740" y="150" width="244" height="64" rx="8" fill="var(--surface)" stroke="var(--lean)" stroke-width="1.6"/>
+  <text class="t" x="756" y="176" font-size="13.5" font-weight="600">Verificador final</text>
+  <text class="m d" x="756" y="196" font-size="11">lake env lean · fichero entero</text>
+  <line x1="662" y1="182" x2="738" y2="182" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="700" y="174" font-size="10.5" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif">prueba</text>
+  <text class="d" x="700" y="200" font-size="10.5" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif">ensamblada</text>
+
+  <rect x="740" y="252" width="244" height="50" rx="8" fill="var(--lean)" opacity=".9"/>
+  <text x="862" y="282" font-size="12.5" font-weight="600" fill="var(--surface)" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif">veredicto · código que Lean vio</text>
+  <line x1="862" y1="214" x2="862" y2="250" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+
+  <rect x="740" y="340" width="244" height="64" rx="8" fill="var(--surface)" stroke="var(--med)" stroke-width="1.4"/>
+  <text class="t" x="756" y="366" font-size="13.5" font-weight="600">Registro</text>
+  <text class="m d" x="756" y="386" font-size="11">(s, c, resultado) · con fallos</text>
+  <polyline points="662,262 700,262 700,372 738,372" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#fl)"/>
+  <text class="d" x="708" y="330" font-size="10.5" font-family="'IBM Plex Sans',sans-serif">cada</text>
+  <text class="d" x="708" y="344" font-size="10.5" font-family="'IBM Plex Sans',sans-serif">intento</text>
+
+  <text class="d" x="16" y="510" font-size="11" font-family="'IBM Plex Sans',sans-serif">Toda flecha de E sale de la sesión Lean. El LLM sólo propone candidatos; el verificador final es el mismo check_code de hoy.</text>
+</svg>
+      </div>
+      <figcaption><b>Fig. 1 —</b> El mediador es la única pieza que habla con todas las
+      demás. La red cruza la frontera dos veces: hacia la derecha como vocabulario del
+      formalizador, hacia la izquierda como etiqueta <code>φ(s)</code> para explicar.
+      Ninguna flecha va de la red a los proponentes.</figcaption>
+    </figure>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>pieza</th><th>qué hace</th><th>qué reutiliza</th><th>qué es nuevo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Formalizador</strong></td><td>enunciado formal y boceto: <code>have</code> intermedios con <code>sorry</code></td><td class="mono">_math_via_lean paso 1<br>nombres.reparar_codigo<br>_revisar_con_lean<span class="sub">para errores de elaboración del boceto</span></td><td>pedir boceto, no prueba</td></tr>
+          <tr><td><strong>Sesión Lean</strong></td><td>carga la cabecera una vez; ejecuta tácticas sobre un <code>proofState</code></td><td class="mono">error_kinds · _kill_process_tree<br>lean_api/ <span class="sub">como servicio con estado si Windows no aguanta</span></td><td class="mono">nucleo/lean/sesion.py</td></tr>
+          <tr><td><strong>Mediador</strong></td><td>elige estado, pide candidatos, clasifica respuestas, gasta presupuesto</td><td class="mono">graph/estados.py<span class="sub">normalizar · Flecha · TERMINAL</span></td><td class="mono">nucleo/lazo/mediador.py</td></tr>
+          <tr><td><strong>D0</strong> cascada</td><td>un solo <code>first | … ; done</code> por estado, ordenado</td><td class="mono">SolverCascade._bloque_first<br>TacticRanker.rank</td><td>ejecutar en la sesión, no en un fichero</td></tr>
+          <tr><td><strong>D1</strong> premisas</td><td>tácticas con argumentos: <code>rw [p]</code>, <code>exact p</code>, <code>nlinarith [p]</code></td><td class="mono">lean/premisas.py<span class="sub">prior por área + contenido, sin @[simp]</span></td><td class="mono">nucleo/recuperacion/</td></tr>
+          <tr><td><strong>D2</strong> Lean busca</td><td><code>exact?</code> · <code>apply?</code> · <code>rw?</code>, leyendo su «Try this»</td><td>—</td><td>parser de sugerencias</td></tr>
+          <tr><td><strong>D3</strong> LLM</td><td>k tácticas para el objetivo principal, con la retro del estado</td><td class="mono">llm/client.generate<br>nombres.enunciados_de</td><td class="mono">nucleo/lazo/retro.py</td></tr>
+          <tr><td><strong>Verificador</strong></td><td>compila la prueba ensamblada; es el veredicto</td><td class="mono">LeanClient.check_code<span class="sub">codigo_verificado</span></td><td>—</td></tr>
+          <tr><td><strong>Registro</strong></td><td>cada intento, aceptado o no</td><td class="mono">grabacion.py · estados.construir</td><td class="mono">data/transiciones_vivas.jsonl</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nota v">
+      <b>La sesión: qué usar y qué verificar primero</b>
+      <p>La base es el <a href="https://github.com/leanprover-community/repl">REPL de
+      leanprover-community</a>: comandos con <code>sorry</code> devuelven un
+      <code>proofState</code> por hueco, el modo táctica aplica una táctica a un
+      <code>proofState</code> y devuelve el siguiente, y los entornos se pueden guardar
+      en disco. <a href="https://github.com/augustepoiroux/LeanInteract">LeanInteract</a>
+      lo envuelve en Python y es la opción propuesta. Dos cosas se comprueban antes de
+      escribir el mediador: que funcione con el toolchain
+      <code>v4.29.0-rc4</code> en Windows, y cuánto tarda en cargar la cabecera.</p>
+      <p>Eso último decide entre dos modos. <strong>Sesión amplia</strong>:
+      <code>import Mathlib</code> una vez por proceso y desde entonces no existe el
+      problema de imports, porque todo nombre es alcanzable. <strong>Sesión estrecha</strong>: la cabecera de hoy por problema,
+      con <code>alcance.py</code> decidiendo qué falta. La amplia sale a cuenta en
+      cuanto un proceso atiende suficientes problemas; cuántos es lo que se mide.</p>
+      <p><strong>Corrección posterior:</strong> esta nota daba «742&nbsp;s» para
+      <code>import Mathlib</code>. La cifra no tenía procedencia; medida de nuevo,
+      son 24&nbsp;s la biblioteca entera y 11&nbsp;s la cabecera estrecha. La
+      estrecha se quedó, por coste, no porque la amplia expire.</p>
+    </div>
+  </section>
+
+  <section id="lazo">
+    <div class="head"><span class="num">04</span><h2>El lazo, como algoritmo</h2></div>
+
+<pre><b>entrada</b>  enunciado T, boceto B con sorries, presupuesto (Lean, LLM, tiempo)
+
+<b>1</b>  env ← sesión.cabecera(módulos de los nombres ofrecidos)       <i># una vez</i>
+<b>2</b>  r ← sesión.cmd(B, env)
+     si r tiene errores de elaboración → volver al formalizador  <i># no se cruzó la frontera</i>
+     F ← { proofState de cada sorry }                            <i># raíces de E</i>
+<b>3</b>  mientras F ≠ ∅ y quede presupuesto:
+       s ← el mejor de F                                          <i># menos objetivos, luego menos profundidad</i>
+       para D en (D0, D1, D2, D3):                                <i># por coste; D3 sólo si s sigue abierto</i>
+         para c en D(s, retro(s)):
+           si c no pasa los filtros gratuitos → descartar         <i># invariantes I4 e I6</i>
+           r ← sesión.tactic(c, s)
+           registrar(s, c, r)
+           según clase(r): ver tabla
+         si s está cerrado → salir del para
+<b>4</b>  si todas las raíces llegan a ⊤:
+       P ← B con cada sorry sustituido por su camino hasta ⊤
+       veredicto ← check_code(P)                                  <i># el de hoy, sin cambios</i>
+     si no:
+       parcial, con los estados abiertos a la vista</pre>
+
+    <p>Cada respuesta de la sesión cae en exactamente una clase, y cada clase tiene
+    una acción. El campo <code>kind</code> que Lean emite con <code>--json</code> ya
+    se lee en <code>LeanResult.error_kinds</code>; el mediador clasifica por él y no
+    por subcadenas del texto, por la razón que ese mismo método documenta.</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Lean responde</th><th>clase</th><th>el mediador</th></tr></thead>
+        <tbody>
+          <tr><td>proofState sin objetivos</td><td><span class="pill v">cierra</span></td><td>registra <code>s → ⊤</code>; marca la raíz de <code>s</code> como resuelta si todo su subárbol lo está</td></tr>
+          <tr><td>proofState con objetivos, estado nuevo</td><td><span class="pill v">progresa</span></td><td>registra <code>s → s′</code> y mete <code>s′</code> en la frontera</td></tr>
+          <tr><td>estado ya visto en otra rama</td><td><span class="pill m">confluye</span></td><td>registra la flecha —es un morfismo paralelo, lo que la categoría offline casi no tiene— y no reexpande</td></tr>
+          <tr><td>estado igual a <code>s</code> o a un antecesor</td><td><span class="pill">no avanza</span></td><td>descarta: sería un ciclo</td></tr>
+          <tr><td>identificador desconocido</td><td><span class="pill a">nombre</span></td><td><code>nombres.parecidos</code> y las firmas reales entran en <code>retro(s)</code>; el nombre queda vetado en <code>s</code></td></tr>
+          <tr><td>error de tipos</td><td><span class="pill a">forma</span></td><td>la firma real de cada nombre usado entra en <code>retro(s)</code></td></tr>
+          <tr><td>la táctica falla</td><td><span class="pill a">fallo</span></td><td>a la memoria de fallos de <code>s</code>, con el mensaje recortado</td></tr>
+          <tr><td>tiempo o heartbeats agotados</td><td><span class="pill">cara</span></td><td>vetada en <code>s</code>; no se reintenta con más tiempo dentro del mismo problema</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <div class="marco">
+<svg role="img" aria-label="Ejemplo de cómo crece la categoría de estados durante el lazo. Del estado raíz, a y b reales con objetivo dos a b menor o igual que a cuadrado más b cuadrado, la táctica linarith falla y el fallo queda en la memoria del estado sin crear flecha. La táctica have h igual a sq_nonneg de a menos b progresa a un estado con la hipótesis h. Desde ahí nlinarith con h cierra y llega al objeto terminal no goals." viewBox="0 0 1000 270" style="min-width:720px">
+  <defs>
+    <marker id="f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--lean)"/></marker>
+    <marker id="f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--llm)"/></marker>
+  </defs>
+  <text class="m d" x="16" y="18" font-size="10.5" letter-spacing="1.2">E EN LÍNEA · UN SORRY</text>
+
+  <rect x="16" y="60" width="250" height="62" rx="8" fill="var(--surface)" stroke="var(--text-dim)" stroke-width="1.2"/>
+  <text class="m" x="30" y="84" font-size="11.5">s₀   a b : ℝ</text>
+  <text class="m" x="30" y="106" font-size="11.5">⊢ 2 * a * b ≤ a ^ 2 + b ^ 2</text>
+
+  <rect x="430" y="60" width="300" height="62" rx="8" fill="var(--surface)" stroke="var(--text-dim)" stroke-width="1.2"/>
+  <text class="m" x="444" y="84" font-size="11.5">s₁   a b : ℝ  h : 0 ≤ (a - b) ^ 2</text>
+  <text class="m" x="444" y="106" font-size="11.5">⊢ 2 * a * b ≤ a ^ 2 + b ^ 2</text>
+
+  <rect x="870" y="60" width="114" height="62" rx="8" fill="var(--lean)" opacity=".9"/>
+  <text x="927" y="88" font-size="13" font-weight="600" fill="var(--surface)" text-anchor="middle" font-family="'IBM Plex Mono',monospace">⊤</text>
+  <text x="927" y="107" font-size="11" fill="var(--surface)" text-anchor="middle" font-family="'IBM Plex Mono',monospace">no goals</text>
+
+  <line x1="268" y1="91" x2="426" y2="91" stroke="var(--lean)" stroke-width="1.6" marker-end="url(#f2)"/>
+  <text x="347" y="70" font-size="11" fill="var(--lean)" text-anchor="middle" font-family="'IBM Plex Mono',monospace">have h :=</text>
+  <text x="347" y="84" font-size="11" fill="var(--lean)" text-anchor="middle" font-family="'IBM Plex Mono',monospace">sq_nonneg (a - b)</text>
+  <line x1="732" y1="91" x2="866" y2="91" stroke="var(--lean)" stroke-width="1.6" marker-end="url(#f2)"/>
+  <text x="799" y="83" font-size="11" fill="var(--lean)" text-anchor="middle" font-family="'IBM Plex Mono',monospace">nlinarith [h]</text>
+
+  <line x1="141" y1="124" x2="141" y2="178" stroke="var(--llm)" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#f3)"/>
+  <text x="150" y="156" font-size="11" fill="var(--llm)" font-family="'IBM Plex Mono',monospace">linarith</text>
+  <rect x="16" y="182" width="250" height="52" rx="8" fill="var(--llm-soft)" stroke="var(--llm)" stroke-width="1.1"/>
+  <text class="t" x="30" y="204" font-size="12">fallo · no crea flecha</text>
+  <text class="m d" x="30" y="222" font-size="10.5">va a la memoria de s₀ y a retro(s₀)</text>
+
+  <text class="d" x="430" y="160" font-size="11.5" font-family="'IBM Plex Sans',sans-serif">Cada flecha continua la emitió la sesión Lean.</text>
+  <text class="d" x="430" y="178" font-size="11.5" font-family="'IBM Plex Sans',sans-serif">La prueba del sorry es el camino s₀ → s₁ → ⊤,</text>
+  <text class="d" x="430" y="196" font-size="11.5" font-family="'IBM Plex Sans',sans-serif">y el ensamblado la escribe como dos líneas de táctica.</text>
+</svg>
+      </div>
+      <figcaption><b>Fig. 2 —</b> Ejemplo ilustrativo de cómo crece E. Un fallo no es
+      una flecha: es un dato del estado, y es el que el paso siguiente necesita para no
+      repetirse.</figcaption>
+    </figure>
+
+    <p>La descomposición no necesita <code>sorry</code> dentro del lazo:
+    <code>have h : P</code> sin prueba —sintaxis de Mathlib— abre <code>P</code> como
+    objetivo nuevo en el mismo <code>proofState</code>. Así el modelo puede partir un objetivo en el paso
+    que quiera sin romper el invariante I6.</p>
+  </section>
+
+  <section id="retro">
+    <div class="head"><span class="num">05</span><h2>La retroalimentación</h2></div>
+
+    <p>Es el contrato entre el mediador y D3, y es donde se juega el lazo. El
+    repositorio ya aprendió tres veces la misma lección en <code>_revisar_con_lean</code>:
+    el arreglo consistía en pasarle al modelo un dato que el sistema ya tenía —el
+    módulo, la clase, el enunciado—. Y <code>techo_de_la_restriccion.json</code> cierra
+    la otra puerta: cambiar un nombre inventado por el existente más parecido rescata
+    0 y rompe 0 en los 10 casos con candidato. Lo que le falta al modelo no es el
+    nombre; es <strong>la forma</strong>. Por eso cada premisa viaja con su enunciado.</p>
+
+<pre><b>mediador → LLM</b>   <i># ejemplo con los estados de la Fig. 2</i>
+{
+  "estado":  { "id": 0, "profundidad": 0,
+               "objetivos": ["a b : ℝ\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2"] },
+  "camino":  [],
+  "fallidos_aqui": [
+    { "tactica": "linarith", "clase": "fallo",
+      "lean": "linarith failed to find a contradiction" } ],
+  "firmas":  { "sq_nonneg": "(a : R) : 0 ≤ a ^ 2" },
+  "premisas": [
+    { "nombre": "two_mul_le_add_sq",
+      "enunciado": "(a b : R) : 2 * a * b ≤ a ^ 2 + b ^ 2", "via": "denso" } ],
+  "ranker":  [["nlinarith", 0.41], ["linarith", 0.22], ["norm_num", 0.09]],
+  "pide":    "hasta 4 tácticas para el objetivo principal; una táctica por candidato"
+}
+
+<b>LLM → mediador</b>
+{ "candidatos": [
+    { "tactica": "exact two_mul_le_add_sq a b", "razon": "la premisa es el objetivo" },
+    { "tactica": "nlinarith [sq_nonneg (a - b)]", "razon": "(a-b)^2 ≥ 0 da la cota" } ] }</pre>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>campo</th><th>de dónde sale</th><th>por qué está</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">objetivos</td><td>la sesión, tal cual</td><td>sin estado no hay paso siguiente</td></tr>
+          <tr><td class="mono">camino</td><td>E, de la raíz a <code>s</code></td><td>el modelo ve lo que ya se hizo y no lo deshace</td></tr>
+          <tr><td class="mono">fallidos_aqui</td><td>memoria de fallos de <code>s</code>, mensajes a 300 caracteres</td><td>no repetir; el mediador además filtra duplicados</td></tr>
+          <tr><td class="mono">firmas</td><td><code>nombres.enunciados_de</code> sobre los nombres de los fallos</td><td>el error de tipos se entiende con la firma delante</td></tr>
+          <tr><td class="mono">premisas</td><td>D1, con enunciado</td><td>la forma, no sólo el nombre</td></tr>
+          <tr><td class="mono">ranker</td><td><code>TacticRanker</code> sobre <code>s</code></td><td>71&nbsp;% de acierto al primer intento sobre 1&nbsp;530 casos no vistos</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Cada campo se puede quitar por configuración, y eso es a propósito: el §8 de
+    <code>ARQUITECTURA.md</code> deja sin aislar los 18 puntos que separan el replay sin
+    reparación (42&nbsp;%) del sistema en vivo (60&nbsp;%). Con la retro partida en
+    campos y cada intento registrado, esa ablación sale de los mismos registros.</p>
+  </section>
+
+  <section id="recuperacion">
+    <div class="head"><span class="num">06</span><h2>La recuperación de premisas y tácticas</h2></div>
+
+    <p>Tres cambios respecto a lo que se midió, uno por cada causa del 0,37&nbsp;%:</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th></th><th>lo medido</th><th>lo propuesto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>consulta</strong></td><td>enunciado en prosa</td><td>el estado <code>s</code> impreso por Lean</td></tr>
+          <tr><td><strong>encoder</strong></td><td>paráfrasis general, multilingüe</td><td>entrenado en estado&nbsp;→&nbsp;premisa de Lean&nbsp;4</td></tr>
+          <tr><td><strong>blanco</strong></td><td>todas las premisas citadas; la moda gana con 77&nbsp;%</td><td>las no <code>@[simp]</code>, contra el híbrido que ya corre</td></tr>
+          <tr><td><strong>corpus</strong></td><td>183&nbsp;433 lemas</td><td>los alcanzables desde la cabecera de la sesión (<code>alcance.py</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Cuatro fuentes, fusionadas por rango</h3>
+    <p><strong>Prior por área</strong> y <strong>contenido léxico</strong> son las dos de
+    <code>premisas.py</code>, que ya baten al nulo sin <code>@[simp]</code>: 14,0&nbsp;% de
+    cobertura a k&nbsp;=&nbsp;20 frente a 11,7&nbsp;%. <strong>Denso</strong> es la nueva:
+    un índice del enunciado de cada lema de <code>lemas_mathlib.jsonl</code> con un
+    encoder hecho para Lean. Candidatos a comparar, sin elegir antes de medir:
+    <a href="https://arxiv.org/abs/2605.13137">LeanSearch&nbsp;v2</a>,
+    <a href="https://arxiv.org/html/2510.15940v1">Lean Finder</a> y el selector de
+    <a href="https://github.com/hanwenzhu/premise-selection">premise-selection</a>
+    (Zhu et&nbsp;al., ICLR&nbsp;2026), que trabaja desde el objetivo. <strong>Vecinos de
+    estado</strong> recupera tácticas enteras, no lemas: los estados más parecidos de
+    las 25&nbsp;206 transiciones —por los 74 rasgos de <code>rasgos_estado.py</code> y
+    n-gramas— devuelven la táctica que los resolvió con sus argumentos, del tipo
+    <code>nlinarith [sq_nonneg (a - b), sq_nonneg (a + b)]</code>. La fusión es por
+    rango recíproco, y una premisa se convierte en táctica con la plantilla que el
+    rankeador pone primera: <code>exact</code>, <code>apply</code>, <code>rw</code>,
+    <code>simp [·]</code> o <code>nlinarith [·]</code>.</p>
+
+    <div class="nota a">
+      <b>Un sesgo que hay que declarar</b>
+      <p>LeanWorkbook es matemática de competición: 81&nbsp;% <code>forward</code> y
+      ningún caso de inducción. Los vecinos de estado heredan eso. Sirven para
+      desigualdades y álgebra elemental; fuera de ahí, el denso y D2 tienen que
+      cargar con el trabajo, y la medición se hace por área para verlo.</p>
+    </div>
+
+    <p>D2 no compite con esto: <code>exact?</code> y <code>apply?</code> buscan por la
+    estructura del tipo sobre toda la biblioteca, que es exactamente la búsqueda que
+    <code>ARQUITECTURA.md</code> asigna a Lean después de la frontera. Con la sesión
+    caliente dejan de costar una compilación y pasan a costar su propia búsqueda, así
+    que entran en el lazo como un proponente más, con su límite de tiempo.</p>
+  </section>
+
+  <section id="red">
+    <div class="head"><span class="num">07</span><h2>Dónde intermedia la red</h2></div>
+
+    <p>La red es intermediaria entre dos lenguajes: la prosa y los conceptos, que son
+    los del modelo, y los nombres, módulos y estados, que son los de Lean. El diseño
+    la pone en los tres puntos donde esa traducción tiene evidencia, y la deja fuera
+    del único donde está medido que pierde.</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>momento</th><th>qué aporta la red</th><th>evidencia</th><th>estado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>entrada</strong></td><td>nombres verificados en el prompt del formalizador</td><td class="mono">16,5× su nulo</td><td><span class="pill v">encendida</span></td></tr>
+          <tr><td><strong>entrada</strong></td><td>módulos de esos nombres en la cabecera de la sesión</td><td class="mono">sin ellos, 282 de 284<span class="sub">consultas con un nombre no resoluble</span></td><td><span class="pill v">encendida</span></td></tr>
+          <tr><td><strong>entrada</strong></td><td>área de la consulta → prior de premisas por área</td><td class="mono">14,0 vs 11,7 %</td><td><span class="pill v">encendida</span></td></tr>
+          <tr><td><strong>durante</strong></td><td><code>φ(s)</code>: qué conceptos toca cada estado, para explicar cada paso</td><td class="mono">explica, no busca</td><td><span class="pill m">nueva · gratis</span></td></tr>
+          <tr><td><strong>durante</strong></td><td>acotar el corpus de premisas a los conceptos de <code>φ(s)</code></td><td class="mono">el orden del grafo en premisas<span class="sub">alcanzó el 0,05 % de los candidatos</span></td><td><span class="pill">apagada hasta medir</span></td></tr>
+          <tr><td><strong>durante</strong></td><td>ordenar tácticas</td><td class="mono">1,26 vs 1,09 · pierde</td><td><span class="pill a">fuera</span></td></tr>
+          <tr><td><strong>salida</strong></td><td>L4: coocurrencia desde teoremas aceptados, ahora también los del lazo</td><td class="mono">hasta +6,74 sobre azar</td><td><span class="pill v">encendida</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nota r">
+      <b>Un detalle de <code>φ</code> que decide si funciona</b>
+      <p>Lean imprime los estados con notación: <code>ℝ</code>, <code>∑</code>,
+      <code>‖x‖</code>, no <code>Real</code>, <code>Finset.sum</code>,
+      <code>Norm.norm</code>. Buscar los nombres de la red en el texto impreso pierde
+      casi todo. <code>φ</code> tiene que leer las constantes del objetivo, que la
+      sesión puede pedir a Lean con un comando de metaprogramación sobre el
+      <code>proofState</code>, o, como mínimo, pasar por una tabla notación → constante.</p>
+    </div>
+  </section>
+
+  <section id="invariantes">
+    <div class="head"><span class="num">08</span><h2>Los invariantes</h2></div>
+
+    <ol class="l">
+      <li><strong>I1 · Sólo Lean crea flechas.</strong> Un morfismo de E existe si y sólo
+      si la sesión aceptó la táctica en ese estado. El LLM produce candidatos, nunca
+      flechas.</li>
+      <li><strong>I2 · El veredicto lo da el fichero.</strong> «Verificado» sólo sale de
+      <code>check_code</code> sobre la prueba ensamblada, y se enseña
+      <code>codigo_verificado</code>. La sesión busca; no certifica. Hay razón
+      concreta: el REPL tiene registrado un caso en que
+      <a href="https://github.com/leanprover-community/repl/issues/44">aceptó pruebas
+      incorrectas</a>.</li>
+      <li><strong>I3 · Ningún estado se expande dos veces.</strong> Identidad de objeto
+      = <code>estados.normalizar</code>, que iguala estados que sólo difieren en el nombre
+      de las hipótesis.</li>
+      <li><strong>I4 · Ningún nombre inexistente llega a Lean.</strong> Todo
+      identificador cualificado del candidato se comprueba contra los 217&nbsp;419 del
+      índice, salvo los locales del estado. Es gratis y ahorra la clase de fallo más
+      frecuente: el modelo inventa 21 de cada 28 nombres de memoria.</li>
+      <li><strong>I5 · No se busca prueba de un enunciado que no elabora.</strong> Si el
+      boceto tiene errores de elaboración, el problema vuelve al formalizador. Los
+      filtros de hoy —<code>enunciado_vacuo</code>, tautología, sin teorema— se aplican
+      antes del lazo.</li>
+      <li><strong>I6 · Sin atajos.</strong> Un candidato con <code>sorry</code>,
+      <code>admit</code>, <code>axiom</code> o <code>native_decide</code> se rechaza antes
+      de Lean.</li>
+      <li><strong>I7 · Termina.</strong> Cada iteración consume al menos una llamada a la
+      sesión y el presupuesto es finito.</li>
+    </ol>
+  </section>
+
+  <section id="medir">
+    <div class="head"><span class="num">09</span><h2>Cómo se decide si entra</h2></div>
+
+    <p>Cada pieza nueva es una <code>Capacidad</code> del decisor, con su nulo y su
+    fichero de medición. Ninguna entra en el camino servido por estar construida.</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>capacidad</th><th>la pregunta</th><th>nulo</th><th>métrica</th><th>resultado</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">sesion_lean_persistente</td><td>¿acepta lo mismo que el fichero, y más rápido?</td><td>check_code por fichero</td><td>concordancia de veredictos, que debe ser total en lo aceptado · segundos por táctica</td><td><span class="pill v">20 de 20</span></td></tr>
+          <tr><td class="mono">cascada_por_estado</td><td>¿cierra más sorries con el mismo presupuesto?</td><td class="mono">_try_solve_sorries</td><td>sorries cerrados · llamadas a Lean</td><td><span class="pill v">encendida</span></td></tr>
+          <tr><td class="mono">lazo_por_pasos</td><td>¿verifica más que lo servido?</td><td>12 de 20</td><td>verificados, pareado, McNemar exacto · coste en LLM, Lean y tiempo</td><td><span class="pill m">sin su puerta</span></td></tr>
+          <tr><td class="mono">recuperacion_densa</td><td>¿bate al híbrido?</td><td>14,0 % cob@20</td><td>cobertura sin <code>@[simp]</code> · y cierres reales en la sesión</td><td><span class="pill a">no entra</span></td></tr>
+          <tr><td class="mono">tacticas_por_vecinos</td><td>¿bate al rankeador?</td><td>1,57 posición media</td><td>posición de la táctica que cierra, 1&nbsp;530 casos</td><td><span class="pill m">sustituto no · fuente sí</span></td></tr>
+          <tr><td class="mono">retro · cada campo</td><td>¿qué campo explica la mejora?</td><td>la retro sin ese campo</td><td>estados cerrados por llamada a D3</td><td><span class="pill">gasta API · sin medir</span></td></tr>
+          <tr><td class="mono">etiquetado_phi</td><td>explica, no busca</td><td>—</td><td>estados con ≥ 1 concepto · acierto en muestra revisada a mano</td><td><span class="pill m">exactitud sin revisar</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nota a">
+      <b>El tamaño muestral</b>
+      <p>Con 20 pares, el vocabulario del grafo dio 3 rescates y 2 roturas,
+      <em>p</em>&nbsp;=&nbsp;1,0: la prueba no tenía potencia para ver un efecto
+      pequeño. <code>lazo_por_pasos</code> se mide sobre los 20 enunciados en español
+      más unos 200 de ProofNet y miniF2F, para que un empate signifique algo.</p>
+    </div>
+  </section>
+
+  <section id="orden">
+    <div class="head"><span class="num">10</span><h2>Orden de construcción</h2></div>
+
+    <p>Cada paso deja el sistema funcionando y termina en una medición que decide si
+    se sigue.</p>
+
+    <ol class="pasos">
+      <li><h3>La sesión, y nada más</h3>
+        <p><code>nucleo/lean/sesion.py</code> sobre LeanInteract, con los dos modos de
+        cabecera. Se reejecutan en la sesión los casos de <code>cascada_contra_lean</code>
+        y se compara con el fichero.</p>
+        <p class="gate">sigue si: cero aceptados-por-sesión que el fichero rechace sin explicación · segundos por táctica ≪ 15,5</p>
+        <p class="gate"><strong>pasó</strong> · 20 de 20 de acuerdo, 0 aceptados de más · una táctica: 0,009–0,093 s</p></li>
+      <li><h3>La cascada por estado</h3>
+        <p>D0 dentro de la sesión, sustituyendo el compilado por <code>sorry</code>. Ya
+        mejora el sistema sin tocar el LLM.</p>
+        <p class="gate">sigue si: cascada_por_estado bate a _try_solve_sorries</p>
+        <p class="gate"><strong>pasó, encendida</strong> · los mismos 9 cierres de 30, 0 perdidos · los fallos, 276 s → 40,4 s</p></li>
+      <li><h3>El mediador con D3 y la retro</h3>
+        <p><code>nucleo/lazo/</code>: frontera, clasificación, memoria de fallos,
+        registro. El formalizador pasa a pedir boceto.</p>
+        <p class="gate">sigue si: lazo_por_pasos bate a 12 de 20 en el banco ampliado</p>
+        <p class="gate"><strong>construido, puerta sin correr</strong> · suelo sin modelo: lo servido 9, el lazo 6, uno u otro 10 de 20</p></li>
+      <li><h3>La recuperación</h3>
+        <p>D1 denso, vecinos de estado y D2, cada uno detrás de su capacidad.</p>
+        <p class="gate">cada fuente entra sólo si bate a su nulo</p>
+        <p class="gate"><strong>vecinos sí, D2 no, denso no</strong> · en el lazo, 60 estados: D0 40, + vecinos 48 (+8 −0)</p></li>
+      <li><h3><code>φ</code> y la explicación por paso</h3>
+        <p>Etiquetado de estados con lectura de constantes, y L4 alimentada con los
+        teoremas que el lazo verifica.</p>
+        <p class="gate">explica; se evalúa por exactitud, no por cierres</p>
+        <p class="gate"><strong>construido, exactitud sin revisar</strong> · sin los tipos de número, constantes 21 y texto 21 de 168</p></li>
+    </ol>
+  </section>
+
+  <section id="construido">
+    <div class="head"><span class="num">11</span><h2>Lo que se construyó</h2></div>
+
+    <p>Todo se midió sin gastar API: la única puerta que necesita modelo, la del
+    paso 3, no se ha corrido. Cada cifra sale de un fichero de
+    <code>data/</code> que el decisor lee, y el detalle de cada una está en la
+    §18 de <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático
+    por dentro</a>.</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th class="mono">paso</th><th>dónde vive</th><th>lo medido</th><th>el decisor</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">1</td><td><strong>la sesión</strong><span class="sub">nucleo/lean/sesion.py</span></td><td>20 de 20 formalizaciones con el mismo veredicto que el fichero, y 0 aceptadas por la sesión que el fichero rechace. Cargar la cabecera, 10,2&nbsp;s una vez; una táctica, centésimas</td><td><span class="pill v">base de los demás</span></td></tr>
+          <tr><td class="mono">2</td><td><strong>la cascada por estado</strong><span class="sub">nucleo/lean/cascada_sesion.py</span></td><td>30 casos: los mismos 9 cierres, 0 perdidos, 0 falsos. En los 21 que no cierran, 276&nbsp;s por fichero frente a 40,4&nbsp;s en la sesión</td><td><span class="pill v">encendida</span></td></tr>
+          <tr><td class="mono">3</td><td><strong>el mediador</strong><span class="sub">nucleo/lazo/</span></td><td>el suelo sin modelo sobre 20 formalizaciones grabadas: lo servido verifica 9, el lazo sólo con D0 verifica 6, y uno u otro, 10</td><td><span class="pill m">apagado · falta la puerta</span></td></tr>
+          <tr><td class="mono">4</td><td><strong>la recuperación</strong><span class="sub">vecinos.py · densa.py y D2, quitados</span></td><td>60 estados raíz de LeanWorkbook, mismo presupuesto: D0 40; con vecinos 48, +8 −0; con D2 no rescata ninguno; con el denso 39, y junto a los vecinos les resta 2</td><td><span class="pill m">vecinos sí · D2 y denso no</span></td></tr>
+          <tr><td class="mono">5</td><td><strong>φ</strong><span class="sub">nucleo/lazo/phi.py</span></td><td>168 estados: el texto etiqueta 21, las constantes 168; quitados los tipos de número, 21. Muestra de 38 estados esperando revisión a mano</td><td><span class="pill m">sin evidencia</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>La cadena de la prueba, para el alumno</h3>
+    <p>Una prueba que el kernel ya aceptó se lee también paso a paso, como una
+    cadena: <code>nucleo/lean/cadena.py</code> pide al REPL cada táctica con el
+    estado de antes y el de después, y nombra los lemas que cita con su
+    enunciado, que es su tipo. En <code>(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ</code> son 8 pasos
+    y ninguno usa el tercero excluido; en <code>(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ</code> son
+    10, y el quinto, <code>by_cases ha : x ∈ A</code>, es clásico: la cadena
+    lo marca. No decide nada ni pasa por puerta; explica.</p>
+
+    <h3>En qué se apartó de la propuesta</h3>
+    <ol class="l">
+      <li><strong>La sesión no usa LeanInteract.</strong> Habla directamente con el
+      binario del REPL de leanprover-community, compilado con el mismo toolchain que
+      el proyecto (<code>scripts/construir_repl.py</code>).</li>
+      <li><strong>El modo táctica ignora el límite de heartbeats.</strong> Un bloque
+      de doce tácticas se colgaba más de 120&nbsp;s en un objetivo duro. El paso 2
+      elabora el bloque como <em>comando</em>, que sí respeta el límite; el
+      mediador prueba tácticas sueltas con un tope de tiempo y, si se agota,
+      reabre la sesión y rehace el camino.</li>
+      <li><strong>«Sin objetivos» no es «demostrado».</strong> En modo táctica
+      <code>linarith</code> dejó el estado sin metas y el kernel rechazó la prueba.
+      Un cierre exige ahora <code>proofStatus</code> <em>Completed</em>: la razón
+      concreta de I2, vista en vivo.</li>
+      <li><strong><code>apply?</code> admite con <code>sorry</code>.</strong> Dentro
+      de un <code>first</code> es una rama que no falla y deja muerto lo que va
+      detrás. Va siempre la última. Como sonda del lazo (D2) se midió, no entró y su código se quitó.</li>
+      <li><strong>El formalizador todavía no pide boceto.</strong> El lazo parte
+      del enunciado con <code>sorry</code>; partirlo en <code>have</code>
+      intermedios queda para cuando D3 tenga su puerta.</li>
+      <li><strong>D1 se partió en dos, y sólo entra uno.</strong> Los vecinos de
+      estado (<code>nucleo/lazo/vecinos.py</code>) sí; el denso
+      (<code>nucleo/lazo/densa.py</code>, con el encoder de premise-selection) no, y su código se quitó.
+      Los embeddings publicados de las premisas son los del modelo de
+      <code>l3lab/</code>, rama v4.29.0, y no los del modelo que enlaza el artículo,
+      que no casan con ellos. Los dos codificadores de 7&nbsp;000 millones de
+      parámetros están descargados y sin medir: no caben a velocidad útil en la GPU
+      de esta máquina.</li>
+      <li><strong>La predicción sobre φ no se confirmó.</strong> Leer las
+      constantes cubre todos los estados, pero porque casi siempre la única
+      etiqueta es el tipo de número; sin él empata con el texto. Lo que limita a φ
+      no parece ser la notación.</li>
+    </ol>
+
+    <div class="nota a">
+      <b>Lo que sigue abierto</b>
+      <p>La puerta del paso 3 con un modelo barato: la estimación con
+      <code>claude-haiku-4-5</code> es de 1,65&nbsp;$ las 20 consultas y 18&nbsp;$ el
+      banco ampliado. Y la revisión a mano de φ, que es la única forma de medir si
+      explica bien.</p>
+      <p>Y uno nuevo desde el 30-09. Lean ya decide si las dependencias de la red
+      son verdad: un concepto denota constantes de Lean, y una flecha es
+      verdadera si alguna constante del destino usa o extiende alguna del
+      origen. Las 567 flechas de un concepto a una táctica no caben en esa
+      relación, porque afirman otra cosa: que la táctica <em>cierra</em>
+      enunciados de ese concepto. Eso se decide ejecutándola sobre estados, en
+      la categoría E que este lazo construye. Si se hace está por decidir.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>De dónde sale cada cifra.</strong> Del repositorio en
+    <code>E:\Metamatematico</code>: <code>ARQUITECTURA.md</code>,
+    <code>nucleo/lean/solver_cascade.py</code>, <code>nucleo/lean/alcance.py</code>,
+    <code>nucleo/graph/estados.py</code> y los ficheros de <code>data/</code>
+    <code>recuperacion_lemas.json</code>, <code>premisas_sin_simp.json</code>,
+    <code>techo_de_la_restriccion.json</code> y <code>categoria_de_estados.json</code>.
+    Los números del ejemplo de retro son ilustrativos.</p>
+    <p><strong>Referencias externas</strong></p>
+    <ul>
+      <li><a href="https://github.com/leanprover-community/repl">leanprover-community/repl</a> · <a href="https://github.com/leanprover-community/repl/issues/44">issue #44</a></li>
+      <li><a href="https://github.com/augustepoiroux/LeanInteract">LeanInteract</a></li>
+      <li><a href="https://arxiv.org/abs/2605.13137">LeanSearch v2</a> · <a href="https://arxiv.org/html/2510.15940v1">Lean Finder</a> · <a href="https://github.com/hanwenzhu/premise-selection">premise-selection</a></li>
+    </ul>
+    <p style="margin-bottom:0">Leonardo Jiménez Martínez · BIOMAT, Centro de Biomatemáticas · Licencia MIT</p>
+  </footer>
+</main>
+</div>
+

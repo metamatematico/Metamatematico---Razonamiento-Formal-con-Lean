@@ -144,8 +144,7 @@ def _minimales(ids: list[str], graph: "SkillCategory") -> list[str]:
     transitividad. En un poset FINITO todo elemento esta por encima de algun
     minimal del subconjunto, asi que no se pierde ninguna cota.
     """
-    from nucleo.graph.category import SkillCategory as _SC
-    _ORD = _SC.ORDER_MORPHISMS
+    _ORD = type(graph).ORDER_MORPHISMS
     out = []
     for x in ids:
         if not any(

@@ -1,0 +1,472 @@
+<title>La capa de intermediación</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+  :root{
+    --tinta:#111821; --tinta-2:#3d4a5c; --tenue:#6b7a8d;
+    --papel:#f2f5f7; --sup:#ffffff; --linea:#d9e0e7; --linea-2:#eef2f5;
+    --acento:#6d28c9; --acento-sup:#f0e9fb;
+    --real:#1f6f4a; --nulo:#9aa6b4; --alerta:#a4560c; --alerta-sup:#fdf1e2;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    --serif:"IBM Plex Serif",Georgia,serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --tinta:#e8edf2; --tinta-2:#b3c0cf; --tenue:#8794a5;
+      --papel:#0d1218; --sup:#151c25; --linea:#2a3441; --linea-2:#1d2630;
+      --acento:#b794f6; --acento-sup:#241a36;
+      --real:#5fcf9a; --nulo:#6b7a8d; --alerta:#e0a15c; --alerta-sup:#332512;
+    }
+  }
+  :root[data-theme="dark"]{
+    --tinta:#e8edf2; --tinta-2:#b3c0cf; --tenue:#8794a5;
+    --papel:#0d1218; --sup:#151c25; --linea:#2a3441; --linea-2:#1d2630;
+    --acento:#b794f6; --acento-sup:#241a36;
+    --real:#5fcf9a; --nulo:#6b7a8d; --alerta:#e0a15c; --alerta-sup:#332512;
+  }
+
+  body{background:var(--papel);color:var(--tinta);font-family:var(--sans);
+       font-size:15.5px;line-height:1.62;margin:0;}
+  .env{max-width:760px;margin:0 auto;padding-inline:20px;padding-block:52px 72px;}
+
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,6vw,44px);
+     line-height:1.12;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(20px,3.6vw,25px);
+     margin:56px 0 4px;text-wrap:balance;}
+  h3{font-size:15.5px;font-weight:600;margin:30px 0 6px;color:var(--tinta);}
+  p{margin:0 0 14px;max-width:66ch;}
+  .sub{color:var(--tenue);font-size:15px;margin:0 0 26px;max-width:62ch;}
+  .ojo{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--acento);margin:0 0 6px;font-weight:500;}
+  code{font-family:var(--mono);font-size:.9em;background:var(--linea-2);
+       padding:1px 5px;border-radius:3px;overflow-wrap:anywhere;}
+  a{color:var(--acento);}
+  strong{font-weight:600;}
+
+  .regla{border:0;border-top:1px solid var(--linea);margin:52px 0 0;}
+
+  /* el dispositivo estructural: toda cifra con su modelo nulo */
+  .med{display:grid;gap:0;border:1px solid var(--linea);border-radius:5px;
+       background:var(--sup);margin:18px 0 22px;overflow:hidden;}
+  .med-f{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;
+         padding:11px 14px;border-bottom:1px solid var(--linea-2);}
+  .med-f:last-child{border-bottom:0;}
+  .med-f b{font-weight:500;font-size:14px;}
+  .med-f .n{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;
+            white-space:nowrap;}
+  @media (max-width:600px){ .med-f .n{white-space:normal;} }
+  .barras{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr;gap:8px;
+          align-items:center;margin-top:7px;}
+  .barras span{font-family:var(--mono);font-size:10.5px;color:var(--tenue);
+               text-transform:uppercase;letter-spacing:.06em;}
+  .tira{height:7px;border-radius:2px;}
+  .tira.r{background:var(--real);}
+  .tira.z{background:var(--nulo);}
+  .vered{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:3px;
+         white-space:nowrap;}
+  .v-si{background:var(--acento-sup);color:var(--acento);}
+  .v-no{background:var(--alerta-sup);color:var(--alerta);}
+
+  .caja{border-left:2px solid var(--acento);padding:2px 0 2px 16px;margin:20px 0;}
+  .caja p:last-child{margin-bottom:0;}
+  .aviso{background:var(--alerta-sup);border-radius:5px;padding:14px 16px;margin:20px 0;}
+  .aviso p{margin:0;font-size:14.5px;}
+  .aviso p+p{margin-top:10px;}
+
+  pre{font-family:var(--mono);font-size:12.5px;line-height:1.55;background:var(--sup);
+      border:1px solid var(--linea);border-radius:5px;padding:14px;overflow-x:auto;
+      margin:16px 0;}
+  .flujo{font-family:var(--mono);font-size:12.5px;line-height:1.75;background:var(--sup);
+         border:1px solid var(--linea);border-radius:5px;padding:16px;overflow-x:auto;
+         margin:18px 0;}
+  .flujo em{color:var(--tenue);font-style:normal;}
+  .flujo b{color:var(--acento);font-weight:600;}
+
+  ul{margin:0 0 14px;padding-left:20px;max-width:66ch;}
+  li{margin-bottom:7px;}
+  .pie{margin-top:60px;padding-top:20px;border-top:1px solid var(--linea);
+       color:var(--tenue);font-size:13px;}
+</style>
+
+<div class="env">
+
+  <p class="ojo">Metamatemático · NLE v7.0</p>
+  <h1>La capa de intermediación</h1>
+  <p class="sub">Qué hay entre el modelo de lenguaje y Lean 4, qué está medido,
+  y qué de lo que parece estar hecho no lo está. Cifras del grafo de 362 nodos
+  y 1&#8239;652 morfismos, revisadas el 2 de octubre de 2026; el lazo por pasos,
+  al 21 de septiembre. Lo que aquí figuraba como apagado se quitó del código el
+  21-09 (commit <code>49e9ab2</code>) y su cifra queda en
+  <code>data/descartado.json</code>. <strong>Desde el 30-09 Lean decide también
+  si las aristas del grafo son verdad</strong> (§1). El estado completo, en <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>.</p>
+
+  <p>Este sistema traduce una consulta en lenguaje natural a Lean 4 y deja que
+  el compilador de Mathlib decida si la demostración vale. Entre las dos puntas
+  hay una capa que prepara el terreno y realimenta el error. Este documento
+  describe esa capa <em>como está</em>, no como se planeó.</p>
+
+  <div class="caja">
+    <p>La regla del proyecto: <strong>toda cifra va con su modelo nulo</strong>.
+    Un 23,9&nbsp;% no significa nada hasta saber qué acierta el azar. Aquí cada
+    medición se presenta con el suyo, y varias capacidades están apagadas
+    porque miden peor que no hacer nada.</p>
+  </div>
+
+  <hr class="regla">
+
+  <h2>1 · El grafo es un diccionario, no un razonador</h2>
+  <p>El grafo de skills —362 nodos, 1&#8239;652 morfismos— hace <strong>una
+  cosa que funciona muy bien</strong>: elegir qué nombres reales de Mathlib se
+  le pasan al modelo en el prompt de formalización. Cada nombre se comprueba con
+  <code>#check</code> antes de ofrecerse.</p>
+
+  <div class="med">
+    <div class="med-f">
+      <b>Vocabulario contra ProofNet <span style="color:var(--tenue)">· 371 ejercicios con formalización de oro</span></b>
+      <span class="vered v-si">16,5×</span>
+      <div class="barras"><span>real</span><div class="tira r" style="width:100%"></div></div>
+      <div class="barras"><span>nulo</span><div class="tira z" style="width:6%"></div></div>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue);margin-top:6px">precisión 23,9&nbsp;% &nbsp;·&nbsp; azar 1,45&nbsp;% (los identificadores más frecuentes, sin mirar la consulta)</span>
+    </div>
+    <div class="med-f">
+      <b>Sobre Mathlib entero <span style="color:var(--tenue)">· 53&#8239;613 docstrings</span></b>
+      <span class="vered v-si">19,8×</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">5,2&nbsp;% contra 0,3&nbsp;%</span>
+    </div>
+    <div class="med-f">
+      <b>Contra Herald <span style="color:var(--tenue)">· 43&#8239;856 enunciados reescritos por otro sistema</span></b>
+      <span class="vered v-si">9,4×</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">11,0&nbsp;% contra 1,2&nbsp;% · control independiente</span>
+    </div>
+    <div class="med-f">
+      <b>Sus aristas contra el DAG de imports de Mathlib</b>
+      <span class="vered v-si">2,09×</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">76,6&nbsp;% de las dependencias curadas respetan el orden real de imports, contra 36,6&nbsp;% del azar</span>
+    </div>
+  </div>
+
+  <p>Tres bancos distintos, uno de ellos independiente, y el orden de
+  construcción de Mathlib como cuarto juez. Como <em>recuperador de vocabulario</em>
+  y como <em>orden</em>, el grafo bate a su nulo con holgura.</p>
+
+  <h3>Y lo que no es</h3>
+  <p>La capa de áreas y sub-áreas —la que parecía el corazón del diseño— no
+  sostiene lo que promete:</p>
+
+  <div class="med">
+    <div class="med-f">
+      <b>Fibración π : Skills → Áreas <span style="color:var(--tenue)">· 6&#8239;937 pares</span></b>
+      <span class="vered v-no">peor que el azar</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">24 levantamientos, 0,3&nbsp;% &nbsp;·&nbsp; barajar las áreas da 3,9&nbsp;%</span>
+    </div>
+    <div class="med-f">
+      <b>Viaje entre áreas <span style="color:var(--tenue)">· los levantamientos que sí existen</span></b>
+      <span class="vered v-no">1,45×</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">166 de 1&#8239;651, 10,1&nbsp;% contra 6,9&nbsp;% del azar medido · el «1,1×» de antes iba a mano</span>
+    </div>
+    <div class="med-f">
+      <b>Las 33 sub-áreas <span style="color:var(--tenue)">· qué saben de su propio tema</span></b>
+      <span class="vered v-no">0 de 33</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">ninguna tiene módulo ni teoremas; 4,5 palabras clave de media</span>
+    </div>
+  </div>
+
+  <p>La causa está demostrada, no conjeturada: la base de áreas <strong>no es un
+  orden</strong>. Las dependencias directas entre áreas forman una componente
+  fuertemente conexa de 21 de 23 —el álgebra depende del análisis por teoría
+  espectral y el análisis del álgebra por espacios con producto interior—, y al
+  cerrar transitivamente 73 relaciones directas se vuelven 462 de las 506 posibles. La base afirma
+  mucho más de lo que los conceptos sostienen. Y no se arregla añadiendo
+  morfismos: la clausura es monótona, así que una arista nueva sólo puede
+  <em>añadir</em> relaciones.</p>
+
+  <h3>Y sus aristas, juzgadas por Lean</h3>
+  <p>Hasta el 30-09 todo lo anterior medía el grafo contra bancos y contra el
+  orden de imports; si una arista curada era <em>verdad</em> no lo decía nadie.
+  Ahora cada concepto denota constantes de Lean, y una dependencia
+  <code>a → b</code> es verdadera si alguna constante de <code>b</code> extiende
+  o usa a alguna de <code>a</code>. Lo decide Lean, y lo verdadero queda
+  certificado dentro de la compilación por defecto.</p>
+
+  <div class="med">
+    <div class="med-f">
+      <b>Dependencias curadas que Lean confirma <span style="color:var(--tenue)">· 179 con las dos puntas denotadas</span></b>
+      <span class="vered v-si">15,7×</span>
+      <div class="barras"><span>real</span><div class="tira r" style="width:100%"></div></div>
+      <div class="barras"><span>nulo</span><div class="tira z" style="width:6%"></div></div>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue);margin-top:6px">62 verdaderas, 34,6&nbsp;% &nbsp;·&nbsp; en 588 pares que el grafo no une, 2,2&nbsp;%</span>
+    </div>
+    <div class="med-f">
+      <b>Colímites que lo siguen siendo sobre aristas verdaderas</b>
+      <span class="vered v-no">2 · 7 de 32</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">2 sobre lo que Lean confirma por definición; 7 contando el grano y el teorema certificados, y el kernel confirma los 7. En los otros 25 alguna pata del co-cono es navegación o no denota nada</span>
+    </div>
+  </div>
+
+  <p>Pasa lo mismo que con el vocabulario: la relación discrimina, así que lo
+  que certifica es información, y certifica poco. Lo que no confirma, Lean
+  lo separa: 4 dependencias son de grano y 24 las une un teorema —las dos
+  relaciones pasan su puerta y certifican—, 15 son la narrativa conjuntista
+  del estudiante, que se muestra, y 72 son navegación. Encaja con la sección
+  siguiente: el grafo trabaja como índice, y la estructura que usan los
+  colímites es, en buena parte, navegación que Lean no respalda.</p>
+
+  <hr class="regla">
+
+  <h2>2 · Cómo se consulta el grafo</h2>
+  <p>Conviene decirlo sin adornos: <strong>el grafo no se explora, se consulta
+  como índice</strong>.</p>
+
+  <div class="flujo">consulta
+  <b>↓</b>  traducir al inglés
+  <b>↓</b>  <b>BARRIDO PLANO</b> de los 362 nodos  <em>— solapamiento de palabras con id, nombre y keywords</em>
+  <b>↓</b>  ordenar por número de coincidencias
+  <b>↓</b>  1 salto: prerrequisitos de los ganadores
+  <b>↓</b>  1 salto: vecinos → tácticas y estrategias
+  <b>↓</b>  vecinos con <code>emergent</code>  <em>— 3 nodos de 362</em>
+  <b>↓</b>  elegir nombres de Mathlib  <em>— tope: 2 plazas en el prompt</em>
+prompt</div>
+
+  <p>El emparejador recorre los nodos uno a uno y puntúa por palabras: no toca
+  ni una arista. Las aristas entran después, y sólo para <em>decorar a los
+  ganadores</em> con sus prerrequisitos y sus tácticas, a uno o dos saltos. No
+  hay búsqueda sobre el grafo, ni caminos, ni ranking por estructura.</p>
+
+  <p>Eso explica las dos mitades de la medición anterior: el índice léxico es
+  bueno —de ahí el 16,5×— y la estructura apenas participa, de ahí que la capa
+  de áreas no aparezca en ningún resultado.</p>
+
+  <hr class="regla">
+
+  <h2>3 · El lazo con el verificador</h2>
+  <p>El objetivo declarado del proyecto es un lazo donde <em>el modelo propone
+  un paso, Lean lo evalúa, y la respuesta condiciona el paso siguiente</em>. Hay
+  dos granularidades posibles y conviene no confundirlas.</p>
+
+  <h3>Por intento completo — es lo que corre hoy</h3>
+  <div class="flujo">el modelo escribe un FICHERO Lean entero
+  <b>↓</b>  <code>lake env lean</code>  <em>— 12-30 s</em>
+  <b>↓</b>  ¿error?  → se le devuelve:
+       · el mensaje literal de Lean
+       · <b>los enunciados REALES</b> de los lemas que usó, leídos de Mathlib
+       · el diagnóstico, comprobado contra el índice de nombres
+  <b>↓</b>  el modelo reescribe  <em>— máximo 2 rondas, y sólo si mejora</em>
+veredicto</div>
+
+  <p>Esto es lo que distingue al sistema de un generador suelto, y está medido
+  de punta a punta sobre veinte enunciados en español con Lean como único juez:</p>
+
+  <div class="med">
+    <div class="med-f">
+      <b>El aparato completo contra el modelo solo</b>
+      <span class="vered v-si">p = 0,0078</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">12/20 contra 4/20 · 8 rescates, 0 roturas (McNemar exacto)</span>
+    </div>
+    <div class="med-f">
+      <b>Con vocabulario del grafo contra sin él</b>
+      <span class="vered v-no">p = 1,0</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">12/20 contra 11/20 · 3 rescates, 2 roturas</span>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <p><strong>Las dos filas son verdad y confundirlas es fácil.</strong> El
+    aparato triplica al modelo aislado y es significativo. El grafo,
+    <em>dentro</em> del aparato, no se distingue del ruido. Comparar el sistema
+    con y sin grafo responde si el grafo aporta, no si el sistema aporta.</p>
+    <p>Con n = 20 ninguna mejora del vocabulario sería detectable. Agrandar ese
+    banco es el prerrequisito de cualquier afirmación sobre el grafo en el
+    resultado final.</p>
+  </div>
+
+  <h3>Por paso — construido, y fuera del camino servido</h3>
+  <p>Desde el 21 de septiembre el lazo por pasos existe entero. Una
+  <strong>sesión de Lean</strong> carga la cabecera una vez y evalúa cada
+  táctica sobre un estado de prueba en centésimas de segundo; un
+  <strong>mediador</strong> elige qué estado abrir, pide tácticas a sus
+  proponentes, guarda los fallos de cada estado para el paso siguiente, y
+  ensambla la prueba, que el <strong>fichero</strong> sigue verificando entero.
+  La sesión busca; el fichero decide.</p>
+
+  <div class="med">
+    <div class="med-f">
+      <b>La sesión contra el fichero <span style="color:var(--tenue)">· 20 formalizaciones reales</span></b>
+      <span class="vered v-si">20 de 20</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">mismo veredicto en todas · 0 aceptadas por la sesión que el fichero rechace</span>
+    </div>
+    <div class="med-f">
+      <b>La cascada en la sesión <span style="color:var(--tenue)">· 30 casos · encendida en el camino servido</span></b>
+      <span class="vered v-si">276 → 40,4 s</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">los mismos 9 cierres, 0 perdidos · lo que baja es el coste de los 21 que no cierran</span>
+    </div>
+    <div class="med-f">
+      <b>Los vecinos de estado como fuente del lazo <span style="color:var(--tenue)">· 60 estados, sin modelo</span></b>
+      <span class="vered v-si">+8 −0</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">48 verificados contra 40 de la cascada sola · p = 0,008</span>
+    </div>
+    <div class="med-f">
+      <b>El lazo contra lo servido <span style="color:var(--tenue)">· la puerta, que gasta modelo</span></b>
+      <span class="vered v-no">sin correr</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">suelo gratis: lo servido 9 de 20, el lazo sin modelo 6, uno u otro 10</span>
+    </div>
+  </div>
+
+  <p>La cascada, además, la ordena el <code>TacticRanker</code>, entrenado sobre
+  9&#8239;488 pares <code>state_before → tactic</code> de LeanWorkbook:</p>
+
+  <div class="med">
+    <div class="med-f">
+      <b>Orden de la cascada <span style="color:var(--tenue)">· posición media de la táctica que cierra, 1&#8239;530 casos no vistos</span></b>
+      <span class="vered v-si">1,57</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">nulo por frecuencia: 2,44 · orden fijo: 5,79 — 3,7 veces menos invocaciones de Lean</span>
+    </div>
+  </div>
+
+  <p>En el banco de 1&#8239;600 pruebas de Mathlib ningún orden decide nada:
+  <code>simp</code> cierra 1&#8239;532. Ahí la regla por ÁREA perdía contra
+  «<code>simp</code> primero» (1,262 contra 1,091) y se quitó, y un clasificador
+  entrenado daba 1,062, que no es nada sobre ese banco y no se cableó. En el camino servido el modelo de
+  lenguaje sigue escribiendo el fichero, no los pasos: el proponente que le
+  pediría tácticas sobre el estado, D3, está construido y es justo lo que la
+  puerta sin correr mediría.</p>
+
+  <h3>La categoría de estados de prueba</h3>
+  <p>El sustrato para ese lazo sí existe ya, construido a partir de 25&#8239;206
+  transiciones etiquetadas. Objetos = estados de prueba, morfismos = tácticas,
+  y el morfismo compuesto <em>es</em> la secuencia de tácticas —no se colapsa,
+  porque es justo lo que se quiere aprender—.</p>
+
+  <pre>objetos            24 752        componen          46,4 %
+flechas            25 206        objeto terminal   «no goals» (53,6 %)
+pares paralelos        16        estados que ramifican  72 (0,29 %)</pre>
+
+  <p>Los 16 pares paralelos —<code>ring</code>/<code>ring_nf</code>,
+  <code>linarith</code>/<code>nlinarith</code>, <code>exact</code>/<code>simpa</code>—
+  son lo único que esta categoría afirma y un árbol no podría: dos morfismos
+  distintos con el mismo dominio y codominio. Leído en matemáticas: «aquí estas
+  dos tácticas hacen lo mismo».</p>
+
+  <div class="aviso">
+    <p><strong>Lo que este corpus no puede enseñar.</strong> Sólo 72 estados de
+    24&#8239;752 registran dos tácticas distintas. El corpus recoge la prueba
+    que alguien escribió, no las que descartó, así que casi nunca hay dos
+    opciones en el mismo punto: <em>no se puede aprender a elegir de aquí</em>.
+    Para eso habría que generar las alternativas probando tácticas contra
+    estados reales, y eso cuesta compilaciones de Lean, no lectura de un
+    fichero.</p>
+    <p><strong>Es lo que hace ahora el lazo.</strong> Cada intento, aceptado o
+    no, va a <code>data/transiciones_vivas.jsonl</code> con su estado y su
+    veredicto, y con la sesión cada uno cuesta centésimas en vez de una
+    compilación.</p>
+  </div>
+
+  <hr class="regla">
+
+  <h2>4 · La recuperación semántica</h2>
+  <p>Se construyó —un emparejador de la consulta con los conceptos por
+  embeddings—, se midió y <strong>se quitó del código</strong> el 21-09. No por
+  olvido: por medición.</p>
+
+  <div class="med">
+    <div class="med-f">
+      <b>Emparejador léxico</b>
+      <span class="n">21,6&nbsp;% precisión · 18,3&nbsp;% cobertura <span style="color:var(--tenue)">· en la misma corrida; hoy 23,9&nbsp;%</span></span>
+    </div>
+    <div class="med-f">
+      <b>Emparejador semántico <span style="color:var(--tenue)">· embeddings</span></b>
+      <span class="n">13,1&nbsp;% precisión · 2,4&nbsp;% cobertura</span>
+      <span class="n" style="grid-column:1/-1;color:var(--alerta)">su cobertura queda por debajo del propio modelo nulo (3,3&nbsp;%)</span>
+    </div>
+  </div>
+
+  <p>Y cuesta una llamada al modelo, mientras el léxico es gratis. La regla del
+  decisor no admite excepciones por convicción: una capacidad se ejecuta si y
+  sólo si su guarda aplica <em>y</em> su evidencia gana a su modelo nulo. El
+  veredicto se lee de los ficheros de medición, no va escrito a mano; y desde
+  el 21-09 lo que pierde no se queda apagado: se quita, y su cifra queda en
+  <code>data/descartado.json</code>.</p>
+
+  <div class="caja">
+    <p><strong>Y sobre estados de prueba, ya probado.</strong> Esa medición
+    recupera <em>nombres de Mathlib para el prompt</em> a partir de una frase.
+    Recuperar desde un <em>estado de prueba</em>, que es sintaxis formal y no
+    prosa, se midió dentro del lazo el 21 de septiembre, con Lean de juez y sin
+    gastar API. Un codificador entrenado para Lean —<code>premise-selection</code>,
+    Zhu et al., que acerca el estado a las premisas que su prueba usó— <strong>no
+    entra</strong>: con él el lazo verifica 39 estados de 60 frente a 40 sin él,
+    y junto a los vecinos de estado les resta dos. Lo que sí entra son los
+    vecinos: tácticas enteras de estados parecidos, por n-gramas de
+    caracteres.</p>
+  </div>
+
+  <hr class="regla">
+
+  <h2>5 · El decisor, y por qué el sistema no puede mentirse</h2>
+  <p>Trece capacidades compiten por entrar en el camino de cada
+  consulta. La decisión no está repartida en condicionales: está en un catálogo
+  donde cada capacidad declara qué hace, cuánto cuesta —una llamada al modelo,
+  una compilación de Lean, o nada— y dónde está su evidencia, como una ruta
+  dentro de un fichero de medición y otra dentro de su modelo nulo.</p>
+
+  <p>Eso apagó, entre otras, la elección de imports por vecindad, el orden de
+  cascada por área, las dos etapas de localizar y elegir, la recuperación léxica
+  de lemas, el enrutado neuronal y el emparejador semántico. El 21-09 las diez
+  que no batían a su nulo se quitaron del código; de cada una queda su cifra, su
+  nulo y el commit donde se puede leer, en <code>data/descartado.json</code>.
+  Hoy, con Lean disponible, corren siete de las trece.</p>
+
+  <h3>Y ahora el alumno lo ve</h3>
+  <p>Todo ese rastro terminaba en la página de análisis. Desde esta versión va
+  plegado bajo cada respuesta, con tres reglas: <strong>lo que no se usó se
+  enseña igual que lo que sí</strong>, con su motivo y las medidas primero; una
+  cifra va con su nulo o no va; y lo que falta se dice en vez de desaparecer.</p>
+
+  <hr class="regla">
+
+  <h2>6 · Lo que esta versión arregló</h2>
+  <p>Cuatro fallos, todos de la misma forma —<em>el sistema tenía el dato y no
+  lo usaba</em>— y todos salidos de consultas reales, no de la suite:</p>
+
+  <ul>
+    <li><strong>El diagnóstico afirmaba falsedades.</strong> Ante
+    <code>Unknown constant intervalIntegral.integral_eq_sub_of_hasDerivAt</code>
+    contestaba «ese nombre no existe en Mathlib». Existe, y el sistema conocía
+    su módulo y su enunciado. Peor: el prompt de revisión dice «si un lema no
+    existe, usa otro o deja <code>sorry</code>», así que el bucle abandonaba la
+    pieza correcta.</li>
+    <li><strong>Lean escribe ese error de dos formas</strong> y la reparación de
+    imports sólo reconocía una.</li>
+    <li><strong>Un namespace no es una declaración.</strong> Buscarlo entre las
+    declaraciones traía el módulo donde el namespace <em>se abre</em>, no donde
+    vive el lema usado. Ahora el código dice qué lema del namespace se está
+    usando, y su módulo va primero.</li>
+    <li><strong>El cargador del grafo perdía nodos en silencio</strong>, y la
+    huella que vigila las mediciones no miraba las aristas: un cambio que sólo
+    tocara morfismos era invisible para el auditor.</li>
+  </ul>
+
+  <p>La consulta que abrió todo esto —el teorema fundamental del cálculo— ahora
+  compila y Lean la acepta.</p>
+
+  <hr class="regla">
+
+  <h2>Dónde está el siguiente paso</h2>
+  <p>La estructura que carga señal viene de Mathlib, no de la taxonomía que
+  escribimos nosotros: el DAG de imports bate al azar 2,09×, y el viaje entre áreas 1,45×.
+  De sus 7&#8239;747 módulos y 21&#8239;446 aristas —ya construidas, ya en
+  disco, garantizadas por el compilador— el sistema usa hoy 123 nodos gruesos
+  que cubren el 39&nbsp;%, y sólo como regla de medir: para comprobar si sus
+  aristas respetan el orden, nunca como territorio por el que caminar.</p>
+
+  <p>Y para el lazo por pasos, construido ya, falta su puerta: correrla con un
+  modelo barato sobre las veinte consultas grabadas, y después sobre un banco
+  mayor, porque con veinte ningún efecto pequeño es detectable. Agrandarlo no
+  es trabajo glamuroso, pero es el que desbloquea todos los demás.</p>
+
+  <p class="pie">Metamatemático · Núcleo Lógico Evolutivo v7.0 · Leonardo
+  Jiménez Martínez · BIOMAT, Centro de Biomatemáticas.<br>
+  1&#8239;359 tests en 72 suites (02-10) · auditor de alineación 7/7 · once mediciones
+  sobre el grafo del día.</p>
+
+</div>
+

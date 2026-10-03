@@ -149,8 +149,6 @@ def construir_funtor(graph, solo_jerarquia: bool = True,
             produce las mismas uniones espurias que ORDER_MORPHISMS existe
             para evitar (ver category.py).
     """
-    from nucleo.graph.category import SkillCategory
-
     if base not in ("area", "category"):
         raise ValueError("base desconocida: %r (usa 'area' o 'category')" % base)
 
@@ -174,7 +172,7 @@ def construir_funtor(graph, solo_jerarquia: bool = True,
     agrupados = defaultdict(list)
     colapsados = 0
     for m in graph.morphisms:
-        if solo_jerarquia and m.morphism_type not in SkillCategory.ORDER_MORPHISMS:
+        if solo_jerarquia and not graph.en_orden(m, type(graph).ORDER_MORPHISMS):
             continue
         a = en_objetos.get(m.source_id)
         b = en_objetos.get(m.target_id)
@@ -208,14 +206,12 @@ def verificar_functorialidad(pi: Funtor, graph, solo_jerarquia: bool = True) -> 
     preorden: la composicion de dos flechas es la flecha compuesta, y basta
     con que exista un camino.
     """
-    from nucleo.graph.category import SkillCategory
-
     fallos_f1 = [s.id for s in graph.skills if s.id not in pi.en_objetos]
 
     total = definidos = 0
     aristas = []
     for m in graph.morphisms:
-        if solo_jerarquia and m.morphism_type not in SkillCategory.ORDER_MORPHISMS:
+        if solo_jerarquia and not graph.en_orden(m, type(graph).ORDER_MORPHISMS):
             continue
         total += 1
         a = pi.en_objetos.get(m.source_id)

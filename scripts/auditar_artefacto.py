@@ -359,7 +359,11 @@ print("\nCIFRAS SOSPECHOSAS QUE SIGUEN EN EL TEXTO")
 VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           "352 nodos", "1 578", "1 585", "1 349", "1 356", "687", "535",
           "24 750", "341 pares", "25 214", "1219 tests", "1238 tests",
-          "1244 tests", "62 suites", "15,7×", "19,0×", "8,8×", "2,28×",
+          "1244 tests", "62 suites", "19,0×", "8,8×", "2,28×",
+          # «15,7×» era el factor del vocabulario contra ProofNet; desde el
+          # 02-10-2026 es también el de la puerta de la verdad, así que se
+          # veta el contexto viejo, no el número
+          "15,7× · aporta", "15,7× sobre el azar", "vocabulario, 15,7×",
           "0,598", "453 aristas", "3 de 860", "860 pares", "72,2 %", "30,7 %",
           "151 aristas", "109 confirmadas", "1 085 tests", "1089 tests",
           # la cifra de import Mathlib que no tenia procedencia: el documento
@@ -395,7 +399,11 @@ VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           # el emparejamiento medido con un grafo de hace diez dias
           "38,9 %", "7,03 conceptos",
           # docstrings y Herald sobre el grafo de 351 nodos
-          "19,1×", "10,6 % precisión", "9,0× · aporta"]
+          "19,1×", "10,6 % precisión", "9,0× · aporta",
+          # la verdad antes del 02-10-2026: la regla de anclas compartidas
+          # juzga 23 pares más, y el teorema pasó su puerta contra un nulo nuevo
+          "38,5 %", "17,4×", "60 de 156", "156 pares", "60 verdaderas",
+          "55,1 %", "40,4 %", "10,8×", "no pasa · explica", "29 por 27 aristas"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

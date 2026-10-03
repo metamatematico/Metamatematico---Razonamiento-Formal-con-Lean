@@ -65,3 +65,8 @@ import MetamathProver.CategoryFoundations.FlechasComoObjetos
 -- por scripts/verdad_en_lean.py; si una flecha deja de ser verdad, esta
 -- compilacion falla con su nombre.
 import MetamathProver.Verdad.Certificados
+-- La narrativa conjuntista del estudiante, mostrada en Lean: los conjuntos como
+-- predicados, el complemento y los axiomas de ZFC sobre ZFSet, cada uno con la
+-- prueba minima. `#print axioms` dice cuales usan el tercero excluido
+-- (scripts/narrativa_en_lean.py -> data/narrativa.json).
+import MetamathProver.Verdad.Narrativa

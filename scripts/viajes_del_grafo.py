@@ -78,7 +78,7 @@ def nulo(g, pi) -> list:
         cod = CategoriaAgentes(objetos=set(mezcla.values()))
         agr = collections.defaultdict(list)
         for m in g.morphisms:
-            if m.morphism_type not in SkillCategory.ORDER_MORPHISMS:
+            if not g.en_orden(m, SkillCategory.ORDER_MORPHISMS):
                 continue
             x, y = mezcla.get(m.source_id), mezcla.get(m.target_id)
             if x is None or y is None or x == y:

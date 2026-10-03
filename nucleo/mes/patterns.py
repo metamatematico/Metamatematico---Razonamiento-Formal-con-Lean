@@ -433,8 +433,7 @@ class PatternManager:
         Se consideran conectados si hay cluster en CUALQUIERA de los dos
         sentidos.
         """
-        from nucleo.graph.category import SkillCategory as _SC
-        ORD = _SC.ORDER_MORPHISMS
+        ORD = type(graph).ORDER_MORPHISMS
 
         def _leq(a: str, b: str) -> bool:
             return a == b or b in graph.reachable_from(a, morphism_types=ORD)
@@ -462,8 +461,7 @@ class PatternManager:
 
         Contraparte formal: `EnPreorden.Conectados`.
         """
-        from nucleo.graph.category import SkillCategory as _SC
-        ORD = _SC.ORDER_MORPHISMS
+        ORD = type(graph).ORDER_MORPHISMS
 
         def _leq(a: str, b: str) -> bool:
             return a == b or b in graph.reachable_from(a, morphism_types=ORD)
@@ -922,8 +920,21 @@ class ColimitBuilder:
         """
         from nucleo.graph.lean_proof_generator import verify_colimit_in_lean
 
-        morfismos = [(m.source_id, m.target_id) for m in graph.morphisms
-                     if m.morphism_type != MorphismType.IDENTITY]
+        # EL ENUNCIADO ES SOBRE EL ORDEN DELGADO, NO SOBRE LAS ARISTAS. Aquí se
+        # pasaban las aristas directas de TODOS los tipos, y el enunciado de
+        # Lean mira morfismos directos: una pata que es un CAMINO no contaba
+        # —un colímite correcto salía refutado— y una cota superior a la que
+        # solo se llega por un camino nunca se le preguntaba al kernel —uno
+        # incorrecto salía confirmado—. Python decide sobre la alcanzabilidad
+        # por ORDER_MORPHISMS (`_leq` de arriba), así que eso es lo que viaja:
+        # el cierre desde el diagrama y el ápice, que es todo lo que el
+        # enunciado consulta. Visto el 02-10-2026 en `forma_sobre_verdad`:
+        # Python decía colímite y el kernel lo refutaba.
+        ORD = type(graph).ORDER_MORPHISMS
+        fuentes = set(pattern.component_ids) | {cocone_skill_id}
+        morfismos = sorted({(s, t) for s in fuentes
+                            for t in graph.reachable_from(s, morphism_types=ORD)
+                            if t != s})
         return verify_colimit_in_lean(
             diagram_ids=list(pattern.component_ids),
             apex_id=cocone_skill_id,

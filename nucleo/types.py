@@ -39,12 +39,19 @@ class MorphismType(Enum):
     - SPECIALIZATION (->>): t es caso especial de s
     - ANALOGY (<->): Isomorfismo parcial entre areas distintas
     - TRANSLATION (~>): Transformacion entre pilares fundacionales
+    - STUDY (=>): s se estudia antes que t. Es el ORDEN DE ESTUDIO, la
+      navegacion de quien aprende, y Lean no la juzga: el orden en que se
+      aprende algo no es un enunciado de Mathlib. Desde el 02-10-2026
+      DEPENDENCY es solo la lectura de Lean («para escribir t hace falta s»)
+      y lo que Lean no ve entre dos conceptos, pero se estudia en ese orden,
+      va aqui. Ver `SkillCategory.ORDER_MORPHISMS`.
     """
     IDENTITY = auto()        # id_s: s -> s (axioma categorico)
     DEPENDENCY = auto()      # s -> t: t requiere s
     SPECIALIZATION = auto()  # s ->> t: t especializa s
     ANALOGY = auto()         # s <-> t: isomorfismo parcial
     TRANSLATION = auto()     # s ~> t: entre pilares
+    STUDY = auto()           # s => t: s se estudia antes que t
 
 
 class ActionType(Enum):

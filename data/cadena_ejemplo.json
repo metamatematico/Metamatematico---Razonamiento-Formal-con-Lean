@@ -1,0 +1,323 @@
+{
+ "fecha": "2026-10-02",
+ "ejemplos": {
+  "de_morgan_union": {
+   "codigo": "theorem de_morgan_union {α : Type} (A B : Set α) :\n    (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ := by\n  ext x\n  simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_inter_iff]\n  constructor\n  · intro h\n    exact ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩\n  · rintro ⟨ha, hb⟩ (h | h)\n    · exact ha h\n    · exact hb h",
+   "ok": true,
+   "pasos": [
+    {
+     "numero": 1,
+     "tactica": "ext x",
+     "antes": "α : Type\nA B : Set α\n⊢ (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ",
+     "despues": [
+      "case h\nα : Type\nA B : Set α\nx : α\n⊢ x ∈ (A ∪ B)ᶜ ↔ x ∈ Aᶜ ∩ Bᶜ"
+     ],
+     "lemas": [
+      {
+       "nombre": "Set.ext",
+       "clase": "teorema",
+       "enuncia": "∀ {α : Type u} {a b : Set α}, (∀ (x : α), x ∈ a ↔ x ∈ b) → a = b"
+      }
+     ],
+     "clasico": [],
+     "linea": 3,
+     "columna": 2
+    },
+    {
+     "numero": 2,
+     "tactica": "simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_inter_iff]",
+     "antes": "case h\nα : Type\nA B : Set α\nx : α\n⊢ x ∈ (A ∪ B)ᶜ ↔ x ∈ Aᶜ ∩ Bᶜ",
+     "despues": [
+      "case h\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∨ x ∈ B) ↔ x ∉ A ∧ x ∉ B"
+     ],
+     "lemas": [
+      {
+       "nombre": "Set.mem_compl_iff",
+       "clase": "teorema",
+       "enuncia": "∀ {α : Type u} (s : Set α) (x : α), x ∈ sᶜ ↔ x ∉ s"
+      },
+      {
+       "nombre": "Set.mem_union",
+       "clase": "teorema",
+       "enuncia": "∀ {α : Type u} (x : α) (a b : Set α), x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b"
+      },
+      {
+       "nombre": "Set.mem_inter_iff",
+       "clase": "teorema",
+       "enuncia": "∀ {α : Type u} (x : α) (a b : Set α), x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b"
+      }
+     ],
+     "clasico": [],
+     "linea": 4,
+     "columna": 2
+    },
+    {
+     "numero": 3,
+     "tactica": "constructor",
+     "antes": "case h\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∨ x ∈ B) ↔ x ∉ A ∧ x ∉ B",
+     "despues": [
+      "case h.mp\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∨ x ∈ B) → x ∉ A ∧ x ∉ B",
+      "case h.mpr\nα : Type\nA B : Set α\nx : α\n⊢ x ∉ A ∧ x ∉ B → ¬(x ∈ A ∨ x ∈ B)"
+     ],
+     "lemas": [
+      {
+       "nombre": "Iff.intro",
+       "clase": "regla",
+       "enuncia": "∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b)"
+      }
+     ],
+     "clasico": [],
+     "linea": 5,
+     "columna": 2
+    },
+    {
+     "numero": 4,
+     "tactica": "intro h",
+     "antes": "case h.mp\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∨ x ∈ B) → x ∉ A ∧ x ∉ B",
+     "despues": [
+      "case h.mp\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∨ x ∈ B)\n⊢ x ∉ A ∧ x ∉ B"
+     ],
+     "lemas": [],
+     "clasico": [],
+     "linea": 6,
+     "columna": 4
+    },
+    {
+     "numero": 5,
+     "tactica": "exact ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩",
+     "antes": "case h.mp\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∨ x ∈ B)\n⊢ x ∉ A ∧ x ∉ B",
+     "despues": [],
+     "lemas": [
+      {
+       "nombre": "Or.inl",
+       "clase": "regla",
+       "enuncia": "∀ {a b : Prop}, a → a ∨ b"
+      },
+      {
+       "nombre": "Or.inr",
+       "clase": "regla",
+       "enuncia": "∀ {a b : Prop}, b → a ∨ b"
+      },
+      {
+       "nombre": "And.intro",
+       "clase": "regla",
+       "enuncia": "∀ {a b : Prop}, a → b → a ∧ b"
+      }
+     ],
+     "clasico": [],
+     "linea": 7,
+     "columna": 4
+    },
+    {
+     "numero": 6,
+     "tactica": "rintro ⟨ha, hb⟩ (h | h)",
+     "antes": "case h.mpr\nα : Type\nA B : Set α\nx : α\n⊢ x ∉ A ∧ x ∉ B → ¬(x ∈ A ∨ x ∈ B)",
+     "despues": [
+      "case h.mpr.inl\nα : Type\nA B : Set α\nx : α\nha : x ∉ A\nhb : x ∉ B\nh : x ∈ A\n⊢ False",
+      "case h.mpr.inr\nα : Type\nA B : Set α\nx : α\nha : x ∉ A\nhb : x ∉ B\nh : x ∈ B\n⊢ False"
+     ],
+     "lemas": [],
+     "clasico": [],
+     "linea": 8,
+     "columna": 4
+    },
+    {
+     "numero": 7,
+     "tactica": "exact ha h",
+     "antes": "case h.mpr.inl\nα : Type\nA B : Set α\nx : α\nha : x ∉ A\nhb : x ∉ B\nh : x ∈ A\n⊢ False",
+     "despues": [],
+     "lemas": [],
+     "clasico": [],
+     "linea": 9,
+     "columna": 6
+    },
+    {
+     "numero": 8,
+     "tactica": "exact hb h",
+     "antes": "case h.mpr.inr\nα : Type\nA B : Set α\nx : α\nha : x ∉ A\nhb : x ∉ B\nh : x ∈ B\n⊢ False",
+     "despues": [],
+     "lemas": [],
+     "clasico": [],
+     "linea": 10,
+     "columna": 6
+    }
+   ],
+   "clasica": false
+  },
+  "de_morgan_inter": {
+   "codigo": "theorem de_morgan_inter {α : Type} (A B : Set α) :\n    (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ := by\n  ext x\n  simp only [Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_union]\n  constructor\n  · intro h\n    by_cases ha : x ∈ A\n    · exact Or.inr (fun hb => h ⟨ha, hb⟩)\n    · exact Or.inl ha\n  · rintro (ha | hb) ⟨h1, h2⟩\n    · exact ha h1\n    · exact hb h2",
+   "ok": true,
+   "pasos": [
+    {
+     "numero": 1,
+     "tactica": "ext x",
+     "antes": "α : Type\nA B : Set α\n⊢ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ",
+     "despues": [
+      "case h\nα : Type\nA B : Set α\nx : α\n⊢ x ∈ (A ∩ B)ᶜ ↔ x ∈ Aᶜ ∪ Bᶜ"
+     ],
+     "lemas": [
+      {
+       "nombre": "Set.ext",
+       "clase": "teorema",
+       "enuncia": "∀ {α : Type u} {a b : Set α}, (∀ (x : α), x ∈ a ↔ x ∈ b) → a = b"
+      }
+     ],
+     "clasico": [],
+     "linea": 3,
+     "columna": 2
+    },
+    {
+     "numero": 2,
+     "tactica": "simp only [Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_union]",
+     "antes": "case h\nα : Type\nA B : Set α\nx : α\n⊢ x ∈ (A ∩ B)ᶜ ↔ x ∈ Aᶜ ∪ Bᶜ",
+     "despues": [
+      "case h\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∧ x ∈ B) ↔ x ∉ A ∨ x ∉ B"
+     ],
+     "lemas": [
+      {
+       "nombre": "Set.mem_compl_iff",
+       "clase": "teorema",
+       "enuncia": "∀ {α : Type u} (s : Set α) (x : α), x ∈ sᶜ ↔ x ∉ s"
+      },
+      {
+       "nombre": "Set.mem_inter_iff",
+       "clase": "teorema",
+       "enuncia": "∀ {α : Type u} (x : α) (a b : Set α), x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b"
+      },
+      {
+       "nombre": "Set.mem_union",
+       "clase": "teorema",
+       "enuncia": "∀ {α : Type u} (x : α) (a b : Set α), x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b"
+      }
+     ],
+     "clasico": [],
+     "linea": 4,
+     "columna": 2
+    },
+    {
+     "numero": 3,
+     "tactica": "constructor",
+     "antes": "case h\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∧ x ∈ B) ↔ x ∉ A ∨ x ∉ B",
+     "despues": [
+      "case h.mp\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∧ x ∈ B) → x ∉ A ∨ x ∉ B",
+      "case h.mpr\nα : Type\nA B : Set α\nx : α\n⊢ x ∉ A ∨ x ∉ B → ¬(x ∈ A ∧ x ∈ B)"
+     ],
+     "lemas": [
+      {
+       "nombre": "Iff.intro",
+       "clase": "regla",
+       "enuncia": "∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b)"
+      }
+     ],
+     "clasico": [],
+     "linea": 5,
+     "columna": 2
+    },
+    {
+     "numero": 4,
+     "tactica": "intro h",
+     "antes": "case h.mp\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∧ x ∈ B) → x ∉ A ∨ x ∉ B",
+     "despues": [
+      "case h.mp\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\n⊢ x ∉ A ∨ x ∉ B"
+     ],
+     "lemas": [],
+     "clasico": [],
+     "linea": 6,
+     "columna": 4
+    },
+    {
+     "numero": 5,
+     "tactica": "by_cases ha : x ∈ A",
+     "antes": "case h.mp\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\n⊢ x ∉ A ∨ x ∉ B",
+     "despues": [
+      "case pos\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\nha : x ∈ A\n⊢ x ∉ A ∨ x ∉ B",
+      "case neg\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\nha : x ∉ A\n⊢ x ∉ A ∨ x ∉ B"
+     ],
+     "lemas": [
+      {
+       "nombre": "by_cases",
+       "clase": "teorema",
+       "enuncia": "∀ {p q : Prop}, (p → q) → (¬p → q) → q"
+      }
+     ],
+     "clasico": [
+      "Classical.propDecidable"
+     ],
+     "linea": 7,
+     "columna": 4
+    },
+    {
+     "numero": 6,
+     "tactica": "exact Or.inr (fun hb => h ⟨ha, hb⟩)",
+     "antes": "case pos\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\nha : x ∈ A\n⊢ x ∉ A ∨ x ∉ B",
+     "despues": [],
+     "lemas": [
+      {
+       "nombre": "Or.inr",
+       "clase": "regla",
+       "enuncia": "∀ {a b : Prop}, b → a ∨ b"
+      },
+      {
+       "nombre": "And.intro",
+       "clase": "regla",
+       "enuncia": "∀ {a b : Prop}, a → b → a ∧ b"
+      }
+     ],
+     "clasico": [],
+     "linea": 8,
+     "columna": 6
+    },
+    {
+     "numero": 7,
+     "tactica": "exact Or.inl ha",
+     "antes": "case neg\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\nha : x ∉ A\n⊢ x ∉ A ∨ x ∉ B",
+     "despues": [],
+     "lemas": [
+      {
+       "nombre": "Or.inl",
+       "clase": "regla",
+       "enuncia": "∀ {a b : Prop}, a → a ∨ b"
+      }
+     ],
+     "clasico": [],
+     "linea": 9,
+     "columna": 6
+    },
+    {
+     "numero": 8,
+     "tactica": "rintro (ha | hb) ⟨h1, h2⟩",
+     "antes": "case h.mpr\nα : Type\nA B : Set α\nx : α\n⊢ x ∉ A ∨ x ∉ B → ¬(x ∈ A ∧ x ∈ B)",
+     "despues": [
+      "case h.mpr.inl\nα : Type\nA B : Set α\nx : α\nha : x ∉ A\nh1 : x ∈ A\nh2 : x ∈ B\n⊢ False",
+      "case h.mpr.inr\nα : Type\nA B : Set α\nx : α\nhb : x ∉ B\nh1 : x ∈ A\nh2 : x ∈ B\n⊢ False"
+     ],
+     "lemas": [],
+     "clasico": [],
+     "linea": 10,
+     "columna": 4
+    },
+    {
+     "numero": 9,
+     "tactica": "exact ha h1",
+     "antes": "case h.mpr.inl\nα : Type\nA B : Set α\nx : α\nha : x ∉ A\nh1 : x ∈ A\nh2 : x ∈ B\n⊢ False",
+     "despues": [],
+     "lemas": [],
+     "clasico": [],
+     "linea": 11,
+     "columna": 6
+    },
+    {
+     "numero": 10,
+     "tactica": "exact hb h2",
+     "antes": "case h.mpr.inr\nα : Type\nA B : Set α\nx : α\nhb : x ∉ B\nh1 : x ∈ A\nh2 : x ∈ B\n⊢ False",
+     "despues": [],
+     "lemas": [],
+     "clasico": [],
+     "linea": 12,
+     "columna": 6
+    }
+   ],
+   "clasica": true
+  }
+ }
+}

@@ -66,11 +66,26 @@ class SkillCategory:
     - Niveles: Jerarquia 0-N
     """
 
-    #: Tipos de morfismo que generan el ORDEN de la categoria: la jerarquia
-    #: matematica teoria ⊃ subteoria. Es el preorden sobre el que se calculan
-    #: co-conos y colimites (JoinColimit.lean, IsColimitBridge.lean).
+    #: Tipos de morfismo que generan el ORDEN de la categoria. Desde el
+    #: 02-10-2026 hay DOS ordenes sobre los mismos objetos, porque una sola
+    #: clase de flecha cargaba dos lecturas que pueden contradecirse:
     #:
-    #: Se excluyen a proposito:
+    #:   ORDER_MORPHISMS — el ORDEN DE ESTUDIO, el que recorre el sistema y el
+    #:       que hace navegable el grafo: las dependencias de Lean, las
+    #:       especializaciones y las flechas de estudio (STUDY). Es el preorden
+    #:       sobre el que se calculan co-conos y colimites del runtime
+    #:       (JoinColimit.lean, IsColimitBridge.lean).
+    #:   LEAN_ORDER — el ORDEN DE LEAN: el mismo sin STUDY. Es el que Lean
+    #:       puede certificar (`Verdad/Certificados.lean`); sus colimites se
+    #:       calculan aparte (`nucleo/graph/ordenes.py`).
+    #:
+    #: Pueden contradecirse: para enseñar, el algebra homologica de modulos va
+    #: antes que la categorica; para Lean, al reves (`DerivedCategory` pide
+    #: `[Abelian C]`). Juntas darian un ciclo, asi que en el orden de estudio
+    #: la flecha de estudio MANDA sobre la dependencia contraria
+    #: (`_anulada_en_estudio`). En el de Lean, la de estudio no existe.
+    #:
+    #: Se excluyen de los dos a proposito:
     #:   TRANSLATION — es la FIBRA, no el orden. Cruza pilares (dominio SET/CAT/LOG
     #:       -> tactica del pilar TYPE, Def. 4.2). Las skills-tactica son sumideros,
     #:       asi que si entran en el preorden salen certificadas como cotas
@@ -82,6 +97,11 @@ class SkillCategory:
     #:   ANALOGY — "es analogo a" no es una relacion de orden.
     #:   IDENTITY — ruta trivial.
     ORDER_MORPHISMS: frozenset = frozenset({
+        MorphismType.DEPENDENCY,
+        MorphismType.SPECIALIZATION,
+        MorphismType.STUDY,
+    })
+    LEAN_ORDER: frozenset = frozenset({
         MorphismType.DEPENDENCY,
         MorphismType.SPECIALIZATION,
     })
@@ -451,9 +471,13 @@ class SkillCategory:
         if g.morphism_type == MorphismType.IDENTITY:
             return f
 
-        # Determinar tipo del morfismo compuesto
+        # Determinar tipo del morfismo compuesto. Un camino que pasa por una
+        # flecha de estudio es orden de estudio, no dependencia de Lean: la
+        # composicion no puede certificar lo que una de sus partes no afirma.
         if f.morphism_type == g.morphism_type:
             composed_type = f.morphism_type
+        elif MorphismType.STUDY in (f.morphism_type, g.morphism_type):
+            composed_type = MorphismType.STUDY
         else:
             composed_type = MorphismType.DEPENDENCY
 
@@ -502,13 +526,62 @@ class SkillCategory:
         return list(neighbors)
 
     def dependencies(self, skill_id: str) -> list[str]:
-        """Skills de los que depende este skill."""
+        """Skills de los que depende este skill, en la lectura de Lean.
+
+        Solo DEPENDENCY: «para escribir este skill en Lean hace falta aquel».
+        Lo que se estudia antes sin que Lean lo vea esta en
+        `prerrequisitos_de_estudio`.
+        """
         deps = []
         for mor in self.incoming_morphisms(skill_id):
             if (mor.morphism_type == MorphismType.DEPENDENCY and
                 mor.source_id != skill_id):
                 deps.append(mor.source_id)
         return deps
+
+    def prerrequisitos_de_estudio(self, skill_id: str) -> list[str]:
+        """Lo que se estudia antes de este skill: la navegacion.
+
+        Las flechas de estudio que llegan y las dependencias de Lean que
+        ninguna de estudio contradice, en el mismo orden que ORDER_MORPHISMS.
+        """
+        previos = []
+        for mor in self.incoming_morphisms(skill_id):
+            if (mor.source_id != skill_id
+                    and mor.morphism_type in (MorphismType.STUDY,
+                                              MorphismType.DEPENDENCY)
+                    and not self._anulada_en_estudio(mor)
+                    and mor.source_id not in previos):
+                previos.append(mor.source_id)
+        return previos
+
+    def _anulada_en_estudio(self, mor: Morphism) -> bool:
+        """Una DEPENDENCY a -> b contra la que hay una flecha de estudio b => a.
+
+        En el orden de estudio manda la de estudio: es la regla que impide el
+        ciclo cuando enseñar y construir van en sentidos opuestos.
+        """
+        if mor.morphism_type != MorphismType.DEPENDENCY:
+            return False
+        for mid in self._outgoing.get(mor.target_id, ()):
+            otro = self._morphisms.get(mid)
+            if (otro is not None
+                    and otro.target_id == mor.source_id
+                    and otro.morphism_type == MorphismType.STUDY):
+                return True
+        return False
+
+    def en_orden(self, mor: Morphism, morphism_types: frozenset) -> bool:
+        """Si `mor` es una arista del orden que generan `morphism_types`.
+
+        Es la pertenencia por tipo, mas la regla del orden de estudio: si el
+        orden incluye STUDY, la dependencia que contradice una flecha de
+        estudio no esta en el.
+        """
+        if mor.morphism_type not in morphism_types:
+            return False
+        return not (MorphismType.STUDY in morphism_types
+                    and self._anulada_en_estudio(mor))
 
     def dependents(self, skill_id: str) -> list[str]:
         """Skills que dependen de este skill."""
@@ -565,7 +638,10 @@ class SkillCategory:
         Args:
             morphism_types: tipos de morfismo que generan la relación.
                 None (defecto) = todos salvo IDENTITY — la categoría libre completa.
-                ORDER_MORPHISMS = solo la jerarquía teoría ⊃ subteoría.
+                ORDER_MORPHISMS = el orden de estudio; LEAN_ORDER = el de
+                Lean. Con STUDY en el conjunto se aplica la regla de
+                `en_orden`: la dependencia contraria a una flecha de estudio
+                no cuenta.
 
                 Para calcular co-conos y colímites hay que pasar ORDER_MORPHISMS:
                 si se sigue TRANSLATION, las skills-táctica (que son sumideros
@@ -593,7 +669,7 @@ class SkillCategory:
                 mor = self._morphisms[mor_id]
                 if mor.morphism_type == MorphismType.IDENTITY:
                     continue
-                if morphism_types is not None and mor.morphism_type not in morphism_types:
+                if morphism_types is not None and not self.en_orden(mor, morphism_types):
                     continue
                 tgt = mor.target_id
                 if tgt not in visited:
