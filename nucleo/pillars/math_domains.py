@@ -42,8 +42,17 @@ class DomainSkillDef:
     description: str
     pillar: PillarType
     level: int
+    # LO QUE LEAN NECESITA: «para escribir esta skill en Lean hace falta
+    # aquella». Son aristas DEPENDENCY, y Lean las juzga y certifica.
     dependencies: list[str] = field(default_factory=list)
     category: str = ""
+    # LO QUE SE ESTUDIA ANTES SIN QUE LEAN LO VEA: el orden de estudio, la
+    # navegacion. Son aristas STUDY. Se separaron el 02-10-2026: Lean juzgo
+    # cada dependencia curada y en 87 no ve que una necesite a la otra —72 de
+    # navegacion y 15 de la narrativa conjuntista— (`data/verdad.json`). No
+    # sobran: son las que hacen navegable el grafo. Antes iban en
+    # `dependencies` y DEPENDENCY cargaba dos lecturas a la vez.
+    estudio: list[str] = field(default_factory=list)
     # Terminos (ES + EN) para emparejar consultas con esta skill. Los nombres
     # e IDs estan en ingles, asi que sin esto ninguna consulta en español
     # encuentra la skill y el grafo de la vista Visual sale equivocado.
@@ -58,14 +67,16 @@ ALGEBRA_SKILLS = [
         description="Groups, subgroups, homomorphisms, Sylow theorems, classification",
         pillar=PillarType.SET, level=1,
         # `monoids` debajo (tanda 2, 29-09-2026): `Group` extiende `Monoid`.
-        dependencies=["zfc-axioms", "monoids"],
+        dependencies=["monoids"],
+        estudio=["zfc-axioms"],
         category="algebra",
     ),
     DomainSkillDef(
         id="ring-theory", name="Ring Theory",
         description="Rings, ideals, quotients, PIDs, UFDs, polynomial rings",
         pillar=PillarType.SET, level=1,
-        dependencies=["zfc-axioms", "group-theory"],
+        dependencies=["group-theory"],
+        estudio=["zfc-axioms"],
         category="algebra",
     ),
     DomainSkillDef(
@@ -86,14 +97,16 @@ ALGEBRA_SKILLS = [
         id="commutative-algebra", name="Commutative Algebra",
         description="Noetherian rings, localization, primary decomposition, Krull dimension",
         pillar=PillarType.SET, level=1,
-        dependencies=["ring-theory", "module-theory"],
+        dependencies=["ring-theory"],
+        estudio=["module-theory"],
         category="algebra",
     ),
     DomainSkillDef(
         id="homological-algebra", name="Homological Algebra",
         description="Chain complexes, derived functors, Ext, Tor, spectral sequences",
         pillar=PillarType.CAT, level=2,
-        dependencies=["module-theory", "functors"],
+        dependencies=[],
+        estudio=["module-theory", "functors"],
         category="algebra",
     ),
     DomainSkillDef(
@@ -112,14 +125,16 @@ GEOMETRY_SKILLS = [
         id="euclidean-geometry", name="Euclidean Geometry",
         description="Metric spaces, inner product spaces, convexity, classical constructions",
         pillar=PillarType.SET, level=1,
-        dependencies=["zfc-axioms"],
+        dependencies=[],
+        estudio=["zfc-axioms"],
         category="geometry",
     ),
     DomainSkillDef(
         id="projective-geometry", name="Projective Geometry",
         description="Projective spaces, duality, cross-ratio, homogeneous coordinates",
         pillar=PillarType.SET, level=1,
-        dependencies=["euclidean-geometry"],
+        dependencies=[],
+        estudio=["euclidean-geometry"],
         category="geometry",
     ),
     DomainSkillDef(
@@ -133,7 +148,8 @@ GEOMETRY_SKILLS = [
         id="algebraic-geometry", name="Algebraic Geometry",
         description="Varieties, schemes, sheaves, cohomology, divisors",
         pillar=PillarType.CAT, level=2,
-        dependencies=["commutative-algebra", "functors"],
+        dependencies=["commutative-algebra"],
+        estudio=["functors"],
         category="geometry",
     ),
     DomainSkillDef(
@@ -147,7 +163,8 @@ GEOMETRY_SKILLS = [
         id="complex-geometry", name="Complex Geometry",
         description="Complex manifolds, Kahler geometry, Hodge theory",
         pillar=PillarType.SET, level=2,
-        dependencies=["complex-analysis", "differential-geometry"],
+        dependencies=[],
+        estudio=["complex-analysis", "differential-geometry"],
         category="geometry",
     ),
 ]
@@ -160,7 +177,8 @@ ANALYSIS_SKILLS = [
         description="Limits, continuity, differentiation, integration, measure theory",
         pillar=PillarType.SET, level=1,
         # `ordered-rings` debajo (tanda 2): R es el cuerpo ordenado completo.
-        dependencies=["zfc-axioms", "ordered-rings"],
+        dependencies=["ordered-rings"],
+        estudio=["zfc-axioms"],
         category="analysis",
     ),
     DomainSkillDef(
@@ -174,14 +192,16 @@ ANALYSIS_SKILLS = [
         id="functional-analysis", name="Functional Analysis",
         description="Banach/Hilbert spaces, bounded operators, spectral theory, distributions",
         pillar=PillarType.SET, level=2,
-        dependencies=["real-analysis", "point-set-topology"],
+        dependencies=["point-set-topology"],
+        estudio=["real-analysis"],
         category="analysis",
     ),
     DomainSkillDef(
         id="harmonic-analysis", name="Harmonic Analysis",
         description="Fourier analysis, singular integrals, Littlewood-Paley, wavelets",
         pillar=PillarType.SET, level=2,
-        dependencies=["real-analysis", "functional-analysis"],
+        dependencies=[],
+        estudio=["real-analysis", "functional-analysis"],
         category="analysis",
     ),
     DomainSkillDef(
@@ -195,7 +215,8 @@ ANALYSIS_SKILLS = [
         id="operator-theory", name="Operator Theory",
         description="Bounded/unbounded operators, C*-algebras, von Neumann algebras",
         pillar=PillarType.CAT, level=2,
-        dependencies=["functional-analysis", "functors"],
+        dependencies=[],
+        estudio=["functional-analysis", "functors"],
         category="analysis",
     ),
 ]
@@ -207,21 +228,24 @@ TOPOLOGY_SKILLS = [
         id="point-set-topology", name="Point-Set Topology",
         description="Topological spaces, compactness, connectedness, separation axioms",
         pillar=PillarType.SET, level=1,
-        dependencies=["zfc-axioms"],
+        dependencies=[],
+        estudio=["zfc-axioms"],
         category="topology",
     ),
     DomainSkillDef(
         id="algebraic-topology", name="Algebraic Topology",
         description="Fundamental group, homology, cohomology, exact sequences",
         pillar=PillarType.CAT, level=2,
-        dependencies=["point-set-topology", "functors"],
+        dependencies=["point-set-topology"],
+        estudio=["functors"],
         category="topology",
     ),
     DomainSkillDef(
         id="differential-topology", name="Differential Topology",
         description="Smooth manifolds, transversality, Morse theory, cobordism",
         pillar=PillarType.SET, level=2,
-        dependencies=["point-set-topology", "differential-geometry"],
+        dependencies=["point-set-topology"],
+        estudio=["differential-geometry"],
         category="topology",
     ),
     DomainSkillDef(
@@ -274,14 +298,16 @@ NUMBER_THEORY_SKILLS = [
         id="elementary-number-theory", name="Elementary Number Theory",
         description="Divisibility, primes, congruences, quadratic reciprocity",
         pillar=PillarType.SET, level=1,
-        dependencies=["zfc-axioms"],
+        dependencies=[],
+        estudio=["zfc-axioms"],
         category="number-theory",
     ),
     DomainSkillDef(
         id="algebraic-number-theory", name="Algebraic Number Theory",
         description="Number fields, rings of integers, ideals, class groups, Dirichlet units",
         pillar=PillarType.SET, level=2,
-        dependencies=["ring-theory", "field-theory"],
+        dependencies=["field-theory"],
+        estudio=["ring-theory"],
         category="number-theory",
     ),
     DomainSkillDef(
@@ -297,8 +323,8 @@ NUMBER_THEORY_SKILLS = [
         pillar=PillarType.SET, level=2,
         # `sheafed-space-complexes` va DEBAJO: un esquema es un espacio con haz
         # (`Scheme` extiende `SheafedSpace`). Estuvo al reves; ver alli.
-        dependencies=["algebraic-geometry", "algebraic-number-theory", "field-theory",
-                      "sheafed-space-complexes"],
+        dependencies=["sheafed-space-complexes"],
+        estudio=["algebraic-geometry", "algebraic-number-theory", "field-theory"],
         category="number-theory",
     ),
 ]
@@ -317,7 +343,8 @@ COMBINATORICS_SKILLS = [
         id="graph-theory", name="Graph Theory",
         description="Graph coloring, planarity, matching, flow, spectral graph theory",
         pillar=PillarType.SET, level=1,
-        dependencies=["zfc-axioms"],
+        dependencies=[],
+        estudio=["zfc-axioms"],
         category="combinatorics",
     ),
     DomainSkillDef(
@@ -364,7 +391,8 @@ PROBABILITY_SKILLS = [
         id="stochastic-processes", name="Stochastic Processes",
         description="Brownian motion, Markov chains, Poisson processes, Ito calculus",
         pillar=PillarType.SET, level=2,
-        dependencies=["probability-theory"],
+        dependencies=[],
+        estudio=["probability-theory"],
         category="probability",
     ),
     DomainSkillDef(
@@ -384,8 +412,8 @@ PROBABILITY_SKILLS = [
         # enunciado real que nombraba `MeasureTheory` y no llegaba aqui.
         # El DAG lo confirma: Dynamics.Ergodic.MeasurePreserving importa
         # MeasureTheory.MeasurableSpace.Defs.
-        dependencies=["measure-theory", "probability-theory",
-                      "point-set-topology"],
+        dependencies=["measure-theory", "point-set-topology"],
+        estudio=["probability-theory"],
         category="probability",
     ),
 ]
@@ -398,7 +426,8 @@ SET_THEORY_SKILLS = [
         id="descriptive-set-theory", name="Descriptive Set Theory",
         description="Borel/analytic sets, determinacy, large cardinals, Polish spaces",
         pillar=PillarType.SET, level=1,
-        dependencies=["ordinals", "point-set-topology"],
+        dependencies=["point-set-topology"],
+        estudio=["ordinals"],
         category="set-theory",
     ),
 ]
@@ -411,14 +440,22 @@ CATEGORY_THEORY_SKILLS = [
         id="higher-category-theory", name="Higher Category Theory",
         description="2-categories, bicategories, infinity-categories, quasi-categories",
         pillar=PillarType.CAT, level=2,
-        dependencies=["functors", "nat-trans"],
+        dependencies=[],
+        estudio=["functors", "nat-trans"],
         category="category-theory",
     ),
     DomainSkillDef(
         id="homological-algebra-cat", name="Categorical Homological Algebra",
         description="Abelian categories, derived categories, triangulated categories",
         pillar=PillarType.CAT, level=2,
-        dependencies=["functors", "limits"],
+        dependencies=[],
+        # `homological-algebra` VUELVE el 02-10-2026, como orden de estudio:
+        # la version de modulos se enseña antes que la categorica. Se perdio
+        # el 28-09 al invertir la flecha para que DEPENDENCY fuera la de Lean,
+        # y Lean confirma esa inversion (`DerivedCategory` pide
+        # `[Abelian C]`). Las dos van en sentidos opuestos y las dos son
+        # verdad, cada una en su orden: en el de estudio manda esta.
+        estudio=["functors", "limits", "homological-algebra"],
         category="category-theory",
     ),
 ]
@@ -617,20 +654,21 @@ PROOF_STRATEGY_SKILLS = [
 # palabra completa, asi que las variantes (singular/plural, ES/EN) van
 # explicitas: es lo que permite que "homomorfismo" encuentre la skill.
 
-def _sb(id, name, desc, deps, cat, kw, pillar=PillarType.SET, level=3):
+def _sb(id, name, desc, deps, cat, kw, pillar=PillarType.SET, level=3,
+        estudio=()):
     return DomainSkillDef(id=id, name=name, description=desc, pillar=pillar,
                           level=level, dependencies=deps, category=cat,
-                          keywords=kw)
+                          keywords=kw, estudio=list(estudio))
 
 
 SUBBRANCH_SKILLS = [
     # ---- Algebra lineal (faltaba por completo) ----------------------------
     _sb("linear-algebra", "Linear Algebra",
         "Vector spaces, linear maps, matrices, determinants, rank",
-        ["zfc-axioms"], "algebra",
+        [], "algebra",
         ["algebra lineal", "lineal", "vectorial", "vector", "vectores",
          "matriz", "matrices", "determinante", "determinantes", "rango",
-         "linear", "matrix", "determinant"], level=1),
+         "linear", "matrix", "determinant"], level=1, estudio=["zfc-axioms"]),
     # BASE, DIMENSION E INDEPENDENCIA FALTABAN POR COMPLETO, y son lo mas
     # central que se pregunta de algebra lineal. Se vio en produccion: ante
     # «todo espacio vectorial tiene una base» el unico nodo que casaba era
@@ -681,12 +719,12 @@ SUBBRANCH_SKILLS = [
          "cosets"]),
     _sb("group-homomorphisms", "Group Homomorphisms",
         "Homomorphisms, kernel, image, the isomorphism theorems",
-        ["group-theory"], "algebra",
+        [], "algebra",
         ["homomorfismo", "homomorfismos", "isomorfismo", "isomorfismos",
          "nucleo", "kernel", "imagen", "epimorfismo", "monomorfismo",
          "endomorfismo", "automorfismo",
          "homomorphism", "homomorphisms", "isomorphism", "isomorphisms",
-         "image"]),
+         "image"], estudio=["group-theory"]),
     _sb("quotient-groups", "Quotient Groups",
         "Normal subgroups, quotient groups, correspondence theorem",
         ["group-homomorphisms"], "algebra",
@@ -707,14 +745,14 @@ SUBBRANCH_SKILLS = [
         ["abeliano", "abeliana", "abelianos", "conmutativo", "abelian"]),
     _sb("free-groups", "Free Groups and Presentations",
         "Free groups, generators and relations, group presentations",
-        ["group-theory"], "algebra",
+        [], "algebra",
         ["grupo libre", "grupos libres", "generadores", "presentacion",
-         "free group", "generators", "presentation"]),
+         "free group", "generators", "presentation"], estudio=["group-theory"]),
     _sb("solvable-groups", "Solvable and Nilpotent Groups",
         "Solvable, nilpotent, composition series, Jordan-Holder theorem",
-        ["quotient-groups"], "algebra",
+        [], "algebra",
         ["soluble", "resoluble", "nilpotente", "serie de composicion",
-         "jordan-holder", "solvable", "nilpotent"]),
+         "jordan-holder", "solvable", "nilpotent"], estudio=["quotient-groups"]),
 
     # ---- Teoria de anillos ------------------------------------------------
     _sb("ideals-quotient-rings", "Ideals and Quotient Rings",
@@ -751,10 +789,10 @@ SUBBRANCH_SKILLS = [
          "dedekind domain", "ramification"]),
     _sb("derivations", "Derivations",
         "Derivations: additive maps satisfying the Leibniz rule",
-        ["commutative-algebra"], "algebra",
+        [], "algebra",
         ["derivacion", "derivaciones", "regla de leibniz", "leibniz",
          "modulo de diferenciales", "diferenciales de kahler",
-         "derivation", "derivations", "leibniz rule", "kahler differentials"]),
+         "derivation", "derivations", "leibniz rule", "kahler differentials"], estudio=["commutative-algebra"]),
     _sb("homogeneous-ideals", "Homogeneous Ideals",
         "Ideals generated by homogeneous elements in a graded algebra",
         ["commutative-algebra"], "algebra",
@@ -776,12 +814,12 @@ SUBBRANCH_SKILLS = [
     # el grafo no tenia por donde entrar en ella.
     _sb("lie-algebras", "Lie Algebras",
         "Lie algebras: modules with an alternating bracket satisfying Jacobi",
-        ["module-theory"], "algebra",
+        [], "algebra",
         ["algebra de lie", "algebras de lie", "corchete", "corchete de lie",
          "jacobi", "identidad de jacobi", "alternado", "subalgebra de lie",
          "ideal de lie", "nilpotente", "resoluble",
          "lie algebra", "lie algebras", "bracket", "lie bracket",
-         "jacobi identity", "lie subalgebra", "lie ideal"]),
+         "jacobi identity", "lie subalgebra", "lie ideal"], estudio=["module-theory"]),
     _sb("lie-algebra-morphisms", "Lie Algebra Morphisms",
         "Morphisms of Lie algebras and of Lie modules",
         ["lie-algebras"], "algebra",
@@ -790,10 +828,10 @@ SUBBRANCH_SKILLS = [
          "lie homomorphism", "lie morphism", "lie module map"]),
     _sb("character-modules", "Character Modules",
         "The contravariant functor sending a module to its additive characters",
-        ["module-theory"], "algebra",
+        [], "algebra",
         ["modulo de caracteres", "caracter aditivo", "caracteres aditivos",
          "dual de pontryagin", "pontryagin", "character module", "character modules", "additive character",
-         "pontryagin dual"]),
+         "pontryagin dual"], estudio=["module-theory"]),
 
     # ---- Teoria de cuerpos ------------------------------------------------
     _sb("field-extensions", "Field Extensions",
@@ -824,9 +862,9 @@ SUBBRANCH_SKILLS = [
          "lema de la serpiente", "exact sequence", "snake lemma"]),
     _sb("tensor-products", "Tensor Products",
         "Tensor products, bilinear maps, base change, flatness",
-        ["module-theory"], "algebra",
+        [], "algebra",
         ["producto tensorial", "productos tensoriales", "tensor", "tensorial",
-         "tensor product"]),
+         "tensor product"], estudio=["module-theory"]),
     _sb("projective-injective-modules", "Projective and Injective Modules",
         "Free, projective, injective and flat modules, resolutions",
         ["module-theory"], "algebra",
@@ -841,14 +879,14 @@ SUBBRANCH_SKILLS = [
     # ---- Teoria de numeros ------------------------------------------------
     _sb("divisibility-gcd", "Divisibility and GCD",
         "Divisibility, gcd and lcm, Bezout's identity, Euclidean algorithm",
-        ["elementary-number-theory"], "number-theory",
+        [], "number-theory",
         # La paridad es divisibilidad por 2: se indexa aqui. Se evita el termino
         # suelto "par" (colisiona con "un par de ..."); "pares"/"impar" bastan.
         ["divisibilidad", "divisor", "divisores", "multiplo", "mcd", "mcm",
          "maximo comun divisor", "bezout", "euclides", "algoritmo de euclides",
          "divisibility", "gcd", "lcm", "euclidean algorithm",
          "pares", "impar", "impares", "paridad", "numero par", "numero impar",
-         "even", "odd", "parity"]),
+         "even", "odd", "parity"], estudio=["elementary-number-theory"]),
     _sb("prime-factorization", "Prime Factorization",
         "Primes, the fundamental theorem of arithmetic, sieves",
         ["divisibility-gcd"], "number-theory",
@@ -857,10 +895,10 @@ SUBBRANCH_SKILLS = [
          "fundamental theorem of arithmetic", "sieve"]),
     _sb("modular-arithmetic", "Modular Arithmetic",
         "Congruences, Chinese remainder theorem, Fermat and Euler theorems",
-        ["divisibility-gcd"], "number-theory",
+        [], "number-theory",
         ["congruencia", "congruencias", "modular", "modulo", "resto",
          "teorema chino", "fermat", "euler", "congruence", "modular arithmetic",
-         "chinese remainder"]),
+         "chinese remainder"], estudio=["divisibility-gcd"]),
     _sb("diophantine-equations", "Diophantine Equations",
         "Linear and Pell equations, integer solutions, descent",
         ["modular-arithmetic"], "number-theory",
@@ -873,13 +911,13 @@ SUBBRANCH_SKILLS = [
          "reciprocidad", "jacobi", "quadratic residue", "reciprocity"]),
     _sb("number-fields", "Number Fields",
         "Number fields, rings of integers, discriminants, units",
-        ["algebraic-number-theory", "field-extensions"], "number-theory",
+        ["field-extensions"], "number-theory",
         ["cuerpo de numeros", "cuerpos de numeros", "anillo de enteros",
-         "discriminante", "number field", "ring of integers"]),
+         "discriminante", "number field", "ring of integers"], estudio=["algebraic-number-theory"]),
     _sb("ideal-class-group", "Ideal Class Group",
         "Class groups, unique factorization of ideals, Dedekind domains",
-        ["number-fields"], "number-theory",
-        ["grupo de clases", "clase de ideales", "dedekind", "class group"]),
+        [], "number-theory",
+        ["grupo de clases", "clase de ideales", "dedekind", "class group"], estudio=["number-fields"]),
 
     # ═══ TANDA DE CURACION · los tres de `NumberTheory` ══════════════════
     #
@@ -905,12 +943,12 @@ SUBBRANCH_SKILLS = [
          "eisenstein series"]),
     _sb("infinite-places", "Infinite Places",
         "Archimedean absolute values on a number field, up to equivalence",
-        ["number-fields"], "number-theory",
+        [], "number-theory",
         ["plaza infinita", "plazas infinitas", "lugar infinito",
          "valor absoluto arquimediano", "arquimediano", "encaje",
          "encaje real", "encaje complejo",
          "infinite place", "infinite places", "archimedean absolute value",
-         "archimedean", "real embedding", "complex embedding"]),
+         "archimedean", "real embedding", "complex embedding"], estudio=["number-fields"]),
 
     # `ring-theory` faltaba: una valuacion es una estructura sobre un ANILLO
     # —Mathlib la define en RingTheory.Valuation.Basic— y sin esa flecha no se
@@ -918,9 +956,9 @@ SUBBRANCH_SKILLS = [
     # RingTheory.Valuation.Basic importa RingTheory.Ideal.Defs.
     _sb("p-adic-valuations", "p-adic Numbers and Valuations",
         "p-adic numbers, valuations, local fields, Hensel's lemma",
-        ["number-fields", "ring-theory"], "number-theory",
+        ["ring-theory"], "number-theory",
         ["p-adico", "p-adicos", "valuacion", "valuaciones", "hensel",
-         "cuerpo local", "p-adic", "valuation"]),
+         "cuerpo local", "p-adic", "valuation"], estudio=["number-fields"]),
     _sb("prime-number-theorem", "Prime Number Theorem",
         "PNT, Chebyshev bounds, zero-free regions, prime counting",
         ["analytic-number-theory"], "number-theory",
@@ -975,9 +1013,9 @@ SUBBRANCH_SKILLS = [
     # concepto es euclidiano: manda el padre, no la carpeta.
     _sb("similarity-transformations", "Similarity Transformations",
         "Maps that scale all distances by a fixed ratio",
-        ["euclidean-geometry"], "geometry",
+        [], "geometry",
         ["semejanza", "semejanzas", "semejante", "semejantes", "homotecia", "figuras semejantes",
-         "similarity", "similar figures", "homothety"]),
+         "similarity", "similar figures", "homothety"], estudio=["euclidean-geometry"]),
     _sb("congruence-transformations", "Congruence Transformations",
         "Similarities of ratio one: maps preserving all distances",
         ["similarity-transformations"], "geometry",
@@ -1018,10 +1056,10 @@ SUBBRANCH_SKILLS = [
     # padre, en la seccion de geometria.
     _sb("upper-half-plane", "The Upper Half Plane",
         "The complex upper half plane, domain of the modular forms",
-        ["complex-analysis"], "analysis",
+        [], "analysis",
         ["semiplano superior", "semiplano complejo", "parte imaginaria positiva",
          "plano hiperbolico", "upper half plane", "upper half-plane",
-         "poincare half plane"]),
+         "poincare half plane"], estudio=["complex-analysis"]),
 
     _sb("contour-integration", "Contour Integration",
         "Cauchy's theorem and formula, Morera, Liouville, maximum modulus",
@@ -1035,9 +1073,9 @@ SUBBRANCH_SKILLS = [
          "residues", "pole"]),
     _sb("conformal-maps", "Conformal Mappings",
         "Conformal maps, Mobius transformations, Riemann mapping theorem",
-        ["holomorphic-functions"], "analysis",
+        [], "analysis",
         ["conforme", "conformes", "mobius", "aplicacion conforme",
-         "conformal"]),
+         "conformal"], estudio=["holomorphic-functions"]),
     _sb("banach-spaces", "Banach Spaces",
         "Banach spaces, Hahn-Banach, open mapping, closed graph theorems",
         ["functional-analysis"], "analysis",
@@ -1048,9 +1086,9 @@ SUBBRANCH_SKILLS = [
         ["hilbert", "riesz", "base ortonormal", "espacio de hilbert"]),
     _sb("spectral-theory", "Spectral Theory",
         "Spectrum, compact and self-adjoint operators, spectral theorem",
-        ["hilbert-spaces"], "analysis",
+        [], "analysis",
         ["espectro", "espectral", "autoadjunto", "operador compacto",
-         "spectrum", "spectral", "self-adjoint"]),
+         "spectrum", "spectral", "self-adjoint"], estudio=["hilbert-spaces"]),
 
     # ---- Topologia --------------------------------------------------------
     _sb("compactness", "Compactness",
@@ -1070,9 +1108,9 @@ SUBBRANCH_SKILLS = [
          "espacio regular", "espacio normal", "separation"]),
     _sb("fundamental-group", "Fundamental Group",
         "The fundamental group, homotopy of paths, van Kampen theorem",
-        ["algebraic-topology"], "topology",
+        [], "topology",
         ["grupo fundamental", "van kampen", "lazo", "camino",
-         "fundamental group"]),
+         "fundamental group"], estudio=["algebraic-topology"]),
 
     # ═══ TANDA DE CURACION · topologia algebraica y dinamica ═════════════
     #
@@ -1082,30 +1120,30 @@ SUBBRANCH_SKILLS = [
     # objeto gastan dos plazas del prompt y no anaden concepto.
     _sb("simplex-category", "The Simplex Category",
         "The category of finite ordinals: the index of every simplicial object",
-        ["algebraic-topology"], "topology",
+        [], "topology",
         ["categoria simplicial", "simplice", "simplices", "objeto simplicial",
          "conjunto simplicial", "cara", "caras", "degeneracion",
          "simplex category", "simplicial object", "simplicial set",
-         "face map", "degeneracy"]),
+         "face map", "degeneracy"], estudio=["algebraic-topology"]),
     _sb("rotation-number", "Rotation and Translation Number",
         "Degree-one lifts of circle maps and their translation number",
-        ["ergodic-theory"], "probability",
+        [], "probability",
         ["numero de rotacion", "numero de traslacion", "levantamiento",
          "grado uno", "homeomorfismo del circulo", "invariante de rotacion",
          "rotation number", "translation number", "degree one lift",
-         "circle homeomorphism"]),
+         "circle homeomorphism"], estudio=["ergodic-theory"]),
     _sb("flows", "Flows",
         "A dynamical system as a space together with a continuous action",
-        ["ergodic-theory"], "probability",
+        [], "probability",
         ["flujo", "flujos", "sistema dinamico", "orbita", "orbitas",
          "conjunto invariante", "accion continua", "tiempo continuo",
-         "flow", "flows", "dynamical system", "orbit", "invariant set"]),
+         "flow", "flows", "dynamical system", "orbit", "invariant set"], estudio=["ergodic-theory"]),
 
     _sb("covering-spaces", "Covering Spaces",
         "Covering maps, deck transformations, universal cover",
-        ["fundamental-group"], "topology",
+        [], "topology",
         ["recubrimiento", "revestimiento", "espacio recubridor",
-         "covering space", "deck transformation"]),
+         "covering space", "deck transformation"], estudio=["fundamental-group"]),
     # `homology` y `cohomology` YA NO SON VERTICES: son FUNTORES entre
     # categorias, y un funtor es una flecha. Se degradan como `limits`.
     #
@@ -1179,10 +1217,10 @@ SUBBRANCH_SKILLS = [
     # `homology` y `cohomology` no tenian donde llegar.
     _sb("graded-objects", "Graded Objects",
         "Graded abelian groups; the codomain of the (co)homology functors",
-        ["abelian-groups"], "algebra",
+        [], "algebra",
         ["objeto graduado", "objetos graduados", "grupo abeliano graduado",
          "graduacion", "graded object", "graded"],
-        pillar=PillarType.CAT),
+        pillar=PillarType.CAT, estudio=["abelian-groups"]),
 
     # SIN `arithmetic-geometry` DEBAJO (28-09-2026). Estaba como tercera pata,
     # y con ella este vertice salia como colimite de {arithmetic-geometry,
@@ -1196,21 +1234,21 @@ SUBBRANCH_SKILLS = [
     _sb("sheafed-space-complexes", "Sheafed Spaces of Complexes",
         "Spaces with a sheaf of chain complexes; where sheaf cohomology lives "
         "before taking cohomology",
-        ["point-set-topology", "homological-algebra"],
+        ["point-set-topology"],
         "topology",
         ["espacio anillado", "espacios anillados", "haz de complejos",
          "haces de complejos", "cohomologia de haces", "espacio con haz",
          "ringed space", "sheafed space", "sheaf of complexes",
          "sheaf cohomology"],
-        pillar=PillarType.CAT),
+        pillar=PillarType.CAT, estudio=["homological-algebra"]),
 
 
     # ---- Geometria --------------------------------------------------------
     _sb("smooth-manifolds", "Smooth Manifolds",
         "Charts, atlases, smooth maps, tangent and cotangent bundles",
-        ["differential-geometry"], "geometry",
+        [], "geometry",
         ["variedad", "variedades", "carta", "atlas", "tangente", "fibrado",
-         "manifold", "manifolds", "tangent bundle"]),
+         "manifold", "manifolds", "tangent bundle"], estudio=["differential-geometry"]),
 
     # ═══ TANDA DE CURACION · geometria y geometria algebraica ════════════
     #
@@ -1238,27 +1276,27 @@ SUBBRANCH_SKILLS = [
          "lie algebra of a lie group", "invariant vector field"]),
     _sb("projective-spectrum", "Projective Spectrum",
         "Proj of a graded ring: the homogeneous prime spectrum with its topology",
-        ["algebraic-geometry"], "geometry",
+        [], "geometry",
         ["espectro proyectivo", "proj", "primo homogeneo", "primos homogeneos",
          "lugar de ceros", "ideal de anulacion", "abierto basico",
          "projective spectrum", "proj", "homogeneous prime", "zero locus",
-         "vanishing ideal", "basic open"]),
+         "vanishing ideal", "basic open"], estudio=["algebraic-geometry"]),
 
     _sb("riemannian-geometry", "Riemannian Geometry",
         "Riemannian metrics, geodesics, curvature, Levi-Civita connection",
-        ["smooth-manifolds"], "geometry",
+        [], "geometry",
         ["riemanniana", "metrica riemanniana", "geodesica", "geodesicas",
-         "curvatura", "conexion", "riemannian", "geodesic", "curvature"]),
+         "curvatura", "conexion", "riemannian", "geodesic", "curvature"], estudio=["smooth-manifolds"]),
     _sb("differential-forms", "Differential Forms",
         "Differential forms, exterior derivative, Stokes' theorem",
-        ["smooth-manifolds"], "geometry",
+        [], "geometry",
         ["forma diferencial", "formas diferenciales", "derivada exterior",
-         "stokes", "differential form"]),
+         "stokes", "differential form"], estudio=["smooth-manifolds"]),
     _sb("affine-varieties", "Affine Varieties",
         "Affine varieties, Nullstellensatz, coordinate rings, Zariski topology",
-        ["algebraic-geometry", "ideals-quotient-rings"], "geometry",
+        ["algebraic-geometry"], "geometry",
         ["variedad afin", "variedades afines", "nullstellensatz", "zariski",
-         "affine variety"]),
+         "affine variety"], estudio=["ideals-quotient-rings"]),
     _sb("projective-varieties", "Projective Varieties",
         "Projective space, homogeneous ideals, Bezout's theorem",
         ["schemes"], "geometry",
@@ -1271,9 +1309,9 @@ SUBBRANCH_SKILLS = [
          "scheme", "schemes", "sheaf"]),
     _sb("triangle-geometry", "Triangle Geometry",
         "Congruence, similarity, Pythagorean theorem, classical centres",
-        ["euclidean-geometry"], "geometry",
+        [], "geometry",
         ["triangulo", "triangulos", "congruencia", "semejanza", "pitagoras",
-         "hipotenusa", "baricentro", "triangle", "pythagorean"]),
+         "hipotenusa", "baricentro", "triangle", "pythagorean"], estudio=["euclidean-geometry"]),
     _sb("circle-geometry", "Circle Geometry",
         "Circles, inscribed angles, power of a point, cyclic quadrilaterals",
         ["euclidean-geometry"], "geometry",
@@ -1306,25 +1344,25 @@ SUBBRANCH_SKILLS = [
         pillar=PillarType.CAT),
     _sb("monads", "Monads",
         "Monads, algebras over a monad, Kleisli and Eilenberg-Moore categories",
-        ["adjunctions"], "category-theory",
+        [], "category-theory",
         ["monada", "monadas", "kleisli", "eilenberg-moore", "monad", "monads"],
-        pillar=PillarType.CAT),
+        pillar=PillarType.CAT, estudio=["adjunctions"]),
     _sb("abelian-categories", "Abelian Categories",
         "Additive and abelian categories, kernels, cokernels, exactness",
-        ["limits", "exact-sequences"], "category-theory",
+        ["exact-sequences"], "category-theory",
         ["categoria abeliana", "categorias abelianas", "aditiva", "conucleo",
          "abelian category"],
-        pillar=PillarType.CAT),
+        pillar=PillarType.CAT, estudio=["limits"]),
     _sb("kan-extensions", "Kan Extensions",
         "Left and right Kan extensions, ends and coends",
-        ["adjunctions"], "category-theory",
+        [], "category-theory",
         ["extension de kan", "extensiones de kan", "kan"],
-        pillar=PillarType.CAT),
+        pillar=PillarType.CAT, estudio=["adjunctions"]),
     _sb("topos-theory", "Topos Theory",
         "Elementary topoi, subobject classifier, internal logic",
-        ["adjunctions"], "category-theory",
+        [], "category-theory",
         ["topos", "clasificador de subobjetos", "logica interna"],
-        pillar=PillarType.CAT),
+        pillar=PillarType.CAT, estudio=["adjunctions"]),
 
     # ═══ TANDA DE CURACION · algebra lineal afin y teoria de modelos ═════
     #
@@ -1333,20 +1371,20 @@ SUBBRANCH_SKILLS = [
     # sin ganar nada.
     _sb("collinearity-coplanarity", "Collinearity and Coplanarity",
         "Subsets of an affine space whose affine span has rank at most 1 or 2",
-        ["euclidean-geometry"], "geometry",
+        [], "geometry",
         ["colineal", "colineales", "colinealidad", "alineados", "alineado",
          "coplanar", "coplanares", "coplanariedad", "misma recta",
          "mismo plano", "envolvente afin", "rango afin",
          "collinear", "collinearity", "coplanar", "coplanarity",
-         "affine span", "affine rank"]),
+         "affine span", "affine rank"], estudio=["euclidean-geometry"]),
 
     # ---- Logica y fundamentos ---------------------------------------------
     _sb("semilinear-sets", "Semilinear Sets",
         "Semilinear subsets of N^n: exactly the Presburger-definable ones",
-        ["model-theory"], "logic",
+        [], "logic",
         ["semilineal", "semilineales", "conjunto semilineal", "presburger", "aritmetica de presburger", "semilinear", "semilinear set", "linear set", "presburger arithmetic",
          "presburger definable"],
-        pillar=PillarType.LOG),
+        pillar=PillarType.LOG, estudio=["model-theory"]),
     _sb("compactness-theorem", "Compactness and Lowenheim-Skolem",
         "Compactness theorem, Lowenheim-Skolem theorems, elementary embeddings",
         ["model-theory"], "logic",
@@ -1383,11 +1421,11 @@ SUBBRANCH_SKILLS = [
     # es, la estructura de semianillo SOBRE este vertice.
     _sb("cardinals", "Cardinals",
         "Cardinals and their order; cofinality, continuum hypothesis, exponentiation",
-        ["zfc-axioms"], "set-theory",
+        [], "set-theory",
         ["cardinal", "cardinales", "cardinalidad", "cofinalidad",
          "hipotesis del continuo", "cardinality",
          "numerable", "contable", "no numerable", "numerabilidad",
-         "countable", "uncountable", "denumerable"]),
+         "countable", "uncountable", "denumerable"], estudio=["zfc-axioms"]),
     _sb("forcing", "Forcing",
         "Forcing, generic extensions, independence results",
         ["cardinals"], "set-theory",
@@ -1412,11 +1450,11 @@ SUBBRANCH_SKILLS = [
     # debajo. Entrar como segunda raiz habria dejado el area con dos.
     _sb("zfc-classes", "Classes",
         "Classes as collections of ZF sets; sets are the small classes",
-        ["zfc-axioms"], "set-theory",
+        [], "set-theory",
         ["clase propia", "clases propias",
          "universo de von neumann", "von neumann",
          "proper class", "proper classes",
-         "von neumann universe"]),
+         "von neumann universe"], estudio=["zfc-axioms"]),
     _sb("zfc-sets", "ZF Sets",
         "The sets of ZFC as the small classes; membership, extensionality",
         ["zfc-classes"], "set-theory",
@@ -1426,10 +1464,10 @@ SUBBRANCH_SKILLS = [
          "pure set", "rank"]),
     _sb("hereditarily-finite-sets", "Hereditarily Finite Sets",
         "Hereditarily finite sets as a computable model of ZF sets",
-        ["zfc-sets"], "set-theory",
+        [], "set-theory",
         ["hereditariamente finito", "hereditariamente finitos",
          "conjunto hereditariamente finito", "modelo computable",
-         "hereditarily finite", "hereditarily finite set"]),
+         "hereditarily finite", "hereditarily finite set"], estudio=["zfc-sets"]),
 
     # ---- Combinatoria -----------------------------------------------------
     # `ring-theory` faltaba: una funcion generatriz ES una serie formal de
@@ -1438,9 +1476,9 @@ SUBBRANCH_SKILLS = [
     # confirma: RingTheory.PowerSeries.Basic importa Algebra.Ring.Defs.
     _sb("generating-functions", "Generating Functions",
         "Ordinary and exponential generating functions, recurrences",
-        ["enumerative-combinatorics", "ring-theory"], "combinatorics",
+        ["enumerative-combinatorics"], "combinatorics",
         ["funcion generatriz", "funciones generatrices", "recurrencia",
-         "generating function"]),
+         "generating function"], estudio=["ring-theory"]),
     _sb("inclusion-exclusion", "Inclusion-Exclusion",
         "Inclusion-exclusion principle, derangements, Mobius inversion",
         ["enumerative-combinatorics"], "combinatorics",
@@ -1492,9 +1530,9 @@ SUBBRANCH_SKILLS = [
     # ---- Probabilidad -----------------------------------------------------
     _sb("random-variables", "Random Variables",
         "Random variables, distributions, expectation, variance, independence",
-        ["probability-theory"], "probability",
+        [], "probability",
         ["variable aleatoria", "variables aleatorias", "esperanza", "varianza",
-         "distribucion", "independencia", "random variable", "expectation"]),
+         "distribucion", "independencia", "random variable", "expectation"], estudio=["probability-theory"]),
     _sb("limit-theorems", "Limit Theorems",
         "Laws of large numbers, central limit theorem, characteristic functions",
         ["random-variables"], "probability",
@@ -1502,14 +1540,14 @@ SUBBRANCH_SKILLS = [
          "funcion caracteristica", "central limit theorem"]),
     _sb("conditional-expectation", "Conditional Expectation",
         "Conditioning, conditional expectation, filtrations",
-        ["random-variables", "measure-theory"], "probability",
+        ["measure-theory"], "probability",
         ["esperanza condicional", "condicionada", "filtracion",
-         "conditional expectation"]),
+         "conditional expectation"], estudio=["random-variables"]),
     _sb("markov-chains", "Markov Chains",
         "Markov chains, transition matrices, stationary distributions",
-        ["stochastic-processes"], "probability",
+        [], "probability",
         ["markov", "cadena de markov", "cadenas de markov", "estacionaria",
-         "markov chain"]),
+         "markov chain"], estudio=["stochastic-processes"]),
     _sb("brownian-motion", "Brownian Motion",
         "Brownian motion, Ito calculus, stochastic differential equations",
         ["stochastic-processes"], "probability",
@@ -1546,13 +1584,13 @@ SUBBRANCH_SKILLS = [
     # demostracion, no un objeto — el mismo caso que `prime-factorization`.
     _sb("finite-automata", "Finite Automata",
         "Deterministic and nondeterministic finite automata, regular languages",
-        ["turing-machines"], "computation",
+        [], "computation",
         ["automata", "automatas", "automata finito", "automatas finitos",
          "afd", "afn", "lenguaje regular", "lenguajes regulares",
          "estado", "estados", "transicion", "aceptacion",
          "finite automaton", "finite automata", "dfa", "nfa",
          "regular language", "regular languages", "accepting state"],
-        pillar=PillarType.TYPE),
+        pillar=PillarType.TYPE, estudio=["turing-machines"]),
     _sb("formal-languages", "Formal Languages",
         "Languages as sets of words, concatenation, Kleene star",
         ["computability-theory"], "computation",
@@ -1647,25 +1685,25 @@ TANDA_2_SKILLS = [
     #     un cuarto nombre no llega nunca al prompt y el banco lo cuenta igual.
     _sb("sets", "Sets and Subsets",
         "Sets as predicates on a type: subsets, union, intersection, image, preimage",
-        ["zfc-axioms"], "set-theory",
+        [], "set-theory",
         ["subconjunto", "subconjuntos", "union de conjuntos",
          "interseccion de conjuntos", "complemento de un conjunto",
          "imagen de un conjunto", "imagen inversa", "preimagen",
          "union of sets", "intersection of sets", "image of a set",
-         "inverse image"], level=1),
+         "inverse image"], level=1, estudio=["zfc-axioms"]),
     _sb("monoids", "Monoids",
         "Monoids and submonoids: an associative operation with identity; units",
-        ["sets"], "algebra",
+        [], "algebra",
         ["monoide", "monoides", "submonoide", "submonoides", "semigrupo",
          "semigrupos", "elemento invertible", "monoid", "monoids",
-         "submonoid", "semigroup"], level=1),
+         "submonoid", "semigroup"], level=1, estudio=["sets"]),
     _sb("partial-orders", "Partial Orders and Lattices",
         "Partial and linear orders, monotone maps, lattices, suprema and infima",
-        ["sets"], "set-theory",
+        [], "set-theory",
         ["orden parcial", "ordenes parciales", "conjunto parcialmente ordenado",
          "orden total", "orden lineal", "reticulo", "reticulos",
          "funcion monotona", "funciones monotonas", "partial order",
-         "linear order", "lattice", "monotone function"], level=1),
+         "linear order", "lattice", "monotone function"], level=1, estudio=["sets"]),
     _sb("ordered-rings", "Ordered Rings and Fields",
         "Ordered semirings, rings and fields; absolute value; algebraic inequalities",
         ["ring-theory", "partial-orders"], "algebra",
@@ -1691,10 +1729,10 @@ TANDA_2_SKILLS = [
          "trigonometric", "trigonometric function"], level=2),
     _sb("finite-sets", "Finite Sets",
         "Finite sets and finite types; the number of elements of a finite set",
-        ["sets"], "combinatorics",
+        [], "combinatorics",
         ["conjunto finito", "conjuntos finitos", "numero de elementos",
          "cuantos elementos", "tipo finito", "finite set", "finite sets",
-         "number of elements", "finite type"], level=1),
+         "number of elements", "finite type"], level=1, estudio=["sets"]),
     _sb("finite-sums", "Finite Sums and Products",
         "Sums and products over finite sets: the big operators",
         ["finite-sets", "monoids"], "algebra",
@@ -1710,11 +1748,11 @@ TANDA_2_SKILLS = [
          "open interval", "half-open interval"], level=2),
     _sb("convexity", "Convexity",
         "Convex sets and convex and concave functions; Jensen's inequality",
-        ["linear-algebra", "ordered-rings"], "analysis",
+        ["linear-algebra"], "analysis",
         ["conjunto convexo", "conjuntos convexos", "funcion convexa",
          "funciones convexas", "funcion concava", "jensen",
          "desigualdad de jensen", "envolvente convexa", "convex set",
-         "convex function", "concave function", "convex hull"], level=2),
+         "convex function", "concave function", "convex hull"], level=2, estudio=["ordered-rings"]),
     _sb("monoidal-categories", "Monoidal Categories",
         "Monoidal and braided categories; monoid objects",
         ["cat-basics"], "category-theory",
@@ -1943,20 +1981,20 @@ INTER_PILLAR_TRANSLATIONS = [
      {"relation": "acyclic-complexes-include-into-homological-algebra",
       "construccion": "inclusion-de-aciclicos"}),
     # Las que ENTRABAN en homology/cohomology pasan al apice real.
-    ("homological-algebra", "derived-category", MorphismType.DEPENDENCY,
+    ("homological-algebra", "derived-category", MorphismType.STUDY,
      {"relation": "quotient-by-quasi-isomorphisms",
       "construccion": "localizacion"}),
     ("exact-sequences", "derived-category", MorphismType.DEPENDENCY,
      {"relation": "acyclics-collapse-to-zero", "construccion": "colapso"}),
-    ("algebraic-topology", "derived-category", MorphismType.DEPENDENCY,
+    ("algebraic-topology", "derived-category", MorphismType.STUDY,
      {"relation": "singular-chains-descend-to-the-quotient",
       "construccion": "cadenas-singulares"}),
     # Y LAS FLECHAS QUE SON: H_* y H^*, del apice a su codominio. Difieren en
     # el signo de la graduacion, no en dominio ni codominio, asi que llevan
     # `construccion` para que la congruencia automatica no las confunda.
-    ("derived-category", "graded-objects", MorphismType.DEPENDENCY,
+    ("derived-category", "graded-objects", MorphismType.STUDY,
      {"relation": "homology-functor", "construccion": "H_*"}),
-    ("derived-category", "graded-objects", MorphismType.DEPENDENCY,
+    ("derived-category", "graded-objects", MorphismType.STUDY,
      {"relation": "cohomology-functor", "construccion": "H^*"}),
     # Las que SALIAN de homology/cohomology salen ahora del codominio.
     ("graded-objects", "tactic-simp", MorphismType.TRANSLATION,
@@ -1970,6 +2008,10 @@ INTER_PILLAR_TRANSLATIONS = [
     # abeliana». Lo mismo que ya decia el comentario de arriba: las
     # categorias abelianas son mas primitivas. La TRADUCCION de abajo no es un
     # morfismo de orden y se queda como estaba.
+    #
+    # El orden de ENSEÑANZA no se perdio para siempre: desde el 02-10-2026 es
+    # una flecha de estudio, `homological-algebra => homological-algebra-cat`
+    # (ver su definicion), y en el orden de estudio anula a esta.
     ("homological-algebra-cat", "homological-algebra", MorphismType.DEPENDENCY,
      {"relation": "complexes-live-over-an-abelian-category"}),
     # Algebra <-> Category Theory
@@ -1978,7 +2020,7 @@ INTER_PILLAR_TRANSLATIONS = [
     ("homological-algebra", "homological-algebra-cat", MorphismType.TRANSLATION,
      {"translation": "module-to-abelian-category"}),
     # Geometry <-> Category Theory
-    ("algebraic-geometry", "homological-algebra-cat", MorphismType.DEPENDENCY,
+    ("algebraic-geometry", "homological-algebra-cat", MorphismType.STUDY,
      {"relation": "sheaf-cohomology-via-derived-categories"}),
     # Topology <-> Type Theory
     ("homotopy-theory", "homotopy-type-theory", MorphismType.TRANSLATION,
@@ -2079,12 +2121,17 @@ def load_math_domains(graph: SkillCategory) -> dict[str, int]:
     # prerrequisitos no llega a nada existente sigue sin entrar. Sobre un grafo
     # vacio admite lo mismo que antes; sobre el grafo real, tambien, mas las
     # que solo se caian por la posicion en el fichero.
+    #
+    # Cuentan las dos clases de prerrequisito, el de Lean y el de estudio: una
+    # skill cuelga del grafo por cualquiera de los dos, y pasar una arista de
+    # `dependencies` a `estudio` no puede dejar fuera al nodo.
     admitidos = set(existing_ids)
     while True:
         nuevos = [s for s in sorted_skills
                   if s.id not in admitidos
-                  and (not s.dependencies
-                       or any(d in admitidos for d in s.dependencies))]
+                  and (not (s.dependencies or s.estudio)
+                       or any(d in admitidos
+                              for d in [*s.dependencies, *s.estudio]))]
         if not nuevos:
             break
         admitidos |= {s.id for s in nuevos}
@@ -2148,6 +2195,9 @@ def load_math_domains(graph: SkillCategory) -> dict[str, int]:
         for dep_id in sdef.dependencies:
             if dep_id in existing_ids:
                 graph.add_morphism(dep_id, sdef.id, MorphismType.DEPENDENCY)
+        for previo in sdef.estudio:
+            if previo in existing_ids:
+                graph.add_morphism(previo, sdef.id, MorphismType.STUDY)
 
     # Add inter-pillar translations
     translations = 0

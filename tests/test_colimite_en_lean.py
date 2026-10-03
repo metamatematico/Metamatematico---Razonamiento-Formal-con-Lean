@@ -204,3 +204,44 @@ class TestElCableado:
                                     mor + [("i", "x")], timeout=180)
         assert r2["verified"] is True, (
             "y con el mediador puesto tampoco sabe decir que si")
+
+
+class TestElOrdenEsElDelgado:
+    """Python decide sobre la ALCANZABILIDAD por ORDER_MORPHISMS —el orden
+    delgado— y el enunciado de Lean mira morfismos directos. Si al kernel se
+    le pasan las aristas y no el cierre, los dos deciden cosas distintas, y
+    en los dos sentidos. Visto el 02-10-2026 en `scripts/forma_sobre_verdad.py`:
+    Python decía colímite y el kernel lo refutaba."""
+
+    @staticmethod
+    def _grafo(aristas):
+        g = SkillCategory(name="Delgado")
+        for i in sorted({x for e in aristas for x in e}):
+            g.add_skill(Skill(id=i, name=i, pillar=PillarType.SET, level=0))
+        for s, t in aristas:
+            g.add_morphism(s, t, MorphismType.DEPENDENCY)
+        return g
+
+    @SIN_LEAN
+    def test_una_pata_que_es_un_camino_no_se_refuta(self):
+        """a llega a i solo por m: i es colímite de {a, b} en el orden."""
+        g = self._grafo([("a", "m"), ("m", "i"), ("b", "i")])
+        cb = ColimitBuilder(PatternManager())
+        pat = cb._pattern_manager.create_pattern(["a", "b"], [], graph=g)
+        r = cb.verificar_con_lean(pat, "i", g)
+        assert r["verified"] is True, (
+            "el kernel refuta un colímite cuya pata es un camino: no le llegó "
+            "el cierre del orden. %s" % (r.get("output") or "")[:200])
+
+    @SIN_LEAN
+    def test_una_cota_por_camino_no_se_le_escapa_al_kernel(self):
+        """x es cota de {a, b} —a llega por c— e i no llega a x: i NO es
+        colímite. Con aristas directas el kernel no veía a x como co-cono y
+        lo confirmaba."""
+        g = self._grafo([("a", "i"), ("b", "i"), ("a", "c"), ("c", "x"), ("b", "x")])
+        cb = ColimitBuilder(PatternManager())
+        pat = cb._pattern_manager.create_pattern(["a", "b"], [], graph=g)
+        r = cb.verificar_con_lean(pat, "i", g)
+        assert r["verified"] is False, (
+            "el kernel confirma un colímite que no lo es: la cota x solo se "
+            "alcanza por un camino y no le llegó")

@@ -84,11 +84,21 @@ n = Nucleo.__new__(Nucleo); n._graph = SkillCategory()
 Nucleo._load_foundational_skills(n)
 G = n._graph
 med = set(mods_skill)
+# LA POBLACION ES LA DE SIEMPRE: las flechas de prerrequisito, DEPENDENCY y
+# STUDY. Desde el 02-10-2026 las que Lean no ve son STUDY —el orden de
+# estudio— y DEPENDENCY quedo con la lectura de Lean; medir solo DEPENDENCY
+# cambiaria la poblacion a la vez que la cifra, y la cifra publicada dejaria
+# de ser comparable. La separacion se mide aparte, abajo (`por_tipo`).
+PRERREQ = (MorphismType.DEPENDENCY, MorphismType.STUDY)
+tipo_de = {}
+for m in G.morphisms:
+    if m.morphism_type in PRERREQ:
+        tipo_de.setdefault((m.source_id, m.target_id), m.morphism_type.name)
 aristas = sorted({(m.source_id, m.target_id) for m in G.morphisms
-                  if m.morphism_type == MorphismType.DEPENDENCY
+                  if m.morphism_type in PRERREQ
                   and m.source_id in med and m.target_id in med})
 print("dependencias medibles: %d de %d\n"
-      % (len(aristas), sum(1 for m in G.morphisms if m.morphism_type == MorphismType.DEPENDENCY)))
+      % (len(aristas), sum(1 for m in G.morphisms if m.morphism_type in PRERREQ)))
 
 def importa(b, a):
     """¿algun modulo de b alcanza algun modulo de a?"""
@@ -194,7 +204,7 @@ for a, b in inv2:
 # aristas de cobertura contra un azar que no tiene su misma composicion.
 clase_de = {}
 for m in G.morphisms:
-    if m.morphism_type != MorphismType.DEPENDENCY:
+    if m.morphism_type not in PRERREQ:
         continue
     md = getattr(m, "metadata", None) or {}
     c = md.get("construccion") or "curada"
@@ -234,6 +244,21 @@ for c in ("curada", "jerarquia", "cobertura"):
                          "tasa_pct": 100 * tasa, "nulo_pct": 100 * nulo,
                          "factor": (tasa / nulo) if nulo else None,
                          "pares_del_nulo": len(pc)}
+# LAS DOS LECTURAS DENTRO DE `curada`. Las imports no son la verdad de Lean
+# —un modulo puede importar otro sin que ninguna definicion lo use—, asi que
+# esto no juzga la separacion: dice cuanto la acompaña el DAG.
+por_tipo = {}
+for t in ("DEPENDENCY", "STUDY"):
+    ar_t = [e for e in por_clase.get("curada", []) if tipo_de.get(e) == t]
+    if not ar_t:
+        continue
+    okt = sum(1 for a, b in ar_t if importa(b, a))
+    invt = sum(1 for a, b in ar_t if not importa(b, a) and importa(a, b))
+    por_tipo[t] = {"medibles": len(ar_t), "confirmadas": okt, "invertidas": invt,
+                   "tasa_pct": 100.0 * okt / len(ar_t)}
+    print("  curada · %-10s %4d medibles · %4d confirmadas (%.1f %%) · %d invertidas"
+          % (t, len(ar_t), okt, 100.0 * okt / len(ar_t), invt))
+
 print("""
 LECTURA: solo `curada` afirma un prerrequisito y por tanto solo esa fila es
 comparable con la cifra publicada del 78,1 %. `jerarquia` y `cobertura` son
@@ -244,6 +269,7 @@ from nucleo.graph.huella import huella_viva as _huella_viva
 json.dump({"grafo": _huella_viva(),
            "medibles": len(aristas), "confirmadas": len(ok), "invertidas": len(inv),
            "por_clase": resumen_clases,
+           "curada_por_tipo": por_tipo,
            "independientes": len(nada), "azar_pct": 100.0 * base / len(pares),
            "skills_envoltorio_categorico": sorted(cat_skills),
            "sin_envoltorio": {"medibles": len(lim), "confirmadas": len(ok2),

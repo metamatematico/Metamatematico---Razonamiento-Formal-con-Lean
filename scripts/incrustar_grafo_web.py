@@ -61,6 +61,23 @@ def main():
     def cuenta(sort):
         return sum(1 for x in d["nodos"] if x.get("s") == sort)
 
+    # las tácticas: cuántas flechas reciben y cuántas emiten, contadas como
+    # las cuenta `dibujar_grafo.py`. Iba escrito a mano —«552»— y la tanda 2
+    # lo dejó en 585 sin que la regeneración lo tocara.
+    sort_de = {x["id"]: x.get("s") for x in d["nodos"]}
+    entran = sum(1 for a in d["aristas"] if sort_de.get(a["d"]) == "TACTICA"
+                 and sort_de.get(a["o"]) != "TACTICA")
+    salen = [a["d"] for a in d["aristas"] if sort_de.get(a["o"]) == "TACTICA"
+             and sort_de.get(a["d"]) != "TACTICA"]
+
+    nuevo, k = re.subn(
+        r"(reciben )\d+( flechas y sólo emiten )\d+(, todas hacia las )\d+( estrategias)",
+        lambda m: "%s%d%s%d%s%d%s" % (m.group(1), entran, m.group(2), len(salen),
+                                      m.group(3), len(set(salen)), m.group(4)),
+        nuevo, count=1)
+    if not k:
+        print("  AVISO: no se pudo actualizar la frase de las tácticas")
+
     parches = [
         (r"(<span><b>)\d+(</b> identidades</span>)", str(d["identidades"])),
         (r"(<b>)[\d ]+ nodos, [\d ]+ morfismos(</b>)",

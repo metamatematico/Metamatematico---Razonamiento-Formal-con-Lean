@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Anatomía del grafo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -920,6 +919,8 @@ tactic-omega         7                area-categorytheory 20</pre>
           <tr><td><strong>Colímites</strong><span class="sub">propiedad universal y unicidad del mediador</span></td><td class="mono"><span class="pill v">verificado</span></td><td><code>ColimitVerifier</code> · <code>JoinColimit</code> · <code>IsColimitBridge</code></td></tr>
           <tr><td><strong>Funtor π : Skills → Áreas</strong></td><td class="mono"><span class="pill v">cumple las dos leyes</span></td><td><code>QuotientFunctor.lean</code></td></tr>
           <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">24 de 6937 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
+          <tr><td><strong>Verdad de cada dependencia</strong><span class="sub">alguna constante de b extiende o usa a alguna de a · +28: 4 a otro grano, 24 por un teorema de b</span></td><td class="mono">62 de 179 · +28 <span class="pill v">certificadas</span></td><td><code>Verdad/Relaciones.lean</code> · <code>Certificados.lean</code></td></tr>
+          <tr><td><strong>Colímites sobre lo certificado</strong><span class="sub">el orden, solo con aristas que Lean certifica</span></td><td class="mono">7 de 32 <span class="pill v">el kernel los confirma</span></td><td><code>ColimitVerifier</code> · <code>forma_sobre_verdad.py</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -961,6 +962,29 @@ tactic-omega         7                area-categorytheory 20</pre>
       y el Python que los implementa está auditado contra ellos: <strong>62 de
       63 operaciones tienen un teorema Lean que las respalda</strong>, con cero
       mapeos rotos.</p>
+    </div>
+
+    <div class="nota a">
+      <b>La forma estaba verificada; la verdad, desde el 30-09, también</b>
+      <p>Hasta aquí Lean comprobaba la <em>forma</em> del modelo sobre la
+      instancia que le pasaba Python, pero no si sus aristas eran verdad. Ahora
+      cada concepto se <strong>denota</strong> por constantes de Lean y cada
+      dependencia <code>a → b</code> es verdadera si alguna constante de
+      <code>b</code> extiende o usa a alguna de <code>a</code>. La relación
+      discrimina: sale verdadera en el 34,6 % de las 179 dependencias curadas
+      que Lean puede juzgar y en el 2,2 % de los pares que el grafo no une.</p>
+      <p>De 284 pares, <strong>62 son verdaderos</strong> y quedan en
+      <code>Certificados.lean</code>, dentro de la compilación por defecto; 2
+      van al revés, 115 sin relación que Lean vea, 104 sin denotación, y en 1
+      los dos nodos denotan lo mismo. De las 115, Lean dice por qué: 4 son de
+      grano y 24 las une un teorema de Mathlib —las dos relaciones pasan su
+      puerta y se certifican, cada teorema con su testigo—, 15 son la
+      narrativa conjuntista del estudiante, que se muestra y que
+      <code>Narrativa.lean</code> respalda por dentro, y 72 son navegación. Y
+      la consecuencia para los colímites: <strong>sobre aristas verdaderas sólo
+      2 de los 32 siguen siéndolo</strong>; con el grano y el teorema, 7, y el
+      kernel confirma los 7. La forma está demostrada; el modelo sobre el que
+      se demuestra es, en buena parte, todavía navegación.</p>
     </div>
   </section>
 
@@ -1063,7 +1087,7 @@ tactic-omega         7                area-categorytheory 20</pre>
       módulos vecinos <em>además</em> de ésos. El tercero cambió de manos: la
       <em>regla por área</em> con la que el grafo de conceptos ordenaba la
       cascada <em>no bate a su nulo</em> —1,26 posiciones frente a 1,09 de
-      probar <code>simp</code> primero— y está apagada por regla explícita,
+      probar <code>simp</code> primero— y se quitó del código el 21-09,
       pero la cascada sí se ordena hoy: la ordena un clasificador sobre la
       <strong>forma del objetivo</strong>, que no es el grafo de conceptos y
       se mide aparte — 1,57 posiciones frente a 2,44 de su nulo, 3,7 veces
@@ -1188,5 +1212,3 @@ python scripts/auditar_respaldo_lean.py   # comprueba el mapeo Python ↔ teorem
   </footer>
 </main>
 </div>
-
-</body></html>

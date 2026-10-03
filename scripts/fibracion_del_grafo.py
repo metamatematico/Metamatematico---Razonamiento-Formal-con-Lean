@@ -156,7 +156,7 @@ def main(a) -> int:
     # muchisimas relaciones entre areas que ningun objeto sostiene.
     dentro = cruzan = tocan_base = 0
     for m in graph.morphisms:
-        if m.morphism_type not in tipos:
+        if not graph.en_orden(m, tipos):
             continue
         x, y = pi.en_objetos.get(m.source_id), pi.en_objetos.get(m.target_id)
         if x == OBJETO_BASE or y == OBJETO_BASE:
@@ -195,7 +195,7 @@ def main(a) -> int:
         cod = CategoriaAgentes(objetos=set(mezcla.values()))
         agr: dict = collections.defaultdict(list)
         for m in graph.morphisms:
-            if m.morphism_type not in tipos:
+            if not graph.en_orden(m, tipos):
                 continue
             x, y = mezcla.get(m.source_id), mezcla.get(m.target_id)
             if x is None or y is None or x == y:

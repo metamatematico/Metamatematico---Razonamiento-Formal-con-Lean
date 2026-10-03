@@ -1145,8 +1145,11 @@ class Nucleo:
             _sk.metadata["area"] = _areas.AREA_DE_PILAR.get(
                 _sk.pillar.name if _sk.pillar else "SET")
 
-        # Morfismos internos
-        self._graph.add_morphism("zfc-axioms", "ordinals", MorphismType.DEPENDENCY)
+        # Morfismos internos. `zfc-axioms => ordinals` es ORDEN DE ESTUDIO
+        # desde el 02-10-2026: es la narrativa conjuntista —los ordinales de
+        # von Neumann como conjuntos—, y Mathlib define `Ordinal` como cociente
+        # de buenos ordenes sin pasar por `ZFSet`. Lean no la ve; se estudia.
+        self._graph.add_morphism("zfc-axioms", "ordinals", MorphismType.STUDY)
         self._graph.add_morphism("cat-basics", "functors", MorphismType.DEPENDENCY)
         self._graph.add_morphism("functors", "nat-trans", MorphismType.DEPENDENCY)
         self._graph.add_morphism("functors", "limits", MorphismType.DEPENDENCY)
@@ -4656,7 +4659,9 @@ class Nucleo:
         strategies: list[str] = []
 
         for sid in matched:
-            # Traverse dependency chain
+            # Traverse dependency chain. Es la lectura de LEAN —lo que hace
+            # falta para escribirlo—, porque esto va al prompt de
+            # formalizacion; el orden de estudio no entra (02-10-2026).
             for dep_id in graph.dependencies(sid):
                 if dep_id not in deps:
                     deps.append(dep_id)
@@ -5422,7 +5427,10 @@ class Nucleo:
         matched = matched_regular  # Only keep non-tactic skills as "matched"
 
         for sid in matched:
-            for dep_id in graph.dependencies(sid):
+            # La vista es NAVEGACION: lo que se estudia antes, no solo lo que
+            # Lean necesita. `dependencies` dejaria fuera las flechas de
+            # estudio desde el 02-10-2026.
+            for dep_id in graph.prerrequisitos_de_estudio(sid):
                 if dep_id not in matched:
                     dep_skills.add(dep_id)
             for nbr_id in graph.neighbors(sid):

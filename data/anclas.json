@@ -1,14 +1,14 @@
 {
  "grafo": {
   "nodos": 362,
-  "morfismos": 1652,
+  "morfismos": 1653,
   "hash": "b4bcecf70a9722ea"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-09-29",
+ "fecha": "2026-10-02",
  "fuentes": {
-  "contrapartes_formales": "2026-09-29",
-  "categorias_del_grafo": "2026-09-29"
+  "contrapartes_formales": "2026-10-02",
+  "categorias_del_grafo": "2026-10-02"
  },
  "conceptos": {
   "abelian-categories": {
@@ -9284,7 +9284,7 @@
   {
    "de": "zfc-axioms",
    "a": "ordinals",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -9363,15 +9363,6 @@
    "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
-   "de": "zfc-axioms",
-   "a": "group-theory",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "sin nombres",
-   "direccion": null,
-   "por": "algún extremo no ofrece nombres de Mathlib"
-  },
-  {
    "de": "monoids",
    "a": "group-theory",
    "tipo": "DEPENDENCY",
@@ -9382,8 +9373,8 @@
   },
   {
    "de": "zfc-axioms",
-   "a": "ring-theory",
-   "tipo": "DEPENDENCY",
+   "a": "group-theory",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -9397,6 +9388,15 @@
    "contraparte": "N3",
    "direccion": "confirma",
    "por": "RingHom extiende MonoidHom"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "ring-theory",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
    "de": "ring-theory",
@@ -9428,16 +9428,16 @@
   {
    "de": "module-theory",
    "a": "commutative-algebra",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de CommRing se construye ModuleCat: 15 (CoalgCat.toModuleCat, groupCohomology)"
   },
   {
    "de": "zfc-axioms",
    "a": "linear-algebra",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -9446,7 +9446,7 @@
   {
    "de": "zfc-axioms",
    "a": "euclidean-geometry",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -9455,20 +9455,11 @@
   {
    "de": "euclidean-geometry",
    "a": "projective-geometry",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
-  },
-  {
-   "de": "zfc-axioms",
-   "a": "real-analysis",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "sin nombres",
-   "direccion": null,
-   "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
    "de": "ordered-rings",
@@ -9478,6 +9469,15 @@
    "contraparte": "N3",
    "direccion": "sin dirección",
    "por": "de IsOrderedRing se construye Real: 1 (ArchimedeanClass.stdPart)"
+  },
+  {
+   "de": "zfc-axioms",
+   "a": "real-analysis",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "sin nombres",
+   "direccion": null,
+   "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
    "de": "real-analysis",
@@ -9491,7 +9491,7 @@
   {
    "de": "zfc-axioms",
    "a": "point-set-topology",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -9518,7 +9518,7 @@
   {
    "de": "zfc-axioms",
    "a": "elementary-number-theory",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -9536,7 +9536,7 @@
   {
    "de": "zfc-axioms",
    "a": "graph-theory",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -9552,15 +9552,6 @@
    "por": "de ProbabilityTheory.Kernel se construye Real: 3 (ProbabilityTheory.Kernel.densityProcess, ProbabilityTheory.Kernel.rnDerivAux)"
   },
   {
-   "de": "ordinals",
-   "a": "descriptive-set-theory",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "N0",
-   "direccion": "sin dirección",
-   "por": "navegación"
-  },
-  {
    "de": "point-set-topology",
    "a": "descriptive-set-theory",
    "tipo": "DEPENDENCY",
@@ -9568,6 +9559,15 @@
    "contraparte": "N2",
    "direccion": "confirma",
    "por": "la definición de PolishSpace usa TopologicalSpace"
+  },
+  {
+   "de": "ordinals",
+   "a": "descriptive-set-theory",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N0",
+   "direccion": "no se juzga: no es de orden",
+   "por": "navegación"
   },
   {
    "de": "fol-metatheory",
@@ -9806,7 +9806,7 @@
   {
    "de": "zfc-axioms",
    "a": "sets",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -9815,46 +9815,46 @@
   {
    "de": "sets",
    "a": "monoids",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de Monoid se construye Set: 7 (ConjClasses.carrier, MulAction.fixedBy)"
   },
   {
    "de": "sets",
    "a": "partial-orders",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de PartialOrder se construye Set: 18 (HahnSeries.support, affineSegment)"
   },
   {
    "de": "sets",
    "a": "finite-sets",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de Finset se construye Set: 5 (hallMatchingsOn, MeasureTheory.cylinder)"
   },
   {
    "de": "module-theory",
    "a": "homological-algebra",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en Rep.barResolution_complex, Rep.standardComplex.εToSingle₀_comp_eq"
   },
   {
    "de": "functors",
    "a": "homological-algebra",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de HomologicalComplex se construye CategoryTheory.Functor: 2 (CategoryTheory.Functor.mapBifunctorHomologicalComplexObj, HomologicalComplex.asFunctor)"
   },
   {
@@ -9905,10 +9905,10 @@
   {
    "de": "functors",
    "a": "algebraic-geometry",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de AlgebraicGeometry.Scheme se construye CategoryTheory.Functor: 18 (AlgebraicGeometry.Scheme.Hom.opensFunctor, AlgebraicGeometry.Scheme.Modules.pullback)"
   },
   {
@@ -9932,29 +9932,20 @@
   {
    "de": "complex-analysis",
    "a": "complex-geometry",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en mdifferentiable_iff, mdifferentiableOn_iff"
   },
   {
    "de": "differential-geometry",
    "a": "complex-geometry",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
-  },
-  {
-   "de": "real-analysis",
-   "a": "functional-analysis",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "N3",
-   "direccion": "sin dirección",
-   "por": "de ContinuousLinearMap se construye Real: 3 (ContinuousLinearMap.opNorm, ContinuousLinearMap.reApplyInnerSelf)"
   },
   {
    "de": "point-set-topology",
@@ -9967,20 +9958,29 @@
   },
   {
    "de": "real-analysis",
+   "a": "functional-analysis",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "no se juzga: no es de orden",
+   "por": "de ContinuousLinearMap se construye Real: 3 (ContinuousLinearMap.opNorm, ContinuousLinearMap.reApplyInnerSelf)"
+  },
+  {
+   "de": "real-analysis",
    "a": "harmonic-analysis",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "functional-analysis",
    "a": "harmonic-analysis",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -10004,19 +10004,19 @@
   {
    "de": "functional-analysis",
    "a": "operator-theory",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "functors",
    "a": "operator-theory",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en TopModuleCat.hasLimit_of_hasLimit_forget₂, TopModuleCat.instHasColimitOfModuleCatCompForget₂ContinuousLinearMapIdCarrierLinearMap"
   },
   {
@@ -10031,10 +10031,10 @@
   {
    "de": "functors",
    "a": "algebraic-topology",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de TopCat se construye CategoryTheory.Functor: 30 (TopCat.Presheaf.generateEquivalenceOpensLe_inverse', TopCat.Presheaf.pullback)"
   },
   {
@@ -10049,10 +10049,10 @@
   {
    "de": "differential-geometry",
    "a": "differential-topology",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -10110,15 +10110,6 @@
    "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
-   "de": "ring-theory",
-   "a": "algebraic-number-theory",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "N3",
-   "direccion": "sin dirección",
-   "por": "de NumberField se construye RingHom: 1 (NumberField.FinitePlace.embedding)"
-  },
-  {
    "de": "field-theory",
    "a": "algebraic-number-theory",
    "tipo": "DEPENDENCY",
@@ -10126,6 +10117,15 @@
    "contraparte": "N3",
    "direccion": "confirma",
    "por": "de Field se construye NumberField.RingOfIntegers: 5 (NumberField.RingOfIntegers.restrict, FermatLastTheoremForThreeGen.Solution'.a)"
+  },
+  {
+   "de": "ring-theory",
+   "a": "algebraic-number-theory",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "no se juzga: no es de orden",
+   "por": "de NumberField se construye RingHom: 1 (NumberField.FinitePlace.embedding)"
   },
   {
    "de": "complex-analysis",
@@ -10146,33 +10146,6 @@
    "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
-   "de": "algebraic-geometry",
-   "a": "arithmetic-geometry",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "N0",
-   "direccion": "sin dirección",
-   "por": "navegación"
-  },
-  {
-   "de": "algebraic-number-theory",
-   "a": "arithmetic-geometry",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "N0",
-   "direccion": "sin dirección",
-   "por": "navegación"
-  },
-  {
-   "de": "field-theory",
-   "a": "arithmetic-geometry",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "N3",
-   "direccion": "sin dirección",
-   "por": "de AlgebraicGeometry.Scheme se construye Field: 3 (AlgebraicGeometry.ValuativeCommSq.field, AlgebraicGeometry.Scheme.instFieldCarrierResidueField)"
-  },
-  {
    "de": "sheafed-space-complexes",
    "a": "arithmetic-geometry",
    "tipo": "DEPENDENCY",
@@ -10180,6 +10153,33 @@
    "contraparte": "N3",
    "direccion": "confirma",
    "por": "AlgebraicGeometry.Scheme extiende AlgebraicGeometry.SheafedSpace"
+  },
+  {
+   "de": "algebraic-geometry",
+   "a": "arithmetic-geometry",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N0",
+   "direccion": "no se juzga: no es de orden",
+   "por": "navegación"
+  },
+  {
+   "de": "algebraic-number-theory",
+   "a": "arithmetic-geometry",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N0",
+   "direccion": "no se juzga: no es de orden",
+   "por": "navegación"
+  },
+  {
+   "de": "field-theory",
+   "a": "arithmetic-geometry",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "no se juzga: no es de orden",
+   "por": "de AlgebraicGeometry.Scheme se construye Field: 3 (AlgebraicGeometry.ValuativeCommSq.field, AlgebraicGeometry.Scheme.instFieldCarrierResidueField)"
   },
   {
    "de": "enumerative-combinatorics",
@@ -10247,10 +10247,10 @@
   {
    "de": "probability-theory",
    "a": "stochastic-processes",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -10272,15 +10272,6 @@
    "por": "la definición de MeasureTheory.MeasurePreserving usa MeasurableSpace"
   },
   {
-   "de": "probability-theory",
-   "a": "ergodic-theory",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "N0",
-   "direccion": "sin dirección",
-   "por": "navegación"
-  },
-  {
    "de": "point-set-topology",
    "a": "ergodic-theory",
    "tipo": "DEPENDENCY",
@@ -10290,40 +10281,58 @@
    "por": "se ve en AddMonoidHom.measurePreserving, ergodic_mul_left_of_denseRange_pow"
   },
   {
+   "de": "probability-theory",
+   "a": "ergodic-theory",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N0",
+   "direccion": "no se juzga: no es de orden",
+   "por": "navegación"
+  },
+  {
    "de": "functors",
    "a": "higher-category-theory",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de CategoryTheory.Bicategory se construye CategoryTheory.Functor: 11 (CategoryTheory.Bicategory.precomposing, CategoryTheory.Bicategory.LeftExtension.whiskering)"
   },
   {
    "de": "nat-trans",
    "a": "higher-category-theory",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en CategoryTheory.Pseudofunctor.ObjectProperty.fullsubcategory_toPrelaxFunctor_toPrelaxFunctorStruct_map₂_toNatTrans"
   },
   {
    "de": "functors",
    "a": "homological-algebra-cat",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de CategoryTheory.Abelian se construye CategoryTheory.Functor: 42 (CategoryTheory.Abelian.extFunctorObj, CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms.functorToMonoOver)"
   },
   {
    "de": "limits",
    "a": "homological-algebra-cat",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en TopCat.Sheaf.exact_iff_stalkFunctor_map_exact, TopCat.Sheaf.isZero_iff_stalkFunctor_obj_isZero"
+  },
+  {
+   "de": "homological-algebra",
+   "a": "homological-algebra-cat",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N3",
+   "direccion": "no se juzga: no es de orden",
+   "por": "de CategoryTheory.Abelian se construye HomologicalComplex: 1 (CategoryTheory.SpectralSequence.page)"
   },
   {
    "de": "functional-analysis",
@@ -10535,10 +10544,10 @@
   {
    "de": "ordered-rings",
    "a": "convexity",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en ConvexOn.smul'', ProperCone.convex"
   },
   {
@@ -10607,10 +10616,10 @@
   {
    "de": "group-theory",
    "a": "group-homomorphisms",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -10652,19 +10661,19 @@
   {
    "de": "group-theory",
    "a": "free-groups",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en FreeGroup.prod.of, FreeGroup.lift.eq_1"
   },
   {
    "de": "quotient-groups",
    "a": "solvable-groups",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -10724,10 +10733,10 @@
   {
    "de": "commutative-algebra",
    "a": "derivations",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de CommRing se construye Derivation: 12 (derivationOfSectionOfKerSqZero, KaehlerDifferential.derivationQuotKerTotal)"
   },
   {
@@ -10751,10 +10760,10 @@
   {
    "de": "module-theory",
    "a": "lie-algebras",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -10769,10 +10778,10 @@
   {
    "de": "module-theory",
    "a": "character-modules",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -10832,10 +10841,10 @@
   {
    "de": "module-theory",
    "a": "tensor-products",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en Representation.repOfTprodIso_inv_apply, Rep.MonoidalClosed.linearHomEquiv_symm_hom"
   },
   {
@@ -10859,10 +10868,10 @@
   {
    "de": "elementary-number-theory",
    "a": "divisibility-gcd",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de GCDMonoid se construye Nat: 1 (GCDMonoid.ctorIdx)"
   },
   {
@@ -10877,10 +10886,10 @@
   {
    "de": "divisibility-gcd",
    "a": "modular-arithmetic",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -10902,15 +10911,6 @@
    "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
-   "de": "algebraic-number-theory",
-   "a": "number-fields",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "N0",
-   "direccion": "sin dirección",
-   "por": "navegación"
-  },
-  {
    "de": "field-extensions",
    "a": "number-fields",
    "tipo": "DEPENDENCY",
@@ -10920,12 +10920,21 @@
    "por": "se ve en NumberField.instFiniteDimensional, NumberField.InfinitePlace.card_mono"
   },
   {
+   "de": "algebraic-number-theory",
+   "a": "number-fields",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "N0",
+   "direccion": "no se juzga: no es de orden",
+   "por": "navegación"
+  },
+  {
    "de": "number-fields",
    "a": "ideal-class-group",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en NumberField.classNumber.eq_1, NumberField.exists_ideal_in_class_of_norm_le"
   },
   {
@@ -10949,20 +10958,11 @@
   {
    "de": "number-fields",
    "a": "infinite-places",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de NumberField se construye NumberField.InfinitePlace: 1 (NumberField.Units.dirichletUnitTheorem.w₀)"
-  },
-  {
-   "de": "number-fields",
-   "a": "p-adic-valuations",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "puente",
-   "direccion": "sin dirección",
-   "por": "se ve en WithVal.instNumberField, NumberField.rankOne_hom'_def"
   },
   {
    "de": "ring-theory",
@@ -10972,6 +10972,15 @@
    "contraparte": "N3",
    "direccion": "confirma",
    "por": "de Valuation se construye Ring: 1 (WithVal.instRing)"
+  },
+  {
+   "de": "number-fields",
+   "a": "p-adic-valuations",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "puente",
+   "direccion": "no se juzga: no es de orden",
+   "por": "se ve en WithVal.instNumberField, NumberField.rankOne_hom'_def"
   },
   {
    "de": "analytic-number-theory",
@@ -11048,10 +11057,10 @@
   {
    "de": "euclidean-geometry",
    "a": "similarity-transformations",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11102,10 +11111,10 @@
   {
    "de": "complex-analysis",
    "a": "upper-half-plane",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en UpperHalfPlane.mdifferentiable_iff, ModularFormClass.differentiableOn_cuspFunction_ball"
   },
   {
@@ -11129,10 +11138,10 @@
   {
    "de": "holomorphic-functions",
    "a": "conformal-maps",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11156,10 +11165,10 @@
   {
    "de": "hilbert-spaces",
    "a": "spectral-theory",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en cfcHom_integral, cfcL_integrable"
   },
   {
@@ -11192,55 +11201,55 @@
   {
    "de": "algebraic-topology",
    "a": "fundamental-group",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "algebraic-topology",
    "a": "simplex-category",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en SimplexCategory.instNonemptyCarrierObjTopCatToTop₀, SimplexCategory.instPathConnectedSpaceCarrierObjTopCatToTop"
   },
   {
    "de": "ergodic-theory",
    "a": "rotation-number",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "ergodic-theory",
    "a": "flows",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "fundamental-group",
    "a": "covering-spaces",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en IsCoveringMap.monodromyFunctor_map, IsCoveringMap.monodromyFunctor_obj"
   },
   {
    "de": "abelian-groups",
    "a": "graded-objects",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11255,19 +11264,19 @@
   {
    "de": "homological-algebra",
    "a": "sheafed-space-complexes",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "differential-geometry",
    "a": "smooth-manifolds",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11291,28 +11300,28 @@
   {
    "de": "algebraic-geometry",
    "a": "projective-spectrum",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "smooth-manifolds",
    "a": "riemannian-geometry",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en instIsRiemannianManifold"
   },
   {
    "de": "smooth-manifolds",
    "a": "differential-forms",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11327,10 +11336,10 @@
   {
    "de": "ideals-quotient-rings",
    "a": "affine-varieties",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11354,10 +11363,10 @@
   {
    "de": "euclidean-geometry",
    "a": "triangle-geometry",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11408,20 +11417,11 @@
   {
    "de": "adjunctions",
    "a": "monads",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de CategoryTheory.Monad se construye CategoryTheory.Adjunction: 2 (CategoryTheory.Monad.adj, CategoryTheory.Kleisli.Adjunction.adj)"
-  },
-  {
-   "de": "limits",
-   "a": "abelian-categories",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "puente",
-   "direccion": "sin dirección",
-   "por": "se ve en TopCat.Sheaf.exact_iff_stalkFunctor_map_exact, TopCat.Sheaf.isZero_iff_stalkFunctor_obj_isZero"
   },
   {
    "de": "exact-sequences",
@@ -11433,39 +11433,48 @@
    "por": "se ve en CategoryTheory.ShortComplex.SnakeInput.L₀'_exact, CategoryTheory.ShortComplex.SnakeInput.exact_C₃_up"
   },
   {
+   "de": "limits",
+   "a": "abelian-categories",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "puente",
+   "direccion": "no se juzga: no es de orden",
+   "por": "se ve en TopCat.Sheaf.exact_iff_stalkFunctor_map_exact, TopCat.Sheaf.isZero_iff_stalkFunctor_obj_isZero"
+  },
+  {
    "de": "adjunctions",
    "a": "kan-extensions",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de CategoryTheory.Functor.IsLeftKanExtension se construye CategoryTheory.Adjunction: 2 (CategoryTheory.Presheaf.yonedaAdjunction, CategoryTheory.Presheaf.uliftYonedaAdjunction)"
   },
   {
    "de": "adjunctions",
    "a": "topos-theory",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de CategoryTheory.Sheaf se construye CategoryTheory.Adjunction: 5 (SheafOfModules.pullbackPushforwardAdjunction, SheafOfModules.PullbackConstruction.adjunction)"
   },
   {
    "de": "euclidean-geometry",
    "a": "collinearity-coplanarity",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "model-theory",
    "a": "semilinear-sets",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11498,7 +11507,7 @@
   {
    "de": "zfc-axioms",
    "a": "cardinals",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -11525,7 +11534,7 @@
   {
    "de": "zfc-axioms",
    "a": "zfc-classes",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "sin nombres",
    "direccion": null,
@@ -11543,10 +11552,10 @@
   {
    "de": "zfc-sets",
    "a": "hereditarily-finite-sets",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11561,10 +11570,10 @@
   {
    "de": "ring-theory",
    "a": "generating-functions",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de Ring se construye PowerSeries: 7 (PowerSeries.invOfUnit, PowerSeries.sin)"
   },
   {
@@ -11633,10 +11642,10 @@
   {
    "de": "probability-theory",
    "a": "random-variables",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en DependsOn.lmarginalPartialTraj_of_le, ProbabilityTheory.bayesRisk_of_subsingleton"
   },
   {
@@ -11649,15 +11658,6 @@
    "por": "algún extremo no ofrece nombres de Mathlib"
   },
   {
-   "de": "random-variables",
-   "a": "conditional-expectation",
-   "tipo": "DEPENDENCY",
-   "grupo": "dependencia a mano",
-   "contraparte": "puente",
-   "direccion": "sin dirección",
-   "por": "se ve en MeasureTheory.condExp_def, MeasureTheory.condExp_ae_eq_condExpL1"
-  },
-  {
    "de": "measure-theory",
    "a": "conditional-expectation",
    "tipo": "DEPENDENCY",
@@ -11667,12 +11667,21 @@
    "por": "la definición de MeasureTheory.condExp usa MeasurableSpace"
   },
   {
+   "de": "random-variables",
+   "a": "conditional-expectation",
+   "tipo": "STUDY",
+   "grupo": "dependencia a mano",
+   "contraparte": "puente",
+   "direccion": "no se juzga: no es de orden",
+   "por": "se ve en MeasureTheory.condExp_def, MeasureTheory.condExp_ae_eq_condExpL1"
+  },
+  {
    "de": "stochastic-processes",
    "a": "markov-chains",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11705,10 +11714,10 @@
   {
    "de": "turing-machines",
    "a": "finite-automata",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11795,10 +11804,10 @@
   {
    "de": "homological-algebra",
    "a": "derived-category",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "puente",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "se ve en CategoryTheory.ShortComplex.ShortExact.singleδ.eq_1, DerivedCategory.homologyFunctorFactorsh_hom_app_quotient_obj_assoc"
   },
   {
@@ -11813,28 +11822,28 @@
   {
    "de": "algebraic-topology",
    "a": "derived-category",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "derived-category",
    "a": "graded-objects",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
    "de": "derived-category",
    "a": "graded-objects",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N0",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "navegación"
   },
   {
@@ -11876,10 +11885,10 @@
   {
    "de": "algebraic-geometry",
    "a": "homological-algebra-cat",
-   "tipo": "DEPENDENCY",
+   "tipo": "STUDY",
    "grupo": "dependencia a mano",
    "contraparte": "N3",
-   "direccion": "sin dirección",
+   "direccion": "no se juzga: no es de orden",
    "por": "de AlgebraicGeometry.Scheme se construye CategoryTheory.Abelian: 1 (AlgebraicGeometry.Scheme.Modules.instAbelian)"
   },
   {
@@ -20962,7 +20971,7 @@
    },
    "dependencia a mano": {
     "sin nombres": 115,
-    "N3": 71,
+    "N3": 72,
     "N0": 43,
     "puente": 38,
     "N2": 18,

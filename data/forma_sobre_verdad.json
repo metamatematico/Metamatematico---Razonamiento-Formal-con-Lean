@@ -1,0 +1,540 @@
+{
+ "grafo": {
+  "nodos": 362,
+  "morfismos": 1653,
+  "hash": "b4bcecf70a9722ea"
+ },
+ "fecha": "2026-10-02",
+ "registrados": 29,
+ "colimites_por_orden": {
+  "estudio": 29,
+  "lean": 11,
+  "en_los_dos": 6
+ },
+ "ordenes": {
+  "estudio": {
+   "aristas": 705,
+   "colimites": [
+    {
+     "apice": "graded-objects",
+     "componentes": [
+      "abelian-groups",
+      "derived-category"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "algebraic-number-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "algebraic-number-theory",
+      "field-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "algebraic-number-theory",
+      "field-theory",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "algebraic-number-theory",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "field-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "field-theory",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "affine-varieties",
+     "componentes": [
+      "algebraic-geometry",
+      "ideals-quotient-rings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "number-fields",
+     "componentes": [
+      "algebraic-number-theory",
+      "field-extensions"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-number-theory",
+      "field-theory",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-number-theory",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "derived-category",
+     "componentes": [
+      "algebraic-topology",
+      "exact-sequences"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "derived-category",
+     "componentes": [
+      "algebraic-topology",
+      "exact-sequences",
+      "homological-algebra"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "derived-category",
+     "componentes": [
+      "algebraic-topology",
+      "homological-algebra"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "homotopy-type-theory",
+     "componentes": [
+      "cic",
+      "homotopy-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "algebraic-geometry",
+     "componentes": [
+      "commutative-algebra",
+      "functors"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "complex-geometry",
+     "componentes": [
+      "complex-analysis",
+      "differential-geometry"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "galois-theory",
+     "componentes": [
+      "field-extensions",
+      "solvable-groups"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "field-theory",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "operator-theory",
+     "componentes": [
+      "functional-analysis",
+      "functors"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "group-theory",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "convexity",
+     "componentes": [
+      "linear-algebra",
+      "ordered-rings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ergodic-theory",
+     "componentes": [
+      "measure-theory",
+      "point-set-topology"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ergodic-theory",
+     "componentes": [
+      "measure-theory",
+      "point-set-topology",
+      "probability-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "descriptive-set-theory",
+     "componentes": [
+      "ordinals",
+      "point-set-topology"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ordered-rings",
+     "componentes": [
+      "partial-orders",
+      "ring-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ergodic-theory",
+     "componentes": [
+      "point-set-topology",
+      "probability-theory"
+     ],
+     "kernel": true
+    }
+   ],
+   "siguen": 29,
+   "kernel_confirma": 29
+  },
+  "lean": {
+   "aristas": 618,
+   "colimites": [
+    {
+     "apice": "homotopy-theory",
+     "componentes": [
+      "algebraic-topology",
+      "functors"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "homotopy-type-theory",
+     "componentes": [
+      "cic",
+      "homotopy-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "homological-algebra",
+     "componentes": [
+      "exact-sequences",
+      "homological-algebra-cat"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "homological-algebra",
+     "componentes": [
+      "exact-sequences",
+      "homological-algebra-cat",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "galois-theory",
+     "componentes": [
+      "field-extensions",
+      "solvable-groups"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "group-theory",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "homological-algebra",
+     "componentes": [
+      "homological-algebra-cat",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "convex-optimization",
+     "componentes": [
+      "linear-algebra",
+      "ordered-rings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ergodic-theory",
+     "componentes": [
+      "measure-theory",
+      "point-set-topology"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ordered-rings",
+     "componentes": [
+      "partial-orders",
+      "ring-theory"
+     ],
+     "kernel": true
+    }
+   ],
+   "siguen": 11,
+   "kernel_confirma": 11
+  }
+ },
+ "lean_certificado": {
+  "aristas": 243,
+  "colimites": [
+   {
+    "apice": "homological-algebra",
+    "componentes": [
+     "exact-sequences",
+     "homological-algebra-cat"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "homological-algebra",
+    "componentes": [
+     "exact-sequences",
+     "homological-algebra-cat",
+     "module-theory"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "galois-theory",
+    "componentes": [
+     "field-extensions",
+     "solvable-groups"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "representation-theory",
+    "componentes": [
+     "group-actions",
+     "group-theory",
+     "module-theory"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "representation-theory",
+    "componentes": [
+     "group-actions",
+     "module-theory"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "homological-algebra",
+    "componentes": [
+     "homological-algebra-cat",
+     "module-theory"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "ergodic-theory",
+    "componentes": [
+     "measure-theory",
+     "point-set-topology"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "ordered-rings",
+    "componentes": [
+     "partial-orders",
+     "ring-theory"
+    ],
+    "kernel": true
+   }
+  ],
+  "siguen": 8,
+  "kernel_confirma": 8
+ },
+ "niveles": {
+  "estricta": {
+   "aristas": 214,
+   "colimites": [
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "group-theory",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "module-theory"
+     ],
+     "kernel": true
+    }
+   ],
+   "siguen": 2,
+   "kernel_confirma": 2
+  },
+  "con grano": {
+   "aristas": 218,
+   "colimites": [
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "group-theory",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ordered-rings",
+     "componentes": [
+      "partial-orders",
+      "ring-theory"
+     ],
+     "kernel": true
+    }
+   ],
+   "siguen": 3,
+   "kernel_confirma": 3
+  },
+  "con teorema": {
+   "aristas": 242,
+   "colimites": [
+    {
+     "apice": "galois-theory",
+     "componentes": [
+      "field-extensions",
+      "solvable-groups"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "group-theory",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "representation-theory",
+     "componentes": [
+      "group-actions",
+      "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ergodic-theory",
+     "componentes": [
+      "measure-theory",
+      "point-set-topology"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ordered-rings",
+     "componentes": [
+      "partial-orders",
+      "ring-theory"
+     ],
+     "kernel": true
+    }
+   ],
+   "siguen": 5,
+   "kernel_confirma": 5
+  }
+ }
+}

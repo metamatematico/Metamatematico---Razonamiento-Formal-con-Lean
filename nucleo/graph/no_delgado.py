@@ -235,8 +235,7 @@ def comparar_cocono(
     `discrepan=True` marca un sitio donde la delgadez estaba concediendo un
     co-cono que no lo es — y por tanto un colimite que podria no serlo.
     """
-    from nucleo.graph.category import SkillCategory as _SC
-    _ORD = _SC.ORDER_MORPHISMS
+    _ORD = type(graph).ORDER_MORPHISMS
 
     delgado = all(
         graph.is_preorder_leq(c, apex, _ORD) for c in pattern.component_ids

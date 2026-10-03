@@ -114,8 +114,10 @@ SEMILLA = 20260927
 PORTADORES = frozenset({"Nat", "Int", "Real", "Rat", "Complex", "Fintype",
                         "Finset", "Set", "Type"})
 
-#: Los morfismos que dicen qué va antes (`SkillCategory.ORDER_MORPHISMS`).
-ORDEN = frozenset({"DEPENDENCY", "SPECIALIZATION"})
+#: Los morfismos que dicen qué va antes (`SkillCategory.ORDER_MORPHISMS`). Desde
+#: el 02-10-2026 incluye STUDY, el orden de estudio: son las mismas flechas de
+#: antes, separadas por lectura, y la población que se juzga no cambia.
+ORDEN = frozenset({"DEPENDENCY", "SPECIALIZATION", "STUDY"})
 
 _IDENT = re.compile(r"^[A-Za-z_][\w.'₀-₉]*$")
 

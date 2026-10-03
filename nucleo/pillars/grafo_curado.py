@@ -42,7 +42,7 @@ def build_skill_graph():
     graph.add_skill(Skill(id="lean-kernel",   name="Lean 4 Kernel",          description="Kernel Lean 4", pillar=PillarType.TYPE, level=0))
 
     # Morfismos L0
-    graph.add_morphism("zfc-axioms",    "ordinals",        MorphismType.DEPENDENCY)
+    graph.add_morphism("zfc-axioms",    "ordinals",        MorphismType.STUDY)
     graph.add_morphism("cat-basics",    "functors",        MorphismType.DEPENDENCY)
     graph.add_morphism("functors",      "nat-trans",       MorphismType.DEPENDENCY)
     graph.add_morphism("functors",      "limits",          MorphismType.DEPENDENCY)

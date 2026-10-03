@@ -12,7 +12,7 @@ se cierra transitivamente. Las flechas directas entre areas forman una
 COMPONENTE FUERTEMENTE CONEXA de 21 de las 23 areas: Algebra depende de
 Analysis (teoria espectral) y Analysis depende de Algebra (espacios con
 producto interior); CategoryTheory depende de Algebra (algebra homologica) y
-Algebra de CategoryTheory (categorias abelianas). Al cerrar, esas 63 relaciones
+Algebra de CategoryTheory (categorias abelianas). Al cerrar, esas 73 relaciones
 directas se convierten en 462 de las 506 posibles: el 91 %.
 
 Una base asi NO ES UN ORDEN. Es un preorden con una clase de equivalencia

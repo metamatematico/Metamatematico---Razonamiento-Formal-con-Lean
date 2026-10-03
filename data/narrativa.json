@@ -1,0 +1,149 @@
+{
+ "fecha": "2026-10-02",
+ "fuente": "MetamathProver/Verdad/Narrativa.lean",
+ "hechos": [
+  {
+   "teorema": "conjunto_es_predicado",
+   "dice": "Un conjunto de elementos de `α` ES un predicado sobre `α`: `Set α` es `α → Prop`.",
+   "seccion": "Los conjuntos de cada día son predicados",
+   "axiomas": [],
+   "clasico": false
+  },
+  {
+   "teorema": "pertenecer_es_cumplir",
+   "dice": "Pertenecer es cumplir el predicado: `x ∈ s` es `s x`.",
+   "seccion": "Los conjuntos de cada día son predicados",
+   "axiomas": [],
+   "clasico": false
+  },
+  {
+   "teorema": "inter_compl_vacio",
+   "dice": "Un objeto y su complemento no se cortan: `s ∩ sᶜ = ∅`.",
+   "seccion": "El complemento, y dónde entra el tercero excluido",
+   "axiomas": [
+    "propext",
+    "Quot.sound"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "union_compl_universo",
+   "dice": "Un objeto unido a su complemento completa el universo: `s ∪ sᶜ = univ`. Para cada `x` hace falta saber que `x ∈ s ∨ x ∉ s`: el tercero excluido.",
+   "seccion": "El complemento, y dónde entra el tercero excluido",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "clasico": true
+  },
+  {
+   "teorema": "sub_compl_compl",
+   "dice": "Todo conjunto está dentro del complemento de su complemento: `s ⊆ sᶜᶜ`.",
+   "seccion": "El complemento, y dónde entra el tercero excluido",
+   "axiomas": [],
+   "clasico": false
+  },
+  {
+   "teorema": "compl_compl_es",
+   "dice": "El complemento del complemento es el conjunto: `sᶜᶜ = s`. La otra inclusión es la doble negación, que es clásica.",
+   "seccion": "El complemento, y dónde entra el tercero excluido",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "clasico": true
+  },
+  {
+   "teorema": "zfc_extensionalidad",
+   "dice": "Extensionalidad: dos conjuntos con los mismos elementos son iguales.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext",
+    "Quot.sound"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "zfc_vacio",
+   "dice": "Conjunto vacío: nada pertenece a `∅`.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "zfc_par",
+   "dice": "Par: los elementos de `{y, z}` son `y` y `z`.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext",
+    "Quot.sound"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "zfc_union",
+   "dice": "Unión: los elementos de `⋃₀ x` son los elementos de los elementos de `x`.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext",
+    "Quot.sound"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "zfc_partes",
+   "dice": "Partes: los elementos de `𝒫 x` son los subconjuntos de `x`.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext",
+    "Quot.sound"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "zfc_separacion",
+   "dice": "Separación: de `x` se separan los elementos que cumplen `p`.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext",
+    "Quot.sound"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "zfc_reemplazo",
+   "dice": "Reemplazo: la imagen de `x` por una función definible es un conjunto.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext",
+    "Quot.sound"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "zfc_infinito",
+   "dice": "Infinito: hay un conjunto que contiene a `∅` y es cerrado por sucesor.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext",
+    "Quot.sound"
+   ],
+   "clasico": false
+  },
+  {
+   "teorema": "zfc_regularidad",
+   "dice": "Regularidad: todo conjunto no vacío tiene un elemento disjunto de él.",
+   "seccion": "ZFC dentro de Lean: sus axiomas son teoremas sobre `ZFSet`",
+   "axiomas": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "clasico": true
+  }
+ ]
+}

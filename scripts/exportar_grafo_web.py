@@ -3,6 +3,8 @@
 
 Nodos: id, nombre, descripcion, sort, area, nivel, keywords, nombres de
 Mathlib, dependencias y vecinos. Aristas: origen, destino, tipo. Y (x, y).
+Y, si `data/verdad.json` se decidió sobre este mismo grafo, lo que dijo Lean:
+qué constantes denota cada nodo y el veredicto de cada arista.
 
 LA DISPOSICION es radial por AREA, no por pilar: el area es la base de la
 proyeccion pi y es lo que una persona busca cuando mira el grafo («enseñame
@@ -30,8 +32,160 @@ SALIDA = "E:/Metamatematico/data/grafo_web.json"
 #: El explorador publicado incrusta este JSON. Para regenerarlo:
 #:     python scripts/exportar_grafo_web.py
 #:     python scripts/incrustar_grafo_web.py
+VERDAD = "E:/Metamatematico/data/verdad.json"
 
 R0, R_MAX = 62.0, 470.0
+
+#: El veredicto de Lean de cada arista, en una letra para que el JSON no
+#: engorde: V verdadera, P pertenencia verdadera (área -> concepto), R al
+#: revés, N sin relación que Lean vea, D sin denotación (un extremo no denota
+#: nada y Lean no puede juzgarla). Sin letra: fuera de la pasada, que son las
+#: traducciones hacia tácticas y estrategias.
+LETRA = {"verdadera": "V", "al revés": "R", "sin relación": "N",
+         "sin denotación": "D", "misma denotación": "Q"}
+#: la clase de lo que Lean no confirma, en una letra; `c` es la narrativa
+#: conjuntista, que sale de `zfc-axioms` o de `sets`
+CLASE = {"grano": "g", "teorema": "t", "narrativa": "c", "navegación": "n"}
+FORMA = "E:/Metamatematico/data/forma_sobre_verdad.json"
+NARRATIVA = "E:/Metamatematico/data/narrativa.json"
+
+
+def _verdad(g):
+    """Lo que Lean decidió del grafo (`scripts/verdad_en_lean.py`), si lo
+    decidió sobre ESTE grafo; `None` si no.
+
+    Un veredicto sobre otro grafo enseñado como de éste es la cifra rancia que
+    nadie ve: si la huella no casa, el explorador sale sin la capa de Lean y
+    el script lo dice, en vez de pintar flechas con la verdad de otro grafo.
+    """
+    import os
+    from nucleo.graph.huella import desajuste, huella
+    if not os.path.exists(VERDAD):
+        print("  sin %s: el explorador sale sin la capa de Lean" % VERDAD)
+        return None
+    v = json.load(io.open(VERDAD, encoding="utf-8"))
+    d = desajuste(v.get("grafo"), huella(g))
+    if d:
+        print("  AVISO: verdad.json es de otro grafo (%s): sin la capa de Lean"
+              % d)
+        return None
+    from scripts.verdad_en_lean import denotaciones, prefijos_de_area
+
+    flechas = {}
+    for f in v["flechas"]:
+        per = f.get("pertenencia") or {}
+        if per.get("veredicto") == "verdadera":
+            e = {"v": "P", "w": per["testigo"]}
+        else:
+            e = {"v": LETRA[f["veredicto"]]}
+            if f.get("relacion"):
+                e["r"], e["w"] = f["relacion"], f["testigo"]
+        # LO QUE LEAN NO CONFIRMA, CON SU CLASE: grano, teorema o navegación
+        # (`verdad_en_lean.clasificar_lo_no_confirmado`), el testigo, y cuántos
+        # colímites sostiene la arista si alguno cae sin ella.
+        nc = f.get("no_confirmada")
+        if nc and nc["clase"] in CLASE:
+            e["c"] = CLASE[nc["clase"]]
+            t = nc.get("testigo")
+            m = nc.get("medido", {})
+            if nc["clase"] == "grano" and t:
+                e["cw"] = "%s necesita %s, %s de %s" % (
+                    t["de_b"], t["necesita"], t["y_es"], t["de_a"])
+            elif nc["clase"] == "teorema" and t:
+                e["cw"] = ("%s, un teorema de b, concluye una propiedad de uno y "
+                           "menciona al otro (%d así)" % (t, nc.get("teoremas", 0)))
+            elif nc["clase"] == "narrativa":
+                e["cw"] = ("narrativa conjuntista: Mathlib no construye esto sobre "
+                           "ZFC; demuestra sus axiomas, sobre ZFSet")
+            elif nc["clase"] == "navegación":
+                # navegación no es «nada»: dice qué NO hay, con la cifra
+                if not m.get("T1"):
+                    e["cw"] = "ningún teorema de Mathlib menciona a los dos"
+                elif not m.get("T2"):
+                    e["cw"] = ("%d teoremas los mencionan a los dos, pero uno solo "
+                               "como contexto de instancia" % m["T1"])
+                else:
+                    e["cw"] = ("%d teoremas los mencionan a los dos; ninguno concluye "
+                               "la propiedad de uno a partir del otro" % m["T2"])
+            if nc.get("discrimina") is False:
+                e["cd"] = 0
+        # UNA FLECHA DE ESTUDIO QUE LEAN VE AL REVÉS no es un error: es el orden
+        # de enseñanza contra el de construcción (`homological-algebra =>
+        # homological-algebra-cat`), y en el orden de estudio manda ella
+        if f.get("lectura") == "estudio" and f["veredicto"] == "al revés":
+            e["cw"] = ("orden de enseñanza: se estudia así y Lean lo construye al "
+                       "revés; en el orden de estudio manda esta flecha")
+        # LOS MÓDULOS: un área contiene un módulo (certificado), un concepto
+        # está usado en unos módulos (medido, no certifica: su nulo no pasa)
+        # `m: 1` marca lo que sale de una relación de MÓDULOS: el resumen de las
+        # dependencias no lo cuenta, que es otra relación con otra puerta
+        con = f.get("contiene") or {}
+        if con.get("veredicto") == "verdadera":
+            e = {"v": "K", "w": [con.get("testigo", "")], "m": 1}
+        uso = f.get("uso") or {}
+        if uso:
+            if uso.get("veredicto") == "verdadera":
+                e = {"v": "U", "w": list(uso.get("testigo") or []), "cd": 0, "m": 1}
+            elif uso.get("veredicto") == "sin relación":
+                e = {"v": "N", "m": 1, "c": "c" if uso.get("narrativa") else "n",
+                     "cw": ("narrativa conjuntista: ninguna declaración de esos módulos "
+                            "menciona los axiomas de ZFC" if uso.get("narrativa") else
+                            "ninguna declaración de esos módulos menciona al concepto")}
+        if f.get("sostiene_colimites"):
+            e["k"] = f["sostiene_colimites"]
+        flechas[(f["de"], f["a"])] = e
+
+    # Lo que denota cada nodo es lo que Lean recibió: los nombres que esta
+    # Mathlib no tiene se apartan, porque `denota_si_existe` los saltó.
+    ausentes = collections.defaultdict(list)
+    for c, nombre in v.get("ausentes", []):
+        ausentes[c].append(nombre)
+    den = {c: [x for x in xs if x not in ausentes.get(c, ())]
+           for c, xs in denotaciones(g).items()}
+    den.update(prefijos_de_area())
+    meta = {"fecha": v.get("fecha"), "mathlib": (v.get("mathlib") or "")[:7],
+            "teoremas": v.get("teoremas")}
+    cs = v.get("colimites_sobre_verdad") or {}
+    if cs:
+        meta["colimites"] = {"registrados": cs.get("registrados"),
+                             "siguen": cs.get("siguen"),
+                             "siguen_con_grano": cs.get("siguen_con_grano"),
+                             "siguen_con_teorema": cs.get("siguen_con_teorema"),
+                             "por_que": cs.get("por_que", {}),
+                             "aristas": len(cs.get("aristas_que_los_sostienen", []))}
+        # LOS DOS ÓRDENES: los colímites del de Lean se calculan en él
+        cl = v.get("colimites_del_orden_de_lean") or {}
+        if cl:
+            meta["colimites"]["lean"] = {"colimites": cl.get("colimites"),
+                                         "en_los_dos": cl.get("en_los_dos"),
+                                         "certificados": cl.get("certificados", {})}
+        if os.path.exists(FORMA):
+            fo = json.load(io.open(FORMA, encoding="utf-8"))
+            if not desajuste(fo.get("grafo"), huella(g)):
+                meta["colimites"]["kernel"] = {k: x["kernel_confirma"]
+                                               for k, x in fo["niveles"].items()}
+                if fo.get("ordenes"):
+                    meta["colimites"]["kernel_por_orden"] = {
+                        "estudio": fo["ordenes"]["estudio"]["kernel_confirma"],
+                        "lean": fo["ordenes"]["lean"]["kernel_confirma"],
+                        "lean_certificado": fo["lean_certificado"]["kernel_confirma"]}
+    le = v.get("lecturas") or {}
+    if le:
+        meta["lecturas"] = {"lean": le.get("lean", {}), "estudio": le.get("estudio", {}),
+                            "lean_no_ve": len(le.get("dependencias_que_lean_no_ve", [])),
+                            "estudio_confirmado": len(le.get("estudio_que_lean_confirma", []))}
+    if os.path.exists(NARRATIVA):
+        hs = json.load(io.open(NARRATIVA, encoding="utf-8"))["hechos"]
+        meta["narrativa"] = {"hechos": len(hs), "clasicos": sum(1 for x in hs if x["clasico"])}
+    nc = v.get("no_confirmadas") or {}
+    if nc:
+        meta["clases"] = {
+            fam: {"variante": var, "discrimina": nc["elegida"].get(fam) is not None,
+                  "nulo": nc["puertas"][var]["tasa_nulo"]}
+            for fam, var in nc["marca_con"].items()}
+    return {"flechas": flechas, "den": den, "ausentes": dict(ausentes),
+            "fibra": v.get("fibra", {}), "proy": v.get("proyeccion", {}),
+            "meta": meta}
 
 
 def main():
@@ -132,6 +286,8 @@ def main():
                 encimados += 1
     print("nodos colocados: %d · encimados (<3 px): %d" % (len(pos), encimados))
 
+    ver = _verdad(g)
+
     # ── nodos ────────────────────────────────────────────────────────────
     ent = collections.Counter()
     sal = collections.Counter()
@@ -169,13 +325,31 @@ def main():
             "x": pos[s.id][0], "y": pos[s.id][1],
             "ent": ent[s.id], "sal": sal[s.id],
         })
+        if ver:
+            # lo que el nodo ES en Lean: constantes, o prefijos de módulo si
+            # es un área; los teoremas cuyo enunciado las menciona; y dónde
+            # declara Lean sus anclas frente al área que le da el grafo
+            nd = nodos[-1]
+            if ver["den"].get(s.id):
+                nd["ln"] = ver["den"][s.id]
+            if ver["ausentes"].get(s.id):
+                nd["la"] = ver["ausentes"][s.id]
+            if ver["fibra"].get(s.id):
+                nd["lf"] = ver["fibra"][s.id]
+            p = ver["proy"].get(s.id)
+            if p:
+                nd["lp"] = [p["area_declarada"], p["areas_de_sus_anclas"],
+                            bool(p["coincide"])]
 
     aristas = []
     for m in g.morphisms:
         t = m.morphism_type.name
         if t == "IDENTITY":
             continue
-        aristas.append({"o": m.source_id, "d": m.target_id, "t": t[:3]})
+        a = {"o": m.source_id, "d": m.target_id, "t": t[:3]}
+        if ver:
+            a.update(ver["flechas"].get((m.source_id, m.target_id), {}))
+        aristas.append(a)
 
     datos = {
         "nodos": nodos,
@@ -186,11 +360,16 @@ def main():
                       "h": round(ang_area[a][1], 4), "n": len(grupos[a])}
                      for a in orden],
     }
+    if ver:
+        datos["verdad"] = ver["meta"]
     io.open(SALIDA, "w", encoding="utf-8").write(
         json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
     import os
     print("nodos %d · aristas dibujables %d · identidades %d"
           % (len(nodos), len(aristas), datos["identidades"]))
+    if ver:
+        print("veredictos de Lean: %s"
+              % dict(collections.Counter(a.get("v", "-") for a in aristas)))
     print("sectores: %s" % ", ".join("%s(%d)" % (s["a"], s["n"])
                                      for s in datos["sectores"]))
     print("-> %s  (%.0f KB)" % (SALIDA, os.path.getsize(SALIDA) / 1024))

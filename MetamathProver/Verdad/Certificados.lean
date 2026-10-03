@@ -6,14 +6,18 @@ import MetamathProver.Verdad.Relaciones
 
 GENERADO por `scripts/verdad_en_lean.py`: no se edita a mano.
 
-Grafo 362 nodos / 1652 morfismos (huella b4bcecf70a9722ea), Mathlib 401ee04251820d5c3604d9fb076a31c70690eb55, 2026-09-30.
+Grafo 362 nodos / 1653 morfismos (huella b4bcecf70a9722ea), Mathlib 401ee04251820d5c3604d9fb076a31c70690eb55, 2026-10-02.
 
 Cada `afirma "a" "b"` es una dependencia del modelo que Lean dio por
 verdadera: alguna constante que denota a `b` extiende o usa a alguna que
-denota a `a`. Cada `pertenece` es una arista de un área a un concepto que
-Lean dio por verdadera: el concepto se declara en un módulo del área. Lean
-las vuelve a decidir en cada compilación; si una deja de ser verdad, la
-compilación falla con su nombre.
+denota a `a`. Cada `afirma_grano` es una dependencia verdadera A OTRO
+GRANO: alguna constante de `b` necesita una estructura que está a un
+escalón de `extends` de una de `a` (la relación pasó su propia puerta;
+es una verdad más débil y va con su nombre). Cada `pertenece` es una
+arista de un área a un concepto que Lean dio por verdadera: el concepto
+se declara en un módulo del área. Lean las vuelve a decidir en cada
+compilación; si una deja de ser verdad, la compilación falla con su
+nombre.
 -/
 
 denota "abelian-categories" ["CategoryTheory.Abelian"]
@@ -183,6 +187,7 @@ denota_area "area-fieldtheory" ["Mathlib.FieldTheory"]
 denota_area "area-geometry" ["Mathlib.Geometry"]
 denota_area "area-grouptheory" ["Mathlib.GroupTheory"]
 denota_area "area-linearalgebra" ["Mathlib.LinearAlgebra", "Mathlib.Data.DFinsupp", "Mathlib.Data.Finsupp", "Mathlib.Data.Matrix"]
+denota_area "area-logic" ["Mathlib.Logic"]
 denota_area "area-measuretheory" ["Mathlib.MeasureTheory"]
 denota_area "area-modeltheory" ["Mathlib.ModelTheory"]
 denota_area "area-numbertheory" ["Mathlib.NumberTheory", "Mathlib.Data.ENat", "Mathlib.Data.Int", "Mathlib.Data.Nat", "Mathlib.Data.Num", "Mathlib.Data.PNat", "Mathlib.Data.Rat"]
@@ -192,6 +197,129 @@ denota_area "area-representationtheory" ["Mathlib.RepresentationTheory"]
 denota_area "area-ringtheory" ["Mathlib.RingTheory"]
 denota_area "area-settheory" ["Mathlib.SetTheory", "Mathlib.Data.Fin", "Mathlib.Data.Set", "Mathlib.Data.Sum"]
 denota_area "area-topology" ["Mathlib.Topology"]
+denota_area "mathlib-algebra-bigoperators" ["Mathlib.Algebra.BigOperators"]
+denota_area "mathlib-algebra-category" ["Mathlib.Algebra.Category"]
+denota_area "mathlib-algebra-charp" ["Mathlib.Algebra.CharP"]
+denota_area "mathlib-algebra-directsum" ["Mathlib.Algebra.DirectSum"]
+denota_area "mathlib-algebra-lie" ["Mathlib.Algebra.Lie"]
+denota_area "mathlib-algebra-monoidalgebra" ["Mathlib.Algebra.MonoidAlgebra"]
+denota_area "mathlib-algebra-mvpolynomial" ["Mathlib.Algebra.MvPolynomial"]
+denota_area "mathlib-algebra-order" ["Mathlib.Algebra.Order"]
+denota_area "mathlib-algebra-polynomial" ["Mathlib.Algebra.Polynomial"]
+denota_area "mathlib-algebra-quaternion" ["Mathlib.Algebra.Quaternion"]
+denota_area "mathlib-algebra-star" ["Mathlib.Algebra.Star"]
+denota_area "mathlib-algebraicgeometry-ellipticcurve" ["Mathlib.AlgebraicGeometry.EllipticCurve"]
+denota_area "mathlib-algebraicgeometry-morphisms" ["Mathlib.AlgebraicGeometry.Morphisms"]
+denota_area "mathlib-algebraictopology-simplicialset" ["Mathlib.AlgebraicTopology.SimplicialSet"]
+denota_area "mathlib-analysis-asymptotics" ["Mathlib.Analysis.Asymptotics"]
+denota_area "mathlib-analysis-boxintegral" ["Mathlib.Analysis.BoxIntegral"]
+denota_area "mathlib-analysis-complex" ["Mathlib.Analysis.Complex"]
+denota_area "mathlib-analysis-convex" ["Mathlib.Analysis.Convex"]
+denota_area "mathlib-analysis-distribution" ["Mathlib.Analysis.Distribution"]
+denota_area "mathlib-analysis-fourier" ["Mathlib.Analysis.Fourier"]
+denota_area "mathlib-analysis-locallyconvex" ["Mathlib.Analysis.LocallyConvex"]
+denota_area "mathlib-analysis-meromorphic" ["Mathlib.Analysis.Meromorphic"]
+denota_area "mathlib-analysis-rclike" ["Mathlib.Analysis.RCLike"]
+denota_area "mathlib-analysis-real" ["Mathlib.Analysis.Real"]
+denota_area "mathlib-analysis-specialfunctions" ["Mathlib.Analysis.SpecialFunctions"]
+denota_area "mathlib-categorytheory-adjunction" ["Mathlib.CategoryTheory.Adjunction"]
+denota_area "mathlib-categorytheory-limits" ["Mathlib.CategoryTheory.Limits"]
+denota_area "mathlib-categorytheory-localization" ["Mathlib.CategoryTheory.Localization"]
+denota_area "mathlib-categorytheory-monoidal" ["Mathlib.CategoryTheory.Monoidal"]
+denota_area "mathlib-categorytheory-morphismproperty" ["Mathlib.CategoryTheory.MorphismProperty"]
+denota_area "mathlib-categorytheory-objectproperty" ["Mathlib.CategoryTheory.ObjectProperty"]
+denota_area "mathlib-categorytheory-shift" ["Mathlib.CategoryTheory.Shift"]
+denota_area "mathlib-categorytheory-subobject" ["Mathlib.CategoryTheory.Subobject"]
+denota_area "mathlib-categorytheory-triangulated" ["Mathlib.CategoryTheory.Triangulated"]
+denota_area "mathlib-combinatorics-additive" ["Mathlib.Combinatorics.Additive"]
+denota_area "mathlib-combinatorics-matroid" ["Mathlib.Combinatorics.Matroid"]
+denota_area "mathlib-combinatorics-setfamily" ["Mathlib.Combinatorics.SetFamily"]
+denota_area "mathlib-data-dfinsupp" ["Mathlib.Data.DFinsupp"]
+denota_area "mathlib-data-enat" ["Mathlib.Data.ENat"]
+denota_area "mathlib-data-ennreal" ["Mathlib.Data.ENNReal"]
+denota_area "mathlib-data-ereal" ["Mathlib.Data.EReal"]
+denota_area "mathlib-data-fin" ["Mathlib.Data.Fin"]
+denota_area "mathlib-data-finset" ["Mathlib.Data.Finset"]
+denota_area "mathlib-data-finsupp" ["Mathlib.Data.Finsupp"]
+denota_area "mathlib-data-int" ["Mathlib.Data.Int"]
+denota_area "mathlib-data-list" ["Mathlib.Data.List"]
+denota_area "mathlib-data-matrix" ["Mathlib.Data.Matrix"]
+denota_area "mathlib-data-multiset" ["Mathlib.Data.Multiset"]
+denota_area "mathlib-data-nat" ["Mathlib.Data.Nat"]
+denota_area "mathlib-data-nnreal" ["Mathlib.Data.NNReal"]
+denota_area "mathlib-data-num" ["Mathlib.Data.Num"]
+denota_area "mathlib-data-pnat" ["Mathlib.Data.PNat"]
+denota_area "mathlib-data-rat" ["Mathlib.Data.Rat"]
+denota_area "mathlib-data-real" ["Mathlib.Data.Real"]
+denota_area "mathlib-data-seq" ["Mathlib.Data.Seq"]
+denota_area "mathlib-data-set" ["Mathlib.Data.Set"]
+denota_area "mathlib-data-sum" ["Mathlib.Data.Sum"]
+denota_area "mathlib-data-sym" ["Mathlib.Data.Sym"]
+denota_area "mathlib-fieldtheory-ratfunc" ["Mathlib.FieldTheory.RatFunc"]
+denota_area "mathlib-geometry-euclidean" ["Mathlib.Geometry.Euclidean"]
+denota_area "mathlib-geometry-ringedspace" ["Mathlib.Geometry.RingedSpace"]
+denota_area "mathlib-grouptheory-groupaction" ["Mathlib.GroupTheory.GroupAction"]
+denota_area "mathlib-grouptheory-perm" ["Mathlib.GroupTheory.Perm"]
+denota_area "mathlib-grouptheory-specificgroups" ["Mathlib.GroupTheory.SpecificGroups"]
+denota_area "mathlib-linearalgebra-basis" ["Mathlib.LinearAlgebra.Basis"]
+denota_area "mathlib-linearalgebra-cliffordalgebra" ["Mathlib.LinearAlgebra.CliffordAlgebra"]
+denota_area "mathlib-linearalgebra-dimension" ["Mathlib.LinearAlgebra.Dimension"]
+denota_area "mathlib-linearalgebra-dual" ["Mathlib.LinearAlgebra.Dual"]
+denota_area "mathlib-linearalgebra-finsupp" ["Mathlib.LinearAlgebra.Finsupp"]
+denota_area "mathlib-linearalgebra-linearindependent" ["Mathlib.LinearAlgebra.LinearIndependent"]
+denota_area "mathlib-linearalgebra-rootsystem" ["Mathlib.LinearAlgebra.RootSystem"]
+denota_area "mathlib-linearalgebra-span" ["Mathlib.LinearAlgebra.Span"]
+denota_area "mathlib-linearalgebra-tensorproduct" ["Mathlib.LinearAlgebra.TensorProduct"]
+denota_area "mathlib-logic-basic" ["Mathlib.Logic.Basic"]
+denota_area "mathlib-logic-equiv" ["Mathlib.Logic.Equiv"]
+denota_area "mathlib-logic-function" ["Mathlib.Logic.Function"]
+denota_area "mathlib-measuretheory-group" ["Mathlib.MeasureTheory.Group"]
+denota_area "mathlib-measuretheory-integral" ["Mathlib.MeasureTheory.Integral"]
+denota_area "mathlib-measuretheory-outermeasure" ["Mathlib.MeasureTheory.OuterMeasure"]
+denota_area "mathlib-measuretheory-vectormeasure" ["Mathlib.MeasureTheory.VectorMeasure"]
+denota_area "mathlib-numbertheory-arithmeticfunction" ["Mathlib.NumberTheory.ArithmeticFunction"]
+denota_area "mathlib-numbertheory-lseries" ["Mathlib.NumberTheory.LSeries"]
+denota_area "mathlib-numbertheory-modularforms" ["Mathlib.NumberTheory.ModularForms"]
+denota_area "mathlib-order-booleanalgebra" ["Mathlib.Order.BooleanAlgebra"]
+denota_area "mathlib-order-bounds" ["Mathlib.Order.Bounds"]
+denota_area "mathlib-order-category" ["Mathlib.Order.Category"]
+denota_area "mathlib-order-completelattice" ["Mathlib.Order.CompleteLattice"]
+denota_area "mathlib-order-conditionallycompletelattice" ["Mathlib.Order.ConditionallyCompleteLattice"]
+denota_area "mathlib-order-filter" ["Mathlib.Order.Filter"]
+denota_area "mathlib-order-heyting" ["Mathlib.Order.Heyting"]
+denota_area "mathlib-order-hom" ["Mathlib.Order.Hom"]
+denota_area "mathlib-order-interval" ["Mathlib.Order.Interval"]
+denota_area "mathlib-order-monotone" ["Mathlib.Order.Monotone"]
+denota_area "mathlib-order-succpred" ["Mathlib.Order.SuccPred"]
+denota_area "mathlib-order-upperlower" ["Mathlib.Order.UpperLower"]
+denota_area "mathlib-probability-distributions" ["Mathlib.Probability.Distributions"]
+denota_area "mathlib-probability-independence" ["Mathlib.Probability.Independence"]
+denota_area "mathlib-probability-moments" ["Mathlib.Probability.Moments"]
+denota_area "mathlib-representationtheory-homological" ["Mathlib.RepresentationTheory.Homological"]
+denota_area "mathlib-ringtheory-dedekinddomain" ["Mathlib.RingTheory.DedekindDomain"]
+denota_area "mathlib-ringtheory-extension" ["Mathlib.RingTheory.Extension"]
+denota_area "mathlib-ringtheory-fractionalideal" ["Mathlib.RingTheory.FractionalIdeal"]
+denota_area "mathlib-ringtheory-hahnseries" ["Mathlib.RingTheory.HahnSeries"]
+denota_area "mathlib-ringtheory-integralclosure" ["Mathlib.RingTheory.IntegralClosure"]
+denota_area "mathlib-ringtheory-localization" ["Mathlib.RingTheory.Localization"]
+denota_area "mathlib-ringtheory-mvpolynomial" ["Mathlib.RingTheory.MvPolynomial"]
+denota_area "mathlib-ringtheory-mvpowerseries" ["Mathlib.RingTheory.MvPowerSeries"]
+denota_area "mathlib-ringtheory-polynomial" ["Mathlib.RingTheory.Polynomial"]
+denota_area "mathlib-ringtheory-powerseries" ["Mathlib.RingTheory.PowerSeries"]
+denota_area "mathlib-ringtheory-spectrum" ["Mathlib.RingTheory.Spectrum"]
+denota_area "mathlib-ringtheory-tensorproduct" ["Mathlib.RingTheory.TensorProduct"]
+denota_area "mathlib-ringtheory-wittvector" ["Mathlib.RingTheory.WittVector"]
+denota_area "mathlib-settheory-zfc" ["Mathlib.SetTheory.ZFC"]
+denota_area "mathlib-topology-category" ["Mathlib.Topology.Category"]
+denota_area "mathlib-topology-compactness" ["Mathlib.Topology.Compactness"]
+denota_area "mathlib-topology-constructions" ["Mathlib.Topology.Constructions"]
+denota_area "mathlib-topology-continuousmap" ["Mathlib.Topology.ContinuousMap"]
+denota_area "mathlib-topology-emetricspace" ["Mathlib.Topology.EMetricSpace"]
+denota_area "mathlib-topology-instances" ["Mathlib.Topology.Instances"]
+denota_area "mathlib-topology-openpartialhomeomorph" ["Mathlib.Topology.OpenPartialHomeomorph"]
+denota_area "mathlib-topology-order" ["Mathlib.Topology.Order"]
+denota_area "mathlib-topology-semicontinuity" ["Mathlib.Topology.Semicontinuity"]
+denota_area "mathlib-topology-sets" ["Mathlib.Topology.Sets"]
 
 afirma "algebraic-geometry" "affine-varieties"
 afirma "cardinals" "large-cardinals"
@@ -213,6 +341,7 @@ afirma "fol-metatheory" "model-theory"
 afirma "functional-analysis" "hilbert-spaces"
 afirma "functors" "adjunctions"
 afirma "functors" "limits"
+afirma "functors" "nat-trans"
 afirma "graph-theory" "graph-coloring"
 afirma "group-actions" "representation-theory"
 afirma "group-actions" "sylow-theory"
@@ -221,6 +350,7 @@ afirma "group-theory" "abelian-groups"
 afirma "group-theory" "group-actions"
 afirma "group-theory" "representation-theory"
 afirma "group-theory" "ring-theory"
+afirma "group-theory" "subgroups-cosets"
 afirma "homological-algebra-cat" "homological-algebra"
 afirma "lie-algebras" "lie-algebra-morphisms"
 afirma "linear-algebra" "bases-and-dimension"
@@ -253,6 +383,36 @@ afirma "ring-theory" "p-adic-valuations"
 afirma "schemes" "projective-varieties"
 afirma "sheafed-space-complexes" "arithmetic-geometry"
 afirma "slash-invariant-forms" "modular-forms"
+
+afirma_grano "partial-orders" "intervals"
+afirma_grano "ring-theory" "ideals-quotient-rings"
+afirma_grano "ring-theory" "ordered-rings"
+afirma_grano "ring-theory" "polynomial-rings"
+
+afirma_teorema "complex-analysis" "holomorphic-functions" "AnalyticOnNhd.differentiableOn"
+afirma_teorema "exact-sequences" "abelian-categories" "CategoryTheory.Functor.IsHomological.exact"
+afirma_teorema "exact-sequences" "derived-category" "DerivedCategory.HomologySequence.exact₃"
+afirma_teorema "exact-sequences" "homological-algebra" "HomologicalComplex.cycles_left_exact"
+afirma_teorema "field-extensions" "number-fields" "NumberField.of_intermediateField"
+afirma_teorema "functional-analysis" "banach-spaces" "ContinuousLinearMap.completeSpace"
+afirma_teorema "ideals-quotient-rings" "localization" "IsLocalization.of_surjective"
+afirma_teorema "ideals-quotient-rings" "noetherian-rings" "IsNoetherianRing.of_prime"
+afirma_teorema "ideals-quotient-rings" "unique-factorization" "Ideal.uniqueFactorizationMonoid"
+afirma_teorema "linear-algebra" "convexity" "LinearMap.convexOn"
+afirma_teorema "module-theory" "exact-sequences" "ModuleCat.shortComplex_exact"
+afirma_teorema "module-theory" "projective-injective-modules" "ModuleCat.ulift_injective_of_injective"
+afirma_teorema "ordered-rings" "real-analysis" "Real.instIsOrderedRing"
+afirma_teorema "point-set-topology" "ergodic-theory" "MonoidHom.ergodic_of_dense_iUnion_preimage_one"
+afirma_teorema "point-set-topology" "holder-continuity" "HolderWith.continuous"
+afirma_teorema "point-set-topology" "sheafed-space-complexes" "AlgebraicGeometry.LocallyRingedSpace.HasCoequalizer.imageBasicOpen_image_open"
+afirma_teorema "probability-theory" "martingale-theory" "ProbabilityTheory.Kernel.martingale_densityProcess"
+afirma_teorema "real-analysis" "complex-analysis" "analyticOnNhd_log"
+afirma_teorema "real-analysis" "differential-geometry" "instIsManifoldIcc"
+afirma_teorema "real-analysis" "measure-theory" "Real.integrable_sinc"
+afirma_teorema "real-analysis" "probability-theory" "ProbabilityTheory.instIsMarkovKernel_toKernel"
+afirma_teorema "real-analysis" "sequences-series" "squeeze_zero"
+afirma_teorema "similarity-transformations" "congruence-transformations" "Congruent.similar"
+afirma_teorema "solvable-groups" "galois-theory" "solvableByRad.isSolvable"
 
 pertenece "area-algebra" "abelian-groups"
 pertenece "area-algebra" "character-modules"
@@ -407,3 +567,127 @@ pertenece "area-topology" "metric-spaces"
 pertenece "area-topology" "point-set-topology"
 pertenece "area-topology" "separation-axioms"
 pertenece "area-topology" "similarity-transformations"
+
+afirma_contiene "area-algebra" "mathlib-algebra-bigoperators"
+afirma_contiene "area-algebra" "mathlib-algebra-category"
+afirma_contiene "area-algebra" "mathlib-algebra-charp"
+afirma_contiene "area-algebra" "mathlib-algebra-directsum"
+afirma_contiene "area-algebra" "mathlib-algebra-lie"
+afirma_contiene "area-algebra" "mathlib-algebra-monoidalgebra"
+afirma_contiene "area-algebra" "mathlib-algebra-mvpolynomial"
+afirma_contiene "area-algebra" "mathlib-algebra-order"
+afirma_contiene "area-algebra" "mathlib-algebra-polynomial"
+afirma_contiene "area-algebra" "mathlib-algebra-quaternion"
+afirma_contiene "area-algebra" "mathlib-algebra-star"
+afirma_contiene "area-algebraicgeometry" "mathlib-algebraicgeometry-ellipticcurve"
+afirma_contiene "area-algebraicgeometry" "mathlib-algebraicgeometry-morphisms"
+afirma_contiene "area-algebraictopology" "mathlib-algebraictopology-simplicialset"
+afirma_contiene "area-analysis" "mathlib-analysis-asymptotics"
+afirma_contiene "area-analysis" "mathlib-analysis-boxintegral"
+afirma_contiene "area-analysis" "mathlib-analysis-complex"
+afirma_contiene "area-analysis" "mathlib-analysis-convex"
+afirma_contiene "area-analysis" "mathlib-analysis-distribution"
+afirma_contiene "area-analysis" "mathlib-analysis-fourier"
+afirma_contiene "area-analysis" "mathlib-analysis-locallyconvex"
+afirma_contiene "area-analysis" "mathlib-analysis-meromorphic"
+afirma_contiene "area-analysis" "mathlib-analysis-rclike"
+afirma_contiene "area-analysis" "mathlib-analysis-real"
+afirma_contiene "area-analysis" "mathlib-analysis-specialfunctions"
+afirma_contiene "area-analysis" "mathlib-data-ennreal"
+afirma_contiene "area-analysis" "mathlib-data-ereal"
+afirma_contiene "area-analysis" "mathlib-data-nnreal"
+afirma_contiene "area-analysis" "mathlib-data-real"
+afirma_contiene "area-analysis" "mathlib-data-seq"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-adjunction"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-limits"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-localization"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-monoidal"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-morphismproperty"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-objectproperty"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-shift"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-subobject"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-triangulated"
+afirma_contiene "area-combinatorics" "mathlib-combinatorics-additive"
+afirma_contiene "area-combinatorics" "mathlib-combinatorics-matroid"
+afirma_contiene "area-combinatorics" "mathlib-combinatorics-setfamily"
+afirma_contiene "area-combinatorics" "mathlib-data-finset"
+afirma_contiene "area-combinatorics" "mathlib-data-list"
+afirma_contiene "area-combinatorics" "mathlib-data-multiset"
+afirma_contiene "area-combinatorics" "mathlib-data-sym"
+afirma_contiene "area-fieldtheory" "mathlib-fieldtheory-ratfunc"
+afirma_contiene "area-geometry" "mathlib-geometry-euclidean"
+afirma_contiene "area-geometry" "mathlib-geometry-ringedspace"
+afirma_contiene "area-grouptheory" "mathlib-grouptheory-groupaction"
+afirma_contiene "area-grouptheory" "mathlib-grouptheory-perm"
+afirma_contiene "area-grouptheory" "mathlib-grouptheory-specificgroups"
+afirma_contiene "area-linearalgebra" "mathlib-data-dfinsupp"
+afirma_contiene "area-linearalgebra" "mathlib-data-finsupp"
+afirma_contiene "area-linearalgebra" "mathlib-data-matrix"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-basis"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-cliffordalgebra"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-dimension"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-dual"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-finsupp"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-linearindependent"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-rootsystem"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-span"
+afirma_contiene "area-linearalgebra" "mathlib-linearalgebra-tensorproduct"
+afirma_contiene "area-logic" "mathlib-logic-basic"
+afirma_contiene "area-logic" "mathlib-logic-equiv"
+afirma_contiene "area-logic" "mathlib-logic-function"
+afirma_contiene "area-measuretheory" "mathlib-measuretheory-group"
+afirma_contiene "area-measuretheory" "mathlib-measuretheory-integral"
+afirma_contiene "area-measuretheory" "mathlib-measuretheory-outermeasure"
+afirma_contiene "area-measuretheory" "mathlib-measuretheory-vectormeasure"
+afirma_contiene "area-numbertheory" "mathlib-data-enat"
+afirma_contiene "area-numbertheory" "mathlib-data-int"
+afirma_contiene "area-numbertheory" "mathlib-data-nat"
+afirma_contiene "area-numbertheory" "mathlib-data-num"
+afirma_contiene "area-numbertheory" "mathlib-data-pnat"
+afirma_contiene "area-numbertheory" "mathlib-data-rat"
+afirma_contiene "area-numbertheory" "mathlib-numbertheory-arithmeticfunction"
+afirma_contiene "area-numbertheory" "mathlib-numbertheory-lseries"
+afirma_contiene "area-numbertheory" "mathlib-numbertheory-modularforms"
+afirma_contiene "area-ordertheory" "mathlib-order-booleanalgebra"
+afirma_contiene "area-ordertheory" "mathlib-order-bounds"
+afirma_contiene "area-ordertheory" "mathlib-order-category"
+afirma_contiene "area-ordertheory" "mathlib-order-completelattice"
+afirma_contiene "area-ordertheory" "mathlib-order-conditionallycompletelattice"
+afirma_contiene "area-ordertheory" "mathlib-order-filter"
+afirma_contiene "area-ordertheory" "mathlib-order-heyting"
+afirma_contiene "area-ordertheory" "mathlib-order-hom"
+afirma_contiene "area-ordertheory" "mathlib-order-interval"
+afirma_contiene "area-ordertheory" "mathlib-order-monotone"
+afirma_contiene "area-ordertheory" "mathlib-order-succpred"
+afirma_contiene "area-ordertheory" "mathlib-order-upperlower"
+afirma_contiene "area-probability" "mathlib-probability-distributions"
+afirma_contiene "area-probability" "mathlib-probability-independence"
+afirma_contiene "area-probability" "mathlib-probability-moments"
+afirma_contiene "area-representationtheory" "mathlib-representationtheory-homological"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-dedekinddomain"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-extension"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-fractionalideal"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-hahnseries"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-integralclosure"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-localization"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-mvpolynomial"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-mvpowerseries"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-polynomial"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-powerseries"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-spectrum"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-tensorproduct"
+afirma_contiene "area-ringtheory" "mathlib-ringtheory-wittvector"
+afirma_contiene "area-settheory" "mathlib-data-fin"
+afirma_contiene "area-settheory" "mathlib-data-set"
+afirma_contiene "area-settheory" "mathlib-data-sum"
+afirma_contiene "area-settheory" "mathlib-settheory-zfc"
+afirma_contiene "area-topology" "mathlib-topology-category"
+afirma_contiene "area-topology" "mathlib-topology-compactness"
+afirma_contiene "area-topology" "mathlib-topology-constructions"
+afirma_contiene "area-topology" "mathlib-topology-continuousmap"
+afirma_contiene "area-topology" "mathlib-topology-emetricspace"
+afirma_contiene "area-topology" "mathlib-topology-instances"
+afirma_contiene "area-topology" "mathlib-topology-openpartialhomeomorph"
+afirma_contiene "area-topology" "mathlib-topology-order"
+afirma_contiene "area-topology" "mathlib-topology-semicontinuity"
+afirma_contiene "area-topology" "mathlib-topology-sets"

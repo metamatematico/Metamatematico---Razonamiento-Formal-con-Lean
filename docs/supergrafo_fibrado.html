@@ -1,0 +1,824 @@
+<title>El Supergrafo Fibrado</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --ground:#F2F3F5;
+    --surface:#FFFFFF;
+    --surface-sunk:#EAECF0;
+    --ink:#16181D;
+    --ink-soft:#5A6070;
+    --ink-faint:#868D9C;
+    --rule:#D9DDE4;
+    --rule-strong:#B9C0CC;
+    --indigo:#3B4A9C;
+    --indigo-wash:#ECEEF8;
+    --verde:#2F6B4F;
+    --verde-wash:#E7F1EC;
+    --ambar:#8A5D0B;
+    --ambar-wash:#F7EFDF;
+    --rojo:#A33A34;
+    --rojo-wash:#F8EBEA;
+
+    --display:"Newsreader",Georgia,"Times New Roman",serif;
+    --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono","SF Mono",Consolas,"Courier New",monospace;
+
+    --measure:68ch;
+    --wide:min(1080px,94vw);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#131519;
+      --surface:#1A1D23;
+      --surface-sunk:#22262E;
+      --ink:#E5E8EE;
+      --ink-soft:#A2AAB9;
+      --ink-faint:#79808F;
+      --rule:#2C3039;
+      --rule-strong:#3D434F;
+      --indigo:#93A0EC;
+      --indigo-wash:#1F2440;
+      --verde:#74C39B;
+      --verde-wash:#172A22;
+      --ambar:#D9A748;
+      --ambar-wash:#2C2415;
+      --rojo:#E38079;
+      --rojo-wash:#2E1B19;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#131519;
+    --surface:#1A1D23;
+    --surface-sunk:#22262E;
+    --ink:#E5E8EE;
+    --ink-soft:#A2AAB9;
+    --ink-faint:#79808F;
+    --rule:#2C3039;
+    --rule-strong:#3D434F;
+    --indigo:#93A0EC;
+    --indigo-wash:#1F2440;
+    --verde:#74C39B;
+    --verde-wash:#172A22;
+    --ambar:#D9A748;
+    --ambar-wash:#2C2415;
+    --rojo:#E38079;
+    --rojo-wash:#2E1B19;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16.5px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:var(--wide);
+    margin:0 auto;
+    padding:0 0 6rem;
+    display:flex;
+    flex-direction:column;
+    gap:3.25rem;
+  }
+  .col{width:100%;max-width:var(--measure)}
+
+  /* ---------- cabecera ---------- */
+  header.top{
+    padding:3.5rem 0 0;
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.7rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(2.1rem,5vw,3.15rem);
+    line-height:1.08;
+    letter-spacing:-.015em;
+    margin:0;
+    text-wrap:balance;
+  }
+  .dek{
+    font-family:var(--display);
+    font-size:clamp(1.05rem,2.2vw,1.28rem);
+    line-height:1.5;
+    color:var(--ink-soft);
+    margin:0;
+    max-width:60ch;
+    text-wrap:balance;
+  }
+  .provenance{
+    font-family:var(--mono);
+    font-size:.74rem;
+    color:var(--ink-faint);
+    line-height:1.75;
+    padding-top:.9rem;
+    border-top:1px solid var(--rule);
+    margin-top:.4rem;
+  }
+  .provenance b{color:var(--ink-soft);font-weight:500}
+
+  /* ---------- estructura de secciones ---------- */
+  section{display:flex;flex-direction:column;gap:1.15rem}
+  .sec-head{display:flex;flex-direction:column;gap:.3rem}
+  .sec-num{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.12em;
+    color:var(--indigo);
+    text-transform:uppercase;
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.5rem,3.2vw,2rem);
+    line-height:1.16;
+    letter-spacing:-.01em;
+    margin:0;
+    text-wrap:balance;
+  }
+  h3{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:1.02rem;
+    letter-spacing:.005em;
+    margin:1.4rem 0 -.25rem;
+  }
+  p{margin:0;max-width:var(--measure)}
+  p+p{margin-top:.85rem}
+  a{color:var(--indigo)}
+
+  code{
+    font-family:var(--mono);
+    font-size:.855em;
+    background:var(--surface-sunk);
+    padding:.1em .34em;
+    border-radius:2px;
+  }
+  strong{font-weight:600}
+  em{font-style:italic}
+
+  ul{margin:.6rem 0 0;padding-left:1.15rem;max-width:var(--measure);display:flex;flex-direction:column;gap:.5rem}
+  li{padding-left:.15rem}
+  li::marker{color:var(--ink-faint)}
+
+  /* ---------- bloque de hallazgo ---------- */
+  .hallazgo{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--rojo);
+    padding:1.3rem 1.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:.7rem;
+  }
+  .hallazgo .tag{
+    font-family:var(--mono);
+    font-size:.68rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--rojo);
+  }
+
+  /* ---------- tablas de medición ---------- */
+  .tabla-wrap{
+    width:100%;
+    overflow-x:auto;
+    background:var(--surface);
+    border:1px solid var(--rule);
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    font-size:.86rem;
+    min-width:520px;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-family:var(--mono);
+    font-size:.68rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    padding:.85rem 1rem .55rem;
+  }
+  th{
+    text-align:left;
+    font-family:var(--mono);
+    font-weight:500;
+    font-size:.68rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    padding:.4rem 1rem .55rem;
+    border-bottom:1px solid var(--rule-strong);
+    white-space:nowrap;
+  }
+  td{
+    padding:.52rem 1rem;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.id{font-family:var(--mono);font-size:.8rem}
+  .v{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .v-si{color:var(--verde)}
+  .v-no{color:var(--ambar)}
+  .v-mal{color:var(--rojo)}
+
+  /* ---------- diagrama ---------- */
+  figure{margin:0;display:flex;flex-direction:column;gap:.7rem}
+  .diagrama{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    padding:1.4rem 1rem;
+    overflow-x:auto;
+  }
+  .diagrama svg{display:block;margin:0 auto;min-width:600px;max-width:920px;width:100%;height:auto}
+  figcaption{
+    font-size:.83rem;
+    color:var(--ink-soft);
+    max-width:var(--measure);
+    line-height:1.55;
+  }
+
+  /* ---------- fases ---------- */
+  .fases{display:flex;flex-direction:column;gap:0}
+  .fase{
+    display:grid;
+    grid-template-columns:4.6rem 1fr;
+    gap:0 1.6rem;
+    padding:2rem 0;
+    border-top:1px solid var(--rule);
+  }
+  .fase:first-child{border-top:1px solid var(--rule-strong)}
+  .fase-n{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.1em;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    line-height:1.5;
+    padding-top:.35rem;
+  }
+  .fase-n b{
+    display:block;
+    font-family:var(--display);
+    font-size:2.1rem;
+    font-weight:500;
+    letter-spacing:0;
+    color:var(--indigo);
+    line-height:1;
+    margin-bottom:.3rem;
+  }
+  .fase-body{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+  .fase-body h3{margin:0;font-size:1.16rem;font-family:var(--display);font-weight:600;letter-spacing:-.005em}
+  .fase-meta{
+    font-family:var(--mono);
+    font-size:.7rem;
+    letter-spacing:.06em;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+  }
+  .puerta{
+    background:var(--indigo-wash);
+    border:1px solid color-mix(in srgb,var(--indigo) 26%,transparent);
+    padding:.9rem 1.1rem;
+    display:flex;
+    flex-direction:column;
+    gap:.35rem;
+    margin-top:.35rem;
+  }
+  .puerta .lbl{
+    font-family:var(--mono);
+    font-size:.66rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--indigo);
+  }
+  .puerta p{font-size:.9rem;line-height:1.55}
+  .puerta .nulo{
+    font-family:var(--mono);
+    font-size:.79rem;
+    color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- avisos ---------- */
+  .aviso{
+    background:var(--rojo-wash);
+    border:1px solid color-mix(in srgb,var(--rojo) 28%,transparent);
+    padding:1.15rem 1.35rem;
+    display:flex;
+    flex-direction:column;
+    gap:.6rem;
+  }
+  .aviso .lbl{
+    font-family:var(--mono);
+    font-size:.68rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--rojo);
+  }
+  .aviso p{font-size:.94rem}
+
+  .cierre{
+    border-top:1px solid var(--rule-strong);
+    padding-top:1.6rem;
+    font-family:var(--display);
+    font-size:1.12rem;
+    line-height:1.5;
+    color:var(--ink-soft);
+    max-width:58ch;
+    font-style:italic;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .fase{grid-template-columns:1fr;gap:.9rem}
+    .fase-n{display:flex;align-items:baseline;gap:.55rem;padding-top:0}
+    .fase-n b{margin-bottom:0;font-size:1.5rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+
+<div class="page">
+
+  <header class="top col">
+    <div class="eyebrow">Metamatemático · NLE v7.0 · plan de arquitectura · con su desenlace, revisado el 02-10-2026</div>
+    <h1>El supergrafo fibrado</h1>
+    <p class="dek">Un solo grafo para skills, áreas y hechos — unificado por funtores de proyección, no por fundir los nodos. Y un decisor que elija qué capacidad actúa en cada consulta.</p>
+    <div class="provenance">
+      medido sobre <b>E:\Metamatematico</b> · commit <b>cd89eb3</b> · 320 nodos · 1 349 morfismos<br>
+      todas las cifras de este plan salen de ejecutar el grafo, no del reporte
+    </div>
+  </header>
+
+  <!-- ============ 0. EL DESENLACE ============ -->
+  <section class="col">
+    <div class="sec-head">
+      <div class="sec-num">Desenlace · revisado el 2 de octubre de 2026</div>
+      <h2>Qué pasó con cada fase</h2>
+    </div>
+
+    <p>Este plan se escribió el 4 de septiembre sobre un grafo de 320 nodos. Hoy
+    el grafo tiene 362 objetos y 1&nbsp;652 morfismos, y cada fase tuvo su
+    puerta. El texto que sigue a esta sección es el plan tal como se escribió;
+    aquí va lo que salió.</p>
+
+    <div class="tabla-wrap">
+      <table>
+        <caption>Las seis fases, medidas</caption>
+        <thead>
+          <tr><th>Fase</th><th>Lo que salió</th><th>Veredicto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0 · la base</td><td>Una sola capa de área: 24 nodos, los 22 de Mathlib más <code>zfc-axioms</code> y <code>lean-kernel</code>, con 404 palabras clave. Tácticas y estrategias salieron del área: llevan <code>area = None</code></td><td><span class="v v-si">hecha</span></td></tr>
+          <tr><td>1 · la fibración</td><td>Cinco <em>sorts</em> y un constructor que rechaza las aristas mal tipadas. π cumple las dos leyes de funtor. <strong>La fibración no se cumple</strong>: 24 de 6&nbsp;937 pares se levantan, 0,3&nbsp;%, frente al 3,9&nbsp;% de barajar las áreas</td><td><span class="v v-mal">medida · no se cumple</span></td></tr>
+          <tr><td>2 · los hechos</td><td>Los 183&nbsp;433 hechos siguen en una lista plana. Lo que sí entró es L4: coocurrencia de conceptos sobre 40&nbsp;025 teoremas que Lean aceptó. Y desde el 30-09 Lean da la regla que el plan pedía para <code>sobre: L → C</code>: un teorema cae sobre un concepto si su enunciado menciona una constante que lo denota. De 312&nbsp;343 teoremas, los conceptos reciben una mediana de 566,5. Como un teorema cae sobre varios conceptos, es una relación y no todavía la proyección <code>loc_L</code></td><td><span class="v v-no">relación, no fibra</span></td></tr>
+          <tr><td>3 · las tácticas</td><td>La categoría de estados existe: 24&nbsp;752 estados y 25&nbsp;206 tácticas de LeanWorkbook. Desde el 21 el lazo por pasos la construye en vivo, con una sesión de Lean. Los 9 nodos de táctica siguen en el grafo de conceptos</td><td><span class="v v-si">fuera del grafo</span></td></tr>
+          <tr><td>4 · la sintaxis</td><td><code>nucleo/sintaxis/</code> existe. La revisión de sintaxis caza el 60,8&nbsp;% de las roturas frente al 3,6&nbsp;% de una moneda, y corre. El veredicto <code>mal_formada</code> no se añadió: siguen ocho</td><td><span class="v v-si">hecha en parte</span></td></tr>
+          <tr><td>5 · el decisor</td><td><code>nucleo/decisor.py</code>: 13 capacidades, cada una con su evidencia leída de <code>data/</code>; con Lean disponible corren 7. Su nulo, «correr todo», se compara en coste, no en calidad</td><td><span class="v v-si">hecho</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hallazgo">
+      <div class="tag">Lo que el plan suponía y era falso</div>
+      <p>El diagrama de abajo dice que la base es «un poset por construcción — sin
+      ciclos posibles». <strong>No lo es.</strong> La base se construye como la
+      imagen de las flechas del grafo y se cierra transitivamente, y esas flechas
+      forman una componente fuertemente conexa de 21 de las 23 áreas: el álgebra
+      depende del análisis por teoría espectral, y el análisis del álgebra por
+      los espacios con producto interior. Y añadir morfismos no lo arregla: la
+      clausura es monótona, así que una arista nueva sólo puede añadir
+      relaciones.</p>
+      <p>La conclusión que queda no es una tarea pendiente sino una pregunta: el
+      área no ordena la matemática, y qué base sí lo haría está abierto.</p>
+    </div>
+
+    <div class="hallazgo" style="border-left-color:var(--verde)">
+      <div class="tag" style="color:var(--verde)">Lo que el plan no pedía · 30 de septiembre</div>
+      <p><strong>Lean ya no verifica sólo la forma del modelo: decide también
+      su verdad.</strong> Lean ve lo que ya es Lean —módulos, declaraciones,
+      estados, tácticas, enunciados—, y del resto comprobaba la forma —el
+      orden, los colímites del cociente— sobre la instancia que Python le
+      pasaba. Que una arista curada fuera verdad no lo decía nadie.</p>
+      <p>Para que lo diga hacían falta dos cosas, y ya están. <strong>Cada
+      extremo, ligado a términos de Lean:</strong> un concepto <em>es</em> las
+      constantes que lo denotan —<code>finite-sums</code> es
+      <code>Finset.sum</code> y <code>Finset.prod</code>— y un área, los
+      módulos bajo sus prefijos. <strong>Cada arista, una relación
+      comprobable:</strong> <code>a → b</code> es verdadera si alguna constante
+      de <code>b</code> extiende o usa —en su tipo, su valor o sus
+      constructores— a alguna de <code>a</code>; y un área contiene a un
+      concepto si alguna de sus constantes se declara bajo sus prefijos. Lo
+      decide <code>Verdad/Relaciones.lean</code>, y lo verdadero queda en
+      <code>Verdad/Certificados.lean</code>, dentro de la compilación por
+      defecto: si una arista deja de ser verdad, <code>lake build</code> falla
+      con su nombre.</p>
+    </div>
+
+    <div class="tabla-wrap">
+      <table>
+        <caption>La verdad del modelo, decidida por Lean</caption>
+        <thead>
+          <tr><th>Qué se juzga</th><th class="num">Pares</th><th>Veredicto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dependencias curadas con las dos puntas denotadas</td><td class="num">62 de 179</td><td><span class="v v-si">verdaderas · certificadas</span></td></tr>
+          <tr><td>De esas 179, al revés: <code>zfc-classes → zfc-sets</code> y <code>field-extensions → finite-fields</code>, las dos inclusiones que se habían aceptado</td><td class="num">2</td><td><span class="v v-mal">al revés</span></td></tr>
+          <tr><td>De esas 179, de grano: la dependencia existe con otra estructura de la misma jerarquía —<code>IsStrictOrderedRing</code> pide <code>Semiring</code>, no <code>Ring</code>—</td><td class="num">4</td><td><span class="v v-si">grano · certificadas</span></td></tr>
+          <tr><td>De esas 179, de teorema: un teorema del territorio de b concluye una propiedad de uno y menciona al otro, como Abel–Ruffini</td><td class="num">24</td><td><span class="v v-si">teorema · con testigo</span></td></tr>
+          <tr><td>De esas 179, narrativa conjuntista: salen de <code>zfc-axioms</code> o de <code>sets</code>, y Mathlib construye sobre tipos</td><td class="num">15</td><td><span class="v v-no">narrativa · se muestra</span></td></tr>
+          <tr><td>De esas 179, navegación: ni definición, ni grano, ni teorema</td><td class="num">72</td><td><span class="v v-no">navegación</span></td></tr>
+          <tr><td><code>algebraic-geometry → schemes</code>: los dos nodos denotan el mismo objeto, <code>Scheme</code></td><td class="num">1</td><td><span class="v v-no">misma denotación</span></td></tr>
+          <tr><td>Dependencias con una punta que no denota nada: ramas que Mathlib no cubre, tácticas y estrategias, <code>cic</code> y <code>lean-kernel</code></td><td class="num">104</td><td><span class="v v-no">sin denotación</span></td></tr>
+          <tr><td>Pertenencias área → concepto</td><td class="num">153</td><td><span class="v v-si">verdaderas</span></td></tr>
+          <tr><td>Área → módulo: los módulos del concepto están bajo el área</td><td class="num">123</td><td><span class="v v-si">contenidas</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>La puerta se escribió antes de medir, porque una relación que casi
+    cualquier par cumple no certifica nada: en los 588 pares que el grafo no
+    une y Lean puede juzgar sale verdadera en el 2,2&nbsp;%; en las 179
+    dependencias curadas que puede juzgar, en el 34,6&nbsp;%, 15,7 veces más.
+    Las relaciones de grano y de teorema pasan la misma puerta —9,9 y 13,0
+    veces su nulo— y por eso certifican. Lo que dice sobre este plan:</p>
+
+    <ul>
+      <li><strong>Los colímites eran forma sin verdad.</strong> De los 32 que
+      el grafo registra, sólo 2 siguen siéndolo si el orden contiene únicamente
+      aristas verdaderas. De los otros 30, 1 cae porque una punta no denota
+      nada y 29 por <strong>32 aristas</strong> que Lean juzgó y no confirmó.
+      Lean dice también por qué: 1 es de <em>grano</em>, 7 las une un
+      <em>teorema</em> —un enunciado de Mathlib, cuyo tipo es la proposición
+      que afirma— y 24 son de <em>navegación</em>: Lean no ve ningún vínculo.
+      Con el grano y el teorema certificados sobreviven 7, y el kernel los
+      confirma uno a uno con <code>decide</code>. Los otros 25 caen, 24 por
+      aristas de navegación: la forma está demostrada, pero el modelo sobre el
+      que se demuestra se apoya, en buena parte, en aristas que Lean no
+      ve.</li>
+      <li><strong>La base, vista por Lean.</strong> En 94 conceptos el área que
+      les da el grafo es la de los módulos donde Lean declara sus anclas; en 61
+      no, casi siempre porque la categoría curada es más gruesa
+      (<code>algebra</code> frente a <code>RingTheory</code> o
+      <code>GroupTheory</code>). Qué área le toca a cada concepto ya tiene
+      juez.</li>
+      <li><strong>La narrativa conjuntista no es la de Lean, y se muestra.</strong>
+      <code>sets → monoids</code>, <code>sets → partial-orders</code> y
+      <code>sets → finite-sets</code> salen sin relación: en Mathlib las
+      estructuras viven sobre tipos, no sobre <code>Set</code>. Pero es la
+      narrativa con la que estudia matemáticas cualquier estudiante, y las 15
+      dependencias que salen de <code>zfc-axioms</code> o de <code>sets</code>
+      se marcan como <em>narrativa</em>, no se borran. Lean la respalda por
+      dentro: <code>Verdad/Narrativa.lean</code> demuestra los conjuntos como
+      predicados, el complemento y los nueve axiomas de ZFC sobre
+      <code>ZFSet</code>, y <code>#print axioms</code> dice en cuáles entra el
+      tercero excluido: en <code>s ∪ sᶜ = univ</code> sí, en
+      <code>s ∩ sᶜ = ∅</code> no.</li>
+    </ul>
+
+    <p>Cada flecha, con su veredicto y su testigo, está en
+    <a href="https://claude.ai/artifact/WUhjy2rHTqL54aWZxfmygt">el explorador
+    del grafo</a>.</p>
+
+    <p>Y la simetría que el plan señalaba —tácticas como morfismos, capacidades
+    como morfismos— se resolvió por dos caminos distintos: las tácticas viven en
+    la categoría de estados que usa el lazo por pasos, y las capacidades en el
+    catálogo del decisor. El estado de las dos está en
+    <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático
+    por dentro</a>.</p>
+  </section>
+
+  <!-- ============ 1. EL HALLAZGO ============ -->
+  <section class="col">
+    <div class="sec-head">
+      <div class="sec-num">Diagnóstico · el plan del 4-09, con las cifras de aquel grafo</div>
+      <h2>La base sobre la que quieres fibrar está mal formada</h2>
+    </div>
+
+    <p>Tu instinto es correcto y tiene nombre preciso: lo que describes —mundos con semánticas distintas, unificados por un funtor— es una <strong>fibración</strong>, y el supergrafo es su construcción de Grothendieck. Es la construcción adecuada y ya tienes la mitad de la maquinaria: <code>construir_funtor</code>, <code>verificar_functorialidad</code> y <code>verificar_preservacion_colimites</code> existen y funcionan.</p>
+
+    <p>Pero una fibración necesita una <em>base bien formada</em>, y hoy no la hay. Al contarlas, el sistema tiene <strong>dos taxonomías de área que compiten y no casan</strong>:</p>
+
+    <div class="tabla-wrap">
+      <table>
+        <caption>Las dos bases que hoy coexisten</caption>
+        <thead>
+          <tr><th>Presentación</th><th class="num">Objetos</th><th>Problema</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="id">nodos <code>area-*</code></td>
+            <td class="num">22</td>
+            <td>Leídos de los módulos de Mathlib. Viven <em>dentro</em> del grafo de skills como si fueran conceptos.</td>
+          </tr>
+          <tr>
+            <td class="id">metadata["category"]</td>
+            <td class="num">15</td>
+            <td>Curada a mano. Cinco de sus valores no son áreas: <code>area</code>, <code>lean-tactics</code>, <code>proof-strategies</code>, <code>optimization</code>, <code>computation</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Ni siquiera los nombres coinciden: <code>categorytheory</code> frente a <code>category-theory</code>, <code>numbertheory</code> frente a <code>number-theory</code>, <code>settheory</code> frente a <code>set-theory</code>. Y doce áreas del primer conjunto —<code>ringtheory</code>, <code>grouptheory</code>, <code>fieldtheory</code>, <code>measuretheory</code>, <code>ordertheory</code>, <code>representationtheory</code>…— no tienen contraparte curada.</p>
+
+    <div class="hallazgo">
+      <div class="tag">La consecuencia</div>
+      <p><code>construir_funtor</code> proyecta sobre la taxonomía de 15 valores. O sea: <strong>el funtor π que ya construiste aterriza en una base que mezcla áreas matemáticas con clases de objeto.</strong> <code>lean-tactics</code> y <code>proof-strategies</code> están siendo tratados como si fueran ramas de las matemáticas, al mismo nivel que <code>topology</code>.</p>
+      <p>No es que las semánticas sean distintas —en eso tienes razón y no es problema—. Es que la base no es una categoría de áreas. Mientras eso siga así, cualquier funtor que construyas encima hereda el defecto, y las cifras del paso 1 se miden contra un reparto que no significa lo que dice.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. LA FORMA ============ -->
+  <section class="col">
+    <div class="sec-head">
+      <div class="sec-num">La forma propuesta</div>
+      <h2>Una base, cuatro fibras, un tipo por arista</h2>
+    </div>
+
+    <p>El supergrafo es <em>un</em> objeto, pero no <em>un</em> conjunto plano de nodos. Es una base <strong>B</strong> —las áreas, un poset— con fibras encima, cada una con su semántica, y un funtor de proyección por fibra.</p>
+  </section>
+
+  <figure style="width:100%">
+    <div class="diagrama">
+      <svg viewBox="0 0 900 430" role="img" aria-label="Diagrama de la fibración: tres fibras (conceptos, módulos, lemas) proyectan sobre la base de áreas mediante funtores loc; la categoría de tácticas queda aparte con estados como objetos.">
+        <defs>
+          <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--indigo)"></path>
+          </marker>
+          <marker id="flechag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--verde)"></path>
+          </marker>
+        </defs>
+
+        <text x="14" y="24" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6" fill="var(--ink-faint)">FIBRAS — CADA UNA CON SU SEMÁNTICA</text>
+
+        <!-- fibra C -->
+        <rect x="14" y="42" width="196" height="112" rx="2" fill="var(--surface-sunk)" stroke="var(--rule-strong)" stroke-width="1"></rect>
+        <text x="30" y="68" font-family="Newsreader, serif" font-size="19" font-weight="600" fill="var(--ink)">C · conceptos</text>
+        <text x="30" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-soft)">173 curados</text>
+        <text x="30" y="112" font-family="Source Sans 3, sans-serif" font-size="13" font-style="italic" fill="var(--ink-soft)">«qué es una cosa»</text>
+        <text x="30" y="133" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-faint)">dependencia, especializ.</text>
+
+        <!-- fibra M -->
+        <rect x="228" y="42" width="196" height="112" rx="2" fill="var(--surface-sunk)" stroke="var(--rule-strong)" stroke-width="1"></rect>
+        <text x="244" y="68" font-family="Newsreader, serif" font-size="19" font-weight="600" fill="var(--ink)">M · módulos</text>
+        <text x="244" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-soft)">125 generados</text>
+        <text x="244" y="112" font-family="Source Sans 3, sans-serif" font-size="13" font-style="italic" fill="var(--ink-soft)">«dónde vive el código»</text>
+        <text x="244" y="133" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-faint)">import, anidamiento</text>
+
+        <!-- fibra L -->
+        <rect x="442" y="42" width="196" height="112" rx="2" fill="var(--verde-wash)" stroke="var(--verde)" stroke-width="1" stroke-dasharray="4 3"></rect>
+        <text x="458" y="68" font-family="Newsreader, serif" font-size="19" font-weight="600" fill="var(--ink)">L · hechos</text>
+        <text x="458" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-soft)">183 433 lemas</text>
+        <text x="458" y="112" font-family="Source Sans 3, sans-serif" font-size="13" font-style="italic" fill="var(--ink-soft)">«qué es cierto»</text>
+        <text x="458" y="133" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--verde)">POR CONSTRUIR</text>
+
+        <!-- arista sobre: L -> C -->
+        <path d="M442,98 L214,98" stroke="var(--verde)" stroke-width="1.6" fill="none" marker-end="url(#flechag)"></path>
+        <rect x="258" y="158" width="136" height="19" fill="var(--surface)"></rect>
+        <text x="326" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--verde)">sobre: L → C</text>
+
+        <!-- proyecciones -->
+        <path d="M112,154 L112,232 L400,232 L400,268" stroke="var(--indigo)" stroke-width="1.5" fill="none" marker-end="url(#flecha)"></path>
+        <path d="M326,154 L326,206 L440,206 L440,268" stroke="var(--indigo)" stroke-width="1.5" fill="none" marker-end="url(#flecha)"></path>
+        <path d="M540,154 L540,232 L484,232 L484,268" stroke="var(--indigo)" stroke-width="1.5" fill="none" marker-end="url(#flecha)"></path>
+
+        <text x="120" y="200" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--indigo)">loc_C</text>
+        <text x="334" y="192" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--indigo)">loc_M</text>
+        <text x="548" y="200" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--indigo)">loc_L</text>
+
+        <!-- base -->
+        <rect x="238" y="270" width="410" height="86" rx="2" fill="var(--indigo-wash)" stroke="var(--indigo)" stroke-width="1.5"></rect>
+        <text x="443" y="299" text-anchor="middle" font-family="Newsreader, serif" font-size="20" font-weight="600" fill="var(--ink)">B · áreas</text>
+        <text x="443" y="320" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink-soft)">22 objetos · UNA taxonomía</text>
+        <text x="443" y="342" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-style="italic" fill="var(--ink-soft)">poset por construcción — sin ciclos posibles</text>
+        <text x="238" y="382" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6" fill="var(--ink-faint)">LA BASE</text>
+
+        <!-- T aparte -->
+        <line x1="676" y1="42" x2="676" y2="400" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="3 4"></line>
+        <text x="700" y="24" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6" fill="var(--ink-faint)">CATEGORÍA APARTE</text>
+        <rect x="700" y="42" width="186" height="150" rx="2" fill="var(--ambar-wash)" stroke="var(--ambar)" stroke-width="1" stroke-dasharray="4 3"></rect>
+        <text x="716" y="68" font-family="Newsreader, serif" font-size="19" font-weight="600" fill="var(--ink)">T · tácticas</text>
+        <text x="716" y="92" font-family="Source Sans 3, sans-serif" font-size="13" fill="var(--ink-soft)">objetos = estados</text>
+        <text x="716" y="112" font-family="Source Sans 3, sans-serif" font-size="13" fill="var(--ink-soft)">morfismos = tácticas</text>
+        <text x="716" y="140" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ambar)">HOY: 9 nodos sumidero</text>
+        <text x="716" y="158" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ambar)">453 aristas entran</text>
+        <text x="716" y="176" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ambar)">0 salen</text>
+        <text x="700" y="222" font-family="Source Sans 3, sans-serif" font-size="12.5" font-style="italic" fill="var(--ink-soft)">Una táctica no es una cosa:</text>
+        <text x="700" y="240" font-family="Source Sans 3, sans-serif" font-size="12.5" font-style="italic" fill="var(--ink-soft)">es estado → estado. Como</text>
+        <text x="700" y="258" font-family="Source Sans 3, sans-serif" font-size="12.5" font-style="italic" fill="var(--ink-soft)">objeto no compone con nada.</text>
+      </svg>
+    </div>
+    <figcaption class="col">Un solo supergrafo, en el sentido de un solo objeto con nodos y aristas <em>tipados</em> — no un solo conjunto plano de nodos. Cada fibra conserva su semántica; los funtores <code>loc</code> son lo que las unifica.</figcaption>
+  </figure>
+
+  <section class="col">
+    <h3>Por qué esto no es sólo más bonito</h3>
+
+    <p>Hay tres réditos concretos, y el primero te importa más de lo que parece.</p>
+
+    <p><strong>Uno · salva tus pruebas de Lean.</strong> Hoy <code>ColimitVerifier.lean</code> y <code>JoinColimit.lean</code> exigen que la alcanzabilidad sea un preorden sobre <em>los 320 nodos</em>. Por eso los 4 ciclos fueron una emergencia y no una molestia. En una fibración la delgadez se pide <em>por fibra</em>, y la base es un poset por construcción: no puede tener ciclos. La obligación de prueba se hace más pequeña y más honesta, y <code>no_delgado.py</code> ya dice que los colímites corren sobre el cociente delgado.</p>
+
+    <p><strong>Dos · convierte <code>interpretado=False</code> en un tipo.</strong> Hoy la diferencia entre «qué es» y «dónde vive» es un booleano en metadata que nada obliga a respetar. Como <em>sort</em>, con una signatura de tripletas <code>(sort, tipo_morfismo, sort)</code> permitidas, una arista <code>CONCEPTO →<sub>dep</sub> MÓDULO</code> es sencillamente mal tipada y el constructor la rechaza. El invariante deja de depender de que nadie se equivoque.</p>
+
+    <p><strong>Tres · le da sitio al grafo de conocimiento.</strong> Los 183 433 lemas no caben en el mismo conjunto de nodos que 173 conceptos — es la misma obstrucción de cardinalidad que <code>functor.py</code> ya articula para los agentes («172 objetos frente a 14 es una obstrucción de cardinalidad, no un defecto de implementación»). Como fibra con su propia proyección, sí caben.</p>
+  </section>
+
+  <!-- ============ 3. EL DECISOR ============ -->
+  <section class="col">
+    <div class="sec-head">
+      <div class="sec-num">La segunda mitad</div>
+      <h2>El decisor existe y decide lo que ya estaba decidido</h2>
+    </div>
+
+    <p><code>CoRegulatorNetwork.decide()</code> está implementado y cableado en <code>core.py:776</code>. Elige entre <code>RESPONSE</code>, <code>ASSIST</code> y <code>REORGANIZE</code> — que es exactamente la decisión en la que el GNN ya da ~100 % porque la línea base mayoritaria da ~100 %. Decide una pregunta resuelta.</p>
+
+    <p>Lo que hay que decidir es otra cosa: <strong>qué capacidad actúa en esta consulta, sola o acompañada</strong>. Y ahí está el error de método que arrastra el proyecto: cada capacidad se midió <em>sola</em>, contra su nulo, y se cableó dentro o fuera <em>globalmente</em>.</p>
+
+    <div class="tabla-wrap">
+      <table>
+        <caption>Las capacidades, como están hoy</caption>
+        <thead>
+          <tr><th>Capacidad</th><th class="num">Resultado</th><th class="num">Nulo</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Emparejador léxico</td><td class="num">13,6 %</td><td class="num">1,1 %</td><td><span class="v v-si">en la cadena</span></td></tr>
+          <tr><td>Reconocedor de área</td><td class="num">75,4 %</td><td class="num">23,8 %</td><td><span class="v v-no">fuera</span></td></tr>
+          <tr><td>Bi-encoder semántico</td><td class="num">8,9 % silencio</td><td class="num">27,1 %</td><td><span class="v v-no">fuera</span></td></tr>
+          <tr><td>Rasgos estructurales</td><td class="num">61,1 %</td><td class="num">23,8 %</td><td><span class="v v-mal">sólo en scripts</span></td></tr>
+          <tr><td>Selección de premisas</td><td class="num">14,0 %</td><td class="num">11,7 %</td><td><span class="v v-si">en la cadena</span></td></tr>
+          <tr><td>Elección de imports</td><td class="num">18/20</td><td class="num">18/20</td><td><span class="v v-no">inerte</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Mira el bi-encoder. Está fuera porque arruina la puntería globalmente — área correcta 11,9 % frente al 43,9 % del léxico. Pero es <em>lo único que habla</em> cuando el emparejador léxico calla, y calla en el 27 % de las consultas en español. <strong>Una capacidad que pierde de media puede ganar en una subregión.</strong> Medirla sólo de media garantiza no verlo nunca.</p>
+
+    <p>Así que el decisor necesita tres piezas, y dos ya las tienes:</p>
+
+    <ul>
+      <li><strong>Una guarda por capacidad</strong> — un predicado barato que diga «aquí sé hablar». La del léxico es <code>overlap &gt; 0</code>. La del reconocedor es el margen ≥ 1,0 que ya calibraste. La del canal sintáctico será «la consulta trae una fórmula parseable». Esto es lo que falta.</li>
+      <li><strong>Resolución de conflictos</strong> — <code>IntegrityCoRegulator.resolve_conflicts</code>, que ya existe y ya arbitra entre propuestas.</li>
+      <li><strong>Un modelo nulo para el propio decisor</strong> — y es «correr todo siempre». El decisor sólo se gana el sitio si iguala la calidad con menos coste, o la mejora al mismo coste. Sin esa comparación estarías midiendo tu idea contra tu idea anterior, que es literalmente lo que documenta tu §12.2.</li>
+    </ul>
+
+    <p>Y hay una simetría que conviene ver: <strong>tácticas-como-morfismos y capacidades-como-morfismos son el mismo arreglo a dos escalas.</strong> La cascada elige un camino por T; el orquestador elige un camino por las capacidades. Hoy la primera son 9 sumideros y la segunda es una tubería lineal escrita a mano. Las dos se vuelven búsqueda de camino en una categoría.</p>
+  </section>
+
+  <!-- ============ 4. LAS FASES ============ -->
+  <section class="col">
+    <div class="sec-head">
+      <div class="sec-num">Ejecución</div>
+      <h2>Seis fases, cada una con su puerta</h2>
+    </div>
+    <p>El orden no es negociable en un punto: la Fase 0 <em>cambia las cifras</em> de todo lo demás, así que va primero y se vuelve a medir todo detrás de ella. Cada fase lleva su puerta de medición con el nulo explícito. Si una puerta no pasa, esa fase se revierte y las siguientes siguen siendo válidas — por eso están ordenadas así y no por interés.</p>
+  </section>
+
+  <div class="col fases">
+
+    <div class="fase">
+      <div class="fase-n"><b>0</b>La base</div>
+      <div class="fase-body">
+        <h3>Una sola taxonomía de áreas</h3>
+        <p class="fase-meta">barato · desbloquea todo lo demás</p>
+        <p>Unificar las dos presentaciones en una base canónica de 22 áreas con nombres únicos. Sacar <code>area</code>, <code>lean-tactics</code>, <code>proof-strategies</code>, <code>optimization</code> y <code>computation</code> de <code>metadata["category"]</code>: no son áreas, son <em>sorts</em>, y van al campo nuevo.</p>
+        <p>En la misma pasada, dos arreglos que §13 ya identifica y que son de la misma naturaleza: poner keywords a los 22 nodos de área —hoy <strong>0 de 22</strong>, la puerta de entrada es inalcanzable por vía léxica— y arreglar el tokenizador del emparejador, que falla con puntuación (<code>primo?</code>) y con acentos.</p>
+        <div class="puerta">
+          <div class="lbl">Puerta</div>
+          <p>Re-medir recuperación contra ProofNet por el camino real.</p>
+          <div class="nulo">nulo 1,1 % · hoy 13,6 % · si baja, se revierte</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-n"><b>1</b>La fibración</div>
+      <div class="fase-body">
+        <h3>Tipar nodos y aristas</h3>
+        <p class="fase-meta">estructural · sin cambio de comportamiento esperado</p>
+        <p>Un enum <code>Sort</code> sobre los nodos (<code>CONCEPTO</code>, <code>MÓDULO</code>, <code>LEMA</code>, <code>ESTRATEGIA</code>) y una signatura de tripletas permitidas que el constructor comprueba. <code>loc</code> como funtor explícito, reutilizando <code>construir_funtor</code> y <code>verificar_functorialidad</code>, que ya están escritos y probados.</p>
+        <p>Esta fase no debería mover ninguna cifra. Si mueve alguna, es que había aristas mal tipadas actuando — y eso es un hallazgo, no un fallo.</p>
+        <div class="puerta">
+          <div class="lbl">Puerta</div>
+          <p><code>verificar_functorialidad</code> pasa; el guardián de 0 ciclos pasa; los 826 tests siguen verdes; la delgadez se mide <em>por fibra</em> y se documenta que la obligación es más débil que la de hoy.</p>
+          <div class="nulo">nulo: el grafo actual · criterio = igualdad de cifras</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-n"><b>2</b>Los hechos</div>
+      <div class="fase-body">
+        <h3>La fibra que no existe, con datos que ya tienes</h3>
+        <p class="fase-meta">el grafo de conocimiento de verdad</p>
+        <p><code>data/banco_lemas.jsonl</code> son 23 243 pares (enunciado, lemas que la prueba usó). Eso es un grafo bipartito enunciado–lema esperando a ser construido, y hoy sólo alimenta un índice invertido plano. Construirlo cuesta poco: el dato está en disco y no hace falta ni una llamada a la API.</p>
+        <p>Es lo que convierte «la lista» en «la fibra L» con su morfismo <code>sobre: L → C</code>.</p>
+        <div class="puerta">
+          <div class="lbl">Puerta</div>
+          <p>¿Tener aristas lema→concepto mejora la selección de premisas? Si no, la fibra se queda como dato consultable y <em>no</em> entra en el camino del prompt.</p>
+          <div class="nulo">nulo 11,7 % · hoy 14,0 % · el margen real es 2,3 puntos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-n"><b>3</b>Las tácticas</div>
+      <div class="fase-body">
+        <h3>De sumideros a morfismos</h3>
+        <p class="fase-meta">arregla un error de tipo, no una deuda estética</p>
+        <p>T con estados por objetos y tácticas por morfismos. La presentación ya la tienes: las 25 214 transiciones <code>state_before → tactic → state_after</code> de LeanWorkbook <em>son</em> esa categoría, escrita. La cascada pasa a ser búsqueda de camino.</p>
+        <p>Aquí hay que tener cuidado, y tu propio §7.6 dice por qué: el banco de la cascada tiene el 95,8 % de sus casos en una sola táctica y <strong>no puede decidir nada</strong>. Medir ahí otra vez sería repetir el error.</p>
+        <div class="puerta">
+          <div class="lbl">Puerta</div>
+          <p>Doble: mostrar señal en un banco no degenerado (22 tácticas, nulo 23,8 %) <em>y</em> no empeorar la cascada real contra su propio suelo.</p>
+          <div class="nulo">banco no degenerado: nulo 23,8 % · cascada real: nulo 1,07 intentos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-n"><b>4</b>La sintaxis</div>
+      <div class="fase-body">
+        <h3>Subir los 68 rasgos al paso 1</h3>
+        <p class="fase-meta">tu señal más fuerte, hoy aguas abajo de donde hace falta</p>
+        <p>Un módulo <code>nucleo/sintaxis/</code>: parser de los tramos LaTeX/Unicode que <code>traductor.NOTACION</code> ya localiza → AST → comprobación de buena formación → <code>rasgos_de_ast()</code>, el mismo vocabulario de 68 rasgos calculado sobre la consulta y no sobre Lean. Hoy <code>rasgos()</code> está duplicado en dos scripts y en ninguna parte de <code>nucleo/</code>; súbelo a módulo antes de que sean tres copias.</p>
+        <p>De paso arregla un fallo real: la regex de protección parte las expresiones por la mitad. Sobre <code>Demuestra que (a+b)^2 = a^2 + 2ab + b^2</code> protege el trozo <code>2 = a^2</code> —que no es un término— y deja <code>(a+b)^</code> y <code>+ 2ab + b^2</code> expuestos al traductor.</p>
+        <p>Y abre un octavo veredicto, <code>mal_formada</code>, que es honesto y cuesta <strong>0 tokens</strong>: hoy, ante una consulta malformada, el LLM formaliza <em>algo</em> igualmente y Lean acepta o refuta un enunciado que no era la pregunta. Es el origen de <code>sin_teorema</code> y <code>refutado</code>.</p>
+        <div class="puerta">
+          <div class="lbl">Puerta</div>
+          <p>El canal estructural tiene que batir al léxico solo, en el mismo banco. Y antes de construir: medir qué fracción de consultas trae fórmula parseable — en el banco de fidelidad son 2 de 8, así que el alcance es un subconjunto y hay que saber cuál.</p>
+          <div class="nulo">nulo = léxico solo, 13,6 % contra ProofNet</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-n"><b>5</b>El decisor</div>
+      <div class="fase-body">
+        <h3>Guardas, política y el nulo que la juzga</h3>
+        <p class="fase-meta">va la última porque necesita capacidades que decidir</p>
+        <p>Una guarda por capacidad, la política encima, y <code>resolve_conflicts</code> arbitrando. Sólo tiene sentido cuando las Fases 2 y 4 hayan añadido capacidades reales entre las que elegir: hoy no hay bastante que decidir para que un decisor pague.</p>
+        <p>Si se entrena, que sea contra la decisión que importa. El GNN está entrenado en enrutamiento donde la mayoría ya da ~100 %; reentrenarlo ahí otra vez no aporta información.</p>
+        <div class="puerta">
+          <div class="lbl">Puerta</div>
+          <p>Igualar la calidad de «correr todo» con menos llamadas, o mejorarla al mismo coste. Cualquier otra comparación es tu idea contra tu idea anterior.</p>
+          <div class="nulo">nulo = la tubería completa, siempre, sin decidir nada</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 5. AVISOS ============ -->
+  <section class="col">
+    <div class="sec-head">
+      <div class="sec-num">Riesgos</div>
+      <h2>Dos maneras de arruinar esto</h2>
+    </div>
+
+    <div class="aviso">
+      <div class="lbl">Uno · la fusión plana</div>
+      <p>«Un solo supergrafo» se puede leer de dos maneras, y una destruye el proyecto. Si significa <em>un solo conjunto de nodos</em> —meter los 183 433 lemas junto a los 173 conceptos— pierdes las proyecciones, pierdes la delgadez por fibra, y con ella las pruebas de <code>ColimitVerifier</code> y <code>JoinColimit</code>. Es la obstrucción de cardinalidad que tu propio <code>functor.py</code> ya nombra.</p>
+      <p>Lo que quieres es un objeto con <em>sorts</em>: una sola API, un solo grafo por el que navegar, y tipos que impiden mezclar lo que no compone.</p>
+    </div>
+
+    <div class="aviso" style="background:var(--ambar-wash);border-color:color-mix(in srgb,var(--ambar) 30%,transparent)">
+      <div class="lbl" style="color:var(--ambar)">Dos · cablear sin nulo</div>
+      <p>Este plan tiene exactamente la forma del error que te costó la cifra de portada: una idea buena, comparada contra su propia versión anterior. «El supergrafo funciona mejor que el grafo de antes» no es una medición.</p>
+      <p>Por eso cada fase lleva su puerta con el nulo escrito antes de empezar, y no después. Si una puerta no se puede formular, esa fase no está lista para construirse.</p>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="sec-head">
+      <div class="sec-num">Coste</div>
+      <h2>Qué se puede hacer sin crédito</h2>
+    </div>
+    <p>Las Fases 0, 1, 2 y 3 son enteramente sin API: reorganizan estructura y se miden contra corpus en disco y contra Lean. La Fase 4 necesita API sólo para la comprobación final —que la respuesta salga en español y que la traducción mejore la respuesta, no sólo lo que el grafo encuentra—, y esa comprobación ya estaba pendiente. La Fase 5 se mide en llamadas a Lean, no a Claude.</p>
+    <p>El bucle de coste cero que ya tienes montado —formalizar una vez, grabar, re-ejecutar todo lo demás con Lean de juez— cubre las cinco primeras fases sin tocar el crédito agotado.</p>
+  </section>
+
+  <section class="col">
+    <p class="cierre">La base bien formada es la Fase 0 porque todo lo demás se mide contra ella. Un funtor sobre una base que mezcla <code>topology</code> con <code>lean-tactics</code> es funtorial y no significa nada.</p>
+  </section>
+
+</div>
+

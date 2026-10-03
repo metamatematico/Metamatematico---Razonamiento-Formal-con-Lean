@@ -257,8 +257,8 @@ svg .sLine{stroke:var(--muted); fill:none}
     362 nodos · 1 652 morfismos<br>
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
-    405 teoremas Lean · 0 sorry<br>
-    1344 tests · 71 suites
+    420 teoremas Lean · 0 sorry<br>
+    1359 tests · 72 suites
   </p>
 </nav>
 
@@ -301,8 +301,8 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">362</div><div class="l">nodos en el grafo</div></div>
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
-      <div><div class="n">405</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">1344</div><div class="l">tests en verde</div></div>
+      <div><div class="n">420</div><div class="l">teoremas Lean, 0 sorry</div></div>
+      <div><div class="n">1359</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -1155,7 +1155,7 @@ svg .sLine{stroke:var(--muted); fill:none}
           <tr><td><strong>L3</strong> rankeador</td><td><strong>la más efectiva</strong></td><td>poco</td><td class="mono">3,7× menos compilaciones</td></tr>
           <tr><td><strong>L4</strong> coocurrencia</td><td>no</td><td><strong>mucho</strong></td><td class="mono">exceso hasta +6,74</td></tr>
           <tr><td>la reparación</td><td><strong>sí</strong></td><td>no</td><td class="mono">rescata 4, rompe 0</td></tr>
-          <tr><td>405 teoremas Lean</td><td>no</td><td><strong>el fundamento</strong></td><td class="mono">62 de 63 operaciones</td></tr>
+          <tr><td>420 teoremas Lean</td><td>no</td><td><strong>el fundamento</strong></td><td class="mono">62 de 63 operaciones</td></tr>
         </tbody>
       </table>
     </div>
@@ -2382,7 +2382,9 @@ svg .sLine{stroke:var(--muted); fill:none}
       con filtro por sort y por área, búsqueda por identificador, nombre o
       palabra clave, y la ficha de cada nodo — qué vocabulario lo alcanza desde
       una consulta, qué identificadores de Mathlib aporta al prompt, de qué
-      depende y qué le apunta.</p>
+      depende y qué le apunta. Desde el 30-09 lleva además la capa de Lean:
+      qué constantes denota cada nodo, el veredicto de cada flecha con su
+      testigo, y un filtro que deja sólo lo que Lean certifica.</p>
       <p>Se regenera desde el grafo del runtime con
       <code>scripts/exportar_grafo_web.py</code> y
       <code>scripts/incrustar_grafo_web.py</code>, así que no puede quedarse
@@ -3089,8 +3091,8 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
 
     <p>Las construcciones categóricas del núcleo no se implementan primero en
     Python y se justifican después: <strong>se demuestran en Lean, y el Python
-    se audita contra los teoremas</strong>. El corpus son 405 teoremas y lemas
-    en 25 archivos, <strong>sin un solo <code>sorry</code></strong> — y eso se
+    se audita contra los teoremas</strong>. El corpus son 420 teoremas y lemas
+    en 26 archivos, <strong>sin un solo <code>sorry</code></strong> — y eso se
     comprueba preguntándole al compilador con <code>#print axioms</code>, no con
     <code>grep</code>: ninguna constante depende de <code>sorryAx</code>.</p>
 
@@ -3159,6 +3161,51 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       hipótesis del teorema, y sólo entonces se escribe el Python — que queda
       registrado en el mapeo de la auditoría.</figcaption>
     </figure>
+
+    <div class="nota a">
+      <b>La forma estaba demostrada; desde el 30-09 Lean decide también la verdad</b>
+      <p>Todo lo anterior verifica la <em>forma</em> del modelo —orden,
+      colímites— sobre la instancia que Python le pasa. No decía si las aristas
+      del grafo eran verdad. Los dos ficheros que no demuestran sino que
+      <em>deciden</em> son <code>Verdad/Relaciones.lean</code> y
+      <code>Verdad/Certificados.lean</code>: cada concepto se denota por
+      constantes de Lean (<code>finite-sums</code> es <code>Finset.sum</code> y
+      <code>Finset.prod</code>), cada área por prefijos de módulo, y una
+      dependencia <code>a → b</code> es verdadera si alguna constante de
+      <code>b</code> extiende o usa a alguna de <code>a</code>.</p>
+      <p>La relación discrimina —34,6 % en las 179 dependencias curadas que
+      Lean puede juzgar, 2,2 % en los pares que el grafo no une— y <strong>62
+      son verdaderas</strong>: quedan certificadas dentro de la compilación por
+      defecto, que falla con su nombre si una deja de serlo. Pero sobre aristas
+      verdaderas sólo <strong>2 de los 32 colímites</strong> siguen siéndolo: 1
+      cae porque una punta no denota nada y 29 por 32 aristas que Lean juzgó y
+      no confirmó.</p>
+      <p>Desde el 02-10 Lean dice también <em>por qué</em> no confirma una
+      arista, con dos relaciones más y la misma puerta, y las dos pasan.
+      <strong>Grano</strong>: la dependencia existe con otra estructura de la
+      misma jerarquía —<code>IsStrictOrderedRing</code> pide
+      <code>Semiring</code>, no <code>Ring</code>—. <strong>Teorema</strong>: un
+      teorema de Mathlib, cuyo tipo es la proposición que afirma, concluye una
+      propiedad de uno, menciona al otro y es del territorio del segundo, como
+      Abel–Ruffini une grupos resolubles y teoría de Galois; como esa forma se
+      pensó después de ver el nulo de otra más laxa, se midió contra un nulo
+      nuevo. Las dos se certifican —4 y 24 dependencias, cada una de teorema
+      con su teorema testigo—, y con ellas sobreviven <strong>7 de los 32
+      colímites</strong>, que el kernel confirma uno a uno con
+      <code>decide</code>. Lo que no confirma ni así es <strong>narrativa</strong>
+      —la conjuntista del estudiante, que sale de <code>zfc-axioms</code> o de
+      <code>sets</code> y se muestra— o <strong>navegación</strong>, donde
+      Lean no ve nada.</p>
+      <p>La narrativa conjuntista no se borra: <code>Verdad/Narrativa.lean</code>
+      la escribe como teoremas de Lean —los conjuntos como predicados, el
+      complemento, los nueve axiomas de ZFC sobre <code>ZFSet</code>— y
+      <code>#print axioms</code> dice cuáles necesitan el tercero excluido: 3 de
+      15. <code>s ∩ sᶜ = ∅</code> es intuicionista; <code>s ∪ sᶜ = univ</code>
+      no. Y una prueba que el kernel aceptó se lee como cadena:
+      <code>nucleo/lean/cadena.py</code> da cada táctica con el estado de antes
+      y el de después, los lemas que cita con su enunciado, y marca el paso
+      que usa el tercero excluido.</p>
+    </div>
 
     <div class="nota v">
       <b>Qué se demuestra exactamente, con esa precisión</b>
@@ -3403,6 +3450,9 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
         <tbody>
           <tr><td><strong>Vocabulario contra ProofNet</strong><span class="sub">371 ejercicios con formalización de oro · k=2, el valor de producción</span></td><td class="mono">23,9 % precisión<br>16,5 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">16,5× · aporta</span></td></tr>
           <tr><td><strong>Dependencias <em>curadas</em> contra el DAG real</strong><span class="sub">167 aristas <code>skill→skill</code> medibles · nulo emparejado</span></td><td class="mono">128 confirmadas<br>76,6 %</td><td class="mono">36,6 %</td><td><span class="pill v">2,09× · aporta</span></td></tr>
+          <tr><td><strong>Verdad de las dependencias, decidida por Lean</strong><span class="sub">179 pares con los dos extremos denotados · nulo: 588 pares que el grafo no une</span></td><td class="mono">62 verdaderas<br>34,6 %</td><td class="mono">2,2 %</td><td><span class="pill v">15,7× · discrimina</span></td></tr>
+          <tr><td><strong>Grano: la dependencia a otra estructura de la jerarquía</strong><span class="sub">un escalón de <code>extends</code> · relación ampliada, mismos pares</span></td><td class="mono">36,9 %</td><td class="mono">3,7 %</td><td><span class="pill v">9,9× · certifica</span></td></tr>
+          <tr><td><strong>Teorema: un enunciado de b que une los dos</strong><span class="sub">conclusión sobre uno, mención del otro, del territorio de b · contra un nulo nuevo</span></td><td class="mono">48,0 %</td><td class="mono">3,7 %</td><td><span class="pill v">13,0× · certifica</span></td></tr>
           <tr><td><strong>Costura de <em>cobertura</em> contra el DAG</strong><span class="sub">9 aristas <code>skill→módulo</code> medibles</span></td><td class="mono">9 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
           <tr><td><strong>Vocabulario sobre <em>Mathlib entero</em></strong><span class="sub">53 613 docstrings limpios · cubre todos los módulos, no sólo los de grado</span></td><td class="mono">5,2 % precisión<br>2,3 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,8× · aporta</span></td></tr>
           <tr><td><strong>Vocabulario contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control</span></td><td class="mono">11,0 % precisión<br>7,3 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,4× · aporta</span></td></tr>
@@ -3560,7 +3610,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <section id="tests">
     <div class="head"><span class="num">17</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>1 344 tests en 71 suites</strong>, verdes en los dos intérpretes
+    <p><strong>1 359 tests en 72 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>
@@ -3991,8 +4041,15 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       <li><strong>No hay lematización</strong> en el emparejador, así que
       <code>primos</code> no casa con <code>primo</code>. Añadirla mueve la
       precisión y necesita su propia medición.</li>
-      <li><strong>Seis dependencias del grafo</strong> siguen bajo sospecha de
-      ir en sentido contrario, según la comparación con el DAG oficial.</li>
+      <li><strong>Las dependencias al revés.</strong> De las seis que estaban
+      bajo sospecha, dos lo estaban y se invirtieron el 28-09. Quedan dos
+      —<code>zfc-classes → zfc-sets</code> y
+      <code>field-extensions → finite-fields</code>—, aceptadas como
+      inclusiones con su motivo en <code>tests/test_anclas.py</code>, y son
+      exactamente las dos que Lean, al decidir la verdad, da al revés:
+      <code>Class</code> se define como <code>Set ZFSet</code>. Como
+      inclusiones son correctas; como prerrequisitos, que es como el grafo lee
+      sus dependencias desde el 28-09, no.</li>
     </ul>
   </section>
 
