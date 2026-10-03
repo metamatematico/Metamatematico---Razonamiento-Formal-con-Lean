@@ -120,8 +120,12 @@ def main(_):
     # ── quien cuelga de quien, por las aristas de jerarquia ────────────────
     hijos = collections.defaultdict(list)
     padre = {}
+    # El dibujo es NAVEGACIÓN: cuelga del orden de estudio, dependencias de
+    # Lean y flechas de estudio (02-10-2026). Solo con DEPENDENCY, las 88 que
+    # Lean no ve dejarían nodos colgando de otro sitio.
+    PRERREQ = (MT.DEPENDENCY, MT.STUDY)
     for m in g.morphisms:
-        if m.morphism_type != MT.DEPENDENCY:
+        if m.morphism_type not in PRERREQ:
             continue
         rel = (m.metadata or {}).get("relation", "")
         if rel in ("general-se-inyecta-en-especial", "pilar-sostiene-area"):
@@ -182,7 +186,7 @@ def main(_):
 
     dib = [s for s in cuerpo if s in pos]
     dep = [(m.source_id, m.target_id) for m in g.morphisms
-           if m.morphism_type == MT.DEPENDENCY
+           if m.morphism_type in PRERREQ
            and m.source_id in pos and m.target_id in pos]
 
     COL = {"SET": "g", "CAT": "c", "LOG": "l", "TYPE": "t"}
@@ -269,7 +273,7 @@ def main(_):
     p.append('<text class="tt"%s x="966" y="%d">%d nodos · %d morfismos'
              '</text>' % (pinta("tt"), y0 + 54, len(S), len(g.morphisms)))
     p.append('<text class="sm"%s x="966" y="%d">se dibujan %d '
-             'dependencias</text>' % (pinta("sm"), y0 + 72, len(dep)))
+             'prerrequisitos</text>' % (pinta("sm"), y0 + 72, len(dep)))
     p.append("</svg>")
 
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)

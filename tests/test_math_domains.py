@@ -208,7 +208,9 @@ class TestLoadMathDomains:
         # con-construccion son dos morfismos distintos para la congruencia.
         #
         # Consecuencia: es el unico skill que carga sobre el grafo vacio.
-        sin_deps = [s for s in ALL_DOMAIN_SKILLS if not s.dependencies]
+        # Cuentan las dos clases de prerrequisito, el de Lean y el de estudio
+        # (02-10-2026): una skill sin ninguno es la que carga sobre el vacío.
+        sin_deps = [s for s in ALL_DOMAIN_SKILLS if not (s.dependencies or s.estudio)]
         assert [s.id for s in sin_deps] == ["derived-category"]
         assert result["added"] == len(sin_deps)
         assert result["skipped"] == len(ALL_DOMAIN_SKILLS) - len(sin_deps)
@@ -272,11 +274,16 @@ class TestDependencyChains:
         assert "point-set-topology" in dep_ids
 
     def test_cross_pillar_dependency(self):
-        """homological-algebra (CAT) depends on module-theory (SET)."""
+        """homological-algebra (CAT) se estudia después de module-theory (SET).
+
+        Desde el 02-10-2026 es una flecha de ESTUDIO: Lean no ve que la
+        definición de una use la de la otra, así que no es dependencia de
+        Lean, y la navegación la conserva.
+        """
         g = _build_graph_with_foundations()
         load_math_domains(g)
-        dep_ids = set(g.dependencies("homological-algebra"))
-        assert "module-theory" in dep_ids
+        assert "module-theory" in g.prerrequisitos_de_estudio("homological-algebra")
+        assert "module-theory" not in g.dependencies("homological-algebra")
 
     def test_level_2_depends_on_level_1(self):
         """Every level-2 skill has at least one level-1 or level-0 dependency."""
@@ -287,7 +294,8 @@ class TestDependencyChains:
                 skill = g.get_skill(sdef.id)
                 if skill is None:
                     continue
-                dep_ids = g.dependencies(sdef.id)
+                # el orden de estudio: la cadena que recorre quien aprende
+                dep_ids = g.prerrequisitos_de_estudio(sdef.id)
                 dep_levels = {g.get_skill(d).level for d in dep_ids if g.get_skill(d)}
                 assert any(l < 2 for l in dep_levels), (
                     f"{sdef.id} (level 2) has no level 0-1 dependency"

@@ -126,14 +126,15 @@ pre b{color:var(--tinta); font-weight:600}
 
 <h1>Diagnóstico del Metamatemático</h1>
 <div class="nota ambar">
-<strong>Revisado el 02-10-2026.</strong> Esta es la revisión del 18 al 21 de
+<strong>Revisado el 03-10-2026.</strong> Esta es la revisión del 18 al 21 de
 septiembre. Desde entonces, las diez capacidades que no batían a su nulo se
 quitaron del código (commit <code>49e9ab2</code>): lo que aquí figura como
 «apagado» ya no existe, y su cifra queda en <code>data/descartado.json</code>.
 El decisor tiene 13 capacidades y con Lean corren 7; el corpus Lean tiene
-420 teoremas en 26 archivos. El grafo pasó a 362 nodos con la tanda del
+431 teoremas en 29 archivos. El grafo pasó a 362 nodos con la tanda del
 29-09, y desde el 30-09 Lean decide también la verdad de sus aristas, no solo
-su forma. La ficha y las cifras de área (§02, §04) están al
+su forma; desde el 02-10 sus flechas separan dos lecturas, la de Lean y el
+orden de estudio. La ficha y las cifras de área (§02, §04) están al
 día; el resto conserva las del 18. El estado vivo está en <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>.
 </div>
 <p class="entrada">
@@ -151,16 +152,16 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
 </p>
 
 <div class="ficha">
-  <div><div class="v">1359</div><div class="e">tests en verde, 72 suites</div></div>
+  <div><div class="v">1374</div><div class="e">tests en verde, 73 suites</div></div>
   <div><div class="v">62/63</div><div class="e">operaciones con respaldo formal en Lean</div></div>
-  <div><div class="v">420</div><div class="e">teoremas Lean en 26 archivos, 0 <code>sorry</code></div></div>
-  <div><div class="v">40 866</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
+  <div><div class="v">431</div><div class="e">teoremas Lean en 29 archivos, 0 <code>sorry</code></div></div>
+  <div><div class="v">41 762</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
   <div><div class="v">217 419</div><div class="e">nombres de Mathlib indexados</div></div>
   <div><div class="v">79,2 %</div><div class="e">de los teoremas de Mathlib bajo algún concepto</div></div>
 </div>
 <p class="sub">
-362 nodos · 1 652 morfismos · 23 áreas en la base · 111 scripts ·
-85 mediciones guardadas en <code>data/</code> · 13 capacidades en el decisor
+362 nodos · 1 653 morfismos · 23 áreas en la base · 117 scripts ·
+95 mediciones guardadas en <code>data/</code> · 13 capacidades en el decisor
 </p>
 
 
@@ -367,8 +368,8 @@ exactamente la diferencia entre un comentario de código y una frase escrita.
 <tbody>
 <tr><td>docstrings</td><td>sus 30 módulos · 384 filas</td><td class="num nulo">3,9 %</td><td class="num"><strong>16,9 %</strong></td><td class="num nulo">0,5 %</td></tr>
 <tr><td>Herald</td><td>sus temas · 691 filas</td><td class="num nulo">4,0 %</td><td class="num"><strong>20,6 %</strong></td><td class="num nulo">0,2 %</td></tr>
-<tr><td>docstrings</td><td><strong>Mathlib entero</strong> · 53 613</td><td class="num nulo">4,9 %</td><td class="num">5,0 %</td><td class="num nulo">0,3 %</td></tr>
-<tr><td>Herald</td><td><strong>entero</strong> · 43 856</td><td class="num nulo">10,1 %</td><td class="num">10,3 %</td><td class="num nulo">1,2 %</td></tr>
+<tr><td>docstrings</td><td><strong>Mathlib entero</strong> · 53 613</td><td class="num nulo">5,1 %</td><td class="num">5,2 %</td><td class="num nulo">0,3 %</td></tr>
+<tr><td>Herald</td><td><strong>entero</strong> · 43 856</td><td class="num nulo">10,8 %</td><td class="num">11,0 %</td><td class="num nulo">1,2 %</td></tr>
 </tbody>
 </table>
 </div>
@@ -384,7 +385,7 @@ instrumento.</strong>
 <p>
 Lo que la comparación dice es dónde está el margen: <strong>no en afinar lo que
 hay, sino en cubrir lo que falta</strong>. Fuera de los módulos con nodo el
-grafo ya da 10,1&nbsp;% en Herald; cada rama que se cure sube su barrio de
+grafo ya da 10,8&nbsp;% en Herald; cada rama que se cure sube su barrio de
 ~4&nbsp;% a ~17-20&nbsp;% sin tocar el resto. Es aditivo, y por eso se puede ir
 rama por rama midiendo cada una.
 </p>
@@ -415,7 +416,7 @@ fino en casi todas partes</strong>, no sólo en los rincones exóticos.
 <div class="nota ambar">
 <strong>El criterio de aceptación deja de ser ciego.</strong> Una tanda se mide
 ahora <em>en su barrio</em> —¿sube de ~4&nbsp;% a ~17&nbsp;%?— <strong>y</strong>
-en el global —¿no baja los 10,1&nbsp;% de Herald?—. Dos condiciones, las dos
+en el global —¿no baja los 10,8&nbsp;% de Herald?—. Dos condiciones, las dos
 comprobables sin gastar API. La vez anterior sólo se podía comprobar la
 segunda, y por eso hubo que construir la puerta de las plazas para que la
 tanda entrara.
@@ -423,7 +424,7 @@ tanda entrara.
 
 <div class="nota">
 <strong>Dos cautelas que no conviene perder.</strong> El factor sobre el nulo
-—19× y 8,8×— <strong>no es comparable</strong> con el 16,5× de ProofNet: aquí
+—19,8× y 9,4×— <strong>no es comparable</strong> con el 16,5× de ProofNet: aquí
 el oro es la firma entera de la declaración, con sus clases de tipos, así que
 «los nombres más frecuentes» acierta menos por construcción. Lo comparable es
 la columna sin/con tanda. Y los dos bancos miden <strong>puntería, no
@@ -538,8 +539,8 @@ después quedaba apagada <em>justo</em> cuando el decisor fallaba.
 Que π : Skills → Áreas sea funtor está verificado, y no basta: un funtor
 constante también cumple las dos leyes. La condición que dice que la base
 <em>sirve</em> es la de fibración, demostrada en Lean sin <code>sorry</code>.
-Sobre el grafo real no se cumple: <strong>10 de 6753 pares se levantan, un 0,1 %
-contra el 4,3 % de barajar las áreas al azar</strong>.
+Sobre el grafo real no se cumple: <strong>24 de 6937 pares se levantan, un 0,3 %
+contra el 3,9 % de barajar las áreas al azar</strong>.
 </p>
 
 <p>

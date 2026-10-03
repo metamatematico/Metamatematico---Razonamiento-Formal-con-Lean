@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1359_passing-brightgreen.svg)](#7-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1374_passing-brightgreen.svg)](#7-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-362_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -186,7 +186,8 @@ de su área, y a volumen igualado pierde. Está medido en §7 del reporte.
 | nodos curados | 217 | con veredicto categórico: «un objeto es un grupo, las flechas son homomorfismos» |
 | nodos de área | 22 | la **puerta de entrada**: `Algebra`, `Topology`, `OrderTheory`… Cada una abre 9,5 miembros directos de mediana |
 | nodos generados | 123 | leídos de la taxonomía de Mathlib. Dicen *dónde vive* algo, no qué es. Marcados `interpretado=False` |
-| dependencias | 712 | prerrequisitos, y **acíclicas**: eran 1156 con 4 ciclos, el mayor de 80 nodos |
+| dependencias | 624 | la lectura de Lean —para escribir b hace falta a—, y **acíclicas**: eran 1156 con 4 ciclos, el mayor de 80 nodos |
+| flechas de estudio | 89 | el orden de estudio: lo que Lean no ve y hace navegable el grafo. Acíclico también, porque la flecha de estudio manda sobre la dependencia contraria |
 | traducciones | 571 | entre pilares — Curry-Howard, conjuntos↔categorías |
 | analogías | 7 | correspondencias débiles, marcadas como tales |
 | identidades | 362 | una por objeto, como exige la definición de categoría |
@@ -244,7 +245,8 @@ sin embargo el álgebra lineal es más general que la noción de base.
 
 ### Los ciclos son de la agregación, no de la matemática
 
-**El grafo del sistema no tiene ciclos de dependencia**: `DEPENDENCY` es un DAG.
+**El grafo del sistema no tiene ciclos de dependencia**: `DEPENDENCY` es un DAG,
+y el orden de estudio también.
 Los «134 ciclos» que se llegaron a citar como suyos son de otro objeto. El DAG
 oficial de Mathlib es **acíclico** —Lean prohíbe imports circulares— pero al
 colapsar 7 747 módulos en 1 358 conceptos de dos niveles, aparecen 134.
@@ -357,26 +359,37 @@ nombre y nunca se mezclan: `afirma` (62), `afirma_grano` (4),
 
 **La puerta se escribió antes de medir**: una relación que casi cualquier par
 cumple no certifica nada. Sobre 600 pares que el grafo no une, la relación sale
-verdadera en el 2,2 %; en las 179 dependencias curadas que Lean puede juzgar, en el
-34,6 % — factor 15,7. Pasa, y el resultado es este:
+verdadera en el 2,2 %; en las 180 dependencias curadas que Lean puede juzgar, en el
+34,4 % — factor 15,6. Pasa, y el resultado es este:
 
 ```
-dependencias a mano        284 pares
-  verdaderas                62     certificadas: afirma
-  al revés                   2     field-extensions→finite-fields, zfc-classes→zfc-sets
-  sin relación             115     Lean no ve que b necesite a a
-    de grano                 4     certificadas aparte: afirma_grano
-    de teorema              24     certificadas aparte: afirma_teorema, con su testigo
-    narrativa conjuntista   15     salen de zfc-axioms o de sets: se muestran
-    navegación              72     ni definición, ni grano, ni teorema
-  misma denotación           1     algebraic-geometry y schemes: un solo objeto
-  sin denotación           104     ramas, fundamentos del pilar TYPE y tácticas
-pertenencias área→concepto 153     todas verdaderas · nulo 0,7 %
-área → módulo              123     todas contenidas · nulo 0,0 %
+flechas a mano                        285 pares
+  dependencias: la lectura de Lean    197
+    verdaderas                         62     certificadas: afirma
+    de grano                            4     certificadas: afirma_grano
+    de teorema                         24     certificadas: afirma_teorema, con su testigo
+    al revés                            2     field-extensions→finite-fields, zfc-classes→zfc-sets
+    misma denotación                    1     algebraic-geometry y schemes: un solo objeto
+    sin denotación                    104     ramas, fundamentos del pilar TYPE y tácticas
+  orden de estudio: Lean no lo juzga   88
+    navegación                         72     ni definición, ni grano, ni teorema
+    narrativa conjuntista              15     salen de zfc-axioms o de sets: se muestran
+    enseñanza contra Lean               1     homological-algebra ⇒ homological-algebra-cat
+pertenencias área→concepto            153     todas verdaderas · nulo 0,7 %
+área → módulo                         123     todas contenidas · nulo 0,0 %
 ```
 
 Lo que dice, más allá del recuento:
 
+- **Dos lecturas, dos tipos de flecha.** Hasta el 02-10-2026 una sola clase de
+  flecha cargaba dos lecturas: «para escribir b en Lean hace falta a» y «a se
+  estudia antes que b». Las 88 que Lean no ve pasaron a `STUDY`, el orden de
+  estudio, y `DEPENDENCY` quedó con la lectura de Lean. No sobran: son las que
+  hacen navegable el grafo. Volvió además una de enseñanza que se había
+  perdido, `homological-algebra ⇒ homological-algebra-cat`: Lean construye al
+  revés, y en el orden de estudio manda ella. Dos guardas vigilan la
+  separación: ninguna dependencia de Lean es navegación (ninguna) y ninguna
+  flecha de estudio la confirma Lean (ninguna).
 - **La narrativa conjuntista se muestra, y Lean la respalda por dentro.**
   `sets → monoids` o `zfc-axioms → area-algebra` no son dependencias que Lean
   vea: Mathlib construye sobre tipos, y los axiomas de ZFC no son su suelo
@@ -398,10 +411,12 @@ Lo que dice, más allá del recuento:
   declarada coincide con la de los módulos donde se declaran sus anclas; en 61
   no, casi siempre porque la categoría curada es más gruesa (`algebra` frente a
   `RingTheory`, `GroupTheory`, `LinearAlgebra`…).
-- **Forma y verdad juntas**: de los 32 colímites que el grafo registra, sólo
+- **Forma y verdad juntas, en cada orden**: de los 29 colímites que el grafo registra, sólo
   2 lo siguen siendo si el orden contiene únicamente aristas verdaderas; 3
-  con el grano certificado y 7 con grano y teorema, y el kernel de Lean
-  confirma los 7 (abajo, «La forma, sobre la verdad»).
+  con el grano certificado y 5 con grano y teorema. Son los del orden de
+  estudio. El orden de Lean tiene los suyos, calculados en él: 11, de los que
+  6 valen también en el de estudio y 8 se sostienen solo con aristas
+  certificadas. El kernel los confirma todos (abajo, «La forma, sobre la verdad»).
 - **La lista de hechos ya es una fibra** con la regla «el enunciado del lema
   menciona la constante»: de 312 346 teoremas, cada concepto recibe los que
   mencionan su ancla.
@@ -453,57 +468,49 @@ antes de medir:
 
 ```
 relación ampliada «verdadera o X»     dependencias      nulo   factor
-grano, un escalón                        36,9 %      3,7 %      9,8   pasa   
-grano, toda la jerarquía                 39,1 %      5,3 %      7,4   no pasa   
-teorema, en el tipo                      76,0 %     20,4 %      3,7   no pasa   
-teorema, fuera de las instancias         67,0 %     16,0 %      4,2   no pasa   
-teorema, como conclusión                 49,7 %      6,3 %      7,9   no pasa   
-teorema, como conclusión, de b           48,0 %      3,7 %     13,0   pasa   nulo nuevo
-teorema, como conclusión, del directorio   43,6 %      3,0 %     14,4   pasa   nulo nuevo
+grano, un escalón                        36,7 %      3,7 %      9,8   pasa   
+grano, toda la jerarquía                 38,9 %      5,3 %      7,4   no pasa   
+teorema, en el tipo                      76,1 %     20,4 %      3,7   no pasa   
+teorema, fuera de las instancias         67,2 %     16,0 %      4,2   no pasa   
+teorema, como conclusión                 49,4 %      6,3 %      7,9   no pasa   
+teorema, como conclusión, de b           47,8 %      3,7 %     12,9   pasa   nulo nuevo
+teorema, como conclusión, del directorio   43,3 %      3,0 %     14,3   pasa   nulo nuevo
 ```
 
 **El grano de un escalón pasa, y se certifica**: `afirma_grano` decide en cada
 compilación 4 dependencias más. **La relación de teorema pasa en la forma
 T4** —un teorema de b que concluye la propiedad de uno y menciona al otro—, y
 como esa forma se pensó después de ver el nulo de T3, se midió contra un nulo
-NUEVO de 600 pares: 48,0 % frente a 3,7 %. Se certifica con `afirma_teorema`,
+NUEVO de 600 pares: 47,8 % frente a 3,7 %. Se certifica con `afirma_teorema`,
 que nombra su teorema testigo; Lean vuelve a comprobar en cada compilación que
 ese enunciado une a los dos. Las formas más laxas no pasan: Mathlib tiene
 enunciados que relacionan demasiados pares. Las 115 «sin relación» quedan en
 4 de grano, 24 de teorema, 15 de narrativa y 72 de navegación.
 
-#### Las 32 aristas que tumban los colímites
+#### Las 24 aristas que tumban los colímites
 
-De los 32 colímites, 2 siguen siéndolo sobre aristas verdaderas, 1 cae
+De los 29 colímites, 2 siguen siéndolo sobre aristas verdaderas, 1 cae
 sólo por falta de denotación (`homotopy-type-theory`: `cic` no denota nada) y
-**29 caen por 32 aristas** que Lean juzgó y no confirmó con la verdad estricta.
-El orden de los colímites es el de `ORDER_MORPHISMS`, sólo dependencias. De esas
-32, 1 son de grano y 7 de teorema —certificadas desde el 02-10, y con
-ellas sobreviven 7 colímites— y 24 son de navegación:
+**26 caen por 24 aristas** que Lean juzgó y no confirmó con la verdad estricta.
+Estos colímites son los del orden de estudio —dependencias, especializaciones
+y flechas de estudio—, que es el del sistema. De esas 24, 1 son de
+grano y 6 de teorema —certificadas desde el 02-10, y con ellas sobreviven
+5 colímites— y 17 son de navegación:
 
 | arista | clase | certificada | colímites que tumba | testigo |
 |---|---|---|---|---|
 | `ring-theory → ordered-rings` | grano | sí | 1 | `IsStrictOrderedRing` necesita `Semiring`, antepasada de `Ring` |
-| `exact-sequences → homological-algebra` | teorema | sí | 6 | `HomologicalComplex.cycles_left_exact` |
 | `point-set-topology → ergodic-theory` | teorema | sí | 3 | `MonoidHom.ergodic_of_dense_iUnion_preimage_one` |
 | `exact-sequences → derived-category` | teorema | sí | 2 | `DerivedCategory.HomologySequence.exact₃` |
-| `module-theory → exact-sequences` | teorema | sí | 2 | `ModuleCat.shortComplex_exact` |
+| `exact-sequences → homological-algebra` | teorema | sí | 2 | `HomologicalComplex.cycles_left_exact` |
 | `field-extensions → number-fields` | teorema | sí | 1 | `NumberField.of_intermediateField` |
 | `linear-algebra → convexity` | teorema | sí | 1 | `LinearMap.convexOn` |
 | `solvable-groups → galois-theory` | teorema | sí | 1 | `solvableByRad.isSolvable` |
-| `algebraic-geometry → homological-algebra-cat` | navegación | no | 9 | ningún teorema menciona a los dos |
 | `algebraic-number-theory → arithmetic-geometry` | navegación | no | 9 | ningún teorema menciona a los dos |
-| `algebraic-geometry → arithmetic-geometry` | navegación | no | 6 | 62 teoremas los mencionan; ninguno concluye uno desde el otro |
+| `algebraic-geometry → arithmetic-geometry` | navegación | no | 7 | 62 teoremas los mencionan; ninguno concluye uno desde el otro |
 | `field-theory → arithmetic-geometry` | navegación | no | 6 | 6 teoremas los mencionan; ninguno concluye uno desde el otro |
-| `homological-algebra → sheafed-space-complexes` | navegación | no | 6 | ningún teorema menciona a los dos |
 | `algebraic-topology → derived-category` | navegación | no | 3 | ningún teorema menciona a los dos |
-| `functors → algebraic-geometry` | navegación | no | 3 | 200 teoremas los mencionan; ninguno concluye uno desde el otro |
 | `homological-algebra → derived-category` | navegación | no | 3 | 17 teoremas los mencionan; ninguno concluye uno desde el otro |
-| `functors → homological-algebra` | navegación | no | 2 | 422 teoremas los mencionan; ninguno concluye uno desde el otro |
-| `functors → homological-algebra-cat` | navegación | no | 2 | 6 teoremas los mencionan; ninguno concluye uno desde el otro |
-| `limits → homological-algebra-cat` | navegación | no | 2 | 4 teoremas los mencionan, uno solo como instancia |
-| `module-theory → commutative-algebra` | navegación | no | 2 | 65 teoremas los mencionan; ninguno concluye uno desde el otro |
-| `module-theory → homological-algebra` | navegación | no | 2 | 19 teoremas los mencionan; ninguno concluye uno desde el otro |
 | `probability-theory → ergodic-theory` | navegación | no | 2 | ningún teorema menciona a los dos |
 | `abelian-groups → graded-objects` | navegación | no | 1 | ningún teorema menciona a los dos |
 | `algebraic-number-theory → number-fields` | navegación | no | 1 | 327 teoremas los mencionan, uno solo como instancia |
@@ -511,6 +518,7 @@ ellas sobreviven 7 colímites— y 24 son de navegación:
 | `derived-category → graded-objects` | navegación | no | 1 | ningún teorema menciona a los dos |
 | `differential-geometry → complex-geometry` | navegación | no | 1 | 44 teoremas los mencionan, uno solo como instancia |
 | `functional-analysis → operator-theory` | navegación | no | 1 | 1 teorema los menciona, uno solo como instancia |
+| `functors → algebraic-geometry` | navegación | no | 1 | 200 teoremas los mencionan; ninguno concluye uno desde el otro |
 | `functors → operator-theory` | navegación | no | 1 | 1 teorema los menciona; no concluye uno desde el otro |
 | `ideals-quotient-rings → affine-varieties` | navegación | no | 1 | ningún teorema menciona a los dos |
 | `ordered-rings → convexity` | navegación | no | 1 | 140 teoremas los mencionan, uno solo como instancia |
@@ -518,9 +526,10 @@ ellas sobreviven 7 colímites— y 24 son de navegación:
 
 Una arista «tumba» un colímite si está en un camino de una de sus patas, y
 esa pata, quitadas las aristas que Lean juzgó y no confirmó, ya no llega al
-ápice. Lo que queda por decidir son las de navegación: si el grafo las
-conserva sabiendo que Lean no las respalda, o si cambian de tipo y los
-colímites que sostienen dejan de serlo.
+ápice. Las de navegación se decidieron el 02-10: son flechas de estudio, el
+grafo las conserva porque lo hacen navegable, y los colímites que sostienen
+son hechos del orden de estudio, no de Lean. Los del orden de Lean se
+calculan aparte (abajo).
 
 ### La narrativa conjuntista, mostrada en Lean
 
@@ -597,23 +606,95 @@ en el camino servido.
 ### La forma, sobre la verdad
 
 Los teoremas de `CategoryFoundations/` demuestran la forma —ser colímite es
-ser join en un preorden delgado— para cualquier grafo. Lo que el grafo afirma
-de SUS colímites se decidía sobre el orden entero, con aristas que Lean no
-respalda. `scripts/forma_sobre_verdad.py` restringe el orden a lo que Lean
-certifica, en tres niveles, y a cada colímite que sobrevive se lo pide al
-kernel con `decide`:
+ser join en un preorden delgado— para cualquier grafo. Desde el 02-10-2026 hay
+dos órdenes sobre los mismos objetos (`nucleo/graph/ordenes.py`), y cada
+colímite dice en cuál vale. `scripts/forma_sobre_verdad.py` los calcula en cada
+uno y a cada colímite que afirma se lo pide al kernel con `decide`:
+
+| orden | aristas del orden | colímites | el kernel confirma |
+|---|---|---|---|
+| de estudio, el del sistema | 705 | 29 | 29 |
+| de Lean | 618 | 11 | 11 |
+| de Lean, solo lo certificado | 243 | 8 | 8 |
+
+Y los del orden de estudio, restringido a lo que Lean certifica, en tres niveles:
 
 | nivel de verdad | aristas del orden | colímites que siguen | el kernel confirma |
 |---|---|---|---|
-| estricta | 215 | 2 | 2 |
-| con grano | 219 | 3 | 3 |
-| con grano y teorema | 243 | 7 | 7 |
+| estricta | 214 | 2 | 2 |
+| con grano | 218 | 3 | 3 |
+| con grano y teorema | 242 | 5 | 5 |
 
 Al hacerlo apareció un fallo del verificador: el enunciado que se le daba a
 Lean miraba aristas DIRECTAS y Python decide sobre CAMINOS. Así refutaba un
 colímite correcto cuya pata es un camino, y —peor— confirmaba uno incorrecto
 cuya cota rival solo se alcanza por un camino. Desde el 02-10 viaja el orden
 delgado entero, y dos tests fijan los dos sentidos.
+
+### La emergencia de Ehresmann, por complexificación
+
+Lo que el grafo llamaba emergencia aparecía y desaparecía con cada flecha
+corregida: un objeto de orden 3 cayó el 28-09 y uno de orden 2 el 02-10. Era
+el modelo, no la matemática. En Ehresmann, un objeto emerge cuando su orden de
+complejidad sube porque un enlace COMPLEJO —compuesto de enlaces simples a
+través de un objeto multifacético, que no es simple— impide aplanar su
+descomposición. Tres resultados en Lean dicen dónde puede estar eso y dónde no:
+
+- en una categoría delgada nada sube de orden 1: el colímite es el supremo y el
+  supremo es asociativo (`Complexificacion.lean`, `lub_de_lubs`);
+- la complexificación LIBRE, con pregavillas, tampoco: todo enlace que entra en
+  el objeto nuevo pasa por una componente, dos descomposiciones del mismo
+  objeto están conectadas y, por densidad, todo es colímite de la base
+  (`ComplexificacionLibre.lean`);
+- un cluster de Ehresmann es un morfismo entre los objetos libres de dos
+  patrones, y con ligaduras DECLARADAS todo es un `MESData`: la multiplicidad
+  no se construye, se declara, y un enlace complejo la exige
+  (`MultiplicidadDeclarada.lean`).
+
+`nucleo/graph/multiplicidad_declarada.py` lo calcula sobre TODO el grafo, sin
+delgadez: un morfismo es la firma de un camino —solo las 13 aristas de
+construcción, como H_* y H^* o los tres funtores de grupos a anillos,
+distinguen caminos—, los enlaces distinguidos de una descomposición son los de
+su lectura y las áreas no son partes. Con tres declaraciones de qué es una
+descomposición:
+
+```bash
+python -m scripts.construcciones_en_lean   # las construcciones de Mathlib (~1 min de Lean)
+python -m scripts.emergencia_de_ehresmann  # las tres declaraciones y su nulo
+```
+
+| descomposiciones | cuántas | multifacéticos | enlaces complejos | emergentes | bloqueados sin explicar |
+|---|---|---|---|---|---|
+| los colímites de cada orden | 40 | `arithmetic-geometry`, `ergodic-theory` | 0 | 0 | 0 |
+| predecesores en cada lectura | 62 | `ergodic-theory`, `homological-algebra` | 9 | 0 | 7 |
+| decididas por Lean | 24 | `linear-algebra` | 0 | 0 | 6 |
+
+- **Lo que declaraba la maquinaria delgada** —los colímites de cada orden— da
+  objetos multifacéticos pero ningún enlace complejo.
+- **Lo que declaramos nosotros** —cada concepto, colímite de sus predecesores
+  en cada lectura— da 9 enlaces complejos, ninguno dentro de un patrón: no
+  emerge nada. Y no bate a su nulo, escrito antes de mirar: con la lectura de
+  cada flecha barajada, la mediana es 0 y el percentil 95 19.
+- **Lo que decide Lean** —los predecesores certificados y las construcciones
+  que Mathlib demuestra equivalentes, leídas con `#volcar_construcciones` en
+  `Verdad/Construcciones.lean`— da un objeto multifacético, `linear-algebra`: `linear-algebra`: `CharacterModule.homEquiv`, `dualTensorHomEquiv`, `dualTensorHomEquivOfBasis`. Son
+  dos construcciones de las aplicaciones lineales que el kernel aceptó, y no
+  hay cluster entre ellas. Ningún enlace complejo pasa por él todavía.
+
+«Bloqueado sin explicar» es un orden alto que bloquea un enlace que no es
+simple ni complejo: estructura que falta declarar, no emergencia. Se publica
+aparte para que nunca se confunda con ella.
+
+Lean no decide aquí la estructura entera, y es a propósito. Mathlib es el
+territorio formal y el grafo es el mapa para quien aprende: los conceptos, el
+orden de estudio y la narrativa son nuestros, y Lean arbitra si lo que el mapa
+afirma de la matemática es verdad. Son dos categorías —la que decide Lean y la
+curada— y lo que se estudia es el funtor que las une y dónde falla.
+
+Ninguna librería de teoría de categorías en Python: la categoría, los
+funtores, los colímites, la complexificación y los clusters son código del
+proyecto, y lo que afirman está demostrado en Lean. En Lean sí se usa
+Mathlib, y ahí cada paso lo verifica el kernel.
 
 ### La primera tanda desde el mapa: once conceptos, cinco hablan
 
@@ -807,7 +888,7 @@ lo mismo acierta el 79 %.
 | qué | resultado | modelo nulo | veredicto |
 |---|---|---|---|
 | Vocabulario contra ProofNet<br><sub>371 ejercicios con formalización de oro · `concepto`, k=2</sub> | 23,9 % precisión<br>16,5 % cobertura | 1,45 %<br>3,3 % | **16,5× · aporta** |
-| Dependencias **curadas** contra el DAG real<br><sub>167 aristas `skill→skill` medibles · DAG de 24 209 aristas</sub> | 76,6 % confirmadas<br><sub>128/167</sub> | 36,6 %<br><sub>nulo emparejado</sub> | **2,09× · aporta** |
+| Flechas **curadas** contra el DAG real<br><sub>168 aristas `skill→skill` medibles · DAG de 24 209 aristas · por lectura, cada una con su nulo: las de Lean 91,3 % contra 44,0 % (2,07×), las de estudio 57,9 % contra 36,0 % (1,61×)</sub> | 76,2 % confirmadas<br><sub>128/168</sub> | 36,6 %<br><sub>nulo emparejado</sub> | **2,08× · aporta** |
 | Costura de **cobertura** contra el DAG<br><sub>9 aristas `skill→módulo` medibles</sub> | 100 % confirmadas<br><sub>9/9</sub> | **100 %** | **1,00× · no dice nada** |
 | Orden de la cascada — el TacticRanker<br><sub>1 530 casos que no vio · n-gramas + 74 rasgos del estado</sub> | 1,57 posiciones | **2,44** | **aporta · 3,7× menos compilados** |
 | La cascada sobre la sesión de Lean<br><sub>30 casos · los 21 que no cierran</sub> | 40,4 s | 276 s | **aporta · mismos cierres** |
@@ -834,12 +915,12 @@ Todas sin API salvo la última.
 ```
 62/63  operaciones del Python con teorema Lean que las respalda
     0  sorry en todo el corpus (preguntado al compilador, no con grep)
-  420  teoremas en 26 archivos Lean
+  431  teoremas en 29 archivos Lean
 ```
 
 `collectAxioms` confirma que ninguna constante depende de `sorryAx`.
 
-Esos 420 teoremas son los **generales**: valen para cualquier grafo y se
+Esos 431 teoremas son los **generales**: valen para cualquier grafo y se
 prueban una vez. No dicen si *este* nodo es colímite de *este* patrón en el
 grafo de hoy, que es una afirmación sobre una instancia finita — y por finita,
 **decidible**. Para eso está la confirmación con el kernel:
@@ -1094,7 +1175,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1359 tests en 72 suites.** Los que más valen no comprueban que el código
+**1374 tests en 73 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1376,8 +1457,8 @@ nucleo/
     grafo_curado.py       el grafo curado a solas, que miden los tests
 
 scripts/                  cada medición, con su método en el docstring
-MetamathProver/           420 teoremas Lean · 26 archivos
-tests/                    1359 tests en 72 suites
+MetamathProver/           431 teoremas Lean · 29 archivos
+tests/                    1374 tests en 73 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```

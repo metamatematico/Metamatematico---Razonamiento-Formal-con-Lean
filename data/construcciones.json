@@ -1,0 +1,340 @@
+{
+ "grafo": {
+  "nodos": 362,
+  "morfismos": 1653,
+  "hash": "b4bcecf70a9722ea"
+ },
+ "fecha": "2026-10-03",
+ "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
+ "volcado": {
+  "filas": 4143,
+  "por_clase": {
+   "caracterizacion": 3768,
+   "equivalencia": 375
+  }
+ },
+ "descomposiciones": {
+  "affine-varieties": [
+   {
+    "componentes": [
+     "commutative-algebra",
+     "duality-theory"
+    ],
+    "testigos": [
+     "AlgebraicGeometry.AffineScheme.equivCommRingCat"
+    ]
+   }
+  ],
+  "arithmetic-geometry": [
+   {
+    "componentes": [
+     "duality-theory",
+     "functors"
+    ],
+    "testigos": [
+     "CategoryTheory.overEquivPresheafCostructuredArrow"
+    ]
+   }
+  ],
+  "bilinear-forms": [
+   {
+    "componentes": [
+     "linear-algebra",
+     "tensor-products"
+    ],
+    "testigos": [
+     "LinearMap.BilinForm.tensorDistribEquiv"
+    ]
+   }
+  ],
+  "derivations": [
+   {
+    "componentes": [
+     "commutative-algebra",
+     "ideals-quotient-rings",
+     "ring-theory",
+     "tensor-products"
+    ],
+    "testigos": [
+     "KaehlerDifferential.endEquivDerivation'"
+    ]
+   }
+  ],
+  "differential-geometry": [
+   {
+    "componentes": [
+     "point-set-topology",
+     "real-analysis"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "divisibility-gcd": [
+   {
+    "componentes": [
+     "algebraic-number-theory",
+     "group-theory",
+     "subgroups-cosets"
+    ],
+    "testigos": [
+     "NumberField.mixedEmbedding.fundamentalCone.integerSetQuotEquivAssociates"
+    ]
+   }
+  ],
+  "eigen-theory": [
+   {
+    "componentes": [
+     "commutative-algebra",
+     "ideals-quotient-rings",
+     "ring-theory",
+     "tensor-products"
+    ],
+    "testigos": [
+     "KaehlerDifferential.endEquiv"
+    ]
+   }
+  ],
+  "ergodic-theory": [
+   {
+    "componentes": [
+     "measure-theory",
+     "point-set-topology"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "finite-sums": [
+   {
+    "componentes": [
+     "finite-sets",
+     "monoids"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "functors": [
+   {
+    "componentes": [
+     "arithmetic-geometry",
+     "duality-theory"
+    ],
+    "testigos": [
+     "CategoryTheory.overEquivPresheafCostructuredArrow"
+    ]
+   }
+  ],
+  "galois-theory": [
+   {
+    "componentes": [
+     "field-extensions",
+     "solvable-groups"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "group-homomorphisms": [
+   {
+    "componentes": [
+     "group-theory",
+     "subgroups-cosets"
+    ],
+    "testigos": [
+     "MonoidHom.liftOfSurjective",
+     "MonoidHom.liftOfRightInverse"
+    ]
+   }
+  ],
+  "group-theory": [
+   {
+    "componentes": [
+     "group-homomorphisms",
+     "subgroups-cosets"
+    ],
+    "testigos": [
+     "MonoidHom.liftOfSurjective",
+     "CommGroup.subgroupOrderIsoSubgroupMonoidHom",
+     "MonoidHom.liftOfRightInverse"
+    ]
+   }
+  ],
+  "homological-algebra": [
+   {
+    "componentes": [
+     "exact-sequences",
+     "homological-algebra-cat"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "componentes": [
+     "arithmetic-geometry",
+     "functors"
+    ],
+    "testigos": [
+     "CategoryTheory.WithTerminal.coneEquiv"
+    ]
+   }
+  ],
+  "linear-algebra": [
+   {
+    "componentes": [
+     "character-modules",
+     "tensor-products"
+    ],
+    "testigos": [
+     "CharacterModule.homEquiv"
+    ]
+   },
+   {
+    "componentes": [
+     "duality-theory",
+     "tensor-products"
+    ],
+    "testigos": [
+     "dualTensorHomEquiv",
+     "dualTensorHomEquivOfBasis"
+    ]
+   }
+  ],
+  "modular-arithmetic": [
+   {
+    "componentes": [
+     "commutative-algebra",
+     "ideals-quotient-rings",
+     "ring-theory"
+    ],
+    "testigos": [
+     "Int.quotientSpanEquivZMod",
+     "Int.quotientSpanNatEquivZMod"
+    ]
+   }
+  ],
+  "ordered-rings": [
+   {
+    "componentes": [
+     "partial-orders",
+     "ring-theory"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "representation-theory": [
+   {
+    "componentes": [
+     "group-actions",
+     "group-theory",
+     "module-theory"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "sequences-series": [
+   {
+    "componentes": [
+     "finite-sums",
+     "real-analysis"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "subgroups-cosets": [
+   {
+    "componentes": [
+     "group-homomorphisms",
+     "group-theory"
+    ],
+    "testigos": [
+     "CommGroup.subgroupOrderIsoSubgroupMonoidHom"
+    ]
+   }
+  ],
+  "tensor-products": [
+   {
+    "componentes": [
+     "commutative-algebra",
+     "ideals-quotient-rings",
+     "ring-theory"
+    ],
+    "testigos": [
+     "Algebra.TensorProduct.quotIdealMapEquivTensorQuot",
+     "tensorKaehlerQuotKerSqEquiv",
+     "Ideal.qoutMapEquivTensorQout"
+    ]
+   }
+  ],
+  "topos-theory": [
+   {
+    "componentes": [
+     "duality-theory",
+     "functors"
+    ],
+    "testigos": [
+     "CategoryTheory.sheafBotEquivalence"
+    ]
+   }
+  ]
+ },
+ "multifaceticos": {
+  "linear-algebra": [
+   {
+    "desde": [
+     "character-modules",
+     "tensor-products"
+    ],
+    "testigos_desde": [
+     "CharacterModule.homEquiv"
+    ],
+    "hasta": [
+     "duality-theory",
+     "tensor-products"
+    ],
+    "testigos_hasta": [
+     "dualTensorHomEquiv",
+     "dualTensorHomEquivOfBasis"
+    ],
+    "componente_que_no_llega": [
+     "character-modules"
+    ]
+   },
+   {
+    "desde": [
+     "duality-theory",
+     "tensor-products"
+    ],
+    "testigos_desde": [
+     "dualTensorHomEquiv",
+     "dualTensorHomEquivOfBasis"
+    ],
+    "hasta": [
+     "character-modules",
+     "tensor-products"
+    ],
+    "testigos_hasta": [
+     "CharacterModule.homEquiv"
+    ],
+    "componente_que_no_llega": [
+     "duality-theory"
+    ]
+   }
+  ]
+ },
+ "aristas_certificadas": 90
+}

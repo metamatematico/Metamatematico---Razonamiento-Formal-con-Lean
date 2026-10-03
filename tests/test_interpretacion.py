@@ -418,9 +418,14 @@ class TestFormaDelGrafoReal:
         # 30 -> 32 (21+9 -> 23+9) por la tanda 2 (29-09-2026): dos coproductos
         # nuevos, `ordered-rings` = {partial-orders, ring-theory} y
         # `convexity` = {linear-algebra, ordered-rings}.
-        assert len(descomposiciones) == 32
+        # 32 -> 29 por la flecha de enseñanza restaurada (02-10-2026): en el
+        # orden de estudio `homological-algebra` va ANTES que -cat, así que
+        # pierde los cuatro pushouts que tenían a -cat de componente; y
+        # arithmetic-geometry gana {algebraic-geometry, sheafed-space-complexes},
+        # que dejan de ser comparables al anularse la dependencia contraria.
+        assert len(descomposiciones) == 29
         assert formas.count(FORMA_COPRODUCTO) == 23
-        assert formas.count(FORMA_PUSHOUT) == 9
+        assert formas.count(FORMA_PUSHOUT) == 6
 
     def test_ninguna_pierde_su_colimite_por_las_decisiones(self, descomposiciones):
         """Las cuatro que tocan un vertice decidido son de forma coproducto,
@@ -556,18 +561,20 @@ class TestElCocienteNoMueveNingunValor:
     def test_si_se_fusionara_arithmetic_geometry_si_cambiarian(self, descomposiciones):
         """Contraprueba: la regla no es decorativa.
 
-        Con `arithmetic-geometry` fusionado en `algebraic-geometry`, seis
+        Con `arithmetic-geometry` fusionado en `algebraic-geometry`, siete
         descomposiciones tendrian el apice colapsado dentro de sus propias
-        componentes. Eran tres; las otras tres son de las que gano
+        componentes. Eran tres; tres mas son de las que gano
         arithmetic-geometry al quedar debajo de sheafed-space-complexes
-        (28-09-2026), y todas llevan algebraic-geometry.
+        (28-09-2026), y la septima, {algebraic-geometry,
+        sheafed-space-complexes}, aparece el 02-10-2026 con el orden de
+        estudio. Todas llevan algebraic-geometry.
         """
         colapsan = 0
         for p, ap in descomposiciones:
             nodos = set(p.component_ids) | {ap}
             if {"algebraic-geometry", "arithmetic-geometry"} <= nodos:
                 colapsan += 1
-        assert colapsan == 6
+        assert colapsan == 7
 
 
 class TestElApiceQueFaltaba:

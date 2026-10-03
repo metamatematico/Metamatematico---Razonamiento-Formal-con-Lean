@@ -100,11 +100,31 @@ def colimites_por_orden(graph: SkillCategory) -> dict:
 
 
 def orden_aciclico(graph: SkillCategory, morphism_types: frozenset) -> bool:
-    """Si las aristas del orden, sin identidades, no forman ningún ciclo."""
-    import networkx as nx
+    """Si las aristas del orden, sin identidades, no forman ningún ciclo.
 
-    G = nx.DiGraph()
-    G.add_edges_from((m.source_id, m.target_id) for m in graph.morphisms
-                     if m.source_id != m.target_id
-                     and graph.en_orden(m, morphism_types))
-    return nx.is_directed_acyclic_graph(G)
+    Recorrido en profundidad propio, sin librerías de grafos: el núcleo no
+    delega en terceros nada de su maquinaria categórica.
+    """
+    sucesores: dict[str, list[str]] = {}
+    for m in graph.morphisms:
+        if m.source_id != m.target_id and graph.en_orden(m, morphism_types):
+            sucesores.setdefault(m.source_id, []).append(m.target_id)
+    BLANCO, GRIS, NEGRO = 0, 1, 2
+    color: dict[str, int] = {}
+    for inicio in sucesores:
+        if color.get(inicio, BLANCO) != BLANCO:
+            continue
+        pila = [(inicio, iter(sucesores.get(inicio, ())))]
+        color[inicio] = GRIS
+        while pila:
+            nodo, hijos = pila[-1]
+            siguiente = next(hijos, None)
+            if siguiente is None:
+                color[nodo] = NEGRO
+                pila.pop()
+            elif color.get(siguiente, BLANCO) == GRIS:
+                return False                       # arista de vuelta: ciclo
+            elif color.get(siguiente, BLANCO) == BLANCO:
+                color[siguiente] = GRIS
+                pila.append((siguiente, iter(sucesores.get(siguiente, ()))))
+    return True

@@ -254,10 +254,20 @@ for t in ("DEPENDENCY", "STUDY"):
         continue
     okt = sum(1 for a, b in ar_t if importa(b, a))
     invt = sum(1 for a, b in ar_t if not importa(b, a) and importa(a, b))
+    # el mismo nulo de forma que las clases: sin el, la tasa no dice nada
+    fu = {a for a, _b in ar_t}
+    de = {b for _a, b in ar_t}
+    pt = [(a, b) for a in fu for b in de if a != b]
+    nulo = sum(1 for a, b in pt if importa(b, a)) / max(1, len(pt))
+    tasa = okt / len(ar_t)
     por_tipo[t] = {"medibles": len(ar_t), "confirmadas": okt, "invertidas": invt,
-                   "tasa_pct": 100.0 * okt / len(ar_t)}
+                   "tasa_pct": 100.0 * tasa, "nulo_pct": 100.0 * nulo,
+                   "factor": (tasa / nulo) if nulo else None,
+                   "pares_del_nulo": len(pt)}
     print("  curada · %-10s %4d medibles · %4d confirmadas (%.1f %%) · %d invertidas"
-          % (t, len(ar_t), okt, 100.0 * okt / len(ar_t), invt))
+          " · nulo %.1f %% · %.2fx"
+          % (t, len(ar_t), okt, 100.0 * tasa, invt, 100.0 * nulo,
+             tasa / nulo if nulo else float("inf")))
 
 print("""
 LECTURA: solo `curada` afirma un prerrequisito y por tanto solo esa fila es

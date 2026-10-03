@@ -1,0 +1,130 @@
+{
+ "grafo": {
+  "nodos": 362,
+  "morfismos": 1653,
+  "hash": "b4bcecf70a9722ea"
+ },
+ "fecha": "2026-10-03",
+ "declaraciones": {
+  "colimites de cada orden": {
+   "descomposiciones": 40,
+   "apices": 18,
+   "multifaceticos": [
+    "arithmetic-geometry",
+    "ergodic-theory"
+   ],
+   "simples": 41,
+   "complejos": [],
+   "emergentes": {},
+   "bloqueados_sin_explicar": {}
+  },
+  "predecesores": {
+   "descomposiciones": 62,
+   "apices": 42,
+   "multifaceticos": [
+    "ergodic-theory",
+    "homological-algebra"
+   ],
+   "simples": 170,
+   "complejos": [
+    [
+     "algebraic-geometry",
+     "homological-algebra",
+     "abelian-categories"
+    ],
+    [
+     "algebraic-topology",
+     "homological-algebra",
+     "abelian-categories"
+    ],
+    [
+     "differential-geometry",
+     "homological-algebra",
+     "abelian-categories"
+    ],
+    [
+     "functional-analysis",
+     "homological-algebra",
+     "abelian-categories"
+    ],
+    [
+     "harmonic-analysis",
+     "homological-algebra",
+     "abelian-categories"
+    ],
+    [
+     "operator-theory",
+     "homological-algebra",
+     "abelian-categories"
+    ],
+    [
+     "ordered-rings",
+     "homological-algebra",
+     "abelian-categories"
+    ],
+    [
+     "pde-techniques",
+     "homological-algebra",
+     "abelian-categories"
+    ],
+    [
+     "sheafed-space-complexes",
+     "homological-algebra",
+     "abelian-categories"
+    ]
+   ],
+   "emergentes": {},
+   "bloqueados_sin_explicar": {
+    "affine-varieties": 2,
+    "arithmetic-geometry": 2,
+    "convex-optimization": 2,
+    "graded-objects": 2,
+    "homotopy-type-theory": 2,
+    "p-adic-valuations": 2,
+    "variational-methods": 2
+   },
+   "nulo": {
+    "replicas": 40,
+    "semilla": 20261004,
+    "complejos": {
+     "mediana": 0,
+     "p95": 19
+    },
+    "emergentes": {
+     "mediana": 0,
+     "p95": 0
+    },
+    "bloqueados": {
+     "mediana": 7,
+     "p95": 8
+    },
+    "aporta": false
+   }
+  },
+  "decididas por Lean": {
+   "descomposiciones": 24,
+   "apices": 23,
+   "multifaceticos": [
+    "linear-algebra"
+   ],
+   "simples": 18,
+   "complejos": [],
+   "emergentes": {},
+   "bloqueados_sin_explicar": {
+    "bilinear-forms": 2,
+    "divisibility-gcd": 3,
+    "group-theory": 2,
+    "limits": 2,
+    "representation-theory": 3,
+    "topos-theory": 2
+   },
+   "testigos_multifaceticos": {
+    "linear-algebra": [
+     "CharacterModule.homEquiv",
+     "dualTensorHomEquiv",
+     "dualTensorHomEquivOfBasis"
+    ]
+   }
+  }
+ }
+}
