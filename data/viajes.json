@@ -1,7 +1,7 @@
 {
   "grafo": {
     "nodos": 362,
-    "morfismos": 1652,
+    "morfismos": 1653,
     "hash": "b4bcecf70a9722ea"
   },
   "pares": 1651,
@@ -12,7 +12,7 @@
     0.0625,
     0.0656,
     0.0679,
-    0.0751,
+    0.0748,
     0.0764
   ],
   "ventaja_sobre_el_nulo": 1.45,
@@ -21,37 +21,37 @@
       "con_viaje": 8,
       "pares": 33
     },
-    "OrderTheory": {
-      "con_viaje": 31,
-      "pares": 76
+    "MeasureTheory": {
+      "con_viaje": 9,
+      "pares": 78
     },
     "Topology": {
       "con_viaje": 3,
       "pares": 200
     },
-    "MeasureTheory": {
-      "con_viaje": 9,
-      "pares": 78
-    },
-    "Algebra": {
-      "con_viaje": 12,
-      "pares": 168
-    },
-    "Geometry": {
-      "con_viaje": 1,
-      "pares": 74
+    "OrderTheory": {
+      "con_viaje": 31,
+      "pares": 76
     },
     "AlgebraicTopology": {
       "con_viaje": 7,
       "pares": 47
     },
+    "Geometry": {
+      "con_viaje": 1,
+      "pares": 74
+    },
+    "Algebra": {
+      "con_viaje": 12,
+      "pares": 168
+    },
     "ModelTheory": {
       "con_viaje": 1,
       "pares": 13
     },
-    "Analysis": {
-      "con_viaje": 14,
-      "pares": 124
+    "Combinatorics": {
+      "con_viaje": 0,
+      "pares": 105
     },
     "LinearAlgebra": {
       "con_viaje": 7,
@@ -61,29 +61,29 @@
       "con_viaje": 10,
       "pares": 108
     },
-    "SetTheory": {
-      "con_viaje": 41,
-      "pares": 81
-    },
-    "Combinatorics": {
-      "con_viaje": 0,
-      "pares": 105
-    },
-    "GroupTheory": {
-      "con_viaje": 5,
+    "RepresentationTheory": {
+      "con_viaje": 2,
       "pares": 58
-    },
-    "CategoryTheory": {
-      "con_viaje": 1,
-      "pares": 152
     },
     "FieldTheory": {
       "con_viaje": 4,
       "pares": 58
     },
-    "RepresentationTheory": {
-      "con_viaje": 2,
+    "GroupTheory": {
+      "con_viaje": 5,
       "pares": 58
+    },
+    "SetTheory": {
+      "con_viaje": 41,
+      "pares": 81
+    },
+    "Analysis": {
+      "con_viaje": 14,
+      "pares": 124
+    },
+    "CategoryTheory": {
+      "con_viaje": 1,
+      "pares": 152
     },
     "AlgebraicGeometry": {
       "con_viaje": 6,

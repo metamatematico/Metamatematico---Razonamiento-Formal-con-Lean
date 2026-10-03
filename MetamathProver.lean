@@ -48,6 +48,15 @@ import MetamathProver.CategoryFoundations.Evolution
 -- La complexificacion de Ehresmann en el caso delgado: todo patron adquiere
 -- colimite, los que ya lo tenian lo conservan, y los homologos lo comparten.
 import MetamathProver.CategoryFoundations.Complexificacion
+-- La complexificacion LIBRE, sin delgadez (pregavillas): liga todo patron, pero
+-- todo enlace entrante pasa por una componente, dos descomposiciones del mismo
+-- objeto estan conectadas y, por densidad, nada sube de orden 1. Tambien es
+-- reduccionista: la emergencia tiene que venir de descomposiciones declaradas.
+import MetamathProver.CategoryFoundations.ComplexificacionLibre
+-- Un cluster de Ehresmann es un morfismo entre objetos libres: los clusters
+-- componen y, con ligaduras DECLARADAS, todo es un MESData. La multiplicidad
+-- no se construye: se declara, y la complejidad la exige.
+import MetamathProver.CategoryFoundations.MultiplicidadDeclarada
 -- Cuantos morfismos hay de group-theory a ring-theory: al menos tres, y dos de
 -- ellos son los que nombraria cualquier algebrista. El dominio NO es delgado.
 import MetamathProver.CategoryFoundations.MorfismosGrupoAnillo
@@ -70,6 +79,10 @@ import MetamathProver.Verdad.Certificados
 -- prueba minima. `#print axioms` dice cuales usan el tercero excluido
 -- (scripts/narrativa_en_lean.py -> data/narrativa.json).
 import MetamathProver.Verdad.Narrativa
+-- Dos construcciones del mismo objeto: `#volcar_construcciones` lee cada
+-- equivalencia de Mathlib (≃, ≌, ≃+*...) con los conceptos de cada lado. Es la
+-- multiplicidad que decide Lean (scripts/construcciones_en_lean.py).
+import MetamathProver.Verdad.Construcciones
 
 -- Ring isomorphism theorems (uses Mathlib)
 import MetamathProver.Ring.FirstIsomorphism

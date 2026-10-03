@@ -543,22 +543,32 @@ class TestOrdenIrreducible:
         o = orden_irreducible(g, cb)
         inflados = {k: (cn[k], o[k]) for k in cn
                     if cn[k] >= 2 and o.get(k, 0) < cn[k]}
-        assert inflados == {"arithmetic-geometry": (2, 1),
-                            "derived-category": (2, 1),
-                            "graded-objects": (3, 2)}, (
+        # Desde el 02-10-2026 queda uno. `derived-category` y `graded-objects`
+        # se inflaban por sus descomposiciones con `homological-algebra`, que
+        # en el orden de estudio ya no es colimite (la flecha de enseñanza
+        # pone el algebra homologica de modulos antes que la categorica).
+        assert inflados == {"arithmetic-geometry": (2, 1)}, (
             f"cambio la brecha altura/irreducibilidad: {inflados}; comprueba "
             "si el patron nuevo esta bien formado"
         )
         # el orden bajo se alcanza con componentes de base, no por accidente
-        for k in ("arithmetic-geometry", "derived-category"):
+        for k in ("arithmetic-geometry",):
             bajas = [pm.get_pattern(c.pattern_id).component_ids
                      for c in cb.all_colimits if c.skill_id == k and c.pattern_id]
             assert any(all(o.get(x, 0) == 0 for x in comps) for comps in bajas)
 
     def test_los_emergentes_de_verdad(self, sistema):
-        """La cifra que el sistema debe publicar cuando afirme emergencia. NO
-        es `max_cn`, que aqui vale 3 por `graded-objects`, un inflado: su
-        orden irreducible es 2.
+        """La cifra que el sistema debe publicar cuando afirme emergencia EN
+        EL MODELO DELGADO. NO es `max_cn`, que valia 3 por `graded-objects`,
+        un inflado; desde el 02-10-2026 vale 2, porque en el orden de estudio
+        `homological-algebra` ya no es colimite y nada se infla debajo.
+
+        Y ni siquiera estos tres son emergencia de Ehresmann: en una categoria
+        delgada todo colimite iterado se aplana (`lub_de_lubs`), y el orden
+        irreducible de aqui es una altura sobre las descomposiciones que el
+        sistema registra. La emergencia en su sentido —un enlace COMPLEJO que
+        impide aplanar— se decide en `multiplicidad_declarada.py`, y hoy no
+        hay ninguna.
 
         Eran cuatro, con `sheafed-space-complexes` de orden 3. Quedan dos
         desde el 28-09-2026: el orden 3 descansaba en una flecha al reves
@@ -573,7 +583,7 @@ class TestOrdenIrreducible:
         """
         from nucleo.graph.complexity import objetos_emergentes
         g, _pm, cb, cn = sistema
-        assert max(cn.values()) == 3
+        assert max(cn.values()) == 2
         assert set(objetos_emergentes(g, cb)) == {
             "affine-varieties", "graded-objects", "convexity",
         }

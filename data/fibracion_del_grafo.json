@@ -1,11 +1,11 @@
 {
   "grafo": {
     "nodos": 362,
-    "morfismos": 1652,
+    "morfismos": 1653,
     "hash": "b4bcecf70a9722ea"
   },
   "skills": 362,
-  "morfismos": 1652,
+  "morfismos": 1653,
   "areas": 23,
   "flechas_base": 73,
   "pares": 6937,
@@ -13,9 +13,9 @@
   "tasa": 0.0035,
   "es_fibracion": false,
   "por_que_falla": {
-    "sin soporte del area de abajo": 6214,
+    "sin soporte del area de abajo": 6221,
     "el mayor esta en otra fibra": 449,
-    "hay soporte pero ninguno domina": 250
+    "hay soporte pero ninguno domina": 243
   },
   "morfismos_de_orden": 712,
   "morfismos_dentro_de_area": 418,
@@ -2555,28 +2555,28 @@
     ]
   ],
   "fibras": {
-    "LinearAlgebra": 13,
-    "CategoryTheory": 24,
-    "Combinatorics": 23,
-    "Dynamics": 1,
-    "AlgebraicTopology": 2,
-    "fundacional": 18,
-    "OrderTheory": 13,
+    "RingTheory": 14,
+    "Geometry": 24,
+    "FieldTheory": 2,
     "AlgebraicGeometry": 3,
+    "Dynamics": 1,
+    "Logic": 13,
+    "CategoryTheory": 24,
+    "SetTheory": 16,
+    "LinearAlgebra": 13,
+    "AlgebraicTopology": 2,
+    "Computability": 14,
+    "Algebra": 58,
+    "Combinatorics": 23,
+    "Probability": 15,
+    "OrderTheory": 13,
+    "RepresentationTheory": 2,
+    "ModelTheory": 1,
+    "MeasureTheory": 5,
     "NumberTheory": 27,
     "Topology": 23,
     "Analysis": 47,
-    "MeasureTheory": 5,
-    "RepresentationTheory": 2,
-    "RingTheory": 14,
-    "Logic": 13,
-    "Computability": 14,
     "GroupTheory": 4,
-    "FieldTheory": 2,
-    "ModelTheory": 1,
-    "Algebra": 58,
-    "SetTheory": 16,
-    "Geometry": 24,
-    "Probability": 15
+    "fundacional": 18
   }
 }

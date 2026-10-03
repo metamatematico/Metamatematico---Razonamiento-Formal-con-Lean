@@ -94,7 +94,7 @@
   <h1>La capa de intermediación</h1>
   <p class="sub">Qué hay entre el modelo de lenguaje y Lean 4, qué está medido,
   y qué de lo que parece estar hecho no lo está. Cifras del grafo de 362 nodos
-  y 1&#8239;652 morfismos, revisadas el 2 de octubre de 2026; el lazo por pasos,
+  y 1&#8239;653 morfismos, revisadas el 3 de octubre de 2026; el lazo por pasos,
   al 21 de septiembre. Lo que aquí figuraba como apagado se quitó del código el
   21-09 (commit <code>49e9ab2</code>) y su cifra queda en
   <code>data/descartado.json</code>. <strong>Desde el 30-09 Lean decide también
@@ -115,7 +115,7 @@
   <hr class="regla">
 
   <h2>1 · El grafo es un diccionario, no un razonador</h2>
-  <p>El grafo de skills —362 nodos, 1&#8239;652 morfismos— hace <strong>una
+  <p>El grafo de skills —362 nodos, 1&#8239;653 morfismos— hace <strong>una
   cosa que funciona muy bien</strong>: elegir qué nombres reales de Mathlib se
   le pasan al modelo en el prompt de formalización. Cada nombre se comprueba con
   <code>#check</code> antes de ofrecerse.</p>
@@ -140,8 +140,8 @@
     </div>
     <div class="med-f">
       <b>Sus aristas contra el DAG de imports de Mathlib</b>
-      <span class="vered v-si">2,09×</span>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue)">76,6&nbsp;% de las dependencias curadas respetan el orden real de imports, contra 36,6&nbsp;% del azar</span>
+      <span class="vered v-si">2,08×</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">76,2&nbsp;% de las flechas curadas a mano respetan el orden real de imports, contra 36,6&nbsp;% del azar</span>
     </div>
   </div>
 
@@ -190,16 +190,16 @@
 
   <div class="med">
     <div class="med-f">
-      <b>Dependencias curadas que Lean confirma <span style="color:var(--tenue)">· 179 con las dos puntas denotadas</span></b>
-      <span class="vered v-si">15,7×</span>
+      <b>Flechas a mano que Lean confirma <span style="color:var(--tenue)">· 180 con las dos puntas denotadas</span></b>
+      <span class="vered v-si">15,6×</span>
       <div class="barras"><span>real</span><div class="tira r" style="width:100%"></div></div>
       <div class="barras"><span>nulo</span><div class="tira z" style="width:6%"></div></div>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue);margin-top:6px">62 verdaderas, 34,6&nbsp;% &nbsp;·&nbsp; en 588 pares que el grafo no une, 2,2&nbsp;%</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue);margin-top:6px">62 verdaderas, 34,4&nbsp;% &nbsp;·&nbsp; en 588 pares que el grafo no une, 2,2&nbsp;%</span>
     </div>
     <div class="med-f">
-      <b>Colímites que lo siguen siendo sobre aristas verdaderas</b>
-      <span class="vered v-no">2 · 7 de 32</span>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue)">2 sobre lo que Lean confirma por definición; 7 contando el grano y el teorema certificados, y el kernel confirma los 7. En los otros 25 alguna pata del co-cono es navegación o no denota nada</span>
+      <b>Colímites, en cada uno de los dos órdenes</b>
+      <span class="vered v-no">29 · 11</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">29 en el orden de estudio, el del sistema: 2 siguen sobre aristas verdaderas y 5 con grano y teorema. 11 en el orden de Lean, calculados en él: 8 sobre lo que Lean certifica. El kernel los confirma todos</span>
     </div>
   </div>
 
@@ -207,9 +207,11 @@
   que certifica es información, y certifica poco. Lo que no confirma, Lean
   lo separa: 4 dependencias son de grano y 24 las une un teorema —las dos
   relaciones pasan su puerta y certifican—, 15 son la narrativa conjuntista
-  del estudiante, que se muestra, y 72 son navegación. Encaja con la sección
-  siguiente: el grafo trabaja como índice, y la estructura que usan los
-  colímites es, en buena parte, navegación que Lean no respalda.</p>
+  del estudiante y 72 son navegación. Esas dos no sobran: desde el 02-10 son
+  su propio tipo de flecha, el orden de estudio, que Lean no juzga y que hace
+  navegable el grafo. Encaja con la sección siguiente: el grafo trabaja como
+  índice, y la estructura que usan sus colímites es, en buena parte, orden de
+  estudio.</p>
 
   <hr class="regla">
 
@@ -452,7 +454,7 @@ pares paralelos        16        estados que ramifican  72 (0,29 %)</pre>
 
   <h2>Dónde está el siguiente paso</h2>
   <p>La estructura que carga señal viene de Mathlib, no de la taxonomía que
-  escribimos nosotros: el DAG de imports bate al azar 2,09×, y el viaje entre áreas 1,45×.
+  escribimos nosotros: el DAG de imports bate al azar 2,08×, y el viaje entre áreas 1,45×.
   De sus 7&#8239;747 módulos y 21&#8239;446 aristas —ya construidas, ya en
   disco, garantizadas por el compilador— el sistema usa hoy 123 nodos gruesos
   que cubren el 39&nbsp;%, y sólo como regla de medir: para comprobar si sus
@@ -465,7 +467,7 @@ pares paralelos        16        estados que ramifican  72 (0,29 %)</pre>
 
   <p class="pie">Metamatemático · Núcleo Lógico Evolutivo v7.0 · Leonardo
   Jiménez Martínez · BIOMAT, Centro de Biomatemáticas.<br>
-  1&#8239;359 tests en 72 suites (02-10) · auditor de alineación 7/7 · once mediciones
+  1&#8239;374 tests en 73 suites (03-10) · auditor de alineación 7/7 · once mediciones
   sobre el grafo del día.</p>
 
 </div>

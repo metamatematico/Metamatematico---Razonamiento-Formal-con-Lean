@@ -318,7 +318,12 @@ class TestComplexificacionEnchufada:
         # 24 -> 30 por las dos flechas corregidas el 28-09-2026 (ver
         # test_interpretacion::test_casi_todas_son_coproducto). 30 -> 32 con
         # la tanda 2 (29-09-2026): ordered-rings y convexity son colimites.
-        assert len(res.colimites_preservados) == 32
+        # 32 -> 29 por la flecha de enseñanza restaurada (02-10-2026): en el
+        # orden de estudio `homological-algebra` va ANTES que -cat, así que
+        # pierde los cuatro colímites que tenían a -cat de componente; y
+        # arithmetic-geometry gana {algebraic-geometry, sheafed-space-complexes},
+        # que dejan de ser comparables al anularse la dependencia contraria.
+        assert len(res.colimites_preservados) == 29
 
     def test_cierra_dos_huecos_y_abre_dos(self, corrida):
         """Antes cerraba dos de tres y quedaba uno. Desde el 28-09-2026 cierra
@@ -358,8 +363,21 @@ class TestComplexificacionEnchufada:
 
     # ── LO QUE NO CONSIGUE, dicho con la misma claridad ──────────────────
 
-    def test_produce_un_objeto_emergente_de_orden_dos(self, corrida):
-        """El resultado honesto cambio, y hay que dejarlo escrito.
+    def test_lo_que_produce_la_complexificacion(self, corrida):
+        """El resultado honesto cambio dos veces, y hay que dejarlo escrito.
+
+        EL 02-10-2026 EL OBJETO DE ORDEN 2 CAE. Con las dos lecturas separadas,
+        `homological-algebra` ya no es colimite en el orden de estudio —la
+        flecha de enseñanza pone el algebra homologica de modulos antes que la
+        categorica—, asi que el hueco {homological-algebra, point-set-topology}
+        se cierra con un objeto de orden 1 + 0. Ese orden 2 necesitaba a la vez
+        que homological-algebra fuera colimite (cierto en el orden de Lean) y
+        una cota comun con point-set-topology (que solo dan flechas de
+        estudio): salia de mezclar las dos lecturas en un preorden. Y como
+        orden de un modelo delgado no era emergencia de Ehresmann
+        (`lub_de_lubs`; `multiplicidad_declarada.py` la decide sin delgadez).
+
+        Lo que habia antes:
 
         `eta(P)` se inserta justo encima de las componentes de P, luego su
         orden irreducible es `1 + max(orden de las componentes)`. Con todas las
@@ -387,20 +405,20 @@ class TestComplexificacionEnchufada:
             por_orden[comps] = orden.get(obj.skill_id)
         assert por_orden == {
             frozenset({"field-theory", "ring-theory"}): 1,
-            frozenset({"homological-algebra", "point-set-topology"}): 2,
+            frozenset({"homological-algebra", "point-set-topology"}): 1,
         }
 
-    def test_los_emergentes_son_tres_curados_y_uno_complexificado(self, corrida):
+    def test_los_emergentes_son_los_tres_curados(self, corrida):
         """Despues del paso: los tres del grafo curado —`affine-varieties`,
-        `graded-objects` y, desde la tanda 2, `convexity`— y el que acaba de
-        producir la complexificacion."""
+        `graded-objects` y, desde la tanda 2, `convexity`—. El que producia la
+        complexificacion cae el 02-10-2026 (ver arriba): ya no hay ninguno."""
         from nucleo.graph.complexity import objetos_emergentes
         g, _pm, cb, *_ = corrida
         em = set(objetos_emergentes(g, cb))
         producidos = {k for k in em if g.get_skill(k).metadata.get("emergente")}
         assert em - producidos == {"affine-varieties", "graded-objects",
                                    "convexity"}
-        assert len(producidos) == 1
+        assert len(producidos) == 0
 
     def test_la_palanca_esta_identificada(self, corrida):
         """Donde estaria el orden >= 2, y por que no se alcanza hoy.

@@ -375,7 +375,7 @@
     </div>
 
     <p>Este plan se escribió el 4 de septiembre sobre un grafo de 320 nodos. Hoy
-    el grafo tiene 362 objetos y 1&nbsp;652 morfismos, y cada fase tuvo su
+    el grafo tiene 362 objetos y 1&nbsp;653 morfismos, y cada fase tuvo su
     puerta. El texto que sigue a esta sección es el plan tal como se escribió;
     aquí va lo que salió.</p>
 
@@ -439,12 +439,13 @@
           <tr><th>Qué se juzga</th><th class="num">Pares</th><th>Veredicto</th></tr>
         </thead>
         <tbody>
-          <tr><td>Dependencias curadas con las dos puntas denotadas</td><td class="num">62 de 179</td><td><span class="v v-si">verdaderas · certificadas</span></td></tr>
-          <tr><td>De esas 179, al revés: <code>zfc-classes → zfc-sets</code> y <code>field-extensions → finite-fields</code>, las dos inclusiones que se habían aceptado</td><td class="num">2</td><td><span class="v v-mal">al revés</span></td></tr>
-          <tr><td>De esas 179, de grano: la dependencia existe con otra estructura de la misma jerarquía —<code>IsStrictOrderedRing</code> pide <code>Semiring</code>, no <code>Ring</code>—</td><td class="num">4</td><td><span class="v v-si">grano · certificadas</span></td></tr>
-          <tr><td>De esas 179, de teorema: un teorema del territorio de b concluye una propiedad de uno y menciona al otro, como Abel–Ruffini</td><td class="num">24</td><td><span class="v v-si">teorema · con testigo</span></td></tr>
-          <tr><td>De esas 179, narrativa conjuntista: salen de <code>zfc-axioms</code> o de <code>sets</code>, y Mathlib construye sobre tipos</td><td class="num">15</td><td><span class="v v-no">narrativa · se muestra</span></td></tr>
-          <tr><td>De esas 179, navegación: ni definición, ni grano, ni teorema</td><td class="num">72</td><td><span class="v v-no">navegación</span></td></tr>
+          <tr><td>Flechas a mano con las dos puntas denotadas</td><td class="num">62 de 180</td><td><span class="v v-si">verdaderas · certificadas</span></td></tr>
+          <tr><td>De esas 180, al revés: <code>zfc-classes → zfc-sets</code> y <code>field-extensions → finite-fields</code>, las dos inclusiones que se habían aceptado</td><td class="num">2</td><td><span class="v v-mal">al revés</span></td></tr>
+          <tr><td>De esas 180, de grano: la dependencia existe con otra estructura de la misma jerarquía —<code>IsStrictOrderedRing</code> pide <code>Semiring</code>, no <code>Ring</code>—</td><td class="num">4</td><td><span class="v v-si">grano · certificadas</span></td></tr>
+          <tr><td>De esas 180, de teorema: un teorema del territorio de b concluye una propiedad de uno y menciona al otro, como Abel–Ruffini</td><td class="num">24</td><td><span class="v v-si">teorema · con testigo</span></td></tr>
+          <tr><td>De esas 180, narrativa conjuntista: salen de <code>zfc-axioms</code> o de <code>sets</code>, y Mathlib construye sobre tipos</td><td class="num">15</td><td><span class="v v-no">estudio · narrativa</span></td></tr>
+          <tr><td>De esas 180, navegación: ni definición, ni grano, ni teorema</td><td class="num">72</td><td><span class="v v-no">estudio · navegación</span></td></tr>
+          <tr><td>De esas 180, la de enseñanza que volvió: <code>homological-algebra ⇒ homological-algebra-cat</code>, que Lean construye al revés</td><td class="num">1</td><td><span class="v v-no">estudio · manda en su orden</span></td></tr>
           <tr><td><code>algebraic-geometry → schemes</code>: los dos nodos denotan el mismo objeto, <code>Scheme</code></td><td class="num">1</td><td><span class="v v-no">misma denotación</span></td></tr>
           <tr><td>Dependencias con una punta que no denota nada: ramas que Mathlib no cubre, tácticas y estrategias, <code>cic</code> y <code>lean-kernel</code></td><td class="num">104</td><td><span class="v v-no">sin denotación</span></td></tr>
           <tr><td>Pertenencias área → concepto</td><td class="num">153</td><td><span class="v v-si">verdaderas</span></td></tr>
@@ -455,24 +456,33 @@
 
     <p>La puerta se escribió antes de medir, porque una relación que casi
     cualquier par cumple no certifica nada: en los 588 pares que el grafo no
-    une y Lean puede juzgar sale verdadera en el 2,2&nbsp;%; en las 179
-    dependencias curadas que puede juzgar, en el 34,6&nbsp;%, 15,7 veces más.
-    Las relaciones de grano y de teorema pasan la misma puerta —9,9 y 13,0
-    veces su nulo— y por eso certifican. Lo que dice sobre este plan:</p>
+    une y Lean puede juzgar sale verdadera en el 2,2&nbsp;%; en las 180
+    flechas a mano que puede juzgar, en el 34,4&nbsp;%, 15,6 veces más.
+    Las relaciones de grano y de teorema pasan la misma puerta —9,8 y 12,9
+    veces su nulo— y por eso certifican. Lo que Lean no ve —navegación y
+    narrativa— no sobra: desde el 02-10 es su propio tipo de flecha,
+    <code>STUDY</code>, el orden de estudio, y es lo que hace navegable el
+    grafo. Lo que dice sobre este plan:</p>
 
     <ul>
-      <li><strong>Los colímites eran forma sin verdad.</strong> De los 32 que
-      el grafo registra, sólo 2 siguen siéndolo si el orden contiene únicamente
-      aristas verdaderas. De los otros 30, 1 cae porque una punta no denota
-      nada y 29 por <strong>32 aristas</strong> que Lean juzgó y no confirmó.
-      Lean dice también por qué: 1 es de <em>grano</em>, 7 las une un
-      <em>teorema</em> —un enunciado de Mathlib, cuyo tipo es la proposición
-      que afirma— y 24 son de <em>navegación</em>: Lean no ve ningún vínculo.
-      Con el grano y el teorema certificados sobreviven 7, y el kernel los
-      confirma uno a uno con <code>decide</code>. Los otros 25 caen, 24 por
-      aristas de navegación: la forma está demostrada, pero el modelo sobre el
-      que se demuestra se apoya, en buena parte, en aristas que Lean no
-      ve.</li>
+      <li><strong>Los colímites, en cada orden.</strong> Hay dos órdenes sobre
+      los mismos objetos y cada colímite dice en cuál vale. El de estudio, el
+      del sistema, tiene 29: son hechos de navegación —dónde convergen las
+      rutas de estudio—, y sobre aristas verdaderas siguen siéndolo 2, o 5 con
+      el grano y el teorema certificados. El de Lean, sin flechas de estudio,
+      tiene los suyos, calculados en él: 11, de los que 8 se sostienen solo
+      con aristas certificadas. El kernel los confirma todos con
+      <code>decide</code>.</li>
+      <li><strong>La emergencia, sin preorden.</strong> Lo que aquí se llamaba
+      emergencia salía del preorden y cambiaba con cada flecha corregida. En
+      una categoría delgada nada sube de orden 1, y tampoco en la
+      complexificación libre por pregavillas (<code>ComplexificacionLibre.lean</code>);
+      la multiplicidad de Ehresmann hay que declararla
+      (<code>MultiplicidadDeclarada.lean</code>). Calculada sobre todo el grafo
+      sin delgadez, lo que decide Lean da un objeto multifacético,
+      <code>linear-algebra</code> —dos construcciones de las aplicaciones
+      lineales que Mathlib demuestra equivalentes—, y todavía ningún enlace
+      complejo ni ningún emergente.</li>
       <li><strong>La base, vista por Lean.</strong> En 94 conceptos el área que
       les da el grafo es la de los módulos donde Lean declara sus anclas; en 61
       no, casi siempre porque la categoría curada es más gruesa

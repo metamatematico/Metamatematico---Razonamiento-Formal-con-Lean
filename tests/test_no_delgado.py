@@ -641,7 +641,12 @@ class TestMigracionACocono:
         # 24 -> 30 por las dos flechas corregidas el 28-09-2026 (ver
         # test_interpretacion::test_casi_todas_son_coproducto). 30 -> 32 con
         # la tanda 2 (29-09-2026).
-        assert len(descs) == 32
+        # 32 -> 29 por la flecha de enseñanza restaurada (02-10-2026): en el
+        # orden de estudio `homological-algebra` va ANTES que -cat, así que
+        # pierde los cuatro colímites que tenían a -cat de componente; y
+        # arithmetic-geometry gana {algebraic-geometry, sheafed-space-complexes},
+        # que dejan de ser comparables al anularse la dependencia contraria.
+        assert len(descs) == 29
 
         hac = {frozenset(p.component_ids) for p, a in descs
                if a == "homological-algebra-cat"}

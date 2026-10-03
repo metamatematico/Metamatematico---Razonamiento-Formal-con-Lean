@@ -191,8 +191,10 @@ class TestLasClasesDeAristaNoSeMezclan:
         n = Nucleo.__new__(Nucleo)
         n._graph = SkillCategory()
         Nucleo._load_foundational_skills(n)
+        # Las flechas de prerrequisito son DEPENDENCY y, desde el 02-10-2026,
+        # también STUDY: la misma población separada por lectura.
         return [m for m in n._graph.morphisms
-                if m.morphism_type is MT.DEPENDENCY]
+                if m.morphism_type in (MT.DEPENDENCY, MT.STUDY)]
 
     def test_las_curadas_son_todas_entre_skills_de_verdad(self, deps):
         """Es la condicion que hace legitimo juzgarlas con el DAG de imports.
@@ -244,7 +246,10 @@ class TestLasClasesDeAristaNoSeMezclan:
         #     (29-09-2026): once conceptos con sus padres y cuatro flechas
         #     hacia conceptos que ya estaban, y diez que se enganchan a su
         #     puerta de area.
-        assert dict(c) == {"curada": 291, "jerarquia": 298, "cobertura": 123}, (
+        #   291 -> 292 `curada`, por la flecha de enseñanza que vuelve el
+        #     02-10-2026 (`homological-algebra => homological-algebra-cat`). Las
+        #     88 que Lean no ve pasaron a STUDY sin salir de la clase.
+        assert dict(c) == {"curada": 292, "jerarquia": 298, "cobertura": 123}, (
             "la composicion por clase cambio a %s. Vuelve a correr "
             "scripts/funtor_dag_mathlib.py: las cifras por clase del README "
             "y de los tres artefactos pueden haber dejado de valer." % dict(c))
@@ -318,12 +323,42 @@ class TestLasClasesDeAristaNoSeMezclan:
         # Sin esas fuentes el nulo vuelve al 30,5 %, el de antes. El DAG no
         # puede juzgar las flechas de cimientos, ni a favor ni en contra: la
         # subida del 74,3 al 76,6 NO es una mejora del grafo.
-        assert cur["medibles"] == 167 and cur["confirmadas"] == 128, (
-            "la fila curada cambio a %d/%d; el 76,6 %% del README ya no vale"
+        #
+        # 167/128 -> 168/128 el 02-10-2026: volvio la flecha de ensenanza
+        # `homological-algebra => homological-algebra-cat`, ahora de tipo
+        # STUDY, y el DAG la ve al reves (9 -> 10 invertidas). Es lo
+        # esperado: el orden de estudio no es el de construccion, y por eso
+        # la flecha es de estudio y no de dependencia.
+        assert cur["medibles"] == 168 and cur["confirmadas"] == 128, (
+            "la fila curada cambio a %d/%d; el 76,2 %% del README ya no vale"
             % (cur["confirmadas"], cur["medibles"]))
         assert 1.5 < cur["factor"] < 2.6, (
             "el factor de las curadas es %.2fx, fuera del rango medido"
             % cur["factor"])
+
+    def test_las_dos_lecturas_reparten_la_fila_curada_con_su_nulo(self):
+        """La fila curada se parte en las dos lecturas de una flecha.
+
+        El DAG de imports no es la verdad de Lean, asi que esto no juzga la
+        separacion: dice cuanto la acompana. Cada lectura lleva su propio
+        nulo de forma, porque una tasa sin nulo no dice nada: las de Lean
+        salen confirmadas el 91,3 %, pero su azar ya es del 44,0 %.
+        """
+        import io
+        import json
+        import os
+        p = "E:/Metamatematico/data/funtor_mathlib.json"
+        if not os.path.exists(p):
+            pytest.skip("falta la medicion; correr scripts/funtor_dag_mathlib.py")
+        d = json.load(io.open(p, encoding="utf-8"))
+        cur, tipos = d["por_clase"]["curada"], d["curada_por_tipo"]
+        assert set(tipos) == {"DEPENDENCY", "STUDY"}
+        assert sum(t["medibles"] for t in tipos.values()) == cur["medibles"]
+        assert sum(t["confirmadas"] for t in tipos.values()) == cur["confirmadas"]
+        for nombre, t in tipos.items():
+            assert t.get("nulo_pct") is not None, "%s sin nulo" % nombre
+            assert t["factor"] > 1, (
+                "las de %s ya no baten a su nulo (%.2fx)" % (nombre, t["factor"]))
 
 
 class TestElDotDeLakeVaAlReves:

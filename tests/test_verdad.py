@@ -130,13 +130,22 @@ def test_el_readme_dice_lo_que_lean_decidio():
     inf = _informe()
     t = io.open(os.path.join(RAIZ, "README.md"), encoding="utf-8").read()
     r = inf["resumen"]["dependencia a mano"]
-    for etiqueta, clave in (("verdaderas", "verdadera"), ("al revés", "al revés"),
-                            ("sin relación", "sin relación"),
-                            ("sin denotación", "sin denotación")):
-        m = re.search(r"^  " + etiqueta + r"\s+(\d+)", t, re.M)
+    m = re.search(r"^flechas a mano\s+(\d+) pares", t, re.M)
+    assert m and int(m.group(1)) == sum(r.values())
+    # desde el 02-10-2026, por lectura: la de Lean y el orden de estudio
+    le = inf["lecturas"]
+    for etiqueta, lectura, clave in (
+            ("verdaderas", "lean", "verdadera"), ("de grano", "lean", "grano"),
+            ("de teorema", "lean", "teorema"), ("al revés", "lean", "al revés"),
+            ("misma denotación", "lean", "misma denotación"),
+            ("sin denotación", "lean", "sin denotación"),
+            ("navegación", "estudio", "navegación"),
+            ("narrativa conjuntista", "estudio", "narrativa"),
+            ("enseñanza contra Lean", "estudio", "al revés")):
+        m = re.search(r"^    " + etiqueta + r"\s+(\d+)", t, re.M)
         assert m, "el README no da la cifra de «%s»" % etiqueta
-        assert int(m.group(1)) == r.get(clave, 0), (
-            "README: %s %s; Lean dijo %d" % (etiqueta, m.group(1), r.get(clave, 0)))
+        assert int(m.group(1)) == le[lectura].get(clave, 0), (
+            "README: %s %s; Lean dijo %d" % (etiqueta, m.group(1), le[lectura].get(clave, 0)))
     cs = inf["colimites_sobre_verdad"]
     m = re.search(r"de los (\d+) colímites que el grafo registra, sólo\s+(\d+) lo siguen", t)
     assert m and (int(m.group(1)), int(m.group(2))) == (cs["registrados"], cs["siguen"])
@@ -283,3 +292,30 @@ def test_el_kernel_confirma_lo_que_el_readme_dice_de_la_forma():
         assert n["kernel_confirma"] <= n["siguen"]
         assert "| %s | %d | %d | %d |" % (etq, n["aristas"], n["siguen"], n["kernel_confirma"]) in t, (
             "el README no da el nivel «%s» como lo midió el kernel" % etq)
+
+
+# ── la emergencia de Ehresmann, por complexificación ───────────────────────
+EMERGENCIA = os.path.join(RAIZ, "data", "emergencia.json")
+
+
+def test_el_readme_dice_lo_que_dice_la_emergencia():
+    """La tabla de la sección de emergencia es la de `data/emergencia.json`, y
+    ninguna declaración llama emergente a lo que no lo es."""
+    if not os.path.exists(EMERGENCIA):
+        pytest.skip("correr scripts/emergencia_de_ehresmann.py")
+    e = json.load(io.open(EMERGENCIA, encoding="utf-8"))["declaraciones"]
+    t = io.open(os.path.join(RAIZ, "README.md"), encoding="utf-8").read()
+    for etq, clave in (("los colímites de cada orden", "colimites de cada orden"),
+                       ("predecesores en cada lectura", "predecesores"),
+                       ("decididas por Lean", "decididas por Lean")):
+        x = e[clave]
+        m = re.search(r"^\| " + re.escape(etq) + r" \| (\d+) \| [^|]* \| (\d+) \| (\d+) \| (\d+) \|",
+                      t, re.M)
+        assert m, "el README no da la fila «%s»" % etq
+        assert tuple(int(g) for g in m.groups()) == (
+            x["descomposiciones"], len(x["complejos"]), len(x["emergentes"]),
+            len(x["bloqueados_sin_explicar"]))
+    # un emergente exige un enlace complejo: sin complejos, ninguno
+    for x in e.values():
+        if not x["complejos"]:
+            assert not x["emergentes"]

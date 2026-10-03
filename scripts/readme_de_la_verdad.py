@@ -45,7 +45,15 @@ def seccion() -> str:
     nar = cargar("narrativa.json")
     forma = cargar("forma_sobre_verdad.json")
     cad = cargar("cadena_ejemplo.json")
+    emer = cargar("emergencia.json")
     pu = v["puerta"]
+    le = v["lecturas"]
+    lean, est = le["lean"], le["estudio"]
+    reves_lean = [f for f in v["flechas"] if f.get("lectura") == "lean"
+                  and f["veredicto"] == "al revés"]
+    reves_est = [f for f in v["flechas"] if f.get("lectura") == "estudio"
+                 and f["veredicto"] == "al revés"]
+    cl_lean = v["colimites_del_orden_de_lean"]
     r = v["resumen"]["dependencia a mano"]
     nc = v["no_confirmadas"]
     pc = nc["puertas"]
@@ -149,22 +157,33 @@ verdadera en el %(tn)s; en las %(juz)d dependencias curadas que Lean puede juzga
 %(tf)s — factor %(fx)s. Pasa, y el resultado es este:
 
 ```
-dependencias a mano        284 pares
-  verdaderas               %(ver)3d     certificadas: afirma
-  al revés                 %(rev)3d     %(revs)s
-  sin relación             %(sr)3d     Lean no ve que b necesite a a
-    de grano               %(cg)3d     certificadas aparte: afirma_grano
-    de teorema             %(ct)3d     certificadas aparte: afirma_teorema, con su testigo
-    narrativa conjuntista  %(cn)3d     salen de zfc-axioms o de sets: se muestran
-    navegación             %(cv)3d     ni definición, ni grano, ni teorema
-  misma denotación         %(md)3d     %(mds)s
-  sin denotación           %(sd)3d     ramas, fundamentos del pilar TYPE y tácticas
-pertenencias área→concepto %(np)3d     todas verdaderas · nulo %(pn)s
-área → módulo              %(nk)3d     todas contenidas · nulo %(kn)s
+flechas a mano                        %(tot)3d pares
+  dependencias: la lectura de Lean    %(tl)3d
+    verdaderas                        %(ver)3d     certificadas: afirma
+    de grano                          %(cg)3d     certificadas: afirma_grano
+    de teorema                        %(ct)3d     certificadas: afirma_teorema, con su testigo
+    al revés                          %(rev)3d     %(revs)s
+    misma denotación                  %(md)3d     %(mds)s
+    sin denotación                    %(sd)3d     ramas, fundamentos del pilar TYPE y tácticas
+  orden de estudio: Lean no lo juzga  %(te)3d
+    navegación                        %(cv)3d     ni definición, ni grano, ni teorema
+    narrativa conjuntista             %(cn)3d     salen de zfc-axioms o de sets: se muestran
+    enseñanza contra Lean             %(ens)3d     %(enss)s
+pertenencias área→concepto            %(np)3d     todas verdaderas · nulo %(pn)s
+área → módulo                         %(nk)3d     todas contenidas · nulo %(kn)s
 ```
 
 Lo que dice, más allá del recuento:
 
+- **Dos lecturas, dos tipos de flecha.** Hasta el 02-10-2026 una sola clase de
+  flecha cargaba dos lecturas: «para escribir b en Lean hace falta a» y «a se
+  estudia antes que b». Las %(te)d que Lean no ve pasaron a `STUDY`, el orden de
+  estudio, y `DEPENDENCY` quedó con la lectura de Lean. No sobran: son las que
+  hacen navegable el grafo. Volvió además una de enseñanza que se había
+  perdido, `homological-algebra ⇒ homological-algebra-cat`: Lean construye al
+  revés, y en el orden de estudio manda ella. Dos guardas vigilan la
+  separación: ninguna dependencia de Lean es navegación (%(nove)s) y ninguna
+  flecha de estudio la confirma Lean (%(conf)s).
 - **La narrativa conjuntista se muestra, y Lean la respalda por dentro.**
   `sets → monoids` o `zfc-axioms → area-algebra` no son dependencias que Lean
   vea: Mathlib construye sobre tipos, y los axiomas de ZFC no son su suelo
@@ -186,10 +205,12 @@ Lo que dice, más allá del recuento:
   declarada coincide con la de los módulos donde se declaran sus anclas; en 61
   no, casi siempre porque la categoría curada es más gruesa (`algebra` frente a
   `RingTheory`, `GroupTheory`, `LinearAlgebra`…).
-- **Forma y verdad juntas**: de los %(reg)d colímites que el grafo registra, sólo
+- **Forma y verdad juntas, en cada orden**: de los %(reg)d colímites que el grafo registra, sólo
   %(sig)d lo siguen siendo si el orden contiene únicamente aristas verdaderas; %(sgr)d
-  con el grano certificado y %(ste)d con grano y teorema, y el kernel de Lean
-  confirma los %(kte)d (abajo, «La forma, sobre la verdad»).
+  con el grano certificado y %(ste)d con grano y teorema. Son los del orden de
+  estudio. El orden de Lean tiene los suyos, calculados en él: %(lc)d, de los que
+  %(ld)d valen también en el de estudio y %(lce)d se sostienen solo con aristas
+  certificadas. El kernel los confirma todos (abajo, «La forma, sobre la verdad»).
 - **La lista de hechos ya es una fibra** con la regla «el enunciado del lema
   menciona la constante»: de %(teo)s teoremas, cada concepto recibe los que
   mencionan su ancla.
@@ -203,23 +224,33 @@ decide ejecutándola en la categoría de estados de prueba.
         np=cob["pertenencia"]["afirmadas"], nk=cob["contiene"]["afirmadas"],
         pares=pu["pares_nulos"], tn=pct(pu["tasa_nulo"]), juz=pu["flechas_juzgadas"],
         tf=pct(pu["tasa_flechas"]), fx=fac(pu["factor"]),
-        ver=r.get("verdadera", 0), rev=r.get("al revés", 0),
-        revs=", ".join("%s→%s" % (f["de"], f["a"]) for f in reves),
+        ver=lean.get("verdadera", 0), rev=lean.get("al revés", 0),
+        revs=", ".join("%s→%s" % (f["de"], f["a"]) for f in reves_lean),
         sr=r.get("sin relación", 0), cg=clase.get("grano", 0), ct=clase.get("teorema", 0),
         cn=clase.get("narrativa", 0), cv=clase.get("navegación", 0),
-        md=r.get("misma denotación", 0),
+        md=lean.get("misma denotación", 0),
         mds=", ".join("%s y %s: un solo objeto" % (f["de"], f["a"]) for f in misma) or "—",
-        sd=r.get("sin denotación", 0),
+        sd=lean.get("sin denotación", 0),
         pn=pct(cob["pertenencia"]["tasa_nulo"]), kn=pct(cob["contiene"]["tasa_nulo"]),
         ai=am["instancia"]["ganadas"], ain=pct(am["instancia"]["tasa_nulo"]),
         ac=am["construccion"]["ganadas"], acn=pct(am["construccion"]["tasa_nulo"]),
         ad=am["las dos"]["ganadas"], adn=pct(am["las dos"]["tasa_nulo"]),
         reg=cs["registrados"], sig=cs["siguen"], sgr=cs["siguen_con_grano"],
         ste=cs["siguen_con_teorema"], kte=nv["con teorema"]["kernel_confirma"],
-        teo=("{:,}".format(v["teoremas"]).replace(",", " "))))
+        teo=("{:,}".format(v["teoremas"]).replace(",", " ")),
+        tot=sum(lean.values()) + sum(est.values()), tl=sum(lean.values()),
+        te=sum(est.values()), ens=est.get("al revés", 0),
+        enss=", ".join("%s ⇒ %s" % (f["de"], f["a"]) for f in reves_est) or "—",
+        nove=("ninguna" if not le["dependencias_que_lean_no_ve"]
+              else "%d" % len(le["dependencias_que_lean_no_ve"])),
+        conf=("ninguna" if not le["estudio_que_lean_confirma"]
+              else "%d" % len(le["estudio_que_lean_confirma"])),
+        lc=cl_lean["colimites"], ld=cl_lean["en_los_dos"],
+        lce=cl_lean["certificados"]["con teorema"]))
     return "".join(t), dict(ar=ar, filas=filas, n_ar=n_ar, clase=clase, pc=pc, nc=nc,
                             granos=granos, cs=cs, pq=pq, nar=nar, filas_nar=filas_nar,
-                            n_clasicos=n_clasicos, paso_c=paso_c, forma=forma, cad=cad)
+                            n_clasicos=n_clasicos, paso_c=paso_c, forma=forma, cad=cad,
+                            emer=emer, cl_lean=cl_lean)
 
 
 def clases(d) -> str:
@@ -285,9 +316,10 @@ enunciados que relacionan demasiados pares. Las %(sr)d «sin relación» quedan 
 De los %(reg)d colímites, %(sig)d siguen siéndolo sobre aristas verdaderas, %(pden)d cae
 sólo por falta de denotación (`homotopy-type-theory`: `cic` no denota nada) y
 **%(pari)d caen por %(nar)d aristas** que Lean juzgó y no confirmó con la verdad estricta.
-El orden de los colímites es el de `ORDER_MORPHISMS`, sólo dependencias. De esas
-%(nar)d, %(ag)d son de grano y %(at)d de teorema —certificadas desde el 02-10, y con
-ellas sobreviven %(ste)d colímites— y %(an)d son de navegación:
+Estos colímites son los del orden de estudio —dependencias, especializaciones
+y flechas de estudio—, que es el del sistema. De esas %(nar)d, %(ag)d son de
+grano y %(at)d de teorema —certificadas desde el 02-10, y con ellas sobreviven
+%(ste)d colímites— y %(an)d son de navegación:
 
 | arista | clase | certificada | colímites que tumba | testigo |
 |---|---|---|---|---|
@@ -295,9 +327,10 @@ ellas sobreviven %(ste)d colímites— y %(an)d son de navegación:
 
 Una arista «tumba» un colímite si está en un camino de una de sus patas, y
 esa pata, quitadas las aristas que Lean juzgó y no confirmó, ya no llega al
-ápice. Lo que queda por decidir son las de navegación: si el grafo las
-conserva sabiendo que Lean no las respalda, o si cambian de tipo y los
-colímites que sostienen dejan de serlo.
+ápice. Las de navegación se decidieron el 02-10: son flechas de estudio, el
+grafo las conserva porque lo hacen navegable, y los colímites que sostienen
+son hechos del orden de estudio, no de Lean. Los del orden de Lean se
+calculan aparte (abajo).
 """ % dict(tabla=tabla, ng=len(d["granos"]),
            t4f=pct(pc["T4a"]["tasa_flechas"]), t4n=pct(pc["T4a"]["tasa_nulo"]),
            sr=sum(c.get(k, 0) for k in ("grano", "teorema", "narrativa", "navegación")),
@@ -375,7 +408,11 @@ en el camino servido.
 
 
 def forma(d) -> str:
-    nv = d["forma"]["niveles"]
+    fo = d["forma"]
+    nv = fo["niveles"]
+
+    def orden(x, etq):
+        return "| %s | %d | %d | %d |" % (etq, x["aristas"], x["siguen"], x["kernel_confirma"])
 
     def fila(k, etq):
         return "| %s | %d | %d | %d |" % (etq, nv[k]["aristas"], nv[k]["siguen"], nv[k]["kernel_confirma"])
@@ -383,11 +420,18 @@ def forma(d) -> str:
 ### La forma, sobre la verdad
 
 Los teoremas de `CategoryFoundations/` demuestran la forma —ser colímite es
-ser join en un preorden delgado— para cualquier grafo. Lo que el grafo afirma
-de SUS colímites se decidía sobre el orden entero, con aristas que Lean no
-respalda. `scripts/forma_sobre_verdad.py` restringe el orden a lo que Lean
-certifica, en tres niveles, y a cada colímite que sobrevive se lo pide al
-kernel con `decide`:
+ser join en un preorden delgado— para cualquier grafo. Desde el 02-10-2026 hay
+dos órdenes sobre los mismos objetos (`nucleo/graph/ordenes.py`), y cada
+colímite dice en cuál vale. `scripts/forma_sobre_verdad.py` los calcula en cada
+uno y a cada colímite que afirma se lo pide al kernel con `decide`:
+
+| orden | aristas del orden | colímites | el kernel confirma |
+|---|---|---|---|
+%(o1)s
+%(o2)s
+%(o3)s
+
+Y los del orden de estudio, restringido a lo que Lean certifica, en tres niveles:
 
 | nivel de verdad | aristas del orden | colímites que siguen | el kernel confirma |
 |---|---|---|---|
@@ -401,7 +445,93 @@ colímite correcto cuya pata es un camino, y —peor— confirmaba uno incorrect
 cuya cota rival solo se alcanza por un camino. Desde el 02-10 viaja el orden
 delgado entero, y dos tests fijan los dos sentidos.
 """ % dict(f1=fila("estricta", "estricta"), f2=fila("con grano", "con grano"),
-           f3=fila("con teorema", "con grano y teorema"))
+           f3=fila("con teorema", "con grano y teorema"),
+           o1=orden(fo["ordenes"]["estudio"], "de estudio, el del sistema"),
+           o2=orden(fo["ordenes"]["lean"], "de Lean"),
+           o3=orden(fo["lean_certificado"], "de Lean, solo lo certificado"))
+
+
+def emergencia(d) -> str:
+    e = d["emer"]["declaraciones"]
+    col, pre, lean = e["colimites de cada orden"], e["predecesores"], e["decididas por Lean"]
+    nu = pre["nulo"]
+
+    def fila(etq, x):
+        return "| %s | %d | %s | %d | %d | %d |" % (
+            etq, x["descomposiciones"], ", ".join("`%s`" % m for m in x["multifaceticos"]) or "—",
+            len(x["complejos"]), len(x["emergentes"]), len(x["bloqueados_sin_explicar"]))
+    testigos = "; ".join("`%s`: %s" % (c, ", ".join("`%s`" % t for t in ts if t != "definicional"))
+                         for c, ts in sorted(lean.get("testigos_multifaceticos", {}).items()))
+    return """
+### La emergencia de Ehresmann, por complexificación
+
+Lo que el grafo llamaba emergencia aparecía y desaparecía con cada flecha
+corregida: un objeto de orden 3 cayó el 28-09 y uno de orden 2 el 02-10. Era
+el modelo, no la matemática. En Ehresmann, un objeto emerge cuando su orden de
+complejidad sube porque un enlace COMPLEJO —compuesto de enlaces simples a
+través de un objeto multifacético, que no es simple— impide aplanar su
+descomposición. Tres resultados en Lean dicen dónde puede estar eso y dónde no:
+
+- en una categoría delgada nada sube de orden 1: el colímite es el supremo y el
+  supremo es asociativo (`Complexificacion.lean`, `lub_de_lubs`);
+- la complexificación LIBRE, con pregavillas, tampoco: todo enlace que entra en
+  el objeto nuevo pasa por una componente, dos descomposiciones del mismo
+  objeto están conectadas y, por densidad, todo es colímite de la base
+  (`ComplexificacionLibre.lean`);
+- un cluster de Ehresmann es un morfismo entre los objetos libres de dos
+  patrones, y con ligaduras DECLARADAS todo es un `MESData`: la multiplicidad
+  no se construye, se declara, y un enlace complejo la exige
+  (`MultiplicidadDeclarada.lean`).
+
+`nucleo/graph/multiplicidad_declarada.py` lo calcula sobre TODO el grafo, sin
+delgadez: un morfismo es la firma de un camino —solo las 13 aristas de
+construcción, como H_* y H^* o los tres funtores de grupos a anillos,
+distinguen caminos—, los enlaces distinguidos de una descomposición son los de
+su lectura y las áreas no son partes. Con tres declaraciones de qué es una
+descomposición:
+
+```bash
+python -m scripts.construcciones_en_lean   # las construcciones de Mathlib (~1 min de Lean)
+python -m scripts.emergencia_de_ehresmann  # las tres declaraciones y su nulo
+```
+
+| descomposiciones | cuántas | multifacéticos | enlaces complejos | emergentes | bloqueados sin explicar |
+|---|---|---|---|---|---|
+%(f1)s
+%(f2)s
+%(f3)s
+
+- **Lo que declaraba la maquinaria delgada** —los colímites de cada orden— da
+  objetos multifacéticos pero ningún enlace complejo.
+- **Lo que declaramos nosotros** —cada concepto, colímite de sus predecesores
+  en cada lectura— da %(npc)d enlaces complejos, ninguno dentro de un patrón: no
+  emerge nada. Y no bate a su nulo, escrito antes de mirar: con la lectura de
+  cada flecha barajada, la mediana es %(nm)d y el percentil 95 %(n95)d.
+- **Lo que decide Lean** —los predecesores certificados y las construcciones
+  que Mathlib demuestra equivalentes, leídas con `#volcar_construcciones` en
+  `Verdad/Construcciones.lean`— da un objeto multifacético, %(ml)s: %(tst)s. Son
+  dos construcciones de las aplicaciones lineales que el kernel aceptó, y no
+  hay cluster entre ellas. Ningún enlace complejo pasa por él todavía.
+
+«Bloqueado sin explicar» es un orden alto que bloquea un enlace que no es
+simple ni complejo: estructura que falta declarar, no emergencia. Se publica
+aparte para que nunca se confunda con ella.
+
+Lean no decide aquí la estructura entera, y es a propósito. Mathlib es el
+territorio formal y el grafo es el mapa para quien aprende: los conceptos, el
+orden de estudio y la narrativa son nuestros, y Lean arbitra si lo que el mapa
+afirma de la matemática es verdad. Son dos categorías —la que decide Lean y la
+curada— y lo que se estudia es el funtor que las une y dónde falla.
+
+Ninguna librería de teoría de categorías en Python: la categoría, los
+funtores, los colímites, la complexificación y los clusters son código del
+proyecto, y lo que afirman está demostrado en Lean. En Lean sí se usa
+Mathlib, y ahí cada paso lo verifica el kernel.
+""" % dict(f1=fila("los colímites de cada orden", col), f2=fila("predecesores en cada lectura", pre),
+           f3=fila("decididas por Lean", lean), npc=len(pre["complejos"]),
+           nm=nu["complejos"]["mediana"], n95=nu["complejos"]["p95"],
+           ml=", ".join("`%s`" % m for m in lean["multifaceticos"]) or "ninguno",
+           tst=testigos or "—")
 
 
 def main() -> int:
@@ -416,7 +546,7 @@ def main() -> int:
         raise SystemExit("no encuentro el mapa de huecos o las clases en la sección")
     huecos = viejo[k:m].rstrip("\n") + "\n"
     cuerpo, d = seccion()
-    nuevo = cuerpo + "\n" + huecos + clases(d) + narrativa(d) + forma(d) + "\n"
+    nuevo = cuerpo + "\n" + huecos + clases(d) + narrativa(d) + forma(d) + emergencia(d) + "\n"
     io.open(README, "w", encoding="utf-8", newline="\n").write(t[:i] + nuevo + t[j:])
     print("README: sección de la verdad reescrita (%d -> %d caracteres)" % (len(viejo), len(nuevo)))
     return 0

@@ -55,6 +55,8 @@ VERDAD = {
     "morfismos": sum(tipo.values()),
     "DEPENDENCY": tipo["DEPENDENCY"], "TRANSLATION": tipo["TRANSLATION"],
     "IDENTITY": tipo["IDENTITY"], "ANALOGY": tipo["ANALOGY"],
+    # el orden de estudio, separado de la lectura de Lean el 02-10-2026
+    "STUDY": tipo["STUDY"],
     "CONCEPTO": sort["CONCEPTO"], "MODULO": sort["MODULO"], "AREA": sort["AREA"],
     "ProofNet precision": lx["precision"], "ProofNet cobertura": lx["cobertura"],
     "ProofNet nulo prec": nu["precision"], "ProofNet nulo cob": nu["cobertura"],
@@ -144,6 +146,7 @@ PARES = [
     ("nodos/objetos", ("%d nodos" % V["nodos"], "%d objetos" % V["nodos"])),
     ("morfismos", ("%s morfismos" % _mil(V["morfismos"]), "%d morfismos" % V["morfismos"])),
     ("DEPENDENCY", ("DEPENDENCY · %d" % V["DEPENDENCY"], "%d dependencias" % V["DEPENDENCY"])),
+    ("STUDY", ("STUDY · %d" % V["STUDY"], "%d flechas de estudio" % V["STUDY"])),
     ("TRANSLATION", ("TRANSLATION · %d" % V["TRANSLATION"], "%d traducciones" % V["TRANSLATION"])),
     ("ProofNet precision", ("%s %%" % _c(V["ProofNet precision"]),)),
     ("ProofNet nulo", ("%s %%" % _c(V["ProofNet nulo prec"], 2),)),
@@ -346,10 +349,11 @@ for et, formas in PARES:
         print("   FALTA   %-22s (buscaba %s)" % (et, " | ".join(formas)))
 print("   %d de %d presentes" % (len(PARES) - len(mal), len(PARES)))
 
-suma = VERDAD["DEPENDENCY"] + VERDAD["TRANSLATION"] + VERDAD["ANALOGY"] + VERDAD["IDENTITY"]
+suma = (VERDAD["DEPENDENCY"] + VERDAD["STUDY"] + VERDAD["TRANSLATION"] + VERDAD["ANALOGY"]
+        + VERDAD["IDENTITY"])
 sumas = VERDAD["CONCEPTO"] + VERDAD["MODULO"] + VERDAD["AREA"] + 9 + 6
 print("\nLAS DOS SUMAS")
-print("   %d+%d+%d+%d = %d morfismos  %s" % (VERDAD["DEPENDENCY"],
+print("   %d+%d+%d+%d+%d = %d morfismos  %s" % (VERDAD["DEPENDENCY"], VERDAD["STUDY"],
       VERDAD["TRANSLATION"], VERDAD["ANALOGY"], VERDAD["IDENTITY"], suma,
       "OK" if suma == VERDAD["morfismos"] else "NO CUADRA"))
 print("   %d+%d+%d+9+6 = %d nodos  %s" % (VERDAD["CONCEPTO"], VERDAD["MODULO"],
@@ -377,7 +381,7 @@ VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           "159 conceptos", "134 ciclos, todos entre", "21 378", "75,4 %",
           "13,2 % precisión", "21,0 del léxico", "catorce veces", "1,76×",
           "+25,4", "7,00 conceptos", "278 de 320", "1300 tests", "66 suites",
-          "1373 tests", "68 suites",
+          "68 suites",  # «1373 tests» SALIO de la lista el 03-10-2026: volvio a ser la cifra buena
           # el grafo antes del 28-09-2026: dos nodos generados retirados y dos
           # flechas corregidas, una de ellas la que daba el orden 3
           "353 nodos", "353 objetos", "1 586", "1586 morfismos",
@@ -403,7 +407,15 @@ VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           # la verdad antes del 02-10-2026: la regla de anclas compartidas
           # juzga 23 pares más, y el teorema pasó su puerta contra un nulo nuevo
           "38,5 %", "17,4×", "60 de 156", "156 pares", "60 verdaderas",
-          "55,1 %", "40,4 %", "10,8×", "no pasa · explica", "29 por 27 aristas"]
+          "55,1 %", "40,4 %", "10,8×", "no pasa · explica", "29 por 27 aristas",
+          # el grafo antes de separar las lecturas (02-10-2026): 88 dependencias
+          # pasaron a STUDY y volvió una flecha de enseñanza
+          "DEPENDENCY · 712", "712 dependencias", "1 652", "1652 morfismos",
+          "34,6 %", "62 de 179", "179 dependencias", "15,7× · discrimina",
+          "36,9 %", "9,9×", "48,0 %", "13,0×", "7 de 32", "2 de los 32",
+          "29 por 32 aristas", "420 teoremas",
+          # la fila curada contra el DAG antes de que volviera la de enseñanza
+          "2,09×", "76,6 %", "128/167", "167 aristas"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

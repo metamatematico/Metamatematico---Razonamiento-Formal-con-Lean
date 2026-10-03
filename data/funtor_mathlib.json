@@ -1,21 +1,21 @@
 {
  "grafo": {
   "nodos": 362,
-  "morfismos": 1652,
+  "morfismos": 1653,
   "hash": "b4bcecf70a9722ea"
  },
- "medibles": 453,
+ "medibles": 454,
  "confirmadas": 284,
- "invertidas": 67,
+ "invertidas": 68,
  "por_clase": {
   "curada": {
-   "medibles": 167,
+   "medibles": 168,
    "confirmadas": 128,
-   "invertidas": 9,
+   "invertidas": 10,
    "independientes": 30,
-   "tasa_pct": 76.64670658682635,
+   "tasa_pct": 76.19047619047619,
    "nulo_pct": 36.648385131017676,
-   "factor": 2.0914074743761564,
+   "factor": 2.078958620362012,
    "pares_del_nulo": 8205
   },
   "jerarquia": {
@@ -39,6 +39,26 @@
    "pares_del_nulo": 9
   }
  },
+ "curada_por_tipo": {
+  "DEPENDENCY": {
+   "medibles": 92,
+   "confirmadas": 84,
+   "invertidas": 3,
+   "tasa_pct": 91.30434782608695,
+   "nulo_pct": 44.04354587869362,
+   "factor": 2.073047162859248,
+   "pares_del_nulo": 3215
+  },
+  "STUDY": {
+   "medibles": 76,
+   "confirmadas": 44,
+   "invertidas": 7,
+   "tasa_pct": 57.89473684210527,
+   "nulo_pct": 35.979049153908136,
+   "factor": 1.609123592856722,
+   "pares_del_nulo": 2482
+  }
+ },
  "independientes": 102,
  "azar_pct": 30.864642755666296,
  "skills_envoltorio_categorico": [
@@ -49,9 +69,9 @@
   "module-theory"
  ],
  "sin_envoltorio": {
-  "medibles": 428,
+  "medibles": 429,
   "confirmadas": 265,
-  "invertidas": 66,
+  "invertidas": 67,
   "azar_pct": 31.34024811877161
  },
  "lista_invertidas": [
@@ -302,6 +322,10 @@
   [
    "exact-sequences",
    "abelian-categories"
+  ],
+  [
+   "homological-algebra",
+   "homological-algebra-cat"
   ],
   [
    "module-theory",
