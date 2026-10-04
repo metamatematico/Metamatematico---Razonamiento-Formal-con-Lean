@@ -361,7 +361,10 @@ print("   %d+%d+%d+9+6 = %d nodos  %s" % (VERDAD["CONCEPTO"], VERDAD["MODULO"],
 
 print("\nCIFRAS SOSPECHOSAS QUE SIGUEN EN EL TEXTO")
 VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
-          "352 nodos", "1 578", "1 585", "1 349", "1 356", "687", "535",
+          # «687» era el recuento de dependencias de una etiqueta (5dac3d2); a
+          # secas saltaba con «1 687 morfismos» (04-10-2026)
+          "352 nodos", "1 578", "1 585", "1 349", "1 356", "687 dependencias",
+          "DEPENDENCY · 687", "535",
           "24 750", "341 pares", "25 214", "1219 tests", "1238 tests",
           "1244 tests", "62 suites", "19,0×", "8,8×", "2,28×",
           # «15,7×» era el factor del vocabulario contra ProofNet; desde el
@@ -415,7 +418,35 @@ VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           "36,9 %", "9,9×", "48,0 %", "13,0×", "7 de 32", "2 de los 32",
           "29 por 32 aristas", "420 teoremas",
           # la fila curada contra el DAG antes de que volviera la de enseñanza
-          "2,09×", "76,6 %", "128/167", "167 aristas"]
+          # («2,09×» SALIÓ de la lista el 03-10-2026: volvió a ser la buena)
+          "76,6 %", "128/167", "167 aristas",
+          # antes de las dos aristas que faltaban (03-10-2026):
+          # abelian-groups -> ring-theory y commutative-algebra -> field-theory
+          "DEPENDENCY · 624", "624 dependencias", "1 653", "1653 morfismos",
+          "62 de 180", "34,4 %", "15,6× · discrimina", "2,08×", "76,2 %",
+          "128/168", "168 aristas", "29 · 11 · 8", "115 de 712",
+          "36,7 %", "9,8× · certifica", "47,8 %", "12,9× · certifica",
+          "418 se quedan dentro",
+          # antes de la tanda 3 (03-10-2026): la jerarquía algebraica de Mathlib
+          "362 nodos", "362 objetos", "1 655 morfismos", "1655 morfismos",
+          "DEPENDENCY · 626", "626 dependencias", "STUDY · 89", "89 flechas de estudio",
+          "TRANSLATION · 571", "571 traducciones", "IDENTITY · 362", "362 identidades",
+          "CONCEPTO · 200", "585 aristas", "1 391 tests", "1391 tests", "75 suites",
+          "450 teoremas", "250 TEOREMAS", "6937", "115 de 714", "64 verdaderas",
+          "64 de 182", "182 flechas", "15,9× · discrimina", "10,0× · certifica",
+          "13,1× · certifica", "62 de las 70", "361 de 362",
+          # antes del triángulo (03-10-2026)
+          "1402 tests", "1 402 tests", "76 suites", "458 teoremas", "trece mediciones",
+          "1 679 flechas", "200 nodos CONCEPTO", "otros 6 los tienen",
+          "Los 200 conceptos curados",
+          # antes de las cuatro decisiones del 04-10-2026
+          "366 nodos", "366 objetos", "1 679 morfismos", "1679 morfismos",
+          "1 313 flechas", "IDENTITY · 366", "366 identidades", "STUDY · 90",
+          "90 flechas de estudio", "MODULO · 123", "123 módulos", "715 flechas",
+          "25 de 7013", "7013 pares", "116 de 722", "76,5 %", "2,09×",
+          "1406 tests", "1 406 tests", "75 verdaderas", "31,0×", "365 de 366",
+          "166 levantamientos", "1,45× sobre", "no las ve como prerrequisito",
+          "lo decide quien cura el grafo", "lo decide el curador"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

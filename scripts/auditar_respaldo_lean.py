@@ -68,8 +68,12 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
      "simple = INDUCIDO por un cluster entre descomposiciones (Ehresmann)."
      " La lectura por factorizacion, que es la que estuvo implementada, esta"
      " en composite_of_simple_is_simple y NO es la definicion"),
-    ("category.py", "verify_axioms", "path_category_axioms",
-     "los axiomas de categoria valen en la categoria libre del quiver"),
+    # Hasta el 03-10-2026 apuntaba a `path_category_axioms`, que demostraba
+    # `True`. Ahora el respaldo es la categoria del orden: un GrafoOrdenado es
+    # un orden parcial y su categoria es delgada y esqueletica, instanciado
+    # con el grafo real en Verdad/LasDosCategorias.lean.
+    ("category.py", "verify_axioms", "categoriaDelOrden",
+     "cada lectura del grafo es un orden parcial: identidad y composicion asociativa"),
     ("category.py", "apply_complexity_order", "hierarchy_well_founded",
      "la iteracion de cn alcanza punto fijo"),
     ("category.py", "verify_pillar_multiplicity", "MultiplicityPrinciple",
@@ -115,8 +119,9 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
 
     ("no_delgado.py", "multiplicidad", "hom_no_es_delgado",
      "donde |Hom(a,b)| > 1; con 0 pares lub_de_lubs se aplica a todo el grafo"),
-    ("no_delgado.py", "caminos", "path_category_axioms",
-     "Hom en la categoria LIBRE: los caminos, donde la composicion no es ambigua"),
+    ("no_delgado.py", "caminos", "categoriaDeFirmas",
+     "los caminos con su firma forman una categoria (componer = concatenar);"
+     " firmas distintas son morfismos distintos (no_delgada_si_firmas_distintas)"),
     ("no_delgado.py", "es_cocono_libre", "cota_superior_no_implica_cocono",
      "co-cono = familia compatible bajo precomposicion, NO cota superior"),
     ("no_delgado.py", "comparar_cocono", "delgado_cocono_automatico",

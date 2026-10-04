@@ -75,7 +75,11 @@ ALGEBRA_SKILLS = [
         id="ring-theory", name="Ring Theory",
         description="Rings, ideals, quotients, PIDs, UFDs, polynomial rings",
         pillar=PillarType.SET, level=1,
-        dependencies=["group-theory"],
+        # `abelian-groups` (03-10-2026): `Ring` extiende `AddCommGroup`. La
+        # jerarquia de clases de Mathlib lo ordena y el grafo no lo hacia; lo
+        # vio el piloto de las dos categorias (`scripts/jerarquia_de_mathlib.py`).
+        # `semirings` (tanda 3, 03-10-2026): `Ring` extiende `Semiring`.
+        dependencies=["group-theory", "abelian-groups", "semirings"],
         estudio=["zfc-axioms"],
         category="algebra",
     ),
@@ -83,7 +87,10 @@ ALGEBRA_SKILLS = [
         id="field-theory", name="Field Theory",
         description="Field extensions, Galois theory, algebraic closure, splitting fields",
         pillar=PillarType.SET, level=1,
-        dependencies=["ring-theory"],
+        # `commutative-algebra` (03-10-2026): `Field` extiende `CommRing`. Era
+        # lo unico que impedia levantar las flechas de la imagen en el piloto.
+        # `division-rings` (tanda 3, 03-10-2026): `Field` extiende `DivisionRing`.
+        dependencies=["ring-theory", "commutative-algebra", "division-rings"],
         category="algebra",
     ),
     DomainSkillDef(
@@ -887,12 +894,17 @@ SUBBRANCH_SKILLS = [
          "divisibility", "gcd", "lcm", "euclidean algorithm",
          "pares", "impar", "impares", "paridad", "numero par", "numero impar",
          "even", "odd", "parity"], estudio=["elementary-number-theory"]),
+    # ESTUDIO desde el 04-10-2026 (era dependencia). Al anclarlo, la tanda 3
+    # dejo que Lean la juzgara por primera vez y no la ve: ni `Nat.factorization`
+    # ni `Nat.primeFactors` mencionan `GCDMonoid` o `Associates`, ni a cuatro
+    # pasos. Es navegacion, y la navegacion es STUDY desde el 02-10.
     _sb("prime-factorization", "Prime Factorization",
         "Primes, the fundamental theorem of arithmetic, sieves",
-        ["divisibility-gcd"], "number-theory",
+        [], "number-theory",
         ["primo", "primos", "numero primo", "numeros primos", "factorizacion",
          "criba", "eratostenes", "aritmetica", "prime", "primes",
-         "fundamental theorem of arithmetic", "sieve"]),
+         "fundamental theorem of arithmetic", "sieve"],
+        estudio=["divisibility-gcd"]),
     _sb("modular-arithmetic", "Modular Arithmetic",
         "Congruences, Chinese remainder theorem, Fermat and Euler theorems",
         [], "number-theory",
@@ -1061,11 +1073,14 @@ SUBBRANCH_SKILLS = [
          "plano hiperbolico", "upper half plane", "upper half-plane",
          "poincare half plane"], estudio=["complex-analysis"]),
 
+    # ESTUDIO desde el 04-10-2026: `circleIntegral` se define para cualquier
+    # funcion, no menciona `AnalyticOnNhd` ni a cuatro pasos. Lo holomorfo
+    # entra en los teoremas de Cauchy, no en la integral. Navegacion.
     _sb("contour-integration", "Contour Integration",
         "Cauchy's theorem and formula, Morera, Liouville, maximum modulus",
-        ["holomorphic-functions"], "analysis",
+        [], "analysis",
         ["contorno", "integral de contorno", "cauchy", "liouville", "morera",
-         "contour"]),
+         "contour"], estudio=["holomorphic-functions"]),
     _sb("residue-theorem", "Residue Theorem",
         "Residues, poles, argument principle, Rouche's theorem",
         ["contour-integration"], "analysis",
@@ -1312,18 +1327,25 @@ SUBBRANCH_SKILLS = [
         [], "geometry",
         ["triangulo", "triangulos", "congruencia", "semejanza", "pitagoras",
          "hipotenusa", "baricentro", "triangle", "pythagorean"], estudio=["euclidean-geometry"]),
+    # ESTUDIO desde el 04-10-2026: `EuclideanGeometry.Sphere`, `Cospherical`
+    # y `Concyclic` viven en cualquier espacio metrico (o afin), sin
+    # `EuclideanSpace` ni `AffineIsometry`, ni a cuatro pasos. Navegacion.
     _sb("circle-geometry", "Circle Geometry",
         "Circles, inscribed angles, power of a point, cyclic quadrilaterals",
-        ["euclidean-geometry"], "geometry",
+        [], "geometry",
         ["circulo", "circunferencia", "angulo inscrito", "cuerda", "tangente",
-         "circle", "inscribed angle"]),
+         "circle", "inscribed angle"], estudio=["euclidean-geometry"]),
     # TANDA DE CURACION · el segundo objeto individual (marca O). Va aqui y
     # no con `upper-half-plane` porque el cargador es sensible al orden.
+    # ESTUDIO desde el 04-10-2026: `Circle` es la esfera unidad de C
+    # (`Metric.sphere`), no la `EuclideanGeometry.Sphere` de circle-geometry;
+    # Lean no ve relacion ni a cuatro pasos. Navegacion.
     _sb("unit-circle", "The Unit Circle",
         "The unit circle of the complex plane, with its group structure",
-        ["circle-geometry"], "geometry",
+        [], "geometry",
         ["circulo unidad", "circunferencia unidad", "circulo unitario",
-         "modulo uno", "grupo del circulo", "unit circle", "circle group", ]),
+         "modulo uno", "grupo del circulo", "unit circle", "circle group", ],
+        estudio=["circle-geometry"]),
 
     # ---- Teoria de categorias ---------------------------------------------
     _sb("yoneda-lemma", "Yoneda Lemma",
@@ -1385,18 +1407,27 @@ SUBBRANCH_SKILLS = [
         ["semilineal", "semilineales", "conjunto semilineal", "presburger", "aritmetica de presburger", "semilinear", "semilinear set", "linear set", "presburger arithmetic",
          "presburger definable"],
         pillar=PillarType.LOG, estudio=["model-theory"]),
+    # ESTUDIO desde el 04-10-2026. Es un prerrequisito de verdad, pero
+    # INDIRECTO: el teorema de compacidad habla de `IsSatisfiable`, que usa
+    # `ModelType`, que usa `Structure` —tres pasos—, y la relacion de Lean es
+    # de un paso a proposito (`Verdad/Relaciones.lean`: la clausura de «usa»
+    # acaba uniendolo todo). Lo que Lean no certifica no es dependencia.
     _sb("compactness-theorem", "Compactness and Lowenheim-Skolem",
         "Compactness theorem, Lowenheim-Skolem theorems, elementary embeddings",
-        ["model-theory"], "logic",
+        [], "logic",
         ["compacidad", "lowenheim", "skolem", "modelo", "modelos",
          "compactness theorem"],
-        pillar=PillarType.LOG),
+        pillar=PillarType.LOG, estudio=["model-theory"]),
+    # ESTUDIO desde el 04-10-2026: `Filter.Germ` no menciona el teorema de
+    # compacidad ni el teorema lo menciona a el, ni a cuatro pasos —en
+    # Mathlib, si acaso, la compacidad se demuestra CON ultraproductos—.
+    # Navegacion: el orden en que se estudian.
     _sb("ultraproducts", "Ultraproducts",
         "Ultrafilters, ultraproducts, Los's theorem",
-        ["compactness-theorem"], "logic",
+        [], "logic",
         ["ultrafiltro", "ultrafiltros", "ultraproducto", "ultraproductos",
          "ultraproduct", "teorema de los"],
-        pillar=PillarType.LOG),
+        pillar=PillarType.LOG, estudio=["compactness-theorem"]),
     # `sequent-calculus` SE RETIRO POR FUSION con `fol-deduction`.
     # `FUSIONES` lo declaraba desde hace tiempo y nunca se habia aplicado; el
     # veredicto sobre las 48 lo manda aplicar. No se decide buscando un
@@ -1533,11 +1564,15 @@ SUBBRANCH_SKILLS = [
         [], "probability",
         ["variable aleatoria", "variables aleatorias", "esperanza", "varianza",
          "distribucion", "independencia", "random variable", "expectation"], estudio=["probability-theory"]),
+    # ESTUDIO desde el 04-10-2026. Prerrequisito de verdad pero INDIRECTO: la
+    # ley fuerte (`strong_law_ae`) pide `IdentDistrib`, que usa `AEMeasurable`,
+    # que usa `Measurable` —tres pasos—, y Lean certifica solo el paso directo.
     _sb("limit-theorems", "Limit Theorems",
         "Laws of large numbers, central limit theorem, characteristic functions",
-        ["random-variables"], "probability",
+        [], "probability",
         ["ley de los grandes numeros", "teorema central del limite",
-         "funcion caracteristica", "central limit theorem"]),
+         "funcion caracteristica", "central limit theorem"],
+        estudio=["random-variables"]),
     _sb("conditional-expectation", "Conditional Expectation",
         "Conditioning, conditional expectation, filtrations",
         ["measure-theory"], "probability",
@@ -1691,12 +1726,14 @@ TANDA_2_SKILLS = [
          "imagen de un conjunto", "imagen inversa", "preimagen",
          "union of sets", "intersection of sets", "image of a set",
          "inverse image"], level=1, estudio=["zfc-axioms"]),
+    # `semigroups` debajo y sus palabras se van con el (tanda 3, 03-10-2026):
+    # `Monoid` extiende `Semigroup`.
     _sb("monoids", "Monoids",
         "Monoids and submonoids: an associative operation with identity; units",
-        [], "algebra",
-        ["monoide", "monoides", "submonoide", "submonoides", "semigrupo",
-         "semigrupos", "elemento invertible", "monoid", "monoids",
-         "submonoid", "semigroup"], level=1, estudio=["sets"]),
+        ["semigroups"], "algebra",
+        ["monoide", "monoides", "submonoide", "submonoides",
+         "elemento invertible", "monoid", "monoids",
+         "submonoid"], level=1, estudio=["sets"]),
     _sb("partial-orders", "Partial Orders and Lattices",
         "Partial and linear orders, monotone maps, lattices, suprema and infima",
         [], "set-theory",
@@ -1762,6 +1799,44 @@ TANDA_2_SKILLS = [
         pillar=PillarType.CAT, level=2),
 ]
 
+#: LA TANDA 3 (03-10-2026): la jerarquia algebraica de Mathlib. 32 de las 62
+#: clases que el grafo no nombraba dan estos cuatro conceptos
+#: (`scripts/tanda_3.py`); cada flecha DEPENDENCY la respalda una `extends`
+#: de Mathlib, y tiene que salir verdadera en `verdad_en_lean`. Callan en el
+#: prompt (`interpretacion.CALLAN_EN_EL_PROMPT`) y van al final de la lista.
+#:
+#: OJO: ir al final NO basta para perder los empates. El cargador ordena por
+#: nivel, asi que un concepto de nivel 1 entra antes que todos los de nivel 2 y
+#: 3 y les gana el empate. Medido: con «groups» en el id, el de los monoides con
+#: cero se metia en el top-4 de 7 ejercicios de grupos de ProofNet. Por eso se
+#: llama `monoids-with-zero` —que es su objeto— y no `groups-with-zero`.
+TANDA_3_SKILLS = [
+    _sb("semigroups", "Semigroups and Magmas",
+        "Semigroups and magmas: an associative operation without identity; cancellation",
+        [], "algebra",
+        ["semigrupo", "semigrupos", "magma", "magmas", "semigroup", "semigroups"],
+        level=1, estudio=["sets"]),
+    _sb("monoids-with-zero", "Monoids with Zero",
+        "Monoids and groups with an absorbing zero: the multiplicative structure "
+        "of rings and fields",
+        ["monoids"], "algebra",
+        ["monoide con cero", "monoides con cero", "grupo con cero",
+         "grupos con cero", "monoid with zero", "group with zero",
+         "groups with zero"], level=1),
+    _sb("semirings", "Semirings",
+        "Semirings: two operations, without additive inverses; the natural "
+        "numbers, ideals of a ring",
+        ["monoids-with-zero"], "algebra",
+        ["semianillo", "semianillos", "semiring", "semirings"], level=1),
+    _sb("division-rings", "Division Rings",
+        "Division rings (skew fields): every nonzero element is invertible; "
+        "quaternions, Wedderburn's theorem",
+        ["ring-theory", "monoids-with-zero"], "algebra",
+        ["anillo de division", "anillos de division", "cuerpo no conmutativo",
+         "cuerpos no conmutativos", "division ring", "division rings",
+         "skew field"], level=2),
+]
+
 
 ALL_DOMAIN_SKILLS: list[DomainSkillDef] = (
     ALGEBRA_SKILLS
@@ -1780,6 +1855,7 @@ ALL_DOMAIN_SKILLS: list[DomainSkillDef] = (
     + LEAN_TACTICS_SKILLS
     + PROOF_STRATEGY_SKILLS
     + TANDA_2_SKILLS
+    + TANDA_3_SKILLS
 )
 
 #: LA taxonomia de categorias matematicas del sistema, DERIVADA de las

@@ -563,7 +563,7 @@ class TestOrdenIrreducible:
         un inflado; desde el 02-10-2026 vale 2, porque en el orden de estudio
         `homological-algebra` ya no es colimite y nada se infla debajo.
 
-        Y ni siquiera estos tres son emergencia de Ehresmann: en una categoria
+        Y ni siquiera estos dos son emergencia de Ehresmann: en una categoria
         delgada todo colimite iterado se aplana (`lub_de_lubs`), y el orden
         irreducible de aqui es una altura sobre las descomposiciones que el
         sistema registra. La emergencia en su sentido —un enlace COMPLEJO que
@@ -580,15 +580,27 @@ class TestOrdenIrreducible:
         {linear-algebra, ordered-rings}, y ordered-rings ya es colimite de
         {partial-orders, ring-theory}. Orden 2, y con sentido: la convexidad
         pide a la vez un modulo y un semianillo ordenado de escalares.
+
+        `graded-objects` sale el 03-10-2026. Con `abelian-groups ->
+        ring-theory` hay 17 morfismos de abelian-groups a graded-objects en K
+        —los caminos por los anillos y la homologia—, y deja de ser colimite
+        de {abelian-groups, derived-category}.
+
+        `ordered-rings` entra el 03-10-2026 con la tanda 3, y `convexity` sube
+        a 3. `ring-theory` pasa a ser colimite de {group-theory, semirings} y
+        de {abelian-groups, semirings} —`Ring` extiende `Semiring` y
+        `AddCommGroup`—, orden 1; ordered-rings, colimite de {partial-orders,
+        ring-theory}, orden 2; convexity, de {linear-algebra, ordered-rings},
+        orden 3. Cada paso es una flecha de la jerarquia algebraica, no una
+        flecha al reves como la de los haces.
         """
         from nucleo.graph.complexity import objetos_emergentes
         g, _pm, cb, cn = sistema
-        assert max(cn.values()) == 2
-        assert set(objetos_emergentes(g, cb)) == {
-            "affine-varieties", "graded-objects", "convexity",
-        }
+        assert max(cn.values()) == 3
+        assert set(objetos_emergentes(g, cb)) == {"affine-varieties", "convexity",
+                                                  "ordered-rings"}
         from nucleo.graph.complexity import orden_irreducible
-        assert max(orden_irreducible(g, cb).values()) == 2
+        assert max(orden_irreducible(g, cb).values()) == 3
 
     def test_un_emergente_no_tiene_ninguna_descomposicion_baja(self, sistema):
         """Lo que significa ser irreducible: TODA descomposicion tiene alguna

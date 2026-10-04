@@ -352,6 +352,15 @@ MEDICIONES = (
     # la verdad del grafo decidida por Lean; se rehace con
     # `python -m scripts.verdad_en_lean`, y con ella los certificados
     "verdad.json",
+    # el piloto de las dos categorías: la jerarquía de Mathlib frente a la
+    # curada; su lado curado (el funtor) depende del grafo
+    "jerarquia_mathlib.json",
+    # las dos categorías demostradas en Lean: los .lean generados describen
+    # el grafo con el que se escribieron
+    "dos_categorias.json",
+    # el triángulo carcaj → transcripción → Mathlib; se rehace con
+    # `python -m scripts.triangulo_en_lean`, después de dos_categorias
+    "triangulo.json",
 )
 
 

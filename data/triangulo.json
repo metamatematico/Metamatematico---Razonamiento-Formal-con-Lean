@@ -1,0 +1,35 @@
+{
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ },
+ "fecha": "2026-10-04 12:20",
+ "compila": true,
+ "segundos": 93,
+ "conmuta": {
+  "Lean": true,
+  "Estudio": true
+ },
+ "ordenes": {
+  "Lean": {
+   "flechas_transcripcion": 627,
+   "juzgadas_directo": 627,
+   "fuera": [],
+   "lean_dice": "367 objetos · 627 flechas, con el mismo veredicto por los dos caminos (al revés 2, misma denotación 1, sin denotación 519, sin relación 30, verdadera 75) · 0 fuera por la regla del orden"
+  },
+  "Estudio": {
+   "flechas_transcripcion": 722,
+   "juzgadas_directo": 723,
+   "fuera": [
+    [
+     "homological-algebra-cat",
+     "homological-algebra",
+     "la anula la flecha de estudio homological-algebra ⇒ homological-algebra-cat: en el orden de estudio manda ella, y la dependencia sigue en el orden de Lean"
+    ]
+   ],
+   "lean_dice": "367 objetos · 722 flechas, con el mismo veredicto por los dos caminos (al revés 3, misma denotación 1, sin denotación 519, sin relación 124, verdadera 75) · 1 fuera por la regla del orden"
+  }
+ },
+ "errores": []
+}

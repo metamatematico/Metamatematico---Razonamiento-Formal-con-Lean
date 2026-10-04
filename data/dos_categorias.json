@@ -1,0 +1,156 @@
+{
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ },
+ "nuestra": {
+  "nodos": 367,
+  "flechas_estudio": 722,
+  "flechas_lean": 627,
+  "aristas_K": 1320,
+  "K_entre_ring_y_field": 4,
+  "firmas_entre_ring_y_field": [
+   [],
+   [
+    "anillo-matrices"
+   ],
+   [
+    "anillo-subyacente"
+   ],
+   [
+    "anillo-trivial"
+   ]
+  ],
+  "tipo": "orden parcial en cada lectura (delgada y esquelética); K no delgada"
+ },
+ "lean": {
+  "clases": 70,
+  "cubrimientos": 124,
+  "diamantes": 4250,
+  "instancias_auxiliares": 744,
+  "tipo": "orden parcial generado por instancias; delgada: los diamantes cierran por rfl"
+ },
+ "F": {
+  "es_funtor": false,
+  "testigo": [
+   "monoids -> monoids-with-zero",
+   "monoids -> group-theory",
+   "group-theory -> abelian-groups",
+   "abelian-groups -> ring-theory"
+  ],
+  "denotaciones_del_testigo": {
+   "monoids": [
+    "AddCancelCommMonoid",
+    "AddCancelMonoid",
+    "AddCommMonoid",
+    "AddLeftCancelMonoid",
+    "AddMonoid",
+    "AddRightCancelMonoid",
+    "CancelCommMonoid",
+    "CancelMonoid",
+    "CommMonoid",
+    "LeftCancelMonoid",
+    "Monoid",
+    "RightCancelMonoid"
+   ],
+   "monoids-with-zero": [
+    "CommGroupWithZero",
+    "CommMonoidWithZero",
+    "GroupWithZero",
+    "MonoidWithZero",
+    "MulZeroClass",
+    "MulZeroOneClass",
+    "SemigroupWithZero"
+   ],
+   "group-theory": [
+    "AddGroup",
+    "DivInvMonoid",
+    "DivInvOneMonoid",
+    "DivisionCommMonoid",
+    "DivisionMonoid",
+    "Group",
+    "InvOneClass",
+    "InvolutiveInv",
+    "InvolutiveNeg",
+    "NegZeroClass",
+    "SubNegMonoid",
+    "SubNegZeroMonoid",
+    "SubtractionCommMonoid",
+    "SubtractionMonoid"
+   ],
+   "abelian-groups": [
+    "AddCommGroup",
+    "CommGroup"
+   ],
+   "ring-theory": [
+    "NonAssocCommRing",
+    "NonAssocRing",
+    "NonUnitalCommRing",
+    "NonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocRing",
+    "NonUnitalRing",
+    "Ring"
+   ]
+  },
+  "aditivos_group_theory": [
+   "AddGroup",
+   "InvolutiveNeg",
+   "NegZeroClass",
+   "SubNegMonoid",
+   "SubNegZeroMonoid",
+   "SubtractionCommMonoid",
+   "SubtractionMonoid"
+  ],
+  "aditivos_monoids": [
+   "AddCancelMonoid",
+   "AddCommMonoid",
+   "AddLeftCancelMonoid",
+   "AddMonoid",
+   "AddRightCancelMonoid"
+  ],
+  "cada_flecha_sola_admite": {
+   "semigroups -> monoids": 56,
+   "monoids -> group-theory": 18,
+   "monoids -> monoids-with-zero": 6,
+   "group-theory -> abelian-groups": 14,
+   "group-theory -> ring-theory": 49,
+   "abelian-groups -> ring-theory": 7,
+   "monoids-with-zero -> semirings": 19,
+   "monoids-with-zero -> division-rings": 10,
+   "semirings -> ring-theory": 26,
+   "ring-theory -> commutative-algebra": 7,
+   "ring-theory -> division-rings": 4,
+   "ring-theory -> field-theory": 7,
+   "commutative-algebra -> field-theory": 1,
+   "division-rings -> field-theory": 3
+  },
+  "ninguna_flecha_sola_es_imposible": true,
+  "consistencia_de_arcos_vacia": [
+   "abelian-groups",
+   "commutative-algebra",
+   "division-rings",
+   "field-theory",
+   "group-theory",
+   "monoids",
+   "monoids-with-zero",
+   "ring-theory",
+   "semigroups",
+   "semirings"
+  ]
+ },
+ "compila": {
+  "DosCategorias": true,
+  "LasDosCategorias": true,
+  "JerarquiaCategoria": true
+ },
+ "segundos": {
+  "DosCategorias": 6,
+  "LasDosCategorias": 52,
+  "JerarquiaCategoria": 265
+ },
+ "errores": {
+  "LasDosCategorias": "",
+  "JerarquiaCategoria": ""
+ }
+}

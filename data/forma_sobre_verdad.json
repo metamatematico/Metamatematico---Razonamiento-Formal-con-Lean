@@ -1,25 +1,34 @@
 {
  "grafo": {
-  "nodos": 362,
-  "morfismos": 1653,
-  "hash": "b4bcecf70a9722ea"
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
  },
- "fecha": "2026-10-02",
- "registrados": 29,
+ "fecha": "2026-10-04",
+ "registrados": 33,
  "colimites_por_orden": {
-  "estudio": 29,
-  "lean": 11,
-  "en_los_dos": 6
+  "estudio": 33,
+  "lean": 16,
+  "en_los_dos": 11
  },
  "ordenes": {
   "estudio": {
-   "aristas": 705,
+   "aristas": 722,
    "colimites": [
     {
-     "apice": "graded-objects",
+     "apice": "ring-theory",
      "componentes": [
       "abelian-groups",
-      "derived-category"
+      "group-theory",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "semirings"
      ],
      "kernel": true
     },
@@ -151,6 +160,23 @@
      "kernel": true
     },
     {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings",
+      "ring-theory"
+     ],
+     "kernel": true
+    },
+    {
      "apice": "algebraic-geometry",
      "componentes": [
       "commutative-algebra",
@@ -208,6 +234,14 @@
      "kernel": true
     },
     {
+     "apice": "ring-theory",
+     "componentes": [
+      "group-theory",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
      "apice": "convexity",
      "componentes": [
       "linear-algebra",
@@ -257,12 +291,29 @@
      "kernel": true
     }
    ],
-   "siguen": 29,
-   "kernel_confirma": 29
+   "siguen": 33,
+   "kernel_confirma": 33
   },
   "lean": {
-   "aristas": 618,
+   "aristas": 627,
    "colimites": [
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "group-theory",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "semirings"
+     ],
+     "kernel": true
+    },
     {
      "apice": "homotopy-theory",
      "componentes": [
@@ -276,6 +327,23 @@
      "componentes": [
       "cic",
       "homotopy-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings",
+      "ring-theory"
      ],
      "kernel": true
     },
@@ -322,6 +390,14 @@
      "kernel": true
     },
     {
+     "apice": "ring-theory",
+     "componentes": [
+      "group-theory",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
      "apice": "homological-algebra",
      "componentes": [
       "homological-algebra-cat",
@@ -354,13 +430,47 @@
      "kernel": true
     }
    ],
-   "siguen": 11,
-   "kernel_confirma": 11
+   "siguen": 16,
+   "kernel_confirma": 16
   }
  },
  "lean_certificado": {
-  "aristas": 243,
+  "aristas": 263,
   "colimites": [
+   {
+    "apice": "ring-theory",
+    "componentes": [
+     "abelian-groups",
+     "group-theory",
+     "semirings"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "ring-theory",
+    "componentes": [
+     "abelian-groups",
+     "semirings"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "field-theory",
+    "componentes": [
+     "commutative-algebra",
+     "division-rings"
+    ],
+    "kernel": true
+   },
+   {
+    "apice": "field-theory",
+    "componentes": [
+     "commutative-algebra",
+     "division-rings",
+     "ring-theory"
+    ],
+    "kernel": true
+   },
    {
     "apice": "homological-algebra",
     "componentes": [
@@ -404,6 +514,14 @@
     "kernel": true
    },
    {
+    "apice": "ring-theory",
+    "componentes": [
+     "group-theory",
+     "semirings"
+    ],
+    "kernel": true
+   },
+   {
     "apice": "homological-algebra",
     "componentes": [
      "homological-algebra-cat",
@@ -428,13 +546,55 @@
     "kernel": true
    }
   ],
-  "siguen": 8,
-  "kernel_confirma": 8
+  "siguen": 13,
+  "kernel_confirma": 13
  },
  "niveles": {
   "estricta": {
-   "aristas": 214,
+   "aristas": 233,
    "colimites": [
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "group-theory",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings",
+      "ring-theory"
+     ],
+     "kernel": true
+    },
     {
      "apice": "representation-theory",
      "componentes": [
@@ -449,16 +609,66 @@
      "componentes": [
       "group-actions",
       "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "group-theory",
+      "semirings"
      ],
      "kernel": true
     }
    ],
-   "siguen": 2,
-   "kernel_confirma": 2
+   "siguen": 8,
+   "kernel_confirma": 8
   },
   "con grano": {
-   "aristas": 218,
+   "aristas": 236,
    "colimites": [
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "group-theory",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings",
+      "ring-theory"
+     ],
+     "kernel": true
+    },
     {
      "apice": "representation-theory",
      "componentes": [
@@ -473,6 +683,14 @@
      "componentes": [
       "group-actions",
       "module-theory"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "group-theory",
+      "semirings"
      ],
      "kernel": true
     },
@@ -485,12 +703,54 @@
      "kernel": true
     }
    ],
-   "siguen": 3,
-   "kernel_confirma": 3
+   "siguen": 9,
+   "kernel_confirma": 9
   },
   "con teorema": {
-   "aristas": 242,
+   "aristas": 263,
    "colimites": [
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "group-theory",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "ring-theory",
+     "componentes": [
+      "abelian-groups",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "arithmetic-geometry",
+     "componentes": [
+      "algebraic-geometry",
+      "sheafed-space-complexes"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings"
+     ],
+     "kernel": true
+    },
+    {
+     "apice": "field-theory",
+     "componentes": [
+      "commutative-algebra",
+      "division-rings",
+      "ring-theory"
+     ],
+     "kernel": true
+    },
     {
      "apice": "galois-theory",
      "componentes": [
@@ -517,6 +777,14 @@
      "kernel": true
     },
     {
+     "apice": "ring-theory",
+     "componentes": [
+      "group-theory",
+      "semirings"
+     ],
+     "kernel": true
+    },
+    {
      "apice": "ergodic-theory",
      "componentes": [
       "measure-theory",
@@ -533,8 +801,8 @@
      "kernel": true
     }
    ],
-   "siguen": 5,
-   "kernel_confirma": 5
+   "siguen": 11,
+   "kernel_confirma": 11
   }
  }
 }

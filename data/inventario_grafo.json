@@ -1,27 +1,27 @@
 {
- "n_nodos": 362,
- "n_morfismos": 1652,
+ "n_nodos": 367,
+ "n_morfismos": 1687,
  "por_sort": {
   "AREA": 24,
-  "CONCEPTO": 200,
+  "CONCEPTO": 204,
   "TACTICA": 9,
   "ESTRATEGIA": 6,
-  "MODULO": 123
+  "MODULO": 124
  },
  "por_origen": {
-  "None": 217,
-  "mathlib": 123,
+  "None": 221,
+  "mathlib": 124,
   "jerarquia-mathlib": 22
  },
  "por_nivel": {
   "0": 10,
-  "1": 59,
-  "2": 164,
+  "1": 62,
+  "2": 166,
   "3": 129
  },
  "por_area": {
   "(sin área)": 10,
-  "algebra": 105,
+  "algebra": 109,
   "geometry": 25,
   "analysis": 36,
   "topology": 23,
@@ -33,7 +33,7 @@
   "computation": 13,
   "optimization": 5,
   "lean-tactics": 9,
-  "category-theory": 19,
+  "category-theory": 20,
   "proof-strategies": 6,
   "area": 22
  },
@@ -47,7 +47,7 @@
     "CategoryTheory.CategoryStruct"
    ],
    "dep": [],
-   "sal": 12
+   "sal": 13
   },
   {
    "id": "cic",
@@ -139,8 +139,7 @@
     "Ordinal"
    ],
    "dep": [
-    "area-settheory",
-    "zfc-axioms"
+    "area-settheory"
    ],
    "sal": 1
   },
@@ -206,6 +205,11 @@
     "different-ideal",
     "The Different Ideal",
     3
+   ],
+   [
+    "division-rings",
+    "Division Rings",
+    2
    ],
    [
     "eigen-theory",
@@ -323,6 +327,11 @@
     1
    ],
    [
+    "monoids-with-zero",
+    "Monoids with Zero",
+    1
+   ],
+   [
     "noetherian-rings",
     "Noetherian and Artinian Rings",
     3
@@ -355,6 +364,16 @@
    [
     "ring-theory",
     "Ring Theory",
+    1
+   ],
+   [
+    "semigroups",
+    "Semigroups and Magmas",
+    1
+   ],
+   [
+    "semirings",
+    "Semirings",
     1
    ],
    [
@@ -1194,13 +1213,13 @@
    "id": "area-algebra",
    "n": "Área · Algebra",
    "kw": 15,
-   "hijos": 36
+   "hijos": 40
   },
   {
    "id": "area-analysis",
    "n": "Área · Analysis",
    "kw": 27,
-   "hijos": 31
+   "hijos": 32
   },
   {
    "id": "area-ringtheory",
@@ -1218,7 +1237,7 @@
    "id": "area-categorytheory",
    "n": "Área · CategoryTheory",
    "kw": 19,
-   "hijos": 20
+   "hijos": 21
   },
   {
    "id": "area-linearalgebra",
@@ -1330,9 +1349,10 @@
   }
  ],
  "por_tipo": {
-  "IDENTITY": 362,
-  "DEPENDENCY": 712,
-  "TRANSLATION": 571,
+  "IDENTITY": 367,
+  "STUDY": 97,
+  "DEPENDENCY": 633,
+  "TRANSLATION": 583,
   "ANALOGY": 7
  },
  "cruce": [
@@ -1340,31 +1360,37 @@
    "t": "TRANSLATION",
    "de": "nuestro",
    "a": "nuestro",
-   "n": 571
+   "n": 583
   },
   {
    "t": "DEPENDENCY",
    "de": "nuestro",
    "a": "nuestro",
-   "n": 291
+   "n": 205
   },
   {
    "t": "DEPENDENCY",
    "de": "mathlib",
    "a": "nuestro",
-   "n": 153
+   "n": 158
   },
   {
    "t": "DEPENDENCY",
    "de": "nuestro",
    "a": "mathlib",
-   "n": 145
+   "n": 146
   },
   {
    "t": "DEPENDENCY",
    "de": "mathlib",
    "a": "mathlib",
-   "n": 123
+   "n": 124
+  },
+  {
+   "t": "STUDY",
+   "de": "nuestro",
+   "a": "nuestro",
+   "n": 97
   },
   {
    "t": "ANALOGY",
@@ -1377,23 +1403,23 @@
  "construcciones_top": [
   [
    "jerarquia",
-   298
+   304
   ],
   [
    "tactica-tactic-simp",
-   187
+   191
   ],
   [
    "tactica-tactic-rewrite",
-   174
+   178
   ],
   [
    "tactica-tactic-aesop",
-   153
+   157
   ],
   [
    "cobertura",
-   123
+   124
   ],
   [
    "tactica-tactic-ring",
@@ -1433,7 +1459,7 @@
   ]
  ],
  "cuota_mathlib": {
-  "True": 561,
+  "True": 573,
   "False": 5
  },
  "certificadas_lean": [
@@ -1477,15 +1503,15 @@
  "kw_por_sort": [
   {
    "s": "MODULO",
-   "nodos": 123,
-   "kw": 2952,
+   "nodos": 124,
+   "kw": 2976,
    "media": 24.0
   },
   {
    "s": "CONCEPTO",
-   "nodos": 200,
-   "kw": 1395,
-   "media": 7.0
+   "nodos": 204,
+   "kw": 1416,
+   "media": 6.9
   },
   {
    "s": "AREA",
@@ -1506,9 +1532,9 @@
    "media": 0.0
   }
  ],
- "kw_total": 4751,
- "kw_distintas": 2343,
- "kw_frases": 698,
+ "kw_total": 4796,
+ "kw_distintas": 2368,
+ "kw_frases": 712,
  "kw_con_acento": 66,
  "kw_repetidas": [
   [
@@ -1521,23 +1547,23 @@
   ],
   [
    "left",
-   56
+   57
+  ],
+  [
+   "equiv",
+   57
   ],
   [
    "exists",
    56
   ],
   [
-   "equiv",
-   56
-  ],
-  [
    "comp",
-   52
+   53
   ],
   [
    "right",
-   51
+   52
   ],
   [
    "smul",
@@ -1545,7 +1571,7 @@
   ],
   [
    "prod",
-   38
+   39
   ],
   [
    "self",
@@ -1569,9 +1595,9 @@
   "tactic-ring",
   "tactic-simp"
  ],
- "nodos_con_nombres": 158,
- "plazas_nombres": 269,
- "nombres_distintos": 246,
+ "nodos_con_nombres": 162,
+ "plazas_nombres": 276,
+ "nombres_distintos": 253,
  "nombres_tipo": [
   "Action",
   "AddCommGroup",
@@ -1607,7 +1633,6 @@
   "CategoryTheory.Monad",
   "CategoryTheory.MonoidalCategory",
   "CategoryTheory.NatTrans",
-  "CategoryTheory.Over",
   "CategoryTheory.Sheaf",
   "CategoryTheory.ShortComplex.Exact",
   "CauchySeq",
@@ -1621,6 +1646,8 @@
   "CommGroup",
   "CommMonoid",
   "CommRing",
+  "CommSemigroup",
+  "CommSemiring",
   "CompactSpace",
   "CompleteSpace",
   "Computable",
@@ -1643,6 +1670,8 @@
   "DerivedCategory.Q",
   "DifferentiableAt",
   "DifferentiableOn",
+  "DivisionRing",
+  "DivisionSemiring",
   "Ergodic",
   "EuclideanGeometry",
   "EuclideanSpace",
@@ -1670,6 +1699,7 @@
   "GCDMonoid",
   "GaloisField",
   "Group",
+  "GroupWithZero",
   "HasDerivAt",
   "HolderOnWith",
   "HolderWith",
@@ -1736,6 +1766,7 @@
   "ModuleCat",
   "Monoid",
   "MonoidHom",
+  "MonoidWithZero",
   "MulAction",
   "MvPolynomial",
   "Nat",
@@ -1782,6 +1813,8 @@
   "Ring",
   "RingHom",
   "SSet.Quasicategory",
+  "Semigroup",
+  "Semiring",
   "Set",
   "Set.Icc",
   "Set.Ico",
@@ -1825,7 +1858,7 @@
  "namespaces": [
   [
    "CategoryTheory",
-   21
+   20
   ],
   [
    "MeasureTheory",
@@ -1836,19 +1869,19 @@
    8
   ],
   [
-   "Real",
-   7
-  ],
-  [
    "Set",
    7
   ],
   [
-   "FirstOrder",
-   5
+   "Real",
+   7
   ],
   [
    "SimpleGraph",
+   5
+  ],
+  [
+   "FirstOrder",
    5
   ],
   [
@@ -1864,11 +1897,11 @@
    4
   ],
   [
-   "Nat",
+   "NumberField",
    3
   ],
   [
-   "Polynomial",
+   "Nat",
    3
   ]
  ],
@@ -1916,25 +1949,25 @@
   "variational-methods",
   "yoneda-lemma"
  ],
- "sumideros": 132,
+ "sumideros": 133,
  "fuentes": 1,
  "aislados": 0,
  "mas_reciben": [
   [
    "tactic-simp",
-   190,
+   194,
    2,
    "TACTICA"
   ],
   [
    "tactic-rewrite",
-   176,
+   180,
    1,
    "TACTICA"
   ],
   [
    "tactic-aesop",
-   155,
+   159,
    0,
    "TACTICA"
   ],
@@ -1951,22 +1984,22 @@
    "TACTICA"
   ],
   [
+   "ring-theory",
+   8,
+   16,
+   "CONCEPTO"
+  ],
+  [
+   "field-theory",
+   7,
+   6,
+   "CONCEPTO"
+  ],
+  [
    "tactic-omega",
    7,
    0,
    "TACTICA"
-  ],
-  [
-   "ring-theory",
-   6,
-   15,
-   "CONCEPTO"
-  ],
-  [
-   "homological-algebra-cat",
-   6,
-   4,
-   "CONCEPTO"
   ]
  ],
  "mas_emiten": [
@@ -1978,13 +2011,13 @@
   ],
   [
    "area-algebra",
-   36,
+   40,
    1,
    "AREA"
   ],
   [
    "area-analysis",
-   31,
+   32,
    1,
    "AREA"
   ],
@@ -2002,7 +2035,7 @@
   ],
   [
    "area-categorytheory",
-   20,
+   21,
    1,
    "AREA"
   ],
@@ -2022,15 +2055,15 @@
  "alcance_pilares": [
   [
    "fol-deduction",
-   361
+   366
   ],
   [
    "zfc-axioms",
-   327
+   332
   ],
   [
    "cat-basics",
-   49
+   50
   ],
   [
    "functors",
@@ -2083,103 +2116,123 @@
   },
   "funtor": {
    "grafo": {
-    "nodos": 362,
-    "morfismos": 1652,
-    "hash": "b4bcecf70a9722ea"
+    "nodos": 367,
+    "morfismos": 1687,
+    "hash": "fb89bc8faaf214f9"
    },
-   "medibles": 453,
-   "confirmadas": 284,
-   "invertidas": 67,
+   "medibles": 472,
+   "confirmadas": 300,
+   "invertidas": 69,
    "por_clase": {
     "curada": {
-     "medibles": 167,
-     "confirmadas": 128,
+     "medibles": 179,
+     "confirmadas": 139,
      "invertidas": 9,
-     "independientes": 30,
-     "tasa_pct": 76.64670658682635,
-     "nulo_pct": 36.648385131017676,
-     "factor": 2.0914074743761564,
-     "pares_del_nulo": 8205
+     "independientes": 31,
+     "tasa_pct": 77.6536312849162,
+     "nulo_pct": 40.1236612564867,
+     "factor": 1.9353575634218108,
+     "pares_del_nulo": 9057
     },
     "jerarquia": {
-     "medibles": 277,
-     "confirmadas": 147,
-     "invertidas": 58,
+     "medibles": 283,
+     "confirmadas": 151,
+     "invertidas": 60,
      "independientes": 72,
-     "tasa_pct": 53.068592057761734,
-     "nulo_pct": 24.693877551020407,
-     "factor": 2.149058686636632,
-     "pares_del_nulo": 6370
+     "tasa_pct": 53.35689045936396,
+     "nulo_pct": 24.55439459127228,
+     "factor": 2.1730077791585773,
+     "pares_del_nulo": 6508
     },
     "cobertura": {
-     "medibles": 9,
-     "confirmadas": 9,
+     "medibles": 10,
+     "confirmadas": 10,
      "invertidas": 0,
      "independientes": 0,
      "tasa_pct": 100.0,
      "nulo_pct": 100.0,
      "factor": 1.0,
-     "pares_del_nulo": 9
+     "pares_del_nulo": 10
     }
    },
-   "independientes": 102,
-   "azar_pct": 30.864642755666296,
+   "curada_por_tipo": {
+    "DEPENDENCY": {
+     "medibles": 102,
+     "confirmadas": 94,
+     "invertidas": 3,
+     "tasa_pct": 92.15686274509804,
+     "nulo_pct": 50.09102730819246,
+     "factor": 1.839787836214444,
+     "pares_del_nulo": 3845
+    },
+    "STUDY": {
+     "medibles": 77,
+     "confirmadas": 45,
+     "invertidas": 6,
+     "tasa_pct": 58.44155844155844,
+     "nulo_pct": 35.81911939706466,
+     "factor": 1.6315744056607842,
+     "pares_del_nulo": 2521
+    }
+   },
+   "independientes": 103,
+   "azar_pct": 32.107132349850794,
    "sin_envoltorio": {
-    "medibles": 428,
-    "confirmadas": 265,
-    "invertidas": 66,
-    "azar_pct": 31.34024811877161
+    "medibles": 446,
+    "confirmadas": 280,
+    "invertidas": 68,
+    "azar_pct": 32.588587806149036
    }
   },
   "fibracion": {
    "grafo": {
-    "nodos": 362,
-    "morfismos": 1652,
-    "hash": "b4bcecf70a9722ea"
+    "nodos": 367,
+    "morfismos": 1687,
+    "hash": "fb89bc8faaf214f9"
    },
-   "skills": 362,
-   "morfismos": 1652,
+   "skills": 367,
+   "morfismos": 1687,
    "areas": 23,
    "flechas_base": 73,
-   "pares": 6937,
+   "pares": 7032,
    "levantados": 24,
-   "tasa": 0.0035,
+   "tasa": 0.0034,
    "es_fibracion": false,
    "por_que_falla": {
-    "sin soporte del area de abajo": 6214,
-    "el mayor esta en otra fibra": 449,
-    "hay soporte pero ninguno domina": 250
+    "sin soporte del area de abajo": 6308,
+    "el mayor esta en otra fibra": 458,
+    "hay soporte pero ninguno domina": 242
    },
-   "morfismos_de_orden": 712,
-   "morfismos_dentro_de_area": 418,
-   "morfismos_que_cruzan": 115,
+   "morfismos_de_orden": 729,
+   "morfismos_dentro_de_area": 434,
+   "morfismos_que_cruzan": 116,
    "morfismos_al_fundacional": 179,
    "relaciones_entre_areas_por_clausura": 462,
-   "nulo_media": 0.0387,
+   "nulo_media": 0.0396,
    "fibras": {
-    "LinearAlgebra": 13,
-    "CategoryTheory": 24,
-    "Combinatorics": 23,
-    "Dynamics": 1,
     "AlgebraicTopology": 2,
-    "fundacional": 18,
-    "OrderTheory": 13,
-    "AlgebraicGeometry": 3,
-    "NumberTheory": 27,
-    "Topology": 23,
+    "Algebra": 62,
     "Analysis": 47,
-    "MeasureTheory": 5,
-    "RepresentationTheory": 2,
-    "RingTheory": 14,
+    "AlgebraicGeometry": 3,
+    "fundacional": 18,
     "Logic": 13,
-    "Computability": 14,
+    "Combinatorics": 23,
+    "CategoryTheory": 25,
+    "Topology": 23,
+    "OrderTheory": 13,
+    "RingTheory": 14,
     "GroupTheory": 4,
-    "FieldTheory": 2,
+    "Dynamics": 1,
+    "RepresentationTheory": 2,
     "ModelTheory": 1,
-    "Algebra": 58,
+    "LinearAlgebra": 13,
+    "NumberTheory": 27,
+    "Computability": 14,
     "SetTheory": 16,
     "Geometry": 24,
-    "Probability": 15
+    "Probability": 15,
+    "FieldTheory": 2,
+    "MeasureTheory": 5
    }
   },
   "emparejamiento": {
@@ -2189,14 +2242,14 @@
    "area_falla": 935,
    "area_excluidas": 642,
    "sin_skill": 230,
-   "skills_por_consulta": 7.032666666666667,
-   "skill_area_ok": 656,
-   "skill_area_mal": 1499,
+   "skills_por_consulta": 6.946,
+   "skill_area_ok": 677,
+   "skill_area_mal": 1478,
    "nulo_mayoria_area": "algebra",
    "nulo_mayoria_cruda": 88.58,
    "nulo_mayoria_equilibrada": 33.33,
    "area_equilibrada": 62.07,
-   "skill_area_equilibrada": 38.94
+   "skill_area_equilibrada": 39.07
   },
   "taxonomia": {
    "nivel": 2,

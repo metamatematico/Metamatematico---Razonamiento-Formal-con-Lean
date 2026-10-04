@@ -13,6 +13,7 @@
   --tactica:#a53a34; --tactica-soft:#f6e0dd;
   --estr:#a96e18;    --estr-soft:#f5e8d2;
   --nulo:#6a6f7d;    --nulo-soft:#e7e8ea;
+  --aditivo:#2b6a94;
   --code-bg:#efeade;
   --shadow:0 1px 2px rgba(30,25,10,.06), 0 8px 24px rgba(30,25,10,.07);
   --display:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
@@ -29,6 +30,7 @@
     --tactica:#e58b83; --tactica-soft:#331e1c;
     --estr:#e4ac54;    --estr-soft:#332815;
     --nulo:#9aa1b2;    --nulo-soft:#20242d;
+    --aditivo:#6fb3d9;
     --code-bg:#1d222b;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
   }
@@ -42,6 +44,7 @@
   --tactica:#e58b83; --tactica-soft:#331e1c;
   --estr:#e4ac54;    --estr-soft:#332815;
   --nulo:#9aa1b2;    --nulo-soft:#20242d;
+  --aditivo:#6fb3d9;
   --code-bg:#1d222b;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
 }
@@ -173,6 +176,7 @@ pre b{color:var(--text);font-weight:600}
 
 .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));
          gap:14px;margin:22px 0 28px;max-width:70ch}
+.rejilla.tres{grid-template-columns:repeat(auto-fit,minmax(232px,1fr));max-width:none}
 .tarj{border:1px solid var(--border);border-radius:11px;background:var(--surface);
       padding:15px 17px}
 .tarj h4{margin:0 0 6px;font-size:14px;color:var(--text);font-family:var(--mono)}
@@ -198,11 +202,11 @@ svg .ln{stroke:var(--muted);fill:none}
   <p class="toc-s">Las tres capas anteriores a la frontera:<br>qué contienen y qué está comprobado.</p>
   <ol>
     <li><a href="#que">Qué es, y qué no es</a></li>
-    <li><a href="#procedencia">Procedencia: 217 y 145</a></li>
+    <li><a href="#procedencia">Procedencia: 221 y 146</a></li>
     <li><a href="#objetos">Los objetos: cinco sorts</a></li>
     <li><a href="#pilares">Los diez fundacionales</a></li>
-    <li><a href="#curados">Los 200 conceptos curados</a></li>
-    <li><a href="#derivados">Los 145 leídos de Mathlib</a></li>
+    <li><a href="#curados">Los 204 conceptos curados</a></li>
+    <li><a href="#derivados">Los 146 leídos de Mathlib</a></li>
     <li><a href="#flechas">Las flechas, una por una</a></li>
     <li><a href="#vocabulario">El vocabulario</a></li>
     <li><a href="#nombres">Los nombres de Mathlib</a></li>
@@ -214,10 +218,10 @@ svg .ln{stroke:var(--muted);fill:none}
     <li><a href="#lazo">El grafo en el lazo por pasos</a></li>
   </ol>
   <p class="toc-f">
-    362 objetos · 1653 morfismos<br>
-    217 curados · 145 derivados<br>
-    4751 palabras clave<br>
-    230 nombres de Mathlib<br>
+    367 objetos · 1687 morfismos<br>
+    221 curados · 146 derivados<br>
+    4796 palabras clave<br>
+    229 nombres de Mathlib<br>
     0 ciclos de dependencia
   </p>
 </nav>
@@ -225,7 +229,7 @@ svg .ln{stroke:var(--muted);fill:none}
 <main>
   <header class="hero">
     <p class="hero-k"><span class="dot"></span>El grafo de conocimiento, en detalle · 21-09-2026</p>
-    <h1>362 objetos, 1 653 flechas, y de dónde sale <em>cada una</em></h1>
+    <h1>367 objetos, 1 687 morfismos, y de dónde sale <em>cada uno</em></h1>
     <p class="lede">Es el grafo que <strong>Metamatemático</strong> consulta
     para convertir una pregunta en castellano o en inglés en un enunciado de
     Lean&nbsp;4 que el kernel pueda verificar. Ocupa las tres capas que actúan
@@ -237,20 +241,20 @@ svg .ln{stroke:var(--muted);fill:none}
     quién escribió cada parte, qué evidencia respalda cada flecha y qué se ha
     medido de él — incluido lo que no funciona.</p>
     <div class="cifras">
-      <div><div class="n">362</div><div class="l">objetos</div></div>
-      <div><div class="n">1 653</div><div class="l">morfismos</div></div>
-      <div><div class="n">217</div><div class="l">hechos a mano</div></div>
-      <div><div class="n">145</div><div class="l">leídos de Mathlib</div></div>
-      <div><div class="n">230</div><div class="l">nombres de Mathlib</div></div>
+      <div><div class="n">367</div><div class="l">objetos</div></div>
+      <div><div class="n">1 687</div><div class="l">morfismos</div></div>
+      <div><div class="n">221</div><div class="l">hechos a mano</div></div>
+      <div><div class="n">146</div><div class="l">leídos de Mathlib</div></div>
+      <div><div class="n">229</div><div class="l">nombres de Mathlib</div></div>
     </div>
   </header>
 
   <section id="que">
     <div class="head"><span class="num">01</span><h2>Qué es, y qué no es</h2></div>
 
-    <p>Es una <strong>categoría finita</strong>: 362 objetos, 1 653 morfismos,
+    <p>Es una <strong>categoría finita</strong>: 367 objetos, 1 687 morfismos,
     identidad en cada objeto y composición por transitividad. No es un grafo de
-    etiquetas al que se le llame categoría — las 362 identidades están
+    etiquetas al que se le llame categoría — las 367 identidades están
     explícitas porque la definición las exige, y el constructor rechaza
     morfismos mal tipados.</p>
 
@@ -265,9 +269,16 @@ svg .ln{stroke:var(--muted);fill:none}
     <div class="nota v">
       <b>Lo que NO es</b>
       <p><strong>No es el grafo de Mathlib.</strong> Mathlib son 7 747 módulos y
-      21 446 aristas de import; aquí hay 362 objetos. Los 123 nodos de módulo
+      21 446 aristas de import; aquí hay 367 objetos. Los 124 nodos de módulo
       que sí vienen de Mathlib son una selección por umbral de teoremas, no una
       copia reducida.</p>
+      <p><strong>Mathlib es otra categoría, y no se mezcla con esta.</strong> Es
+      la de Lean: sus declaraciones y lo que el kernel comprueba entre ellas.
+      El grafo se relaciona con ella por la denotación, que lleva cada
+      concepto a las constantes de Lean que lo denotan (§11); es una
+      correspondencia, no un funtor, y está demostrado. Lean y
+      Mathlib hacen de mapas que robustecen esta categoría; no la
+      sustituyen.</p>
       <p><strong>No contiene los hechos.</strong> Los 183 433 teoremas y lemas
       de Mathlib viven en una lista plana aparte, que se alcanza por otra vía.
       El grafo dice <em>de qué habla</em> algo; la lista dice <em>qué es
@@ -282,14 +293,14 @@ svg .ln{stroke:var(--muted);fill:none}
       <b>Se puede recorrer entero</b>
       <p>Todo lo que describe este documento está en
       <strong><a href="https://claude.ai/code/artifact/eeb735d8-9854-490b-91e1-53c2ff9bad09">el
-      explorador interactivo</a></strong>: los 362 nodos con su ficha completa,
+      explorador interactivo</a></strong>: los 367 nodos con su ficha completa,
       filtro por sort y área, búsqueda por identificador, nombre o palabra
       clave, y las dos vecindades de cada nodo navegables.</p>
     </div>
   </section>
 
   <section id="procedencia">
-    <div class="head"><span class="num">02</span><h2>Procedencia: <span class="g">217</span> y <span class="v">145</span></h2></div>
+    <div class="head"><span class="num">02</span><h2>Procedencia: <span class="g">221</span> y <span class="v">146</span></h2></div>
 
     <p>La pregunta que más confunde al mirar el grafo es cuánto de él es nuestro
     y cuánto viene de Mathlib. La respuesta está en el propio dato: cada nodo
@@ -297,55 +308,55 @@ svg .ln{stroke:var(--muted);fill:none}
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Reparto de los 362 objetos del grafo por procedencia. 217 son nuestros, escritos a mano: 200 conceptos con veredicto categórico, 9 tácticas, 6 estrategias y 2 nodos que el veredicto movió a la capa de área, y ninguno lleva campo origen. 145 vienen de Mathlib: 123 nodos de módulo con origen igual a mathlib y 22 nodos de área con origen igual a jerarquia-mathlib, y los dos grupos van marcados interpretado igual a False porque nadie los ha leído categóricamente. Debajo, el mismo reparto aplicado a las flechas: de los 1290 morfismos que no son identidades, 869 van enteramente entre nodos nuestros, 298 salen de un nodo nuestro hacia uno de Mathlib o al revés, y 123 son internas a los nodos de Mathlib y reproducen su anidamiento de módulos." viewBox="0 0 1000 320" style="min-width:660px">
-  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">LOS 362 OBJETOS</text>
+<svg role="img" aria-label="Reparto de los 367 objetos del grafo por procedencia. 221 son nuestros, escritos a mano: 204 conceptos con veredicto categórico, 9 tácticas, 6 estrategias y 2 nodos que el veredicto movió a la capa de área, y ninguno lleva campo origen. 146 vienen de Mathlib: 124 nodos de módulo con origen igual a mathlib y 22 nodos de área con origen igual a jerarquia-mathlib, y los dos grupos van marcados interpretado igual a False porque nadie los ha leído categóricamente. Debajo, el mismo reparto aplicado a las flechas: de los 1320 morfismos que no son identidades, 892 van enteramente entre nodos nuestros, 304 salen de un nodo nuestro hacia uno de Mathlib o al revés, y 124 son internas a los nodos de Mathlib y reproducen su anidamiento de módulos." viewBox="0 0 1000 320" style="min-width:660px">
+  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">LOS 367 OBJETOS</text>
 
-  <rect x="16" y="30" width="575" height="42" rx="7" fill="var(--nuestro)" opacity=".92"/>
-  <text x="34" y="56" font-size="13.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">NUESTROS · 217</text>
+  <rect x="16" y="30" width="578" height="42" rx="7" fill="var(--nuestro)" opacity=".92"/>
+  <text x="34" y="56" font-size="13.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">NUESTROS · 221</text>
   <text x="196" y="56" font-size="11.5" fill="#fff" opacity=".85" font-family="'IBM Plex Mono',monospace">origen = None</text>
 
-  <rect x="599" y="30" width="385" height="42" rx="7" fill="var(--mathlib)" opacity=".92"/>
-  <text x="617" y="56" font-size="13.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">DE MATHLIB · 145</text>
-  <text x="787" y="56" font-size="11.5" fill="#fff" opacity=".85" font-family="'IBM Plex Mono',monospace">interpretado = False</text>
+  <rect x="602" y="30" width="382" height="42" rx="7" fill="var(--mathlib)" opacity=".92"/>
+  <text x="620" y="56" font-size="13.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">DE MATHLIB · 146</text>
+  <text x="790" y="56" font-size="11.5" fill="#fff" opacity=".85" font-family="'IBM Plex Mono',monospace">interpretado = False</text>
 
-  <rect x="16" y="80" width="529" height="30" rx="5" fill="var(--nuestro)" opacity=".55"/>
-  <text class="t" x="30" y="100" font-size="11.5" font-weight="600">CONCEPTO · 200</text>
-  <rect x="549" y="80" width="24" height="30" rx="5" fill="var(--tactica)" opacity=".8"/>
-  <rect x="577" y="80" width="16" height="30" rx="5" fill="var(--estr)" opacity=".8"/>
-  <rect x="597" y="80" width="325" height="30" rx="5" fill="var(--mathlib)" opacity=".5"/>
-  <text class="t" x="611" y="100" font-size="11.5" font-weight="600">MODULO · 123</text>
-  <rect x="926" y="80" width="58" height="30" rx="5" fill="var(--mathlib)" opacity=".78"/>
+  <rect x="16" y="80" width="534" height="30" rx="5" fill="var(--nuestro)" opacity=".55"/>
+  <text class="t" x="30" y="100" font-size="11.5" font-weight="600">CONCEPTO · 204</text>
+  <rect x="554" y="80" width="24" height="30" rx="5" fill="var(--tactica)" opacity=".8"/>
+  <rect x="582" y="80" width="16" height="30" rx="5" fill="var(--estr)" opacity=".8"/>
+  <rect x="602" y="80" width="322" height="30" rx="5" fill="var(--mathlib)" opacity=".5"/>
+  <text class="t" x="616" y="100" font-size="11.5" font-weight="600">MODULO · 124</text>
+  <rect x="928" y="80" width="56" height="30" rx="5" fill="var(--mathlib)" opacity=".78"/>
 
-  <text class="d" x="16" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">CONCEPTO 200</text>
+  <text class="d" x="16" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">CONCEPTO 204</text>
   <text class="d" x="150" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">TACTICA 9</text>
   <text class="d" x="250" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">ESTRATEGIA 6</text>
-  <text class="d" x="390" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">MODULO 123</text>
+  <text class="d" x="390" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">MODULO 124</text>
   <text class="d" x="520" y="128" font-size="10.5" font-family="'IBM Plex Mono',monospace">AREA 24</text>
 
   <line x1="16" y1="150" x2="984" y2="150" stroke="var(--border)" stroke-width="1"/>
-  <text class="m d" x="16" y="176" font-size="10.5" letter-spacing="1.3">LAS 1 290 FLECHAS QUE NO SON IDENTIDADES</text>
+  <text class="m d" x="16" y="176" font-size="10.5" letter-spacing="1.3">LAS 1 320 FLECHAS QUE NO SON IDENTIDADES</text>
 
-  <rect x="16" y="190" width="647" height="38" rx="7" fill="var(--nuestro)" opacity=".85"/>
-  <text x="34" y="214" font-size="12.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">entre nodos nuestros · 869</text>
+  <rect x="16" y="190" width="649" height="38" rx="7" fill="var(--nuestro)" opacity=".85"/>
+  <text x="34" y="214" font-size="12.5" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">entre nodos nuestros · 892</text>
 
-  <rect x="667" y="190" width="222" height="38" rx="7" fill="var(--estr)" opacity=".82"/>
-  <text x="682" y="214" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">la costura · 298</text>
+  <rect x="669" y="190" width="221" height="38" rx="7" fill="var(--estr)" opacity=".82"/>
+  <text x="684" y="214" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">la costura · 304</text>
 
-  <rect x="893" y="190" width="91" height="38" rx="7" fill="var(--mathlib)" opacity=".85"/>
-  <text x="901" y="214" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">Mathlib · 123</text>
+  <rect x="894" y="190" width="90" height="38" rx="7" fill="var(--mathlib)" opacity=".85"/>
+  <text x="902" y="214" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">Mathlib · 124</text>
 
-  <text class="d" x="16" y="250" font-size="11">571 traducción · 291 dependencia · 7 analogía</text>
-  <text class="d" x="682" y="250" font-size="11">145 hacia Mathlib</text>
-  <text class="d" x="682" y="266" font-size="11">153 de vuelta</text>
-  <text class="d" x="893" y="250" font-size="11">anidamiento</text>
-  <text class="d" x="893" y="266" font-size="11">de módulos</text>
+  <text class="d" x="16" y="250" font-size="11">583 traducción · 302 dependencia y estudio · 7 analogía</text>
+  <text class="d" x="684" y="250" font-size="11">146 hacia Mathlib</text>
+  <text class="d" x="684" y="266" font-size="11">158 de vuelta</text>
+  <text class="d" x="894" y="250" font-size="11">anidamiento</text>
+  <text class="d" x="894" y="266" font-size="11">de módulos</text>
 
   <rect x="16" y="284" width="968" height="30" rx="7" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.1"/>
-  <text class="t" x="34" y="304" font-size="11.5">Sólo <tspan font-weight="600">123 flechas de 1 290</tspan> vienen tal cual de Mathlib. Las otras 1 167 las pusimos nosotros — 566 de ellas con una cuota medida sobre Mathlib que las respalda.</text>
+  <text class="t" x="34" y="304" font-size="11.5">Sólo <tspan font-weight="600">124 flechas de 1 320</tspan> vienen tal cual de Mathlib. Las otras 1 196 las pusimos nosotros — 578 de ellas con una cuota medida sobre Mathlib que las respalda.</text>
 </svg>
       </div>
       <figcaption><b>Fig. 1 —</b> Procedencia de objetos y flechas. El campo
-      <code>origen</code> distingue los tres grupos, y los 145 derivados llevan
+      <code>origen</code> distingue los tres grupos, y los 146 derivados llevan
       además <code>interpretado=False</code> precisamente para que no se
       confundan con los curados: dicen <em>dónde vive</em> algo en el código,
       no <em>qué es</em>.</figcaption>
@@ -355,11 +366,11 @@ svg .ln{stroke:var(--muted);fill:none}
       <table>
         <thead><tr><th>grupo</th><th class="mono">cuántos</th><th class="mono">origen</th><th>quién lo escribió</th></tr></thead>
         <tbody>
-          <tr><td><strong>CONCEPTO</strong></td><td class="mono">200</td><td class="mono">—</td><td>a mano, con veredicto categórico: «un objeto es un grupo, las flechas son homomorfismos»</td></tr>
+          <tr><td><strong>CONCEPTO</strong></td><td class="mono">204</td><td class="mono">—</td><td>a mano, con veredicto categórico: «un objeto es un grupo, las flechas son homomorfismos»</td></tr>
           <tr><td><strong>AREA</strong> movidos</td><td class="mono">2</td><td class="mono">—</td><td>a mano: <code>zfc-axioms</code> y <code>lean-kernel</code>, que el veredicto pasó a la capa de área</td></tr>
           <tr><td><strong>TACTICA</strong></td><td class="mono">9</td><td class="mono">—</td><td>a mano — las herramientas de prueba de Lean</td></tr>
           <tr><td><strong>ESTRATEGIA</strong></td><td class="mono">6</td><td class="mono">—</td><td>a mano — formas de demostrar</td></tr>
-          <tr><td><strong>MODULO</strong></td><td class="mono">123</td><td class="mono">mathlib</td><td>generado desde la taxonomía de módulos, con umbral de teoremas</td></tr>
+          <tr><td><strong>MODULO</strong></td><td class="mono">124</td><td class="mono">mathlib</td><td>generado desde la taxonomía de módulos, con umbral de teoremas</td></tr>
           <tr><td><strong>AREA</strong></td><td class="mono">22</td><td class="mono">jerarquia-mathlib</td><td>generado desde los nombres de rama de Mathlib</td></tr>
         </tbody>
       </table>
@@ -377,16 +388,16 @@ svg .ln{stroke:var(--muted);fill:none}
 
     <div class="rejilla">
       <div class="tarj">
-        <h4 style="color:var(--nuestro)">CONCEPTO · 200</h4>
+        <h4 style="color:var(--nuestro)">CONCEPTO · 204</h4>
         <p>Lleva veredicto categórico. <strong>Es el único sort que aporta
         nombres de Mathlib al prompt.</strong></p>
-        <span class="kv">158 con nombres, 6 callan · 42 sin<br>1 395 palabras clave · 7,0 de media</span>
+        <span class="kv">162 con nombres, 10 callan · 42 sin<br>1 416 palabras clave · 6,9 de media</span>
       </div>
       <div class="tarj">
-        <h4 style="color:var(--mathlib)">MODULO · 123</h4>
+        <h4 style="color:var(--mathlib)">MODULO · 124</h4>
         <p>Dice dónde vive algo en el código de Mathlib, no qué es. Aporta
         estructura, no vocabulario verificado.</p>
-        <span class="kv">0 con nombres<br>2 952 palabras clave · 24,0 de media</span>
+        <span class="kv">0 con nombres<br>2 976 palabras clave · 24,0 de media</span>
       </div>
       <div class="tarj">
         <h4 style="color:var(--mathlib)">AREA · 24</h4>
@@ -396,7 +407,7 @@ svg .ln{stroke:var(--muted);fill:none}
       </div>
       <div class="tarj">
         <h4 style="color:var(--tactica)">TACTICA · 9</h4>
-        <p><code>simp</code>, <code>ring</code>, <code>omega</code>… Reciben 585
+        <p><code>simp</code>, <code>ring</code>, <code>omega</code>… Reciben 597
         flechas y sólo emiten 11, todas hacia las 6 estrategias: cuatro de
         las nueve son sumideros puros.</p>
         <span class="kv">0 palabras clave · area = None</span>
@@ -421,8 +432,8 @@ svg .ln{stroke:var(--muted);fill:none}
     <h3>Los cuatro niveles</h3>
 
     <pre>nivel 0   <b> 10</b>   los fundacionales — el suelo del sistema
-nivel 1   <b> 59</b>   las grandes ramas
-nivel 2   <b>164</b>   los dominios
+nivel 1   <b> 62</b>   las grandes ramas
+nivel 2   <b>165</b>   los dominios
 nivel 3   <b>129</b>   las sub-ramas</pre>
   </section>
 
@@ -456,8 +467,8 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Alcance de cada uno de los diez nodos fundacionales, medido siguiendo flechas hacia delante sin límite de saltos, sobre un total de 362 nodos. fol-deduction alcanza 361, es decir todo el grafo salvo él mismo. zfc-axioms alcanza 327. cat-basics 49, functors 37, cic 29, limits 23, fol-metatheory 22, lean-kernel 19, y ordinals y nat-trans 7 cada uno. La lectura es que la lógica de primer orden es la raíz efectiva del grafo entero, y lo es por una sola arista curada que va de fol-deduction a zfc-axioms." viewBox="0 0 1000 270" style="min-width:620px">
-  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">NODOS QUE ALCANZA · SOBRE 362</text>
+<svg role="img" aria-label="Alcance de cada uno de los diez nodos fundacionales, medido siguiendo flechas hacia delante sin límite de saltos, sobre un total de 367 nodos. fol-deduction alcanza 366, es decir todo el grafo salvo él mismo. zfc-axioms alcanza 332. cat-basics 50, functors 37, cic 29, limits 23, fol-metatheory 22, lean-kernel 19, y ordinals y nat-trans 7 cada uno. La lectura es que la lógica de primer orden es la raíz efectiva del grafo entero, y lo es por una sola arista curada que va de fol-deduction a zfc-axioms." viewBox="0 0 1000 270" style="min-width:620px">
+  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">NODOS QUE ALCANZA · SOBRE 367</text>
   <line x1="228" y1="26" x2="228" y2="230" stroke="var(--border)" stroke-width="1"/>
   <line x1="428" y1="26" x2="428" y2="230" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>
   <line x1="628" y1="26" x2="628" y2="230" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>
@@ -467,16 +478,16 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
   <text class="d" x="828" y="248" font-size="10" text-anchor="middle" font-family="'IBM Plex Mono',monospace">300</text>
 
   <text class="m" x="16" y="44" font-size="11.5">fol-deduction</text>
-  <rect x="228" y="34" width="722" height="14" rx="3" fill="var(--nuestro)" opacity=".92"/>
-  <text class="m" x="958" y="45" font-size="11" fill="var(--nuestro)">361</text>
+  <rect x="228" y="34" width="732" height="14" rx="3" fill="var(--nuestro)" opacity=".92"/>
+  <text class="m" x="968" y="45" font-size="11" fill="var(--nuestro)">366</text>
 
   <text class="m" x="16" y="66" font-size="11.5">zfc-axioms</text>
-  <rect x="228" y="56" width="654" height="14" rx="3" fill="var(--nuestro)" opacity=".92"/>
-  <text class="m" x="890" y="67" font-size="11" fill="var(--nuestro)">327</text>
+  <rect x="228" y="56" width="664" height="14" rx="3" fill="var(--nuestro)" opacity=".92"/>
+  <text class="m" x="900" y="67" font-size="11" fill="var(--nuestro)">332</text>
 
   <text class="m" x="16" y="88" font-size="11.5">cat-basics</text>
-  <rect x="228" y="78" width="98" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
-  <text class="m d" x="334" y="89" font-size="11">49</text>
+  <rect x="228" y="78" width="100" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
+  <text class="m d" x="336" y="89" font-size="11">50</text>
 
   <text class="m" x="16" y="110" font-size="11.5">functors</text>
   <rect x="228" y="100" width="74" height="14" rx="3" fill="var(--nuestro)" opacity=".62"/>
@@ -504,7 +515,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
 </svg>
       </div>
       <figcaption><b>Fig. 2 —</b> Alcance de los pilares.
-      <code>fol-deduction</code> llega a 361 de 362 nodos: la lógica de primer
+      <code>fol-deduction</code> llega a 366 de 367 nodos: la lógica de primer
       orden es la raíz efectiva del grafo entero.</figcaption>
     </figure>
 
@@ -538,13 +549,13 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
   </section>
 
   <section id="curados">
-    <div class="head"><span class="num">05</span><h2>Los 200 conceptos <span class="g">curados</span></h2></div>
+    <div class="head"><span class="num">05</span><h2>Los 204 conceptos <span class="g">curados</span></h2></div>
 
     <p>Son los que llevan veredicto categórico. Su reparto por área dice
     dónde está trabajada la ontología y dónde no.</p>
 
     <p>La columna <strong>ramas</strong> es la que cambió con el veredicto
-    sobre las 48: <strong>33 de los 200</strong> no son conceptos sino
+    sobre las 48: <strong>33 de los 204</strong> no son conceptos sino
     <em>estructura de enrutamiento</em> — marca <code>T</code>, porque no son
     objetos, y rol <code>rama</code>, porque sí reparten consultas hacia sus
     hijos. Antes esas dos cosas compartían columna y el nodo se contradecía
@@ -556,7 +567,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
       <table>
         <thead><tr><th>área</th><th class="mono">nodos</th><th class="mono">de ellos ramas</th><th>algunos de ellos</th></tr></thead>
         <tbody>
-          <tr><td><strong>algebra</strong></td><td class="mono">46</td><td class="mono">1</td><td class="mono">abelian-groups · bases-and-dimension · bilinear-forms · canonical-forms · character-modules</td></tr>
+          <tr><td><strong>algebra</strong></td><td class="mono">50</td><td class="mono">1</td><td class="mono">abelian-groups · bases-and-dimension · bilinear-forms · canonical-forms · character-modules</td></tr>
           <tr><td><strong>analysis</strong></td><td class="mono">25</td><td class="mono">3</td><td class="mono">banach-spaces · complex-analysis · conformal-maps · contour-integration · convexity</td></tr>
           <tr><td><strong>geometry</strong></td><td class="mono">21</td><td class="mono">1</td><td class="mono">affine-varieties · algebraic-geometry · circle-geometry · collinearity-coplanarity · complex-geometry</td></tr>
           <tr><td><strong>number-theory</strong></td><td class="mono">17</td><td class="mono">5</td><td class="mono">algebraic-number-theory · analytic-number-theory · arithmetic-geometry · diophantine-equations · divisibility-gcd</td></tr>
@@ -575,7 +586,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
 
     <div class="nota a">
       <b>El desequilibrio es informativo, y explica un resultado negativo</b>
-      <p>46 nodos de álgebra frente a 10 de teoría de conjuntos. Y los de
+      <p>50 nodos de álgebra frente a 10 de teoría de conjuntos. Y los de
       álgebra son casi todos <strong>álgebra abstracta</strong>: grupos, anillos,
       cohomología. Cuando se midieron tres emparejadores distintos contra un
       banco de matemática escolar, los tres perdieron contra decir siempre
@@ -586,17 +597,19 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
       aquí.</p>
     </div>
 
-    <p><strong>48 de los 200 conceptos no aportan ningún nombre de
+    <p><strong>52 de los 204 conceptos no aportan ningún nombre de
     Mathlib</strong>: 42 porque no tienen ninguno —<code>analytic-number-theory</code>,
     <code>computability-theory</code>, <code>convex-optimization</code>,
-    <code>enumerative-combinatorics</code>…— y 6 de la última tanda porque
-    callan hasta que un banco que contenga su terreno diga que aportan. Existen como concepto, se pueden
+    <code>enumerative-combinatorics</code>…— y 10 callan: 6 de la tanda 2, hasta que un banco
+    que contenga su terreno diga que aportan, y los 4 de la tanda 3, que entran por la
+    correspondencia con Lean y no por vocabulario. Diez de los 42 sin nombres denotan
+    algo en Lean desde la tanda 3, por anclas que el prompt no ve. Existen como concepto, se pueden
     alcanzar por palabra clave y abren el cono de su área, pero no llevan
     vocabulario verificado al prompt.</p>
   </section>
 
   <section id="derivados">
-    <div class="head"><span class="num">06</span><h2>Los 145 leídos de <span class="v">Mathlib</span></h2></div>
+    <div class="head"><span class="num">06</span><h2>Los 146 leídos de <span class="v">Mathlib</span></h2></div>
 
     <p>No están copiados: están <em>generados</em> por un script que lee la
     taxonomía de módulos de Mathlib y se queda con los que superan un umbral de
@@ -623,7 +636,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
       no identificadores». En <code>mathlib-geometry-euclidean</code> son
       <code>excenter</code>, <code>point</code>, <code>dist</code>,
       <code>vsub</code>, <code>touchpoint</code>.</p>
-      <p>De ahí que aporten 2 952 de las 4 751 palabras clave del grafo — 24 por
+      <p>De ahí que aporten 2 976 de las 4 796 palabras clave del grafo — 24 por
       nodo frente a 6,5 de los nuestros — y ningún nombre de Mathlib.</p>
     </div>
 
@@ -646,11 +659,11 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
     π&nbsp;:&nbsp;Skills&nbsp;→&nbsp;Áreas. Cada uno abre 9,5 miembros directos
     de mediana; su cono entero, 15.</p>
 
-    <pre>area-algebra          36 hijos · 15 kwarea-measuretheory       9 · 11
-area-analysis         31 · 27        area-algebraicgeometry   8 ·  9
+    <pre>area-algebra          40 hijos · 15 kwarea-measuretheory       9 · 11
+area-analysis         32 · 27        area-algebraicgeometry   8 ·  9
 area-ringtheory       23 · 19        area-grouptheory         7 · 13
 area-topology         22 · 23        area-probability         7 · 17
-area-categorytheory   20 · 19        area-computability       6 · 18
+area-categorytheory   21 · 19        area-computability       6 · 18
 area-linearalgebra    19 · 18        area-algebraictopology   5 · 12
 area-numbertheory     17 · 29        area-fieldtheory         4 · 11
 area-ordertheory      16 · 24        area-dynamics            3 · 16
@@ -668,36 +681,36 @@ area-geometry         10 · 22        area-representationtheory  3 · 11</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Desglose de los 1653 morfismos del grafo por tipo y por procedencia. Las 624 dependencias, la lectura de Lean, se reparten en 193 curadas a mano sin metadatos de construcción, 298 derivadas de la jerarquía de módulos de Mathlib, 123 de cobertura que cosen los nodos generados a su área, y 10 con una construcción matemática nombrada explícitamente como el colapso o los funtores de grupos a anillos. A su lado, 89 flechas de estudio: el orden de estudio, lo que Lean no ve y hace navegable el grafo, con 4 construcciones nombradas como la localización o la homología. Las 571 traducciones son sólo 4 traducciones reales entre pilares; las otras 567 son aristas de concepto a táctica, y 566 de ellas llevan una cuota medida sobre Mathlib que dice qué porcentaje de las pruebas de esa área usan esa táctica. Las 7 analogías son correspondencias débiles marcadas explícitamente como tales. Y las 362 identidades son una por objeto, como exige la definición de categoría." viewBox="0 0 1000 400" style="min-width:680px">
-  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">DEPENDENCY · 624, LA LECTURA DE LEAN — Y STUDY · 89, EL ORDEN DE ESTUDIO</text>
-  <rect x="16" y="28" width="255" height="34" rx="6" fill="var(--nuestro)" opacity=".9"/>
-  <text x="30" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">curadas a mano · 193</text>
-  <rect x="275" y="28" width="393" height="34" rx="6" fill="var(--mathlib)" opacity=".82"/>
-  <text x="289" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">jerarquía de módulos · 298</text>
-  <rect x="672" y="28" width="162" height="34" rx="6" fill="var(--mathlib)" opacity=".55"/>
-  <text class="t" x="686" y="50" font-size="12" font-weight="600">cobertura · 123</text>
-  <rect x="838" y="28" width="13" height="34" rx="4" fill="var(--estr)" opacity=".85"/>
-  <rect x="859" y="28" width="117" height="34" rx="6" fill="var(--nuestro)" opacity=".42"/>
-  <text class="t" x="869" y="50" font-size="12" font-weight="600">STUDY · 89</text>
+<svg role="img" aria-label="Desglose de los 1687 morfismos del grafo por tipo y por procedencia. Las 633 dependencias, la lectura de Lean, se reparten en 195 curadas a mano sin metadatos de construcción, 304 derivadas de la jerarquía de módulos de Mathlib, 124 de cobertura que cosen los nodos generados a su área, y 10 con una construcción matemática nombrada explícitamente como el colapso o los funtores de grupos a anillos. A su lado, 97 flechas de estudio: el orden de estudio, lo que Lean no ve y hace navegable el grafo, con 4 construcciones nombradas como la localización o la homología. Las 583 traducciones son sólo 4 traducciones reales entre pilares; las otras 579 son aristas de concepto a táctica, y 578 de ellas llevan una cuota medida sobre Mathlib que dice qué porcentaje de las pruebas de esa área usan esa táctica. Las 7 analogías son correspondencias débiles marcadas explícitamente como tales. Y las 367 identidades son una por objeto, como exige la definición de categoría." viewBox="0 0 1000 400" style="min-width:680px">
+  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">DEPENDENCY · 633, LA LECTURA DE LEAN — Y STUDY · 97, EL ORDEN DE ESTUDIO</text>
+  <rect x="16" y="28" width="253" height="34" rx="6" fill="var(--nuestro)" opacity=".9"/>
+  <text x="30" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">curadas a mano · 195</text>
+  <rect x="273" y="28" width="395" height="34" rx="6" fill="var(--mathlib)" opacity=".82"/>
+  <text x="287" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">jerarquía de módulos · 304</text>
+  <rect x="672" y="28" width="161" height="34" rx="6" fill="var(--mathlib)" opacity=".55"/>
+  <text class="t" x="686" y="50" font-size="12" font-weight="600">cobertura · 124</text>
+  <rect x="837" y="28" width="13" height="34" rx="4" fill="var(--estr)" opacity=".85"/>
+  <rect x="858" y="28" width="126" height="34" rx="6" fill="var(--nuestro)" opacity=".42"/>
+  <text class="t" x="868" y="50" font-size="12" font-weight="600">STUDY · 97</text>
   <text class="d" x="16" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">sin construcción declarada</text>
-  <text class="d" x="275" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">construccion=jerarquia</text>
+  <text class="d" x="273" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">construccion=jerarquia</text>
   <text class="d" x="672" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">construccion=cobertura</text>
-  <text class="d" x="851" y="94" font-size="10.5" font-family="'IBM Plex Mono',monospace" text-anchor="end">10 nombradas ↑</text>
-  <text class="d" x="859" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">Lean no lo ve</text>
+  <text class="d" x="850" y="94" font-size="10.5" font-family="'IBM Plex Mono',monospace" text-anchor="end">10 nombradas ↑</text>
+  <text class="d" x="858" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">Lean no lo juzga</text>
 
   <line x1="16" y1="112" x2="984" y2="112" stroke="var(--border)" stroke-width="1"/>
-  <text class="m d" x="16" y="136" font-size="10.5" letter-spacing="1.3">TRANSLATION · 571 — y sólo 4 son traducciones entre pilares</text>
-  <rect x="16" y="148" width="313" height="34" rx="6" fill="var(--tactica)" opacity=".72"/>
-  <text x="30" y="170" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">→ tactic-simp · 188</text>
-  <rect x="333" y="148" width="290" height="34" rx="6" fill="var(--tactica)" opacity=".58"/>
-  <text x="347" y="170" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">→ tactic-rewrite · 174</text>
-  <rect x="627" y="148" width="255" height="34" rx="6" fill="var(--tactica)" opacity=".44"/>
-  <text class="t" x="641" y="170" font-size="12" font-weight="600">→ tactic-aesop · 153</text>
-  <rect x="886" y="148" width="50" height="34" rx="6" fill="var(--tactica)" opacity=".3"/>
-  <rect x="940" y="148" width="37" height="34" rx="6" fill="var(--tactica)" opacity=".22"/>
-  <rect x="977" y="148" width="7" height="34" rx="3" fill="var(--estr)" opacity=".9"/>
-  <text class="d" x="16" y="198" font-size="10.5" font-family="'IBM Plex Mono',monospace">567 aristas concepto → táctica · 566 con su cuota medida</text>
-  <text class="d" x="880" y="214" font-size="10.5" font-family="'IBM Plex Mono',monospace">ring 30 · ind 17 · omega 5</text>
+  <text class="m d" x="16" y="136" font-size="10.5" letter-spacing="1.3">TRANSLATION · 583 — y sólo 4 son traducciones entre pilares</text>
+  <rect x="16" y="148" width="314" height="34" rx="6" fill="var(--tactica)" opacity=".72"/>
+  <text x="30" y="170" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">→ tactic-simp · 192</text>
+  <rect x="334" y="148" width="291" height="34" rx="6" fill="var(--tactica)" opacity=".58"/>
+  <text x="348" y="170" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">→ tactic-rewrite · 178</text>
+  <rect x="629" y="148" width="257" height="34" rx="6" fill="var(--tactica)" opacity=".44"/>
+  <text class="t" x="643" y="170" font-size="12" font-weight="600">→ tactic-aesop · 157</text>
+  <rect x="890" y="148" width="49" height="34" rx="6" fill="var(--tactica)" opacity=".3"/>
+  <rect x="943" y="148" width="35" height="34" rx="6" fill="var(--tactica)" opacity=".22"/>
+  <rect x="978" y="148" width="6" height="34" rx="3" fill="var(--estr)" opacity=".9"/>
+  <text class="d" x="16" y="198" font-size="10.5" font-family="'IBM Plex Mono',monospace">579 aristas concepto → táctica · 578 con su cuota medida</text>
+  <text class="d" x="984" y="198" font-size="10.5" font-family="'IBM Plex Mono',monospace" text-anchor="end">ring 30 · ind 17 · omega 5</text>
   <text x="977" y="214" font-size="10.5" fill="var(--estr)" font-family="'IBM Plex Mono',monospace" text-anchor="end">4 entre pilares ↑</text>
 
   <line x1="16" y1="232" x2="984" y2="232" stroke="var(--border)" stroke-width="1"/>
@@ -705,22 +718,22 @@ area-geometry         10 · 22        area-representationtheory  3 · 11</pre>
   <rect x="16" y="268" width="120" height="26" rx="6" fill="var(--estr)" opacity=".75"/>
   <text class="t" x="146" y="286" font-size="11.5">homología en álgebra y en topología · definibilidad ↔ computabilidad · cohomología étale…</text>
 
-  <text class="m d" x="16" y="326" font-size="10.5" letter-spacing="1.3">IDENTITY · 362 — una por objeto</text>
+  <text class="m d" x="16" y="326" font-size="10.5" letter-spacing="1.3">IDENTITY · 367 — una por objeto</text>
   <rect x="16" y="338" width="968" height="26" rx="6" fill="var(--nulo)" opacity=".45"/>
   <text class="t" x="30" y="356" font-size="11.5" font-weight="600">no son decorativas: la definición de categoría las exige, y sin ellas la composición no tiene neutro</text>
 
   <rect x="16" y="376" width="968" height="22" rx="5" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
-  <text class="t" x="30" y="391" font-size="11">624 + 89 + 571 + 7 + 362 = <tspan font-family="'IBM Plex Mono',monospace" font-weight="600">1 653</tspan></text>
+  <text class="t" x="30" y="391" font-size="11">633 + 97 + 583 + 7 + 367 = <tspan font-family="'IBM Plex Mono',monospace" font-weight="600">1 687</tspan></text>
 </svg>
       </div>
-      <figcaption><b>Fig. 3 —</b> Los 1 653 morfismos por tipo y procedencia. Las
+      <figcaption><b>Fig. 3 —</b> Los 1 687 morfismos por tipo y procedencia. Las
       flechas a mano son de dos lecturas: la de Lean y el orden de estudio. El
       tipo <code>TRANSLATION</code> está dominado por aristas
       concepto&nbsp;→&nbsp;táctica: sólo cuatro son traducciones entre pilares en
       el sentido de Curry-Howard.</figcaption>
     </figure>
 
-    <h3>Las 566 aristas a tácticas que llevan una cuota medida</h3>
+    <h3>Las 578 aristas a tácticas que llevan una cuota medida</h3>
 
     <p>No dicen «este concepto se relaciona con esta táctica». Dicen
     <strong>qué porcentaje de las pruebas de esa área usan esa táctica en
@@ -781,9 +794,9 @@ probability    simp <b>52 %</b> · rewrite 28 % · aesop     11 %</pre>
     palabra clave que case, un nodo sólo se alcanza recorriendo flechas desde
     otro.</p>
 
-    <pre>palabras clave declaradas   <b>4 751</b>
-distintas                   <b>2 343</b>   → 2 408 son repeticiones entre nodos
-frases de varias palabras     <b>698</b>   valen más que un token suelto
+    <pre>palabras clave declaradas   <b>4 796</b>
+distintas                   <b>2 368</b>   → 2 428 son repeticiones entre nodos
+frases de varias palabras     <b>712</b>   valen más que un token suelto
 con acento                     <b>66</b>   el alumno escribe con ellos
 nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y nada más</pre>
 
@@ -791,8 +804,8 @@ nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y na
       <table>
         <thead><tr><th>sort</th><th class="mono">nodos</th><th class="mono">palabras clave</th><th class="mono">media</th><th>de dónde salen</th></tr></thead>
         <tbody>
-          <tr><td class="mono">MODULO</td><td class="mono">123</td><td class="mono">2 952</td><td class="mono">24,0</td><td>contadas por frecuencia en los nombres de declaración</td></tr>
-          <tr><td class="mono">CONCEPTO</td><td class="mono">200</td><td class="mono">1 395</td><td class="mono">7,0</td><td><strong>elegidas a mano</strong>, en castellano y en inglés</td></tr>
+          <tr><td class="mono">MODULO</td><td class="mono">124</td><td class="mono">2 976</td><td class="mono">24,0</td><td>contadas por frecuencia en los nombres de declaración</td></tr>
+          <tr><td class="mono">CONCEPTO</td><td class="mono">204</td><td class="mono">1 416</td><td class="mono">6,9</td><td><strong>elegidas a mano</strong>, en castellano y en inglés</td></tr>
           <tr><td class="mono">AREA</td><td class="mono">24</td><td class="mono">404</td><td class="mono">16,8</td><td>los nombres de rama y sus sinónimos</td></tr>
           <tr><td class="mono">TACTICA · ESTRATEGIA</td><td class="mono">15</td><td class="mono">0</td><td class="mono">—</td><td>ninguna</td></tr>
         </tbody>
@@ -801,7 +814,7 @@ nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y na
 
     <div class="nota a">
       <b>El 62 % del vocabulario no lo eligió nadie</b>
-      <p>2 952 de las 4 751 palabras clave son frecuencias contadas
+      <p>2 976 de las 4 796 palabras clave son frecuencias contadas
       automáticamente, y viven en los nodos que <em>no aportan ningún nombre de
       Mathlib</em>. Pueden ganar sitio en el ranking del emparejador sin llevar
       un solo identificador al prompt.</p>
@@ -826,21 +839,21 @@ exists  en 56                self    en 33</pre>
     los invente.</p>
 
     <pre>nodos que aportan alguno     <b>152</b>   todos CONCEPTO — ningún MODULO ni AREA
-plazas ocupadas              <b>253</b>
-identificadores distintos    <b>230</b>   algunos los comparten varios nodos
-los tienen y callan            <b>6</b>   la última tanda, hasta que se midan</pre>
+plazas ocupadas              <b>252</b>
+identificadores distintos    <b>229</b>   algunos los comparten varios nodos
+los tienen y callan           <b>10</b>   6 de la tanda 2, hasta que se midan, y 4 de la tanda 3</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Composición de los 230 identificadores de Mathlib que el grafo aporta al prompt. 203 terminan en mayúscula, es decir son tipos, estructuras y clases: sustantivos del lenguaje matemático. Los otros 27 terminan en minúscula y son definiciones o funciones, como deriv, intervalIntegral o Real.exp. Ninguno de los 230 es un teorema ni un lema. Debajo, la consecuencia medida: de 28 nombres que el modelo de lenguaje propuso de memoria, los 21 que no existían eran todos lemas. El modelo acierta razonablemente los sustantivos e inventa los hechos, así que el grafo cubre la mitad en que el modelo acierta, y la lista plana de 183433 hechos cubre la mitad en que falla." viewBox="0 0 1000 260" style="min-width:640px">
-  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">LOS 230 IDENTIFICADORES DISTINTOS</text>
-  <rect x="16" y="30" width="851" height="40" rx="7" fill="var(--mathlib)" opacity=".88"/>
-  <text x="34" y="55" font-size="13" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">203 · tipos, estructuras y clases</text>
+<svg role="img" aria-label="Composición de los 229 identificadores de Mathlib que el grafo aporta al prompt. 202 terminan en mayúscula, es decir son tipos, estructuras y clases: sustantivos del lenguaje matemático. Los otros 27 terminan en minúscula y son definiciones o funciones, como deriv, intervalIntegral o Real.exp. Ninguno de los 229 es un teorema ni un lema. Debajo, la consecuencia medida: de 28 nombres que el modelo de lenguaje propuso de memoria, los 21 que no existían eran todos lemas. El modelo acierta razonablemente los sustantivos e inventa los hechos, así que el grafo cubre la mitad en que el modelo acierta, y la lista plana de 183433 hechos cubre la mitad en que falla." viewBox="0 0 1000 260" style="min-width:640px">
+  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">LOS 229 IDENTIFICADORES DISTINTOS</text>
+  <rect x="16" y="30" width="850" height="40" rx="7" fill="var(--mathlib)" opacity=".88"/>
+  <text x="34" y="55" font-size="13" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">202 · tipos, estructuras y clases</text>
   <text x="330" y="55" font-size="11.5" fill="#fff" opacity=".8" font-family="'IBM Plex Mono',monospace">Module.End · CategoryTheory.Functor · Ordinal · CategoryTheory.Limits.Cone</text>
-  <rect x="871" y="30" width="113" height="40" rx="5" fill="var(--tactica)" opacity=".9"/>
+  <rect x="870" y="30" width="114" height="40" rx="5" fill="var(--tactica)" opacity=".9"/>
   <text class="d" x="984" y="86" font-size="10.5" text-anchor="end" font-family="'IBM Plex Mono',monospace">27 definiciones ↑</text>
   <text class="d" x="16" y="86" font-size="10.5" font-family="'IBM Plex Mono',monospace">SUSTANTIVOS — lo que el modelo suele acertar</text>
-  <text class="d" x="640" y="102" font-size="10.5" font-family="'IBM Plex Mono',monospace">deriv · intervalIntegral · riemannZeta · Real.exp · Filter.atTop</text>
+  <text class="d" x="984" y="102" font-size="10.5" font-family="'IBM Plex Mono',monospace" text-anchor="end">deriv · intervalIntegral · riemannZeta · Real.exp · Filter.atTop</text>
 
   <line x1="16" y1="124" x2="984" y2="124" stroke="var(--border)" stroke-width="1"/>
   <text class="m d" x="16" y="148" font-size="10.5" letter-spacing="1.3">POR QUÉ ESE REPARTO ES EL CORRECTO</text>
@@ -858,7 +871,7 @@ los tienen y callan            <b>6</b>   la última tanda, hasta que se midan</
     <p>Los espacios de nombres más representados dicen dónde está anclada la
     ontología:</p>
 
-    <pre>CategoryTheory  <b>18</b>      FirstOrder        5      Ideal        3
+    <pre>CategoryTheory  <b>17</b>      FirstOrder        5      Ideal        3
 MeasureTheory    <b>9</b>      AlgebraicGeometry 4      Filter       3
 Module           <b>7</b>      SimpleGraph       4
 Real             <b>6</b></pre>
@@ -871,7 +884,7 @@ Real             <b>6</b></pre>
       <table>
         <thead><tr><th>propiedad</th><th class="mono">valor</th><th>lectura</th></tr></thead>
         <tbody>
-          <tr><td><strong>sumideros</strong><span class="sub">no emiten ninguna flecha</span></td><td class="mono">132</td><td>123 hojas de la taxonomía, 5 estrategias y 4 de las 9 tácticas. Un recorrido que llegue ahí termina</td></tr>
+          <tr><td><strong>sumideros</strong><span class="sub">no emiten ninguna flecha</span></td><td class="mono">133</td><td>124 hojas de la taxonomía, 5 estrategias y 4 de las 9 tácticas. Un recorrido que llegue ahí termina</td></tr>
           <tr><td><strong>fuentes</strong><span class="sub">no reciben ninguna</span></td><td class="mono">1</td><td><code>fol-deduction</code> — la raíz efectiva</td></tr>
           <tr><td><strong>aislados</strong></td><td class="mono">0</td><td>no hay ningún nodo desconectado</td></tr>
           <tr><td><strong>aristas de retorno</strong><span class="sub">en la relación de dependencia</span></td><td class="mono">0</td><td><strong>el orden es acíclico</strong></td></tr>
@@ -895,9 +908,9 @@ Real             <b>6</b></pre>
     <h3>Los concentradores</h3>
 
     <pre>LO QUE MÁS RECIBE                     LO QUE MÁS EMITE
-tactic-simp        190 entrantes      zfc-axioms      <b>143</b> salientes
-tactic-rewrite     176                area-algebra      36
-tactic-aesop       155                area-analysis     31
+tactic-simp        194 entrantes      zfc-axioms      <b>143</b> salientes
+tactic-rewrite     180                area-algebra      36
+tactic-aesop       159                area-analysis     31
 tactic-ring         32                area-ringtheory   23
 tactic-induction    19                area-topology     22
 tactic-omega         7                area-categorytheory 20</pre>
@@ -917,14 +930,21 @@ tactic-omega         7                area-categorytheory 20</pre>
       <table>
         <thead><tr><th>propiedad</th><th>estado en el grafo real</th><th>demostrado en Lean</th></tr></thead>
         <tbody>
-          <tr><td><strong>Identidad</strong><span class="sub">id en cada objeto</span></td><td class="mono">362 de 362 <span class="pill v">se cumple</span></td><td><code>preorder_is_thin</code></td></tr>
+          <tr><td><strong>Identidad</strong><span class="sub">id en cada objeto</span></td><td class="mono">367 de 367 <span class="pill v">se cumple</span></td><td><code>preorder_is_thin</code></td></tr>
           <tr><td><strong>Composición asociativa</strong><span class="sub">por transitividad</span></td><td class="mono"><span class="pill v">se cumple</span></td><td><code>preorder_comp_trans</code></td></tr>
           <tr><td><strong>Delgadez</strong><span class="sub">≤ 1 flecha por par, en la subcategoría de orden</span></td><td class="mono"><span class="pill v">se cumple</span></td><td><code>JoinColimit.lean</code></td></tr>
           <tr><td><strong>Colímites</strong><span class="sub">propiedad universal y unicidad del mediador</span></td><td class="mono"><span class="pill v">verificado</span></td><td><code>ColimitVerifier</code> · <code>JoinColimit</code> · <code>IsColimitBridge</code></td></tr>
           <tr><td><strong>Funtor π : Skills → Áreas</strong></td><td class="mono"><span class="pill v">cumple las dos leyes</span></td><td><code>QuotientFunctor.lean</code></td></tr>
-          <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">24 de 6937 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
-          <tr><td><strong>Verdad de cada dependencia</strong><span class="sub">alguna constante de b extiende o usa a alguna de a · +28: 4 a otro grano, 24 por un teorema de b</span></td><td class="mono">62 de 180 · +28 <span class="pill v">certificadas</span></td><td><code>Verdad/Relaciones.lean</code> · <code>Certificados.lean</code></td></tr>
-          <tr><td><strong>Colímites, en cada orden</strong><span class="sub">29 en el de estudio, 11 en el de Lean · 8 solo con aristas que Lean certifica</span></td><td class="mono">29 · 11 · 8 <span class="pill v">el kernel los confirma</span></td><td><code>ColimitVerifier</code> · <code>forma_sobre_verdad.py</code></td></tr>
+          <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">24 de 7032 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
+          <tr><td><strong>Denotación F : grafo → Lean, en las flechas</strong><span class="sub">la verdad de cada dependencia: alguna constante de b extiende o usa a alguna de a · +30: 3 a otro grano, 27 por un teorema de b</span></td><td class="mono">76 de 203 · +30 <span class="pill v">certificadas</span></td><td><code>Verdad/Relaciones.lean</code> · <code>Certificados.lean</code></td></tr>
+          <tr><td><strong>Denotación F, en la jerarquía algebraica</strong><span class="sub">tanda 3: 32 clases en cuatro conceptos nuevos, 30 como anclas · sus siete flechas, verdaderas por extends</span></td><td class="mono">70 de 70 clases <span class="pill v">con concepto</span></td><td><code>tanda_3.py</code> · <code>Certificados.lean</code></td></tr>
+          <tr><td><strong>Colímites, en cada orden</strong><span class="sub">33 en el de estudio, 16 en el de Lean · 13 solo con aristas que Lean certifica</span></td><td class="mono">33 · 16 · 13 <span class="pill v">el kernel los confirma</span></td><td><code>ColimitVerifier</code> · <code>forma_sobre_verdad.py</code></td></tr>
+          <tr><td><strong>Relaciones declaradas</strong><span class="sub">el pushout de la categoría derivada y, desde el 04-10-2026, el diamante de los cuerpos: el anillo de un cuerpo es el mismo por <code>CommRing</code> que por <code>DivisionRing</code></span></td><td class="mono">2 · un colímite depende de ellas <span class="pill v">el diamante, por rfl</span></td><td><code>RELACIONES_DECLARADAS</code> · <code>JerarquiaCategoria.lean</code></td></tr>
+          <tr><td><strong>Cada lectura, un orden parcial</strong><span class="sub">367 objetos · 722 flechas de estudio y 627 de Lean · certificado: una numeración en la que toda flecha sube</span></td><td class="mono"><span class="pill v">demostrado</span> delgada y esquelética</td><td><code>DosCategorias.lean</code> · <code>LasDosCategorias.lean</code></td></tr>
+          <tr><td><strong>K, la categoría de firmas</strong><span class="sub">un morfismo es la firma de un camino; componer es concatenar</span></td><td class="mono">4 morfismos de ring-theory a field-theory <span class="pill a">NO es delgada</span></td><td><code>K_no_es_delgada</code></td></tr>
+          <tr><td><strong>La de Lean, en la jerarquía algebraica</strong><span class="sub">70 clases · 124 cubrimientos, cada uno una instancia · 4250 diamantes cerrados por rfl</span></td><td class="mono"><span class="pill v">demostrado</span> orden parcial, delgada</td><td><code>JerarquiaCategoria.lean</code></td></tr>
+          <tr><td><strong>¿F es un funtor entre los dos órdenes?</strong><span class="sub">ninguna elección de clases respeta a la vez monoids → monoids-with-zero (multiplicativa) y monoids → group-theory → abelian-groups → ring-theory (aditiva)</span></td><td class="mono"><span class="pill a">NO</span> es una correspondencia</td><td><code>F_no_es_funtor</code></td></tr>
+          <tr><td><strong>El triángulo carcaj → transcripción → Mathlib</strong><span class="sub">del carcaj a Mathlib, directo o por su transcripción a Lean: los mismos 367 objetos y el mismo veredicto en las 627 flechas del orden de Lean y en las 722 del de estudio</span></td><td class="mono"><span class="pill v">conmuta</span> F = F′ ∘ τ</td><td><code>#triangulo</code> · <code>Triangulo.lean</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -935,11 +955,11 @@ tactic-omega         7                area-categorytheory 20</pre>
       basta</strong>: un funtor que manda todo a un punto también las cumple. La
       condición que dice que la base <em>sirve</em> —que se pueda mover una
       pregunta de un área a otra— es la de fibración, y sobre el grafo real
-      falla: <strong>24 de 6937 pares (0,3 %) admiten levantamiento cartesiano,
-      frente al 3,9 % de barajar las áreas al azar</strong>.</p>
+      falla: <strong>24 de 7032 pares (0,3 %) admiten levantamiento cartesiano,
+      frente al 4,0 % de barajar las áreas al azar</strong>.</p>
       <p>La causa no es la formalización, que está completa y sin
-      <code>sorry</code>. De los <strong>712 morfismos de orden</strong> sólo
-      <strong>115 cruzan de área</strong> —418 se quedan dentro y 179 van al
+      <code>sorry</code>. De los <strong>729 morfismos de orden</strong> sólo
+      <strong>116 cruzan de área</strong> —434 se quedan dentro y 179 van al
       fundacional— y en el 90 % de los pares no hay ni un skill del área de
       abajo por debajo.</p>
       <p><strong>Pero añadir morfismos no puede arreglarlo, y eso está
@@ -975,27 +995,399 @@ tactic-omega         7                area-categorytheory 20</pre>
       cada concepto se <strong>denota</strong> por constantes de Lean y cada
       dependencia <code>a → b</code> es verdadera si alguna constante de
       <code>b</code> extiende o usa a alguna de <code>a</code>. La relación
-      discrimina: sale verdadera en el 34,4 % de las 180 flechas a mano que
-      Lean puede juzgar y en el 2,2 % de los pares que el grafo no une.</p>
-      <p>De 285 pares, <strong>62 son verdaderos</strong> y quedan en
+      discrimina: sale verdadera en el 37,4 % de las 203 flechas a mano que
+      Lean puede juzgar y en el 1,2 % de los pares que el grafo no une.</p>
+      <p>De 295 pares, <strong>76 son verdaderos</strong> y quedan en
       <code>Certificados.lean</code>, dentro de la compilación por defecto; 3
-      van al revés, 115 sin relación que Lean vea, 104 sin denotación, y en 1
-      los dos nodos denotan lo mismo. De las 115, Lean dice por qué: 4 son de
-      grano y 24 las une un teorema de Mathlib —las dos relaciones pasan su
-      puerta y se certifican, cada teorema con su testigo—, 15 son la
+      van al revés, 124 sin relación que Lean vea, 91 sin denotación, y en 1
+      los dos nodos denotan lo mismo. De las 124, Lean dice por qué: 3 son de
+      grano y 27 las une un teorema de Mathlib —las dos relaciones pasan su
+      puerta y se certifican, cada teorema con su testigo—, 16 son la
       narrativa conjuntista del estudiante, que <code>Narrativa.lean</code>
-      respalda por dentro, y 72 son navegación.</p>
+      respalda por dentro, y 78 son navegación.</p>
       <p>Las de navegación y narrativa no sobran: desde el 02-10 son su propio
       tipo de flecha, <code>STUDY</code>, el orden de estudio, que Lean no
       juzga y que hace navegable el grafo; la tercera «al revés» es una de
-      ellas, la de enseñanza que volvió. Hay dos órdenes, y cada colímite dice
-      en cuál vale: 29 en el de estudio, de los que 2 siguen sobre aristas
-      verdaderas y 5 con grano y teorema; 11 en el de Lean, de los que 8 se
+      ellas, la de enseñanza que volvió. Entre las de navegación están las
+      siete dependencias que Lean juzgó por primera vez al anclar, en la tanda
+      3, conceptos que no denotaban nada: no las veía como prerrequisito, y el
+      04-10-2026 pasaron a estudio —dos lo son a tres pasos y la relación de
+      Lean es de un paso a propósito; cinco no tienen relación ni a cuatro—. Y
+      una flecha de estudio sale verdadera, <code>algebraic-geometry ⇒
+      arithmetic-geometry</code>, desde que arithmetic-geometry se distingue
+      por «separado y de tipo finito». Hay dos órdenes, y cada colímite dice
+      en cuál vale: 33 en el de estudio, de los que 8 siguen sobre aristas
+      verdaderas y 11 con grano y teorema; 16 en el de Lean, de los que 13 se
       sostienen solo con lo certificado. El kernel los confirma todos. Y la
-      emergencia de Ehresmann, calculada sin delgadez, todavía no aparece:
-      lo que decide Lean da un objeto multifacético, <code>linear-algebra</code>,
-      y ningún enlace complejo.</p>
+      emergencia de Ehresmann, calculada sin delgadez, todavía no aparece: lo
+      que decide Lean da dos objetos multifacéticos,
+      <code>linear-algebra</code> y <code>universal-properties</code>, y un
+      enlace complejo, por el segundo —eran trece, y doce los fabricaba
+      <code>CategoryTheory.Over</code>, que salió de la denotación de
+      arithmetic-geometry—, pero ningún emergente.</p>
     </div>
+
+    <h3>El carcaj, su transcripción y el mapa de Lean</h3>
+
+    <p>Un <strong>carcaj</strong> (en inglés, <em>quiver</em>) es lo mínimo
+    que hace falta para hablar de flechas: unos objetos, y unas flechas entre
+    ellos, cada una con un origen y un destino. Puede haber varias entre los
+    mismos dos objetos, y no hay ninguna regla para componerlas: todavía no es
+    una categoría. Pero <strong>presenta</strong> categorías. La primera es la
+    de sus caminos, en la que componer es encadenar flechas y la identidad de
+    cada objeto es el camino vacío; las demás salen de ella al decidir qué
+    caminos cuentan como el mismo. Si se igualan todos los
+    que tienen el mismo origen y destino, sale un <strong>orden</strong>, una
+    categoría delgada; si solo los que pasan por las mismas construcciones,
+    sale <strong>K</strong>, que no lo es.</p>
+    <p>Este grafo es un carcaj <strong>etiquetado</strong> —cada flecha lleva
+    su tipo, y algunas su construcción— y presenta tres categorías: el orden de
+    estudio, el orden de Lean y K. Conviene no confundirlo con los otros dos
+    objetos de esta sección:</p>
+
+    <div class="rejilla tres">
+      <div class="tarj">
+        <h4 style="color:var(--nuestro)">EL CARCAJ · NUESTRO</h4>
+        <p>367 objetos y 1 320 flechas: 633 de dependencia, 97 de estudio, 583
+        traducciones y 7 analogías. Los 1 687 morfismos de la Fig. 3 suman
+        las 367 identidades, que pone la categoría de caminos. Es el grafo
+        vivo que carga el runtime.</p>
+        <span class="kv">nucleo/pillars/math_domains.py</span>
+      </div>
+      <div class="tarj">
+        <h4 style="color:var(--nuestro)">SU TRANSCRIPCIÓN · EN LEAN</h4>
+        <p>El mismo carcaj escrito como datos de Lean: 367 nombres, 722 flechas
+        de estudio, 627 de Lean y 1 320 de K con su firma. En un orden, las
+        paralelas cuentan una vez: las cuatro de ring-theory a field-theory son
+        una, y en K siguen siendo cuatro. Se genera desde el grafo vivo, con su
+        huella. Es nuestra: no es parte de Mathlib.</p>
+        <span class="kv">Verdad/LasDosCategorias.lean</span>
+      </div>
+      <div class="tarj">
+        <h4 style="color:var(--mathlib)">EL MAPA DE LEAN · MATHLIB</h4>
+        <p>Las declaraciones de Mathlib y lo que el kernel comprueba entre
+        ellas: una estructura extiende a otra, una definición usa otra, una
+        instancia realiza una clase. No lo hicimos: lo leemos.</p>
+        <span class="kv">Mathlib 401ee04 · 70 clases en la jerarquía algebraica</span>
+      </div>
+    </div>
+
+    <div class="nota v">
+      <b>Por qué Lean tiene que leer nuestro carcaj</b>
+      <p>«El orden de estudio es un orden parcial» es un enunciado matemático
+      sobre un objeto concreto: estos 367 conceptos y estas 722 flechas. Python
+      lo puede calcular, pero calcular no es demostrar. Lean solo demuestra
+      cosas de objetos escritos en Lean, y por eso el carcaj se transcribe:
+      desde entonces es un teorema que el kernel vuelve a comprobar en cada
+      compilación (las filas «Cada lectura, un orden parcial» y «K» de la
+      tabla). La transcripción deja, además, poner nuestra categoría junto a la
+      de Mathlib en una misma demostración, que es como se demuestra que F no es
+      un funtor.</p>
+    </div>
+
+    <p>La denotación F lleva cada concepto a las constantes que lo denotan y
+    cada flecha de dependencia a una relación que Lean comprueba. No es un
+    funtor entre los dos órdenes, y también está demostrado: es una
+    correspondencia que certifica flecha por flecha. Así Lean y Mathlib hacen
+    de mapas que robustecen el grafo:</p>
+    <ul>
+      <li><strong>certifican sus flechas:</strong> 76 de las 203 que Lean puede
+      juzgar, y <code>lake build</code> las vuelve a decidir en cada
+      compilación;</li>
+      <li><strong>señalan lo que falta:</strong> <code>commutative-algebra →
+      field-theory</code> y <code>abelian-groups → ring-theory</code> se
+      añadieron el 03-10-2026 porque <code>Field</code> extiende
+      <code>CommRing</code> y <code>Ring</code> extiende
+      <code>AddCommGroup</code>; y de las 70 clases de la jerarquía el grafo
+      nombraba 8, así que la tanda 3 asoció las otras 62: cuatro conceptos
+      nuevos —<code>semigroups</code>, <code>monoids-with-zero</code>,
+      <code>semirings</code>, <code>division-rings</code>— con siete flechas
+      que Lean certifica por <code>extends</code>, y 30 clases como anclas;</li>
+      <li><strong>desmienten lo que afirmaba de más:</strong> las siete
+      dependencias que Lean no veía pasaron a estudio el 04-10-2026, y
+      <code>CategoryTheory.Over</code> salió de la denotación de
+      <code>arithmetic-geometry</code>, donde fabricaba doce de los trece
+      enlaces complejos de Ehresmann;</li>
+      <li><strong>cierran lo que demuestran:</strong> el diamante de los
+      cuerpos, que Lean da por <code>rfl</code>, está declarado, y
+      <code>field-theory</code> es el colímite de {commutative-algebra,
+      ring-theory, division-rings};</li>
+      <li><strong>dejan ver lo que es solo nuestro:</strong> las 97 flechas de
+      estudio y las construcciones, varias entre dos conceptos donde Lean
+      tiene una sola relación.</li>
+    </ul>
+    <p>Nada de Mathlib se copia al grafo: se asocia. Las clases entran como
+    denotación —un ancla es un canal aparte de la etiqueta, que el prompt no
+    ve—, y los cuatro conceptos nuevos callan en el prompt.</p>
+
+    <figure>
+      <div class="marco">
+<svg role="img" aria-label="Las dos categorías y la denotación que las une, en la jerarquía algebraica. A la izquierda, diez conceptos de nuestro grafo, de semigroups a field-theory, con sus catorce flechas de dependencia; cuatro de ellos —semigroups, monoids-with-zero, semirings y division-rings— y siete de sus flechas son de la tanda 3 y van en trazo grueso. Una flecha discontinua de estudio llega de sets a semigroups: Lean no la juzga. A la derecha, las clases de Mathlib que los denotan, en dos columnas, la notación multiplicativa y la aditiva, con el orden que decide Lean: Monoid extiende Semigroup, MonoidWithZero extiende Monoid, Ring extiende Semiring y AddCommGroup, Field extiende CommRing y DivisionRing. Unas líneas de puntos del centro, la denotación F, llevan cada concepto a sus clases: monoids a Monoid y a AddMonoid, group-theory a Group y a AddGroup, abelian-groups a CommGroup y a AddCommGroup. Un número a la derecha de cada fila cuenta las clases que no caben en el dibujo; con ellas, las 70 de la jerarquía tienen concepto, cuando antes el grafo nombraba 8. En ámbar, la elección multiplicativa que pide monoids → monoids-with-zero; en azul, la aditiva que pide el camino monoids → group-theory → abelian-groups → ring-theory. Ninguna elección sirve a las dos, y por eso F no es un funtor: lo demuestra el teorema F_no_es_funtor." viewBox="0 0 1000 800" style="min-width:680px">
+  <defs>
+    <marker id="cfG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--nuestro)"/></marker>
+    <marker id="cfL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--mathlib)"/></marker>
+    <marker id="cfM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+    <marker id="cfA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--estr)"/></marker>
+    <marker id="cfZ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--aditivo)"/></marker>
+    <marker id="cfGg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--nuestro)"/></marker>
+    <marker id="cfAg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--estr)"/></marker>
+    <marker id="cfZg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--aditivo)"/></marker>
+  </defs>
+
+  <!-- los dos encabezados y la denotación -->
+  <text class="m" x="330" y="34" font-size="11" letter-spacing="1.4" text-anchor="middle" style="fill:var(--nuestro)">NUESTRA CATEGORÍA-GRAFO</text>
+  <text class="t d" x="330" y="54" font-size="11.5" text-anchor="middle">lo que construimos · 367 objetos</text>
+  <text class="m" x="778" y="34" font-size="11" letter-spacing="1.4" text-anchor="middle" style="fill:var(--mathlib)">LA CATEGORÍA DE LEAN · MATHLIB</text>
+  <text class="t d" x="778" y="54" font-size="11.5" text-anchor="middle">el mapa · lo decide el kernel</text>
+  <text class="m" x="512" y="86" font-size="12" text-anchor="middle">F · la denotación</text>
+  <text class="t d" x="680" y="104" font-size="10" text-anchor="middle">multiplicativa</text>
+  <text class="t d" x="876" y="104" font-size="10" text-anchor="middle">aditiva</text>
+  <text class="t d" x="992" y="104" font-size="10" text-anchor="end">+ clases</text>
+
+  <!-- nuestra categoría: los objetos (trazo grueso: tanda 3) -->
+  <rect x="250" y="113" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="2.6"/>
+  <text class="m" x="330" y="132.5" font-size="12.5" text-anchor="middle">semigroups</text>
+  <rect x="250" y="165" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="1.3"/>
+  <text class="m" x="330" y="184.5" font-size="12.5" text-anchor="middle">monoids</text>
+  <rect x="250" y="217" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="2.6"/>
+  <text class="m" x="330" y="236.5" font-size="12" text-anchor="middle">monoids-with-zero</text>
+  <rect x="250" y="269" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="1.3"/>
+  <text class="m" x="330" y="288.5" font-size="12.5" text-anchor="middle">group-theory</text>
+  <rect x="250" y="321" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="1.3"/>
+  <text class="m" x="330" y="340.5" font-size="12.5" text-anchor="middle">abelian-groups</text>
+  <rect x="250" y="373" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="2.6"/>
+  <text class="m" x="330" y="392.5" font-size="12.5" text-anchor="middle">semirings</text>
+  <rect x="250" y="425" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="1.3"/>
+  <text class="m" x="330" y="444.5" font-size="12.5" text-anchor="middle">ring-theory</text>
+  <rect x="250" y="477" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="1.3"/>
+  <text class="m" x="330" y="496.5" font-size="12" text-anchor="middle">commutative-algebra</text>
+  <rect x="250" y="529" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="2.6"/>
+  <text class="m" x="330" y="548.5" font-size="12.5" text-anchor="middle">division-rings</text>
+  <rect x="250" y="581" width="160" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="1.3"/>
+  <text class="m" x="330" y="600.5" font-size="12.5" text-anchor="middle">field-theory</text>
+  <!-- y de dónde llega la de estudio -->
+  <rect x="30" y="113" width="88" height="30" rx="7" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="1.3"/>
+  <text class="m" x="74" y="132.5" font-size="12" text-anchor="middle">sets</text>
+
+  <!-- nuestra categoría: las flechas entre filas seguidas -->
+  <line x1="330" y1="143" x2="330" y2="163" stroke="var(--nuestro)" stroke-width="2.6" marker-end="url(#cfGg)"/>
+  <line x1="330" y1="195" x2="330" y2="215" stroke="var(--nuestro)" stroke-width="2.6" marker-end="url(#cfGg)"/>
+  <line x1="330" y1="299" x2="330" y2="319" stroke="var(--nuestro)" stroke-width="1.4" marker-end="url(#cfG)"/>
+  <line x1="330" y1="403" x2="330" y2="423" stroke="var(--nuestro)" stroke-width="2.6" marker-end="url(#cfGg)"/>
+  <line x1="330" y1="455" x2="330" y2="475" stroke="var(--nuestro)" stroke-width="1.4" marker-end="url(#cfG)"/>
+  <line x1="330" y1="559" x2="330" y2="579" stroke="var(--nuestro)" stroke-width="2.6" marker-end="url(#cfGg)"/>
+  <!-- y las que saltan filas, por la izquierda -->
+  <path d="M250 184 C222 184, 222 280, 248 280" fill="none" stroke="var(--nuestro)" stroke-width="1.4" marker-end="url(#cfG)"/>
+  <path d="M250 236 C192 236, 192 384, 248 384" fill="none" stroke="var(--nuestro)" stroke-width="2.6" marker-end="url(#cfGg)"/>
+  <path d="M250 240 C150 240, 150 538, 248 538" fill="none" stroke="var(--nuestro)" stroke-width="2.6" marker-end="url(#cfGg)"/>
+  <path d="M250 288 C206 288, 206 432, 248 432" fill="none" stroke="var(--nuestro)" stroke-width="1.4" marker-end="url(#cfG)"/>
+  <path d="M250 340 C222 340, 222 438, 248 438" fill="none" stroke="var(--nuestro)" stroke-width="1.4" marker-end="url(#cfG)"/>
+  <path d="M250 444 C222 444, 222 548, 248 548" fill="none" stroke="var(--nuestro)" stroke-width="2.6" marker-end="url(#cfGg)"/>
+  <path d="M250 448 C192 448, 192 592, 248 592" fill="none" stroke="var(--nuestro)" stroke-width="1.4" marker-end="url(#cfG)"/>
+  <path d="M250 496 C206 496, 206 600, 248 600" fill="none" stroke="var(--nuestro)" stroke-width="1.4" marker-end="url(#cfG)"/>
+  <!-- la de estudio: fuera del dominio de F -->
+  <line x1="118" y1="128" x2="246" y2="128" stroke="var(--nuestro)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#cfG)"/>
+  <text class="m" x="74" y="162" font-size="10" text-anchor="middle" style="fill:var(--nuestro)">STUDY</text>
+  <text class="t d" x="74" y="175" font-size="10" text-anchor="middle">Lean no la juzga</text>
+
+  <!-- la denotación: cada concepto a su clase multiplicativa -->
+  <line x1="412" y1="128" x2="613" y2="128" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5" marker-end="url(#cfM)"/>
+  <line x1="412" y1="180" x2="613" y2="180" stroke="var(--estr)" stroke-width="1.8" stroke-dasharray="2 5" marker-end="url(#cfA)"/>
+  <line x1="412" y1="232" x2="613" y2="232" stroke="var(--estr)" stroke-width="1.8" stroke-dasharray="2 5" marker-end="url(#cfA)"/>
+  <line x1="412" y1="284" x2="613" y2="284" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5" marker-end="url(#cfM)"/>
+  <line x1="412" y1="336" x2="613" y2="336" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5" marker-end="url(#cfM)"/>
+  <line x1="412" y1="388" x2="613" y2="388" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5" marker-end="url(#cfM)"/>
+  <line x1="412" y1="440" x2="613" y2="440" stroke="var(--aditivo)" stroke-width="1.8" stroke-dasharray="2 5" marker-end="url(#cfZ)"/>
+  <line x1="412" y1="492" x2="613" y2="492" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5" marker-end="url(#cfM)"/>
+  <line x1="412" y1="544" x2="613" y2="544" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5" marker-end="url(#cfM)"/>
+  <line x1="412" y1="596" x2="613" y2="596" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5" marker-end="url(#cfM)"/>
+  <!-- y a su clase aditiva, por el carril de debajo -->
+  <path d="M412 135 L436 154 L792 154 L810 138" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5" marker-end="url(#cfM)"/>
+  <path d="M412 187 L436 206 L792 206 L810 190" fill="none" stroke="var(--aditivo)" stroke-width="1.8" stroke-dasharray="2 5" marker-end="url(#cfZ)"/>
+  <path d="M412 291 L436 310 L792 310 L810 294" fill="none" stroke="var(--aditivo)" stroke-width="1.8" stroke-dasharray="2 5" marker-end="url(#cfZ)"/>
+  <path d="M412 343 L436 362 L792 362 L810 346" fill="none" stroke="var(--aditivo)" stroke-width="1.8" stroke-dasharray="2 5" marker-end="url(#cfZ)"/>
+
+  <!-- la categoría de Lean: las clases -->
+  <rect x="616" y="113" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.3"/>
+  <text class="m" x="680" y="132.5" font-size="12" text-anchor="middle">Semigroup</text>
+  <rect x="812" y="113" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.3"/>
+  <text class="m" x="876" y="132.5" font-size="12" text-anchor="middle">AddSemigroup</text>
+  <rect x="616" y="165" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--estr)" stroke-width="2.2"/>
+  <text class="m" x="680" y="184.5" font-size="12" text-anchor="middle">Monoid</text>
+  <rect x="812" y="165" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--aditivo)" stroke-width="2.2"/>
+  <text class="m" x="876" y="184.5" font-size="12" text-anchor="middle">AddMonoid</text>
+  <rect x="616" y="217" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--estr)" stroke-width="2.2"/>
+  <text class="m" x="680" y="236.5" font-size="11.5" text-anchor="middle">MonoidWithZero</text>
+  <rect x="616" y="269" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.3"/>
+  <text class="m" x="680" y="288.5" font-size="12" text-anchor="middle">Group</text>
+  <rect x="812" y="269" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--aditivo)" stroke-width="2.2"/>
+  <text class="m" x="876" y="288.5" font-size="12" text-anchor="middle">AddGroup</text>
+  <rect x="616" y="321" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.3"/>
+  <text class="m" x="680" y="340.5" font-size="12" text-anchor="middle">CommGroup</text>
+  <rect x="812" y="321" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--aditivo)" stroke-width="2.2"/>
+  <text class="m" x="876" y="340.5" font-size="12" text-anchor="middle">AddCommGroup</text>
+  <rect x="616" y="373" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.3"/>
+  <text class="m" x="680" y="392.5" font-size="12" text-anchor="middle">Semiring</text>
+  <rect x="616" y="425" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--aditivo)" stroke-width="2.2"/>
+  <text class="m" x="680" y="444.5" font-size="12" text-anchor="middle">Ring</text>
+  <rect x="616" y="477" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.3"/>
+  <text class="m" x="680" y="496.5" font-size="12" text-anchor="middle">CommRing</text>
+  <rect x="616" y="529" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.3"/>
+  <text class="m" x="680" y="548.5" font-size="12" text-anchor="middle">DivisionRing</text>
+  <rect x="616" y="581" width="128" height="30" rx="7" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.3"/>
+  <text class="m" x="680" y="600.5" font-size="12" text-anchor="middle">Field</text>
+
+  <!-- las que no caben: cuántas más denota cada concepto -->
+  <text class="m d" x="992" y="132.5" font-size="10.5" text-anchor="end">+12</text>
+  <text class="m d" x="992" y="184.5" font-size="10.5" text-anchor="end">+10</text>
+  <text class="m d" x="992" y="236.5" font-size="10.5" text-anchor="end">+6</text>
+  <text class="m d" x="992" y="288.5" font-size="10.5" text-anchor="end">+12</text>
+  <text class="m d" x="992" y="392.5" font-size="10.5" text-anchor="end">+8</text>
+  <text class="m d" x="992" y="444.5" font-size="10.5" text-anchor="end">+6</text>
+  <text class="m d" x="992" y="548.5" font-size="10.5" text-anchor="end">+1</text>
+  <text class="m d" x="992" y="600.5" font-size="10.5" text-anchor="end">+1</text>
+
+  <!-- la categoría de Lean: lo que el kernel comprueba (extends) -->
+  <line x1="680" y1="143" x2="680" y2="163" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <line x1="680" y1="195" x2="680" y2="215" stroke="var(--estr)" stroke-width="2.6" marker-end="url(#cfAg)"/>
+  <line x1="680" y1="299" x2="680" y2="319" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <line x1="680" y1="403" x2="680" y2="423" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <line x1="680" y1="455" x2="680" y2="475" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <line x1="680" y1="559" x2="680" y2="579" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <path d="M744 184 C772 184, 772 280, 746 280" fill="none" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <path d="M744 236 C790 236, 790 384, 746 384" fill="none" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <path d="M744 444 C772 444, 772 540, 746 540" fill="none" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <path d="M744 496 C790 496, 790 592, 746 592" fill="none" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <line x1="876" y1="143" x2="876" y2="163" stroke="var(--mathlib)" stroke-width="1.4" marker-end="url(#cfL)"/>
+  <line x1="876" y1="195" x2="876" y2="267" stroke="var(--aditivo)" stroke-width="2.6" marker-end="url(#cfZg)"/>
+  <line x1="876" y1="299" x2="876" y2="319" stroke="var(--aditivo)" stroke-width="2.6" marker-end="url(#cfZg)"/>
+  <line x1="836" y1="351" x2="749" y2="430" stroke="var(--aditivo)" stroke-width="2.6" marker-end="url(#cfZg)"/>
+
+  <!-- lo que dice el dibujo -->
+  <rect x="16" y="632" width="474" height="104" rx="9" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.1"/>
+  <text class="m" x="30" y="654" font-size="10.5" letter-spacing="1.1" style="fill:var(--mathlib)">LAS 70 CLASES TIENEN CONCEPTO · ANTES, 8</text>
+  <text class="t" x="30" y="675" font-size="11">32 forman los cuatro conceptos nuevos de la tanda 3, y 30 van</text>
+  <text class="t" x="30" y="691" font-size="11">como anclas de conceptos que ya estaban: AddMonoid, AddGroup,</text>
+  <text class="t" x="30" y="707" font-size="11">Semifield… F lleva cada concepto a todas sus clases; el «+n»</text>
+  <text class="t" x="30" y="723" font-size="11">de la derecha cuenta las que no caben en el dibujo.</text>
+  <rect x="510" y="632" width="474" height="104" rx="9" fill="var(--tactica-soft)" stroke="var(--tactica)" stroke-width="1.1"/>
+  <text class="m" x="524" y="654" font-size="10.5" letter-spacing="1.1" style="fill:var(--tactica)">F NO ES UN FUNTOR · F_no_es_funtor</text>
+  <text class="t" x="524" y="675" font-size="11">monoids → monoids-with-zero pide un monoide multiplicativo</text>
+  <text class="t" x="524" y="691" font-size="11">(ámbar); monoids → group-theory → abelian-groups → ring-theory,</text>
+  <text class="t" x="524" y="707" font-size="11">uno aditivo (azul). Ninguna elección de una clase por concepto</text>
+  <text class="t" x="524" y="723" font-size="11">sirve a las dos; cada flecha, sola, sí admite alguna.</text>
+
+  <!-- leyenda -->
+  <line x1="16" y1="768" x2="46" y2="768" stroke="var(--nuestro)" stroke-width="2.6"/>
+  <text class="t" x="52" y="772" font-size="11">nuevo · tanda 3</text>
+  <line x1="186" y1="768" x2="216" y2="768" stroke="var(--nuestro)" stroke-width="1.4"/>
+  <text class="t" x="222" y="772" font-size="11">nuestra · Lean la certifica</text>
+  <line x1="392" y1="768" x2="422" y2="768" stroke="var(--nuestro)" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text class="t" x="428" y="772" font-size="11">de estudio</text>
+  <line x1="540" y1="768" x2="570" y2="768" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 5"/>
+  <text class="t" x="576" y="772" font-size="11">F: concepto ↦ sus clases</text>
+  <line x1="760" y1="768" x2="790" y2="768" stroke="var(--mathlib)" stroke-width="1.4"/>
+  <text class="t" x="796" y="772" font-size="11">Lean: extends</text>
+</svg>
+      </div>
+      <figcaption><b>Fig. 5 —</b> Las dos categorías y la denotación, en la
+      jerarquía algebraica. A la izquierda, diez conceptos del grafo; a la
+      derecha, las clases de Mathlib que los denotan, en dos columnas —la
+      notación multiplicativa y la aditiva—. F lleva cada concepto a sus clases
+      y cada flecha a una relación de Lean: las catorce de dependencia del
+      dibujo salen verdaderas. Las de trazo grueso, con sus cuatro conceptos,
+      son de la tanda 3 (03-10-2026); la discontinua es de estudio y Lean no la
+      juzga. En ámbar y en azul, por qué F no es un funtor.</figcaption>
+    </figure>
+
+    <h3>El triángulo: directo, o por la transcripción</h3>
+    <p>Del carcaj a Mathlib hay dos caminos. El <strong>directo</strong> es el
+    que usa el sistema: Python nombra cada flecha y Lean la decide sobre las
+    constantes que denotan sus extremos (F). El otro pasa por la
+    <strong>transcripción</strong> (τ): Lean lee sus propios datos —los nombres
+    y las flechas de cada orden— y aplica ahí la misma denotación (F′). Los
+    escriben programas distintos, con reglas distintas, así que dar lo mismo no
+    es gratis. Si lo dan, el triángulo <strong>conmuta</strong> —F = F′ ∘ τ— y
+    lo que Lean demuestra de la transcripción vale para el carcaj.</p>
+
+    <figure>
+      <div class="marco">
+<svg role="img" aria-label="El triángulo entre el carcaj, su transcripción y Mathlib. Arriba a la izquierda, el carcaj de conceptos: el grafo vivo que carga el runtime, con 367 objetos y 1 320 flechas con su tipo, que presenta dos órdenes y la categoría de firmas K. Arriba a la derecha, su transcripción a Lean: el mismo carcaj escrito como datos de Lean, sobre los que el kernel demuestra qué categorías presenta. Abajo, el mapa de Lean: las declaraciones de Mathlib y lo que el kernel comprueba entre ellas. Tres flechas: τ, la transcripción, del carcaj a su transcripción; F, el camino directo, del carcaj a Mathlib, que nombra cada flecha y la manda a Lean; y F prima, la misma denotación leída en Lean desde la transcripción. El triángulo conmuta si F es igual a F prima después de τ. Al pie, lo que decidió Lean: conmuta. Los 367 objetos coinciden; en el orden de Lean las 627 flechas tienen el mismo veredicto por los dos caminos y no falta ninguna; en el de estudio coinciden las 722, y solo queda fuera una dependencia que la regla de ese orden anula y que sigue en el orden de Lean." viewBox="0 0 1000 560" style="min-width:680px">
+  <defs>
+    <marker id="trG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--nuestro)"/></marker>
+    <marker id="trM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  </defs>
+
+  <!-- el carcaj -->
+  <rect x="30" y="30" width="340" height="132" rx="10" fill="var(--nuestro-soft)" stroke="var(--nuestro)" stroke-width="1.6"/>
+  <text class="m" x="200" y="56" font-size="11" letter-spacing="1.3" text-anchor="middle" style="fill:var(--nuestro)">EL CARCAJ · NUESTRO</text>
+  <text class="t" x="200" y="80" font-size="12" text-anchor="middle">el grafo vivo que carga el runtime</text>
+  <text class="t" x="200" y="100" font-size="12" text-anchor="middle">367 objetos · 1 320 flechas con su tipo</text>
+  <text class="t" x="200" y="120" font-size="12" text-anchor="middle">presenta dos órdenes y K</text>
+  <text class="m d" x="200" y="146" font-size="10.5" text-anchor="middle">nucleo/pillars/math_domains.py</text>
+
+  <!-- su transcripción: nuestra, escrita en Lean -->
+  <rect x="630" y="30" width="340" height="132" rx="10" fill="var(--nuestro-soft)" stroke="var(--mathlib)" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text class="m" x="800" y="56" font-size="11" letter-spacing="1.3" text-anchor="middle" style="fill:var(--nuestro)">SU TRANSCRIPCIÓN · EN LEAN</text>
+  <text class="t" x="800" y="80" font-size="12" text-anchor="middle">el mismo carcaj, como datos de Lean</text>
+  <text class="t" x="800" y="100" font-size="12" text-anchor="middle">367 nombres · 722 y 627 flechas · K</text>
+  <text class="t" x="800" y="120" font-size="12" text-anchor="middle">el kernel demuestra qué categorías presenta</text>
+  <text class="m d" x="800" y="146" font-size="10.5" text-anchor="middle">Verdad/LasDosCategorias.lean</text>
+
+  <!-- el mapa de Lean -->
+  <rect x="330" y="300" width="340" height="132" rx="10" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.6"/>
+  <text class="m" x="500" y="326" font-size="11" letter-spacing="1.3" text-anchor="middle" style="fill:var(--mathlib)">EL MAPA DE LEAN · MATHLIB</text>
+  <text class="t" x="500" y="350" font-size="12" text-anchor="middle">las declaraciones de Mathlib, y lo que</text>
+  <text class="t" x="500" y="370" font-size="12" text-anchor="middle">el kernel comprueba entre ellas</text>
+  <text class="t" x="500" y="390" font-size="12" text-anchor="middle">no lo hicimos: lo leemos</text>
+  <text class="m d" x="500" y="416" font-size="10.5" text-anchor="middle">Mathlib 401ee04 · Lean v4.29.0-rc4</text>
+
+  <!-- τ: la transcripción -->
+  <line x1="372" y1="96" x2="626" y2="96" stroke="var(--nuestro)" stroke-width="1.8" marker-end="url(#trG)"/>
+  <text class="m" x="500" y="86" font-size="13" text-anchor="middle" style="fill:var(--nuestro)">τ · se transcribe</text>
+  <text class="m d" x="500" y="116" font-size="10" text-anchor="middle">dos_categorias_en_lean.py</text>
+
+  <!-- F: el camino directo -->
+  <line x1="220" y1="164" x2="372" y2="296" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 5" marker-end="url(#trM)"/>
+  <text class="m" x="196" y="232" font-size="13" text-anchor="end">F · camino directo</text>
+  <text class="t d" x="196" y="250" font-size="11" text-anchor="end">cada flecha, por su nombre</text>
+  <text class="m d" x="196" y="266" font-size="10" text-anchor="end">verdad_en_lean.py</text>
+
+  <!-- F′: por la transcripción -->
+  <line x1="780" y1="164" x2="628" y2="296" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 5" marker-end="url(#trM)"/>
+  <text class="m" x="788" y="232" font-size="13">F′ · por la transcripción</text>
+  <text class="t d" x="788" y="250" font-size="11">Lean lee sus propios datos</text>
+  <text class="m d" x="788" y="266" font-size="10">Verdad/Triangulo.lean</text>
+
+  <!-- la pregunta -->
+  <text class="m" x="500" y="224" font-size="16" text-anchor="middle">F = F′ ∘ τ</text>
+  <text class="t d" x="500" y="246" font-size="11" text-anchor="middle">¿dan lo mismo los dos caminos?</text>
+
+  <!-- lo que decidió Lean -->
+  <rect x="16" y="456" width="968" height="92" rx="9" fill="var(--mathlib-soft)" stroke="var(--mathlib)" stroke-width="1.2"/>
+  <text class="m" x="34" y="478" font-size="10.5" letter-spacing="1.1" style="fill:var(--mathlib)">CONMUTA · LO DECIDE LEAN, Y LAKE BUILD LO REPITE EN CADA COMPILACIÓN</text>
+  <text class="t" x="34" y="500" font-size="11.5">objetos: los 367 del carcaj, sin repetir · orden de Lean: las 627 flechas, con el mismo veredicto por los dos caminos, y ninguna fuera</text>
+  <text class="t" x="34" y="520" font-size="11.5">orden de estudio: las 722, con el mismo veredicto; fuera, solo homological-algebra-cat → homological-algebra,</text>
+  <text class="t" x="34" y="538" font-size="11.5">que la flecha de enseñanza anula por la regla de ese orden, y que sigue en el orden de Lean</text>
+</svg>
+      </div>
+      <figcaption><b>Fig. 6 —</b> El triángulo. Arriba, lo nuestro: el carcaj
+      y su transcripción a Lean; abajo, el mapa de Lean. τ escribe el carcaj en
+      Lean; F lo manda a Mathlib flecha por flecha, por su nombre; F′ hace lo
+      mismo desde la transcripción. Lean comprueba que los dos caminos dan lo
+      mismo, y la compilación por defecto lo vuelve a comprobar.</figcaption>
+    </figure>
+
+    <p><strong>Y conmuta.</strong> Lo decide Lean
+    (<code>Verdad/Triangulo.lean</code>): los objetos de la transcripción son
+    los 367 del carcaj, sin repetir; en el orden de Lean, las 627 flechas
+    tienen el mismo veredicto por los dos caminos y no falta ninguna; en el de
+    estudio coinciden las 722, y la única que el camino directo juzgó y ese
+    orden no tiene es <code>homological-algebra-cat →
+    homological-algebra</code>: la anula, por la regla del orden de estudio,
+    la flecha de enseñanza que va al revés, y sigue en el orden de Lean. Hoy el
+    sistema usa el camino directo; que el triángulo conmute es lo que permite
+    usar la transcripción como el carcaj dentro de Lean.</p>
   </section>
 
   <section id="medido">
@@ -1009,13 +1401,13 @@ tactic-omega         7                area-categorytheory 20</pre>
         <thead><tr><th>qué se mide del grafo</th><th class="mono">resultado</th><th class="mono">modelo nulo</th><th>veredicto</th></tr></thead>
         <tbody>
           <tr><td><strong>El vocabulario que inyecta</strong><span class="sub">371 ejercicios de ProofNet con formalización de oro, k=2</span></td><td class="mono">23,9 % precisión<br>16,5 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">16,5× · aporta</span></td></tr>
-          <tr><td><strong>Sus flechas <em>curadas</em></strong><span class="sub">168 aristas <code>skill→skill</code> medibles · nulo emparejado · las de Lean 2,07×, las de estudio 1,61×</span></td><td class="mono">128 confirmadas<br>76,2 %</td><td class="mono">36,6 %</td><td><span class="pill v">2,08× · aporta</span></td></tr>
-          <tr><td><strong>Su costura de <em>cobertura</em></strong><span class="sub">9 aristas <code>skill→módulo</code> medibles contra el mismo DAG</span></td><td class="mono">9 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
+          <tr><td><strong>Sus flechas <em>curadas</em></strong><span class="sub">179 aristas <code>skill→skill</code> medibles · nulo emparejado · las de Lean 1,84×, las de estudio 1,63×</span></td><td class="mono">139 confirmadas<br>77,7 %</td><td class="mono">40,1 %</td><td><span class="pill v">1,94× · aporta</span></td></tr>
+          <tr><td><strong>Su costura de <em>cobertura</em></strong><span class="sub">10 aristas <code>skill→módulo</code> medibles contra el mismo DAG</span></td><td class="mono">10 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
           <tr><td><strong>El vocabulario, sobre Mathlib entero</strong><span class="sub">53 613 docstrings limpios — dónde el grafo tiene nodo y dónde no</span></td><td class="mono">5,2 % precisión<br>2,3 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,8× · aporta</span></td></tr>
           <tr><td><strong>El vocabulario, contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control independiente</span></td><td class="mono">11,0 % precisión<br>7,3 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,4× · aporta</span></td></tr>
           <tr><td><strong>El área que acierta</strong><span class="sub">3 000 consultas etiquetadas · exactitud equilibrada</span></td><td class="mono">39,1 %</td><td class="mono">33,3 %</td><td><span class="pill">+5,8 · por encima del azar</span></td></tr>
           <tr><td><strong>Su cobertura de Mathlib</strong><span class="sub">teoremas alcanzados por concepto</span></td><td class="mono">138 619<br>de 173 636</td><td class="mono">—</td><td><span class="pill">79,8 %</span></td></tr>
-          <tr><td><strong>La fibración</strong><span class="sub">6937 pares (objeto, área por debajo)</span></td><td class="mono">24 se levantan<br>0,3 %</td><td class="mono">3,9 %</td><td><span class="pill a">peor que el azar</span></td></tr>
+          <tr><td><strong>La fibración</strong><span class="sub">7032 pares (objeto, área por debajo)</span></td><td class="mono">24 se levantan<br>0,3 %</td><td class="mono">4,0 %</td><td><span class="pill a">peor que el azar</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1035,7 +1427,7 @@ tactic-omega         7                area-categorytheory 20</pre>
     </div>
 
     <p>Además, en 3 000 consultas reales el grafo <strong>guarda silencio total
-    en el 7,7 %</strong> y activa <strong>6,94 conceptos por consulta</strong>
+    en el 7,7 %</strong> y activa <strong>6,95 conceptos por consulta</strong>
     de media.</p>
   </section>
 
@@ -1046,13 +1438,13 @@ tactic-omega         7                area-categorytheory 20</pre>
 
     <ol class="l">
       <li><strong>Las tácticas son nodos y deberían ser flechas.</strong> Nueve
-      sumideros que reciben 585 aristas y emiten 11. Una táctica no es
+      sumideros que reciben 597 aristas y emiten 11. Una táctica no es
       una cosa: es una transformación de estado de prueba, y como flecha
       compondría y tendría dominio y codominio. <strong>Esa categoría ya
       existe fuera de este grafo</strong>: la de estados de prueba, 24&nbsp;752
       objetos y 25&nbsp;206 flechas de LeanWorkbook, y el lazo por pasos la
       construye en vivo (<a href="#lazo">§15</a>). Los nueve nodos siguen aquí
-      porque son lo que las 566 cuotas apuntan; el defecto es de este grafo, no
+      porque son lo que las 578 cuotas apuntan; el defecto es de este grafo, no
       del sistema.</li>
 
       <li><strike>Los diez fundacionales no tienen palabras clave.</strike>
@@ -1062,12 +1454,13 @@ tactic-omega         7                area-categorytheory 20</pre>
       consultas de fundamentos</strong>, así que el beneficio no se puede
       medir. Riesgo de regresión, cero; beneficio, no medido.</li>
 
-      <li><strong>48 de los 200 conceptos no aportan ningún nombre de
-      Mathlib</strong> —42 no tienen ninguno y 6 callan hasta que se midan—. Abren el cono de su área pero no llevan vocabulario
+      <li><strong>52 de los 204 conceptos no aportan ningún nombre de
+      Mathlib</strong> —42 no tienen ninguno y 10 callan: 6 hasta que se midan y los 4 de
+      la tanda 3, que entran por la correspondencia con Lean—. Abren el cono de su área pero no llevan vocabulario
       verificado al prompt, que es la contribución medida del grafo.</li>
 
-      <li><strong>La fibración no se cumple</strong> — 24 de 6937 pares se
-      levantan, frente al 3,9 % del azar. Y no por falta de morfismos: está
+      <li><strong>La fibración no se cumple</strong> — 24 de 7032 pares se
+      levantan, frente al 4,0 % del azar. Y no por falta de morfismos: está
       demostrado que añadirlos empeora la clausura. Lo que falla es el área
       como base.</li>
 
@@ -1082,7 +1475,7 @@ tactic-omega         7                area-categorytheory 20</pre>
       las eligió nadie.</li>
 
       <li><strong>La ontología está desequilibrada y sesgada a lo
-      abstracto.</strong> 46 conceptos de álgebra frente a 10 de teoría de
+      abstracto.</strong> 50 conceptos de álgebra frente a 10 de teoría de
       conjuntos, y casi todos los de álgebra son álgebra abstracta: para
       <code>(a+b)² = a²+2ab+b²</code> no existe el nodo.</li>
     </ol>
@@ -1120,8 +1513,8 @@ tactic-omega         7                area-categorytheory 20</pre>
       <table>
         <thead><tr><th class="mono">fichero</th><th>qué aporta</th></tr></thead>
         <tbody>
-          <tr><td class="mono">nucleo/pillars/math_domains.py</td><td>los 217 nodos curados, sus dependencias, las traducciones entre pilares y las 567 aristas a tácticas con su cuota</td></tr>
-          <tr><td class="mono">nucleo/pillars/mathlib_taxonomy.py</td><td>los 123 nodos de módulo — <strong>generado, no se edita a mano</strong></td></tr>
+          <tr><td class="mono">nucleo/pillars/math_domains.py</td><td>los 221 nodos curados, sus dependencias, las traducciones entre pilares y las 579 aristas a tácticas con su cuota</td></tr>
+          <tr><td class="mono">nucleo/pillars/mathlib_taxonomy.py</td><td>los 124 nodos de módulo — <strong>generado, no se edita a mano</strong></td></tr>
           <tr><td class="mono">nucleo/pillars/areas.py</td><td>los 22 nodos de área, y el mapa categoría → área → sort</td></tr>
           <tr><td class="mono">nucleo/graph/category.py</td><td>la categoría: objetos, morfismos, identidades, composición y el tipado que rechaza aristas mal formadas</td></tr>
           <tr><td class="mono">Nucleo._load_foundational_skills</td><td>el ensamblaje — es lo que corre al arrancar</td></tr>
@@ -1129,7 +1522,7 @@ tactic-omega         7                area-categorytheory 20</pre>
       </table>
     </div>
 
-    <pre>python scripts/generar_nodos_mathlib.py    # regenera los 123 desde Mathlib
+    <pre>python scripts/generar_nodos_mathlib.py    # regenera los 124 desde Mathlib
 python scripts/dibujar_grafo.py           # el árbol radial, con sus cifras
 python scripts/exportar_grafo_web.py      # el grafo a JSON, con posiciones
 python scripts/incrustar_grafo_web.py     # lo mete en el explorador
@@ -1208,7 +1601,7 @@ python scripts/auditar_respaldo_lean.py   # comprueba el mapeo Python ↔ teorem
     formalización de oro escrita por matemáticos. Las dependencias curadas: contra el
     DAG de imports escaneado de los 7 746 ficheros <code>.lean</code>, 24 209
     aristas. El
-    área: 3 000 consultas etiquetadas de MATH y GSM8K. La fibración: 6937 pares
+    área: 3 000 consultas etiquetadas de MATH y GSM8K. La fibración: 7032 pares
     (objeto, área por debajo), con las áreas barajadas como modelo nulo. El
     respaldo formal: auditoría del mapeo operación ↔ teorema sobre 63
     operaciones.</p>

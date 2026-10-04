@@ -1,16 +1,16 @@
 {
  "grafo": {
-  "nodos": 362,
-  "morfismos": 1653,
-  "hash": "b4bcecf70a9722ea"
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
  },
- "fecha": "2026-10-03",
+ "fecha": "2026-10-04",
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
  "volcado": {
-  "filas": 4143,
+  "filas": 4278,
   "por_clase": {
-   "caracterizacion": 3768,
-   "equivalencia": 375
+   "caracterizacion": 3874,
+   "equivalencia": 404
   }
  },
  "descomposiciones": {
@@ -28,11 +28,11 @@
   "arithmetic-geometry": [
    {
     "componentes": [
-     "duality-theory",
-     "functors"
+     "algebraic-geometry",
+     "sheafed-space-complexes"
     ],
     "testigos": [
-     "CategoryTheory.overEquivPresheafCostructuredArrow"
+     "definicional"
     ]
    }
   ],
@@ -83,6 +83,28 @@
     ]
    }
   ],
+  "division-rings": [
+   {
+    "componentes": [
+     "monoids-with-zero",
+     "ring-theory"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
+  "duality-theory": [
+   {
+    "componentes": [
+     "functors",
+     "yoneda-lemma"
+    ],
+    "testigos": [
+     "CategoryTheory.CategoryOfElements.costructuredArrowYonedaEquivalence"
+    ]
+   }
+  ],
   "eigen-theory": [
    {
     "componentes": [
@@ -107,6 +129,18 @@
     ]
    }
   ],
+  "field-theory": [
+   {
+    "componentes": [
+     "commutative-algebra",
+     "division-rings",
+     "ring-theory"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
   "finite-sums": [
    {
     "componentes": [
@@ -115,17 +149,6 @@
     ],
     "testigos": [
      "definicional"
-    ]
-   }
-  ],
-  "functors": [
-   {
-    "componentes": [
-     "arithmetic-geometry",
-     "duality-theory"
-    ],
-    "testigos": [
-     "CategoryTheory.overEquivPresheafCostructuredArrow"
     ]
    }
   ],
@@ -173,17 +196,6 @@
     ],
     "testigos": [
      "definicional"
-    ]
-   }
-  ],
-  "limits": [
-   {
-    "componentes": [
-     "arithmetic-geometry",
-     "functors"
-    ],
-    "testigos": [
-     "CategoryTheory.WithTerminal.coneEquiv"
     ]
    }
   ],
@@ -244,6 +256,18 @@
     ]
    }
   ],
+  "ring-theory": [
+   {
+    "componentes": [
+     "abelian-groups",
+     "group-theory",
+     "semirings"
+    ],
+    "testigos": [
+     "definicional"
+    ]
+   }
+  ],
   "sequences-series": [
    {
     "componentes": [
@@ -290,9 +314,158 @@
      "CategoryTheory.sheafBotEquivalence"
     ]
    }
+  ],
+  "universal-properties": [
+   {
+    "componentes": [
+     "duality-theory",
+     "functors",
+     "yoneda-lemma"
+    ],
+    "testigos": [
+     "CategoryTheory.Limits.Cocone.isColimitYonedaEquiv",
+     "CategoryTheory.Limits.PushoutCocone.isColimitYonedaEquiv"
+    ]
+   },
+   {
+    "componentes": [
+     "duality-theory",
+     "functors"
+    ],
+    "testigos": [
+     "CategoryTheory.Limits.Cone.isLimitCoyonedaEquiv",
+     "CategoryTheory.Limits.PullbackCone.isLimitCoyonedaEquiv"
+    ]
+   },
+   {
+    "componentes": [
+     "functors",
+     "limits"
+    ],
+    "testigos": [
+     "CategoryTheory.WithTerminal.isLimitEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeHomEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeInvEquiv"
+    ]
+   }
   ]
  },
  "multifaceticos": {
+  "universal-properties": [
+   {
+    "desde": [
+     "duality-theory",
+     "functors",
+     "yoneda-lemma"
+    ],
+    "testigos_desde": [
+     "CategoryTheory.Limits.Cocone.isColimitYonedaEquiv",
+     "CategoryTheory.Limits.PushoutCocone.isColimitYonedaEquiv"
+    ],
+    "hasta": [
+     "duality-theory",
+     "functors"
+    ],
+    "testigos_hasta": [
+     "CategoryTheory.Limits.Cone.isLimitCoyonedaEquiv",
+     "CategoryTheory.Limits.PullbackCone.isLimitCoyonedaEquiv"
+    ],
+    "componente_que_no_llega": [
+     "yoneda-lemma"
+    ]
+   },
+   {
+    "desde": [
+     "duality-theory",
+     "functors",
+     "yoneda-lemma"
+    ],
+    "testigos_desde": [
+     "CategoryTheory.Limits.Cocone.isColimitYonedaEquiv",
+     "CategoryTheory.Limits.PushoutCocone.isColimitYonedaEquiv"
+    ],
+    "hasta": [
+     "functors",
+     "limits"
+    ],
+    "testigos_hasta": [
+     "CategoryTheory.WithTerminal.isLimitEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeHomEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeInvEquiv"
+    ],
+    "componente_que_no_llega": [
+     "duality-theory",
+     "yoneda-lemma"
+    ]
+   },
+   {
+    "desde": [
+     "duality-theory",
+     "functors"
+    ],
+    "testigos_desde": [
+     "CategoryTheory.Limits.Cone.isLimitCoyonedaEquiv",
+     "CategoryTheory.Limits.PullbackCone.isLimitCoyonedaEquiv"
+    ],
+    "hasta": [
+     "functors",
+     "limits"
+    ],
+    "testigos_hasta": [
+     "CategoryTheory.WithTerminal.isLimitEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeHomEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeInvEquiv"
+    ],
+    "componente_que_no_llega": [
+     "duality-theory"
+    ]
+   },
+   {
+    "desde": [
+     "functors",
+     "limits"
+    ],
+    "testigos_desde": [
+     "CategoryTheory.WithTerminal.isLimitEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeHomEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeInvEquiv"
+    ],
+    "hasta": [
+     "duality-theory",
+     "functors",
+     "yoneda-lemma"
+    ],
+    "testigos_hasta": [
+     "CategoryTheory.Limits.Cocone.isColimitYonedaEquiv",
+     "CategoryTheory.Limits.PushoutCocone.isColimitYonedaEquiv"
+    ],
+    "componente_que_no_llega": [
+     "limits"
+    ]
+   },
+   {
+    "desde": [
+     "functors",
+     "limits"
+    ],
+    "testigos_desde": [
+     "CategoryTheory.WithTerminal.isLimitEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeHomEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeInvEquiv"
+    ],
+    "hasta": [
+     "duality-theory",
+     "functors"
+    ],
+    "testigos_hasta": [
+     "CategoryTheory.Limits.Cone.isLimitCoyonedaEquiv",
+     "CategoryTheory.Limits.PullbackCone.isLimitCoyonedaEquiv"
+    ],
+    "componente_que_no_llega": [
+     "limits"
+    ]
+   }
+  ],
   "linear-algebra": [
    {
     "desde": [
@@ -336,5 +509,5 @@
    }
   ]
  },
- "aristas_certificadas": 90
+ "aristas_certificadas": 106
 }

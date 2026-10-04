@@ -149,12 +149,23 @@ class TestElGrafoReal:
         """`scripts/construcciones_en_lean.py`: con la regla estricta y sin
         portadores, `linear-algebra` es multifacético por dos equivalencias de
         Mathlib —las aplicaciones lineales como módulo de caracteres de un
-        producto tensorial y como dual tensorizado— sin cluster entre ellas."""
+        producto tensorial y como dual tensorizado— sin cluster entre ellas.
+
+        Desde la tanda 3 (03-10-2026) también `universal-properties`: anclado
+        en `IsLimit`, `IsColimit`, `IsInitial`…, Lean encuentra caracterizaciones
+        suyas sin cluster entre ellas, y una es la de los colímites por Yoneda
+        (`Cocone.isColimitYonedaEquiv`). OJO: otras dos meten a
+        arithmetic-geometry solo porque su denotación lleva
+        `CategoryTheory.Over`, una constante genérica; está señalado para
+        curación y no es mérito de la tanda."""
         ruta = os.path.join(RAIZ, "data", "construcciones.json")
         if not os.path.exists(ruta):
             pytest.skip("sin data/construcciones.json")
         d = json.load(io.open(ruta, encoding="utf-8"))
-        assert sorted(d["multifaceticos"]) == ["linear-algebra"]
+        assert sorted(d["multifaceticos"]) == ["linear-algebra", "universal-properties"]
         testigos = {t for p in d["multifaceticos"]["linear-algebra"]
                     for t in p["testigos_desde"] + p["testigos_hasta"]}
         assert {"CharacterModule.homEquiv", "dualTensorHomEquiv"} <= testigos
+        testigos = {t for p in d["multifaceticos"]["universal-properties"]
+                    for t in p["testigos_desde"] + p["testigos_hasta"]}
+        assert "CategoryTheory.Limits.Cocone.isColimitYonedaEquiv" in testigos

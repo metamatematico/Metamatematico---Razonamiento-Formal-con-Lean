@@ -1,0 +1,463 @@
+{
+ "grafo": {
+  "nodos": 362,
+  "morfismos": 1655,
+  "hash": "b4bcecf70a9722ea"
+ },
+ "fecha": "2026-10-03 16:20",
+ "regla": "neutra",
+ "candidatos": {
+  "semigroups": {
+   "nombre": "Semigroups and Magmas",
+   "descripcion": "Semigroups and magmas: an associative operation without identity; cancellation",
+   "marca": "C",
+   "objeto": "un semigrupo",
+   "morfismos": "homomorfismos de semigrupos",
+   "lean": "Semigrp",
+   "teoria": "Semigroup, CommSemigroup",
+   "clases": [
+    "Semigroup",
+    "CommSemigroup",
+    "AddSemigroup",
+    "AddCommSemigroup",
+    "CommMagma",
+    "AddCommMagma",
+    "LeftCancelSemigroup",
+    "RightCancelSemigroup",
+    "AddLeftCancelSemigroup",
+    "AddRightCancelSemigroup",
+    "MulOne",
+    "AddZero",
+    "MulOneClass",
+    "AddZeroClass"
+   ],
+   "anclas_extra": [
+    "MulHom",
+    "MagmaCat"
+   ],
+   "dependencias": [],
+   "estudio": [
+    "sets"
+   ],
+   "nivel": 1,
+   "keywords": [
+    "semigrupo",
+    "semigrupos",
+    "magma",
+    "magmas",
+    "semigroup",
+    "semigroups"
+   ],
+   "nota": "Monoid extiende Semigroup y MulOneClass en Mathlib: por eso va debajo de monoids. Tanda 3 (03-10-2026), desde la jerarquía que lee Verdad/Jerarquia.lean",
+   "anclas": [
+    "AddSemigroup",
+    "AddCommSemigroup",
+    "CommMagma",
+    "AddCommMagma",
+    "LeftCancelSemigroup",
+    "RightCancelSemigroup",
+    "AddLeftCancelSemigroup",
+    "AddRightCancelSemigroup",
+    "MulOne",
+    "AddZero",
+    "MulOneClass",
+    "AddZeroClass",
+    "MulHom",
+    "MagmaCat"
+   ],
+   "modulos": [
+    "Mathlib.Algebra.Group.Defs",
+    "Mathlib.Algebra.GroupWithZero.Defs",
+    "Mathlib.Algebra.Ring.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ]
+  },
+  "monoids-with-zero": {
+   "nombre": "Monoids with Zero",
+   "descripcion": "Monoids and groups with an absorbing zero: the multiplicative structure of rings and fields",
+   "marca": "C",
+   "objeto": "un monoide con cero",
+   "morfismos": "homomorfismos de monoides con cero",
+   "lean": null,
+   "teoria": "MonoidWithZero, GroupWithZero",
+   "clases": [
+    "MonoidWithZero",
+    "GroupWithZero",
+    "MulZeroClass",
+    "SemigroupWithZero",
+    "MulZeroOneClass",
+    "CommMonoidWithZero",
+    "CommGroupWithZero"
+   ],
+   "anclas_extra": [
+    "MonoidWithZeroHom",
+    "GrpWithZero"
+   ],
+   "dependencias": [
+    "monoids"
+   ],
+   "estudio": [],
+   "nivel": 1,
+   "keywords": [
+    "monoide con cero",
+    "monoides con cero",
+    "grupo con cero",
+    "grupos con cero",
+    "monoid with zero",
+    "group with zero",
+    "groups with zero"
+   ],
+   "nota": "Mathlib empaqueta solo la categoría de los grupos con cero (GrpWithZero, que va de ancla); la de los monoides con cero no: lean es None. Semiring extiende MonoidWithZero y DivisionSemiring extiende GroupWithZero. Tanda 3",
+   "anclas": [
+    "MulZeroClass",
+    "SemigroupWithZero",
+    "MulZeroOneClass",
+    "CommMonoidWithZero",
+    "CommGroupWithZero",
+    "MonoidWithZeroHom",
+    "GrpWithZero"
+   ],
+   "modulos": [
+    "Mathlib.Algebra.Group.Defs",
+    "Mathlib.Algebra.GroupWithZero.Defs",
+    "Mathlib.Algebra.Ring.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ]
+  },
+  "semirings": {
+   "nombre": "Semirings",
+   "descripcion": "Semirings: two operations, without additive inverses; the natural numbers, ideals of a ring",
+   "marca": "C",
+   "objeto": "un semianillo",
+   "morfismos": "homomorfismos de semianillos",
+   "lean": "SemiRingCat",
+   "teoria": "Semiring, CommSemiring",
+   "clases": [
+    "Semiring",
+    "CommSemiring",
+    "Distrib",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalSemiring",
+    "NonAssocSemiring",
+    "NonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring",
+    "NonAssocCommSemiring"
+   ],
+   "anclas_extra": [
+    "CommSemiRingCat"
+   ],
+   "dependencias": [
+    "monoids-with-zero"
+   ],
+   "estudio": [],
+   "nivel": 1,
+   "keywords": [
+    "semianillo",
+    "semianillos",
+    "semiring",
+    "semirings"
+   ],
+   "nota": "Ring extiende Semiring en Mathlib, y Semiring extiende MonoidWithZero. Tanda 3",
+   "anclas": [
+    "Distrib",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalSemiring",
+    "NonAssocSemiring",
+    "NonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring",
+    "NonAssocCommSemiring",
+    "CommSemiRingCat"
+   ],
+   "modulos": [
+    "Mathlib.Algebra.Group.Defs",
+    "Mathlib.Algebra.GroupWithZero.Defs",
+    "Mathlib.Algebra.Ring.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ]
+  },
+  "division-rings": {
+   "nombre": "Division Rings",
+   "descripcion": "Division rings (skew fields): every nonzero element is invertible; quaternions, Wedderburn's theorem",
+   "marca": "C",
+   "objeto": "un anillo de division",
+   "morfismos": "homomorfismos de anillos",
+   "lean": null,
+   "teoria": "DivisionRing, DivisionSemiring",
+   "clases": [
+    "DivisionRing",
+    "DivisionSemiring"
+   ],
+   "anclas_extra": [],
+   "dependencias": [
+    "ring-theory",
+    "monoids-with-zero"
+   ],
+   "estudio": [],
+   "nivel": 2,
+   "keywords": [
+    "anillo de division",
+    "anillos de division",
+    "cuerpo no conmutativo",
+    "cuerpos no conmutativos",
+    "division ring",
+    "division rings",
+    "skew field"
+   ],
+   "nota": "Mathlib no tiene la categoría empaquetada: lean es None. Field extiende CommRing y DivisionRing. Tanda 3",
+   "anclas": [],
+   "modulos": [
+    "Mathlib.Algebra.Group.Defs",
+    "Mathlib.Algebra.GroupWithZero.Defs",
+    "Mathlib.Algebra.Ring.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ]
+  }
+ },
+ "flechas_a_existentes": [
+  [
+   "semigroups",
+   "monoids"
+  ],
+  [
+   "semirings",
+   "ring-theory"
+  ],
+  [
+   "division-rings",
+   "field-theory"
+  ]
+ ],
+ "anclas_de_clases": {
+  "monoids": [
+   "AddMonoid",
+   "AddCommMonoid",
+   "LeftCancelMonoid",
+   "RightCancelMonoid",
+   "CancelMonoid",
+   "CancelCommMonoid",
+   "AddLeftCancelMonoid",
+   "AddRightCancelMonoid",
+   "AddCancelMonoid",
+   "AddCancelCommMonoid"
+  ],
+  "group-theory": [
+   "DivInvMonoid",
+   "SubNegMonoid",
+   "InvolutiveInv",
+   "InvolutiveNeg",
+   "InvOneClass",
+   "NegZeroClass",
+   "DivInvOneMonoid",
+   "SubNegZeroMonoid",
+   "DivisionMonoid",
+   "SubtractionMonoid",
+   "DivisionCommMonoid",
+   "SubtractionCommMonoid",
+   "AddGroup"
+  ],
+  "ring-theory": [
+   "NonUnitalNonAssocRing",
+   "NonUnitalRing",
+   "NonAssocRing",
+   "NonUnitalCommRing",
+   "NonUnitalNonAssocCommRing",
+   "NonAssocCommRing"
+  ],
+  "field-theory": [
+   "Semifield"
+  ]
+ },
+ "arreglos": {
+  "algebraic-topology": {
+   "no_existe": "RelCWComplex",
+   "ancla": [
+    "Topology.RelCWComplex",
+    "Topology.CWComplex"
+   ]
+  },
+  "brownian-motion": {
+   "no_existe": "ProbabilityTheory.IsBrownianReal",
+   "ancla": [],
+   "probada": [
+    "ProbabilityTheory.IsPreBrownianReal"
+   ],
+   "nota": "no se toca: el nombre está verificado en el árbol 17019dc (SIN_VERIFICAR_EN_ESTE_ARBOL) y el prompt ya lo filtra"
+  },
+  "ideals-quotient-rings": {
+   "espacio": "Ideal.Quotient",
+   "ancla": [
+    "Ideal.Quotient.mk"
+   ]
+  },
+  "subgroups-cosets": {
+   "espacio": "QuotientGroup",
+   "ancla": [
+    "QuotientGroup.mk"
+   ]
+  },
+  "triangle-geometry": {
+   "espacio": "EuclideanGeometry",
+   "ancla": [
+    "EuclideanGeometry.angle"
+   ]
+  }
+ },
+ "sin_denotacion": {
+  "yoneda-lemma": [
+   "CategoryTheory.yoneda",
+   "CategoryTheory.yonedaEquiv"
+  ],
+  "universal-properties": [
+   "CategoryTheory.Limits.IsInitial",
+   "CategoryTheory.Limits.IsTerminal",
+   "CategoryTheory.Limits.IsLimit",
+   "CategoryTheory.Limits.IsColimit",
+   "CategoryTheory.Functor.IsRepresentable"
+  ],
+  "compactness-theorem": [
+   "FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable"
+  ],
+  "inclusion-exclusion": [
+   "Finset.inclusion_exclusion_card_biUnion",
+   "Finset.inclusion_exclusion_sum_biUnion",
+   "IncidenceAlgebra"
+  ],
+  "prime-factorization": [
+   "Nat.factorization",
+   "Nat.primeFactors"
+  ],
+  "circle-geometry": [
+   "EuclideanGeometry.Sphere",
+   "EuclideanGeometry.Cospherical",
+   "EuclideanGeometry.Concyclic"
+  ],
+  "limits-continuity": [
+   "ContinuousAt"
+  ],
+  "quadratic-residues": [
+   "legendreSym",
+   "jacobiSym"
+  ],
+  "contour-integration": [
+   "circleIntegral"
+  ],
+  "limit-theorems": [
+   "ProbabilityTheory.strong_law_ae"
+  ]
+ },
+ "sin_denotacion_sin_confirmar": [],
+ "sin_ancla": {
+  "computability-theory": "una rama cuyos temas son nodos propios (partial-recursive-functions, primitive-recursive-functions, turing-machines, turing-degrees, formal-languages, partial-functions); `TuringDegree` y `Computable` ya los denotan ellos",
+  "enumerative-combinatorics": "una rama cuyos temas son nodos propios (generating-functions, inclusion-exclusion, partitions...); el curador anotó `FintypeCat` como su ambiente, no como el concepto",
+  "analytic-number-theory": "una rama cuyos temas son nodos propios (riemann-zeta, prime-number-theorem, slash-invariant-forms); `riemannZeta` y `LSeries` son de riemann-zeta",
+  "matching-theory": "su etiqueta baja el objeto un nivel, a `matchings`, que ya denota `SimpleGraph.Subgraph.IsMatching`",
+  "extremal-combinatorics": "su etiqueta baja el objeto un nivel, a `extremal-graphs`",
+  "homotopy-theory": "su objeto curado es Top[W^-1] (DECIDIDO: no hTop) y Mathlib no lo tiene; `ContinuousMap.Homotopy` denotaría hTop, que la curación descartó, y `MorphismProperty` es genérico",
+  "prime-number-theorem": "el teorema no está en Mathlib (está en PrimeNumberTheoremAnd); `Nat.primeCounting` es de lo que habla, no él",
+  "diophantine-equations": "una familia de problemas: `Pell.Solution₁` y `Zsqrtd` son una ecuación de la familia, no el concepto",
+  "convex-optimization": "`ConvexOn` ya denota a convexity, e `IsMinOn` solo es optimización, no convexa",
+  "algebraic-combinatorics": "una rama sin etiqueta; `YoungDiagram` es de partitions, y una tabla de Young sola no es la rama"
+ },
+ "verificacion": {
+  "AddCancelCommMonoid": "clase",
+  "AddCancelMonoid": "clase",
+  "AddCommMagma": "clase",
+  "AddCommMonoid": "clase",
+  "AddCommSemigroup": "clase",
+  "AddGroup": "clase",
+  "AddLeftCancelMonoid": "clase",
+  "AddLeftCancelSemigroup": "clase",
+  "AddMonoid": "clase",
+  "AddRightCancelMonoid": "clase",
+  "AddRightCancelSemigroup": "clase",
+  "AddSemigroup": "clase",
+  "AddZero": "clase",
+  "AddZeroClass": "clase",
+  "CancelCommMonoid": "clase",
+  "CancelMonoid": "clase",
+  "CategoryTheory.Functor.IsRepresentable": "clase",
+  "CategoryTheory.Limits.IsColimit": "estructura",
+  "CategoryTheory.Limits.IsInitial": "definición",
+  "CategoryTheory.Limits.IsLimit": "estructura",
+  "CategoryTheory.Limits.IsTerminal": "definición",
+  "CategoryTheory.yoneda": "definición",
+  "CategoryTheory.yonedaEquiv": "definición",
+  "CommGroupWithZero": "clase",
+  "CommMagma": "clase",
+  "CommMonoidWithZero": "clase",
+  "CommSemiRingCat": "estructura",
+  "CommSemigroup": "clase",
+  "CommSemiring": "clase",
+  "ContinuousAt": "definición",
+  "Distrib": "clase",
+  "DivInvMonoid": "clase",
+  "DivInvOneMonoid": "clase",
+  "DivisionCommMonoid": "clase",
+  "DivisionMonoid": "clase",
+  "DivisionRing": "clase",
+  "DivisionSemiring": "clase",
+  "EuclideanGeometry.Concyclic": "estructura",
+  "EuclideanGeometry.Cospherical": "definición",
+  "EuclideanGeometry.Sphere": "estructura",
+  "EuclideanGeometry.angle": "definición",
+  "Finset.inclusion_exclusion_card_biUnion": "teorema",
+  "Finset.inclusion_exclusion_sum_biUnion": "teorema",
+  "FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable": "teorema",
+  "GroupWithZero": "clase",
+  "GrpWithZero": "estructura",
+  "Ideal.Quotient.mk": "definición",
+  "IncidenceAlgebra": "estructura",
+  "InvOneClass": "clase",
+  "InvolutiveInv": "clase",
+  "InvolutiveNeg": "clase",
+  "LeftCancelMonoid": "clase",
+  "LeftCancelSemigroup": "clase",
+  "MagmaCat": "estructura",
+  "MonoidWithZero": "clase",
+  "MonoidWithZeroHom": "estructura",
+  "MulHom": "estructura",
+  "MulOne": "clase",
+  "MulOneClass": "clase",
+  "MulZeroClass": "clase",
+  "MulZeroOneClass": "clase",
+  "Nat.factorization": "definición",
+  "Nat.primeFactors": "definición",
+  "NegZeroClass": "clase",
+  "NonAssocCommRing": "clase",
+  "NonAssocCommSemiring": "clase",
+  "NonAssocRing": "clase",
+  "NonAssocSemiring": "clase",
+  "NonUnitalCommRing": "clase",
+  "NonUnitalCommSemiring": "clase",
+  "NonUnitalNonAssocCommRing": "clase",
+  "NonUnitalNonAssocCommSemiring": "clase",
+  "NonUnitalNonAssocRing": "clase",
+  "NonUnitalNonAssocSemiring": "clase",
+  "NonUnitalRing": "clase",
+  "NonUnitalSemiring": "clase",
+  "ProbabilityTheory.IsPreBrownianReal": "NO EXISTE",
+  "ProbabilityTheory.strong_law_ae": "teorema",
+  "QuotientGroup.mk": "definición",
+  "RightCancelMonoid": "clase",
+  "RightCancelSemigroup": "clase",
+  "SemiRingCat": "estructura",
+  "Semifield": "clase",
+  "Semigroup": "clase",
+  "SemigroupWithZero": "clase",
+  "Semigrp": "estructura",
+  "Semiring": "clase",
+  "SubNegMonoid": "clase",
+  "SubNegZeroMonoid": "clase",
+  "SubtractionCommMonoid": "clase",
+  "SubtractionMonoid": "clase",
+  "Topology.CWComplex": "clase",
+  "Topology.RelCWComplex": "clase",
+  "circleIntegral": "definición",
+  "jacobiSym": "definición",
+  "legendreSym": "definición"
+ },
+ "renombrado": {
+  "groups-with-zero": "monoids-with-zero",
+  "motivo": "correccion e de scripts/tanda_3.py: el token «groups» del id la metia en el top-4 de 7 de 371 ejercicios de ProofNet, todos de grupos; su objeto es el monoide con cero"
+ }
+}

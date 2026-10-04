@@ -126,8 +126,9 @@ def caminos(
     la composicion esta definida sin ambiguedad —concatenar— y en la que dos
     morfismos paralelos distintos siguen siendo distintos.
 
-    `path_category_axioms` (SkillCategory.lean) es el respaldo de que esto es una
-    categoria.
+    `DosCategorias.categoriaDeFirmas` es el respaldo de que esto es una
+    categoria, y `LasDosCategorias.K_no_es_delgada` el de que, con el grafo real,
+    no es delgada.
     """
     if origen == destino:
         return [()]
@@ -707,6 +708,22 @@ RELACIONES_DECLARADAS: list[tuple[list, list, str]] = [
         "conjetura: es la definicion de la categoria derivada, y sin "
         "declararlo `derived-category` es cota superior minimal de su propio "
         "patron y aun asi no admite co-cono",
+    ),
+    (
+        # Declarado el 04-10-2026, por decision del usuario. Lo abrio la
+        # tanda 3: `division-rings` dio un segundo camino de ring-theory a
+        # field-theory, y {commutative-algebra, ring-theory, division-rings}
+        # se quedo sin colimite antes del paso K→K′.
+        [("ring-theory", "commutative-algebra", None),
+         ("commutative-algebra", "field-theory", None)],
+        [("ring-theory", "division-rings", None),
+         ("division-rings", "field-theory", None)],
+        "EL DIAMANTE DE LOS CUERPOS CONMUTA. El anillo de un cuerpo es el "
+        "mismo visto como anillo conmutativo que como anillo de division: "
+        "Lean lo demuestra por `with_reducible_and_instances rfl` en "
+        "`Verdad/JerarquiaCategoria.lean` —para `[Field α]`, el `Ring α` "
+        "coincide con `via_Ring_CommRing` y con `via_Ring_DivisionRing`—. "
+        "No es una convencion del grafo: es un teorema de Mathlib",
     ),
 ]
 

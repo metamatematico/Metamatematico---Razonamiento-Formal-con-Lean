@@ -298,7 +298,14 @@ class TestComplexificacionEnchufada:
         """
         *_, res, _cn, _gaps = corrida
         assert not res.revertida
-        assert len(res.nuevos) == 2
+        # 2 -> 3 objetos el 03-10-2026, y siguen DOS huecos cerrados. El
+        # tercero, eta(abelian-groups, derived-category), nace del hueco que
+        # abre `abelian-groups -> ring-theory` (ver
+        # test_ningun_colimite_previo_se_rompe) y no llega a colimite: los
+        # co-conos de ese patron difieren en las patas —17 morfismos de
+        # abelian-groups a graded-objects—, y una insercion de estilo delgado
+        # no puede ser universal ahi. Queda de orden 0.
+        assert len(res.nuevos) == 3
         assert res.huecos_cerrados == 2
         # Ya no hay culpables que retirar: los objetos que robaban minimalidad
         # nacian de patrones mal formados, y esos patrones ya no se emiten.
@@ -323,21 +330,42 @@ class TestComplexificacionEnchufada:
         # pierde los cuatro colímites que tenían a -cat de componente; y
         # arithmetic-geometry gana {algebraic-geometry, sheafed-space-complexes},
         # que dejan de ser comparables al anularse la dependencia contraria.
-        assert len(res.colimites_preservados) == 29
+        # 29 -> 28 por las dos aristas que faltaban (03-10-2026). Con
+        # `abelian-groups -> ring-theory` hay 17 morfismos de abelian-groups a
+        # graded-objects en K —el directo y los caminos por los anillos y la
+        # homologia—, y graded-objects deja de ser colimite de
+        # {abelian-groups, derived-category}. En el orden delgado sigue siendo
+        # su supremo.
+        # 28 -> 32 con la tanda 3 (03-10-2026): los diamantes de la jerarquia
+        # de Mathlib (ring-theory tres veces, field-theory una), sin romper
+        # ninguno.
+        assert len(res.colimites_preservados) == 32
 
-    def test_cierra_dos_huecos_y_abre_dos(self, corrida):
-        """Antes cerraba dos de tres y quedaba uno. Desde el 28-09-2026 cierra
-        los mismos dos pero ABRE otros dos, y los dos nuevos contienen el
-        objeto que acaba de insertar: `join[homological-algebra,
-        point-set-topology]` pasa a ser componente de patrones que no tienen
-        colimite. La torre no se cierra en una pasada."""
+    def test_cierra_dos_huecos_y_abre_cuatro(self, corrida):
+        """Antes cerraba dos de tres y quedaba uno. Desde el 28-09-2026 cerraba
+        los mismos dos pero ABRIA otros dos, con el objeto recien insertado
+        `join[homological-algebra, point-set-topology]` entre sus componentes.
+
+        Desde el 03-10-2026 parte de cuatro —el nuevo es {abelian-groups,
+        derived-category}—, cierra los mismos dos y quedan seis: el objeto de
+        homological-algebra es componente de cuatro, el que no llega a
+        colimite de dos, y el de {field-theory, ring-theory} de uno, con
+        commutative-algebra, que ahora precede a field-theory. La torre no se
+        cierra en una pasada.
+
+        Con la tanda 3 (03-10-2026) parte de cinco —el nuevo es
+        {commutative-algebra, ring-theory, division-rings}, y lo cierra el
+        MISMO objeto que ya cerraba {field-theory, ring-theory}— y quedan ocho:
+        los tres de mas son {ring-theory, field-theory} con
+        commutative-algebra, con division-rings o con los dos, y ninguno lleva
+        un objeto insertado (ver test_la_palanca_esta_identificada)."""
         _g, _pm, _cb, _cong, antes, res, _cn, gaps1 = corrida
-        assert antes[2] == 3
+        assert antes[2] == 5
         assert res.huecos_cerrados == 2
-        assert len(gaps1) == 3
+        assert len(gaps1) == 8
         nuevo = next(x.skill_id for x in res.nuevos
                      if "homological-algebra" in str(x))
-        assert sum(nuevo in g.component_ids for g in gaps1) == 2
+        assert sum(nuevo in g.component_ids for g in gaps1) == 4
 
     def test_declara_la_congruencia_constitutiva(self, corrida):
         """Un colimite viene CON su co-cono: que las patas de eta(P) conmuten
@@ -394,6 +422,12 @@ class TestComplexificacionEnchufada:
         primera vez que el paso produce emergencia. Su contenido es «un
         espacio con complejos por debajo de los haces y de la categoria
         derivada»: lo que `sheafed-space-complexes` queria ser.
+
+        EL 03-10-2026 SALE UN TERCER OBJETO, DE ORDEN 0. Con
+        `abelian-groups -> ring-theory`, {abelian-groups, derived-category}
+        pierde su colimite (graded-objects) y el paso le inserta un objeto,
+        pero ese objeto no llega a colimite: sus co-conos difieren en las
+        patas. Orden 0 no es «menos emergente»: es que no es colimite.
         """
         from nucleo.graph.complexity import orden_irreducible
         g, pm, cb, _c, _a, res, _cn, _gaps = corrida
@@ -403,21 +437,28 @@ class TestComplexificacionEnchufada:
             comps = frozenset(c for p in obj.patrones if pm.get_pattern(p)
                               for c in pm.get_pattern(p).component_ids)
             por_orden[comps] = orden.get(obj.skill_id)
+        # Desde la tanda 3 el objeto de {field-theory, ring-theory} cierra
+        # tambien {commutative-algebra, division-rings, ring-theory}.
         assert por_orden == {
-            frozenset({"field-theory", "ring-theory"}): 1,
+            frozenset({"commutative-algebra", "division-rings", "field-theory",
+                       "ring-theory"}): 1,
             frozenset({"homological-algebra", "point-set-topology"}): 1,
+            frozenset({"abelian-groups", "derived-category"}): 0,
         }
 
-    def test_los_emergentes_son_los_tres_curados(self, corrida):
-        """Despues del paso: los tres del grafo curado —`affine-varieties`,
-        `graded-objects` y, desde la tanda 2, `convexity`—. El que producia la
-        complexificacion cae el 02-10-2026 (ver arriba): ya no hay ninguno."""
+    def test_los_emergentes_son_los_curados(self, corrida):
+        """Despues del paso: los del grafo curado —`affine-varieties` y, desde
+        la tanda 2, `convexity`—. El que producia la complexificacion cae el
+        02-10-2026 (ver arriba): ya no hay ninguno. Y `graded-objects` sale el
+        03-10-2026: deja de ser colimite de {abelian-groups, derived-category}
+        cuando abelian-groups pasa a preceder a ring-theory. `ordered-rings`
+        entra con la tanda 3 (03-10-2026): ring-theory pasa a ser colimite, y
+        ordered-rings, colimite de {partial-orders, ring-theory}, a orden 2."""
         from nucleo.graph.complexity import objetos_emergentes
         g, _pm, cb, *_ = corrida
         em = set(objetos_emergentes(g, cb))
         producidos = {k for k in em if g.get_skill(k).metadata.get("emergente")}
-        assert em - producidos == {"affine-varieties", "graded-objects",
-                                   "convexity"}
+        assert em - producidos == {"affine-varieties", "convexity", "ordered-rings"}
         assert len(producidos) == 0
 
     def test_la_palanca_esta_identificada(self, corrida):
@@ -456,11 +497,33 @@ class TestComplexificacionEnchufada:
         # objeto emergente recien insertado entre sus componentes. Una segunda
         # pasada los podria cerrar y seguir la torre. Queda escrito como el
         # siguiente experimento, no como un hecho.
-        assert darian_2 == 3
+        #
+        # 3 -> 6 el 03-10-2026, con las dos aristas que faltaban: el espurio
+        # sin cotas y CINCO con cotas, todos con un objeto insertado entre sus
+        # componentes (ver test_cierra_dos_huecos_y_abre_cuatro). La forma del
+        # limite no cambia: lo que daria orden >= 2 con cotas pasa siempre por
+        # lo que el propio paso inserto.
+        #
+        # 6 -> 8 con la tanda 3 (03-10-2026), Y LA FORMA DEL LIMITE SI CAMBIA.
+        # Tres son {ring-theory, field-theory} con commutative-algebra, con
+        # division-rings o con los dos: tienen cotas y NINGUN objeto insertado.
+        # Por primera vez lo que daria orden >= 2 con cotas sale del grafo
+        # curado solo: ring-theory y field-theory ya son colimites (los
+        # diamantes de la jerarquia), y K tiene cuatro morfismos de
+        # ring-theory a field-theory, asi que esos patrones tienen cotas y no
+        # colimite. Una segunda pasada los podria cerrar.
+        assert darian_2 == 8
         assert sin_cotas == 1
         con_cotas = [gap for gap in gaps
                      if not all(orden.get(c, 0) == 0 for c in gap.component_ids)
                      and find_cocones(list(gap.component_ids), g)]
-        assert len(con_cotas) == 2
-        assert all(any(g.get_skill(c).metadata.get("emergente")
-                       for c in gap.component_ids) for gap in con_cotas)
+        assert len(con_cotas) == 7
+        curados = [frozenset(gap.component_ids) for gap in con_cotas
+                   if not any(g.get_skill(c).metadata.get("emergente")
+                              for c in gap.component_ids)]
+        assert set(curados) == {
+            frozenset({"commutative-algebra", "field-theory", "ring-theory"}),
+            frozenset({"division-rings", "field-theory", "ring-theory"}),
+            frozenset({"commutative-algebra", "division-rings", "field-theory",
+                       "ring-theory"}),
+        }

@@ -6,7 +6,7 @@ import MetamathProver.Verdad.Relaciones
 
 GENERADO por `scripts/verdad_en_lean.py`: no se edita a mano.
 
-Grafo 362 nodos / 1653 morfismos (huella b4bcecf70a9722ea), Mathlib 401ee04251820d5c3604d9fb076a31c70690eb55, 2026-10-02.
+Grafo 367 nodos / 1687 morfismos (huella fb89bc8faaf214f9), Mathlib 401ee04251820d5c3604d9fb076a31c70690eb55, 2026-10-04.
 
 Cada `afirma "a" "b"` es una dependencia del modelo que Lean dio por
 verdadera: alguna constante que denota a `b` extiende o usa a alguna que
@@ -26,8 +26,8 @@ denota "adjunctions" ["CategoryTheory.Adjunction"]
 denota "affine-varieties" ["AlgebraicGeometry.AffineScheme"]
 denota "algebraic-geometry" ["AlgebraicGeometry.Scheme"]
 denota "algebraic-number-theory" ["NumberField", "FunctionField", "NumberField.RingOfIntegers"]
-denota "algebraic-topology" ["FundamentalGroupoid", "Path.Homotopy", "TopCat", "TopCat.CWComplex"]
-denota "arithmetic-geometry" ["AlgebraicGeometry.Scheme", "CategoryTheory.Over"]
+denota "algebraic-topology" ["FundamentalGroupoid", "Path.Homotopy", "TopCat", "TopCat.CWComplex", "Topology.RelCWComplex", "Topology.CWComplex"]
+denota "arithmetic-geometry" ["AlgebraicGeometry.Scheme", "AlgebraicGeometry.IsSeparated", "AlgebraicGeometry.LocallyOfFiniteType"]
 denota "banach-spaces" ["NormedSpace", "CompleteSpace"]
 denota "bases-and-dimension" ["Module.Basis", "LinearIndependent", "Module.finrank"]
 denota "bilinear-forms" ["LinearMap.BilinForm", "QuadraticForm"]
@@ -55,6 +55,7 @@ denota "differential-geometry" ["IsManifold", "ContMDiff"]
 denota "differential-topology" ["IsManifold"]
 denota "differentiation" ["deriv", "HasDerivAt", "DifferentiableAt", "mfderiv", "TangentBundle"]
 denota "divisibility-gcd" ["GCDMonoid", "Associates"]
+denota "division-rings" ["DivisionRing", "DivisionSemiring"]
 denota "duality-theory" ["Module.Dual", "Opposite"]
 denota "eigen-theory" ["Module.End", "Module.End.HasEigenvalue"]
 denota "elementary-number-theory" ["Int", "Nat", "Nat.Prime"]
@@ -64,7 +65,7 @@ denota "exact-sequences" ["CategoryTheory.ShortComplex.Exact"]
 denota "exponential-logarithm" ["Real.exp", "Real.log", "Real.rpow"]
 denota "extremal-graphs" ["SimpleGraph.IsExtremal", "SimpleGraph.extremalNumber"]
 denota "field-extensions" ["Algebra", "IntermediateField"]
-denota "field-theory" ["Field"]
+denota "field-theory" ["Field", "Semifield"]
 denota "finite-automata" ["DFA", "Language.IsRegular"]
 denota "finite-fields" ["GaloisField", "Field", "Fintype"]
 denota "finite-sets" ["Finset", "Fintype", "Finset.card", "FintypeCat"]
@@ -83,7 +84,7 @@ denota "graph-coloring" ["SimpleGraph.Coloring"]
 denota "graph-theory" ["SimpleGraph"]
 denota "group-actions" ["MulAction", "Action"]
 denota "group-homomorphisms" ["MonoidHom"]
-denota "group-theory" ["Group", "Subgroup", "MonoidHom", "GrpCat"]
+denota "group-theory" ["Group", "Subgroup", "MonoidHom", "GrpCat", "DivInvMonoid", "SubNegMonoid", "InvolutiveInv", "InvolutiveNeg", "InvOneClass", "NegZeroClass", "DivInvOneMonoid", "SubNegZeroMonoid", "DivisionMonoid", "SubtractionMonoid", "DivisionCommMonoid", "SubtractionCommMonoid", "AddGroup"]
 denota "harmonic-analysis" ["PontryaginDual"]
 denota "hereditarily-finite-sets" ["Lists"]
 denota "higher-category-theory" ["CategoryTheory.Bicategory", "SSet.Quasicategory"]
@@ -95,7 +96,7 @@ denota "homogeneous-localization" ["HomogeneousLocalization"]
 denota "homological-algebra" ["HomologicalComplex", "DerivedCategory"]
 denota "homological-algebra-cat" ["CategoryTheory.Abelian"]
 denota "ideal-class-group" ["ClassGroup"]
-denota "ideals-quotient-rings" ["Ideal"]
+denota "ideals-quotient-rings" ["Ideal", "Ideal.Quotient.mk"]
 denota "infinite-places" ["NumberField.InfinitePlace"]
 denota "inner-product-spaces" ["InnerProductSpace"]
 denota "intervals" ["Set.Icc", "Set.Ioo", "Set.Ico", "Set.Ioc"]
@@ -107,6 +108,7 @@ denota "lie-algebra-morphisms" ["LieHom", "LieModuleHom"]
 denota "lie-algebras" ["LieAlgebra"]
 denota "lie-groups" ["LieGroup"]
 denota "limits" ["CategoryTheory.Limits.Cone", "CategoryTheory.Limits.HasLimits"]
+denota "limits-continuity" ["ContinuousAt"]
 denota "linear-algebra" ["Module", "LinearMap", "Matrix", "ModuleCat", "FGModuleCat"]
 denota "localization" ["IsLocalization"]
 denota "markov-chains" ["ProbabilityTheory.Kernel", "PMF"]
@@ -115,11 +117,13 @@ denota "matchings" ["SimpleGraph.Subgraph.IsMatching"]
 denota "measure-theory" ["MeasurableSpace", "MeasureTheory.Measure", "MeasureTheory.Integrable", "MeasCat", "MeasCat.Giry", "CategoryTheory.Kleisli"]
 denota "metric-spaces" ["MetricSpace"]
 denota "model-theory" ["FirstOrder.Language.Structure", "FirstOrder.Language.ElementaryEmbedding"]
+denota "modular-arithmetic" ["ZMod", "ZMod.castHom"]
 denota "modular-forms" ["ModularForm"]
 denota "module-theory" ["ModuleCat"]
 denota "monads" ["CategoryTheory.Monad", "CategoryTheory.Kleisli"]
 denota "monoidal-categories" ["CategoryTheory.MonoidalCategory", "CategoryTheory.BraidedCategory", "CategoryTheory.MonObj"]
-denota "monoids" ["Monoid", "CommMonoid", "MonCat"]
+denota "monoids" ["Monoid", "CommMonoid", "MonCat", "AddMonoid", "AddCommMonoid", "LeftCancelMonoid", "RightCancelMonoid", "CancelMonoid", "CancelCommMonoid", "AddLeftCancelMonoid", "AddRightCancelMonoid", "AddCancelMonoid", "AddCancelCommMonoid"]
+denota "monoids-with-zero" ["MonoidWithZero", "GroupWithZero", "MulZeroClass", "SemigroupWithZero", "MulZeroOneClass", "CommMonoidWithZero", "CommGroupWithZero", "MonoidWithZeroHom", "GrpWithZero"]
 denota "nat-trans" ["CategoryTheory.NatTrans"]
 denota "noetherian-rings" ["IsNoetherianRing"]
 denota "number-fields" ["NumberField"]
@@ -138,6 +142,7 @@ denota "projective-geometry" ["Projectivization"]
 denota "projective-injective-modules" ["Module.Projective", "Module.Injective", "CategoryTheory.Injective"]
 denota "projective-spectrum" ["ProjectiveSpectrum"]
 denota "projective-varieties" ["AlgebraicGeometry.Proj"]
+denota "quadratic-residues" ["legendreSym", "jacobiSym"]
 denota "quotient-groups" ["QuotientGroup.mk'"]
 denota "random-variables" ["Measurable", "MeasureTheory.AEEqFun", "ProbabilityTheory.Kernel"]
 denota "real-analysis" ["Real", "Irrational", "Rat"]
@@ -145,10 +150,12 @@ denota "representation-theory" ["Rep", "FDRep", "Representation"]
 denota "riemann-integration" ["BoxIntegral.integral", "intervalIntegral"]
 denota "riemann-zeta" ["riemannZeta", "LSeries"]
 denota "riemannian-geometry" ["IsRiemannianManifold", "Bundle.RiemannianMetric"]
-denota "ring-theory" ["Ring", "Ideal", "RingHom", "RingCat"]
+denota "ring-theory" ["Ring", "Ideal", "RingHom", "RingCat", "NonUnitalNonAssocRing", "NonUnitalRing", "NonAssocRing", "NonUnitalCommRing", "NonUnitalNonAssocCommRing", "NonAssocCommRing"]
 denota "rotation-number" ["CircleDeg1Lift", "CircleDeg1Lift.translationNumber"]
 denota "schemes" ["AlgebraicGeometry.Scheme"]
+denota "semigroups" ["Semigroup", "CommSemigroup", "Semigrp", "AddSemigroup", "AddCommSemigroup", "CommMagma", "AddCommMagma", "LeftCancelSemigroup", "RightCancelSemigroup", "AddLeftCancelSemigroup", "AddRightCancelSemigroup", "MulOne", "AddZero", "MulOneClass", "AddZeroClass", "MulHom", "MagmaCat"]
 denota "semilinear-sets" ["IsSemilinearSet", "IsLinearSet"]
+denota "semirings" ["Semiring", "CommSemiring", "SemiRingCat", "Distrib", "NonUnitalNonAssocSemiring", "NonUnitalSemiring", "NonAssocSemiring", "NonUnitalNonAssocCommSemiring", "NonUnitalCommSemiring", "NonAssocCommSemiring", "CommSemiRingCat"]
 denota "separation-axioms" ["T0Space", "T2Space"]
 denota "sequences-series" ["Filter.Tendsto", "Filter.atTop", "CauchySeq", "HasSum"]
 denota "sets" ["Set", "Set.image", "Set.preimage"]
@@ -161,18 +168,20 @@ denota "solvable-groups" ["IsSolvable"]
 denota "spectral-theory" ["spectrum", "ContinuousFunctionalCalculus"]
 denota "splitting-fields" ["Polynomial.SplittingField", "Polynomial.IsSplittingField"]
 denota "stochastic-processes" ["MeasureTheory.Filtration", "MeasureTheory.Adapted"]
-denota "subgroups-cosets" ["Subgroup"]
+denota "subgroups-cosets" ["Subgroup", "QuotientGroup.mk"]
 denota "sylow-theory" ["Sylow", "Sylow.mulAction"]
 denota "tensor-products" ["TensorProduct"]
 denota "topos-theory" ["CategoryTheory.Classifier", "CategoryTheory.Sheaf"]
-denota "triangle-geometry" ["Affine.Triangle"]
+denota "triangle-geometry" ["Affine.Triangle", "EuclideanGeometry.angle"]
 denota "trigonometric-functions" ["Real.sin", "Real.cos", "Real.tan"]
 denota "turing-degrees" ["TuringDegree"]
 denota "turing-machines" ["Turing.TM0.Machine"]
 denota "ultraproducts" ["Filter.Germ"]
 denota "unique-factorization" ["UniqueFactorizationMonoid"]
 denota "unit-circle" ["Circle"]
+denota "universal-properties" ["CategoryTheory.Limits.IsInitial", "CategoryTheory.Limits.IsTerminal", "CategoryTheory.Limits.IsLimit", "CategoryTheory.Limits.IsColimit", "CategoryTheory.Functor.IsRepresentable"]
 denota "upper-half-plane" ["UpperHalfPlane"]
+denota "yoneda-lemma" ["CategoryTheory.yoneda", "CategoryTheory.yonedaEquiv"]
 denota "zfc-classes" ["Class"]
 denota "zfc-sets" ["ZFSet"]
 denota_area "area-algebra" ["Mathlib.Algebra"]
@@ -223,6 +232,7 @@ denota_area "mathlib-analysis-rclike" ["Mathlib.Analysis.RCLike"]
 denota_area "mathlib-analysis-real" ["Mathlib.Analysis.Real"]
 denota_area "mathlib-analysis-specialfunctions" ["Mathlib.Analysis.SpecialFunctions"]
 denota_area "mathlib-categorytheory-adjunction" ["Mathlib.CategoryTheory.Adjunction"]
+denota_area "mathlib-categorytheory-comma" ["Mathlib.CategoryTheory.Comma"]
 denota_area "mathlib-categorytheory-limits" ["Mathlib.CategoryTheory.Limits"]
 denota_area "mathlib-categorytheory-localization" ["Mathlib.CategoryTheory.Localization"]
 denota_area "mathlib-categorytheory-monoidal" ["Mathlib.CategoryTheory.Monoidal"]
@@ -321,16 +331,20 @@ denota_area "mathlib-topology-order" ["Mathlib.Topology.Order"]
 denota_area "mathlib-topology-semicontinuity" ["Mathlib.Topology.Semicontinuity"]
 denota_area "mathlib-topology-sets" ["Mathlib.Topology.Sets"]
 
+afirma "abelian-groups" "ring-theory"
 afirma "algebraic-geometry" "affine-varieties"
+afirma "algebraic-geometry" "arithmetic-geometry"
 afirma "cardinals" "large-cardinals"
 afirma "cat-basics" "functors"
 afirma "cat-basics" "monoidal-categories"
 afirma "commutative-algebra" "algebraic-geometry"
 afirma "commutative-algebra" "different-ideal"
+afirma "commutative-algebra" "field-theory"
 afirma "commutative-algebra" "homogeneous-ideals"
 afirma "commutative-algebra" "homogeneous-localization"
 afirma "derivations" "left-invariant-derivations"
 afirma "differential-geometry" "lie-groups"
+afirma "division-rings" "field-theory"
 afirma "field-extensions" "galois-theory"
 afirma "field-extensions" "splitting-fields"
 afirma "field-theory" "algebraic-number-theory"
@@ -342,6 +356,7 @@ afirma "functional-analysis" "hilbert-spaces"
 afirma "functors" "adjunctions"
 afirma "functors" "limits"
 afirma "functors" "nat-trans"
+afirma "functors" "yoneda-lemma"
 afirma "graph-theory" "graph-coloring"
 afirma "group-actions" "representation-theory"
 afirma "group-actions" "sylow-theory"
@@ -353,6 +368,7 @@ afirma "group-theory" "ring-theory"
 afirma "group-theory" "subgroups-cosets"
 afirma "homological-algebra-cat" "homological-algebra"
 afirma "lie-algebras" "lie-algebra-morphisms"
+afirma "limits" "universal-properties"
 afirma "linear-algebra" "bases-and-dimension"
 afirma "linear-algebra" "bilinear-forms"
 afirma "linear-algebra" "eigen-theory"
@@ -360,9 +376,13 @@ afirma "linear-algebra" "inner-product-spaces"
 afirma "measure-theory" "conditional-expectation"
 afirma "measure-theory" "ergodic-theory"
 afirma "measure-theory" "lebesgue-integration"
+afirma "modular-arithmetic" "quadratic-residues"
 afirma "module-theory" "representation-theory"
 afirma "monoids" "finite-sums"
 afirma "monoids" "group-theory"
+afirma "monoids" "monoids-with-zero"
+afirma "monoids-with-zero" "division-rings"
+afirma "monoids-with-zero" "semirings"
 afirma "partial-orders" "ordered-rings"
 afirma "point-set-topology" "algebraic-topology"
 afirma "point-set-topology" "compactness"
@@ -377,15 +397,18 @@ afirma "real-analysis" "metric-spaces"
 afirma "real-analysis" "trigonometric-functions"
 afirma "representation-theory" "character-theory"
 afirma "ring-theory" "commutative-algebra"
+afirma "ring-theory" "division-rings"
 afirma "ring-theory" "field-theory"
+afirma "ring-theory" "ideals-quotient-rings"
 afirma "ring-theory" "module-theory"
 afirma "ring-theory" "p-adic-valuations"
 afirma "schemes" "projective-varieties"
+afirma "semigroups" "monoids"
+afirma "semirings" "ring-theory"
 afirma "sheafed-space-complexes" "arithmetic-geometry"
 afirma "slash-invariant-forms" "modular-forms"
 
 afirma_grano "partial-orders" "intervals"
-afirma_grano "ring-theory" "ideals-quotient-rings"
 afirma_grano "ring-theory" "ordered-rings"
 afirma_grano "ring-theory" "polynomial-rings"
 
@@ -398,6 +421,8 @@ afirma_teorema "functional-analysis" "banach-spaces" "ContinuousLinearMap.comple
 afirma_teorema "ideals-quotient-rings" "localization" "IsLocalization.of_surjective"
 afirma_teorema "ideals-quotient-rings" "noetherian-rings" "IsNoetherianRing.of_prime"
 afirma_teorema "ideals-quotient-rings" "unique-factorization" "Ideal.uniqueFactorizationMonoid"
+afirma_teorema "limits-continuity" "differentiation" "HasDerivAt.continuousAt"
+afirma_teorema "limits-continuity" "riemann-integration" "intervalIntegral.continuousAt_of_dominated_interval"
 afirma_teorema "linear-algebra" "convexity" "LinearMap.convexOn"
 afirma_teorema "module-theory" "exact-sequences" "ModuleCat.shortComplex_exact"
 afirma_teorema "module-theory" "projective-injective-modules" "ModuleCat.ulift_injective_of_injective"
@@ -408,6 +433,7 @@ afirma_teorema "point-set-topology" "sheafed-space-complexes" "AlgebraicGeometry
 afirma_teorema "probability-theory" "martingale-theory" "ProbabilityTheory.Kernel.martingale_densityProcess"
 afirma_teorema "real-analysis" "complex-analysis" "analyticOnNhd_log"
 afirma_teorema "real-analysis" "differential-geometry" "instIsManifoldIcc"
+afirma_teorema "real-analysis" "limits-continuity" "ContinuousAt.pathExtend"
 afirma_teorema "real-analysis" "measure-theory" "Real.integrable_sinc"
 afirma_teorema "real-analysis" "probability-theory" "ProbabilityTheory.instIsMarkovKernel_toKernel"
 afirma_teorema "real-analysis" "sequences-series" "squeeze_zero"
@@ -419,6 +445,7 @@ pertenece "area-algebra" "character-modules"
 pertenece "area-algebra" "commutative-algebra"
 pertenece "area-algebra" "derived-category"
 pertenece "area-algebra" "divisibility-gcd"
+pertenece "area-algebra" "division-rings"
 pertenece "area-algebra" "eigen-theory"
 pertenece "area-algebra" "exact-sequences"
 pertenece "area-algebra" "field-theory"
@@ -433,10 +460,13 @@ pertenece "area-algebra" "lie-algebras"
 pertenece "area-algebra" "linear-algebra"
 pertenece "area-algebra" "module-theory"
 pertenece "area-algebra" "monoids"
+pertenece "area-algebra" "monoids-with-zero"
 pertenece "area-algebra" "ordered-rings"
 pertenece "area-algebra" "polynomial-rings"
 pertenece "area-algebra" "projective-injective-modules"
 pertenece "area-algebra" "ring-theory"
+pertenece "area-algebra" "semigroups"
+pertenece "area-algebra" "semirings"
 pertenece "area-algebra" "spectral-theory"
 pertenece "area-algebra" "subgroups-cosets"
 pertenece "area-algebraicgeometry" "affine-varieties"
@@ -462,6 +492,7 @@ pertenece "area-analysis" "inner-product-spaces"
 pertenece "area-analysis" "operator-theory"
 pertenece "area-analysis" "real-analysis"
 pertenece "area-analysis" "riemann-integration"
+pertenece "area-analysis" "trigonometric-functions"
 pertenece "area-analysis" "unit-circle"
 pertenece "area-analysis" "upper-half-plane"
 pertenece "area-categorytheory" "abelian-categories"
@@ -599,6 +630,7 @@ afirma_contiene "area-analysis" "mathlib-data-nnreal"
 afirma_contiene "area-analysis" "mathlib-data-real"
 afirma_contiene "area-analysis" "mathlib-data-seq"
 afirma_contiene "area-categorytheory" "mathlib-categorytheory-adjunction"
+afirma_contiene "area-categorytheory" "mathlib-categorytheory-comma"
 afirma_contiene "area-categorytheory" "mathlib-categorytheory-limits"
 afirma_contiene "area-categorytheory" "mathlib-categorytheory-localization"
 afirma_contiene "area-categorytheory" "mathlib-categorytheory-monoidal"

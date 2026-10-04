@@ -249,7 +249,21 @@ class TestLasClasesDeAristaNoSeMezclan:
         #   291 -> 292 `curada`, por la flecha de enseñanza que vuelve el
         #     02-10-2026 (`homological-algebra => homological-algebra-cat`). Las
         #     88 que Lean no ve pasaron a STUDY sin salir de la clase.
-        assert dict(c) == {"curada": 292, "jerarquia": 298, "cobertura": 123}, (
+        #   292 -> 294 `curada`, por las dos dependencias que faltaban
+        #     (03-10-2026): `abelian-groups -> ring-theory` y
+        #     `commutative-algebra -> field-theory`.
+        #   294 -> 302 `curada`, por la tanda 3 (03-10-2026): siete
+        #     dependencias de la jerarquia algebraica y `sets => semigroups`.
+        #     Las cifras del DAG por clase no se mueven: los cuatro conceptos
+        #     nuevos no estan en el mapa de modulos, y el DAG no las puede
+        #     medir.
+        #   298 -> 304 `jerarquia` y 123 -> 124 `cobertura` el 04-10-2026,
+        #     con el mapa de modulos al dia: los cuatro conceptos de la tanda
+        #     3 y `trigonometric-functions` se cosen a su area (+5), y nace el
+        #     generado `mathlib-categorytheory-comma`, con su area y su pilar
+        #     (+1 y +1). `curada` no cambia de tamaño: las siete flechas que
+        #     pasan a STUDY siguen en la clase.
+        assert dict(c) == {"curada": 302, "jerarquia": 304, "cobertura": 124}, (
             "la composicion por clase cambio a %s. Vuelve a correr "
             "scripts/funtor_dag_mathlib.py: las cifras por clase del README "
             "y de los tres artefactos pueden haber dejado de valer." % dict(c))
@@ -329,8 +343,23 @@ class TestLasClasesDeAristaNoSeMezclan:
         # STUDY, y el DAG la ve al reves (9 -> 10 invertidas). Es lo
         # esperado: el orden de estudio no es el de construccion, y por eso
         # la flecha es de estudio y no de dependencia.
-        assert cur["medibles"] == 168 and cur["confirmadas"] == 128, (
-            "la fila curada cambio a %d/%d; el 76,2 %% del README ya no vale"
+        #
+        # 168/128 -> 170/130 el 03-10-2026: `abelian-groups -> ring-theory` y
+        # `commutative-algebra -> field-theory`, y el DAG confirma las dos. NO
+        # se decidieron mirando el DAG —lo que se prohibe arriba— sino por la
+        # `extends` de Mathlib (`Ring` extiende `AddCommGroup`, `Field`
+        # extiende `CommRing`), que es la lectura de Lean de una dependencia;
+        # las vio el piloto de las dos categorias.
+        #
+        # 170/130 -> 179/139 el 04-10-2026, con el mapa de modulos al dia: los
+        # conceptos que ganan modulo —los cuatro de la tanda 3 y
+        # `trigonometric-functions`— hacen medibles nueve flechas curadas mas,
+        # y el DAG confirma las nueve. Tampoco se decidieron mirando el DAG:
+        # las de la tanda 3 son `extends` de Mathlib. El nulo sube (36,6 ->
+        # 40,1 %) porque esos conceptos viven en la base de la jerarquia
+        # algebraica, que casi todo importa; el factor baja a 1,94x.
+        assert cur["medibles"] == 179 and cur["confirmadas"] == 139, (
+            "la fila curada cambio a %d/%d; el 77,7 %% del README ya no vale"
             % (cur["confirmadas"], cur["medibles"]))
         assert 1.5 < cur["factor"] < 2.6, (
             "el factor de las curadas es %.2fx, fuera del rango medido"

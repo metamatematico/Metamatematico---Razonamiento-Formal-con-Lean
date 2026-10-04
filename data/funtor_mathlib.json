@@ -1,66 +1,66 @@
 {
  "grafo": {
-  "nodos": 362,
-  "morfismos": 1653,
-  "hash": "b4bcecf70a9722ea"
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
  },
- "medibles": 454,
- "confirmadas": 284,
- "invertidas": 68,
+ "medibles": 472,
+ "confirmadas": 300,
+ "invertidas": 69,
  "por_clase": {
   "curada": {
-   "medibles": 168,
-   "confirmadas": 128,
-   "invertidas": 10,
-   "independientes": 30,
-   "tasa_pct": 76.19047619047619,
-   "nulo_pct": 36.648385131017676,
-   "factor": 2.078958620362012,
-   "pares_del_nulo": 8205
+   "medibles": 179,
+   "confirmadas": 139,
+   "invertidas": 9,
+   "independientes": 31,
+   "tasa_pct": 77.6536312849162,
+   "nulo_pct": 40.1236612564867,
+   "factor": 1.9353575634218108,
+   "pares_del_nulo": 9057
   },
   "jerarquia": {
-   "medibles": 277,
-   "confirmadas": 147,
-   "invertidas": 58,
+   "medibles": 283,
+   "confirmadas": 151,
+   "invertidas": 60,
    "independientes": 72,
-   "tasa_pct": 53.068592057761734,
-   "nulo_pct": 24.693877551020407,
-   "factor": 2.149058686636632,
-   "pares_del_nulo": 6370
+   "tasa_pct": 53.35689045936396,
+   "nulo_pct": 24.55439459127228,
+   "factor": 2.1730077791585773,
+   "pares_del_nulo": 6508
   },
   "cobertura": {
-   "medibles": 9,
-   "confirmadas": 9,
+   "medibles": 10,
+   "confirmadas": 10,
    "invertidas": 0,
    "independientes": 0,
    "tasa_pct": 100.0,
    "nulo_pct": 100.0,
    "factor": 1.0,
-   "pares_del_nulo": 9
+   "pares_del_nulo": 10
   }
  },
  "curada_por_tipo": {
   "DEPENDENCY": {
-   "medibles": 92,
-   "confirmadas": 84,
+   "medibles": 102,
+   "confirmadas": 94,
    "invertidas": 3,
-   "tasa_pct": 91.30434782608695,
-   "nulo_pct": 44.04354587869362,
-   "factor": 2.073047162859248,
-   "pares_del_nulo": 3215
+   "tasa_pct": 92.15686274509804,
+   "nulo_pct": 50.09102730819246,
+   "factor": 1.839787836214444,
+   "pares_del_nulo": 3845
   },
   "STUDY": {
-   "medibles": 76,
-   "confirmadas": 44,
-   "invertidas": 7,
-   "tasa_pct": 57.89473684210527,
-   "nulo_pct": 35.979049153908136,
-   "factor": 1.609123592856722,
-   "pares_del_nulo": 2482
+   "medibles": 77,
+   "confirmadas": 45,
+   "invertidas": 6,
+   "tasa_pct": 58.44155844155844,
+   "nulo_pct": 35.81911939706466,
+   "factor": 1.6315744056607842,
+   "pares_del_nulo": 2521
   }
  },
- "independientes": 102,
- "azar_pct": 30.864642755666296,
+ "independientes": 103,
+ "azar_pct": 32.107132349850794,
  "skills_envoltorio_categorico": [
   "cat-basics",
   "mathlib-algebra-category",
@@ -69,16 +69,12 @@
   "module-theory"
  ],
  "sin_envoltorio": {
-  "medibles": 429,
-  "confirmadas": 265,
-  "invertidas": 67,
-  "azar_pct": 31.34024811877161
+  "medibles": 446,
+  "confirmadas": 280,
+  "invertidas": 68,
+  "azar_pct": 32.588587806149036
  },
  "lista_invertidas": [
-  [
-   "algebraic-number-theory",
-   "arithmetic-geometry"
-  ],
   [
    "area-algebraictopology",
    "simplex-category"
@@ -124,6 +120,10 @@
    "real-analysis"
   ],
   [
+   "area-analysis",
+   "trigonometric-functions"
+  ],
+  [
    "area-categorytheory",
    "adjunctions"
   ],
@@ -138,6 +138,10 @@
   [
    "area-categorytheory",
    "mathlib-categorytheory-adjunction"
+  ],
+  [
+   "area-categorytheory",
+   "mathlib-categorytheory-comma"
   ],
   [
    "area-categorytheory",
@@ -356,6 +360,10 @@
   [
    "algebraic-geometry",
    "projective-spectrum"
+  ],
+  [
+   "algebraic-number-theory",
+   "arithmetic-geometry"
   ],
   [
    "algebraic-topology",

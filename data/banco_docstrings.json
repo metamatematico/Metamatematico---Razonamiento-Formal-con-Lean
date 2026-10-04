@@ -8,25 +8,25 @@
     "sin_oro": 285
   },
   "grafo": {
-    "nodos": 362,
-    "morfismos": 1653,
-    "hash": "b4bcecf70a9722ea"
+    "nodos": 367,
+    "morfismos": 1687,
+    "hash": "fb89bc8faaf214f9"
   },
   "resultados": {
     "grafo": {
-      "precision": 5.180364326127481,
+      "precision": 5.18095736503835,
       "cobertura": 2.2674487265283627,
       "con_algo": 34765,
       "tp": 6336,
-      "fp": 115972,
+      "fp": 115958,
       "fn": 273097
     },
     "sin_tanda": {
-      "precision": 5.065274151436031,
+      "precision": 5.065862008936343,
       "cobertura": 2.1869285302738044,
       "con_algo": 33990,
       "tp": 6111,
-      "fp": 114534,
+      "fp": 114520,
       "fn": 273322
     },
     "nulo": {

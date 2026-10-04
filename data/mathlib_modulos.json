@@ -12,8 +12,7 @@
       "Mathlib.Topology.Homotopy.Path"
     ],
     "arithmetic-geometry": [
-      "Mathlib.AlgebraicGeometry.Scheme",
-      "Mathlib.CategoryTheory.Comma.Over.Basic"
+      "Mathlib.AlgebraicGeometry.Scheme"
     ],
     "field-theory": [
       "Mathlib.Algebra.Field.Defs"
@@ -525,8 +524,12 @@
       "Mathlib.Algebra.Order.Ring.Defs"
     ],
     "exponential-logarithm": [
+      "Mathlib.Analysis.Complex.Exponential",
       "Mathlib.Analysis.SpecialFunctions.Log.Basic",
       "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "trigonometric-functions": [
+      "Mathlib.Analysis.Complex.Trigonometric"
     ],
     "finite-sets": [
       "Mathlib.Data.Finset.Card",
@@ -547,6 +550,18 @@
       "Mathlib.CategoryTheory.Monoidal.Braided.Basic",
       "Mathlib.CategoryTheory.Monoidal.Category",
       "Mathlib.CategoryTheory.Monoidal.Mon_"
+    ],
+    "semigroups": [
+      "Mathlib.Algebra.Group.Defs"
+    ],
+    "monoids-with-zero": [
+      "Mathlib.Algebra.GroupWithZero.Defs"
+    ],
+    "semirings": [
+      "Mathlib.Algebra.Ring.Defs"
+    ],
+    "division-rings": [
+      "Mathlib.Algebra.Field.Defs"
     ],
     "mathlib-algebra-order": [
       "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic"
@@ -821,6 +836,9 @@
     "mathlib-order-booleanalgebra": [
       "Mathlib.Order.BooleanAlgebra.Basic"
     ],
+    "mathlib-categorytheory-comma": [
+      "Mathlib.CategoryTheory.Comma.Basic"
+    ],
     "mathlib-ringtheory-tensorproduct": [
       "Mathlib.RingTheory.TensorProduct.Basic"
     ],
@@ -992,7 +1010,6 @@
     "NumberField.RingOfIntegers": "def",
     "FundamentalGroupoid": "structure",
     "Path.Homotopy": "abbrev",
-    "CategoryTheory.Over": "def",
     "Field": "class",
     "CategoryTheory.Functor": "structure",
     "CategoryTheory.NatTrans": "structure",
@@ -1214,31 +1231,21 @@
     "ConcaveOn": "def",
     "CategoryTheory.MonoidalCategory": "class",
     "CategoryTheory.BraidedCategory": "class",
-    "CategoryTheory.MonObj": "class"
+    "CategoryTheory.MonObj": "class",
+    "Semigroup": "class",
+    "CommSemigroup": "class",
+    "MonoidWithZero": "class",
+    "GroupWithZero": "class",
+    "Semiring": "class",
+    "CommSemiring": "class",
+    "DivisionRing": "class",
+    "DivisionSemiring": "class"
   },
   "sin_modulo": [
     {
       "skill": "brownian-motion",
       "marca": "O",
       "nombre": "ProbabilityTheory.IsBrownianReal",
-      "causa": "el indice de Mathlib no lo declara"
-    },
-    {
-      "skill": "trigonometric-functions",
-      "marca": "F",
-      "nombre": "Real.sin",
-      "causa": "el indice de Mathlib no lo declara"
-    },
-    {
-      "skill": "trigonometric-functions",
-      "marca": "F",
-      "nombre": "Real.cos",
-      "causa": "el indice de Mathlib no lo declara"
-    },
-    {
-      "skill": "trigonometric-functions",
-      "marca": "F",
-      "nombre": "Real.tan",
       "causa": "el indice de Mathlib no lo declara"
     }
   ]

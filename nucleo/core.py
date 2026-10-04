@@ -341,6 +341,15 @@ _GENERICAS = frozenset({
     # (21,2 % contra 21,0 %, tres nombres de diferencia) y cuestan medio punto
     # en MATH. No entran: una lista que no mueve nada es decoracion.
     "and",
+
+    # TANDA 3 (03-10-2026): `with`, `zero` y `division` llegan con los ids
+    # `monoids-with-zero` y `division-rings`, y NINGUN otro nodo las lleva, asi
+    # que esto no mueve nada de lo que ya habia. `with` es palabra de parada
+    # (lo exige `test_ninguna_palabra_de_parada_queda_suelta`); las otras dos,
+    # solas, no nombran el concepto: «zero» sale en cualquier enunciado y
+    # «division» en el algoritmo de la division. Acompañadas siguen sumando,
+    # y las frases declaradas —«group with zero», «division ring»— las esquivan.
+    "with", "zero", "division",
 })
 
 

@@ -32,6 +32,18 @@ Si falla cualquiera, la tanda no entra tal cual: se mira por que (la tanda
 anterior bajaba la precision porque entraba en plaza por un token del id) y
 se decide.
 
+LA PUERTA DE LA TANDA 3, ESCRITA ANTES DE MEDIR (03-10-2026)
+------------------------------------------------------------
+La tanda 3 (`scripts/tanda_3.py`) no busca vocabulario: sus cuatro conceptos
+van callados en el prompt y las demas clases entran como anclas que el prompt
+no ve. Su efecto en los nombres que se ofrecen debe ser NULO, y eso es lo que
+se exige (`--regla neutra`): ProofNet no baja en precision, y en la zona no
+bajan ni la precision ni la cobertura. Lo que la tanda gana se mide en F, no
+aqui. La regla se guarda con la rama A, y la B usa la guardada.
+
+Cada tanda tiene sus propios ficheros (`--propuesta`, `--salida`, `--filas`),
+para que medir una no borre el registro de la anterior.
+
 Sin API.
 """
 from __future__ import annotations
@@ -143,11 +155,19 @@ def proofnet(k: int) -> dict:
 
 
 def main() -> int:
+    global PROPUESTA, SALIDA, FILAS
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--antes", action="store_true")
     g.add_argument("--despues", action="store_true")
+    # cada tanda con sus ficheros; por defecto, los de la tanda 2
+    ap.add_argument("--propuesta", default=PROPUESTA)
+    ap.add_argument("--salida", default=SALIDA)
+    ap.add_argument("--filas", default=FILAS)
+    ap.add_argument("--regla", choices=("mejora", "neutra"), default="mejora",
+                    help="solo con --antes: queda guardada con la rama A")
     args = ap.parse_args()
+    PROPUESTA, SALIDA, FILAS = args.propuesta, args.salida, args.filas
     from nucleo.core import PLAZAS_CON_NOMBRES as K
     from nucleo.graph.huella import huella_viva
 
@@ -157,8 +177,8 @@ def main() -> int:
         print("zona: %d modulos · %d docstrings · %d teoremas de Herald"
               % (len(mods), len(zona["docstrings"]), len(zona["herald"])))
         io.open(FILAS, "w", encoding="utf-8").write(json.dumps(zona, ensure_ascii=False))
-        guardado = {"k": K, "modulos": mods,
-                    "filas": {"en": "data/_puerta_tanda_filas.json",
+        guardado = {"k": K, "modulos": mods, "regla": args.regla,
+                    "filas": {"en": os.path.relpath(FILAS, RAIZ).replace("\\", "/"),
                               "docstrings": len(zona["docstrings"]),
                               "herald": len(zona["herald"])},
                     "A": {"grafo": huella_viva(), "fecha": time.strftime("%Y-%m-%d %H:%M"),
@@ -190,9 +210,13 @@ def main() -> int:
     if B["proofnet"]["precision"] < A["proofnet"]["precision"]:
         fallos.append("ProofNet: la precision baja %.2f -> %.2f"
                       % (A["proofnet"]["precision"], B["proofnet"]["precision"]))
+    regla = guardado.get("regla", "mejora")
     for b in ("docstrings", "herald"):
-        if not B[b]["cobertura"] > A[b]["cobertura"]:
+        if regla == "mejora" and not B[b]["cobertura"] > A[b]["cobertura"]:
             fallos.append("%s: la cobertura no sube %.2f -> %.2f"
+                          % (b, A[b]["cobertura"], B[b]["cobertura"]))
+        if regla == "neutra" and B[b]["cobertura"] < A[b]["cobertura"]:
+            fallos.append("%s: la cobertura baja %.2f -> %.2f"
                           % (b, A[b]["cobertura"], B[b]["cobertura"]))
         if B[b]["precision"] < A[b]["precision"]:
             fallos.append("%s: la precision baja %.2f -> %.2f"
