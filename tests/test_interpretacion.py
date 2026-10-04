@@ -19,6 +19,7 @@ from nucleo.graph.interpretacion import (
     APICE_FALTANTE, NO_SON_DOS_COCIENTES, DEGRADADAS_A_FLECHA,
     PATRONES_ESPURIOS, VECINO_VERDADERO, FUNCTORS_SOBRA,
     VERTICES_ANADIDOS, LAS_DEL_AUTOR, TANDA_CURACION, TANDA_CURACION_2,
+    TANDA_CURACION_3,
     CALLAN_EN_EL_PROMPT, ofrece_nombres,
     RETIRADAS_DEL_GRAFO, DEL_VEREDICTO_48, RAMAS_DECLARADAS,
     A_LA_CAPA_DE_AREAS, nombres_de_trabajo, rol, RAMA,
@@ -153,6 +154,7 @@ class TestCobertura:
                      if k not in VERTICES_ANADIDOS
                      and k not in TANDA_CURACION
                      and k not in TANDA_CURACION_2
+                     and k not in TANDA_CURACION_3
                      and k not in DEL_VEREDICTO_48}
         assert len(del_autor) == LAS_DEL_AUTOR
         cuenta: dict = {}
@@ -168,13 +170,15 @@ class TestCobertura:
         mueve, y es lo que esta guardia protege, es la cifra del autor.
         """
         assert len(set(vertices()) - VERTICES_ANADIDOS - TANDA_CURACION
-                   - TANDA_CURACION_2 - DEL_VEREDICTO_48) == 88
-        # 109 -> 116 y 43 -> 47 con la tanda 2 (29-09-2026): 5 C, 2 S y 4 F
-        assert len(vertices()) == 116
+                   - TANDA_CURACION_2 - TANDA_CURACION_3 - DEL_VEREDICTO_48) == 88
+        # 109 -> 116 y 43 -> 47 con la tanda 2 (29-09-2026): 5 C, 2 S y 4 F;
+        # 116 -> 120 con la tanda 3 (03-10-2026): 4 C
+        assert len(vertices()) == 120
         assert len(aristas()) == 47
         # y el reparto de las tandas, para que no se cuele una marca cambiada
         for tanda, esperado in ((TANDA_CURACION, {C: 8, S: 6, F: 15, O: 2}),
-                                (TANDA_CURACION_2, {C: 5, S: 2, F: 4})):
+                                (TANDA_CURACION_2, {C: 5, S: 2, F: 4}),
+                                (TANDA_CURACION_3, {C: 4})):
             cuenta: dict = {}
             for k in tanda:
                 cuenta[VEREDICTO[k].marca] = cuenta.get(VEREDICTO[k].marca, 0) + 1
@@ -184,8 +188,10 @@ class TestCobertura:
         """Callan los seis conceptos de estructura de la tanda 2, que medidos
         no ganaban plaza en ningun banco. Tienen veredicto y nombres —sirven
         para la ficha y la explicabilidad— pero no gastan plaza."""
-        assert CALLAN_EN_EL_PROMPT <= TANDA_CURACION_2
-        assert len(CALLAN_EN_EL_PROMPT) == 6
+        assert CALLAN_EN_EL_PROMPT <= TANDA_CURACION_2 | TANDA_CURACION_3
+        # 6 de la tanda 2 y la tanda 3 entera (03-10-2026)
+        assert len(CALLAN_EN_EL_PROMPT) == 10
+        assert TANDA_CURACION_3 <= CALLAN_EN_EL_PROMPT
         for k in CALLAN_EN_EL_PROMPT:
             assert not ofrece_nombres(k)
             assert nombres_de_trabajo(k), k
@@ -423,9 +429,25 @@ class TestFormaDelGrafoReal:
         # pierde los cuatro pushouts que tenían a -cat de componente; y
         # arithmetic-geometry gana {algebraic-geometry, sheafed-space-complexes},
         # que dejan de ser comparables al anularse la dependencia contraria.
-        assert len(descomposiciones) == 29
-        assert formas.count(FORMA_COPRODUCTO) == 23
-        assert formas.count(FORMA_PUSHOUT) == 6
+        # 29 -> 28 (23+6 -> 22+6) por las dos aristas que faltaban
+        # (03-10-2026): con `abelian-groups -> ring-theory` hay 17 morfismos de
+        # abelian-groups a graded-objects —los caminos por los anillos y la
+        # homologia—, y el coproducto {abelian-groups, derived-category} pierde
+        # su colimite.
+        # 28 -> 32 (22+6 -> 25+7) por la tanda 3 (03-10-2026), y no se pierde
+        # ninguna: son los diamantes de la jerarquia de Mathlib. `ring-theory`
+        # gana {group-theory, semirings}, {abelian-groups, semirings} y el
+        # pushout de los tres —`Ring` extiende `Semiring` y `AddCommGroup`—, y
+        # `field-theory` gana {commutative-algebra, division-rings} —`Field`
+        # extiende `CommRing` y `DivisionRing`—.
+        # 32 -> 33 (25+7 -> 25+8) el 04-10-2026: declarado el diamante de los
+        # cuerpos (`no_delgado.RELACIONES_DECLARADAS`), field-theory es
+        # tambien el pushout de {commutative-algebra, ring-theory,
+        # division-rings}. Es el unico colimite que necesita una relacion
+        # declarada (test_no_delgado::POR_RELACION_DECLARADA).
+        assert len(descomposiciones) == 33
+        assert formas.count(FORMA_COPRODUCTO) == 25
+        assert formas.count(FORMA_PUSHOUT) == 8
 
     def test_ninguna_pierde_su_colimite_por_las_decisiones(self, descomposiciones):
         """Las cuatro que tocan un vertice decidido son de forma coproducto,
@@ -493,9 +515,10 @@ class TestFusiones:
         nat-trans y limits son F. Nunca estuvieron en los 87.
         """
         assert len(set(vertices()) - VERTICES_ANADIDOS - TANDA_CURACION
-                   - TANDA_CURACION_2 - DEL_VEREDICTO_48) == 88
+                   - TANDA_CURACION_2 - TANDA_CURACION_3 - DEL_VEREDICTO_48) == 88
         assert len(set(vertices_tras_fusionar()) - VERTICES_ANADIDOS
-                   - TANDA_CURACION - TANDA_CURACION_2 - DEL_VEREDICTO_48) == 82
+                   - TANDA_CURACION - TANDA_CURACION_2 - TANDA_CURACION_3
+                   - DEL_VEREDICTO_48) == 82
         no_eran = [k for k in list(FUSIONES) + list(DEGRADADAS)
                    if marca(k) not in VERTICES]
         assert set(no_eran) == {"proof-theory", "recursion-theory",
@@ -776,14 +799,25 @@ class TestElApiceDeLosHaces:
         build_hierarchy_to_fixpoint(g, pm, cb, cong=cong)
         return g, pm, cb, cong
 
-    def test_ya_no_hay_ningun_objeto_de_orden_tres(self, sistema):
-        """Si vuelve a haber uno, es otra flecha: mirar cual antes de
-        publicarlo."""
+    def test_el_orden_tres_vuelve_por_la_jerarquia_no_por_los_haces(self, sistema):
+        """«Si vuelve a haber uno, es otra flecha: mirar cual antes de
+        publicarlo.» Volvio con la tanda 3 (03-10-2026), y se miro:
+
+        `ring-theory` pasa a ser colimite de {group-theory, semirings} y de
+        {abelian-groups, semirings} —`Ring` extiende `Semiring` y
+        `AddCommGroup` en Mathlib—, asi que sube a orden 1; `ordered-rings`,
+        colimite de {partial-orders, ring-theory}, a 2; y `convexity`, colimite
+        de {linear-algebra, ordered-rings}, a 3. No es una flecha al reves como
+        la de los haces: cada paso es una flecha de la jerarquia algebraica.
+        En el orden de Lean pasa lo mismo, con `convex-optimization` arriba.
+        """
         from nucleo.graph.complexity import orden_irreducible
         g, _pm, cb, _c = sistema
         o = orden_irreducible(g, cb)
         assert o.get("sheafed-space-complexes", 0) < 3
-        assert max(o.values()) == 2
+        assert max(o.values()) == 3
+        assert [k for k, v in o.items() if v == 3] == ["convexity"]
+        assert (o["ring-theory"], o["ordered-rings"]) == (1, 2)
 
     def test_ya_no_es_colimite_de_las_tres_componentes(self, sistema):
         _g, pm, cb, _c = sistema
@@ -973,9 +1007,24 @@ class TestSoloLosObjetosSonComponentes:
 
         El único que sobrevive es el que el veredicto declaró espurio — dos de
         sus cuatro patas no son canónicas, y «una pata forzada no es una pata».
+
+        Los huecos previos al paso K→K′ son 4 desde el 03-10-2026: el cuarto,
+        {abelian-groups, derived-category}, lo abre `abelian-groups ->
+        ring-theory`, que le quita a graded-objects su papel de colímite.
+
+        Fueron 5 con la tanda 3 (03-10-2026): {commutative-algebra,
+        ring-theory, division-rings} lo abrió el segundo camino de ring-theory
+        a field-theory, por division-rings. Lean demuestra que ese cuadrado
+        conmuta —el anillo de un cuerpo es el mismo vía `CommRing` y vía
+        `DivisionRing`, por `rfl`, en `Verdad/JerarquiaCategoria.lean`—, y el
+        04-10-2026 el usuario decidió declararlo en
+        `no_delgado.RELACIONES_DECLARADAS`. Vuelven a ser 4.
         """
         _g, _pm, _cb, gaps = sistema
-        assert len(gaps) == 3, "cambió el recuento de huecos previos al paso K→K′"
+        assert len(gaps) == 4, "cambió el recuento de huecos previos al paso K→K′"
+        assert not any(set(gp.component_ids) == {"commutative-algebra", "ring-theory",
+                                                 "division-rings"} for gp in gaps), (
+            "el diamante de los cuerpos está declarado y su hueco sigue abierto")
         espurio = {"algebraic-geometry", "functors", "homological-algebra",
                    "operator-theory"}
         assert any(set(gp.component_ids) == espurio for gp in gaps)
@@ -1145,17 +1194,21 @@ def test_quien_da_nombre_al_prompt_tiene_que_dar_modulo():
     huecos = [k for k in VEREDICTO
               if nombres_de_trabajo(k) and k not in por_skill]
 
-    # NINGUN hueco puede deberse a la marca. Los 8 que quedan son otra cosa:
-    # `ModuleCat R` no es un identificador cualificado, `QuotientGroup` esta en
-    # la lista `invalidos`. Si un dia se arreglan, este test no se entera; si
-    # alguien reintroduce el filtro por marca, salta en la linea siguiente.
+    # NINGUN hueco puede deberse a la marca. Eran 8, y con el mapa al dia
+    # (04-10-2026) quedan 2: `brownian-motion` y `cardinal-arithmetic`, cuyos
+    # nombres no tienen modulo en esta Mathlib. El mapa llevaba sin rehacerse
+    # desde antes de la tanda 2: `exponential-logarithm` ofrecia `Real.exp` y
+    # `trigonometric-functions` `Real.sin` sin su modulo, y los cuatro
+    # conceptos de la tanda 3 no estaban. EL TOPE ES EL RECUENTO, no un margen:
+    # un concepto nuevo que de nombre sin modulo tiene que fallar aqui, o el
+    # mapa se vuelve a quedar atras sin que nadie lo vea.
     por_marca = {}
     for k in huecos:
         por_marca.setdefault(VEREDICTO[k].marca, []).append(k)
-    assert len(huecos) <= 8, (
-        "%d etiquetas dan nombre al prompt y no dan modulo (eran 8). "
-        "¿Volvio el filtro por marca en mapa_modulos_mathlib.py? %s"
-        % (len(huecos), por_marca))
+    assert len(huecos) <= 2, (
+        "%d etiquetas dan nombre al prompt y no dan modulo (son 2). "
+        "¿Hay que rehacer el mapa (python -m scripts.mapa_modulos_mathlib), o "
+        "volvio el filtro por marca? %s" % (len(huecos), por_marca))
 
     # y en concreto: el grueso de las `F` tiene modulo
     efes = [k for k, e in VEREDICTO.items() if e.marca == F]

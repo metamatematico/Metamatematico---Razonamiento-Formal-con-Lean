@@ -1,31 +1,36 @@
 {
  "grafo": {
-  "nodos": 362,
-  "morfismos": 1653,
-  "hash": "b4bcecf70a9722ea"
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
  },
- "fecha": "2026-10-03",
+ "fecha": "2026-10-04",
  "declaraciones": {
   "colimites de cada orden": {
-   "descomposiciones": 40,
-   "apices": 18,
+   "descomposiciones": 49,
+   "apices": 19,
    "multifaceticos": [
     "arithmetic-geometry",
-    "ergodic-theory"
+    "ergodic-theory",
+    "field-theory",
+    "ring-theory"
    ],
-   "simples": 41,
+   "simples": 57,
    "complejos": [],
    "emergentes": {},
-   "bloqueados_sin_explicar": {}
+   "bloqueados_sin_explicar": {
+    "convex-optimization": 2,
+    "convexity": 2
+   }
   },
   "predecesores": {
-   "descomposiciones": 62,
-   "apices": 42,
+   "descomposiciones": 69,
+   "apices": 46,
    "multifaceticos": [
     "ergodic-theory",
     "homological-algebra"
    ],
-   "simples": 170,
+   "simples": 298,
    "complejos": [
     [
      "algebraic-geometry",
@@ -76,49 +81,78 @@
    "emergentes": {},
    "bloqueados_sin_explicar": {
     "affine-varieties": 2,
-    "arithmetic-geometry": 2,
+    "algebraic-geometry": 2,
+    "algebraic-number-theory": 2,
+    "arithmetic-geometry": 3,
     "convex-optimization": 2,
+    "convexity": 2,
+    "field-theory": 2,
     "graded-objects": 2,
     "homotopy-type-theory": 2,
-    "p-adic-valuations": 2,
+    "number-fields": 3,
+    "p-adic-valuations": 3,
+    "sequences-series": 2,
     "variational-methods": 2
    },
    "nulo": {
     "replicas": 40,
     "semilla": 20261004,
     "complejos": {
-     "mediana": 0,
-     "p95": 19
+     "mediana": 2,
+     "p95": 20
     },
     "emergentes": {
      "mediana": 0,
      "p95": 0
     },
     "bloqueados": {
-     "mediana": 7,
-     "p95": 8
+     "mediana": 13,
+     "p95": 14
     },
     "aporta": false
    }
   },
   "decididas por Lean": {
-   "descomposiciones": 24,
-   "apices": 23,
+   "descomposiciones": 29,
+   "apices": 26,
    "multifaceticos": [
-    "linear-algebra"
+    "linear-algebra",
+    "universal-properties"
    ],
-   "simples": 18,
-   "complejos": [],
+   "simples": 52,
+   "complejos": [
+    [
+     "duality-theory",
+     "universal-properties",
+     "topos-theory"
+    ]
+   ],
    "emergentes": {},
    "bloqueados_sin_explicar": {
-    "bilinear-forms": 2,
+    "bilinear-forms": 4,
+    "derivations": 4,
     "divisibility-gcd": 3,
+    "division-rings": 3,
+    "eigen-theory": 4,
+    "field-theory": 4,
     "group-theory": 2,
-    "limits": 2,
+    "linear-algebra": 4,
+    "modular-arithmetic": 3,
+    "ordered-rings": 3,
     "representation-theory": 3,
-    "topos-theory": 2
+    "ring-theory": 3,
+    "tensor-products": 3
    },
    "testigos_multifaceticos": {
+    "universal-properties": [
+     "CategoryTheory.Limits.Cocone.isColimitYonedaEquiv",
+     "CategoryTheory.Limits.Cone.isLimitCoyonedaEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeHomEquiv",
+     "CategoryTheory.Limits.IsLimit.postcomposeInvEquiv",
+     "CategoryTheory.Limits.PullbackCone.isLimitCoyonedaEquiv",
+     "CategoryTheory.Limits.PushoutCocone.isColimitYonedaEquiv",
+     "CategoryTheory.WithTerminal.isLimitEquiv"
+    ],
     "linear-algebra": [
      "CharacterModule.homEquiv",
      "dualTensorHomEquiv",

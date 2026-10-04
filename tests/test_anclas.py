@@ -47,8 +47,18 @@ NO_CONSTANTE = ("falta", "namespace", "error", "sin sondear")
 #: son morfismos de orden (la sonda ya no las juzga); una salia por un nombre
 #: que ofrecen los dos extremos (ya no cuenta); dos estaban al reves de verdad
 #: y se invirtieron (`sheafed-space-complexes -> arithmetic-geometry`,
-#: `homological-algebra-cat -> homological-algebra`). Quedan estas dos.
+#: `homological-algebra-cat -> homological-algebra`). Quedaron estas dos.
+#:
+#: Y una tercera el 03-10-2026, que se ve desde que la sonda juzga tambien las
+#: flechas de estudio: la de ensenanza que volvio el 02-10-2026 por decision
+#: del usuario. Va al reves de la definicion a proposito.
 INVERTIDAS_ACEPTADAS = {
+    ("homological-algebra", "homological-algebra-cat"):
+        "es la flecha de ensenanza restaurada el 02-10-2026, de tipo STUDY: en "
+        "el orden de estudio el algebra homologica de modulos va antes que la "
+        "categorica; Lean, que lee definiciones, la ve al reves porque "
+        "`DerivedCategory` pide `[Abelian C]`, y por eso es de estudio y no de "
+        "dependencia",
     ("zfc-classes", "zfc-sets"):
         "Mathlib define `Class := Set ZFSet`, de ahi «Class usa ZFSet»; pero "
         "el funtor que (A) pide existe: la inclusion `Class.ofSet`",

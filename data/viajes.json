@@ -1,25 +1,29 @@
 {
   "grafo": {
-    "nodos": 362,
-    "morfismos": 1653,
-    "hash": "b4bcecf70a9722ea"
+    "nodos": 367,
+    "morfismos": 1687,
+    "hash": "fb89bc8faaf214f9"
   },
-  "pares": 1651,
-  "con_viaje": 166,
-  "tasa": 0.1005,
-  "nulo_base_directa": 0.0695,
+  "pares": 1694,
+  "con_viaje": 170,
+  "tasa": 0.1004,
+  "nulo_base_directa": 0.0752,
   "nulo_tasas": [
-    0.0625,
-    0.0656,
-    0.0679,
-    0.0748,
-    0.0764
+    0.0706,
+    0.067,
+    0.0726,
+    0.0884,
+    0.0775
   ],
-  "ventaja_sobre_el_nulo": 1.45,
+  "ventaja_sobre_el_nulo": 1.33,
   "por_area": {
     "Logic": {
       "con_viaje": 8,
       "pares": 33
+    },
+    "OrderTheory": {
+      "con_viaje": 31,
+      "pares": 76
     },
     "MeasureTheory": {
       "con_viaje": 9,
@@ -27,63 +31,59 @@
     },
     "Topology": {
       "con_viaje": 3,
-      "pares": 200
-    },
-    "OrderTheory": {
-      "con_viaje": 31,
-      "pares": 76
-    },
-    "AlgebraicTopology": {
-      "con_viaje": 7,
-      "pares": 47
+      "pares": 204
     },
     "Geometry": {
       "con_viaje": 1,
-      "pares": 74
+      "pares": 75
     },
     "Algebra": {
       "con_viaje": 12,
-      "pares": 168
+      "pares": 169
+    },
+    "AlgebraicTopology": {
+      "con_viaje": 7,
+      "pares": 48
     },
     "ModelTheory": {
       "con_viaje": 1,
       "pares": 13
     },
-    "Combinatorics": {
-      "con_viaje": 0,
-      "pares": 105
-    },
-    "LinearAlgebra": {
-      "con_viaje": 7,
-      "pares": 129
-    },
-    "RingTheory": {
-      "con_viaje": 10,
-      "pares": 108
+    "Analysis": {
+      "con_viaje": 14,
+      "pares": 128
     },
     "RepresentationTheory": {
       "con_viaje": 2,
-      "pares": 58
+      "pares": 62
     },
     "FieldTheory": {
       "con_viaje": 4,
-      "pares": 58
+      "pares": 62
+    },
+    "LinearAlgebra": {
+      "con_viaje": 7,
+      "pares": 133
     },
     "GroupTheory": {
       "con_viaje": 5,
-      "pares": 58
-    },
-    "SetTheory": {
-      "con_viaje": 41,
-      "pares": 81
-    },
-    "Analysis": {
-      "con_viaje": 14,
-      "pares": 124
+      "pares": 62
     },
     "CategoryTheory": {
       "con_viaje": 1,
-      "pares": 152
+      "pares": 156
+    },
+    "Combinatorics": {
+      "con_viaje": 0,
+      "pares": 109
+    },
+    "SetTheory": {
+      "con_viaje": 45,
+      "pares": 85
+    },
+    "RingTheory": {
+      "con_viaje": 10,
+      "pares": 112
     },
     "AlgebraicGeometry": {
       "con_viaje": 6,
@@ -167,7 +167,7 @@
       "area_origen": "Algebra",
       "destino": "Topology",
       "soporte": "algebraic-topology",
-      "candidatos": 23
+      "candidatos": 28
     },
     {
       "origen": "different-ideal",
@@ -178,6 +178,13 @@
     },
     {
       "origen": "different-ideal",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "division-rings",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
@@ -321,7 +328,7 @@
       "area_origen": "Algebra",
       "destino": "CategoryTheory",
       "soporte": "homological-algebra-cat",
-      "candidatos": 14
+      "candidatos": 18
     },
     {
       "origen": "ideals-quotient-rings",
@@ -374,6 +381,13 @@
     },
     {
       "origen": "monoids",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "monoids-with-zero",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
@@ -444,6 +458,20 @@
     },
     {
       "origen": "ring-theory",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "semigroups",
+      "area_origen": "Algebra",
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3
+    },
+    {
+      "origen": "semirings",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
@@ -762,7 +790,7 @@
       "area_origen": "CategoryTheory",
       "destino": "Algebra",
       "soporte": "homological-algebra",
-      "candidatos": 23
+      "candidatos": 27
     },
     {
       "origen": "algebraic-combinatorics",
@@ -881,7 +909,7 @@
       "area_origen": "Geometry",
       "destino": "Algebra",
       "soporte": "derivations",
-      "candidatos": 11
+      "candidatos": 15
     },
     {
       "origen": "projective-geometry",
@@ -951,14 +979,14 @@
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-theory",
-      "candidatos": 8
+      "candidatos": 15
     },
     {
       "origen": "analytic-number-theory",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 10
+      "candidatos": 14
     },
     {
       "origen": "arithmetic-geometry",
@@ -993,7 +1021,7 @@
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 10
+      "candidatos": 17
     },
     {
       "origen": "modular-arithmetic",
@@ -1007,21 +1035,21 @@
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 10
+      "candidatos": 14
     },
     {
       "origen": "number-fields",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 10
+      "candidatos": 17
     },
     {
       "origen": "p-adic-valuations",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 10
+      "candidatos": 17
     },
     {
       "origen": "prime-factorization",
@@ -1035,7 +1063,7 @@
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 10
+      "candidatos": 14
     },
     {
       "origen": "quadratic-residues",
@@ -1049,28 +1077,28 @@
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 10
+      "candidatos": 14
     },
     {
       "origen": "slash-invariant-forms",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 10
+      "candidatos": 14
     },
     {
       "origen": "brownian-motion",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 9
+      "candidatos": 13
     },
     {
       "origen": "conditional-expectation",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "measure-theory",
-      "candidatos": 11
+      "candidatos": 15
     },
     {
       "origen": "conditional-expectation",
@@ -1119,21 +1147,21 @@
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 9
+      "candidatos": 13
     },
     {
       "origen": "martingale-theory",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 9
+      "candidatos": 13
     },
     {
       "origen": "probability-theory",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 9
+      "candidatos": 13
     },
     {
       "origen": "random-variables",
@@ -1161,7 +1189,7 @@
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 9
+      "candidatos": 13
     },
     {
       "origen": "descriptive-set-theory",
@@ -1210,7 +1238,7 @@
       "area_origen": "Topology",
       "destino": "Geometry",
       "soporte": "differential-geometry",
-      "candidatos": 12
+      "candidatos": 16
     },
     {
       "origen": "fundamental-group",
@@ -1238,7 +1266,7 @@
       "area_origen": "Topology",
       "destino": "Algebra",
       "soporte": "homological-algebra",
-      "candidatos": 24
+      "candidatos": 28
     },
     {
       "origen": "simplex-category",

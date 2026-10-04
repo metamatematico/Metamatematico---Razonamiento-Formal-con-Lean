@@ -131,10 +131,16 @@ septiembre. Desde entonces, las diez capacidades que no batían a su nulo se
 quitaron del código (commit <code>49e9ab2</code>): lo que aquí figura como
 «apagado» ya no existe, y su cifra queda en <code>data/descartado.json</code>.
 El decisor tiene 13 capacidades y con Lean corren 7; el corpus Lean tiene
-431 teoremas en 29 archivos. El grafo pasó a 362 nodos con la tanda del
-29-09, y desde el 30-09 Lean decide también la verdad de sus aristas, no solo
+459 teoremas en 34 archivos. El grafo pasó a 362 nodos con la tanda del
+29-09, a 366 con la del 03-10, que asoció a conceptos las 70 clases de la
+jerarquía algebraica de Mathlib, y a 367 el 04-10, cuando las categorías coma
+tuvieron por fin su nodo generado, y desde el 30-09 Lean decide también la verdad de sus aristas, no solo
 su forma; desde el 02-10 sus flechas separan dos lecturas, la de Lean y el
-orden de estudio. La ficha y las cifras de área (§02, §04) están al
+orden de estudio. Y desde el 03-10 queda escrito cómo se relacionan: son dos
+categorías, el grafo y Mathlib (está demostrado en Lean que lo son), unidas
+por la denotación, que es una correspondencia y no un funtor. Lean y
+Mathlib son mapas que robustecen el grafo; no lo sustituyen, y nada de Mathlib
+se copia a él. La ficha y las cifras de área (§02, §04) están al
 día; el resto conserva las del 18. El estado vivo está en <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>.
 </div>
 <p class="entrada">
@@ -152,16 +158,16 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
 </p>
 
 <div class="ficha">
-  <div><div class="v">1374</div><div class="e">tests en verde, 73 suites</div></div>
+  <div><div class="v">1407</div><div class="e">tests en verde, 77 suites</div></div>
   <div><div class="v">62/63</div><div class="e">operaciones con respaldo formal en Lean</div></div>
-  <div><div class="v">431</div><div class="e">teoremas Lean en 29 archivos, 0 <code>sorry</code></div></div>
-  <div><div class="v">41 762</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
+  <div><div class="v">459</div><div class="e">teoremas Lean en 34 archivos, 0 <code>sorry</code></div></div>
+  <div><div class="v">41 935</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
   <div><div class="v">217 419</div><div class="e">nombres de Mathlib indexados</div></div>
-  <div><div class="v">79,2 %</div><div class="e">de los teoremas de Mathlib bajo algún concepto</div></div>
+  <div><div class="v">79,8 %</div><div class="e">de los teoremas de Mathlib bajo algún concepto</div></div>
 </div>
 <p class="sub">
-362 nodos · 1 653 morfismos · 23 áreas en la base · 117 scripts ·
-95 mediciones guardadas en <code>data/</code> · 13 capacidades en el decisor
+367 nodos · 1 687 morfismos · 23 áreas en la base · 121 scripts ·
+101 mediciones guardadas en <code>data/</code> · 13 capacidades en el decisor
 </p>
 
 
@@ -539,8 +545,8 @@ después quedaba apagada <em>justo</em> cuando el decisor fallaba.
 Que π : Skills → Áreas sea funtor está verificado, y no basta: un funtor
 constante también cumple las dos leyes. La condición que dice que la base
 <em>sirve</em> es la de fibración, demostrada en Lean sin <code>sorry</code>.
-Sobre el grafo real no se cumple: <strong>24 de 6937 pares se levantan, un 0,3 %
-contra el 3,9 % de barajar las áreas al azar</strong>.
+Sobre el grafo real no se cumple: <strong>24 de 7032 pares se levantan, un 0,3 %
+contra el 4,0 % de barajar las áreas al azar</strong>.
 </p>
 
 <p>

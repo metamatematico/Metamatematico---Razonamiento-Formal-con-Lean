@@ -28,7 +28,9 @@ def modulo_intacto(monkeypatch):
 
 def test_un_concepto_callado_puede_hablar_en_su_rama(modulo_intacto):
     from scripts.puerta_de_concurso import silenciar
-    callado = sorted(I.CALLAN_EN_EL_PROMPT)[0]
+    # de la tanda 2: esta puerta solo silencia y da voz a los de esa tanda (la
+    # 3 tambien calla, desde el 03-10-2026, pero no es suya)
+    callado = sorted(I.CALLAN_EN_EL_PROMPT & I.TANDA_CURACION_2)[0]
     assert not I.ofrece_nombres(callado), "premisa: fuera de la puerta calla"
     silenciar({callado})
     assert I.ofrece_nombres(callado), (

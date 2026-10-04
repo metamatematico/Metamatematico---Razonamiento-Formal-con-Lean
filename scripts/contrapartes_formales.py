@@ -147,7 +147,10 @@ def _fichas(texto: str) -> list:
 
 
 def nombres_por_concepto(graph) -> dict:
-    """id -> [(nombre, origen)], origen ∈ {trabajo, categorica}."""
+    """id -> [(nombre, origen)], origen ∈ {trabajo, categorica, ancla}.
+
+    `ancla`: constantes que denotan el concepto solo para la correspondencia F
+    (`interpretacion.Etiqueta.anclas`, tanda 3); el prompt no las ve."""
     from nucleo.graph import interpretacion as I
     res = {}
     for s in graph.skills:
@@ -161,6 +164,10 @@ def nombres_por_concepto(graph) -> dict:
             if nom not in vistos:
                 vistos.add(nom)
                 lista.append((nom, "categorica"))
+        for nom in _fichas(", ".join(I.anclas_de(s.id))):
+            if nom not in vistos:
+                vistos.add(nom)
+                lista.append((nom, "ancla"))
         if lista:
             res[s.id] = lista
     return res

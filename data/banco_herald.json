@@ -10,19 +10,19 @@
   },
   "resultados": {
     "grafo": {
-      "precision": 11.024131047857189,
+      "precision": 11.025540833362935,
       "cobertura": 7.298216242399161,
       "con_algo": 34903,
       "tp": 15519,
-      "fp": 125254,
+      "fp": 125236,
       "fn": 197122
     },
     "sin_tanda": {
-      "precision": 10.839058355911726,
+      "precision": 10.840453294248025,
       "cobertura": 7.130327641423809,
       "con_algo": 34180,
       "tp": 15162,
-      "fp": 124721,
+      "fp": 124703,
       "fn": 197479
     },
     "nulo": {
@@ -35,9 +35,9 @@
     }
   },
   "grafo": {
-    "nodos": 362,
-    "morfismos": 1653,
-    "hash": "b4bcecf70a9722ea"
+    "nodos": 367,
+    "morfismos": 1687,
+    "hash": "fb89bc8faaf214f9"
   },
   "muestra": [
     {

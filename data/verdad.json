@@ -1,44 +1,44 @@
 {
  "grafo": {
-  "nodos": 362,
-  "morfismos": 1653,
-  "hash": "b4bcecf70a9722ea"
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-10-02",
+ "fecha": "2026-10-04",
  "puerta": {
   "factor_minimo": 5.0,
   "nulo_maximo": 0.05,
-  "flechas_juzgadas": 180,
-  "tasa_flechas": 0.3444,
+  "flechas_juzgadas": 203,
+  "tasa_flechas": 0.3744,
   "pares_nulos": 600,
   "nulo_juzgados": 588,
-  "tasa_nulo": 0.0221,
-  "nulo_al_reves": 0.0136,
-  "factor": 15.58,
+  "tasa_nulo": 0.0119,
+  "nulo_al_reves": 0.017,
+  "factor": 31.45,
   "pasa": true
  },
  "ampliaciones_medidas": {
   "instancia": {
-   "ganadas": 7,
-   "tasa_flechas": 0.3833,
-   "tasa_nulo": 0.0442,
-   "factor": 8.67,
+   "ganadas": 6,
+   "tasa_flechas": 0.4039,
+   "tasa_nulo": 0.0255,
+   "factor": 15.83,
    "pasaria": true
   },
   "construccion": {
-   "ganadas": 11,
-   "tasa_flechas": 0.4056,
-   "tasa_nulo": 0.0323,
-   "factor": 12.55,
+   "ganadas": 10,
+   "tasa_flechas": 0.4236,
+   "tasa_nulo": 0.0272,
+   "factor": 15.57,
    "pasaria": true
   },
   "las dos": {
-   "ganadas": 16,
-   "tasa_flechas": 0.4333,
-   "tasa_nulo": 0.0544,
-   "factor": 7.96,
-   "pasaria": false
+   "ganadas": 14,
+   "tasa_flechas": 0.4433,
+   "tasa_nulo": 0.0408,
+   "factor": 10.86,
+   "pasaria": true
   }
  },
  "resumen": {
@@ -48,17 +48,17 @@
    "sin relación": 3
   },
   "cosido a área": {
-   "sin denotación": 123
+   "sin denotación": 124
   },
   "dependencia a mano": {
-   "sin relación": 115,
-   "verdadera": 62,
+   "sin relación": 124,
+   "verdadera": 76,
    "misma denotación": 1,
-   "sin denotación": 104,
+   "sin denotación": 91,
    "al revés": 3
   },
   "jerarquía de módulos": {
-   "sin denotación": 298
+   "sin denotación": 304
   },
   "traducción": {
    "sin denotación": 2
@@ -66,17 +66,17 @@
  },
  "pertenencia": {
   "jerarquía de módulos": {
-   "verdadera": 153,
-   "sin denotación": 123
+   "verdadera": 158,
+   "sin denotación": 124
   },
   "nulo": {
-   "fuera": 295,
+   "fuera": 296,
    "verdadera": 2,
-   "sin denotación": 3
+   "sin denotación": 2
   }
  },
  "fuera_de_esta_pasada": {
-  "traducción a táctica o estrategia": 567
+  "traducción a táctica o estrategia": 579
  },
  "ausentes": [
   [
@@ -154,8 +154,7 @@
   "arithmetic-geometry": {
    "area_declarada": "NumberTheory",
    "areas_de_sus_anclas": [
-    "AlgebraicGeometry",
-    "CategoryTheory"
+    "AlgebraicGeometry"
    ],
    "coincide": false
   },
@@ -214,6 +213,13 @@
    ],
    "coincide": false
   },
+  "circle-geometry": {
+   "area_declarada": "Geometry",
+   "areas_de_sus_anclas": [
+    "Geometry"
+   ],
+   "coincide": true
+  },
   "collinearity-coplanarity": {
    "area_declarada": "Geometry",
    "areas_de_sus_anclas": [
@@ -235,6 +241,13 @@
     "Topology"
    ],
    "coincide": true
+  },
+  "compactness-theorem": {
+   "area_declarada": "Logic",
+   "areas_de_sus_anclas": [
+    "ModelTheory"
+   ],
+   "coincide": false
   },
   "complex-analysis": {
    "area_declarada": "Analysis",
@@ -277,6 +290,13 @@
     "Topology"
    ],
    "coincide": true
+  },
+  "contour-integration": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "MeasureTheory"
+   ],
+   "coincide": false
   },
   "convexity": {
    "area_declarada": "Analysis",
@@ -356,6 +376,13 @@
     "Algebra"
    ],
    "coincide": false
+  },
+  "division-rings": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
   },
   "duality-theory": {
    "area_declarada": "Analysis",
@@ -651,6 +678,13 @@
    ],
    "coincide": false
   },
+  "inclusion-exclusion": {
+   "area_declarada": "Combinatorics",
+   "areas_de_sus_anclas": [
+    "Combinatorics"
+   ],
+   "coincide": true
+  },
   "infinite-places": {
    "area_declarada": "NumberTheory",
    "areas_de_sus_anclas": [
@@ -721,12 +755,26 @@
    ],
    "coincide": true
   },
+  "limit-theorems": {
+   "area_declarada": "Probability",
+   "areas_de_sus_anclas": [
+    "Probability"
+   ],
+   "coincide": true
+  },
   "limits": {
    "area_declarada": "CategoryTheory",
    "areas_de_sus_anclas": [
     "CategoryTheory"
    ],
    "coincide": true
+  },
+  "limits-continuity": {
+   "area_declarada": "Analysis",
+   "areas_de_sus_anclas": [
+    "Topology"
+   ],
+   "coincide": false
   },
   "linear-algebra": {
    "area_declarada": "Algebra",
@@ -826,6 +874,13 @@
    ],
    "coincide": true
   },
+  "monoids-with-zero": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
   "nat-trans": {
    "area_declarada": "CategoryTheory",
    "areas_de_sus_anclas": [
@@ -917,6 +972,13 @@
    ],
    "coincide": true
   },
+  "prime-factorization": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
+  },
   "primitive-recursive-functions": {
    "area_declarada": "Computability",
    "areas_de_sus_anclas": [
@@ -959,6 +1021,13 @@
     "AlgebraicGeometry"
    ],
    "coincide": false
+  },
+  "quadratic-residues": {
+   "area_declarada": "NumberTheory",
+   "areas_de_sus_anclas": [
+    "NumberTheory"
+   ],
+   "coincide": true
   },
   "quotient-groups": {
    "area_declarada": "Algebra",
@@ -1035,12 +1104,26 @@
    ],
    "coincide": false
   },
+  "semigroups": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
+  },
   "semilinear-sets": {
    "area_declarada": "Logic",
    "areas_de_sus_anclas": [
     "ModelTheory"
    ],
    "coincide": false
+  },
+  "semirings": {
+   "area_declarada": "Algebra",
+   "areas_de_sus_anclas": [
+    "Algebra"
+   ],
+   "coincide": true
   },
   "separation-axioms": {
    "area_declarada": "Topology",
@@ -1131,7 +1214,8 @@
   "subgroups-cosets": {
    "area_declarada": "Algebra",
    "areas_de_sus_anclas": [
-    "Algebra"
+    "Algebra",
+    "GroupTheory"
    ],
    "coincide": true
   },
@@ -1159,9 +1243,10 @@
   "triangle-geometry": {
    "area_declarada": "Geometry",
    "areas_de_sus_anclas": [
+    "Geometry",
     "LinearAlgebra"
    ],
-   "coincide": false
+   "coincide": true
   },
   "trigonometric-functions": {
    "area_declarada": "Analysis",
@@ -1205,10 +1290,24 @@
    ],
    "coincide": false
   },
+  "universal-properties": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
+   ],
+   "coincide": true
+  },
   "upper-half-plane": {
    "area_declarada": "Analysis",
    "areas_de_sus_anclas": [
     "Analysis"
+   ],
+   "coincide": true
+  },
+  "yoneda-lemma": {
+   "area_declarada": "CategoryTheory",
+   "areas_de_sus_anclas": [
+    "CategoryTheory"
    ],
    "coincide": true
   },
@@ -1235,8 +1334,8 @@
   "affine-varieties": 16,
   "algebraic-geometry": 3258,
   "algebraic-number-theory": 884,
-  "algebraic-topology": 2182,
-  "arithmetic-geometry": 4173,
+  "algebraic-topology": 2337,
+  "arithmetic-geometry": 3263,
   "banach-spaces": 12821,
   "bases-and-dimension": 3082,
   "bilinear-forms": 968,
@@ -1244,6 +1343,7 @@
   "cat-basics": 35438,
   "character-modules": 26,
   "character-theory": 12,
+  "circle-geometry": 244,
   "collinearity-coplanarity": 86,
   "commutative-algebra": 22099,
   "compactness": 1695,
@@ -1253,6 +1353,7 @@
   "conformal-maps": 16,
   "congruence-transformations": 37,
   "connectedness": 28,
+  "contour-integration": 56,
   "convexity": 762,
   "covering-spaces": 62,
   "derivations": 283,
@@ -1264,6 +1365,7 @@
   "differential-topology": 371,
   "differentiation": 1506,
   "divisibility-gcd": 297,
+  "division-rings": 1305,
   "duality-theory": 8084,
   "eigen-theory": 710,
   "elementary-number-theory": 76872,
@@ -1273,7 +1375,7 @@
   "exponential-logarithm": 1122,
   "extremal-graphs": 31,
   "field-extensions": 11200,
-  "field-theory": 7703,
+  "field-theory": 8115,
   "finite-automata": 70,
   "finite-fields": 14505,
   "finite-sets": 18452,
@@ -1292,7 +1394,7 @@
   "graph-theory": 2762,
   "group-actions": 1957,
   "group-homomorphisms": 3818,
-  "group-theory": 10614,
+  "group-theory": 16306,
   "harmonic-analysis": 5,
   "hereditarily-finite-sets": 33,
   "higher-category-theory": 1510,
@@ -1304,7 +1406,8 @@
   "homological-algebra": 1978,
   "homological-algebra-cat": 1812,
   "ideal-class-group": 41,
-  "ideals-quotient-rings": 4311,
+  "ideals-quotient-rings": 4313,
+  "inclusion-exclusion": 55,
   "infinite-places": 574,
   "inner-product-spaces": 3287,
   "intervals": 2896,
@@ -1316,6 +1419,7 @@
   "lie-algebras": 1230,
   "lie-groups": 40,
   "limits": 734,
+  "limits-continuity": 555,
   "linear-algebra": 27795,
   "localization": 573,
   "markov-chains": 1516,
@@ -1329,7 +1433,8 @@
   "module-theory": 1968,
   "monads": 168,
   "monoidal-categories": 3357,
-  "monoids": 6493,
+  "monoids": 21257,
+  "monoids-with-zero": 3059,
   "nat-trans": 541,
   "noetherian-rings": 243,
   "number-fields": 718,
@@ -1343,12 +1448,14 @@
   "partitions": 121,
   "point-set-topology": 26346,
   "polynomial-rings": 7437,
+  "prime-factorization": 224,
   "primitive-recursive-functions": 128,
   "probability-theory": 1388,
   "projective-geometry": 93,
   "projective-injective-modules": 174,
   "projective-spectrum": 90,
   "projective-varieties": 78,
+  "quadratic-residues": 84,
   "quotient-groups": 59,
   "random-variables": 3310,
   "real-analysis": 25886,
@@ -1356,10 +1463,12 @@
   "riemann-integration": 432,
   "riemann-zeta": 120,
   "riemannian-geometry": 10,
-  "ring-theory": 19642,
+  "ring-theory": 20648,
   "rotation-number": 130,
   "schemes": 3258,
+  "semigroups": 4017,
   "semilinear-sets": 58,
+  "semirings": 22601,
   "separation-axioms": 1496,
   "sequences-series": 4164,
   "sets": 47669,
@@ -1372,17 +1481,19 @@
   "spectral-theory": 558,
   "splitting-fields": 80,
   "stochastic-processes": 356,
-  "subgroups-cosets": 3655,
+  "subgroups-cosets": 3656,
   "sylow-theory": 89,
   "tensor-products": 2298,
   "topos-theory": 899,
-  "triangle-geometry": 59,
+  "triangle-geometry": 211,
   "trigonometric-functions": 634,
   "turing-machines": 10,
   "ultraproducts": 167,
   "unique-factorization": 278,
   "unit-circle": 208,
+  "universal-properties": 1384,
   "upper-half-plane": 560,
+  "yoneda-lemma": 399,
   "zfc-classes": 46,
   "zfc-sets": 286
  },
@@ -1407,8 +1518,22 @@
      "T4a": 0,
      "T4b": 0
     }
-   },
-   "sostiene_colimites": 1
+   }
+  },
+  {
+   "de": "abelian-groups",
+   "a": "ring-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "Ring",
+    "AddCommGroup"
+   ]
   },
   {
    "de": "adjunctions",
@@ -1508,28 +1633,16 @@
    "de": "algebraic-geometry",
    "a": "arithmetic-geometry",
    "grupo": "dependencia a mano",
-   "veredicto": "sin relación",
+   "veredicto": "verdadera",
    "tipos": [
     "STUDY"
    ],
    "lectura": "estudio",
-   "medidas": {
-    "instancia": "no",
-    "construccion": "adelante"
-   },
-   "no_confirmada": {
-    "clase": "navegación",
-    "medido": {
-     "G": "no",
-     "G1": "no",
-     "T1": 65,
-     "T2": 62,
-     "T3": 0,
-     "T4a": 0,
-     "T4b": 0
-    }
-   },
-   "sostiene_colimites": 7
+   "relacion": "usa",
+   "testigo": [
+    "AlgebraicGeometry.IsSeparated",
+    "AlgebraicGeometry.Scheme"
+   ]
   },
   {
    "de": "algebraic-geometry",
@@ -1825,6 +1938,22 @@
     "testigo": [
      "GCDMonoid",
      "Mathlib.Algebra.GCDMonoid.Basic"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "division-rings",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "DivisionRing",
+     "Mathlib.Algebra.Field.Defs"
     ]
    }
   },
@@ -2285,6 +2414,22 @@
   },
   {
    "de": "area-algebra",
+   "a": "monoids-with-zero",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "MonoidWithZero",
+     "Mathlib.Algebra.GroupWithZero.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
    "a": "ordered-rings",
    "grupo": "jerarquía de módulos",
    "veredicto": "sin denotación",
@@ -2343,6 +2488,38 @@
     "veredicto": "verdadera",
     "testigo": [
      "Ring",
+     "Mathlib.Algebra.Ring.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "semigroups",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Semigroup",
+     "Mathlib.Algebra.Group.Defs"
+    ]
+   }
+  },
+  {
+   "de": "area-algebra",
+   "a": "semirings",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Semiring",
      "Mathlib.Algebra.Ring.Defs"
     ]
    }
@@ -3148,6 +3325,22 @@
   },
   {
    "de": "area-analysis",
+   "a": "trigonometric-functions",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "pertenencia": {
+    "veredicto": "verdadera",
+    "testigo": [
+     "Real.sin",
+     "Mathlib.Analysis.Complex.Trigonometric"
+    ]
+   }
+  },
+  {
+   "de": "area-analysis",
    "a": "unit-circle",
    "grupo": "jerarquía de módulos",
    "veredicto": "sin denotación",
@@ -3308,6 +3501,27 @@
    "contiene": {
     "veredicto": "verdadera",
     "testigo": "Mathlib.CategoryTheory.Adjunction.Basic",
+    "discrimina": true
+   }
+  },
+  {
+   "de": "area-categorytheory",
+   "a": "mathlib-categorytheory-comma",
+   "grupo": "jerarquía de módulos",
+   "veredicto": "sin denotación",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "pertenencia": {
+    "veredicto": "sin denotación",
+    "testigo": [
+     "[anonymous]",
+     ""
+    ]
+   },
+   "contiene": {
+    "veredicto": "verdadera",
+    "testigo": "Mathlib.CategoryTheory.Comma.Basic",
     "discrimina": true
    }
   },
@@ -6797,9 +7011,9 @@
     "medido": {
      "G": "no",
      "G1": "no",
-     "T1": 500,
-     "T2": 498,
-     "T3": 0,
+     "T1": 488,
+     "T2": 486,
+     "T3": 1,
      "T4a": 0,
      "T4b": 0
     }
@@ -6845,7 +7059,7 @@
     "declaraciones": 41397,
     "del_nodo": 47100,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.Limits.HasFiniteBiproducts.rec",
      "Mathlib.CategoryTheory.Limits.Shapes.Biproducts"
@@ -6883,10 +7097,33 @@
     "declaraciones": 745,
     "del_nodo": 747,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.Functor.isEquivalence_of_isRightAdjoint",
      "Mathlib.CategoryTheory.Adjunction.Basic"
+    ],
+    "narrativa": false
+   }
+  },
+  {
+   "de": "cat-basics",
+   "a": "mathlib-categorytheory-comma",
+   "grupo": "cosido a área",
+   "veredicto": "sin denotación",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "uso": {
+    "veredicto": "verdadera",
+    "variante": "U2",
+    "discrimina": false,
+    "declaraciones": 1452,
+    "del_nodo": 1458,
+    "en_la_biblioteca": 52700,
+    "total": 466030,
+    "testigo": [
+     "CategoryTheory.CostructuredArrow.mapCompιCompGrothendieckProj_hom_app",
+     "Mathlib.CategoryTheory.Comma.StructuredArrow.Functor"
     ],
     "narrativa": false
    }
@@ -6906,7 +7143,7 @@
     "declaraciones": 9945,
     "del_nodo": 10985,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.Limits.HasFiniteBiproducts.rec",
      "Mathlib.CategoryTheory.Limits.Shapes.Biproducts"
@@ -6929,7 +7166,7 @@
     "declaraciones": 1205,
     "del_nodo": 1205,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.MorphismProperty.RightFraction.map_hom_ofInv_id_assoc",
      "Mathlib.CategoryTheory.Localization.CalculusOfFractions"
@@ -6952,7 +7189,7 @@
     "declaraciones": 5082,
     "del_nodo": 5530,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.MonObj.one_braiding",
      "Mathlib.CategoryTheory.Monoidal.Mon_"
@@ -6975,7 +7212,7 @@
     "declaraciones": 1168,
     "del_nodo": 1171,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.MorphismProperty.Comma.id",
      "Mathlib.CategoryTheory.MorphismProperty.Comma"
@@ -6998,7 +7235,7 @@
     "declaraciones": 621,
     "del_nodo": 621,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.ObjectProperty.ColimitOfShape.ofIso",
      "Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape"
@@ -7021,7 +7258,7 @@
     "declaraciones": 720,
     "del_nodo": 722,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.oppositeShiftFunctorAdd_hom_app",
      "Mathlib.CategoryTheory.Shift.Opposite"
@@ -7044,7 +7281,7 @@
     "declaraciones": 556,
     "del_nodo": 569,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.Subobject.inf_eq_map_pullback'",
      "Mathlib.CategoryTheory.Subobject.Lattice"
@@ -7067,7 +7304,7 @@
     "declaraciones": 1493,
     "del_nodo": 1494,
     "en_la_biblioteca": 52700,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "CategoryTheory.ObjectProperty.hasInducedTStructure_iff",
      "Mathlib.CategoryTheory.Triangulated.TStructure.Induced"
@@ -7233,11 +7470,23 @@
    "de": "circle-geometry",
    "a": "unit-circle",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
-    "DEPENDENCY"
+    "STUDY"
    ],
-   "lectura": "lean"
+   "lectura": "estudio",
+   "no_confirmada": {
+    "clase": "navegación",
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4a": 0,
+     "T4b": 0
+    }
+   }
   },
   {
    "de": "commutative-algebra",
@@ -7297,6 +7546,21 @@
   },
   {
    "de": "commutative-algebra",
+   "a": "field-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "Field",
+    "CommRing"
+   ]
+  },
+  {
+   "de": "commutative-algebra",
    "a": "homogeneous-ideals",
    "grupo": "dependencia a mano",
    "veredicto": "verdadera",
@@ -7329,11 +7593,23 @@
    "de": "compactness-theorem",
    "a": "ultraproducts",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
-    "DEPENDENCY"
+    "STUDY"
    ],
-   "lectura": "lean"
+   "lectura": "estudio",
+   "no_confirmada": {
+    "clase": "navegación",
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4a": 0,
+     "T4b": 0
+    }
+   }
   },
   {
    "de": "complex-analysis",
@@ -7571,8 +7847,7 @@
      "T4a": 0,
      "T4b": 0
     }
-   },
-   "sostiene_colimites": 1
+   }
   },
   {
    "de": "differential-geometry",
@@ -7692,11 +7967,38 @@
    "de": "divisibility-gcd",
    "a": "prime-factorization",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
+   "tipos": [
+    "STUDY"
+   ],
+   "lectura": "estudio",
+   "no_confirmada": {
+    "clase": "navegación",
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4a": 0,
+     "T4b": 0
+    }
+   }
+  },
+  {
+   "de": "division-rings",
+   "a": "field-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
    "tipos": [
     "DEPENDENCY"
    ],
-   "lectura": "lean"
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "Field",
+    "DivisionRing"
+   ]
   },
   {
    "de": "eigen-theory",
@@ -7858,11 +8160,23 @@
    "de": "euclidean-geometry",
    "a": "circle-geometry",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
-    "DEPENDENCY"
+    "STUDY"
    ],
-   "lectura": "lean"
+   "lectura": "estudio",
+   "no_confirmada": {
+    "clase": "navegación",
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 2,
+     "T2": 2,
+     "T3": 0,
+     "T4a": 0,
+     "T4b": 0
+    }
+   }
   },
   {
    "de": "euclidean-geometry",
@@ -7944,8 +8258,8 @@
     "medido": {
      "G": "no",
      "G1": "no",
-     "T1": 0,
-     "T2": 0,
+     "T1": 1,
+     "T2": 1,
      "T3": 0,
      "T4a": 0,
      "T4b": 0
@@ -8639,11 +8953,16 @@
    "de": "functors",
    "a": "yoneda-lemma",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "verdadera",
    "tipos": [
     "DEPENDENCY"
    ],
-   "lectura": "lean"
+   "lectura": "lean",
+   "relacion": "usa",
+   "testigo": [
+    "CategoryTheory.yoneda",
+    "CategoryTheory.Functor"
+   ]
   },
   {
    "de": "fundamental-group",
@@ -8820,7 +9139,7 @@
     "medido": {
      "G": "no",
      "G1": "no",
-     "T1": 64,
+     "T1": 67,
      "T2": 58,
      "T3": 0,
      "T4a": 0,
@@ -8861,7 +9180,7 @@
     "medido": {
      "G": "adelante",
      "G1": "no",
-     "T1": 1303,
+     "T1": 1321,
      "T2": 737,
      "T3": 0,
      "T4a": 0,
@@ -8895,8 +9214,8 @@
    "lectura": "lean",
    "relacion": "extiende",
    "testigo": [
-    "RingHom",
-    "MonoidHom"
+    "Ring",
+    "SubNegMonoid"
    ]
   },
   {
@@ -8910,7 +9229,7 @@
    "lectura": "lean",
    "relacion": "usa",
    "testigo": [
-    "Subgroup",
+    "QuotientGroup.mk",
     "Group"
    ]
   },
@@ -8962,11 +9281,23 @@
    "de": "holomorphic-functions",
    "a": "contour-integration",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
-    "DEPENDENCY"
+    "STUDY"
    ],
-   "lectura": "lean"
+   "lectura": "estudio",
+   "no_confirmada": {
+    "clase": "navegación",
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4a": 0,
+     "T4b": 0
+    }
+   }
   },
   {
    "de": "homological-algebra",
@@ -9352,31 +9683,68 @@
    "de": "limits",
    "a": "universal-properties",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "verdadera",
    "tipos": [
     "DEPENDENCY"
    ],
-   "lectura": "lean"
+   "lectura": "lean",
+   "relacion": "usa",
+   "testigo": [
+    "CategoryTheory.Limits.IsLimit",
+    "CategoryTheory.Limits.Cone"
+   ]
   },
   {
    "de": "limits-continuity",
    "a": "differentiation",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
     "DEPENDENCY"
    ],
-   "lectura": "lean"
+   "lectura": "lean",
+   "no_confirmada": {
+    "clase": "teorema",
+    "variante": "T4a",
+    "discrimina": true,
+    "testigo": "HasDerivAt.continuousAt",
+    "teoremas": 6,
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 26,
+     "T2": 26,
+     "T3": 8,
+     "T4a": 6,
+     "T4b": 6
+    }
+   }
   },
   {
    "de": "limits-continuity",
    "a": "riemann-integration",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
     "DEPENDENCY"
    ],
-   "lectura": "lean"
+   "lectura": "lean",
+   "no_confirmada": {
+    "clase": "teorema",
+    "variante": "T4a",
+    "discrimina": true,
+    "testigo": "intervalIntegral.continuousAt_of_dominated_interval",
+    "teoremas": 2,
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 11,
+     "T2": 11,
+     "T3": 2,
+     "T4a": 2,
+     "T4b": 0
+    }
+   }
   },
   {
    "de": "linear-algebra",
@@ -9524,11 +9892,23 @@
    "de": "model-theory",
    "a": "compactness-theorem",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
-    "DEPENDENCY"
+    "STUDY"
    ],
-   "lectura": "lean"
+   "lectura": "estudio",
+   "no_confirmada": {
+    "clase": "navegación",
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4a": 0,
+     "T4b": 0
+    }
+   }
   },
   {
    "de": "model-theory",
@@ -9575,11 +9955,16 @@
    "de": "modular-arithmetic",
    "a": "quadratic-residues",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "verdadera",
    "tipos": [
     "DEPENDENCY"
    ],
-   "lectura": "lean"
+   "lectura": "lean",
+   "relacion": "usa",
+   "testigo": [
+    "legendreSym",
+    "ZMod"
+   ]
   },
   {
    "de": "module-theory",
@@ -9769,8 +10154,8 @@
    "lectura": "lean",
    "relacion": "usa",
    "testigo": [
-    "Finset.prod",
-    "CommMonoid"
+    "Finset.sum",
+    "AddCommMonoid"
    ]
   },
   {
@@ -9786,6 +10171,51 @@
    "testigo": [
     "Group",
     "Monoid"
+   ]
+  },
+  {
+   "de": "monoids",
+   "a": "monoids-with-zero",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "MonoidWithZero",
+    "Monoid"
+   ]
+  },
+  {
+   "de": "monoids-with-zero",
+   "a": "division-rings",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "DivisionRing",
+    "MonoidWithZero"
+   ]
+  },
+  {
+   "de": "monoids-with-zero",
+   "a": "semirings",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "Semiring",
+    "MonoidWithZero"
    ]
   },
   {
@@ -10411,11 +10841,23 @@
    "de": "random-variables",
    "a": "limit-theorems",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
-    "DEPENDENCY"
+    "STUDY"
    ],
-   "lectura": "lean"
+   "lectura": "estudio",
+   "no_confirmada": {
+    "clase": "navegación",
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 0,
+     "T2": 0,
+     "T3": 0,
+     "T4a": 0,
+     "T4b": 0
+    }
+   }
   },
   {
    "de": "real-analysis",
@@ -10546,11 +10988,27 @@
    "de": "real-analysis",
    "a": "limits-continuity",
    "grupo": "dependencia a mano",
-   "veredicto": "sin denotación",
+   "veredicto": "sin relación",
    "tipos": [
     "DEPENDENCY"
    ],
-   "lectura": "lean"
+   "lectura": "lean",
+   "no_confirmada": {
+    "clase": "teorema",
+    "variante": "T4a",
+    "discrimina": true,
+    "testigo": "ContinuousAt.pathExtend",
+    "teoremas": 11,
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 138,
+     "T2": 133,
+     "T3": 65,
+     "T4a": 11,
+     "T4b": 0
+    }
+   }
   },
   {
    "de": "real-analysis",
@@ -10748,6 +11206,21 @@
   },
   {
    "de": "ring-theory",
+   "a": "division-rings",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "DivisionRing",
+    "Ring"
+   ]
+  },
+  {
+   "de": "ring-theory",
    "a": "field-theory",
    "grupo": "dependencia a mano",
    "veredicto": "verdadera",
@@ -10791,35 +11264,16 @@
    "de": "ring-theory",
    "a": "ideals-quotient-rings",
    "grupo": "dependencia a mano",
-   "veredicto": "sin relación",
+   "veredicto": "verdadera",
    "tipos": [
     "DEPENDENCY"
    ],
    "lectura": "lean",
-   "medidas": {
-    "instancia": "adelante",
-    "construccion": "atrás"
-   },
-   "no_confirmada": {
-    "clase": "grano",
-    "variante": "G1",
-    "discrimina": true,
-    "testigo": {
-     "de_b": "Ideal",
-     "necesita": "Semiring",
-     "de_a": "Ring",
-     "y_es": "antepasada"
-    },
-    "medido": {
-     "G": "adelante",
-     "G1": "adelante",
-     "T1": 1397,
-     "T2": 1176,
-     "T3": 0,
-     "T4a": 0,
-     "T4b": 0
-    }
-   }
+   "relacion": "usa",
+   "testigo": [
+    "Ideal.Quotient.mk",
+    "Ring"
+   ]
   },
   {
    "de": "ring-theory",
@@ -10858,7 +11312,7 @@
     "medido": {
      "G": "adelante",
      "G1": "adelante",
-     "T1": 715,
+     "T1": 716,
      "T2": 1,
      "T3": 0,
      "T4a": 0,
@@ -10908,7 +11362,7 @@
     "medido": {
      "G": "adelante",
      "G1": "adelante",
-     "T1": 2831,
+     "T1": 2832,
      "T2": 2476,
      "T3": 0,
      "T4a": 0,
@@ -10929,6 +11383,36 @@
    "testigo": [
     "AlgebraicGeometry.Proj",
     "AlgebraicGeometry.Scheme"
+   ]
+  },
+  {
+   "de": "semigroups",
+   "a": "monoids",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "Monoid",
+    "Semigroup"
+   ]
+  },
+  {
+   "de": "semirings",
+   "a": "ring-theory",
+   "grupo": "dependencia a mano",
+   "veredicto": "verdadera",
+   "tipos": [
+    "DEPENDENCY"
+   ],
+   "lectura": "lean",
+   "relacion": "extiende",
+   "testigo": [
+    "Ring",
+    "Semiring"
    ]
   },
   {
@@ -10971,8 +11455,8 @@
     "medido": {
      "G": "no",
      "G1": "no",
-     "T1": 637,
-     "T2": 13,
+     "T1": 2730,
+     "T2": 36,
      "T3": 0,
      "T4a": 0,
      "T4b": 0
@@ -10995,6 +11479,28 @@
      "G1": "no",
      "T1": 4199,
      "T2": 31,
+     "T3": 0,
+     "T4a": 0,
+     "T4b": 0
+    }
+   }
+  },
+  {
+   "de": "sets",
+   "a": "semigroups",
+   "grupo": "dependencia a mano",
+   "veredicto": "sin relación",
+   "tipos": [
+    "STUDY"
+   ],
+   "lectura": "estudio",
+   "no_confirmada": {
+    "clase": "narrativa",
+    "medido": {
+     "G": "no",
+     "G1": "no",
+     "T1": 414,
+     "T2": 41,
      "T3": 0,
      "T4a": 0,
      "T4b": 0
@@ -11316,7 +11822,7 @@
     "declaraciones": 0,
     "del_nodo": 62228,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11339,7 +11845,7 @@
     "declaraciones": 0,
     "del_nodo": 6514,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11362,7 +11868,7 @@
     "declaraciones": 0,
     "del_nodo": 4322,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11385,7 +11891,7 @@
     "declaraciones": 0,
     "del_nodo": 31798,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11408,7 +11914,7 @@
     "declaraciones": 0,
     "del_nodo": 15052,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11431,7 +11937,7 @@
     "declaraciones": 0,
     "del_nodo": 920,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11454,7 +11960,7 @@
     "declaraciones": 0,
     "del_nodo": 3178,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11477,7 +11983,7 @@
     "declaraciones": 0,
     "del_nodo": 6124,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11500,7 +12006,7 @@
     "declaraciones": 0,
     "del_nodo": 10281,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11523,7 +12029,7 @@
     "declaraciones": 0,
     "del_nodo": 15351,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11546,7 +12052,7 @@
     "declaraciones": 0,
     "del_nodo": 12712,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11569,7 +12075,7 @@
     "declaraciones": 0,
     "del_nodo": 11854,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11592,7 +12098,7 @@
     "declaraciones": 0,
     "del_nodo": 20942,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11615,7 +12121,7 @@
     "declaraciones": 0,
     "del_nodo": 4176,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11638,7 +12144,7 @@
     "declaraciones": 0,
     "del_nodo": 1858,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11661,7 +12167,7 @@
     "declaraciones": 0,
     "del_nodo": 20144,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11684,7 +12190,7 @@
     "declaraciones": 0,
     "del_nodo": 8087,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11707,7 +12213,7 @@
     "declaraciones": 0,
     "del_nodo": 29443,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11893,7 +12399,7 @@
     "declaraciones": 0,
     "del_nodo": 1830,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11916,7 +12422,7 @@
     "declaraciones": 0,
     "del_nodo": 5282,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11939,7 +12445,7 @@
     "declaraciones": 0,
     "del_nodo": 314,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11962,7 +12468,7 @@
     "declaraciones": 0,
     "del_nodo": 479,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -11985,7 +12491,7 @@
     "declaraciones": 0,
     "del_nodo": 2350,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12008,7 +12514,7 @@
     "declaraciones": 0,
     "del_nodo": 804,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12031,7 +12537,7 @@
     "declaraciones": 0,
     "del_nodo": 910,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12054,7 +12560,7 @@
     "declaraciones": 0,
     "del_nodo": 9851,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12077,7 +12583,7 @@
     "declaraciones": 0,
     "del_nodo": 2880,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12100,7 +12606,7 @@
     "declaraciones": 0,
     "del_nodo": 484,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12123,7 +12629,7 @@
     "declaraciones": 0,
     "del_nodo": 1558,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12146,7 +12652,7 @@
     "declaraciones": 0,
     "del_nodo": 1512,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12169,7 +12675,7 @@
     "declaraciones": 0,
     "del_nodo": 1144,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12192,7 +12698,7 @@
     "declaraciones": 0,
     "del_nodo": 1523,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12215,7 +12721,7 @@
     "declaraciones": 0,
     "del_nodo": 936,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12238,7 +12744,7 @@
     "declaraciones": 0,
     "del_nodo": 679,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12261,7 +12767,7 @@
     "declaraciones": 0,
     "del_nodo": 1736,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12284,7 +12790,7 @@
     "declaraciones": 0,
     "del_nodo": 1985,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12307,7 +12813,7 @@
     "declaraciones": 0,
     "del_nodo": 699,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12330,7 +12836,7 @@
     "declaraciones": 0,
     "del_nodo": 506,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12353,7 +12859,7 @@
     "declaraciones": 0,
     "del_nodo": 504,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12376,7 +12882,7 @@
     "declaraciones": 0,
     "del_nodo": 301,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12399,7 +12905,7 @@
     "declaraciones": 0,
     "del_nodo": 422,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12422,7 +12928,7 @@
     "declaraciones": 0,
     "del_nodo": 317,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12445,7 +12951,7 @@
     "declaraciones": 0,
     "del_nodo": 4246,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12468,7 +12974,7 @@
     "declaraciones": 0,
     "del_nodo": 654,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12491,7 +12997,7 @@
     "declaraciones": 0,
     "del_nodo": 1515,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12514,7 +13020,7 @@
     "declaraciones": 0,
     "del_nodo": 256,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12537,7 +13043,7 @@
     "declaraciones": 0,
     "del_nodo": 570,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12560,7 +13066,7 @@
     "declaraciones": 0,
     "del_nodo": 263,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12583,7 +13089,7 @@
     "declaraciones": 0,
     "del_nodo": 756,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12606,7 +13112,7 @@
     "declaraciones": 0,
     "del_nodo": 435,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12629,7 +13135,7 @@
     "declaraciones": 0,
     "del_nodo": 930,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12652,7 +13158,7 @@
     "declaraciones": 0,
     "del_nodo": 2752,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12675,7 +13181,7 @@
     "declaraciones": 0,
     "del_nodo": 947,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12698,7 +13204,7 @@
     "declaraciones": 0,
     "del_nodo": 695,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12721,7 +13227,7 @@
     "declaraciones": 0,
     "del_nodo": 2587,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12744,7 +13250,7 @@
     "declaraciones": 0,
     "del_nodo": 970,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12767,7 +13273,7 @@
     "declaraciones": 0,
     "del_nodo": 1075,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12790,7 +13296,7 @@
     "declaraciones": 0,
     "del_nodo": 2407,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12813,7 +13319,7 @@
     "declaraciones": 0,
     "del_nodo": 279,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12836,7 +13342,7 @@
     "declaraciones": 0,
     "del_nodo": 673,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12859,7 +13365,7 @@
     "declaraciones": 0,
     "del_nodo": 406,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12882,7 +13388,7 @@
     "declaraciones": 0,
     "del_nodo": 383,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12905,7 +13411,7 @@
     "declaraciones": 0,
     "del_nodo": 551,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12928,7 +13434,7 @@
     "declaraciones": 0,
     "del_nodo": 532,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12951,7 +13457,7 @@
     "declaraciones": 0,
     "del_nodo": 3379,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12974,7 +13480,7 @@
     "declaraciones": 0,
     "del_nodo": 290,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -12997,7 +13503,7 @@
     "declaraciones": 0,
     "del_nodo": 364,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13020,7 +13526,7 @@
     "declaraciones": 0,
     "del_nodo": 303,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13043,7 +13549,7 @@
     "declaraciones": 0,
     "del_nodo": 1500,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13066,7 +13572,7 @@
     "declaraciones": 0,
     "del_nodo": 684,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13089,7 +13595,7 @@
     "declaraciones": 0,
     "del_nodo": 2037,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13112,7 +13618,7 @@
     "declaraciones": 0,
     "del_nodo": 860,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13135,7 +13641,7 @@
     "declaraciones": 0,
     "del_nodo": 483,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13158,7 +13664,7 @@
     "declaraciones": 0,
     "del_nodo": 309,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13181,7 +13687,7 @@
     "declaraciones": 0,
     "del_nodo": 425,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13204,7 +13710,7 @@
     "declaraciones": 0,
     "del_nodo": 425,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13227,7 +13733,7 @@
     "declaraciones": 0,
     "del_nodo": 303,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13250,7 +13756,7 @@
     "declaraciones": 0,
     "del_nodo": 301,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13273,7 +13779,7 @@
     "declaraciones": 0,
     "del_nodo": 245,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13296,7 +13802,7 @@
     "declaraciones": 0,
     "del_nodo": 1047,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13319,7 +13825,7 @@
     "declaraciones": 0,
     "del_nodo": 248,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13342,7 +13848,7 @@
     "declaraciones": 0,
     "del_nodo": 799,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13365,7 +13871,7 @@
     "declaraciones": 0,
     "del_nodo": 1220,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13388,7 +13894,7 @@
     "declaraciones": 0,
     "del_nodo": 2077,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13411,7 +13917,7 @@
     "declaraciones": 0,
     "del_nodo": 347,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13434,7 +13940,7 @@
     "declaraciones": 0,
     "del_nodo": 397,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13457,7 +13963,7 @@
     "declaraciones": 0,
     "del_nodo": 264,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13480,7 +13986,7 @@
     "declaraciones": 0,
     "del_nodo": 620,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13503,7 +14009,7 @@
     "declaraciones": 0,
     "del_nodo": 832,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13526,7 +14032,7 @@
     "declaraciones": 0,
     "del_nodo": 311,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13549,7 +14055,7 @@
     "declaraciones": 0,
     "del_nodo": 384,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13572,7 +14078,7 @@
     "declaraciones": 0,
     "del_nodo": 1075,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13595,7 +14101,7 @@
     "declaraciones": 0,
     "del_nodo": 635,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13618,7 +14124,7 @@
     "declaraciones": 0,
     "del_nodo": 331,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13641,7 +14147,7 @@
     "declaraciones": 0,
     "del_nodo": 3247,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13664,7 +14170,7 @@
     "declaraciones": 0,
     "del_nodo": 519,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13687,7 +14193,7 @@
     "declaraciones": 0,
     "del_nodo": 1382,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13710,7 +14216,7 @@
     "declaraciones": 0,
     "del_nodo": 2392,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13733,7 +14239,7 @@
     "declaraciones": 0,
     "del_nodo": 384,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13756,7 +14262,7 @@
     "declaraciones": 0,
     "del_nodo": 720,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13779,7 +14285,7 @@
     "declaraciones": 0,
     "del_nodo": 492,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13802,7 +14308,7 @@
     "declaraciones": 0,
     "del_nodo": 446,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13825,7 +14331,7 @@
     "declaraciones": 0,
     "del_nodo": 624,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13848,7 +14354,7 @@
     "declaraciones": 0,
     "del_nodo": 467,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13871,7 +14377,7 @@
     "declaraciones": 0,
     "del_nodo": 962,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13894,7 +14400,7 @@
     "declaraciones": 0,
     "del_nodo": 563,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13917,7 +14423,7 @@
     "declaraciones": 0,
     "del_nodo": 610,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13940,7 +14446,7 @@
     "declaraciones": 0,
     "del_nodo": 317,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13963,7 +14469,7 @@
     "declaraciones": 0,
     "del_nodo": 648,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -13986,7 +14492,7 @@
     "declaraciones": 0,
     "del_nodo": 293,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14009,7 +14515,7 @@
     "declaraciones": 0,
     "del_nodo": 813,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14032,7 +14538,7 @@
     "declaraciones": 0,
     "del_nodo": 491,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14055,7 +14561,7 @@
     "declaraciones": 0,
     "del_nodo": 514,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14078,7 +14584,7 @@
     "declaraciones": 0,
     "del_nodo": 1112,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14101,7 +14607,7 @@
     "declaraciones": 0,
     "del_nodo": 735,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14124,7 +14630,7 @@
     "declaraciones": 0,
     "del_nodo": 521,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14147,7 +14653,7 @@
     "declaraciones": 0,
     "del_nodo": 407,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14170,7 +14676,7 @@
     "declaraciones": 0,
     "del_nodo": 585,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14193,7 +14699,7 @@
     "declaraciones": 0,
     "del_nodo": 576,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14216,7 +14722,7 @@
     "declaraciones": 0,
     "del_nodo": 1433,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14239,7 +14745,7 @@
     "declaraciones": 0,
     "del_nodo": 540,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14262,7 +14768,7 @@
     "declaraciones": 0,
     "del_nodo": 468,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14285,7 +14791,7 @@
     "declaraciones": 0,
     "del_nodo": 1441,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14308,7 +14814,7 @@
     "declaraciones": 0,
     "del_nodo": 554,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14331,7 +14837,7 @@
     "declaraciones": 0,
     "del_nodo": 717,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14354,7 +14860,7 @@
     "declaraciones": 0,
     "del_nodo": 356,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14377,7 +14883,7 @@
     "declaraciones": 0,
     "del_nodo": 2167,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14400,7 +14906,7 @@
     "declaraciones": 0,
     "del_nodo": 392,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14423,7 +14929,7 @@
     "declaraciones": 0,
     "del_nodo": 649,
     "en_la_biblioteca": 0,
-    "total": 466017,
+    "total": 466030,
     "testigo": [
      "-",
      "-"
@@ -14616,67 +15122,67 @@
  "no_confirmadas": {
   "puertas": {
    "G": {
-    "tasa_flechas": 0.3889,
-    "tasa_nulo": 0.0527,
-    "factor": 7.38,
+    "tasa_flechas": 0.4089,
+    "tasa_nulo": 0.0544,
+    "factor": 7.51,
     "pasa": false,
-    "solo_la_variante_en_el_nulo": 0.0374,
+    "solo_la_variante_en_el_nulo": 0.0493,
     "nulo": "nulo",
     "pares_nulos": 588
    },
    "G1": {
-    "tasa_flechas": 0.3667,
-    "tasa_nulo": 0.0374,
-    "factor": 9.8,
+    "tasa_flechas": 0.3892,
+    "tasa_nulo": 0.0255,
+    "factor": 15.26,
     "pasa": true,
     "solo_la_variante_en_el_nulo": 0.0204,
     "nulo": "nulo",
     "pares_nulos": 588
    },
    "T1": {
-    "tasa_flechas": 0.7611,
-    "tasa_nulo": 0.2041,
-    "factor": 3.73,
+    "tasa_flechas": 0.7635,
+    "tasa_nulo": 0.2075,
+    "factor": 3.68,
     "pasa": false,
-    "solo_la_variante_en_el_nulo": 0.2041,
+    "solo_la_variante_en_el_nulo": 0.2058,
     "nulo": "nulo",
     "pares_nulos": 588
    },
    "T2": {
-    "tasa_flechas": 0.6722,
-    "tasa_nulo": 0.1599,
-    "factor": 4.2,
+    "tasa_flechas": 0.6847,
+    "tasa_nulo": 0.1565,
+    "factor": 4.38,
     "pasa": false,
-    "solo_la_variante_en_el_nulo": 0.1531,
+    "solo_la_variante_en_el_nulo": 0.1514,
     "nulo": "nulo",
     "pares_nulos": 588
    },
    "T3": {
-    "tasa_flechas": 0.4944,
+    "tasa_flechas": 0.5222,
     "tasa_nulo": 0.0629,
-    "factor": 7.86,
+    "factor": 8.3,
     "pasa": false,
     "solo_la_variante_en_el_nulo": 0.051,
     "nulo": "nulo",
     "pares_nulos": 588
    },
    "T4a": {
-    "tasa_flechas": 0.4778,
-    "tasa_nulo": 0.037,
-    "factor": 12.9,
+    "tasa_flechas": 0.5074,
+    "tasa_nulo": 0.0287,
+    "factor": 17.7,
     "pasa": true,
-    "solo_la_variante_en_el_nulo": 0.0219,
+    "solo_la_variante_en_el_nulo": 0.0169,
     "nulo": "nulo2",
-    "pares_nulos": 594
+    "pares_nulos": 593
    },
    "T4b": {
-    "tasa_flechas": 0.4333,
-    "tasa_nulo": 0.0303,
-    "factor": 14.3,
+    "tasa_flechas": 0.4581,
+    "tasa_nulo": 0.0202,
+    "factor": 22.64,
     "pasa": true,
-    "solo_la_variante_en_el_nulo": 0.0152,
+    "solo_la_variante_en_el_nulo": 0.0084,
     "nulo": "nulo2",
-    "pares_nulos": 594
+    "pares_nulos": 593
    }
   },
   "elegida": {
@@ -14692,82 +15198,89 @@
    "analogía · narrativa": 1,
    "analogía · navegación": 2,
    "dependencia a mano · al revés": 3,
-   "dependencia a mano · grano": 4,
-   "dependencia a mano · narrativa": 15,
-   "dependencia a mano · navegación": 72,
-   "dependencia a mano · teorema": 24
+   "dependencia a mano · grano": 3,
+   "dependencia a mano · narrativa": 16,
+   "dependencia a mano · navegación": 78,
+   "dependencia a mano · teorema": 27
   }
  },
  "cobertura": {
   "pertenencia": {
    "tasa_flechas": 1.0,
    "tasa_nulo": 0.0067,
-   "factor": 148.5,
+   "factor": 149.0,
    "pasa": true,
-   "afirmadas": 153,
-   "nulos": 297
+   "afirmadas": 158,
+   "nulos": 298
   },
   "contiene": {
    "tasa_flechas": 1.0,
    "tasa_nulo": 0.0,
    "factor": null,
    "pasa": true,
-   "afirmadas": 123,
+   "afirmadas": 124,
    "nulos": 300
   },
   "uso": {
    "U1": {
-    "tasa_flechas": 0.0719,
-    "tasa_nulo": 0.1438,
-    "factor": 0.5,
+    "tasa_flechas": 0.0786,
+    "tasa_nulo": 0.1275,
+    "factor": 0.62,
     "pasa": false,
-    "afirmadas": 139,
-    "nulos": 299
+    "afirmadas": 140,
+    "nulos": 298
    },
    "U2": {
-    "tasa_flechas": 0.0719,
-    "tasa_nulo": 0.0769,
-    "factor": 0.94,
+    "tasa_flechas": 0.0786,
+    "tasa_nulo": 0.0503,
+    "factor": 1.56,
     "pasa": false,
-    "afirmadas": 139,
-    "nulos": 299
+    "afirmadas": 140,
+    "nulos": 298
    }
   },
   "uso_elegida": null,
   "uso_marca_con": "U2",
   "contiene_veredictos": {
-   "verdadera": 123
+   "verdadera": 124
   },
   "uso_veredictos": {
-   "verdadera": 10,
+   "verdadera": 11,
    "sin relación": 129
   }
  },
  "lecturas": {
   "lean": {
-   "verdadera": 62,
+   "verdadera": 75,
    "misma denotación": 1,
-   "sin denotación": 104,
-   "teorema": 24,
+   "sin denotación": 91,
+   "teorema": 27,
    "al revés": 2,
-   "grano": 4
+   "grano": 3
   },
   "estudio": {
-   "navegación": 72,
+   "navegación": 78,
+   "verdadera": 1,
    "al revés": 1,
-   "narrativa": 15
+   "narrativa": 16
   },
   "dependencias_que_lean_no_ve": [],
-  "estudio_que_lean_confirma": []
+  "estudio_que_lean_confirma": [
+   [
+    "algebraic-geometry",
+    "arithmetic-geometry",
+    "verdadera"
+   ]
+  ]
  },
  "colimites_sobre_verdad": {
-  "registrados": 29,
-  "siguen": 2,
-  "siguen_con_grano": 3,
-  "siguen_con_teorema": 5,
+  "registrados": 33,
+  "siguen": 8,
+  "siguen_con_grano": 9,
+  "siguen_con_teorema": 11,
   "por_que": {
-   "lo tumba una arista que Lean juzgó y no confirmó": 26,
-   "sigue sobre aristas verdaderas": 2,
+   "sigue sobre aristas verdaderas": 8,
+   "lo tumba una arista que Lean juzgó y no confirmó": 24,
    "cae solo por falta de denotación": 1
   },
   "aristas_que_los_sostienen": [
@@ -14844,70 +15357,6 @@
       "apice": "arithmetic-geometry",
       "componentes": [
        "algebraic-number-theory",
-       "field-theory",
-       "sheafed-space-complexes"
-      ]
-     }
-    ]
-   },
-   {
-    "de": "algebraic-geometry",
-    "a": "arithmetic-geometry",
-    "veredicto": "sin relación",
-    "lectura": "estudio",
-    "clase": "navegación",
-    "testigo": null,
-    "colimites": [
-     {
-      "apice": "arithmetic-geometry",
-      "componentes": [
-       "algebraic-geometry",
-       "algebraic-number-theory",
-       "field-theory",
-       "sheafed-space-complexes"
-      ]
-     },
-     {
-      "apice": "arithmetic-geometry",
-      "componentes": [
-       "algebraic-geometry",
-       "algebraic-number-theory"
-      ]
-     },
-     {
-      "apice": "arithmetic-geometry",
-      "componentes": [
-       "algebraic-geometry",
-       "field-theory"
-      ]
-     },
-     {
-      "apice": "arithmetic-geometry",
-      "componentes": [
-       "algebraic-geometry",
-       "sheafed-space-complexes"
-      ]
-     },
-     {
-      "apice": "arithmetic-geometry",
-      "componentes": [
-       "algebraic-geometry",
-       "algebraic-number-theory",
-       "field-theory"
-      ]
-     },
-     {
-      "apice": "arithmetic-geometry",
-      "componentes": [
-       "algebraic-geometry",
-       "algebraic-number-theory",
-       "sheafed-space-complexes"
-      ]
-     },
-     {
-      "apice": "arithmetic-geometry",
-      "componentes": [
-       "algebraic-geometry",
        "field-theory",
        "sheafed-space-complexes"
       ]
@@ -15143,23 +15592,6 @@
     ]
    },
    {
-    "de": "abelian-groups",
-    "a": "graded-objects",
-    "veredicto": "sin relación",
-    "lectura": "estudio",
-    "clase": "navegación",
-    "testigo": null,
-    "colimites": [
-     {
-      "apice": "graded-objects",
-      "componentes": [
-       "abelian-groups",
-       "derived-category"
-      ]
-     }
-    ]
-   },
-   {
     "de": "algebraic-number-theory",
     "a": "number-fields",
     "veredicto": "sin relación",
@@ -15189,23 +15621,6 @@
       "componentes": [
        "complex-analysis",
        "differential-geometry"
-      ]
-     }
-    ]
-   },
-   {
-    "de": "derived-category",
-    "a": "graded-objects",
-    "veredicto": "sin relación",
-    "lectura": "estudio",
-    "clase": "navegación",
-    "testigo": null,
-    "colimites": [
-     {
-      "apice": "graded-objects",
-      "componentes": [
-       "abelian-groups",
-       "derived-category"
       ]
      }
     ]
@@ -15405,6 +15820,53 @@
   ],
   "filas": [
    {
+    "apice": "ring-theory",
+    "componentes": [
+     "abelian-groups",
+     "group-theory",
+     "semirings"
+    ],
+    "veredicto": "colímite",
+    "por_que": "sigue sobre aristas verdaderas"
+   },
+   {
+    "apice": "ring-theory",
+    "componentes": [
+     "abelian-groups",
+     "semirings"
+    ],
+    "veredicto": "colímite",
+    "por_que": "sigue sobre aristas verdaderas"
+   },
+   {
+    "apice": "ring-theory",
+    "componentes": [
+     "group-theory",
+     "semirings"
+    ],
+    "veredicto": "colímite",
+    "por_que": "sigue sobre aristas verdaderas"
+   },
+   {
+    "apice": "field-theory",
+    "componentes": [
+     "commutative-algebra",
+     "division-rings",
+     "ring-theory"
+    ],
+    "veredicto": "colímite",
+    "por_que": "sigue sobre aristas verdaderas"
+   },
+   {
+    "apice": "field-theory",
+    "componentes": [
+     "commutative-algebra",
+     "division-rings"
+    ],
+    "veredicto": "colímite",
+    "por_que": "sigue sobre aristas verdaderas"
+   },
+   {
     "apice": "descriptive-set-theory",
     "componentes": [
      "ordinals",
@@ -15503,8 +15965,8 @@
      "algebraic-geometry",
      "sheafed-space-complexes"
     ],
-    "veredicto": "el ápice ya no es cota",
-    "por_que": "lo tumba una arista que Lean juzgó y no confirmó"
+    "veredicto": "colímite",
+    "por_que": "sigue sobre aristas verdaderas"
    },
    {
     "apice": "arithmetic-geometry",
@@ -15657,15 +16119,6 @@
     "por_que": "lo tumba una arista que Lean juzgó y no confirmó"
    },
    {
-    "apice": "graded-objects",
-    "componentes": [
-     "abelian-groups",
-     "derived-category"
-    ],
-    "veredicto": "el ápice ya no es cota",
-    "por_que": "lo tumba una arista que Lean juzgó y no confirmó"
-   },
-   {
     "apice": "affine-varieties",
     "componentes": [
      "algebraic-geometry",
@@ -15677,14 +16130,37 @@
   ]
  },
  "colimites_del_orden_de_lean": {
-  "colimites": 11,
-  "en_los_dos": 6,
+  "colimites": 16,
+  "en_los_dos": 11,
   "certificados": {
-   "estricta": 2,
-   "con grano": 3,
-   "con teorema": 8
+   "estricta": 7,
+   "con grano": 8,
+   "con teorema": 13
   },
   "filas": [
+   {
+    "apice": "ring-theory",
+    "componentes": [
+     "abelian-groups",
+     "group-theory",
+     "semirings"
+    ],
+    "tambien_en_el_de_estudio": true,
+    "estricta": true,
+    "con grano": true,
+    "con teorema": true
+   },
+   {
+    "apice": "ring-theory",
+    "componentes": [
+     "abelian-groups",
+     "semirings"
+    ],
+    "tambien_en_el_de_estudio": true,
+    "estricta": true,
+    "con grano": true,
+    "con teorema": true
+   },
    {
     "apice": "homotopy-theory",
     "componentes": [
@@ -15706,6 +16182,29 @@
     "estricta": false,
     "con grano": false,
     "con teorema": false
+   },
+   {
+    "apice": "field-theory",
+    "componentes": [
+     "commutative-algebra",
+     "division-rings"
+    ],
+    "tambien_en_el_de_estudio": true,
+    "estricta": true,
+    "con grano": true,
+    "con teorema": true
+   },
+   {
+    "apice": "field-theory",
+    "componentes": [
+     "commutative-algebra",
+     "division-rings",
+     "ring-theory"
+    ],
+    "tambien_en_el_de_estudio": true,
+    "estricta": true,
+    "con grano": true,
+    "con teorema": true
    },
    {
     "apice": "homological-algebra",
@@ -15758,6 +16257,17 @@
     "componentes": [
      "group-actions",
      "module-theory"
+    ],
+    "tambien_en_el_de_estudio": true,
+    "estricta": true,
+    "con grano": true,
+    "con teorema": true
+   },
+   {
+    "apice": "ring-theory",
+    "componentes": [
+     "group-theory",
+     "semirings"
     ],
     "tambien_en_el_de_estudio": true,
     "estricta": true,

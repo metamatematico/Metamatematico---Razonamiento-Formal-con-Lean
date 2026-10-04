@@ -173,6 +173,17 @@ class Etiqueta:
     #: veredicto —quitarlo y ver si baja su barrio—; si baja, estaba
     #: aportando y se decide entonces como entra.
     evidencia: str = ""
+    #: LAS CONSTANTES DE LEAN QUE TAMBIEN DENOTAN EL CONCEPTO, solo para la
+    #: correspondencia F con la categoria de Lean (tanda 3, 03-10-2026).
+    #:
+    #: La denotacion era `nombres_de_trabajo` mas `lean`, y los dos llegan al
+    #: prompt. Para que F crezca sin tocar lo que se ofrece al modelo —medido:
+    #: dar nombres a conceptos que no los daban bajo la precision en ProofNet—
+    #: hace falta un tercer canal. Estas constantes entran en la denotacion
+    #: (`scripts/contrapartes_formales.nombres_por_concepto`) y NO en
+    #: `nombres_de_trabajo`, asi que ni el prompt ni el selector de modulos
+    #: las ven. Cada una esta verificada en Lean (`data/tanda_3_propuesta.json`).
+    anclas: str = ""
 
     @property
     def es_vertice(self) -> bool:
@@ -370,8 +381,14 @@ def _nombres_de_cobertura() -> dict:
 
 
 def _e(marca, objeto="", morfismos="", lean=None, nota="", teoria="",
-       evidencia=""):
-    return Etiqueta(marca, objeto, morfismos, lean, nota, teoria, evidencia)
+       evidencia="", anclas=""):
+    return Etiqueta(marca, objeto, morfismos, lean, nota, teoria, evidencia, anclas)
+
+
+def anclas_de(clave: str) -> list[str]:
+    """Las constantes de Lean que denotan `clave` solo para F (ver `Etiqueta.anclas`)."""
+    et = VEREDICTO.get(clave)
+    return [p.strip() for p in (et.anclas if et else "").split(",") if p.strip()]
 
 
 VEREDICTO: dict[str, Etiqueta] = {
@@ -390,12 +407,24 @@ VEREDICTO: dict[str, Etiqueta] = {
         "TopCat, RelCWComplex, TopCat.CWComplex",
         "si significara «espacio topologico» seria el mismo vertice que "
         "point-set-topology",
-        teoria="FundamentalGroupoid, Path.Homotopy"),
+        teoria="FundamentalGroupoid, Path.Homotopy",
+        # tanda 3: `RelCWComplex` vive en `Topology`; el prompt ya lo filtra
+        # (`Nucleo._MATHLIB_INVALIDOS`) y la denotacion gana el nombre real
+        anclas="Topology.RelCWComplex, Topology.CWComplex"),
     "arithmetic-geometry": _e(
         C, "un esquema separado y de tipo finito sobre Spec A_K",
-        "morfismos sobre la base", "AlgebraicGeometry.Scheme + CategoryTheory.Over",
+        "morfismos sobre la base", "AlgebraicGeometry.Scheme",
         "«un esquema sobre un anillo de enteros» es vacio: Spec Z es terminal "
-        "en Sch, luego Sch/Spec Z = Sch y colapsaria sobre algebraic-geometry"),
+        "en Sch, luego Sch/Spec Z = Sch y colapsaria sobre algebraic-geometry",
+        # 04-10-2026, por decision del usuario: FUERA `CategoryTheory.Over`.
+        # Es la categoria coma de CUALQUIER categoria, y metia este concepto
+        # en construcciones que no son suyas —dos de las descomposiciones de
+        # universal-properties en la emergencia de Ehresmann—. Pero sin nada
+        # en su lugar el concepto denotaria solo `AlgebraicGeometry.Scheme`,
+        # lo mismo que algebraic-geometry: para Lean, el mismo nodo. Lo que
+        # lo distingue es lo que su objeto dice, «separado y de tipo finito»,
+        # y va como ancla: denota, y el prompt no lo ve.
+        anclas="AlgebraicGeometry.IsSeparated, AlgebraicGeometry.LocallyOfFiniteType"),
     "cic": _e(
         # El campo `lean` es una LISTA DE IDENTIFICADORES separada por comas,
         # no una frase: `_contexto_del_grafo` la trocea y mete las piezas en
@@ -415,7 +444,9 @@ VEREDICTO: dict[str, Etiqueta] = {
              "modelo un nombre que no responde a la pregunta"),
     "field-theory": _e(
         C, "un cuerpo", "homomorfismos de anillos, todos inyectivos",
-        "Field", "no existe FieldCat"),
+        "Field", "no existe FieldCat",
+        # tanda 3: la clase de la jerarquia que denota este concepto
+        anclas="Semifield"),
     "fol-deduction": _e(
         C, "una formula o un secuente", "una derivacion, modulo normalizacion",
         None,
@@ -520,7 +551,12 @@ VEREDICTO: dict[str, Etiqueta] = {
         C, "una extension de Galois finita de k", "k-homomorfismos",
         "IsGalois, IntermediateField"),
     "group-theory": _e(C, "un grupo", "homomorfismos", "GrpCat",
-        teoria="Group, Subgroup, MonoidHom"),
+        teoria="Group, Subgroup, MonoidHom",
+        # tanda 3: las clases de la jerarquia que denotan este concepto
+        anclas="DivInvMonoid, SubNegMonoid, InvolutiveInv, InvolutiveNeg, "
+               "InvOneClass, NegZeroClass, DivInvOneMonoid, SubNegZeroMonoid, "
+               "DivisionMonoid, SubtractionMonoid, DivisionCommMonoid, "
+               "SubtractionCommMonoid, AddGroup"),
     "homotopy-theory": _e(
         C, "el par (Top, W): la categoria RELATIVA, no el cociente ya tomado",
         "las de Top, localizadas en las equivalencias debiles",
@@ -551,7 +587,9 @@ VEREDICTO: dict[str, Etiqueta] = {
         "inconsistente. UNICA etiqueta excluida por fundamento, no por biblioteca"),
     "ideals-quotient-rings": _e(
         S, "un ideal de R (reticulo completo)",
-        "inclusiones; R ↦ R/I es el funtor", "Ideal, Ideal.Quotient"),
+        "inclusiones; R ↦ R/I es el funtor", "Ideal, Ideal.Quotient",
+        # tanda 3: `Ideal.Quotient` es un espacio de nombres; la flecha R -> R/I
+        anclas="Ideal.Quotient.mk"),
     "measure-theory": _e(
         C, "un espacio MEDIBLE (no un espacio de medida)",
         "nucleos (CategoryTheory.Kleisli de la monada de MeasCat.Giry)",
@@ -796,7 +834,10 @@ VEREDICTO: dict[str, Etiqueta] = {
     "riemannian-geometry": _e(C, "una variedad riemanniana", "isometrias, o inmersiones",
                               "IsRiemannianManifold, Bundle.RiemannianMetric"),
     "ring-theory": _e(C, "un anillo", "homomorfismos", "RingCat",
-        teoria="Ring, Ideal, RingHom"),
+        teoria="Ring, Ideal, RingHom",
+        # tanda 3: las clases de la jerarquia que denotan este concepto
+        anclas="NonUnitalNonAssocRing, NonUnitalRing, NonAssocRing, "
+               "NonUnitalCommRing, NonUnitalNonAssocCommRing, NonAssocCommRing"),
     "schemes": _e(C, "un esquema", "morfismos de esquemas",
                   "AlgebraicGeometry.Scheme", "mismo vertice que algebraic-geometry"),
     "separation-axioms": _e(S, "un espacio T0, T1, T2…",
@@ -817,7 +858,10 @@ VEREDICTO: dict[str, Etiqueta] = {
                                "", "MeasureTheory.Filtration, MeasureTheory.Adapted"),
     "subgroups-cosets": _e(C, "un subgrupo de G; forman un reticulo completo",
                            "inclusiones; G/H es el G-conjunto asociado",
-                           "Subgroup, QuotientGroup"),
+                           "Subgroup, QuotientGroup",
+                           # tanda 3: `QuotientGroup` es un espacio de
+                           # nombres; la proyeccion G -> G/H
+                           anclas="QuotientGroup.mk"),
     "sylow-theory": _e(C, "un p-subgrupo de Sylow de G",
                        "conjugaciones: es un GRUPOIDE CONEXO (2.º teorema)",
                        "Sylow, Sylow.mulAction"),
@@ -828,7 +872,10 @@ VEREDICTO: dict[str, Etiqueta] = {
     "topos-theory": _e(C, "un topos", "morfismos geometricos",
                        "CategoryTheory.Classifier, CategoryTheory.Sheaf", "sin topos elemental"),
     "triangle-geometry": _e(C, "un 2-simplex afin", "semejanzas",
-                            "Affine.Triangle, EuclideanGeometry"),
+                            "Affine.Triangle, EuclideanGeometry",
+                            # tanda 3: `EuclideanGeometry` es un espacio de
+                            # nombres; el angulo de un triangulo
+                            anclas="EuclideanGeometry.angle"),
     # DOS CORRECCIONES EN UNA ETIQUETA, que gastaba dos plazas y no resolvia
     # ninguna. `Turing.TM0` es un espacio de nombres; la maquina es
     # `Turing.TM0.Machine`, en Mathlib.Computability.PostTuringMachine desde
@@ -904,17 +951,25 @@ VEREDICTO: dict[str, Etiqueta] = {
         "no tenia donde llegar"),
 
     # ═══ BLOQUE 3 — las que son tema, con su residuo ═════════════════════
+    # TANDA 3 (03-10-2026): diez de estas ganan ANCLAS —constantes que las
+    # denotan para F; la marca sigue siendo T y el prompt no las ve—. Las
+    # otras se quedan sin ancla, cada una con su motivo en
+    # `scripts/tanda_3.SIN_ANCLA` (ramas cuyos temas son nodos propios, objetos
+    # que Mathlib no tiene, teoremas que no estan en Mathlib).
     "algorithm-analysis": _e(T, nota="una disciplina"),
     "canonical-forms": _e(T, nota="clasificacion; el esqueleto de eigen-theory"),
-    "circle-geometry": _e(T, nota="un capitulo; objetos en EuclideanGeometry.Sphere"),
-    "compactness-theorem": _e(T, nota="un teorema; Theory.isSatisfiable_iff_isFinitelySatisfiable"),
+    "circle-geometry": _e(T, nota="un capitulo; objetos en EuclideanGeometry.Sphere",
+        anclas="EuclideanGeometry.Sphere, EuclideanGeometry.Cospherical, "
+               "EuclideanGeometry.Concyclic"),
+    "compactness-theorem": _e(T, nota="un teorema; Theory.isSatisfiable_iff_isFinitelySatisfiable",
+        anclas="FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable"),
     "computability-theory": _e(T, nota="una rama; los grados de Turing son orden parcial: TuringDegree"),
     "turing-degrees": _e(C, "un grado de Turing", "<=, la reducibilidad",
         "TuringDegree", nota="el objeto que sostenia a `recursion-theory`: al "
         "fusionarla no se pierde, baja un nivel"),
     "computational-complexity": _e(T, nota="una rama; las reducciones son un preorden"),
     "contour-integration": _e(T, nota="una tecnica; el emparejamiento H_1 x H^1_dR -> C; circleIntegral es un operador, no un vertice",
-        evidencia="circleIntegral"),
+        evidencia="circleIntegral", anclas="circleIntegral"),
     "convex-optimization": _e(T, nota="una tecnica; conjuntos convexos con afines"),
     "diophantine-equations": _e(T, nota="familia de problemas; X(Z) es el funtor de puntos"),
     "discrete-optimization": _e(T, nota="una tecnica"),
@@ -925,17 +980,25 @@ VEREDICTO: dict[str, Etiqueta] = {
         "SimpleGraph.IsExtremal, SimpleGraph.extremalNumber"),
     "forcing": _e(T, nota="una tecnica; el topos de prehaces sobre P. Flypitch quedo en Lean 3"),
     "formal-verification": _e(T, nota="una actividad"),
-    "inclusion-exclusion": _e(T, nota="una tecnica; inversion de Mobius: IncidenceAlgebra"),
+    "inclusion-exclusion": _e(T, nota="una tecnica; inversion de Mobius: IncidenceAlgebra",
+        anclas="Finset.inclusion_exclusion_card_biUnion, "
+               "Finset.inclusion_exclusion_sum_biUnion, IncidenceAlgebra"),
     "incompleteness": _e(T, nota="dos teoremas; en Foundation (Lean 4), no en Mathlib"),
     "lean-kernel": _e(T, nota="un programa concreto"),
-    "limit-theorems": _e(T, nota="teoremas (LGN, TCL)"),
+    "limit-theorems": _e(T, nota="teoremas (LGN, TCL)",
+        # tanda 3: la ley fuerte; el teorema central del limite no esta en
+        # esta Mathlib
+        anclas="ProbabilityTheory.strong_law_ae"),
     # GANA LA MARCA, Y LOS NOMBRES SE MUEVEN. La `T` esta bien —continuidad es
     # ser morfismo y limite es una construccion: las dos son capa de flechas—
     # pero `Continuous`, `ContinuousAt` y `Filter.Tendsto` son vocabulario
     # correcto aunque no sean identidad de un vertice. No se borran: bajan a
     # `evidencia`, que es donde sirven sin prometer nada.
+    # Tanda 3: de los tres, solo `ContinuousAt` es ancla; `Continuous` y
+    # `Filter.Tendsto` ya denotan a point-set-topology y a sequences-series.
     "limits-continuity": _e(T, nota="dos nociones; continuidad = ser morfismo",
-        evidencia="Continuous, ContinuousAt, Filter.Tendsto"),
+        evidencia="Continuous, ContinuousAt, Filter.Tendsto",
+        anclas="ContinuousAt"),
     "linear-programming": _e(T, nota="una tecnica; la dualidad LP"),
     "matching-theory": _e(T, nota="familia de problemas; su objeto bajo un "
         "nivel a `matchings`"),
@@ -944,11 +1007,14 @@ VEREDICTO: dict[str, Etiqueta] = {
         "SimpleGraph.Subgraph.IsMatching"),
     "np-completeness": _e(T, nota="una clase de problemas"),
     "pde-techniques": _e(T, nota="tecnicas"),
-    "prime-factorization": _e(T, nota="un teorema; UniqueFactorizationMonoid"),
+    "prime-factorization": _e(T, nota="un teorema; UniqueFactorizationMonoid",
+        # tanda 3: la factorizacion misma; UniqueFactorizationMonoid ya
+        # denota a unique-factorization
+        anclas="Nat.factorization, Nat.primeFactors"),
     "prime-number-theorem": _e(T, nota="un teorema; en PrimeNumberTheoremAnd, no en Mathlib"),
     "proof-theory": _e(T, nota="una rama; su objeto es la categoria de fol-deduction"),
     "quadratic-residues": _e(T, nota="un capitulo; el simbolo de Legendre es un caracter",
-        evidencia="legendreSym"),
+        evidencia="legendreSym", anclas="legendreSym, jacobiSym"),
     "ramsey-theory": _e(T, nota="una rama; sin numeros de Ramsey en Mathlib"),
     "recursion-theory": _e(T, nota="sinonimo de computability-theory"),
     # CORRECCION DE CITA: decia `Complex.integral_circle`, que no existe. El
@@ -957,10 +1023,15 @@ VEREDICTO: dict[str, Etiqueta] = {
     # atribuyo esta correccion a `contour-integration`; el nombre malo estaba
     # aqui, que es su vecino de tabla.
     "residue-theorem": _e(T, nota="un teorema; via circleIntegral"),
-    "universal-properties": _e(T, nota="el mecanismo, no un tema; Functor.Representable, IsInitial"),
+    "universal-properties": _e(T, nota="el mecanismo, no un tema; Functor.Representable, IsInitial",
+        # tanda 3: `Functor.Representable` se llama hoy `Functor.IsRepresentable`
+        anclas="CategoryTheory.Limits.IsInitial, CategoryTheory.Limits.IsTerminal, "
+               "CategoryTheory.Limits.IsLimit, CategoryTheory.Limits.IsColimit, "
+               "CategoryTheory.Functor.IsRepresentable"),
     "variational-methods": _e(T, nota="tecnicas; puntos criticos de funcionales"),
     "yoneda-lemma": _e(T, nota="un lema; el funtor y si es objeto, pero es funtor",
-        evidencia="CategoryTheory.yoneda"),
+        evidencia="CategoryTheory.yoneda",
+        anclas="CategoryTheory.yoneda, CategoryTheory.yonedaEquiv"),
     "zfc-axioms": _e(T, nota="enunciados; el universo V si es categoria: ZFSet"),
 
     # ═══ Las tacticas y estrategias restantes ════════════════════════════
@@ -1226,7 +1297,11 @@ VEREDICTO: dict[str, Etiqueta] = {
         # subnociones seran conceptos propios si hacen falta.
         "MonCat", teoria="Monoid, CommMonoid",
         nota="Group, Ring y Field extienden Monoid en Mathlib: por eso va "
-             "debajo de group-theory"),
+             "debajo de group-theory",
+        # tanda 3: las clases de la jerarquia que denotan este concepto
+        anclas="AddMonoid, AddCommMonoid, LeftCancelMonoid, RightCancelMonoid, "
+               "CancelMonoid, CancelCommMonoid, AddLeftCancelMonoid, "
+               "AddRightCancelMonoid, AddCancelMonoid, AddCancelCommMonoid"),
     "partial-orders": _e(
         C, "un conjunto parcialmente ordenado", "funciones monotonas",
         "PartOrd", teoria="PartialOrder, LinearOrder"),
@@ -1270,6 +1345,47 @@ VEREDICTO: dict[str, Etiqueta] = {
         nota="MonoidalCategory es una estructura SOBRE una categoria; la "
              "categoria de las categorias monoidales no esta empaquetada "
              "en Mathlib"),
+
+    # ═══ TANDA 3 (03-10-2026) · la jerarquia algebraica de Mathlib ════════
+    # Las 62 clases de Mathlib.Algebra.{Group,GroupWithZero,Ring,Field}.Defs
+    # que el grafo no nombraba (`scripts/jerarquia_de_mathlib.py`): 32 dan
+    # estos cuatro conceptos y 30 van de ancla a los que ya habia. Los nombres
+    # los comprobo Lean (`scripts/tanda_3.py`, `data/tanda_3_propuesta.json`).
+    # Callan en el prompt, como `monoids`: lo que se busca es la
+    # correspondencia F, no vocabulario.
+    "semigroups": _e(
+        C, "un semigrupo", "homomorfismos de semigrupos", "Semigrp",
+        teoria="Semigroup, CommSemigroup",
+        nota="Monoid extiende Semigroup y MulOneClass en Mathlib: por eso va "
+             "debajo de monoids. Los magmas (MagmaCat, CommMagma) van de ancla",
+        anclas="AddSemigroup, AddCommSemigroup, CommMagma, AddCommMagma, "
+               "LeftCancelSemigroup, RightCancelSemigroup, AddLeftCancelSemigroup, "
+               "AddRightCancelSemigroup, MulOne, AddZero, MulOneClass, AddZeroClass, "
+               "MulHom, MagmaCat"),
+    "monoids-with-zero": _e(
+        C, "un monoide con cero", "homomorfismos de monoides con cero", None,
+        teoria="MonoidWithZero, GroupWithZero",
+        nota="Mathlib empaqueta solo la categoria de los grupos con cero "
+             "(GrpWithZero, que va de ancla); la de los monoides con cero no. "
+             "Semiring extiende MonoidWithZero y DivisionSemiring extiende "
+             "GroupWithZero: por eso va debajo de semirings y de division-rings",
+        anclas="MulZeroClass, SemigroupWithZero, MulZeroOneClass, "
+               "CommMonoidWithZero, CommGroupWithZero, MonoidWithZeroHom, GrpWithZero"),
+    "semirings": _e(
+        C, "un semianillo", "homomorfismos de semianillos", "SemiRingCat",
+        teoria="Semiring, CommSemiring",
+        nota="Ring extiende Semiring en Mathlib, y Semiring extiende "
+             "MonoidWithZero. RingHom se define sobre semianillos, pero ya "
+             "denota a ring-theory y no se repite aqui",
+        anclas="Distrib, NonUnitalNonAssocSemiring, NonUnitalSemiring, "
+               "NonAssocSemiring, NonUnitalNonAssocCommSemiring, "
+               "NonUnitalCommSemiring, NonAssocCommSemiring, CommSemiRingCat"),
+    "division-rings": _e(
+        C, "un anillo de division", "homomorfismos de anillos", None,
+        teoria="DivisionRing, DivisionSemiring",
+        nota="Mathlib no empaqueta la categoria. DivisionRing extiende Ring, y "
+             "Field extiende CommRing y DivisionRing: por eso va entre "
+             "ring-theory y field-theory"),
 }
 
 
@@ -1629,6 +1745,12 @@ TANDA_CURACION_2: frozenset[str] = frozenset({
     "finite-sums", "intervals", "convexity", "monoidal-categories",
 })
 
+#: LA TANDA 3 (03-10-2026), aparte por lo mismo: la jerarquia algebraica de
+#: Mathlib (`scripts/tanda_3.py`). Los cuatro callan en el prompt.
+TANDA_CURACION_3: frozenset[str] = frozenset({
+    "semigroups", "monoids-with-zero", "semirings", "division-rings",
+})
+
 #: CONCEPTOS QUE ESTAN EN EL GRAFO PERO NO OFRECEN NOMBRES AL PROMPT.
 #:
 #: Tienen nodo, flechas, veredicto y anclas —sirven como prerrequisitos, para
@@ -1646,6 +1768,8 @@ TANDA_CURACION_2: frozenset[str] = frozenset({
 CALLAN_EN_EL_PROMPT: frozenset[str] = frozenset({
     "sets", "monoids", "partial-orders", "ordered-rings", "intervals",
     "monoidal-categories",
+    # la tanda 3 entera: entra por la correspondencia F, no por vocabulario
+    "semigroups", "monoids-with-zero", "semirings", "division-rings",
 })
 
 

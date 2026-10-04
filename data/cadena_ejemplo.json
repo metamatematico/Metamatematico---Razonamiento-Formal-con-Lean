@@ -1,5 +1,5 @@
 {
- "fecha": "2026-10-02",
+ "fecha": "2026-10-04",
  "ejemplos": {
   "de_morgan_union": {
    "codigo": "theorem de_morgan_union {α : Type} (A B : Set α) :\n    (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ := by\n  ext x\n  simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_inter_iff]\n  constructor\n  · intro h\n    exact ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩\n  · rintro ⟨ha, hb⟩ (h | h)\n    · exact ha h\n    · exact hb h",

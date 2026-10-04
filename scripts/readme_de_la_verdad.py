@@ -5,7 +5,9 @@ Las cifras de esa sección cambiaron cuatro veces en dos días —60, 62
 verdaderas; 27, 32 aristas; una relación de teorema que no pasaba y luego sí—
 y cada vez había que perseguirlas a mano por el texto. Aquí se escriben desde
 `data/verdad.json`, `data/narrativa.json`, `data/forma_sobre_verdad.json` y
-`data/cadena_ejemplo.json`: la prosa es fija y los números son de Lean.
+`data/cadena_ejemplo.json`, y la subsección del carcaj desde
+`data/dos_categorias.json`, `data/triangulo.json` y el grafo vivo: la prosa es
+fija y los números son de Lean.
 `tests/test_verdad.py` comprueba que el README dice lo mismo que esos ficheros.
 
     python -m scripts.readme_de_la_verdad
@@ -17,6 +19,7 @@ import json
 import os
 import re
 import sys
+import textwrap
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
@@ -165,9 +168,9 @@ flechas a mano                        %(tot)3d pares
     al revés                          %(rev)3d     %(revs)s
     misma denotación                  %(md)3d     %(mds)s
     sin denotación                    %(sd)3d     ramas, fundamentos del pilar TYPE y tácticas
-  orden de estudio: Lean no lo juzga  %(te)3d
-    navegación                        %(cv)3d     ni definición, ni grano, ni teorema
-    narrativa conjuntista             %(cn)3d     salen de zfc-axioms o de sets: se muestran
+%(fila_lnv)s  orden de estudio: Lean no lo juzga  %(te)3d
+    navegación                        %(ev)3d     ni definición, ni grano, ni teorema
+    narrativa conjuntista             %(en)3d     salen de zfc-axioms o de sets: se muestran
     enseñanza contra Lean             %(ens)3d     %(enss)s
 pertenencias área→concepto            %(np)3d     todas verdaderas · nulo %(pn)s
 área → módulo                         %(nk)3d     todas contenidas · nulo %(kn)s
@@ -182,8 +185,8 @@ Lo que dice, más allá del recuento:
   hacen navegable el grafo. Volvió además una de enseñanza que se había
   perdido, `homological-algebra ⇒ homological-algebra-cat`: Lean construye al
   revés, y en el orden de estudio manda ella. Dos guardas vigilan la
-  separación: ninguna dependencia de Lean es navegación (%(nove)s) y ninguna
-  flecha de estudio la confirma Lean (%(conf)s).
+  separación: que ninguna dependencia de Lean sea navegación, y que ninguna
+  flecha de estudio la confirme Lean (%(conf)s).%(nove)s
 - **La narrativa conjuntista se muestra, y Lean la respalda por dentro.**
   `sets → monoids` o `zfc-axioms → area-algebra` no son dependencias que Lean
   vea: Mathlib construye sobre tipos, y los axiomas de ZFC no son su suelo
@@ -201,8 +204,8 @@ Lo que dice, más allá del recuento:
   instancia de a» añadiría %(ai)d flechas (nulo %(ain)s); «de a se construye b»,
   %(ac)d (nulo %(acn)s); las dos juntas, %(ad)d, con un nulo del %(adn)s que ya no
   pasa la puerta. Están medidas en `data/verdad.json` y no certifican nada.
-- **La proyección a la base, vista por Lean**: en 94 conceptos el área
-  declarada coincide con la de los módulos donde se declaran sus anclas; en 61
+- **La proyección a la base, vista por Lean**: en %(pok)d conceptos el área
+  declarada coincide con la de los módulos donde se declaran sus anclas; en %(pmal)d
   no, casi siempre porque la categoría curada es más gruesa (`algebra` frente a
   `RingTheory`, `GroupTheory`, `LinearAlgebra`…).
 - **Forma y verdad juntas, en cada orden**: de los %(reg)d colímites que el grafo registra, sólo
@@ -215,10 +218,16 @@ Lo que dice, más allá del recuento:
   menciona la constante»: de %(teo)s teoremas, cada concepto recibe los que
   mencionan su ancla.
 
-Fuera de esta pasada, con su motivo: las 567 aristas de un concepto a una
+Fuera de esta pasada, con su motivo: las %(fuera)d aristas de un concepto a una
 táctica afirman que la táctica *cierra* enunciados de ese concepto, y eso se
 decide ejecutándola en la categoría de estados de prueba.
 """ % dict(
+        fila_lnv=("    navegación: Lean no la ve         %3d     pendientes de curación (abajo)\n"
+                  % lean["navegación"]) if lean.get("navegación") else "",
+        ev=est.get("navegación", 0), en=est.get("narrativa", 0),
+        pok=sum(1 for x in v["proyeccion"].values() if x["coincide"] is True),
+        pmal=sum(1 for x in v["proyeccion"].values() if x["coincide"] is False),
+        fuera=v["fuera_de_esta_pasada"].get("traducción a táctica o estrategia", 0),
         nv=r.get("verdadera", 0), ng=len(granos),
         nt=clase.get("teorema", 0) if nc["elegida"].get("teorema") else 0,
         np=cob["pertenencia"]["afirmadas"], nk=cob["contiene"]["afirmadas"],
@@ -241,8 +250,15 @@ decide ejecutándola en la categoría de estados de prueba.
         tot=sum(lean.values()) + sum(est.values()), tl=sum(lean.values()),
         te=sum(est.values()), ens=est.get("al revés", 0),
         enss=", ".join("%s ⇒ %s" % (f["de"], f["a"]) for f in reves_est) or "—",
-        nove=("ninguna" if not le["dependencias_que_lean_no_ve"]
-              else "%d" % len(le["dependencias_que_lean_no_ve"])),
+        nove=(" La primera se cumple." if not le["dependencias_que_lean_no_ve"] else
+              "\n" + textwrap.fill(
+                  "La primera NO se cumple hoy: al anclar en la tanda 3 conceptos que no "
+                  "denotaban nada, Lean juzgó por primera vez dependencias suyas, y %d no las "
+                  "ve como prerrequisito (%s). Siguen siendo `DEPENDENCY`: si pasan al orden "
+                  "de estudio o si el ancla es pobre lo decide el curador, no Lean."
+                  % (len(le["dependencias_que_lean_no_ve"]),
+                     ", ".join("%s → %s" % (a, b) for a, b, _c in le["dependencias_que_lean_no_ve"])),
+                  width=78, initial_indent="  ", subsequent_indent="  ")),
         conf=("ninguna" if not le["estudio_que_lean_confirma"]
               else "%d" % len(le["estudio_que_lean_confirma"])),
         lc=cl_lean["colimites"], ld=cl_lean["en_los_dos"],
@@ -516,22 +532,165 @@ python -m scripts.emergencia_de_ehresmann  # las tres declaraciones y su nulo
 «Bloqueado sin explicar» es un orden alto que bloquea un enlace que no es
 simple ni complejo: estructura que falta declarar, no emergencia. Se publica
 aparte para que nunca se confunda con ella.
-
-Lean no decide aquí la estructura entera, y es a propósito. Mathlib es el
-territorio formal y el grafo es el mapa para quien aprende: los conceptos, el
-orden de estudio y la narrativa son nuestros, y Lean arbitra si lo que el mapa
-afirma de la matemática es verdad. Son dos categorías —la que decide Lean y la
-curada— y lo que se estudia es el funtor que las une y dónde falla.
-
-Ninguna librería de teoría de categorías en Python: la categoría, los
-funtores, los colímites, la complexificación y los clusters son código del
-proyecto, y lo que afirman está demostrado en Lean. En Lean sí se usa
-Mathlib, y ahí cada paso lo verifica el kernel.
 """ % dict(f1=fila("los colímites de cada orden", col), f2=fila("predecesores en cada lectura", pre),
            f3=fila("decididas por Lean", lean), npc=len(pre["complejos"]),
            nm=nu["complejos"]["mediana"], n95=nu["complejos"]["p95"],
            ml=", ".join("`%s`" % m for m in lean["multifaceticos"]) or "ninguno",
            tst=testigos or "—")
+
+
+def miles(n):
+    return "{:,}".format(n).replace(",", " ")
+
+
+def el_carcaj():
+    """El grafo vivo, contado como carcaj: objetos, flechas por tipo (sin las
+    identidades, que pone la categoría de caminos) y las flechas paralelas del
+    orden de Lean, que en el orden cuentan una vez."""
+    import logging
+    import warnings
+    from collections import Counter
+    warnings.filterwarnings("ignore")
+    logging.disable(logging.WARNING)
+    from nucleo.core import Nucleo
+    from nucleo.graph.category import SkillCategory
+    from nucleo.graph.huella import huella
+    n = Nucleo.__new__(Nucleo)
+    n._graph = SkillCategory()
+    Nucleo._load_foundational_skills(n)
+    g = n._graph
+    tipos = Counter(m.morphism_type.name for m in g.morphisms if m.morphism_type.name != "IDENTITY")
+    pares = Counter((m.source_id, m.target_id) for m in g.morphisms
+                    if m.morphism_type in SkillCategory.LEAN_ORDER and m.source_id != m.target_id)
+    paralelas = sorted((p, c) for p, c in pares.items() if c > 1)
+    return huella(g), len(g.skill_ids), tipos, paralelas
+
+
+def carcaj() -> str:
+    """El carcaj, su transcripción a Lean y el mapa de Lean, y el triángulo que
+    los une. Las cifras salen de `data/dos_categorias.json`,
+    `data/triangulo.json` y del grafo vivo; si los dos ficheros son de otro
+    grafo, no se escribe nada."""
+    from nucleo.graph.huella import desajuste
+    dos, tri = cargar("dos_categorias.json"), cargar("triangulo.json")
+    viva, n, tipos, paralelas = el_carcaj()
+    for nombre, x in (("dos_categorias.json", dos), ("triangulo.json", tri)):
+        if desajuste(x["grafo"], viva):
+            raise SystemExit("%s es de otro grafo: correr antes su script" % nombre)
+    if not (tri["compila"] and all(tri["conmuta"].values())):
+        raise SystemExit("triangulo.json no dice que conmute: el README no puede decirlo")
+    N, L, o = dos["nuestra"], dos["lean"], tri["ordenes"]
+    dep = tipos["DEPENDENCY"] + tipos.get("SPECIALIZATION", 0)
+    if dep - sum(c - 1 for _p, c in paralelas) != N["flechas_lean"]:
+        raise SystemExit("las dependencias no dan el orden de Lean solo por las paralelas")
+    grupos = ["las %d de `%s` a `%s`" % (c, a, b) for (a, b), c in paralelas]
+    if not grupos:
+        par = "no hay ninguna paralela"
+    elif len(grupos) == 1:
+        par = grupos[0] + " son una sola"
+    else:
+        par = "%s son una sola, y también %s" % (
+            grupos[0], grupos[1] if len(grupos) == 2 else
+            ", ".join(grupos[1:-1]) + " y " + grupos[-1])
+
+    obj = re.search(r"(\d+) objetos", o["Lean"]["lean_dice"]).group(1)
+    le, es = o["Lean"], o["Estudio"]
+    frase = ("los %s objetos de la transcripción son los del carcaj, sin repetir; en el "
+             "orden de Lean, las %d flechas tienen el mismo veredicto por los dos caminos"
+             % (obj, le["flechas_transcripcion"]))
+    frase += (" y no falta ninguna" if not le["fuera"] else
+              ", y quedan fuera %d que hay que explicar" % len(le["fuera"]))
+    frase += "; en el de estudio coinciden las %d" % es["flechas_transcripcion"]
+    if len(es["fuera"]) == 1:
+        a, b, _m = es["fuera"][0]
+        frase += (", y la única que el camino directo juzgó y ese orden no tiene es "
+                  "`%s → %s`: la anula la flecha de estudio que va al revés —en ese orden "
+                  "manda ella—, y sigue en el orden de Lean." % (a, b))
+    elif es["fuera"]:
+        frase += (", y las %d que el camino directo juzgó y ese orden no tiene las anula, "
+                  "una a una, una flecha de estudio que va al revés: %s. Siguen en el orden "
+                  "de Lean." % (len(es["fuera"]), ", ".join("`%s → %s`" % (a, b)
+                                                           for a, b, _m in es["fuera"])))
+    else:
+        frase += ", y no falta ninguna."
+    return rellenar("""
+### El carcaj, su transcripción y el mapa de Lean
+
+Lean no decide aquí la estructura entera, y es a propósito. Lo que
+construimos es un **carcaj de conceptos** y las categorías que presenta: los
+conceptos, el orden de estudio y la narrativa son nuestros. Lean y Mathlib son
+los mapas que lo robustecen: arbitran si lo que afirma de la matemática es
+verdad, señalan lo que le falta y dejan ver lo que es solo suyo.
+
+Un **carcaj** (*quiver*) es lo mínimo que hace falta para hablar de flechas:
+unos objetos, y unas flechas entre ellos, cada una con un origen y un destino.
+Puede haber varias entre los mismos dos objetos y no hay regla para
+componerlas: todavía no es una categoría, pero las **presenta**. La primera es
+la de sus caminos, en la que componer es encadenar flechas y la identidad de
+cada objeto es el camino vacío. Las demás salen de decidir qué caminos cuentan
+como el mismo: si todos los que tienen el mismo origen y destino, un
+**orden**, una categoría delgada; si solo los que pasan por las mismas
+construcciones, **K**, la categoría de firmas, que no lo es. El nuestro es un
+carcaj etiquetado —cada flecha lleva su tipo, y algunas su construcción— y
+presenta tres: el orden de estudio (dependencias y flechas de estudio), el
+orden de Lean (solo las dependencias) y K.
+
+Hay tres objetos, y conviene no mezclarlos:
+
+| | qué es | de quién |
+|---|---|---|
+| **el carcaj** | el grafo vivo que carga el runtime (`nucleo/pillars/math_domains.py`): %(n)d objetos y %(fl)s flechas —%(dep)d de dependencia, %(stu)d de estudio, %(tra)d traducciones y %(ana)d analogías— | nuestro |
+| **su transcripción a Lean** | el mismo carcaj como datos de Lean (`Verdad/LasDosCategorias.lean`), generado desde el grafo vivo con su huella: %(n)d nombres, %(fe)d flechas en el orden de estudio, %(fle)d en el de Lean y %(k)s en K, cada una con su firma | nuestra, escrita en Lean; no es parte de Mathlib |
+| **el mapa de Lean** | las declaraciones de Mathlib y lo que el kernel comprueba entre ellas: una estructura extiende a otra, una definición usa otra, una instancia realiza una clase. En la jerarquía algebraica, %(cl)d clases en un orden parcial | de Mathlib: no lo hicimos, lo leemos |
+
+En un orden, las flechas paralelas cuentan una vez: las %(dep)d dependencias
+dan %(fle)d flechas en el orden de Lean porque %(par)s. En K siguen siendo
+distintas, porque cada una lleva su construcción.
+
+**Por qué Lean tiene que leer nuestro carcaj.** «El orden de estudio es un
+orden parcial» es un enunciado matemático sobre un objeto concreto: estos %(n)d
+conceptos y estas %(fe)d flechas. Python lo calcula, pero calcular no es
+demostrar, y Lean solo demuestra cosas de objetos escritos en Lean: por eso el
+carcaj se transcribe. Desde entonces es un teorema que el kernel vuelve a
+comprobar en cada compilación (`estudio_delgada`, `lean_esqueletica`,
+`K_no_es_delgada`). Y en una misma demostración caben nuestra categoría y la de
+Mathlib: así se demostró que la correspondencia que las une, la denotación F,
+no es un funtor (`F_no_es_funtor`).
+
+**El triángulo conmuta.** Del carcaj a Mathlib hay dos caminos. El directo, F,
+es el que usa el sistema: Python nombra cada flecha y Lean la decide sobre las
+constantes que denotan sus extremos. El otro pasa por la transcripción, τ: Lean
+lee sus propios datos y aplica ahí la misma denotación, F′. Si dan lo mismo
+—F = F′ ∘ τ—, lo que Lean demuestra de la transcripción vale para el carcaj.
+`#triangulo` (`Verdad/Triangulo.lean`) lo comprueba: %(tri)s Si deja de
+conmutar, `lake build` falla con el nombre de la flecha.
+
+```bash
+python -m scripts.dos_categorias_en_lean   # la transcripción y sus teoremas
+python -m scripts.triangulo_en_lean        # el triángulo (~1 min de Lean)
+```
+
+Ninguna librería de teoría de categorías en Python: la categoría, los
+funtores, los colímites, la complexificación y los clusters son código del
+proyecto, y lo que afirman está demostrado en Lean. En Lean sí se usa
+Mathlib, y ahí cada paso lo verifica el kernel.
+""" % dict(n=n, fl=miles(sum(tipos.values())), dep=dep, stu=tipos["STUDY"],
+           tra=tipos["TRANSLATION"], ana=tipos["ANALOGY"], fe=N["flechas_estudio"],
+           fle=N["flechas_lean"], k=miles(N["aristas_K"]), cl=L["clases"], par=par,
+           tri=frase))
+
+
+def rellenar(texto):
+    """Vuelve a cortar a 78 columnas los párrafos con cifras dentro; las
+    tablas, los títulos y el código se quedan como están."""
+    bloques = []
+    for b in texto.strip("\n").split("\n\n"):
+        if b.startswith(("|", "```", "#")):
+            bloques.append(b)
+        else:
+            bloques.append(textwrap.fill(" ".join(b.split()), width=78,
+                                         break_long_words=False, break_on_hyphens=False))
+    return "\n" + "\n\n".join(bloques) + "\n"
 
 
 def main() -> int:
@@ -546,7 +705,8 @@ def main() -> int:
         raise SystemExit("no encuentro el mapa de huecos o las clases en la sección")
     huecos = viejo[k:m].rstrip("\n") + "\n"
     cuerpo, d = seccion()
-    nuevo = cuerpo + "\n" + huecos + clases(d) + narrativa(d) + forma(d) + emergencia(d) + "\n"
+    nuevo = (cuerpo + "\n" + huecos + clases(d) + narrativa(d) + forma(d) + emergencia(d)
+             + carcaj() + "\n")
     io.open(README, "w", encoding="utf-8", newline="\n").write(t[:i] + nuevo + t[j:])
     print("README: sección de la verdad reescrita (%d -> %d caracteres)" % (len(viejo), len(nuevo)))
     return 0

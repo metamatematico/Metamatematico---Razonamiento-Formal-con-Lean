@@ -177,6 +177,25 @@ def test_cada_sin_relacion_lleva_su_clase():
             assert f["de"] in NARRATIVA_CONJUNTISTA, f["de"]
 
 
+def test_en_el_orden_de_lean_no_queda_navegacion():
+    """Una dependencia que Lean juzga y no ve —ni verdadera, ni de grano, ni de
+    teorema— es navegación, y la navegación es `STUDY` desde el 02-10-2026.
+
+    La tanda 3, al anclar conceptos que no denotaban nada, destapó siete
+    (`model-theory → compactness-theorem`, `divisibility-gcd →
+    prime-factorization`…), y el 04-10-2026 pasaron a estudio: dos son
+    prerrequisitos a tres pasos y cinco no tienen relación ni a cuatro. Si una
+    curación futura destapa otra, este test obliga a decidirla en vez de dejar
+    en el orden de Lean una flecha que Lean no sostiene."""
+    inf = _informe()
+    if "no_confirmadas" not in inf:
+        pytest.skip("informe anterior a la clasificación")
+    nav = [(f["de"], f["a"]) for f in inf["flechas"]
+           if f.get("lectura") == "lean"
+           and (f.get("no_confirmada") or {}).get("clase") == "navegación"]
+    assert not nav, "dependencias que Lean no sostiene, sin decidir: %s" % nav
+
+
 def test_una_marca_que_no_pasa_su_puerta_lo_dice():
     """Si la relación de una familia no discrimina contra el nulo, su marca
     explica pero no certifica, y tiene que llevarlo escrito: una marca que

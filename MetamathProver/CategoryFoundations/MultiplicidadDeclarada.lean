@@ -27,7 +27,9 @@ y lo que Ehresmann exige a los clusters sale gratis:
 1. `cluster_comp`, `cluster_id` — los clusters componen y hay identidad.
 2. `cluster_llega` — si hay cluster, cada componente de `P` tiene un enlace a
    alguna de `Q`. Su contrapuesta, `sin_cluster_si_no_llega`, es el criterio
-   que se puede comprobar: basta UNA componente que no llegue a ninguna.
+   que se puede comprobar: basta UNA componente que no llegue a ninguna. Y
+   para un patron DISCRETO el criterio es exacto (`cluster_discreto_iff`):
+   hay cluster si y solo si cada componente llega a alguna.
 3. `mesDeclarado` — con ligaduras DECLARADAS (que objeto es colimite de que
    patron) esto es un `EhresmannLinks.MESData`, y todos sus teoremas aplican.
 
@@ -91,6 +93,25 @@ theorem sin_cluster_si_no_llega {P Q : Patron C} (i : P.J)
   intro hc
   obtain ⟨j, ⟨f⟩⟩ := cluster_llega hc i
   exact (h j).false f
+
+/-- **El reciproco, para patrones discretos.** Si `P` no tiene enlaces
+distinguidos —su categoria de indices es discreta— basta que cada componente
+llegue a alguna de `Q`: la compatibilidad con los enlaces de `P` es vacia. Es el
+caso de las anticadenas de un preorden. -/
+theorem cluster_discreto {ι : Type u} (F : Discrete ι ⥤ C) (Q : Patron C)
+    (h : ∀ i : ι, ∃ j : Q.J, Nonempty (F.obj ⟨i⟩ ⟶ Q.F.obj j)) :
+    Cluster ⟨Discrete ι, F⟩ Q := by
+  choose j f using h
+  exact ⟨colimit.desc (F ⋙ yoneda)
+    ⟨ligar Q.F, Discrete.natTrans fun i =>
+      yoneda.map (f i.as).some ≫ colimit.ι (Q.F ⋙ yoneda) (j i.as)⟩⟩
+
+/-- **El criterio entero, para patrones discretos**: hay cluster si y solo si
+cada componente llega a alguna de `Q`. Es lo que se calcula en Python. -/
+theorem cluster_discreto_iff {ι : Type u} (F : Discrete ι ⥤ C) (Q : Patron C) :
+    Cluster ⟨Discrete ι, F⟩ Q ↔
+      ∀ i : ι, ∃ j : Q.J, Nonempty (F.obj ⟨i⟩ ⟶ Q.F.obj j) :=
+  ⟨fun hc i => cluster_llega hc ⟨i⟩, cluster_discreto F Q⟩
 
 /-- **El modelo MES de las descomposiciones declaradas.** `binding p` es el
 objeto que se DECLARA colimite del patron `patron p`; los clusters son los

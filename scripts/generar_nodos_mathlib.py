@@ -117,7 +117,10 @@ CONSERVAR = {
     "Analysis.BoxIntegral": 14.5, "NumberTheory.ModularForms": 14.4,
     "NumberTheory.LSeries": 13.4, "Data.Real": 12.5, "Algebra.Lie": 9.5,
     "Geometry.RingedSpace": 9.4, "Algebra.Polynomial": 8.4,
-    "Analysis.Complex": 5.5, "LinearAlgebra.TensorProduct": 5.1,
+    # 5,5 -> 25,4 el 04-10-2026: con el mapa de modulos al dia,
+    # `trigonometric-functions` (`Real.sin`) y `exponential-logarithm`
+    # (`Real.exp`) se anclan en `Analysis.Complex`. Sigue bajo el 50 %.
+    "Analysis.Complex": 25.4, "LinearAlgebra.TensorProduct": 5.1,
     "Algebra.Category": 4.7, "Order.Filter": 4.5,
     "LinearAlgebra.Dimension": 4.3, "CategoryTheory.Limits": 4.1,
     "Data.Nat": 3.1,

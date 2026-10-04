@@ -246,6 +246,12 @@ def generate_colimit_proof(
 -- profundidad por defecto (512). Con este limite, el grafo real —320 nodos,
 -- 1029 morfismos— se cierra en unos 7 s.
 set_option maxRecDepth 400000
+-- Y el presupuesto de computo por defecto (200 000): el pushout de
+-- ring-theory sobre {{abelian-groups, group-theory, semirings}} en el orden de
+-- estudio consulta 404 morfismos y `decide` lo agotaba en `whnf` (04-10-2026).
+-- Es un limite de recursos, no de logica: el enunciado y la comprobacion del
+-- kernel son los mismos.
+set_option maxHeartbeats 4000000
 
 def morphismMatrix (i j : Fin {n}) : Bool :=
   [{morph_list}].contains (i.val, j.val)

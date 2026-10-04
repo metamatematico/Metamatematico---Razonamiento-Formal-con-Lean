@@ -1,0 +1,87 @@
+{
+ "k": 2,
+ "modulos": [
+  "Mathlib.Algebra.Field.Defs",
+  "Mathlib.Algebra.Group.Defs",
+  "Mathlib.Algebra.GroupWithZero.Defs",
+  "Mathlib.Algebra.Ring.Defs"
+ ],
+ "regla": "neutra",
+ "filas": {
+  "en": "data/_puerta_tanda_3_filas.json",
+  "docstrings": 101,
+  "herald": 60
+ },
+ "A": {
+  "grafo": {
+   "nodos": 362,
+   "morfismos": 1655,
+   "hash": "b4bcecf70a9722ea"
+  },
+  "fecha": "2026-10-03 16:01",
+  "proofnet": {
+   "n": 352,
+   "tp": 231,
+   "fp": 735,
+   "fn": 1165,
+   "con_algo": 273,
+   "precision": 23.91,
+   "cobertura": 16.55
+  },
+  "docstrings": {
+   "n": 101,
+   "tp": 5,
+   "fp": 135,
+   "fn": 501,
+   "con_algo": 42,
+   "precision": 3.57,
+   "cobertura": 0.99
+  },
+  "herald": {
+   "n": 60,
+   "tp": 0,
+   "fp": 67,
+   "fn": 81,
+   "con_algo": 22,
+   "precision": 0.0,
+   "cobertura": 0.0
+  }
+ },
+ "B": {
+  "grafo": {
+   "nodos": 366,
+   "morfismos": 1679,
+   "hash": "bac1f7e080bd43cb"
+  },
+  "fecha": "2026-10-03 16:53",
+  "proofnet": {
+   "n": 352,
+   "tp": 231,
+   "fp": 735,
+   "fn": 1165,
+   "con_algo": 273,
+   "precision": 23.91,
+   "cobertura": 16.55
+  },
+  "docstrings": {
+   "n": 101,
+   "tp": 5,
+   "fp": 135,
+   "fn": 501,
+   "con_algo": 42,
+   "precision": 3.57,
+   "cobertura": 0.99
+  },
+  "herald": {
+   "n": 60,
+   "tp": 0,
+   "fp": 67,
+   "fn": 81,
+   "con_algo": 22,
+   "precision": 0.0,
+   "cobertura": 0.0
+  }
+ },
+ "veredicto": "ENTRA",
+ "fallos": []
+}

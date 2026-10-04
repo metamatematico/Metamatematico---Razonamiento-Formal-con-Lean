@@ -823,4 +823,105 @@ syntax (name := afirmaUsoDensoCmd) "afirma_uso_denso " str str : command
       throwError "{m.getString} no menciona a {c.getString} el doble que la biblioteca: {k} de {n} frente a {kg} de {t}"
   | _ => throwUnsupportedSyntax
 
+/-! ## El triángulo: el carcaj, su transcripción y Mathlib
+
+Del carcaj vivo salen dos caminos hacia Mathlib. El DIRECTO es el de todo este
+fichero: Python nombra cada flecha `a → b` y Lean la decide sobre lo que denotan
+`a` y `b`. El otro pasa por la TRANSCRIPCIÓN, el carcaj escrito en Lean
+(`Verdad/LasDosCategorias.lean`): aquí Lean lee sus propios datos —los nombres
+y las flechas de cada orden— y decide cada flecha con la misma denotación.
+
+El triángulo conmuta si los dos caminos dan lo mismo: los objetos de la
+transcripción son los del carcaj, sin repetir; cada flecha de la transcripción
+tiene el veredicto que le dio el camino directo; y cada flecha que el camino
+directo juzgó está en la transcripción, salvo las que la regla del propio orden
+deja fuera, declaradas una a una con su motivo. `#triangulo` lo decide y FALLA
+si no conmuta, así que `lake build` lo vuelve a decidir en cada compilación. -/
+
+unsafe def leerNombresUnsafe (n : Name) : CommandElabM (List String) := do
+  match (← getEnv).evalConst (List String) (← getOptions) n with
+  | .ok v => pure v
+  | .error e => throwError "no se pudo leer {n}: {e}"
+
+/-- Lee una lista de nombres ya elaborada: la transcripción, o los objetos del
+carcaj. -/
+@[implemented_by leerNombresUnsafe] opaque leerNombres (n : Name) : CommandElabM (List String)
+
+unsafe def leerAristasUnsafe (n : Name) : CommandElabM (List (Nat × Nat)) := do
+  match (← getEnv).evalConst (List (Nat × Nat)) (← getOptions) n with
+  | .ok v => pure v
+  | .error e => throwError "no se pudo leer {n}: {e}"
+
+/-- Lee las flechas de un orden de la transcripción, como pares de índices. -/
+@[implemented_by leerAristasUnsafe] opaque leerAristas (n : Name) : CommandElabM (List (Nat × Nat))
+
+unsafe def leerTernasUnsafe (n : Name) : CommandElabM (List (String × String × String)) := do
+  match (← getEnv).evalConst (List (String × String × String)) (← getOptions) n with
+  | .ok v => pure v
+  | .error e => throwError "no se pudo leer {n}: {e}"
+
+/-- Lee ternas `(a, b, texto)`: lo que dijo el camino directo de cada flecha, o
+las flechas declaradas fuera con su motivo. -/
+@[implemented_by leerTernasUnsafe] opaque leerTernas (n : Name) : CommandElabM (List (String × String × String))
+
+syntax (name := trianguloCmd) "#triangulo " str ident ident ident ident ident : command
+
+/-- `#triangulo "orden" nombres aristas directo fuera objetos`. -/
+@[command_elab trianguloCmd] def elabTriangulo : CommandElab := fun stx => do
+  match stx with
+  | `(#triangulo $orden:str $ns:ident $ar:ident $dir:ident $exc:ident $obj:ident) =>
+    let o := orden.getString
+    let nombres ← leerNombres (← resolveGlobalConstNoOverload ns)
+    let aristas ← leerAristas (← resolveGlobalConstNoOverload ar)
+    let directo ← leerTernas (← resolveGlobalConstNoOverload dir)
+    let fuera ← leerTernas (← resolveGlobalConstNoOverload exc)
+    let objetos ← leerNombres (← resolveGlobalConstNoOverload obj)
+    -- los objetos: los del carcaj, sin repetir
+    let mut vistos : Std.HashSet String := {}
+    for n in nombres do
+      if vistos.contains n then
+        throwError "triángulo ({o}): `{n}` se repite en la transcripción"
+      vistos := vistos.insert n
+    for n in objetos do
+      unless vistos.contains n do
+        throwError "triángulo ({o}): `{n}` es un objeto del carcaj y no está en la transcripción"
+    unless nombres.length == objetos.length do
+      throwError "triángulo ({o}): la transcripción tiene {nombres.length} objetos y el carcaj {objetos.length}"
+    -- el camino directo, como tabla
+    let mut tabla : Std.HashMap (String × String) String := {}
+    for (a, b, v) in directo do
+      tabla := tabla.insert (a, b) v
+    -- cada flecha de la transcripción, decidida otra vez por Lean
+    let mut deT : Std.HashSet (String × String) := {}
+    let mut cuenta : Std.HashMap String Nat := {}
+    for (i, j) in aristas do
+      let some a := nombres[i]?
+        | throwError "triángulo ({o}): la flecha ({i}, {j}) sale de un índice sin nombre"
+      let some b := nombres[j]?
+        | throwError "triángulo ({o}): la flecha ({i}, {j}) llega a un índice sin nombre"
+      deT := deT.insert (a, b)
+      let some v := tabla[(a, b)]?
+        | throwError "triángulo ({o}): `{a} → {b}` está en la transcripción y el camino directo no la juzgó"
+      let (v', _, _, _) ← decidir a b
+      unless v' == v do
+        throwError "triángulo ({o}): `{a} → {b}` sale «{v'}» por la transcripción y «{v}» por el camino directo"
+      cuenta := cuenta.insert v (cuenta.getD v 0 + 1)
+    -- y al revés: lo que el camino directo juzgó está en la transcripción
+    let mut nFuera := 0
+    for (a, b, _) in directo do
+      unless deT.contains (a, b) do
+        unless fuera.any (fun (x, y, _) => x == a && y == b) do
+          throwError "triángulo ({o}): `{a} → {b}` la juzgó el camino directo y no está en la transcripción"
+        nFuera := nFuera + 1
+    -- las declaradas fuera lo están de verdad
+    for (a, b, _) in fuera do
+      if deT.contains (a, b) then
+        throwError "triángulo ({o}): `{a} → {b}` se declaró fuera y está en la transcripción"
+      unless tabla.contains (a, b) do
+        throwError "triángulo ({o}): `{a} → {b}` se declaró fuera y el camino directo no la juzgó"
+    let partes := cuenta.toList.map fun (k, n) => s!"{k} {n}"
+    let resumen := ", ".intercalate (partes.toArray.qsort (fun a b => a < b)).toList
+    logInfo m!"triángulo ({o}) conmuta: {nombres.length} objetos · {aristas.length} flechas, con el mismo veredicto por los dos caminos ({resumen}) · {nFuera} fuera por la regla del orden"
+  | _ => throwUnsupportedSyntax
+
 end MetamathProver.Verdad

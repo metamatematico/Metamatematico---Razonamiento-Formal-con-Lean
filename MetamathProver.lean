@@ -83,6 +83,22 @@ import MetamathProver.Verdad.Narrativa
 -- equivalencia de Mathlib (≃, ≌, ≃+*...) con los conceptos de cada lado. Es la
 -- multiplicidad que decide Lean (scripts/construcciones_en_lean.py).
 import MetamathProver.Verdad.Construcciones
+-- La jerarquía algebraica que Mathlib se dio a sí misma: `#volcar_jerarquia`
+-- lee sus clases, el orden que decide la síntesis de instancias y si sus
+-- diamantes conmutan (scripts/jerarquia_de_mathlib.py).
+import MetamathProver.Verdad.Jerarquia
+-- Las dos categorías, demostradas: un grafo con rango es un orden parcial
+-- (categoría delgada y esquelética) y las firmas de caminos forman una
+-- categoría; con los datos reales, nuestro grafo en sus dos órdenes y en K, y
+-- la jerarquía de Mathlib con cada instancia y cada diamante comprobados
+-- (scripts/dos_categorias_en_lean.py).
+import MetamathProver.CategoryFoundations.DosCategorias
+import MetamathProver.Verdad.LasDosCategorias
+import MetamathProver.Verdad.JerarquiaCategoria
+-- El triángulo: del carcaj a Mathlib, directo o por su transcripción a Lean,
+-- da lo mismo en objetos y en flechas; si deja de conmutar, la compilación
+-- falla con el nombre de la flecha (scripts/triangulo_en_lean.py).
+import MetamathProver.Verdad.Triangulo
 
 -- Ring isomorphism theorems (uses Mathlib)
 import MetamathProver.Ring.FirstIsomorphism

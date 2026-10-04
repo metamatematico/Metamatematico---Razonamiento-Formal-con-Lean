@@ -78,18 +78,24 @@ Mathlib proves these axioms automatically via `CategoryTheory.Paths`.
 -/
 
 /--
-The skill quiver instance. Given a type `V` with a Quiver structure,
-the path category `CategoryTheory.Paths V` is automatically a Category.
+**Los axiomas de categoría en la categoría libre del carcaj.** En
+`CategoryTheory.Paths V` la composición de caminos es asociativa y el camino
+vacío es neutro por los dos lados.
 
-This theorem merely witnesses that Mathlib's path category construction
-applies to any quiver, including the skill quiver.
+Hasta el 03-10-2026 este teorema demostraba `True`: no respaldaba nada, y la
+auditoría de `scripts/auditar_respaldo_lean.py` lo contaba como respaldo de dos
+operaciones. Ahora enuncia lo que dice. La categoría con los datos reales del
+grafo —sus dos órdenes y la de firmas— está en `DosCategorias.lean` y
+`Verdad/LasDosCategorias.lean`.
 -/
-theorem path_category_axioms (V : Type*) [Quiver V] :
-    let C := CategoryTheory.Paths V
-    -- Composition is associative (Mathlib proves this via `assoc`)
-    -- Identity is a left and right unit (Mathlib proves `id_comp` and `comp_id`)
-    -- These hold definitionally for path concatenation
-    True := trivial
+theorem path_category_axioms (V : Type*) [Quiver V] {a b c d : CategoryTheory.Paths V}
+    (f : a ⟶ b) (g : b ⟶ c) (h : c ⟶ d) :
+    CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp f g) h =
+        CategoryTheory.CategoryStruct.comp f (CategoryTheory.CategoryStruct.comp g h) ∧
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id a) f = f ∧
+      CategoryTheory.CategoryStruct.comp f (CategoryTheory.CategoryStruct.id b) = f :=
+  ⟨CategoryTheory.Category.assoc f g h, CategoryTheory.Category.id_comp f,
+   CategoryTheory.Category.comp_id f⟩
 
 /-!
 ## What the free category gives us (and what it doesn't)

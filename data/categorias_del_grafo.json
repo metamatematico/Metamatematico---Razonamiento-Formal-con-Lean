@@ -1,11 +1,11 @@
 {
  "grafo": {
-  "nodos": 362,
-  "morfismos": 1653,
-  "hash": "b4bcecf70a9722ea"
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-10-02",
+ "fecha": "2026-10-04",
  "importar": "Mathlib",
  "filas": [
   {
@@ -235,12 +235,9 @@
    "en_lean_es": [
     "Type"
    ],
-   "sobre": [
-    "CategoryTheory.Category"
-   ],
+   "sobre": [],
    "instancias_de_categoria": [
-    "AlgebraicGeometry.Scheme.instCategory",
-    "CategoryTheory.instCategoryOver"
+    "AlgebraicGeometry.Scheme.instCategory"
    ],
    "empaquetada_como": [],
    "nombres": [
@@ -252,17 +249,6 @@
      "cabeza": "",
      "categoria": "si",
      "instancia": "AlgebraicGeometry.Scheme.instCategory"
-    },
-    {
-     "nombre": "CategoryTheory.Over",
-     "clase": "def",
-     "que_es": "Type",
-     "sobre": [
-      "CategoryTheory.Category"
-     ],
-     "cabeza": "",
-     "categoria": "si",
-     "instancia": "CategoryTheory.instCategoryOver"
     }
    ]
   },
@@ -876,6 +862,20 @@
      "instancia": ""
     }
    ]
+  },
+  {
+   "nodo": "division-rings",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "un anillo de division",
+   "morfismos": "homomorfismos de anillos",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "sin nombre en Mathlib",
+   "en_lean_es": [],
+   "sobre": [],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [],
+   "nombres": []
   },
   {
    "nodo": "eigen-theory",
@@ -2305,6 +2305,22 @@
    ]
   },
   {
+   "nodo": "monoids-with-zero",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "un monoide con cero",
+   "morfismos": "homomorfismos de monoides con cero",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "sin nombre en Mathlib",
+   "en_lean_es": [],
+   "sobre": [],
+   "instancias_de_categoria": [],
+   "empaquetada_como": [
+    "GrpWithZero"
+   ],
+   "nombres": []
+  },
+  {
    "nodo": "number-fields",
    "marca": "C",
    "sort": "CONCEPTO",
@@ -2842,6 +2858,62 @@
      "cabeza": "",
      "categoria": "si",
      "instancia": "AlgebraicGeometry.Scheme.instCategory"
+    }
+   ]
+  },
+  {
+   "nodo": "semigroups",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "un semigrupo",
+   "morfismos": "homomorfismos de semigrupos",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "categoría en Mathlib",
+   "en_lean_es": [
+    "Type"
+   ],
+   "sobre": [],
+   "instancias_de_categoria": [
+    "Semigrp.instCategory"
+   ],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "Semigrp",
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "cabeza": "",
+     "categoria": "si",
+     "instancia": "Semigrp.instCategory"
+    }
+   ]
+  },
+  {
+   "nodo": "semirings",
+   "marca": "C",
+   "sort": "CONCEPTO",
+   "objeto": "un semianillo",
+   "morfismos": "homomorfismos de semianillos",
+   "parte_de": "es ella misma una categoría",
+   "formalizacion": "categoría en Mathlib",
+   "en_lean_es": [
+    "Type"
+   ],
+   "sobre": [],
+   "instancias_de_categoria": [
+    "SemiRingCat.instCategory"
+   ],
+   "empaquetada_como": [],
+   "nombres": [
+    {
+     "nombre": "SemiRingCat",
+     "clase": "estructura",
+     "que_es": "Type",
+     "sobre": [],
+     "cabeza": "",
+     "categoria": "si",
+     "instancia": "SemiRingCat.instCategory"
     }
    ]
   },
@@ -7210,16 +7282,6 @@
    "categoria": "no",
    "instancia": ""
   },
-  "CategoryTheory.Over": {
-   "clase": "def",
-   "que_es": "Type",
-   "sobre": [
-    "CategoryTheory.Category"
-   ],
-   "cabeza": "",
-   "categoria": "si",
-   "instancia": "CategoryTheory.instCategoryOver"
-  },
   "CategoryTheory.Sheaf": {
    "clase": "def",
    "que_es": "Type",
@@ -7350,6 +7412,22 @@
    "cabeza": "",
    "categoria": "si",
    "instancia": "CommRingCat.instCategory"
+  },
+  "CommSemigroup": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
+  "CommSemiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
   },
   "CompHaus": {
    "clase": "def",
@@ -7646,6 +7724,22 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "DivisionRing": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
+  "DivisionSemiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
   "Ergodic": {
    "clase": "estructura",
    "que_es": "Prop",
@@ -7905,6 +7999,14 @@
    "instancia": ""
   },
   "Group": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
+  "GroupWithZero": {
    "clase": "clase",
    "que_es": "Type",
    "sobre": [],
@@ -8699,6 +8801,14 @@
    "categoria": "no",
    "instancia": ""
   },
+  "MonoidWithZero": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
   "MulAction": {
    "clase": "clase",
    "que_es": "Type",
@@ -9162,6 +9272,38 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "SemiRingCat": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "si",
+   "instancia": "SemiRingCat.instCategory"
+  },
+  "Semigroup": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
+  "Semigrp": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "si",
+   "instancia": "Semigrp.instCategory"
+  },
+  "Semiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
   "Set": {
    "clase": "def",
    "que_es": "Type",
@@ -9586,6 +9728,22 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "AddCancelCommMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddCancelMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "AddCircle": {
    "clase": "def",
    "que_es": "Type",
@@ -9617,7 +9775,31 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
+  "AddCommMagma": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddCommMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "AddCommMonoidWithOne": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddCommSemigroup": {
    "clase": "clase",
    "que_es": "Type",
    "sobre": [],
@@ -9643,7 +9825,31 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "AddGroup": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "AddGroupWithOne": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddLeftCancelMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddLeftCancelSemigroup": {
    "clase": "clase",
    "que_es": "Type",
    "sobre": [],
@@ -9660,6 +9866,14 @@
    ],
    "cabeza": "",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "AddMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "AddMonoidAlgebra.Monic": {
@@ -9686,6 +9900,46 @@
    "instancia": ""
   },
   "AddMonoidWithOne": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddRightCancelMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddRightCancelSemigroup": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddSemigroup": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddZero": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "AddZeroClass": {
    "clase": "clase",
    "que_es": "Type",
    "sobre": [],
@@ -9815,6 +10069,14 @@
    "instancia": ""
   },
   "AlgebraicGeometry.IsSeparated": {
+   "clase": "clase",
+   "que_es": "Prop",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "AlgebraicGeometry.LocallyOfFiniteType": {
    "clase": "clase",
    "que_es": "Prop",
    "sobre": [],
@@ -10155,6 +10417,22 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
+  "CancelCommMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CancelMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "CategoryTheory.Adjunction.ofIsRightAdjoint": {
    "clase": "def",
    "que_es": "termino",
@@ -10165,6 +10443,16 @@
    ],
    "cabeza": "CategoryTheory.Adjunction",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "CategoryTheory.Arrow": {
+   "clase": "def",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "CategoryTheory.Closed": {
@@ -10180,6 +10468,17 @@
   },
   "CategoryTheory.Coreflective": {
    "clase": "clase",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category",
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CategoryTheory.CostructuredArrow": {
+   "clase": "def",
    "que_es": "Type",
    "sobre": [
     "CategoryTheory.Category",
@@ -10219,6 +10518,16 @@
    "que_es": "Prop",
    "sobre": [
     "CategoryTheory.Category",
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "CategoryTheory.Functor.IsRepresentable": {
+   "clase": "clase",
+   "que_es": "Prop",
+   "sobre": [
     "CategoryTheory.Category"
    ],
    "cabeza": "",
@@ -10324,11 +10633,31 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
+  "CategoryTheory.Limits.IsInitial": {
+   "clase": "def",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "CategoryTheory.Limits.IsLimit": {
    "clase": "estructura",
    "que_es": "Type",
    "sobre": [
     "CategoryTheory.Category",
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CategoryTheory.Limits.IsTerminal": {
+   "clase": "def",
+   "que_es": "Type",
+   "sobre": [
     "CategoryTheory.Category"
    ],
    "cabeza": "",
@@ -10513,6 +10842,16 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "CategoryTheory.Over": {
+   "clase": "def",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "CategoryTheory.Pretriangulated": {
    "clase": "clase",
    "que_es": "Type",
@@ -10582,6 +10921,17 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
+  "CategoryTheory.StructuredArrow": {
+   "clase": "def",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category",
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "CategoryTheory.Subobject": {
    "clase": "def",
    "que_es": "Type",
@@ -10616,6 +10966,36 @@
    ],
    "cabeza": "",
    "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CategoryTheory.Under": {
+   "clase": "def",
+   "que_es": "Type",
+   "sobre": [
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CategoryTheory.yoneda": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "CategoryTheory.Functor",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "CategoryTheory.yonedaEquiv": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "CategoryTheory.Category"
+   ],
+   "cabeza": "Equiv",
+   "categoria": "no aplica",
    "instancia": ""
   },
   "CauSeq": {
@@ -10723,6 +11103,38 @@
     "CoheytingAlgebra",
     "CoheytingAlgebra"
    ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CommGroupWithZero": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CommMagma": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CommMonoidWithZero": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "CommSemiRingCat": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
    "cabeza": "",
    "categoria": "sin sondear",
    "instancia": ""
@@ -10895,6 +11307,17 @@
    ],
    "cabeza": "",
    "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "ContinuousAt": {
+   "clase": "def",
+   "que_es": "Prop",
+   "sobre": [
+    "TopologicalSpace",
+    "TopologicalSpace"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
    "instancia": ""
   },
   "ContinuousMap": {
@@ -11102,6 +11525,46 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "Distrib": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "DivInvMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "DivInvOneMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "DivisionCommMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "DivisionMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "EMetricSpace": {
    "clase": "clase",
    "que_es": "Type",
@@ -11265,6 +11728,19 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "EuclideanGeometry.angle": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "NormedAddCommGroup",
+    "InnerProductSpace",
+    "MetricSpace",
+    "NormedAddTorsor"
+   ],
+   "cabeza": "Real",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
   "Exists.classicalRecOn": {
    "clase": "def",
    "que_es": "termino",
@@ -11392,6 +11868,27 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "Finset.inclusion_exclusion_card_biUnion": {
+   "clase": "teorema",
+   "que_es": "termino",
+   "sobre": [
+    "DecidableEq"
+   ],
+   "cabeza": "Eq",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Finset.inclusion_exclusion_sum_biUnion": {
+   "clase": "teorema",
+   "que_es": "termino",
+   "sobre": [
+    "AddCommGroup",
+    "DecidableEq"
+   ],
+   "cabeza": "Eq",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
   "Finsupp": {
    "clase": "estructura",
    "que_es": "Type",
@@ -11473,6 +11970,14 @@
     "Module"
    ],
    "cabeza": "LinearMap",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable": {
+   "clase": "teorema",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Iff",
    "categoria": "no aplica",
    "instancia": ""
   },
@@ -11671,6 +12176,14 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "GrpWithZero": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "HahnModule": {
    "clase": "def",
    "que_es": "Type",
@@ -11830,6 +12343,28 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "Ideal.Quotient.mk": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "Ring",
+    "Ideal.IsTwoSided"
+   ],
+   "cabeza": "RingHom",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "IncidenceAlgebra": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [
+    "Zero",
+    "LE"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "InfHom": {
    "clase": "estructura",
    "que_es": "Type",
@@ -11869,6 +12404,30 @@
    ],
    "cabeza": "",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "InvOneClass": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "InvolutiveInv": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "InvolutiveNeg": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "IsAddKleinFour": {
@@ -12238,6 +12797,22 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
+  "LeftCancelMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "LeftCancelSemigroup": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "LieIdeal": {
    "clase": "def",
    "que_es": "Type",
@@ -12548,6 +13123,14 @@
    ],
    "cabeza": "UpperSet",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "MagmaCat": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "Matrix.Exists": {
@@ -13016,6 +13599,17 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "MonoidWithZeroHom": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [
+    "MulZeroOneClass",
+    "MulZeroOneClass"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "MonomialOrder": {
    "clase": "estructura",
    "que_es": "Type",
@@ -13076,6 +13670,17 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "MulHom": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [
+    "Mul",
+    "Mul"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "MulLeftMono": {
    "clase": "def",
    "que_es": "Prop",
@@ -13085,6 +13690,38 @@
    ],
    "cabeza": "",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "MulOne": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "MulOneClass": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "MulZeroClass": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "MulZeroOneClass": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "Multiset.IsDershowitzMannaLT": {
@@ -13293,6 +13930,126 @@
    "sobre": [],
    "cabeza": "",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Nat.factorization": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Finsupp",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Nat.primeFactors": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Finset",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "NegZeroClass": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonAssocCommRing": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonAssocCommSemiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonAssocRing": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonAssocSemiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonUnitalCommRing": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonUnitalCommSemiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonUnitalNonAssocCommRing": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonUnitalNonAssocCommSemiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonUnitalNonAssocRing": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonUnitalNonAssocSemiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonUnitalRing": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "NonUnitalSemiring": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "NonUnitalStarSubalgebra": {
@@ -13847,6 +14604,21 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "ProbabilityTheory.strong_law_ae": {
+   "clase": "teorema",
+   "que_es": "termino",
+   "sobre": [
+    "MeasurableSpace",
+    "NormedAddCommGroup",
+    "NormedSpace",
+    "CompleteSpace",
+    "MeasurableSpace",
+    "BorelSpace"
+   ],
+   "cabeza": "Eq",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
   "Profinite": {
    "clase": "def",
    "que_es": "Type",
@@ -13913,6 +14685,16 @@
    "sobre": [],
    "cabeza": "",
    "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "QuotientGroup.mk": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "Group"
+   ],
+   "cabeza": "Quot",
+   "categoria": "no aplica",
    "instancia": ""
   },
   "RCLike": {
@@ -14027,6 +14809,22 @@
    "sobre": [],
    "cabeza": "Option",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "RightCancelMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "RightCancelSemigroup": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "Ring.DimensionLEOne": {
@@ -14206,6 +15004,22 @@
     "NormedAddCommGroup",
     "NormedSpace"
    ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "Semifield": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "SemigroupWithZero": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
    "cabeza": "",
    "categoria": "sin sondear",
    "instancia": ""
@@ -14426,6 +15240,22 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
+  "SubNegMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "SubNegZeroMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "Subalgebra.baseChange": {
    "clase": "def",
    "que_es": "termino",
@@ -14505,6 +15335,22 @@
    ],
    "cabeza": "",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "SubtractionCommMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
+  "SubtractionMonoid": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "SuccOrder": {
@@ -14687,6 +15533,16 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "Topology.CWComplex": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [
+    "TopologicalSpace"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
+   "instancia": ""
+  },
   "Topology.IsLowerSet": {
    "clase": "clase",
    "que_es": "Prop",
@@ -14707,6 +15563,16 @@
    ],
    "cabeza": "",
    "categoria": "no aplica",
+   "instancia": ""
+  },
+  "Topology.RelCWComplex": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [
+    "TopologicalSpace"
+   ],
+   "cabeza": "",
+   "categoria": "sin sondear",
    "instancia": ""
   },
   "TruncatedWittVector": {
@@ -14959,6 +15825,17 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
+  "circleIntegral": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "NormedAddCommGroup",
+    "NormedSpace"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
   "groupCohomology.H1IsoOfIsTrivial": {
    "clase": "def",
    "que_es": "termino",
@@ -15016,6 +15893,24 @@
     "Representation.IsTrivial"
    ],
    "cabeza": "CategoryTheory.ShortComplex",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "jacobiSym": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [],
+   "cabeza": "Int",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "legendreSym": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "Fact"
+   ],
+   "cabeza": "Int",
    "categoria": "no aplica",
    "instancia": ""
   }

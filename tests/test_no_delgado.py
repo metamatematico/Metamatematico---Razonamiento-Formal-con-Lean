@@ -606,17 +606,37 @@ class TestMigracionACocono:
                 out.append((p, c.skill_id))
         return out
 
+    #: Los colimites que existen SOLO por una relacion declarada. Desde el
+    #: 04-10-2026, uno: el diamante de los cuerpos, que Lean demuestra por
+    #: `rfl` y el usuario decidio declarar. En la congruencia automatica (y en
+    #: la libre) field-theory es solo cota superior de su patron.
+    POR_RELACION_DECLARADA = {
+        (frozenset({"commutative-algebra", "division-rings", "ring-theory"}),
+         "field-theory"),
+    }
+
     def test_todo_colimite_registrado_es_un_cocono_de_verdad(self, sistema):
         """Lo que la migracion garantiza y antes no: cada colimite registrado
-        admite una eleccion de flechas que conmuta con los enlaces del patron.
+        admite una eleccion de flechas que conmuta con los enlaces del patron,
+        en la congruencia del SISTEMA —la automatica mas las relaciones
+        declaradas, que es la que usa `build_hierarchy_to_fixpoint`—.
+
+        Y lo que necesita una relacion declarada se nombra aqui, uno a uno: un
+        colimite que dependiera de una declaracion sin que nadie lo supiera es
+        la cota superior disfrazada que la migracion vino a quitar.
         """
+        from nucleo.graph.no_delgado import congruencia_declarada
         g, _, _ = sistema
-        cong = congruencia_automatica(g)
+        decl, auto = congruencia_declarada(g), congruencia_automatica(g)
+        solo_declarada = set()
         for p, apex in self._descs(sistema):
-            assert hay_cocono_cong(p, apex, g, cong) is True, (
+            assert hay_cocono_cong(p, apex, g, decl) is True, (
                 f"{sorted(p.component_ids)} -> {apex} esta registrado como "
                 "colimite pero no admite co-cono: es solo cota superior"
             )
+            if not hay_cocono_cong(p, apex, g, auto):
+                solo_declarada.add((frozenset(p.component_ids), apex))
+        assert solo_declarada == self.POR_RELACION_DECLARADA, solo_declarada
 
     def test_la_migracion_costo_exactamente_cuatro(self, sistema):
         """31 -> 27, y los cuatro caidos se identifican con precision.
@@ -646,7 +666,17 @@ class TestMigracionACocono:
         # pierde los cuatro colímites que tenían a -cat de componente; y
         # arithmetic-geometry gana {algebraic-geometry, sheafed-space-complexes},
         # que dejan de ser comparables al anularse la dependencia contraria.
-        assert len(descs) == 29
+        # 29 -> 28 por las dos aristas que faltaban (03-10-2026): graded-objects
+        # deja de ser colimite de {abelian-groups, derived-category} cuando
+        # abelian-groups pasa a preceder a ring-theory (ver
+        # test_interpretacion::test_casi_todas_son_coproducto).
+        # 28 -> 32 con la tanda 3 (03-10-2026): los diamantes de la jerarquia
+        # de Mathlib hacen colimites a ring-theory (tres) y a field-theory
+        # (uno), y no se pierde ninguno.
+        # 32 -> 33 el 04-10-2026: declarado el diamante de los cuerpos,
+        # field-theory es colimite de {commutative-algebra, ring-theory,
+        # division-rings} (ver POR_RELACION_DECLARADA).
+        assert len(descs) == 33
 
         hac = {frozenset(p.component_ids) for p, a in descs
                if a == "homological-algebra-cat"}
@@ -663,10 +693,15 @@ class TestMigracionACocono:
         """La cota inferior honesta. Por `cocono_monotono_en_la_congruencia`
         mas identificaciones solo AÑADEN co-conos, asi que lo que aguanta con
         LIBRE aguanta con cualquier congruencia.
+
+        Todos menos los que existen por una relacion declarada, y esos son
+        exactamente los de `POR_RELACION_DECLARADA`: la monotonia dice que una
+        declaracion puede crear un co-cono, y el del diamante es ese caso.
         """
         g, _, _ = sistema
-        for p, apex in self._descs(sistema):
-            assert hay_cocono_cong(p, apex, g, LIBRE) is True
+        caen = {(frozenset(p.component_ids), apex) for p, apex in self._descs(sistema)
+                if not hay_cocono_cong(p, apex, g, LIBRE)}
+        assert caen == self.POR_RELACION_DECLARADA, caen
 
     def test_el_hueco_dice_por_que(self, sistema):
         """«no existe» y «no se sabe» no son lo mismo, y el codigo no puede

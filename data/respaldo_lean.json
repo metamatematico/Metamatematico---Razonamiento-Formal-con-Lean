@@ -1,5 +1,5 @@
 {
-  "declaraciones_lean": 293,
+  "declaraciones_lean": 339,
   "auditadas": 63,
   "respaldadas": [
     {
@@ -47,9 +47,9 @@
     {
       "modulo": "category.py",
       "operacion": "verify_axioms",
-      "teorema": "path_category_axioms",
-      "fichero": "SkillCategory.lean",
-      "afirma": "los axiomas de categoria valen en la categoria libre del quiver"
+      "teorema": "categoriaDelOrden",
+      "fichero": "DosCategorias.lean",
+      "afirma": "cada lectura del grafo es un orden parcial: identidad y composicion asociativa"
     },
     {
       "modulo": "category.py",
@@ -194,9 +194,9 @@
     {
       "modulo": "no_delgado.py",
       "operacion": "caminos",
-      "teorema": "path_category_axioms",
-      "fichero": "SkillCategory.lean",
-      "afirma": "Hom en la categoria LIBRE: los caminos, donde la composicion no es ambigua"
+      "teorema": "categoriaDeFirmas",
+      "fichero": "DosCategorias.lean",
+      "afirma": "los caminos con su firma forman una categoria (componer = concatenar); firmas distintas son morfismos distintos (no_delgada_si_firmas_distintas)"
     },
     {
       "modulo": "no_delgado.py",
