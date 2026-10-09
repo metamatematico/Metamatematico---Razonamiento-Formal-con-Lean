@@ -163,8 +163,10 @@ def main() -> int:
         "nulo_base_directa": round(media, 4),
         "nulo_tasas": [round(t, 4) for t in tasas],
         "ventaja_sobre_el_nulo": round(c.tasa / media, 2),
+        # ORDENADO AL ESCRIBIR: se llena recorriendo un conjunto, y su orden
+        # cambiaba de una corrida a otra con los mismos datos.
         "por_area": {k: {"con_viaje": v[0], "pares": v[1]}
-                     for k, v in c.por_area.items()},
+                     for k, v in sorted(c.por_area.items())},
         "viajes": sorted(viajes, key=lambda v: (v["area_origen"], v["origen"])),
     }
     io.open(SALIDA, "w", encoding="utf-8").write(

@@ -370,7 +370,7 @@
   <!-- ============ 0. EL DESENLACE ============ -->
   <section class="col">
     <div class="sec-head">
-      <div class="sec-num">Desenlace · revisado el 2 de octubre de 2026</div>
+      <div class="sec-num">Desenlace · revisado el 9 de octubre de 2026</div>
       <h2>Qué pasó con cada fase</h2>
     </div>
 
@@ -387,8 +387,8 @@
         </thead>
         <tbody>
           <tr><td>0 · la base</td><td>Una sola capa de área: 24 nodos, los 22 de Mathlib más <code>zfc-axioms</code> y <code>lean-kernel</code>, con 404 palabras clave. Tácticas y estrategias salieron del área: llevan <code>area = None</code></td><td><span class="v v-si">hecha</span></td></tr>
-          <tr><td>1 · la fibración</td><td>Cinco <em>sorts</em> y un constructor que rechaza las aristas mal tipadas. π cumple las dos leyes de funtor. <strong>La fibración no se cumple</strong>: 24 de 6&nbsp;937 pares se levantan, 0,3&nbsp;%, frente al 3,9&nbsp;% de barajar las áreas</td><td><span class="v v-mal">medida · no se cumple</span></td></tr>
-          <tr><td>2 · los hechos</td><td>Los 183&nbsp;433 hechos siguen en una lista plana. Lo que sí entró es L4: coocurrencia de conceptos sobre 40&nbsp;025 teoremas que Lean aceptó. Y desde el 30-09 Lean da la regla que el plan pedía para <code>sobre: L → C</code>: un teorema cae sobre un concepto si su enunciado menciona una constante que lo denota. De 312&nbsp;343 teoremas, los conceptos reciben una mediana de 566,5. Como un teorema cae sobre varios conceptos, es una relación y no todavía la proyección <code>loc_L</code></td><td><span class="v v-no">relación, no fibra</span></td></tr>
+          <tr><td>1 · la fibración</td><td>Cinco <em>sorts</em> y un constructor que rechaza las aristas mal tipadas. π cumple las dos leyes de funtor. <strong>La fibración no se cumple</strong>: 24 de 7&nbsp;032 pares se levantan, 0,3&nbsp;%, frente al 4,0&nbsp;% de barajar las áreas</td><td><span class="v v-mal">medida · no se cumple</span></td></tr>
+          <tr><td>2 · los hechos</td><td>Los 183&nbsp;433 hechos siguen en una lista plana. Lo que sí entró es L4: coocurrencia de conceptos sobre 40&nbsp;025 teoremas que Lean aceptó. Y desde el 30-09 Lean da la regla que el plan pedía para <code>sobre: L → C</code>: un teorema cae sobre un concepto si su enunciado menciona una constante que lo denota. De 312&nbsp;346 teoremas, los conceptos reciben una mediana de 559. Como un teorema cae sobre varios conceptos, es una relación y no todavía la proyección <code>loc_L</code></td><td><span class="v v-no">relación, no fibra</span></td></tr>
           <tr><td>3 · las tácticas</td><td>La categoría de estados existe: 24&nbsp;752 estados y 25&nbsp;206 tácticas de LeanWorkbook. Desde el 21 el lazo por pasos la construye en vivo, con una sesión de Lean. Los 9 nodos de táctica siguen en el grafo de conceptos</td><td><span class="v v-si">fuera del grafo</span></td></tr>
           <tr><td>4 · la sintaxis</td><td><code>nucleo/sintaxis/</code> existe. La revisión de sintaxis caza el 60,8&nbsp;% de las roturas frente al 3,6&nbsp;% de una moneda, y corre. El veredicto <code>mal_formada</code> no se añadió: siguen ocho</td><td><span class="v v-si">hecha en parte</span></td></tr>
           <tr><td>5 · el decisor</td><td><code>nucleo/decisor.py</code>: 13 capacidades, cada una con su evidencia leída de <code>data/</code>; con Lean disponible corren 7. Su nulo, «correr todo», se compara en coste, no en calidad</td><td><span class="v v-si">hecho</span></td></tr>
@@ -439,18 +439,17 @@
           <tr><th>Qué se juzga</th><th class="num">Pares</th><th>Veredicto</th></tr>
         </thead>
         <tbody>
-          <tr><td>Flechas a mano con las dos puntas denotadas</td><td class="num">75 de 203</td><td><span class="v v-si">verdaderas · certificadas</span></td></tr>
+          <tr><td>Flechas a mano con las dos puntas denotadas. Una es de estudio: <code>algebraic-geometry ⇒ arithmetic-geometry</code>, que Lean confirma desde el 04-10</td><td class="num">76 de 203</td><td><span class="v v-si">verdaderas · certificadas</span></td></tr>
           <tr><td>De esas 203, al revés: <code>zfc-classes → zfc-sets</code> y <code>field-extensions → finite-fields</code>, las dos inclusiones que se habían aceptado</td><td class="num">2</td><td><span class="v v-mal">al revés</span></td></tr>
           <tr><td>De esas 203, de grano: la dependencia existe con otra estructura de la misma jerarquía —<code>IsStrictOrderedRing</code> pide <code>Semiring</code>, no <code>Ring</code>—</td><td class="num">3</td><td><span class="v v-si">grano · certificadas</span></td></tr>
           <tr><td>De esas 203, de teorema: un teorema del territorio de b concluye una propiedad de uno y menciona al otro, como Abel–Ruffini</td><td class="num">27</td><td><span class="v v-si">teorema · con testigo</span></td></tr>
           <tr><td>De esas 203, narrativa conjuntista: salen de <code>zfc-axioms</code> o de <code>sets</code>, y Mathlib construye sobre tipos</td><td class="num">16</td><td><span class="v v-no">estudio · narrativa</span></td></tr>
-          <tr><td>De esas 203, navegación: ni definición, ni grano, ni teorema</td><td class="num">72</td><td><span class="v v-no">estudio · navegación</span></td></tr>
-          <tr><td>De esas 203, dependencias que Lean no ve: juzgadas por primera vez al anclar en la tanda 3, como <code>model-theory → compactness-theorem</code></td><td class="num">7</td><td><span class="v v-mal">pendientes de curación</span></td></tr>
+          <tr><td>De esas 203, navegación: ni definición, ni grano, ni teorema. Incluye las 7 dependencias que Lean no veía como prerrequisito —como <code>model-theory → compactness-theorem</code>—, que el 04-10 pasaron al orden de estudio</td><td class="num">78</td><td><span class="v v-no">estudio · navegación</span></td></tr>
           <tr><td>De esas 203, la de enseñanza que volvió: <code>homological-algebra ⇒ homological-algebra-cat</code>, que Lean construye al revés</td><td class="num">1</td><td><span class="v v-no">estudio · manda en su orden</span></td></tr>
           <tr><td><code>algebraic-geometry → schemes</code>: los dos nodos denotan el mismo objeto, <code>Scheme</code></td><td class="num">1</td><td><span class="v v-no">misma denotación</span></td></tr>
           <tr><td>Dependencias con una punta que no denota nada: ramas que Mathlib no cubre, tácticas y estrategias, <code>cic</code> y <code>lean-kernel</code></td><td class="num">91</td><td><span class="v v-no">sin denotación</span></td></tr>
-          <tr><td>Pertenencias área → concepto</td><td class="num">153</td><td><span class="v v-si">verdaderas</span></td></tr>
-          <tr><td>Área → módulo: los módulos del concepto están bajo el área</td><td class="num">123</td><td><span class="v v-si">contenidas</span></td></tr>
+          <tr><td>Pertenencias área → concepto</td><td class="num">158</td><td><span class="v v-si">verdaderas</span></td></tr>
+          <tr><td>Área → módulo: los módulos del concepto están bajo el área</td><td class="num">124</td><td><span class="v v-si">contenidas</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -459,7 +458,7 @@
     cualquier par cumple no certifica nada: en los 588 pares que el grafo no
     une y Lean puede juzgar sale verdadera en el 1,2&nbsp;%; en las 203
     flechas a mano que puede juzgar, en el 37,4&nbsp;%, 31,4 veces más.
-    Las relaciones de grano y de teorema pasan la misma puerta —15,1 y 17,5
+    Las relaciones de grano y de teorema pasan la misma puerta —15,3 y 17,7
     veces su nulo— y por eso certifican. Lo que Lean no ve —navegación y
     narrativa— no sobra: desde el 02-10 es su propio tipo de flecha,
     <code>STUDY</code>, el orden de estudio, y es lo que hace navegable el
@@ -468,10 +467,10 @@
     <ul>
       <li><strong>Los colímites, en cada orden.</strong> Hay dos órdenes sobre
       los mismos objetos y cada colímite dice en cuál vale. El de estudio, el
-      del sistema, tiene 29: son hechos de navegación —dónde convergen las
-      rutas de estudio—, y sobre aristas verdaderas siguen siéndolo 2, o 5 con
+      del sistema, tiene 33: son hechos de navegación —dónde convergen las
+      rutas de estudio—, y sobre aristas verdaderas siguen siéndolo 8, u 11 con
       el grano y el teorema certificados. El de Lean, sin flechas de estudio,
-      tiene los suyos, calculados en él: 11, de los que 8 se sostienen solo
+      tiene los suyos, calculados en él: 16, de los que 13 se sostienen solo
       con aristas certificadas. El kernel los confirma todos con
       <code>decide</code>.</li>
       <li><strong>La emergencia, sin preorden.</strong> Lo que aquí se llamaba
@@ -480,12 +479,15 @@
       complexificación libre por pregavillas (<code>ComplexificacionLibre.lean</code>);
       la multiplicidad de Ehresmann hay que declararla
       (<code>MultiplicidadDeclarada.lean</code>). Calculada sobre todo el grafo
-      sin delgadez, lo que decide Lean da un objeto multifacético,
+      sin delgadez, lo que decide Lean da dos objetos multifacéticos:
       <code>linear-algebra</code> —dos construcciones de las aplicaciones
-      lineales que Mathlib demuestra equivalentes—, y todavía ningún enlace
-      complejo ni ningún emergente.</li>
-      <li><strong>La base, vista por Lean.</strong> En 94 conceptos el área que
-      les da el grafo es la de los módulos donde Lean declara sus anclas; en 61
+      lineales que Mathlib demuestra equivalentes— y
+      <code>universal-properties</code>, entre cuyos testigos está la
+      caracterización de los colímites por Yoneda. Por este pasa un enlace
+      complejo, de <code>duality-theory</code> a <code>topos-theory</code>, y
+      no emerge nada.</li>
+      <li><strong>La base, vista por Lean.</strong> En 106 conceptos el área que
+      les da el grafo es la de los módulos donde Lean declara sus anclas; en 63
       no, casi siempre porque la categoría curada es más gruesa
       (<code>algebra</code> frente a <code>RingTheory</code> o
       <code>GroupTheory</code>). Qué área le toca a cada concepto ya tiene
@@ -494,7 +496,7 @@
       <code>sets → monoids</code>, <code>sets → partial-orders</code> y
       <code>sets → finite-sets</code> salen sin relación: en Mathlib las
       estructuras viven sobre tipos, no sobre <code>Set</code>. Pero es la
-      narrativa con la que estudia matemáticas cualquier estudiante, y las 15
+      narrativa con la que estudia matemáticas cualquier estudiante, y las 16
       dependencias que salen de <code>zfc-axioms</code> o de <code>sets</code>
       se marcan como <em>narrativa</em>, no se borran. Lean la respalda por
       dentro: <code>Verdad/Narrativa.lean</code> demuestra los conjuntos como

@@ -360,7 +360,13 @@ print("   %d+%d+%d+9+6 = %d nodos  %s" % (VERDAD["CONCEPTO"], VERDAD["MODULO"],
       VERDAD["AREA"], sumas, "OK" if sumas == VERDAD["nodos"] else "NO CUADRA"))
 
 print("\nCIFRAS SOSPECHOSAS QUE SIGUEN EN EL TEXTO")
-VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
+VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
+          # «40,9 %» y «38,9 %» eran el reconocedor de área del grafo; desde el
+          # 04-10-2026 son también la puerta de grano, así que se veta el
+          # contexto viejo, no el número (09-10-2026)
+          "frente al 40,9 % del grafo", "40,9 % vs 33,3 %",
+          "frente al 38,9 % del grafo", "38,9 % vs 33,3 %",
+          "exactitud equilibrada 38,9 %", "30,4 % | 38,9 %",
           # «687» era el recuento de dependencias de una etiqueta (5dac3d2); a
           # secas saltaba con «1 687 morfismos» (04-10-2026)
           "352 nodos", "1 578", "1 585", "1 349", "1 356", "687 dependencias",
@@ -404,7 +410,7 @@ VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           "2,43×", "113 confirmadas", "24 de 6390", "6390 pares",
           "440 de las 506", "552 aristas", "147 lo hacen", "4 639",
           # el emparejamiento medido con un grafo de hace diez dias
-          "38,9 %", "7,03 conceptos",
+          "7,03 conceptos",
           # docstrings y Herald sobre el grafo de 351 nodos
           "19,1×", "10,6 % precisión", "9,0× · aporta",
           # la verdad antes del 02-10-2026: la regla de anclas compartidas
@@ -446,7 +452,22 @@ VIEJAS = ["58,7 %", "40,9 %", "61,2 %", "14 de 20", "18 frente a 14",
           "25 de 7013", "7013 pares", "116 de 722", "76,5 %", "2,09×",
           "1406 tests", "1 406 tests", "75 verdaderas", "31,0×", "365 de 366",
           "166 levantamientos", "1,45× sobre", "no las ve como prerrequisito",
-          "lo decide quien cura el grafo", "lo decide el curador"]
+          "lo decide quien cura el grafo", "lo decide el curador",
+          # lo que destapó releerlo todo para la tesis (09-10-2026): cifras que
+          # ya estaban rancias antes del 04-10, o que las cuatro decisiones
+          # movieron y la primera pasada no vio
+          "6 937 pares", "32 · 15", "32 en el orden de estudio",
+          "da 3,9 %", "169 nombres", "inyecta 169", "con 2,35 veces",
+          "fibración del grafo con 0,04", "229 identificadores", "LOS 229",
+          "202 · tipos", "aportan alguno 152", "plazas ocupadas 252",
+          "entre áreas 63", "nivel 2 165", "area-algebra 36",
+          "area-categorytheory 20",
+          # y las que el corte a 60 líneas del listado de diferencias del 04-10
+          # escondió: la puerta de grano y teorema, el desenlace del supergrafo
+          "15,1× · certifica", "17,5× · certifica", "15,1 y 17,5", "75 de 203",
+          "pendientes de curación", "En 94 conceptos", "mediana de 566,5",
+          "312 343", "tiene 29:", "123 + 22 de área", "200 · sort CONCEPTO",
+          "123 · sort MODULO", "Grafo-362", "4 751 palabras", "1312 tests"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 
