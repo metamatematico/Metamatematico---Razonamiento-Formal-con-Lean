@@ -361,6 +361,11 @@ MEDICIONES = (
     # el triángulo carcaj → transcripción → Mathlib; se rehace con
     # `python -m scripts.triangulo_en_lean`, después de dos_categorias
     "triangulo.json",
+    # sin huella hasta el 09-10-2026: describían el grafo del 30 y del 29-09,
+    # y las páginas citaban sus cifras —73 relaciones directas entre áreas,
+    # 123 aristas cosidas— como de hoy
+    "base_no_es_un_orden.json",
+    "conexion_curados_generados.json",
 )
 
 

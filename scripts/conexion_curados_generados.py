@@ -196,7 +196,11 @@ def main(_):
         print("     %-34s <- %-22s  (%s)"
               % (s.replace("mathlib-", ""), sk, mc.replace("Mathlib.", "")))
 
-    json.dump({"curados": len(cur), "generados": len(gen),
+    # LA HUELLA, para que la alineacion vea si el grafo cambio despues: sin
+    # ella este fichero se quedo en el grafo del 29-09 hasta el 09-10-2026
+    from nucleo.graph.huella import huella
+    json.dump({"grafo": huella(g),
+               "curados": len(cur), "generados": len(gen),
                "cruzan": dict(cruzan), "costura_al_pilar": costura,
                "sin_curado_en_su_cierre": sin_curado,
                "cuelgan_solo_del_pilar": solo_pilar,

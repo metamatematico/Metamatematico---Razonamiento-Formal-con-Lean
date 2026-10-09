@@ -140,8 +140,8 @@ orden de estudio. Y desde el 03-10 queda escrito cómo se relacionan: son dos
 categorías, el grafo y Mathlib (está demostrado en Lean que lo son), unidas
 por la denotación, que es una correspondencia y no un funtor. Lean y
 Mathlib son mapas que robustecen el grafo; no lo sustituyen, y nada de Mathlib
-se copia a él. La ficha y las cifras de área (§02, §04) están al
-día; el resto conserva las del 18. El estado vivo está en <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>.
+se copia a él. La ficha, las cifras de área (§02, §04) y las de la base
+(§06) están al día; el resto conserva las del 18. El estado vivo está en <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>.
 </div>
 <p class="entrada">
 <strong>Metamatemático</strong> traduce una pregunta de matemáticas a un
@@ -161,7 +161,7 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
   <div><div class="v">1407</div><div class="e">tests en verde, 77 suites</div></div>
   <div><div class="v">62/63</div><div class="e">operaciones con respaldo formal en Lean</div></div>
   <div><div class="v">459</div><div class="e">teoremas Lean en 34 archivos, 0 <code>sorry</code></div></div>
-  <div><div class="v">41 935</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
+  <div><div class="v">42 004</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
   <div><div class="v">217 419</div><div class="e">nombres de Mathlib indexados</div></div>
   <div><div class="v">79,8 %</div><div class="e">de los teoremas de Mathlib bajo algún concepto</div></div>
 </div>
@@ -554,7 +554,7 @@ Este documento concluía de ahí que «faltan morfismos que crucen de área».
 <strong>Es falso, y se puede demostrar.</strong>
 </p>
 
-<pre>relaciones DIRECTAS entre áreas         73
+<pre>relaciones DIRECTAS entre áreas         66
 relaciones tras la CLAUSURA        <b>462</b>  de 506 posibles = <b>91 %</b>
 mayor componente fuertemente conexa <b>21</b>  de 23 áreas</pre>
 
@@ -562,7 +562,7 @@ mayor componente fuertemente conexa <b>21</b>  de 23 áreas</pre>
 La base se construye como la imagen de las flechas del grafo y se cierra
 transitivamente, y esas flechas forman <strong>una componente fuertemente
 conexa de 21 de las 23 áreas</strong> — sólo <code>Computability</code> y
-<code>OrderTheory</code> quedan fuera. La base no es un orden: es un preorden
+<code>NumberTheory</code> quedan fuera. La base no es un orden: es un preorden
 con una clase de equivalencia gigante. Y los ciclos son matemática correcta, no
 errores de curación:
 </p>
@@ -570,15 +570,15 @@ errores de curación:
 <pre>Algebra ↔ Analysis        área-algebra → spectral-theory
                           área-analysis → inner-product-spaces
 Algebra ↔ CategoryTheory  exact-sequences → abelian-categories
-                          functors → homological-algebra
-Geometry ↔ Topology       differential-geometry → differential-topology
+                          homological-algebra-cat → homological-algebra
+Geometry ↔ Topology       área-geometry → differential-topology
                           point-set-topology → differential-geometry</pre>
 
 <div class="nota rojo">
 <strong>Y añadir morfismos no puede ayudar.</strong> La clausura transitiva es
 monótona: una arista nueva sólo puede <em>añadir</em> relaciones, nunca
 quitarlas. Comprobado, no supuesto —
-<pre>+10 aristas cruzadas  →  clausura  96 %  ·  mayor componente 22 áreas
+<pre>+10 aristas cruzadas  →  clausura 100 %  ·  mayor componente 23 áreas
 +60 aristas cruzadas  →  clausura 100 %  ·  mayor componente 23 áreas</pre>
 Sobre un preorden con 21 áreas mutuamente equivalentes, la fibración exigiría
 que <em>todo</em> concepto de álgebra dependa de uno de probabilidad. Eso es

@@ -208,7 +208,12 @@ def main():
     print("  porque el AREA no ordena la matematica, y una base que no es un")
     print("  orden no puede sostener levantamientos cartesianos.")
 
+    # LA HUELLA: sin ella este fichero describio el grafo del 30-09 hasta el
+    # 09-10-2026, y la documentacion citaba sus 73 relaciones directas cuando
+    # el grafo ya daba 66
+    from nucleo.graph.huella import huella
     io.open(SALIDA, "w", encoding="utf-8").write(json.dumps({
+        "grafo": huella(g),
         "areas": len(nodos),
         "relaciones_directas": len(directas),
         "relaciones_tras_clausura": len(cer),

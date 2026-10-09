@@ -676,9 +676,9 @@ python -m scripts.emergencia_de_ehresmann  # las tres declaraciones y su nulo
   cada flecha barajada, la mediana es 2 y el percentil 95 20.
 - **Lo que decide Lean** —los predecesores certificados y las construcciones
   que Mathlib demuestra equivalentes, leídas con `#volcar_construcciones` en
-  `Verdad/Construcciones.lean`— da un objeto multifacético, `linear-algebra`, `universal-properties`: `linear-algebra`: `CharacterModule.homEquiv`, `dualTensorHomEquiv`, `dualTensorHomEquivOfBasis`; `universal-properties`: `CategoryTheory.Limits.Cocone.isColimitYonedaEquiv`, `CategoryTheory.Limits.Cone.isLimitCoyonedaEquiv`, `CategoryTheory.Limits.IsLimit.postcomposeHomEquiv`, `CategoryTheory.Limits.IsLimit.postcomposeInvEquiv`, `CategoryTheory.Limits.PullbackCone.isLimitCoyonedaEquiv`, `CategoryTheory.Limits.PushoutCocone.isColimitYonedaEquiv`, `CategoryTheory.WithTerminal.isLimitEquiv`. Son
-  dos construcciones de las aplicaciones lineales que el kernel aceptó, y no
-  hay cluster entre ellas. Ningún enlace complejo pasa por él todavía.
+  `Verdad/Construcciones.lean`— da 2 objetos multifacéticos, `linear-algebra` y `universal-properties`: cada uno tiene
+  varias descomposiciones que Mathlib demuestra equivalentes, sin cluster
+  entre ellas. Sus testigos: `linear-algebra`: `CharacterModule.homEquiv`, `dualTensorHomEquiv`, `dualTensorHomEquivOfBasis`; `universal-properties`: `CategoryTheory.Limits.Cocone.isColimitYonedaEquiv`, `CategoryTheory.Limits.Cone.isLimitCoyonedaEquiv`, `CategoryTheory.Limits.IsLimit.postcomposeHomEquiv`, `CategoryTheory.Limits.IsLimit.postcomposeInvEquiv`, `CategoryTheory.Limits.PullbackCone.isLimitCoyonedaEquiv`, `CategoryTheory.Limits.PushoutCocone.isColimitYonedaEquiv`, `CategoryTheory.WithTerminal.isLimitEquiv`. Por `universal-properties` pasa un enlace complejo, de `duality-theory` a `topos-theory`. No emerge nada.
 
 «Bloqueado sin explicar» es un orden alto que bloquea un enlace que no es
 simple ni complejo: estructura que falta declarar, no emergencia. Se publica
@@ -1286,7 +1286,7 @@ de barajar las áreas al azar. Y la causa no es la que parecía.
 **La base no es un orden.** Se construye como la imagen de las flechas del
 grafo y luego se cierra transitivamente, y las flechas directas entre áreas
 forman una **componente fuertemente conexa de 21 de las 23 áreas** — quedan
-fuera `Computability` y `NumberTheory`. Al cerrar, 73 relaciones
+fuera `Computability` y `NumberTheory`. Al cerrar, 66 relaciones
 directas se convierten en **462 de las 506 posibles: el 91 %**.
 
 Y los ciclos son matemática correcta, no errores de curación:
@@ -1295,8 +1295,8 @@ Y los ciclos son matemática correcta, no errores de curación:
 Algebra ↔ Analysis        área-algebra → spectral-theory
                           área-analysis → inner-product-spaces
 Algebra ↔ CategoryTheory  exact-sequences → abelian-categories
-                          functors → homological-algebra
-Geometry ↔ Topology       differential-geometry → differential-topology
+                          homological-algebra-cat → homological-algebra
+Geometry ↔ Topology       área-geometry → differential-topology
                           point-set-topology → differential-geometry
 ```
 
