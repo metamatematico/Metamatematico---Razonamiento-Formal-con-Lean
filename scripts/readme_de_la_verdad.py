@@ -202,8 +202,7 @@ Lo que dice, más allá del recuento:
   `schemes` resultan ser dos nodos para un solo objeto de Lean, `Scheme`.
 - **Ampliar la definición de verdad por otro lado gana poco.** Admitir «b es
   instancia de a» añadiría %(ai)d flechas (nulo %(ain)s); «de a se construye b»,
-  %(ac)d (nulo %(acn)s); las dos juntas, %(ad)d, con un nulo del %(adn)s que ya no
-  pasa la puerta. Están medidas en `data/verdad.json` y no certifican nada.
+  %(ac)d (nulo %(acn)s); las dos juntas, %(ad)d, con un nulo del %(adn)s.%(amp)s
 - **La proyección a la base, vista por Lean**: en %(pok)d conceptos el área
   declarada coincide con la de los módulos donde se declaran sus anclas; en %(pmal)d
   no, casi siempre porque la categoría curada es más gruesa (`algebra` frente a
@@ -244,6 +243,7 @@ decide ejecutándola en la categoría de estados de prueba.
         ai=am["instancia"]["ganadas"], ain=pct(am["instancia"]["tasa_nulo"]),
         ac=am["construccion"]["ganadas"], acn=pct(am["construccion"]["tasa_nulo"]),
         ad=am["las dos"]["ganadas"], adn=pct(am["las dos"]["tasa_nulo"]),
+        amp=_puerta_de_las_ampliaciones(am),
         reg=cs["registrados"], sig=cs["siguen"], sgr=cs["siguen_con_grano"],
         ste=cs["siguen_con_teorema"], kte=nv["con teorema"]["kernel_confirma"],
         teo=("{:,}".format(v["teoremas"]).replace(",", " ")),
@@ -525,9 +525,7 @@ python -m scripts.emergencia_de_ehresmann  # las tres declaraciones y su nulo
   cada flecha barajada, la mediana es %(nm)d y el percentil 95 %(n95)d.
 - **Lo que decide Lean** —los predecesores certificados y las construcciones
   que Mathlib demuestra equivalentes, leídas con `#volcar_construcciones` en
-  `Verdad/Construcciones.lean`— da un objeto multifacético, %(ml)s: %(tst)s. Son
-  dos construcciones de las aplicaciones lineales que el kernel aceptó, y no
-  hay cluster entre ellas. Ningún enlace complejo pasa por él todavía.
+  `Verdad/Construcciones.lean`— %(dl)s
 
 «Bloqueado sin explicar» es un orden alto que bloquea un enlace que no es
 simple ni complejo: estructura que falta declarar, no emergencia. Se publica
@@ -535,8 +533,58 @@ aparte para que nunca se confunda con ella.
 """ % dict(f1=fila("los colímites de cada orden", col), f2=fila("predecesores en cada lectura", pre),
            f3=fila("decididas por Lean", lean), npc=len(pre["complejos"]),
            nm=nu["complejos"]["mediana"], n95=nu["complejos"]["p95"],
-           ml=", ".join("`%s`" % m for m in lean["multifaceticos"]) or "ninguno",
-           tst=testigos or "—")
+           dl=_lo_que_decide_lean(lean, testigos))
+
+
+def _puerta_de_las_ampliaciones(am) -> str:
+    """Lo que la puerta dice de las tres ampliaciones, leído de `pasaria`.
+
+    Iba escrito a mano —«con un nulo del … que ya no pasa la puerta»— y dejó
+    de ser verdad cuando el nulo de las dos juntas bajó del 5 %: el README
+    afirmaba una puerta cerrada que los datos daban abierta."""
+    nombres = {"instancia": "la de instancia", "construccion": "la de construcción",
+               "las dos": "las dos juntas"}
+    pasan = [k for k in ("instancia", "construccion", "las dos") if am[k]["pasaria"]]
+    cola = (" están medidas en `data/verdad.json` y\n"
+            "  no certifican nada.")
+    if len(pasan) == 3:
+        return " Las tres\n  pasarían la puerta, y ninguna se adopta:" + cola
+    if not pasan:
+        return " Ninguna\n  pasaría la puerta:" + cola
+    return (" Pasarían la\n  puerta %s, y ninguna se adopta:"
+            % " y ".join(nombres[k] for k in pasan)) + cola
+
+
+def _lo_que_decide_lean(lean, testigos) -> str:
+    """La frase de lo que decide Lean, desde los datos.
+
+    Iba escrita para un solo objeto multifacético, `linear-algebra`, y ningún
+    enlace complejo; desde el 04-10-2026 son dos objetos y un enlace, y el
+    README enumeraba los dos bajo «un objeto» y negaba el enlace de su tabla."""
+    ms = ["`%s`" % m for m in lean["multifaceticos"]]
+    if not ms:
+        frase = "no da ningún objeto multifacético."
+    elif len(ms) == 1:
+        frase = ("da un objeto multifacético, %s: tiene varias descomposiciones\n"
+                 "  que Mathlib demuestra equivalentes, sin cluster entre ellas. Sus testigos:\n"
+                 "  %s." % (ms[0], testigos or "—"))
+    else:
+        frase = ("da %d objetos multifacéticos, %s: cada uno tiene\n"
+                 "  varias descomposiciones que Mathlib demuestra equivalentes, sin cluster\n"
+                 "  entre ellas. Sus testigos: %s."
+                 % (len(ms), ", ".join(ms[:-1]) + " y " + ms[-1], testigos or "—"))
+    cs = lean["complejos"]
+    if not cs:
+        frase += " Ningún enlace complejo pasa por ellos todavía."
+    elif len(cs) == 1:
+        a, b, c = cs[0]
+        frase += " Por `%s` pasa un enlace complejo, de `%s` a `%s`." % (b, a, c)
+    else:
+        frase += " Pasan %d enlaces complejos: %s." % (
+            len(cs), "; ".join("de `%s` a `%s`, por `%s`" % (a, c, b) for a, b, c in cs))
+    ne = len(lean["emergentes"])
+    frase += " No emerge nada." if not ne else " Emergen %d." % ne
+    return frase
 
 
 def miles(n):

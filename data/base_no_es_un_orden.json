@@ -1,6 +1,11 @@
 {
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ },
  "areas": 23,
- "relaciones_directas": 73,
+ "relaciones_directas": 66,
  "relaciones_tras_clausura": 462,
  "relaciones_posibles": 506,
  "mayor_componente_fuerte": 21,
@@ -12,8 +17,6 @@
   "Algebra <-> Analysis",
   "Algebra <-> CategoryTheory",
   "Algebra <-> Combinatorics",
-  "Algebra <-> Topology",
-  "CategoryTheory <-> Geometry",
   "Geometry <-> Topology",
   "Logic <-> ModelTheory",
   "Logic <-> fundacional"

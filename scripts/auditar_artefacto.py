@@ -467,7 +467,15 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "15,1× · certifica", "17,5× · certifica", "15,1 y 17,5", "75 de 203",
           "pendientes de curación", "En 94 conceptos", "mediana de 566,5",
           "312 343", "tiene 29:", "123 + 22 de área", "200 · sort CONCEPTO",
-          "123 · sort MODULO", "Grafo-362", "4 751 palabras", "1312 tests"]
+          "123 · sort MODULO", "Grafo-362", "4 751 palabras", "1312 tests",
+          "123 nodos generados",
+          # la base de áreas, remedida el 09-10-2026: su fichero era del 30-09
+          # y no llevaba huella, así que nadie vio que el grafo había cambiado
+          "entre áreas 73", "73 relaciones directas", "Al cerrar, 73 relaciones",
+          "OrderTheory quedan fuera", "clausura 96 %", "+30 aristas cruzadas",
+          "229 nombres de Mathlib", "en detalle · 21-09-2026", "41 935",
+          "catorce mediciones sobre", "§18 de Metamatemático",
+          "Las 567 flechas"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

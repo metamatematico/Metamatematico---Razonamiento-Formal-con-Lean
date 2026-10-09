@@ -1,4 +1,9 @@
 {
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ },
  "curados": 243,
  "generados": 124,
  "cruzan": {
