@@ -17,57 +17,21 @@
   ],
   "ventaja_sobre_el_nulo": 1.33,
   "por_area": {
-    "Logic": {
-      "con_viaje": 8,
-      "pares": 33
-    },
-    "OrderTheory": {
-      "con_viaje": 31,
-      "pares": 76
-    },
-    "MeasureTheory": {
-      "con_viaje": 9,
-      "pares": 78
-    },
-    "Topology": {
-      "con_viaje": 3,
-      "pares": 204
-    },
-    "Geometry": {
-      "con_viaje": 1,
-      "pares": 75
-    },
     "Algebra": {
       "con_viaje": 12,
       "pares": 169
+    },
+    "AlgebraicGeometry": {
+      "con_viaje": 6,
+      "pares": 51
     },
     "AlgebraicTopology": {
       "con_viaje": 7,
       "pares": 48
     },
-    "ModelTheory": {
-      "con_viaje": 1,
-      "pares": 13
-    },
     "Analysis": {
       "con_viaje": 14,
       "pares": 128
-    },
-    "RepresentationTheory": {
-      "con_viaje": 2,
-      "pares": 62
-    },
-    "FieldTheory": {
-      "con_viaje": 4,
-      "pares": 62
-    },
-    "LinearAlgebra": {
-      "con_viaje": 7,
-      "pares": 133
-    },
-    "GroupTheory": {
-      "con_viaje": 5,
-      "pares": 62
     },
     "CategoryTheory": {
       "con_viaje": 1,
@@ -77,25 +41,61 @@
       "con_viaje": 0,
       "pares": 109
     },
-    "SetTheory": {
-      "con_viaje": 45,
-      "pares": 85
+    "Dynamics": {
+      "con_viaje": 3,
+      "pares": 15
     },
-    "RingTheory": {
-      "con_viaje": 10,
-      "pares": 112
+    "FieldTheory": {
+      "con_viaje": 4,
+      "pares": 62
     },
-    "AlgebraicGeometry": {
-      "con_viaje": 6,
-      "pares": 51
+    "Geometry": {
+      "con_viaje": 1,
+      "pares": 75
+    },
+    "GroupTheory": {
+      "con_viaje": 5,
+      "pares": 62
+    },
+    "LinearAlgebra": {
+      "con_viaje": 7,
+      "pares": 133
+    },
+    "Logic": {
+      "con_viaje": 8,
+      "pares": 33
+    },
+    "MeasureTheory": {
+      "con_viaje": 9,
+      "pares": 78
+    },
+    "ModelTheory": {
+      "con_viaje": 1,
+      "pares": 13
+    },
+    "OrderTheory": {
+      "con_viaje": 31,
+      "pares": 76
     },
     "Probability": {
       "con_viaje": 1,
       "pares": 23
     },
-    "Dynamics": {
+    "RepresentationTheory": {
+      "con_viaje": 2,
+      "pares": 62
+    },
+    "RingTheory": {
+      "con_viaje": 10,
+      "pares": 112
+    },
+    "SetTheory": {
+      "con_viaje": 45,
+      "pares": 85
+    },
+    "Topology": {
       "con_viaje": 3,
-      "pares": 15
+      "pares": 204
     }
   },
   "viajes": [

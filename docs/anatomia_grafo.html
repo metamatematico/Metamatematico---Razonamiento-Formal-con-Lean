@@ -433,7 +433,7 @@ svg .ln{stroke:var(--muted);fill:none}
 
     <pre>nivel 0   <b> 10</b>   los fundacionales — el suelo del sistema
 nivel 1   <b> 62</b>   las grandes ramas
-nivel 2   <b>165</b>   los dominios
+nivel 2   <b>166</b>   los dominios
 nivel 3   <b>129</b>   las sub-ramas</pre>
   </section>
 
@@ -449,7 +449,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
         <tbody>
           <tr><td rowspan="2"><strong>conjuntos</strong></td><td class="mono">zfc-axioms</td><td>Axiomas de Zermelo-Fraenkel con Elección</td><td class="mono">—</td><td class="mono">143</td></tr>
           <tr><td class="mono">ordinals</td><td>Números ordinales y aritmética ordinal</td><td class="mono">Ordinal</td><td class="mono">1</td></tr>
-          <tr><td rowspan="4"><strong>categorías</strong></td><td class="mono">cat-basics</td><td>Objetos, morfismos, composición</td><td class="mono">CategoryTheory.Category<br>CategoryTheory.CategoryStruct</td><td class="mono">12</td></tr>
+          <tr><td rowspan="4"><strong>categorías</strong></td><td class="mono">cat-basics</td><td>Objetos, morfismos, composición</td><td class="mono">CategoryTheory.Category<br>CategoryTheory.CategoryStruct</td><td class="mono">13</td></tr>
           <tr><td class="mono">functors</td><td>Funtores covariantes y contravariantes</td><td class="mono">CategoryTheory.Functor<br>CategoryTheory.NatTrans</td><td class="mono">11</td></tr>
           <tr><td class="mono">nat-trans</td><td>Transformaciones naturales entre funtores</td><td class="mono">CategoryTheory.NatTrans</td><td class="mono">1</td></tr>
           <tr><td class="mono">limits</td><td>Límites y colímites categóricos</td><td class="mono">CategoryTheory.Limits.Cone<br>CategoryTheory.Limits.HasLimits</td><td class="mono">3</td></tr>
@@ -820,10 +820,10 @@ nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y na
       un solo identificador al prompt.</p>
       <p>Y producen colisiones. Estas son las palabras que aparecen en más
       nodos a la vez:</p>
-      <pre>zero    en <b>81</b> nodos      comp    en 52
-apply   en <b>65</b>            right   en 51
-equiv   en <b>56</b>            smul    en 46
-left    en 56                prod    en 38
+      <pre>zero    en <b>81</b> nodos      comp    en 53
+apply   en <b>65</b>            right   en 52
+left    en <b>57</b>            smul    en 46
+equiv   en 57                prod    en 39
 exists  en 56                self    en 33</pre>
       <p>Una consulta que contenga <code>zero</code> toca 81 nodos de golpe. Es
       la razón de que el emparejador tenga una lista de palabras genéricas a las
@@ -838,19 +838,26 @@ exists  en 56                self    en 33</pre>
     verificados que entran en el prompt de formalización para que el modelo no
     los invente.</p>
 
-    <pre>nodos que aportan alguno     <b>152</b>   todos CONCEPTO — ningún MODULO ni AREA
-plazas ocupadas              <b>252</b>
-identificadores distintos    <b>229</b>   algunos los comparten varios nodos
+    <pre>nodos que aportan alguno     <b>151</b>   todos CONCEPTO — ningún MODULO ni AREA
+plazas ocupadas              <b>248</b>
+identificadores distintos    <b>225</b>   algunos los comparten varios nodos
 los tienen y callan           <b>10</b>   6 de la tanda 2, hasta que se midan, y 4 de la tanda 3</pre>
+
+    <p>Son los que devuelve la misma función que arma el prompt. Tienen nombres y
+    hablan 152 conceptos, pero antes de llegar al modelo se filtran cuatro
+    nombres: tres son espacios de nombres y no términos —<code>QuotientGroup</code>,
+    <code>Ideal.Quotient</code>, <code>EuclideanGeometry</code>— y
+    <code>ProbabilityTheory.IsBrownianReal</code> no existe en esta Mathlib, así
+    que <code>brownian-motion</code> se queda sin ninguno.</p>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Composición de los 229 identificadores de Mathlib que el grafo aporta al prompt. 202 terminan en mayúscula, es decir son tipos, estructuras y clases: sustantivos del lenguaje matemático. Los otros 27 terminan en minúscula y son definiciones o funciones, como deriv, intervalIntegral o Real.exp. Ninguno de los 229 es un teorema ni un lema. Debajo, la consecuencia medida: de 28 nombres que el modelo de lenguaje propuso de memoria, los 21 que no existían eran todos lemas. El modelo acierta razonablemente los sustantivos e inventa los hechos, así que el grafo cubre la mitad en que el modelo acierta, y la lista plana de 183433 hechos cubre la mitad en que falla." viewBox="0 0 1000 260" style="min-width:640px">
-  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">LOS 229 IDENTIFICADORES DISTINTOS</text>
-  <rect x="16" y="30" width="850" height="40" rx="7" fill="var(--mathlib)" opacity=".88"/>
-  <text x="34" y="55" font-size="13" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">202 · tipos, estructuras y clases</text>
+<svg role="img" aria-label="Composición de los 225 identificadores de Mathlib que el grafo aporta al prompt. 198 terminan en mayúscula, es decir son tipos, estructuras y clases: sustantivos del lenguaje matemático. Los otros 27 terminan en minúscula y son definiciones o funciones, como deriv, intervalIntegral o Real.exp. Ninguno de los 225 es un teorema ni un lema. Debajo, la consecuencia medida: de 28 nombres que el modelo de lenguaje propuso de memoria, los 21 que no existían eran todos lemas. El modelo acierta razonablemente los sustantivos e inventa los hechos, así que el grafo cubre la mitad en que el modelo acierta, y la lista plana de 183433 hechos cubre la mitad en que falla." viewBox="0 0 1000 260" style="min-width:640px">
+  <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">LOS 225 IDENTIFICADORES DISTINTOS</text>
+  <rect x="16" y="30" width="848" height="40" rx="7" fill="var(--mathlib)" opacity=".88"/>
+  <text x="34" y="55" font-size="13" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">198 · tipos, estructuras y clases</text>
   <text x="330" y="55" font-size="11.5" fill="#fff" opacity=".8" font-family="'IBM Plex Mono',monospace">Module.End · CategoryTheory.Functor · Ordinal · CategoryTheory.Limits.Cone</text>
-  <rect x="870" y="30" width="114" height="40" rx="5" fill="var(--tactica)" opacity=".9"/>
+  <rect x="868" y="30" width="116" height="40" rx="5" fill="var(--tactica)" opacity=".9"/>
   <text class="d" x="984" y="86" font-size="10.5" text-anchor="end" font-family="'IBM Plex Mono',monospace">27 definiciones ↑</text>
   <text class="d" x="16" y="86" font-size="10.5" font-family="'IBM Plex Mono',monospace">SUSTANTIVOS — lo que el modelo suele acertar</text>
   <text class="d" x="984" y="102" font-size="10.5" font-family="'IBM Plex Mono',monospace" text-anchor="end">deriv · intervalIntegral · riemannZeta · Real.exp · Filter.atTop</text>
@@ -871,7 +878,7 @@ los tienen y callan           <b>10</b>   6 de la tanda 2, hasta que se midan, y
     <p>Los espacios de nombres más representados dicen dónde está anclada la
     ontología:</p>
 
-    <pre>CategoryTheory  <b>17</b>      FirstOrder        5      Ideal        3
+    <pre>CategoryTheory  <b>17</b>      FirstOrder        5      Finset       3
 MeasureTheory    <b>9</b>      AlgebraicGeometry 4      Filter       3
 Module           <b>7</b>      SimpleGraph       4
 Real             <b>6</b></pre>
@@ -909,11 +916,11 @@ Real             <b>6</b></pre>
 
     <pre>LO QUE MÁS RECIBE                     LO QUE MÁS EMITE
 tactic-simp        194 entrantes      zfc-axioms      <b>143</b> salientes
-tactic-rewrite     180                area-algebra      36
-tactic-aesop       159                area-analysis     31
+tactic-rewrite     180                area-algebra      40
+tactic-aesop       159                area-analysis     32
 tactic-ring         32                area-ringtheory   23
 tactic-induction    19                area-topology     22
-tactic-omega         7                area-categorytheory 20</pre>
+tactic-omega         7                area-categorytheory 21</pre>
 
     <p>El grafo tiene <strong>dos polos</strong>: <code>zfc-axioms</code> como
     emisor —de él cuelga la construcción de casi todo— y las tácticas como

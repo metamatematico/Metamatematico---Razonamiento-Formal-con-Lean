@@ -2,10 +2,10 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1407_passing-brightgreen.svg)](#7-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1407_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
-[![Grafo](https://img.shields.io/badge/Grafo-362_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
+[![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Leonardo Jiménez Martínez · BIOMAT · Centro de Biomatemáticas**
@@ -74,7 +74,7 @@ batió a su nulo y **ya no está en el código**. El detalle está en la
 ### La frontera del idioma
 
 Los seis pasos no llevan idioma propio: **lo llevan sus datos, y son todos
-ingleses** — las 4 751 palabras clave del grafo, los 183 433 hechos de Mathlib,
+ingleses** — las 4 796 palabras clave del grafo, los 183 433 hechos de Mathlib,
 los ejemplos few-shot de miniF2F y el propio Lean. Un alumno que escribe
 «¿Es 17 un número primo?» no toca ninguna de esas palabras.
 
@@ -153,8 +153,9 @@ es un motivo medido para tenderlo.
 
 ### Por qué hacen falta las dos
 
-Medido: de los 169 nombres que el grafo inyecta hoy, **3 son teoremas o lemas y
-166 son tipos, estructuras y clases**. El grafo da los sustantivos.
+Medido: de los 225 nombres que el grafo puede llevar hoy al prompt, **ninguno es
+un teorema ni un lema**: 198 son tipos, estructuras y clases, y 27 definiciones
+como `Real.exp`. El grafo da los sustantivos.
 
 Y ahí no es donde el modelo falla. De los 28 nombres que propuso de memoria, los
 21 inexistentes eran *todos* lemas — `tsum_geometric_two`, `Subgroup.isCyclic`,
@@ -164,8 +165,8 @@ hechos. **La lista existe para cubrir esa mitad.**
 Y la otra mitad estaba casi vacía. El extractor de hechos justificaba dejar
 fuera `def`, `structure` y `class` con «son sustantivos y *ya los cubre el
 grafo*». Contado sobre el fuente: Mathlib tiene **34 084 sustantivos** y el
-grafo inyecta 169 — el **0,50 %**. La frase estaba equivocada por un factor de
-200, justo en la mitad donde el reparto dice que el grafo aporta.
+grafo inyecta 225 — el **0,66 %**. La frase estaba equivocada por un factor de
+150, justo en la mitad donde el reparto dice que el grafo aporta.
 
 `data/sustantivos_mathlib.jsonl` la construye, y los nombres se **leen de la
 declaración** en vez de deducirse de la ruta: `#check` sobre una muestra da
@@ -220,9 +221,9 @@ de lo general a lo especial — la misma dirección que el grafo curado seguía 
 
 ```
                               antes    después
-aristas que cruzan                0        123
-generados con área curada      0/125    120/123
-la lógica alcanza               158     365 de 366
+aristas que cruzan                0        124
+generados con área curada      0/125    121/124
+la lógica alcanza               158     366 de 367
 ```
 
 **Dos de esas cifras bajaron al arreglar la puerta, y es correcto que bajen.**
@@ -405,8 +406,9 @@ Lo que dice, más allá del recuento:
   `schemes` resultan ser dos nodos para un solo objeto de Lean, `Scheme`.
 - **Ampliar la definición de verdad por otro lado gana poco.** Admitir «b es
   instancia de a» añadiría 6 flechas (nulo 2,5 %); «de a se construye b»,
-  10 (nulo 2,7 %); las dos juntas, 14, con un nulo del 4,1 % que ya no
-  pasa la puerta. Están medidas en `data/verdad.json` y no certifican nada.
+  10 (nulo 2,7 %); las dos juntas, 14, con un nulo del 4,1 %. Las tres
+  pasarían la puerta, y ninguna se adopta: están medidas en `data/verdad.json` y
+  no certifican nada.
 - **La proyección a la base, vista por Lean**: en 106 conceptos el área
   declarada coincide con la de los módulos donde se declaran sus anclas; en 63
   no, casi siempre porque la categoría curada es más gruesa (`algebra` frente a
@@ -1069,7 +1071,7 @@ lo mismo acierta el 79 %.
 | qué | resultado | modelo nulo | veredicto |
 |---|---|---|---|
 | Vocabulario contra ProofNet<br><sub>371 ejercicios con formalización de oro · `concepto`, k=2</sub> | 23,9 % precisión<br>16,5 % cobertura | 1,45 %<br>3,3 % | **16,5× · aporta** |
-| Flechas **curadas** contra el DAG real<br><sub>170 aristas `skill→skill` medibles · DAG de 24 209 aristas · por lectura, cada una con su nulo: las de Lean 92,2 % contra 50,1 % (1,84×), las de estudio 58,4 % contra 35,8 % (1,63×)</sub> | 77,7 % confirmadas<br><sub>139/179</sub> | 40,1 %<br><sub>nulo emparejado</sub> | **1,94× · aporta** |
+| Flechas **curadas** contra el DAG real<br><sub>179 aristas `skill→skill` medibles · DAG de 24 209 aristas · por lectura, cada una con su nulo: las de Lean 92,2 % contra 50,1 % (1,84×), las de estudio 58,4 % contra 35,8 % (1,63×)</sub> | 77,7 % confirmadas<br><sub>139/179</sub> | 40,1 %<br><sub>nulo emparejado</sub> | **1,94× · aporta** |
 | Costura de **cobertura** contra el DAG<br><sub>9 aristas `skill→módulo` medibles</sub> | 100 % confirmadas<br><sub>9/9</sub> | **100 %** | **1,00× · no dice nada** |
 | Orden de la cascada — el TacticRanker<br><sub>1 530 casos que no vio · n-gramas + 74 rasgos del estado</sub> | 1,57 posiciones | **2,44** | **aporta · 3,7× menos compilados** |
 | La cascada sobre la sesión de Lean<br><sub>30 casos · los 21 que no cierran</sub> | 40,4 s | 276 s | **aporta · mismos cierres** |
@@ -1537,7 +1539,7 @@ por pasos (§7).
 ### Antes de cada commit
 
 ```bash
-python -m pytest tests/ -o "addopts="      # 1312 tests · 67 suites
+python -m pytest tests/ -o "addopts="      # la suite entera; el recuento, en la insignia
 python -m scripts.alineacion               # ¿las piezas dicen lo mismo entre sí?
 python -m scripts.auditar_artefacto        # ¿cada cifra publicada sigue siendo la suya?
 python -m scripts.anclas --reusar          # si cambiaron flechas (--sondear: nombres o Mathlib)

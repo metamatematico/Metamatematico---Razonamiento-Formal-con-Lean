@@ -257,7 +257,10 @@ def main(a) -> int:
         "flechas_base": len(pi.codominio.morfismos),
         "pares": inf.pares, "levantados": inf.levantados,
         "tasa": round(inf.tasa, 4), "es_fibracion": inf.es_fibracion,
-        "por_que_falla": dict(porque),
+        # ORDENADOS AL ESCRIBIR, este y `fibras`: los dos se llenan recorriendo
+        # un conjunto, y su orden cambiaba de una corrida a otra con los mismos
+        # datos. Así una corrida repetida deja el fichero idéntico byte a byte.
+        "por_que_falla": dict(sorted(porque.items())),
         "morfismos_de_orden": tot,
         "morfismos_dentro_de_area": dentro,
         "morfismos_que_cruzan": cruzan,
@@ -266,7 +269,7 @@ def main(a) -> int:
         "nulo_media": round(media, 4), "nulo_tasas": [round(t, 4) for t in tasas],
         "subbase_fibracion": [list(x) for x in buenas],
         "subbase_fallida": [list(x) for x in malas],
-        "fibras": inf.fibras,
+        "fibras": dict(sorted(inf.fibras.items())),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print()
     print("escrito -> %s" % SALIDA)
