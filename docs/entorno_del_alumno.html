@@ -1,0 +1,320 @@
+<title>El entorno de tu teorema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{
+  --papel:#f6f4ee; --hoja:#fffdf8; --hoja-2:#f0ece2;
+  --tinta:#1c1d1a; --tinta-2:#45473f; --tenue:#73756a;
+  --regla:#dbd6c9; --regla-suave:#e7e3d8;
+  --acento:#4f4592; --acento-suave:#ebe8f6;
+  --lean:#11695a; --lean-suave:#e2f0ec;
+  --mide:#94600f; --mide-suave:#f6ecda;
+  --alerta:#a3372f; --alerta-suave:#f7e4e1;
+  --codigo:#eeeadf;
+  --serif:'IBM Plex Serif', Georgia, serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#121419; --hoja:#181b21; --hoja-2:#1f232b;
+    --tinta:#e8e6de; --tinta-2:#bcc0c8; --tenue:#8d929d;
+    --regla:#2e333d; --regla-suave:#252930;
+    --acento:#a69de9; --acento-suave:#23203a;
+    --lean:#5cc8b1; --lean-suave:#142a29;
+    --mide:#e3ae59; --mide-suave:#2d2517;
+    --alerta:#ec9289; --alerta-suave:#34201e;
+    --codigo:#1f232b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#121419; --hoja:#181b21; --hoja-2:#1f232b;
+  --tinta:#e8e6de; --tinta-2:#bcc0c8; --tenue:#8d929d;
+  --regla:#2e333d; --regla-suave:#252930;
+  --acento:#a69de9; --acento-suave:#23203a;
+  --lean:#5cc8b1; --lean-suave:#142a29;
+  --mide:#e3ae59; --mide-suave:#2d2517;
+  --alerta:#ec9289; --alerta-suave:#34201e;
+  --codigo:#1f232b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--papel); color:var(--tinta); font-family:var(--sans); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+.hoja{max-width:1060px; margin:0 auto; padding-inline:16px; padding-block:28px 72px}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.88em; background:var(--codigo); border-radius:4px; padding:.05em .32em; overflow-wrap:anywhere}
+h1{font-family:var(--serif); font-weight:500; font-size:clamp(1.9rem,4.6vw,2.6rem); line-height:1.15; margin:0 0 10px; letter-spacing:-.01em; text-wrap:balance}
+.kicker{font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--tenue); margin:0 0 10px}
+.entrada{font-family:var(--serif); font-size:1.12rem; color:var(--tinta-2); max-width:44rem; margin:0 0 22px}
+p{margin:0 0 12px}
+
+/* el mapa de las dos búsquedas */
+.mapa{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap:10px; align-items:stretch; margin:8px 0 26px}
+.zona{background:var(--hoja); border:1px solid var(--regla); border-radius:12px; padding:13px 15px}
+.zona b{display:block; font-size:14.5px; margin-bottom:3px}
+.zona span{display:block; font-size:13px; color:var(--tinta-2); line-height:1.45}
+.zona.grafo{border-top:3px solid var(--acento)}
+.zona.frontera{border-top:3px solid var(--mide)}
+.zona.lean{border-top:3px solid var(--lean)}
+.mapa .paso{align-self:center; color:var(--tenue); font-size:20px}
+@media (max-width:760px){ .mapa{grid-template-columns:1fr} .mapa .paso{justify-self:center; transform:rotate(90deg)} }
+
+/* selector */
+.ejemplos{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; padding:0; list-style:none}
+.ejemplos button{font:inherit; font-size:13.5px; cursor:pointer; border:1px solid var(--regla); background:var(--hoja);
+  color:var(--tinta-2); border-radius:99px; padding:6px 13px; text-align:left}
+.ejemplos button:hover{border-color:var(--acento); color:var(--tinta)}
+.ejemplos button[aria-pressed="true"]{background:var(--acento); border-color:var(--acento); color:var(--papel)}
+
+/* estaciones */
+.estacion{display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px; margin:0 0 18px}
+.estacion .num{width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-weight:600;
+  font-size:15px; background:var(--hoja-2); color:var(--tinta-2); border:1px solid var(--regla)}
+.estacion.e1 .num{background:var(--acento-suave); color:var(--acento); border-color:var(--acento)}
+.estacion.e2 .num{background:var(--acento-suave); color:var(--acento); border-color:var(--acento)}
+.estacion.e3 .num{background:var(--mide-suave); color:var(--mide); border-color:var(--mide)}
+.estacion.e4 .num{background:var(--lean-suave); color:var(--lean); border-color:var(--lean)}
+.estacion .cuerpo{background:var(--hoja); border:1px solid var(--regla); border-radius:12px; padding:15px 17px; min-width:0}
+.estacion h2{font-size:1.08rem; margin:0 0 4px; font-weight:600}
+.estacion .que{font-size:13.5px; color:var(--tenue); margin:0 0 12px}
+@media (max-width:600px){ .estacion{grid-template-columns:1fr; gap:8px} }
+
+.consulta{font-family:var(--serif); font-size:1.18rem; margin:0 0 6px}
+.traduccion{font-size:13.5px; color:var(--tinta-2); margin:0 0 12px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px}
+.chip{display:inline-flex; align-items:baseline; gap:6px; border:1px solid var(--regla); border-radius:99px; padding:2px 10px;
+  font-size:12.5px; background:var(--papel); color:var(--tinta-2)}
+.chip .s{font-family:var(--mono); font-size:10.5px; color:var(--tenue)}
+.chip.concepto{border-color:var(--acento); color:var(--acento)}
+.chip.lean{border-color:var(--lean); color:var(--lean); background:var(--lean-suave)}
+.chip.phi{border-style:dashed}
+.rot{font-size:11.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--tenue); margin:14px 0 6px; font-weight:600}
+
+/* el camino */
+.camino{display:flex; flex-wrap:wrap; align-items:center; gap:6px 4px; margin:4px 0 10px}
+.nodo{border:1px solid var(--regla); border-radius:8px; padding:6px 10px; background:var(--papel); font-size:13.5px; line-height:1.3}
+.nodo small{display:block; font-family:var(--mono); font-size:10.5px; color:var(--tenue)}
+.nodo.foco{border:2px solid var(--acento); background:var(--acento-suave)}
+.salto{font-size:17px; color:var(--tinta-2); padding:0 2px}
+.salto.estudio{color:var(--acento)}
+.leyenda{font-size:12.5px; color:var(--tenue); margin:0 0 6px}
+
+.previo{display:grid; grid-template-columns:minmax(0,1fr); gap:2px; border-left:3px solid var(--regla); padding:6px 0 6px 12px; margin:0 0 8px}
+.previo.cert{border-left-color:var(--lean)}
+.previo.estudio{border-left-color:var(--acento)}
+.previo.reves{border-left-color:var(--alerta)}
+.previo .linea{font-size:14px}
+.previo .por{font-size:13px; color:var(--tinta-2)}
+.etq{display:inline-block; font-size:11px; font-weight:600; letter-spacing:.04em; border-radius:99px; padding:1px 8px; margin-left:6px; vertical-align:1px}
+.etq.cert{background:var(--lean-suave); color:var(--lean)}
+.etq.estudio{background:var(--acento-suave); color:var(--acento)}
+.etq.reves{background:var(--alerta-suave); color:var(--alerta)}
+.etq.nada{background:var(--hoja-2); color:var(--tenue)}
+
+pre{background:var(--codigo); border-radius:8px; padding:10px 12px; overflow-x:auto; font-size:12.8px; line-height:1.5; margin:6px 0 10px; white-space:pre}
+details{margin:6px 0 4px}
+summary{cursor:pointer; font-size:13.5px; color:var(--acento)}
+
+/* veredicto y búsqueda */
+.veredicto{display:inline-block; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; border-radius:99px; padding:3px 12px; margin:0 0 10px}
+.veredicto.verificado{background:var(--lean-suave); color:var(--lean)}
+.veredicto.refutado{background:var(--mide-suave); color:var(--mide)}
+.veredicto.no{background:var(--alerta-suave); color:var(--alerta)}
+.hecho{border:1px solid var(--regla); border-radius:10px; padding:9px 12px; margin:0 0 8px; background:var(--papel)}
+.hecho .n{font-family:var(--mono); font-size:13.5px; font-weight:500}
+.hecho .donde{font-size:12.5px; color:var(--tinta-2); margin-top:2px}
+.hecho .enuncia{font-family:var(--mono); font-size:12.3px; color:var(--tinta-2); margin-top:5px; overflow-wrap:anywhere}
+
+/* la cadena */
+.cadena{display:grid; gap:10px; margin:6px 0 0}
+.eslabon{border:1px solid var(--regla); border-radius:10px; overflow:hidden; background:var(--papel)}
+.eslabon .cab{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; padding:8px 12px; background:var(--hoja-2); border-bottom:1px solid var(--regla-suave)}
+.eslabon .cab .k{font-size:12px; color:var(--tenue); font-weight:600}
+.eslabon .cab code{background:transparent; padding:0; font-size:13px; color:var(--tinta)}
+.eslabon .cuerpo2{padding:8px 12px 10px; display:grid; gap:6px}
+.eslabon .et{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--tenue); font-weight:600}
+.eslabon pre{margin:2px 0 0; font-size:12.2px}
+.eslabon .cerrado{color:var(--lean); font-weight:600; font-size:13.5px}
+.clasico{background:var(--mide-suave); color:var(--mide); border-radius:6px; padding:4px 8px; font-size:12.5px}
+.nota{border-left:3px solid var(--mide); background:var(--mide-suave); border-radius:0 8px 8px 0; padding:8px 12px; margin:0 0 8px; font-size:14px}
+.nota.calla{border-left-color:var(--alerta); background:var(--alerta-suave)}
+.pie{margin-top:30px; padding-top:14px; border-top:1px solid var(--regla); font-size:13px; color:var(--tenue)}
+.pie code{font-size:12px}
+</style>
+
+<div class="hoja">
+  <p class="kicker">Metamatemático · lo que se le da al alumno</p>
+  <h1>El entorno de tu teorema</h1>
+  <p class="entrada">Cuando preguntas por un teorema, el sistema no solo te devuelve un veredicto. Te puede enseñar <em>dónde vive</em> lo que preguntaste: en qué concepto y en qué área cae, qué hay que saber antes, qué de eso certifica Lean. También <em>dónde se buscó y se demostró</em>: qué se le ofreció al modelo, cuál fue el enunciado formal y qué hechos de Mathlib cerraron la prueba, paso a paso. Aquí van nueve preguntas reales, con lo que el sistema calcula hoy para cada una, incluido lo que no sabe.</p>
+
+  <div class="mapa" role="img" aria-label="Las dos búsquedas. A la izquierda, el grafo de conceptos: 367 objetos, busca por palabras humanas antes de que exista un enunciado formal. En medio, la frontera: el enunciado formal en Lean. A la derecha, Lean y Mathlib: unas 200 mil declaraciones, busca por la forma del tipo y decide la verdad.">
+    <div class="zona grafo"><b>1–2 · El grafo de conceptos</b><span>367 objetos. Busca por tus palabras: reconoce el tema y te sitúa en la teoría. Ofrece al modelo nombres de Mathlib comprobados.</span></div>
+    <div class="paso">→</div>
+    <div class="zona frontera"><b>3 · La frontera</b><span>El enunciado formal: lo que se va a demostrar, escrito en Lean. Antes de él se busca con palabras; después, con tipos.</span></div>
+    <div class="paso">→</div>
+    <div class="zona lean"><b>4 · Lean y Mathlib</b><span>Unas 200&nbsp;000 declaraciones. Busca por la forma del objetivo, y el kernel decide. Lo que cierra la prueba es un hecho de Mathlib con su enunciado.</span></div>
+  </div>
+
+  <ul class="ejemplos" id="ejemplos" aria-label="Elige una pregunta"></ul>
+  <div id="vista" aria-live="polite"></div>
+
+  <p class="pie" id="pie"></p>
+</div>
+
+<script id="datos-entorno" type="application/json">{"grafo":{"nodos":367,"morfismos":1687,"hash":"fb89bc8faaf214f9"},"mathlib":"401ee04251820d5c3604d9fb076a31c70690eb55","fecha":"2026-10-10","ejemplos":[{"clave":"de-morgan","consulta":"Demuestra que el complemento de la intersección de dos conjuntos es la unión de sus complementos","origen":"la prueba de scripts/cadena_de_la_prueba.py, escrita para enseñar la cadena","entendido":{"ingles":"It shows that the complement of the intersection of two sets is the union of their complements","traducida":true,"activados":[{"id":"sets","nombre":"Sets and Subsets","sort":"CONCEPTO","area":"SetTheory","nivel":1,"calla":true},{"id":"finite-sets","nombre":"Finite Sets","sort":"CONCEPTO","area":"Combinatorics","nivel":1,"calla":false},{"id":"semilinear-sets","nombre":"Semilinear Sets","sort":"CONCEPTO","area":"Logic","nivel":3,"calla":false},{"id":"zfc-sets","nombre":"ZF Sets","sort":"CONCEPTO","area":"SetTheory","nivel":3,"calla":false},{"id":"hereditarily-finite-sets","nombre":"Hereditarily Finite Sets","sort":"CONCEPTO","area":"SetTheory","nivel":3,"calla":false},{"id":"mathlib-order-filter","nombre":"Order · Filter","sort":"MODULO","area":"OrderTheory","nivel":2,"calla":false}],"prerrequisitos_al_prompt":["area-settheory","area-combinatorics","area-modeltheory","zfc-classes","zfc-axioms"],"pilar":"SET"},"ofrecido":{"nombres":{},"modulos":[]},"entorno":{"foco":{"id":"sets","nombre":"Sets and Subsets","sort":"CONCEPTO","area":"SetTheory","nivel":1,"calla":true},"denota":["Set","Set.image","Set.preimage"],"cuelga_de":["area-settheory","zfc-axioms"],"anclas_en":["SetTheory"],"area_coincide":true,"camino_de_estudio":[{"id":"zfc-axioms","nombre":"ZFC Axioms","sort":"AREA","area":"fundacional","nivel":0,"calla":false},{"id":"sets","nombre":"Sets and Subsets","sort":"CONCEPTO","area":"SetTheory","nivel":1,"calla":true}],"saltos":["STUDY"],"previos":[],"abre":[{"id":"finite-sets","nombre":"Finite Sets","sort":"CONCEPTO","area":"Combinatorics","nivel":1,"calla":false},{"id":"monoids","nombre":"Monoids","sort":"CONCEPTO","area":"Algebra","nivel":1,"calla":true},{"id":"partial-orders","nombre":"Partial Orders and Lattices","sort":"CONCEPTO","area":"SetTheory","nivel":1,"calla":true},{"id":"semigroups","nombre":"Semigroups and Magmas","sort":"CONCEPTO","area":"Algebra","nivel":1,"calla":true}],"tacticas_cerca":[],"colimites":[],"teoremas_que_lo_mencionan":47669},"frontera":{"enunciado":"theorem de_morgan_inter {α : Type} (A B : Set α) :\n    (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ","codigo":"theorem de_morgan_inter {α : Type} (A B : Set α) :\n    (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ := by\n  ext x\n  simp only [Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_union]\n  constructor\n  · intro h\n    by_cases ha : x ∈ A\n    · exact Or.inr (fun hb => h ⟨ha, hb⟩)\n    · exact Or.inl ha\n  · rintro (ha | hb) ⟨h1, h2⟩\n    · exact ha h1\n    · exact hb h2"},"prueba":{"ok":true,"veredicto":"verificado","pasos":[{"numero":1,"tactica":"ext x","antes":"α : Type\nA B : Set α\n⊢ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ","despues":["case h\nα : Type\nA B : Set α\nx : α\n⊢ x ∈ (A ∩ B)ᶜ ↔ x ∈ Aᶜ ∪ Bᶜ"],"lemas":[{"nombre":"Set.ext","enuncia":"∀ {α : Type u} {a b : Set α}, (∀ (x : α), x ∈ a ↔ x ∈ b) → a = b","modulo":"Mathlib.Data.Set.Defs","area":"SetTheory","clase":"teorema","citado":true}],"clasico":[],"phi":["sets"]},{"numero":2,"tactica":"simp only [Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_union]","antes":"case h\nα : Type\nA B : Set α\nx : α\n⊢ x ∈ (A ∩ B)ᶜ ↔ x ∈ Aᶜ ∪ Bᶜ","despues":["case h\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∧ x ∈ B) ↔ x ∉ A ∨ x ∉ B"],"lemas":[{"nombre":"Set.mem_compl_iff","enuncia":"∀ {α : Type u} (s : Set α) (x : α), x ∈ sᶜ ↔ x ∉ s","modulo":"Mathlib.Data.Set.Operations","area":"SetTheory","clase":"teorema","citado":true},{"nombre":"Set.mem_inter_iff","enuncia":"∀ {α : Type u} (x : α) (a b : Set α), x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b","modulo":"Mathlib.Data.Set.Basic","area":"SetTheory","clase":"teorema","citado":true},{"nombre":"Set.mem_union","enuncia":"∀ {α : Type u} (x : α) (a b : Set α), x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b","modulo":"Mathlib.Data.Set.Basic","area":"SetTheory","clase":"teorema","citado":true}],"clasico":[],"phi":["sets"]},{"numero":3,"tactica":"constructor","antes":"case h\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∧ x ∈ B) ↔ x ∉ A ∨ x ∉ B","despues":["case h.mp\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∧ x ∈ B) → x ∉ A ∨ x ∉ B","case h.mpr\nα : Type\nA B : Set α\nx : α\n⊢ x ∉ A ∨ x ∉ B → ¬(x ∈ A ∧ x ∈ B)"],"lemas":[{"nombre":"Iff.intro","enuncia":"∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b)","modulo":"","area":"","clase":"regla"}],"clasico":[],"phi":["sets"]},{"numero":4,"tactica":"intro h","antes":"case h.mp\nα : Type\nA B : Set α\nx : α\n⊢ ¬(x ∈ A ∧ x ∈ B) → x ∉ A ∨ x ∉ B","despues":["case h.mp\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\n⊢ x ∉ A ∨ x ∉ B"],"lemas":[],"clasico":[],"phi":["sets"]},{"numero":5,"tactica":"by_cases ha : x ∈ A","antes":"case h.mp\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\n⊢ x ∉ A ∨ x ∉ B","despues":["case pos\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\nha : x ∈ A\n⊢ x ∉ A ∨ x ∉ B","case neg\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\nha : x ∉ A\n⊢ x ∉ A ∨ x ∉ B"],"lemas":[{"nombre":"by_cases","enuncia":"∀ {p q : Prop}, (p → q) → (¬p → q) → q","modulo":"Mathlib.Logic.Basic","area":"Logic","clase":"teorema","citado":true}],"clasico":["Classical.propDecidable"],"phi":["sets"]},{"numero":6,"tactica":"exact Or.inr (fun hb => h ⟨ha, hb⟩)","antes":"case pos\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\nha : x ∈ A\n⊢ x ∉ A ∨ x ∉ B","despues":[],"lemas":[{"nombre":"Or.inr","enuncia":"∀ {a b : Prop}, b → a ∨ b","modulo":"","area":"","clase":"regla"},{"nombre":"And.intro","enuncia":"∀ {a b : Prop}, a → b → a ∧ b","modulo":"","area":"","clase":"regla"}],"clasico":[],"phi":["sets"]},{"numero":7,"tactica":"exact Or.inl ha","antes":"case neg\nα : Type\nA B : Set α\nx : α\nh : ¬(x ∈ A ∧ x ∈ B)\nha : x ∉ A\n⊢ x ∉ A ∨ x ∉ B","despues":[],"lemas":[{"nombre":"Or.inl","enuncia":"∀ {a b : Prop}, a → a ∨ b","modulo":"","area":"","clase":"regla"}],"clasico":[],"phi":["sets"]},{"numero":8,"tactica":"rintro (ha | hb) ⟨h1, h2⟩","antes":"case h.mpr\nα : Type\nA B : Set α\nx : α\n⊢ x ∉ A ∨ x ∉ B → ¬(x ∈ A ∧ x ∈ B)","despues":["case h.mpr.inl\nα : Type\nA B : Set α\nx : α\nha : x ∉ A\nh1 : x ∈ A\nh2 : x ∈ B\n⊢ False","case h.mpr.inr\nα : Type\nA B : Set α\nx : α\nhb : x ∉ B\nh1 : x ∈ A\nh2 : x ∈ B\n⊢ False"],"lemas":[],"clasico":[],"phi":["sets"]},{"numero":9,"tactica":"exact ha h1","antes":"case h.mpr.inl\nα : Type\nA B : Set α\nx : α\nha : x ∉ A\nh1 : x ∈ A\nh2 : x ∈ B\n⊢ False","despues":[],"lemas":[],"clasico":[],"phi":["sets"]},{"numero":10,"tactica":"exact hb h2","antes":"case h.mpr.inr\nα : Type\nA B : Set α\nx : α\nhb : x ∉ B\nh1 : x ∈ A\nh2 : x ∈ B\n⊢ False","despues":[],"lemas":[],"clasico":[],"phi":["sets"]}],"hechos":[{"nombre":"Set.ext","enuncia":"∀ {α : Type u} {a b : Set α}, (∀ (x : α), x ∈ a ↔ x ∈ b) → a = b","modulo":"Mathlib.Data.Set.Defs","area":"SetTheory","clase":"teorema","citado":true},{"nombre":"Set.mem_compl_iff","enuncia":"∀ {α : Type u} (s : Set α) (x : α), x ∈ sᶜ ↔ x ∉ s","modulo":"Mathlib.Data.Set.Operations","area":"SetTheory","clase":"teorema","citado":true},{"nombre":"Set.mem_inter_iff","enuncia":"∀ {α : Type u} (x : α) (a b : Set α), x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b","modulo":"Mathlib.Data.Set.Basic","area":"SetTheory","clase":"teorema","citado":true},{"nombre":"Set.mem_union","enuncia":"∀ {α : Type u} (x : α) (a b : Set α), x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b","modulo":"Mathlib.Data.Set.Basic","area":"SetTheory","clase":"teorema","citado":true},{"nombre":"by_cases","enuncia":"∀ {p q : Prop}, (p → q) → (¬p → q) → q","modulo":"Mathlib.Logic.Basic","area":"Logic","clase":"teorema","citado":true}],"internos":0,"clasico":["Classical.propDecidable"]},"notas":["El concepto activado no ofrece nombres al prompt: está, pero calla.","Un paso razona clásicamente (tercero excluido): lo marca la cadena."]},{"clave":"implicacion","consulta":"Demuestra que P implica (Q implica P)","origen":"banco de fidelidad: la formalización grabada del modelo","entendido":{"ingles":"Prove that P involves (Q involves P)","traducida":true,"activados":[],"prerrequisitos_al_prompt":[],"pilar":"TYPE"},"ofrecido":{"nombres":{},"modulos":[]},"entorno":null,"frontera":{"enunciado":"theorem imp_imp (P Q : Prop) : P → (Q → P)","codigo":"theorem imp_imp (P Q : Prop) : P → (Q → P) := by\n  intro hp _\n  exact hp"},"prueba":{"ok":true,"veredicto":"verificado","pasos":[{"numero":1,"tactica":"intro hp _","antes":"P Q : Prop\n⊢ P → Q → P","despues":["P Q : Prop\nhp : P\na✝ : Q\n⊢ P"],"lemas":[],"clasico":[],"phi":[]},{"numero":3,"tactica":"exact hp","antes":"P Q : Prop\nhp : P\na✝ : Q\n⊢ P","despues":[],"lemas":[],"clasico":[],"phi":[]}],"hechos":[],"internos":0,"clasico":[]},"notas":["El grafo calla: ninguna palabra de la consulta casa con sus conceptos. No se le ofreció nada al modelo, que formalizó de memoria.","Ningún paso razona clásicamente por sí mismo. La cadena mira cada paso, no los axiomas de los lemas de Mathlib que cita."]},{"clave":"binomio","consulta":"Demuestra que (a+b)^2 = a^2 + 2ab + b^2","origen":"banco de fidelidad: la formalización grabada del modelo","entendido":{"ingles":"It shows that (a+b)^ 2 = a^2 + 2ab + b^2","traducida":true,"activados":[],"prerrequisitos_al_prompt":[],"pilar":"TYPE"},"ofrecido":{"nombres":{},"modulos":[]},"entorno":null,"frontera":{"enunciado":"theorem sq_add (a b : ℝ) : (a + b)^2 = a^2 + 2*a*b + b^2","codigo":"theorem sq_add (a b : ℝ) : (a + b)^2 = a^2 + 2*a*b + b^2 := by\n  ring"},"prueba":{"ok":true,"veredicto":"verificado","pasos":[{"numero":1,"tactica":"ring","antes":"a b : ℝ\n⊢ (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2","despues":[],"lemas":[],"clasico":[],"phi":[]}],"hechos":[],"internos":38,"clasico":[]},"notas":["El grafo calla: ninguna palabra de la consulta casa con sus conceptos. No se le ofreció nada al modelo, que formalizó de memoria.","Ningún paso razona clásicamente por sí mismo. La cadena mira cada paso, no los axiomas de los lemas de Mathlib que cita."]},{"clave":"cuadrado-par","consulta":"Demuestra que n^2 es par si y solo si n es par","origen":"banco de fidelidad: la formalización grabada del modelo","entendido":{"ingles":"Prove that n^2 is even if and only if n is even","traducida":true,"activados":[{"id":"divisibility-gcd","nombre":"Divisibility and GCD","sort":"CONCEPTO","area":"NumberTheory","nivel":3,"calla":false},{"id":"mathlib-data-fin","nombre":"Data · Fin","sort":"MODULO","area":"SetTheory","nivel":2,"calla":false},{"id":"mathlib-numbertheory-lseries","nombre":"NumberTheory · LSeries","sort":"MODULO","area":"NumberTheory","nivel":2,"calla":false},{"id":"mathlib-linearalgebra-cliffordalgebra","nombre":"LinearAlgebra · CliffordAlgebra","sort":"MODULO","area":"LinearAlgebra","nivel":2,"calla":false}],"prerrequisitos_al_prompt":["area-algebra","zfc-axioms","area-settheory","area-numbertheory","area-linearalgebra"],"pilar":"SET"},"ofrecido":{"nombres":{"divisibility-gcd":"GCDMonoid, Associates"},"modulos":["Mathlib.Algebra.GCDMonoid.Basic","Mathlib.Algebra.GroupWithZero.Associated"]},"entorno":{"foco":{"id":"divisibility-gcd","nombre":"Divisibility and GCD","sort":"CONCEPTO","area":"NumberTheory","nivel":3,"calla":false},"denota":["GCDMonoid","Associates"],"cuelga_de":["area-algebra"],"anclas_en":["Algebra"],"area_coincide":false,"camino_de_estudio":[{"id":"zfc-axioms","nombre":"ZFC Axioms","sort":"AREA","area":"fundacional","nivel":0,"calla":false},{"id":"elementary-number-theory","nombre":"Elementary Number Theory","sort":"CONCEPTO","area":"NumberTheory","nivel":1,"calla":false},{"id":"divisibility-gcd","nombre":"Divisibility and GCD","sort":"CONCEPTO","area":"NumberTheory","nivel":3,"calla":false}],"saltos":["STUDY","STUDY"],"previos":[{"de":"elementary-number-theory","nombre":"Elementary Number Theory","sort":"CONCEPTO","tipo":"STUDY","anulada":false,"veredicto":"sin relación","clase":"navegación","relacion":null,"testigo":null}],"abre":[{"id":"modular-arithmetic","nombre":"Modular Arithmetic","sort":"CONCEPTO","area":"NumberTheory","nivel":3,"calla":false},{"id":"prime-factorization","nombre":"Prime Factorization","sort":"CONCEPTO","area":"NumberTheory","nivel":3,"calla":false}],"tacticas_cerca":[],"colimites":[],"teoremas_que_lo_mencionan":297},"frontera":{"enunciado":"theorem even_sq_iff_even (n : ℤ) : Even (n ^ 2) ↔ Even n","codigo":"theorem even_sq_iff_even (n : ℤ) : Even (n ^ 2) ↔ Even n := by\n  simp [Int.even_pow]"},"prueba":{"ok":true,"veredicto":"verificado","pasos":[{"numero":1,"tactica":"simp [Int.even_pow]","antes":"n : ℤ\n⊢ Even (n ^ 2) ↔ Even n","despues":[],"lemas":[{"nombre":"Int.even_pow","enuncia":"∀ {m : ℤ} {n : ℕ}, Even (m ^ n) ↔ Even m ∧ n ≠ 0","modulo":"Mathlib.Algebra.Group.Int.Even","area":"Algebra","clase":"teorema","citado":true},{"nombre":"and_true","enuncia":"∀ (p : Prop), (p ∧ True) = p","modulo":"","area":"","clase":"teorema","citado":false},{"nombre":"congrFun'","enuncia":"∀ {α : Sort u} {β : Sort v} {f g : α → β}, f = g → ∀ (a : α), f a = g a","modulo":"","area":"","clase":"teorema","citado":false},{"nombre":"not_false_eq_true","enuncia":"(¬False) = True","modulo":"","area":"","clase":"teorema","citado":false}],"clasico":[],"phi":[]}],"hechos":[{"nombre":"Int.even_pow","enuncia":"∀ {m : ℤ} {n : ℕ}, Even (m ^ n) ↔ Even m ∧ n ≠ 0","modulo":"Mathlib.Algebra.Group.Int.Even","area":"Algebra","clase":"teorema","citado":true},{"nombre":"and_true","enuncia":"∀ (p : Prop), (p ∧ True) = p","modulo":"","area":"","clase":"teorema","citado":false},{"nombre":"congrFun'","enuncia":"∀ {α : Sort u} {β : Sort v} {f g : α → β}, f = g → ∀ (a : α), f a = g a","modulo":"","area":"","clase":"teorema","citado":false},{"nombre":"not_false_eq_true","enuncia":"(¬False) = True","modulo":"","area":"","clase":"teorema","citado":false}],"internos":4,"clasico":[]},"notas":["Ninguno de los nombres ofrecidos aparece en la prueba: el grafo acertó el tema, y el hecho que cerró la prueba lo encontró otro.","Ningún paso razona clásicamente por sí mismo. La cadena mira cada paso, no los axiomas de los lemas de Mathlib que cita."]},{"clave":"raiz-de-2","consulta":"Demuestra que la raíz de 2 es irracional","origen":"banco de fidelidad: la formalización grabada del modelo","entendido":{"ingles":"It shows that the root of 2 is irrational.","traducida":true,"activados":[{"id":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},{"id":"mathlib-linearalgebra-rootsystem","nombre":"LinearAlgebra · RootSystem","sort":"MODULO","area":"LinearAlgebra","nivel":2,"calla":false}],"prerrequisitos_al_prompt":["area-analysis","ordered-rings","zfc-axioms","area-linearalgebra"],"pilar":"SET"},"ofrecido":{"nombres":{"real-analysis":"Real, Irrational, Rat"},"modulos":["Mathlib.Data.Real.Basic","Mathlib.NumberTheory.Real.Irrational"]},"entorno":{"foco":{"id":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},"denota":["Real","Irrational","Rat"],"cuelga_de":["area-analysis","zfc-axioms"],"anclas_en":["Analysis","NumberTheory"],"area_coincide":true,"camino_de_estudio":[{"id":"zfc-axioms","nombre":"ZFC Axioms","sort":"AREA","area":"fundacional","nivel":0,"calla":false},{"id":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false}],"saltos":["STUDY"],"previos":[{"de":"ordered-rings","nombre":"Ordered Rings and Fields","sort":"CONCEPTO","tipo":"DEPENDENCY","anulada":false,"veredicto":"sin relación","clase":"teorema","relacion":null,"testigo":"Real.instIsOrderedRing"}],"abre":[{"id":"complex-analysis","nombre":"Complex Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},{"id":"convex-optimization","nombre":"Convex Optimization","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},{"id":"differential-geometry","nombre":"Differential Geometry","sort":"CONCEPTO","area":"Geometry","nivel":2,"calla":false},{"id":"exponential-logarithm","nombre":"Exponential and Logarithm","sort":"CONCEPTO","area":"Analysis","nivel":2,"calla":false},{"id":"functional-analysis","nombre":"Functional Analysis","sort":"CONCEPTO","area":"Analysis","nivel":2,"calla":false},{"id":"harmonic-analysis","nombre":"Harmonic Analysis","sort":"CONCEPTO","area":"Analysis","nivel":2,"calla":false},{"id":"limits-continuity","nombre":"Limits and Continuity","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"measure-theory","nombre":"Measure Theory","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"metric-spaces","nombre":"Metric Spaces","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"pde-techniques","nombre":"PDE Techniques","sort":"CONCEPTO","area":"Analysis","nivel":2,"calla":false},{"id":"probability-theory","nombre":"Probability Theory","sort":"CONCEPTO","area":"Probability","nivel":1,"calla":false},{"id":"sequences-series","nombre":"Sequences and Series","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false}],"tacticas_cerca":[],"colimites":[],"teoremas_que_lo_mencionan":25886},"frontera":{"enunciado":"theorem sqrt_two_irrational : Irrational (Real.sqrt 2)","codigo":"theorem sqrt_two_irrational : Irrational (Real.sqrt 2) :=\n  irrational_sqrt_two"},"prueba":{"ok":true,"veredicto":"verificado","pasos":[],"hechos":[{"nombre":"irrational_sqrt_two","enuncia":": Irrational (√2)","modulo":"Mathlib.NumberTheory.Real.Irrational","area":"NumberTheory","clase":"teorema","citado":true}],"internos":0,"clasico":[]},"notas":["De lo que se le ofreció, la prueba usa: Irrational, Real."]},{"clave":"raiz-de-4","consulta":"Demuestra que la raíz de 4 es irracional","origen":"banco de fidelidad: un enunciado falso a propósito","entendido":{"ingles":"It shows that the root of 4 is irrational.","traducida":true,"activados":[{"id":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},{"id":"mathlib-linearalgebra-rootsystem","nombre":"LinearAlgebra · RootSystem","sort":"MODULO","area":"LinearAlgebra","nivel":2,"calla":false}],"prerrequisitos_al_prompt":["area-analysis","ordered-rings","zfc-axioms","area-linearalgebra"],"pilar":"SET"},"ofrecido":{"nombres":{"real-analysis":"Real, Irrational, Rat"},"modulos":["Mathlib.Data.Real.Basic","Mathlib.NumberTheory.Real.Irrational"]},"entorno":{"foco":{"id":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},"denota":["Real","Irrational","Rat"],"cuelga_de":["area-analysis","zfc-axioms"],"anclas_en":["Analysis","NumberTheory"],"area_coincide":true,"camino_de_estudio":[{"id":"zfc-axioms","nombre":"ZFC Axioms","sort":"AREA","area":"fundacional","nivel":0,"calla":false},{"id":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false}],"saltos":["STUDY"],"previos":[{"de":"ordered-rings","nombre":"Ordered Rings and Fields","sort":"CONCEPTO","tipo":"DEPENDENCY","anulada":false,"veredicto":"sin relación","clase":"teorema","relacion":null,"testigo":"Real.instIsOrderedRing"}],"abre":[{"id":"complex-analysis","nombre":"Complex Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},{"id":"convex-optimization","nombre":"Convex Optimization","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},{"id":"differential-geometry","nombre":"Differential Geometry","sort":"CONCEPTO","area":"Geometry","nivel":2,"calla":false},{"id":"exponential-logarithm","nombre":"Exponential and Logarithm","sort":"CONCEPTO","area":"Analysis","nivel":2,"calla":false},{"id":"functional-analysis","nombre":"Functional Analysis","sort":"CONCEPTO","area":"Analysis","nivel":2,"calla":false},{"id":"harmonic-analysis","nombre":"Harmonic Analysis","sort":"CONCEPTO","area":"Analysis","nivel":2,"calla":false},{"id":"limits-continuity","nombre":"Limits and Continuity","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"measure-theory","nombre":"Measure Theory","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"metric-spaces","nombre":"Metric Spaces","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"pde-techniques","nombre":"PDE Techniques","sort":"CONCEPTO","area":"Analysis","nivel":2,"calla":false},{"id":"probability-theory","nombre":"Probability Theory","sort":"CONCEPTO","area":"Probability","nivel":1,"calla":false},{"id":"sequences-series","nombre":"Sequences and Series","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false}],"tacticas_cerca":[],"colimites":[],"teoremas_que_lo_mencionan":25886},"frontera":{"enunciado":"theorem sqrt_four_not_irrational : ¬ Irrational (Real.sqrt 4)","codigo":"-- REFUTACION: √4 = 2, que es racional; por tanto NO es irracional.\ntheorem sqrt_four_not_irrational : ¬ Irrational (Real.sqrt 4) := by\n  have h : Real.sqrt 4 = 2 := by\n    rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 2)]\n  rw [h]\n  intro hirr\n  exact hirr ⟨2, by norm_num⟩"},"prueba":{"ok":true,"veredicto":"refutado","pasos":[{"numero":1,"tactica":"have h : Real.sqrt 4 = 2 := by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]","antes":"⊢ ¬Irrational √4","despues":["h : √4 = 2\n⊢ ¬Irrational √4"],"lemas":[{"nombre":"Real.sqrt_sq","enuncia":"∀ {x : ℝ}, 0 ≤ x → √(x ^ 2) = x","modulo":"Mathlib.Data.Real.Sqrt","area":"Analysis","clase":"teorema","citado":true},{"nombre":"Bool.true","enuncia":"Bool","modulo":"","area":"","clase":"regla"},{"nombre":"Nat.cast_zero","enuncia":"∀ {R : Type u_1} [inst : AddMonoidWithOne R], ↑0 = 0","modulo":"Mathlib.Data.Nat.Cast.Defs","area":"NumberTheory","clase":"teorema","citado":false}],"clasico":[],"phi":["real-analysis"]},{"numero":2,"tactica":"rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]","antes":"⊢ √4 = 2","despues":[],"lemas":[{"nombre":"Real.sqrt_sq","enuncia":"∀ {x : ℝ}, 0 ≤ x → √(x ^ 2) = x","modulo":"Mathlib.Data.Real.Sqrt","area":"Analysis","clase":"teorema"},{"nombre":"Bool.true","enuncia":"Bool","modulo":"","area":"","clase":"regla"},{"nombre":"Nat.cast_zero","enuncia":"∀ {R : Type u_1} [inst : AddMonoidWithOne R], ↑0 = 0","modulo":"Mathlib.Data.Nat.Cast.Defs","area":"NumberTheory","clase":"teorema"}],"clasico":[],"phi":[]},{"numero":3,"tactica":"norm_num","antes":"⊢ 4 = 2 ^ 2","despues":[],"lemas":[],"clasico":[],"phi":[]},{"numero":4,"tactica":"norm_num","antes":"⊢ 0 ≤ 2","despues":[],"lemas":[{"nombre":"Bool.true","enuncia":"Bool","modulo":"","area":"","clase":"regla"},{"nombre":"Nat.cast_zero","enuncia":"∀ {R : Type u_1} [inst : AddMonoidWithOne R], ↑0 = 0","modulo":"Mathlib.Data.Nat.Cast.Defs","area":"NumberTheory","clase":"teorema"}],"clasico":[],"phi":[]},{"numero":5,"tactica":"rw [h]","antes":"h : √4 = 2\n⊢ ¬Irrational √4","despues":["h : √4 = 2\n⊢ ¬Irrational 2"],"lemas":[],"clasico":[],"phi":["real-analysis"]},{"numero":6,"tactica":"intro hirr","antes":"h : √4 = 2\n⊢ ¬Irrational 2","despues":["h : √4 = 2\nhirr : Irrational 2\n⊢ False"],"lemas":[],"clasico":[],"phi":["real-analysis"]},{"numero":7,"tactica":"exact hirr ⟨2, by norm_num⟩","antes":"h : √4 = 2\nhirr : Irrational 2\n⊢ False","despues":[],"lemas":[{"nombre":"Exists.intro","enuncia":"∀ {α : Sort u} {p : α → Prop} (w : α), p w → Exists p","modulo":"","area":"","clase":"regla"}],"clasico":[],"phi":["real-analysis"]},{"numero":8,"tactica":"norm_num","antes":"h : √4 = 2\nhirr : Irrational 2\n⊢ ↑2 = 2","despues":[],"lemas":[],"clasico":[],"phi":["real-analysis"]}],"hechos":[{"nombre":"Real.sqrt_sq","enuncia":"∀ {x : ℝ}, 0 ≤ x → √(x ^ 2) = x","modulo":"Mathlib.Data.Real.Sqrt","area":"Analysis","clase":"teorema","citado":true},{"nombre":"Nat.cast_zero","enuncia":"∀ {R : Type u_1} [inst : AddMonoidWithOne R], ↑0 = 0","modulo":"Mathlib.Data.Nat.Cast.Defs","area":"NumberTheory","clase":"teorema","citado":false}],"internos":11,"clasico":[]},"notas":["De lo que se le ofreció, la prueba usa: Irrational, Real.","Ningún paso razona clásicamente por sí mismo. La cadena mira cada paso, no los axiomas de los lemas de Mathlib que cita.","El enunciado pedido es falso, y lo que Lean verifica es su negación."]},{"clave":"interseccion-de-subgrupos","consulta":"Demuestra que la intersección de subgrupos es un subgrupo","origen":"campaña del 08-09-2026: la formalización grabada del modelo","entendido":{"ingles":"Proves that the intersection of subgroups is a subgroup","traducida":true,"activados":[{"id":"subgroups-cosets","nombre":"Subgroups and Cosets","sort":"CONCEPTO","area":"Algebra","nivel":3,"calla":false},{"id":"mathlib-grouptheory-groupaction","nombre":"GroupTheory · GroupAction","sort":"MODULO","area":"GroupTheory","nivel":2,"calla":false},{"id":"mathlib-combinatorics-additive","nombre":"Combinatorics · Additive","sort":"MODULO","area":"Combinatorics","nivel":2,"calla":false},{"id":"area-grouptheory","nombre":"Área · GroupTheory","sort":"AREA","area":"GroupTheory","nivel":1,"calla":false},{"id":"area-settheory","nombre":"Área · SetTheory","sort":"AREA","area":"SetTheory","nivel":1,"calla":false}],"prerrequisitos_al_prompt":["group-theory","area-algebra","area-grouptheory","zfc-axioms","area-combinatorics"],"pilar":"SET"},"ofrecido":{"nombres":{"subgroups-cosets":"Subgroup"},"modulos":["Mathlib.Algebra.Group.Subgroup.Defs"]},"entorno":{"foco":{"id":"subgroups-cosets","nombre":"Subgroups and Cosets","sort":"CONCEPTO","area":"Algebra","nivel":3,"calla":false},"denota":["Subgroup","QuotientGroup","QuotientGroup.mk"],"cuelga_de":["area-algebra"],"anclas_en":["Algebra","GroupTheory"],"area_coincide":true,"camino_de_estudio":[{"id":"zfc-axioms","nombre":"ZFC Axioms","sort":"AREA","area":"fundacional","nivel":0,"calla":false},{"id":"group-theory","nombre":"Group Theory","sort":"CONCEPTO","area":"Algebra","nivel":1,"calla":false},{"id":"subgroups-cosets","nombre":"Subgroups and Cosets","sort":"CONCEPTO","area":"Algebra","nivel":3,"calla":false}],"saltos":["STUDY","DEPENDENCY"],"previos":[{"de":"group-theory","nombre":"Group Theory","sort":"CONCEPTO","tipo":"DEPENDENCY","anulada":false,"veredicto":"verdadera","clase":null,"relacion":"usa","testigo":["QuotientGroup.mk","Group"]}],"abre":[],"tacticas_cerca":[],"colimites":[],"teoremas_que_lo_mencionan":3656},"frontera":{"enunciado":"theorem inter_subgroup {G : Type*} [Group G] (H K : Subgroup G) :\n    ∃ L : Subgroup G, (L : Set G) = (H : Set G) ∩ (K : Set G)","codigo":"theorem inter_subgroup {G : Type*} [Group G] (H K : Subgroup G) :\n    ∃ L : Subgroup G, (L : Set G) = (H : Set G) ∩ (K : Set G) := by\n  refine ⟨H ⊓ K, ?_⟩\n  simp [Subgroup.coe_inf]"},"prueba":{"ok":true,"veredicto":"verificado","pasos":[{"numero":1,"tactica":"refine ⟨H ⊓ K, ?_⟩","antes":"G : Type u_1\ninst✝ : Group G\nH K : Subgroup G\n⊢ ∃ L, ↑L = ↑H ∩ ↑K","despues":["G : Type u_1\ninst✝ : Group G\nH K : Subgroup G\n⊢ ↑(H ⊓ K) = ↑H ∩ ↑K"],"lemas":[{"nombre":"Exists.intro","enuncia":"∀ {α : Sort u} {p : α → Prop} (w : α), p w → Exists p","modulo":"","area":"","clase":"regla"}],"clasico":[],"phi":["group-theory","subgroups-cosets"]},{"numero":2,"tactica":"simp [Subgroup.coe_inf]","antes":"G : Type u_1\ninst✝ : Group G\nH K : Subgroup G\n⊢ ↑(H ⊓ K) = ↑H ∩ ↑K","despues":[],"lemas":[{"nombre":"Subgroup.coe_inf","enuncia":"∀ {G : Type u_1} [inst : Group G] (p p' : Subgroup G), ↑(p ⊓ p') = ↑p ∩ ↑p'","modulo":"Mathlib.Algebra.Group.Subgroup.Lattice","area":"Algebra","clase":"teorema","citado":true}],"clasico":[],"phi":["group-theory","subgroups-cosets"]}],"hechos":[{"nombre":"Subgroup.coe_inf","enuncia":"∀ {G : Type u_1} [inst : Group G] (p p' : Subgroup G), ↑(p ⊓ p') = ↑p ∩ ↑p'","modulo":"Mathlib.Algebra.Group.Subgroup.Lattice","area":"Algebra","clase":"teorema","citado":true}],"internos":0,"clasico":[]},"notas":["De lo que se le ofreció, la prueba usa: Subgroup.","Ningún paso razona clásicamente por sí mismo. La cadena mira cada paso, no los axiomas de los lemas de Mathlib que cita."]},{"clave":"derivada-de-una-constante","consulta":"Demuestra que la derivada de una constante es cero","origen":"campaña del 08-09-2026: la formalización grabada del modelo","entendido":{"ingles":"It shows that the derivative of a constant is zero.","traducida":true,"activados":[{"id":"differentiation","nombre":"Differentiation","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"mathlib-ringtheory-powerseries","nombre":"RingTheory · PowerSeries","sort":"MODULO","area":"RingTheory","nivel":2,"calla":false},{"id":"mathlib-ringtheory-polynomial","nombre":"RingTheory · Polynomial","sort":"MODULO","area":"RingTheory","nivel":2,"calla":false},{"id":"mathlib-ringtheory-mvpowerseries","nombre":"RingTheory · MvPowerSeries","sort":"MODULO","area":"RingTheory","nivel":2,"calla":false},{"id":"mathlib-ringtheory-wittvector","nombre":"RingTheory · WittVector","sort":"MODULO","area":"RingTheory","nivel":2,"calla":false},{"id":"mathlib-algebra-order","nombre":"Algebra · Order","sort":"MODULO","area":"Algebra","nivel":2,"calla":false}],"prerrequisitos_al_prompt":["area-analysis","limits-continuity","area-ringtheory","zfc-axioms","area-algebra"],"pilar":"SET"},"ofrecido":{"nombres":{"differentiation":"deriv, HasDerivAt, DifferentiableAt"},"modulos":["Mathlib.Analysis.Calculus.Deriv.Basic","Mathlib.Analysis.Calculus.FDeriv.Defs"]},"entorno":{"foco":{"id":"differentiation","nombre":"Differentiation","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},"denota":["deriv","HasDerivAt","DifferentiableAt","mfderiv","TangentBundle"],"cuelga_de":["area-analysis"],"anclas_en":["Analysis","Geometry"],"area_coincide":true,"camino_de_estudio":[{"id":"zfc-axioms","nombre":"ZFC Axioms","sort":"AREA","area":"fundacional","nivel":0,"calla":false},{"id":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},{"id":"limits-continuity","nombre":"Limits and Continuity","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"differentiation","nombre":"Differentiation","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false}],"saltos":["STUDY","DEPENDENCY","DEPENDENCY"],"previos":[{"de":"limits-continuity","nombre":"Limits and Continuity","sort":"CONCEPTO","tipo":"DEPENDENCY","anulada":false,"veredicto":"sin relación","clase":"teorema","relacion":null,"testigo":"HasDerivAt.continuousAt"}],"abre":[],"tacticas_cerca":[],"colimites":[],"teoremas_que_lo_mencionan":1506},"frontera":{"enunciado":"theorem deriv_const_eq_zero (c : ℝ) (x : ℝ) : deriv (fun _ : ℝ => c) x = 0","codigo":"theorem deriv_const_eq_zero (c : ℝ) (x : ℝ) : deriv (fun _ : ℝ => c) x = 0 := by\n  simp"},"prueba":{"ok":true,"veredicto":"verificado","pasos":[{"numero":1,"tactica":"simp","antes":"c x : ℝ\n⊢ deriv (fun x => c) x = 0","despues":[],"lemas":[{"nombre":"deriv_const'","enuncia":"∀ {𝕜 : Type u} [inst : NontriviallyNormedField 𝕜] {F : Type v} [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] (c : F), (deriv fun x => c) = fun x => 0","modulo":"Mathlib.Analysis.Calculus.Deriv.Basic","area":"Analysis","clase":"teorema","citado":false},{"nombre":"congrFun'","enuncia":"∀ {α : Sort u} {β : Sort v} {f g : α → β}, f = g → ∀ (a : α), f a = g a","modulo":"","area":"","clase":"teorema","citado":false}],"clasico":[],"phi":["differentiation"]}],"hechos":[{"nombre":"deriv_const'","enuncia":"∀ {𝕜 : Type u} [inst : NontriviallyNormedField 𝕜] {F : Type v} [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] (c : F), (deriv fun x => c) = fun x => 0","modulo":"Mathlib.Analysis.Calculus.Deriv.Basic","area":"Analysis","clase":"teorema","citado":false},{"nombre":"congrFun'","enuncia":"∀ {α : Sort u} {β : Sort v} {f g : α → β}, f = g → ∀ (a : α), f a = g a","modulo":"","area":"","clase":"teorema","citado":false}],"internos":0,"clasico":[]},"notas":["De lo que se le ofreció, la prueba usa: deriv.","Ningún paso razona clásicamente por sí mismo. La cadena mira cada paso, no los axiomas de los lemas de Mathlib que cita."]},{"clave":"maximo-en-un-compacto","consulta":"Demuestra que toda función continua en un compacto alcanza su máximo","origen":"campaña del 08-09-2026: la formalización grabada del modelo","entendido":{"ingles":"Proves that every continuous function in a compact reaches its maximum","traducida":true,"activados":[{"id":"limits-continuity","nombre":"Limits and Continuity","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"compactness","nombre":"Compactness","sort":"CONCEPTO","area":"Topology","nivel":3,"calla":false},{"id":"mathlib-topology-order","nombre":"Topology · Order","sort":"MODULO","area":"Topology","nivel":2,"calla":false},{"id":"mathlib-topology-continuousmap","nombre":"Topology · ContinuousMap","sort":"MODULO","area":"Topology","nivel":2,"calla":false},{"id":"mathlib-topology-compactness","nombre":"Topology · Compactness","sort":"MODULO","area":"Topology","nivel":2,"calla":false},{"id":"mathlib-analysis-distribution","nombre":"Analysis · Distribution","sort":"MODULO","area":"Analysis","nivel":2,"calla":false}],"prerrequisitos_al_prompt":["real-analysis","area-topology","point-set-topology","zfc-axioms","area-analysis"],"pilar":"SET"},"ofrecido":{"nombres":{"compactness":"CompactSpace, IsCompact"},"modulos":["Mathlib.Topology.Defs.Filter"]},"entorno":{"foco":{"id":"limits-continuity","nombre":"Limits and Continuity","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},"denota":["ContinuousAt"],"cuelga_de":[],"anclas_en":["Topology"],"area_coincide":false,"camino_de_estudio":[{"id":"zfc-axioms","nombre":"ZFC Axioms","sort":"AREA","area":"fundacional","nivel":0,"calla":false},{"id":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","area":"Analysis","nivel":1,"calla":false},{"id":"limits-continuity","nombre":"Limits and Continuity","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false}],"saltos":["STUDY","DEPENDENCY"],"previos":[{"de":"real-analysis","nombre":"Real Analysis","sort":"CONCEPTO","tipo":"DEPENDENCY","anulada":false,"veredicto":"sin relación","clase":"teorema","relacion":null,"testigo":"ContinuousAt.pathExtend"}],"abre":[{"id":"differentiation","nombre":"Differentiation","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false},{"id":"riemann-integration","nombre":"Riemann Integration","sort":"CONCEPTO","area":"Analysis","nivel":3,"calla":false}],"tacticas_cerca":[],"colimites":[],"teoremas_que_lo_mencionan":555},"frontera":{"enunciado":"theorem continuous_attains_max\n    {X : Type*} [TopologicalSpace X] {s : Set X} (hs : IsCompact s) (hne : s.Nonempty)\n    {f : X → ℝ} (hf : ContinuousOn f s) :\n    ∃ x ∈ s, ∀ y ∈ s, f y ≤ f x","codigo":"theorem continuous_attains_max\n    {X : Type*} [TopologicalSpace X] {s : Set X} (hs : IsCompact s) (hne : s.Nonempty)\n    {f : X → ℝ} (hf : ContinuousOn f s) :\n    ∃ x ∈ s, ∀ y ∈ s, f y ≤ f x := by\n  obtain ⟨x, hx, hmax⟩ := hs.exists_isMaxOn hne hf\n  exact ⟨x, hx, fun y hy => hmax hy⟩"},"prueba":{"ok":true,"veredicto":"verificado","pasos":[{"numero":1,"tactica":"obtain ⟨x, hx, hmax⟩ := hs.exists_isMaxOn hne hf","antes":"X : Type u_1\ninst✝ : TopologicalSpace X\ns : Set X\nhs : IsCompact s\nhne : s.Nonempty\nf : X → ℝ\nhf : ContinuousOn f s\n⊢ ∃ x ∈ s, ∀ y ∈ s, f y ≤ f x","despues":["X : Type u_1\ninst✝ : TopologicalSpace X\ns : Set X\nhs : IsCompact s\nhne : s.Nonempty\nf : X → ℝ\nhf : ContinuousOn f s\nx : X\nhx : x ∈ s\nhmax : IsMaxOn f s x\n⊢ ∃ x ∈ s, ∀ y ∈ s, f y ≤ f x"],"lemas":[{"nombre":"HasSolidNorm.orderClosedTopology","enuncia":"∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : Lattice E] [HasSolidNorm E] [IsOrderedAddMonoid E], OrderClosedTopology E","modulo":"","area":"","clase":"teorema","citado":false},{"nombre":"IsCompact.exists_isMaxOn","enuncia":"∀ {α : Type u_2} {β : Type u_3} [inst : LinearOrder α] [inst_1 : TopologicalSpace α] [inst_2 : TopologicalSpace β] [ClosedIciTopology α] {s : Set β}, IsCompact s → s.Nonempty → ∀ {f : β → α}, ContinuousOn f s → ∃ x ∈ s, IsMaxOn f s x","modulo":"Mathlib.Topology.Order.Compact","area":"Topology","clase":"teorema","citado":true}],"clasico":[],"phi":["compactness","point-set-topology","sets"]},{"numero":2,"tactica":"exact ⟨x, hx, fun y hy => hmax hy⟩","antes":"X : Type u_1\ninst✝ : TopologicalSpace X\ns : Set X\nhs : IsCompact s\nhne : s.Nonempty\nf : X → ℝ\nhf : ContinuousOn f s\nx : X\nhx : x ∈ s\nhmax : IsMaxOn f s x\n⊢ ∃ x ∈ s, ∀ y ∈ s, f y ≤ f x","despues":[],"lemas":[{"nombre":"And.intro","enuncia":"∀ {a b : Prop}, a → b → a ∧ b","modulo":"","area":"","clase":"regla"},{"nombre":"Exists.intro","enuncia":"∀ {α : Sort u} {p : α → Prop} (w : α), p w → Exists p","modulo":"","area":"","clase":"regla"}],"clasico":[],"phi":["compactness","point-set-topology","sets"]}],"hechos":[{"nombre":"IsCompact.exists_isMaxOn","enuncia":"∀ {α : Type u_2} {β : Type u_3} [inst : LinearOrder α] [inst_1 : TopologicalSpace α] [inst_2 : TopologicalSpace β] [ClosedIciTopology α] {s : Set β}, IsCompact s → s.Nonempty → ∀ {f : β → α}, ContinuousOn f s → ∃ x ∈ s, IsMaxOn f s x","modulo":"Mathlib.Topology.Order.Compact","area":"Topology","clase":"teorema","citado":true},{"nombre":"HasSolidNorm.orderClosedTopology","enuncia":"∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : Lattice E] [HasSolidNorm E] [IsOrderedAddMonoid E], OrderClosedTopology E","modulo":"","area":"","clase":"teorema","citado":false}],"internos":3,"clasico":[]},"notas":["De lo que se le ofreció, la prueba usa: IsCompact.","Ningún paso razona clásicamente por sí mismo. La cadena mira cada paso, no los axiomas de los lemas de Mathlib que cita."]}]}</script>
+<script>
+(function () {
+  var D = {};
+  try { D = JSON.parse(document.getElementById('datos-entorno').textContent || '{}'); } catch (e) {}
+  var EJ = D.ejemplos || [];
+  var AREA = {Algebra:'Álgebra', Analysis:'Análisis', Topology:'Topología', NumberTheory:'Teoría de números',
+    SetTheory:'Teoría de conjuntos', GroupTheory:'Teoría de grupos', Logic:'Lógica', Geometry:'Geometría',
+    LinearAlgebra:'Álgebra lineal', RingTheory:'Teoría de anillos', CategoryTheory:'Teoría de categorías',
+    Combinatorics:'Combinatoria', MeasureTheory:'Teoría de la medida', Probability:'Probabilidad',
+    OrderTheory:'Teoría del orden', AlgebraicGeometry:'Geometría algebraica', AlgebraicTopology:'Topología algebraica',
+    FieldTheory:'Teoría de cuerpos', RepresentationTheory:'Teoría de representaciones', ModelTheory:'Teoría de modelos',
+    Computability:'Computabilidad', Dynamics:'Sistemas dinámicos', fundacional:'fundamentos'};
+  var CORTO = {'de-morgan':'Leyes de De Morgan', 'implicacion':'P implica (Q implica P)', 'binomio':'(a+b)² = a²+2ab+b²',
+    'cuadrado-par':'n² par ⇔ n par', 'raiz-de-2':'√2 es irracional', 'raiz-de-4':'√4 es irracional (falso)',
+    'interseccion-de-subgrupos':'Intersección de subgrupos', 'derivada-de-una-constante':'Derivada de una constante',
+    'maximo-en-un-compacto':'Máximo en un compacto'};
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function area(a) { return a ? (AREA[a] || a) : ''; }
+  function nodo(f, foco) {
+    return '<span class="nodo' + (foco ? ' foco' : '') + '">' + esc(f.nombre) + '<small>' + esc(f.id) +
+      (f.area ? ' · ' + esc(area(f.area)) : '') + '</small></span>';
+  }
+  function testigo(p) {
+    var t = p.testigo;
+    if (!t) return '';
+    if (Array.isArray(t) && t.length === 2) return '<code>' + esc(t[0]) + '</code> ' + (p.relacion === 'extiende' ? 'extiende' : 'usa') + ' <code>' + esc(t[1]) + '</code>';
+    return '<code>' + esc(t) + '</code>';
+  }
+  function previo(p) {
+    var flecha = p.tipo === 'STUDY' ? '⇒' : '→';
+    var cls = 'nada', etq = 'Lean no la juzga', por = '';
+    if (p.veredicto === 'verdadera') { cls = 'cert'; etq = 'Lean la certifica'; por = 'En Mathlib: ' + testigo(p) + '.'; }
+    else if (p.clase === 'teorema') { cls = 'cert'; etq = 'Lean la certifica por un teorema'; por = 'Testigo: ' + testigo(p) + ', un teorema de Mathlib que une a los dos.'; }
+    else if (p.clase === 'grano') { cls = 'cert'; etq = 'Lean la certifica con otra estructura'; por = 'La dependencia existe un escalón más arriba o más abajo en la jerarquía de Mathlib.'; }
+    else if (p.clase === 'navegación') { cls = 'estudio'; etq = 'orden de estudio'; por = 'Se estudia antes, pero en Mathlib ninguna definición ni teorema la sostiene así.'; }
+    else if (p.clase === 'narrativa') { cls = 'estudio'; etq = 'narrativa conjuntista'; por = 'Es la lectura de conjuntos con la que se estudia; Mathlib construye sobre tipos.'; }
+    else if (p.veredicto === 'al revés') { cls = 'reves'; etq = 'Lean la ve al revés'; }
+    else if (p.veredicto === 'sin denotación') { etq = 'sin denotación'; por = 'Uno de los dos extremos no denota nada en Lean, y no se puede juzgar.'; }
+    return '<div class="previo ' + (cls === 'nada' ? '' : cls) + '"><div class="linea"><b>' + esc(p.nombre) + '</b> <code>' + esc(p.de) +
+      '</code> ' + flecha + ' aquí<span class="etq ' + cls + '">' + esc(etq) + '</span>' + (p.anulada ? '<span class="etq nada">anulada en el orden de estudio</span>' : '') +
+      '</div>' + (por ? '<div class="por">' + por + '</div>' : '') + '</div>';
+  }
+  function hecho(h) {
+    var donde = h.modulo ? 'vive en <code>' + esc(h.modulo) + '</code>' + (h.area ? ' · ' + esc(area(h.area)) : '') :
+      (h.clase === 'regla' ? 'una regla de la lógica' : 'fuera del índice de lemas: una instancia de Mathlib o un hecho del núcleo de Lean');
+    return '<div class="hecho"><div class="n">' + esc(h.nombre) + '</div><div class="donde">' + donde + '</div>' +
+      (h.enuncia ? '<div class="enuncia">' + esc(h.enuncia) + '</div>' : '') + '</div>';
+  }
+  function eslabon(p, i, total) {
+    var queda = (p.despues && p.despues.length) ? p.despues.map(function (d) { return '<pre>' + esc(d) + '</pre>'; }).join('') :
+      '<div class="cerrado">No queda nada: este objetivo está demostrado.</div>';
+    var lem = (p.lemas || []).map(function (l) {
+      return '<div class="hecho"><div class="n">' + esc(l.nombre) + '</div><div class="donde">' +
+        (l.modulo ? 'Mathlib · <code>' + esc(l.modulo) + '</code>' + (l.area ? ' · ' + esc(area(l.area)) : '') :
+          (l.clase === 'regla' ? 'regla de la lógica' : 'una instancia de Mathlib o un hecho del núcleo de Lean')) + '</div>' +
+        (l.enuncia ? '<div class="enuncia">' + esc(l.enuncia) + '</div>' : '') + '</div>';
+    }).join('');
+    var phi = (p.phi || []).length ? '<div><span class="et">de qué conceptos habla este estado</span><div class="chips">' +
+      p.phi.map(function (c) { return '<span class="chip phi">' + esc(c) + '</span>'; }).join('') + '</div></div>' : '';
+    return '<div class="eslabon"><div class="cab"><span class="k">paso ' + (i + 1) + ' de ' + total + '</span><code>' + esc(p.tactica) + '</code></div>' +
+      '<div class="cuerpo2"><div><span class="et">se tenía</span><pre>' + esc(p.antes) + '</pre></div>' +
+      (p.clasico && p.clasico.length ? '<div class="clasico">Paso clásico: usa ' + p.clasico.map(esc).join(', ') + ' (el tercero excluido).</div>' : '') +
+      (lem ? '<div><span class="et">con qué hecho</span>' + lem + '</div>' : '') +
+      '<div><span class="et">quedó</span>' + queda + '</div>' + phi + '</div></div>';
+  }
+  function vista(e) {
+    var en = e.entendido || {}, of = e.ofrecido || {}, ent = e.entorno, pr = e.prueba || {}, fr = e.frontera || {};
+    var h = '';
+    // 1
+    var act = (en.activados || []).map(function (a) {
+      return '<span class="chip' + (a.sort === 'CONCEPTO' ? ' concepto' : '') + '">' + esc(a.nombre) + ' <span class="s">' + esc(a.sort) + (a.area ? ' · ' + esc(area(a.area)) : '') + '</span></span>';
+    }).join('');
+    h += '<section class="estacion e1"><div class="num">1</div><div class="cuerpo"><h2>Tu pregunta, y lo que se entendió</h2>' +
+      '<p class="que">El grafo lee palabras. Primero se traduce la pregunta al inglés, que es el idioma de Mathlib y de las palabras clave.</p>' +
+      '<p class="consulta">«' + esc(e.consulta) + '»</p><p class="traduccion">' + (en.traducida ? 'traducida: ' : 'en inglés: ') + '<em>' + esc(en.ingles) + '</em></p>' +
+      '<div class="rot">conceptos que se activaron</div>' + (act ? '<div class="chips">' + act + '</div>' : '<p class="nota calla">Ninguno: ninguna palabra de la pregunta casa con los conceptos del grafo.</p>') +
+      '</div></section>';
+    // 2
+    h += '<section class="estacion e2"><div class="num">2</div><div class="cuerpo"><h2>Dónde vive, en la teoría</h2>';
+    if (!ent) {
+      h += '<p class="nota calla">El grafo calla para esta pregunta: no hay un concepto en el que situarla. Es un hueco del grafo, no de la matemática, y se dice en vez de esconderlo.</p>';
+    } else {
+      var cam = ent.camino_de_estudio || [], saltos = ent.saltos || [];
+      var c = '';
+      cam.forEach(function (f, i) {
+        if (i) c += '<span class="salto' + (saltos[i - 1] === 'STUDY' ? ' estudio' : '') + '" title="' + (saltos[i - 1] === 'STUDY' ? 'se estudia antes' : 'hace falta para escribirlo en Lean') + '">' + (saltos[i - 1] === 'STUDY' ? '⇒' : '→') + '</span>';
+        c += nodo(f, i === cam.length - 1);
+      });
+      h += '<p class="que">Tu pregunta cae en <b>' + esc(ent.foco.nombre) + '</b> (<code>' + esc(ent.foco.id) + '</code>), del área <b>' + esc(area(ent.foco.area)) + '</b>.' +
+        (ent.anclas_en && ent.anclas_en.length ? ' Lean declara las constantes que lo denotan en ' + ent.anclas_en.map(area).map(esc).join(' y ') + (ent.area_coincide === false ? ', no exactamente en su área: el grafo agrupa más grueso que Mathlib.' : '.') : '') + '</p>';
+      h += '<div class="rot">el camino desde los fundamentos</div><div class="camino">' + c + '</div>' +
+        '<p class="leyenda">→ hace falta para escribirlo en Lean · ⇒ se estudia antes</p>';
+      if (ent.denota && ent.denota.length) h += '<div class="rot">lo que es en Lean</div><div class="chips">' + ent.denota.map(function (d) { return '<span class="chip lean">' + esc(d) + '</span>'; }).join('') + '</div>';
+      if (ent.teoremas_que_lo_mencionan) h += '<p class="que">' + Number(ent.teoremas_que_lo_mencionan).toLocaleString('es-MX') + ' teoremas de Mathlib mencionan alguna de esas constantes: es el territorio de este concepto.</p>';
+      if ((ent.previos || []).length) h += '<div class="rot">lo que hay que saber antes, y qué de eso certifica Lean</div>' + ent.previos.map(previo).join('');
+      if ((ent.abre || []).length) h += '<div class="rot">lo que abre</div><div class="chips">' + ent.abre.map(function (a) { return '<span class="chip concepto">' + esc(a.nombre) + '</span>'; }).join('') + '</div>';
+      if ((ent.colimites || []).length) h += '<div class="rot">patrones en que entra</div>' + ent.colimites.map(function (k) {
+        return '<p class="que"><b>' + esc(k.apice) + '</b> es colímite de {' + k.componentes.map(esc).join(', ') + '} en el orden ' + (k.orden === 'lean' ? 'de Lean' : 'de estudio') + ': ' + esc(k.estado) + '.</p>'; }).join('');
+    }
+    h += '</div></section>';
+    // 3
+    var nom = Object.keys(of.nombres || {}).map(function (k) { return '<span class="chip lean">' + esc(of.nombres[k]) + ' <span class="s">' + esc(k) + '</span></span>'; }).join('');
+    h += '<section class="estacion e3"><div class="num">3</div><div class="cuerpo"><h2>La frontera: lo que se le dio al modelo, y lo que escribió</h2>' +
+      '<p class="que">Hasta aquí se busca con palabras. El modelo de lenguaje escribe el enunciado formal; el grafo le ofrece nombres de Mathlib comprobados, para que no los invente.</p>' +
+      '<div class="rot">nombres ofrecidos al modelo</div>' + (nom ? '<div class="chips">' + nom + '</div>' : '<p class="nota calla">Ninguno. El modelo formalizó de memoria.</p>') +
+      ((of.modulos || []).length ? '<p class="que">Y sus módulos, que el fichero importa: ' + of.modulos.map(function (m) { return '<code>' + esc(m) + '</code>'; }).join(' ') + '</p>' : '') +
+      '<div class="rot">el enunciado formal</div><pre>' + esc(fr.enunciado) + '</pre>' +
+      '<details><summary>ver la formalización entera</summary><pre>' + esc(fr.codigo) + '</pre></details>' +
+      '<p class="que">De dónde sale: ' + esc(e.origen) + '.</p></div></section>';
+    // 4
+    var vcls = pr.veredicto === 'verificado' ? 'verificado' : (pr.veredicto === 'refutado' ? 'refutado' : 'no');
+    var citados = (pr.hechos || []).filter(function (x) { return x.citado; });
+    var dentro = (pr.hechos || []).filter(function (x) { return !x.citado; });
+    h += '<section class="estacion e4"><div class="num">4</div><div class="cuerpo"><h2>Dónde se buscó y se demostró</h2>' +
+      '<p class="que">Pasada la frontera, busca Lean, sobre la forma del objetivo, en toda la biblioteca. El veredicto lo da el kernel.</p>' +
+      '<span class="veredicto ' + vcls + '">' + esc(pr.veredicto) + '</span>';
+    if (citados.length) {
+      h += '<div class="rot">el hecho de Mathlib que la prueba cita</div>' + citados.map(hecho).join('');
+      var foco = ent && ent.foco && ent.foco.area;
+      var fuera = citados.filter(function (x) { return x.area && foco && x.area !== foco; });
+      if (fuera.length) h += '<p class="que">Fíjate: el hecho vive en ' + esc(area(fuera[0].area)) + ', y tu pregunta cayó en ' + esc(area(foco)) + '. La prueba cruza de área: Mathlib no está ordenado por ramas.</p>';
+    }
+    if (dentro.length || pr.internos) h += '<details><summary>lo que la táctica usó por dentro (' + (dentro.length + (pr.internos || 0)) + ')</summary>' +
+      dentro.map(hecho).join('') + (pr.internos ? '<p class="que">Y ' + pr.internos + ' lemas internos del procedimiento de la táctica, que no son hechos de la teoría.</p>' : '') + '</details>';
+    var pasos = pr.pasos || [];
+    if (pasos.length) h += '<div class="rot">la prueba, paso a paso</div><div class="cadena">' + pasos.map(function (p, i) { return eslabon(p, i, pasos.length); }).join('') + '</div>';
+    else if (pr.ok) h += '<p class="que">La prueba es un solo término: el hecho citado ya es, tal cual, lo que se pedía.</p>';
+    h += '</div></section>';
+    // notas
+    if ((e.notas || []).length) h += '<section class="estacion"><div class="num">✱</div><div class="cuerpo"><h2>Lo que conviene saber de esta respuesta</h2>' +
+      e.notas.map(function (n) { return '<p class="nota' + (/calla/.test(n) ? ' calla' : '') + '">' + esc(n) + '</p>'; }).join('') + '</div></section>';
+    document.getElementById('vista').innerHTML = h;
+  }
+  var ul = document.getElementById('ejemplos');
+  EJ.forEach(function (e, i) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = CORTO[e.clave] || e.consulta;
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      ul.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      vista(e);
+    });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  if (EJ.length) vista(EJ[0]);
+  else document.getElementById('vista').innerHTML = '<p class="nota calla">No hay datos incrustados: ejecuta python -m scripts.entorno_del_alumno --pagina.</p>';
+  var g = D.grafo || {};
+  document.getElementById('pie').innerHTML = 'Datos: <code>data/entorno_del_alumno.json</code> · grafo ' + esc(g.nodos) + ' nodos · ' +
+    esc(g.morfismos) + ' morfismos · huella <code>' + esc(g.hash) + '</code> · Mathlib <code>' + esc((D.mathlib || '').slice(0, 7)) + '</code> · ' + esc(D.fecha) +
+    '. Se regenera con <code>python -m scripts.entorno_del_alumno --pagina</code>: la página no se edita a mano. Leonardo Jiménez Martínez · BIOMAT, Centro de Biomatemáticas.';
+})();
+</script>
