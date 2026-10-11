@@ -476,7 +476,9 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "229 nombres de Mathlib", "en detalle · 21-09-2026", "41 935",
           "catorce mediciones sobre", "§18 de Metamatemático",
           "Las 567 flechas", "22 construcciones nombradas",
-          "cinco traducciones llevan"]
+          "cinco traducciones llevan", "dieciséis mediciones sobre",
+          # antes del entorno del alumno (10-10-2026), que trajo su suite
+          "1407 tests", "1 407 tests", "77 suites"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

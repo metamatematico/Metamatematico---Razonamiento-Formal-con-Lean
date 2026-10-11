@@ -366,6 +366,10 @@ MEDICIONES = (
     # 123 aristas cosidas— como de hoy
     "base_no_es_un_orden.json",
     "conexion_curados_generados.json",
+    # lo que se le enseña al alumno de su teorema: los conceptos que activa,
+    # su camino de estudio y los veredictos de Lean son del grafo de hoy; se
+    # rehace con `python -m scripts.entorno_del_alumno --pagina`
+    "entorno_del_alumno.json",
 )
 
 
