@@ -28,11 +28,22 @@ def datos():
 
 def test_la_pagina_lleva_los_datos_generados(datos):
     """La página no se edita a mano para cambiar una cifra: se regenera. Si los
-    datos incrustados no son los del fichero, alguien tocó uno de los dos."""
+    datos incrustados no son los del fichero, alguien tocó uno de los dos. Lo
+    mismo las dos cifras del mapa —objetos del grafo, teoremas y lemas del
+    índice de Mathlib—, que se escriben desde los datos: una puesta a mano se
+    quedaría vieja sin que nadie lo viera."""
+    from nucleo.lean.nombres import BANCO
     t = io.open(PAGINA, encoding="utf-8").read()
     m = re.search(r'<script id="datos-entorno" type="application/json">(.*?)</script>', t, re.S)
     assert m, "la página perdió su bloque de datos"
     assert json.loads(m.group(1).replace("<\\/", "</")) == datos
+    with io.open(BANCO, encoding="utf-8") as f:
+        assert datos["lemas_de_mathlib"] == sum(1 for linea in f if linea.strip())
+    for ident, esperado in (("n-nodos", datos["grafo"]["nodos"]),
+                            ("n-lemas", datos["lemas_de_mathlib"])):
+        m = re.search(r'<span id="%s">([^<]*)</span>' % ident, t)
+        assert m, "el mapa perdió la cifra %s" % ident
+        assert int(re.sub(r"\D", "", m.group(1))) == esperado, ident
 
 
 def test_cada_ejemplo_trae_sus_cuatro_estaciones(datos):

@@ -5,6 +5,7 @@
   "hash": "fb89bc8faaf214f9"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
+ "lemas_de_mathlib": 183433,
  "fecha": "2026-10-10",
  "ejemplos": [
   {
@@ -781,8 +782,8 @@
      }
     ],
     "prerrequisitos_al_prompt": [
-     "area-analysis",
      "ordered-rings",
+     "area-analysis",
      "zfc-axioms",
      "area-linearalgebra"
     ],
@@ -1007,8 +1008,8 @@
      }
     ],
     "prerrequisitos_al_prompt": [
-     "area-analysis",
      "ordered-rings",
+     "area-analysis",
      "zfc-axioms",
      "area-linearalgebra"
     ],
@@ -1427,8 +1428,8 @@
     "prerrequisitos_al_prompt": [
      "group-theory",
      "area-algebra",
-     "area-grouptheory",
      "zfc-axioms",
+     "area-grouptheory",
      "area-combinatorics"
     ],
     "pilar": "SET"
@@ -1642,10 +1643,10 @@
      }
     ],
     "prerrequisitos_al_prompt": [
-     "area-analysis",
      "limits-continuity",
-     "area-ringtheory",
+     "area-analysis",
      "zfc-axioms",
+     "area-ringtheory",
      "area-algebra"
     ],
     "pilar": "SET"
@@ -1862,8 +1863,8 @@
     ],
     "prerrequisitos_al_prompt": [
      "real-analysis",
-     "area-topology",
      "point-set-topology",
+     "area-topology",
      "zfc-axioms",
      "area-analysis"
     ],

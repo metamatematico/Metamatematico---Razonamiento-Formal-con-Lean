@@ -116,8 +116,14 @@ class SkillCategory:
         self._morphisms: dict[str, Morphism] = {}
 
         # Indices para busqueda rapida
-        self._outgoing: dict[str, set[str]] = {}  # skill_id -> {morphism_ids}
-        self._incoming: dict[str, set[str]] = {}  # skill_id -> {morphism_ids}
+        # skill_id -> {morphism_id: None}. Un dict y no un set: un set de
+        # cadenas se recorre en un orden que cambia con PYTHONHASHSEED, y de
+        # este recorrido salen `dependencies` y `neighbors`, que el contexto
+        # del prompt recorta (`deps[:5]`). Con set, el mismo grafo daba otros
+        # prerrequisitos al modelo en cada proceso (10-10-2026). El dict guarda
+        # el orden en que se declaró el grafo.
+        self._outgoing: dict[str, dict[str, None]] = {}
+        self._incoming: dict[str, dict[str, None]] = {}
         self._identities: dict[str, str] = {}     # skill_id -> identity_morphism_id
 
         # Indices MES v7.0
@@ -165,8 +171,8 @@ class SkillCategory:
         self._skills[skill.id] = node
 
         # Inicializar indices
-        self._outgoing[skill.id] = set()
-        self._incoming[skill.id] = set()
+        self._outgoing[skill.id] = {}
+        self._incoming[skill.id] = {}
 
         # Indices MES v7.0
         self._by_level[skill.level].add(skill.id)
@@ -355,8 +361,8 @@ class SkillCategory:
     def _add_morphism_internal(self, morphism: Morphism) -> None:
         """Anadir morfismo (interno)."""
         self._morphisms[morphism.id] = morphism
-        self._outgoing[morphism.source_id].add(morphism.id)
-        self._incoming[morphism.target_id].add(morphism.id)
+        self._outgoing[morphism.source_id][morphism.id] = None
+        self._incoming[morphism.target_id][morphism.id] = None
 
         # ÍNDICE DEL COCIENTE DELGADO — no es la categoría.
         #
@@ -391,8 +397,8 @@ class SkillCategory:
 
         morphism = self._morphisms[morphism_id]
 
-        self._outgoing[morphism.source_id].discard(morphism_id)
-        self._incoming[morphism.target_id].discard(morphism_id)
+        self._outgoing[morphism.source_id].pop(morphism_id, None)
+        self._incoming[morphism.target_id].pop(morphism_id, None)
 
         # Limpiar indice de pares
         pair = (morphism.source_id, morphism.target_id)
@@ -512,16 +518,17 @@ class SkillCategory:
         ]
 
     def neighbors(self, skill_id: str) -> list[str]:
-        """Skills adyacentes (tanto entrantes como salientes)."""
-        neighbors = set()
+        """Skills adyacentes (tanto entrantes como salientes), sin repetir y
+        en orden fijo: primero los salientes, luego los entrantes."""
+        neighbors: dict[str, None] = {}
 
         for mor in self.outgoing_morphisms(skill_id):
             if mor.target_id != skill_id:  # Excluir identidad
-                neighbors.add(mor.target_id)
+                neighbors[mor.target_id] = None
 
         for mor in self.incoming_morphisms(skill_id):
             if mor.source_id != skill_id:
-                neighbors.add(mor.source_id)
+                neighbors[mor.source_id] = None
 
         return list(neighbors)
 
