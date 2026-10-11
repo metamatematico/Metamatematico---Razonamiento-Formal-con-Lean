@@ -8,6 +8,11 @@ Verifica:
 - Operaciones atomicas (merge, split, reweight)
 """
 
+import os
+import subprocess
+import sys
+import textwrap
+
 import pytest
 
 from nucleo.types import Skill, MorphismType, PillarType
@@ -309,3 +314,35 @@ class TestAristasDuplicadas:
                      if m.morphism_type != MorphismType.IDENTITY]
         assert len(salientes) == 1
         assert len(entrantes) == 1
+
+
+class TestOrdenDeterminista:
+    """El orden de `dependencies` y `neighbors` no puede depender de la semilla
+    de hash. El contexto del prompt los recorta (`deps[:5]`), y con los índices
+    guardados en `set` el mismo grafo daba otros prerrequisitos al modelo en
+    cada proceso (10-10-2026)."""
+
+    CODIGO = textwrap.dedent('''
+        import hashlib
+        from nucleo.core import Nucleo
+        from nucleo.graph.category import SkillCategory
+        n = Nucleo.__new__(Nucleo)
+        n._graph = SkillCategory()
+        Nucleo._load_foundational_skills(n)
+        g = n._graph
+        h = hashlib.sha256()
+        for s in g.skill_ids:
+            h.update(repr((s, g.dependencies(s), g.neighbors(s))).encode())
+        print(h.hexdigest())
+    ''')
+
+    def test_dependencias_y_vecinos_no_dependen_de_la_semilla(self):
+        raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        huellas = set()
+        for semilla in ("1", "2", "3"):
+            env = dict(os.environ, PYTHONHASHSEED=semilla, PYTHONIOENCODING="utf-8")
+            r = subprocess.run([sys.executable, "-c", self.CODIGO], cwd=raiz, env=env,
+                               capture_output=True, text=True, timeout=300)
+            assert r.returncode == 0, r.stderr[-800:]
+            huellas.add(r.stdout.strip().splitlines()[-1])
+        assert len(huellas) == 1, "dependencies/neighbors cambian de orden con PYTHONHASHSEED"

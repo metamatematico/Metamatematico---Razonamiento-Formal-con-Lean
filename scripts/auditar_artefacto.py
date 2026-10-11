@@ -478,7 +478,12 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "Las 567 flechas", "22 construcciones nombradas",
           "cinco traducciones llevan", "dieciséis mediciones sobre",
           # antes del entorno del alumno (10-10-2026), que trajo su suite
-          "1407 tests", "1 407 tests", "77 suites"]
+          "1407 tests", "1 407 tests", "77 suites",
+          # el mapa del entorno daba una cifra redonda que nada medía; el
+          # índice tiene la suya, y la página la lee de los datos
+          "200 000 declaraciones", "200 mil declaraciones", "nueve preguntas reales",
+          # antes del test de orden determinista del grafo (10-10-2026)
+          "1412 tests", "1 412 tests"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

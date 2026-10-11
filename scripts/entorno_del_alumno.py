@@ -349,6 +349,7 @@ def main(pagina: bool = False) -> int:
     from nucleo.graph.huella import huella, mathlib_fijada
     from nucleo.graph.traductor import al_ingles
     from nucleo.lazo.phi import indice
+    from nucleo.lean.nombres import BANCO
     from nucleo.lean.sesion import SesionLean
     from scripts.verdad_en_lean import denotaciones
 
@@ -391,7 +392,11 @@ def main(pagina: bool = False) -> int:
                 ej["clave"], foco or "—", prueba["veredicto"], len(prueba["pasos"]),
                 len(prueba["hechos"])))
 
-    datos = {"grafo": huella(g), "mathlib": mathlib_fijada(),
+    # cuántos teoremas y lemas tiene el índice de Mathlib: la página lo dice
+    # en su mapa, y de aquí lo lee para no escribir una cifra a mano
+    with io.open(BANCO, encoding="utf-8") as f:
+        lemas = sum(1 for linea in f if linea.strip())
+    datos = {"grafo": huella(g), "mathlib": mathlib_fijada(), "lemas_de_mathlib": lemas,
              "fecha": time.strftime("%Y-%m-%d"), "ejemplos": ejemplos}
     io.open(SALIDA, "w", encoding="utf-8", newline="\n").write(
         json.dumps(datos, ensure_ascii=False, indent=1))
@@ -409,7 +414,14 @@ def incrustar(datos: dict) -> None:
     i = t.index(a) + len(a)
     j = t.index("</script>", i)
     js = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    io.open(PAGINA, "w", encoding="utf-8", newline="").write(t[:i] + js + t[j:])
+    t = t[:i] + js + t[j:]
+    # las dos cifras del mapa, escritas también en el HTML para quien lo lee
+    # sin JavaScript; salen de los mismos datos
+    for ident, n in (("n-nodos", datos["grafo"]["nodos"]), ("n-lemas", datos.get("lemas_de_mathlib"))):
+        if n:
+            cifra = "{:,}".format(n).replace(",", "&nbsp;")
+            t = re.sub(r'(<span id="%s">)[^<]*(</span>)' % ident, r"\g<1>" + cifra + r"\g<2>", t)
+    io.open(PAGINA, "w", encoding="utf-8", newline="").write(t)
     print("-> %s" % PAGINA)
 
 
