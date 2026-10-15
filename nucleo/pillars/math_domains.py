@@ -2099,8 +2099,17 @@ INTER_PILLAR_TRANSLATIONS = [
     # Algebra <-> Category Theory
     ("homological-algebra", "algebraic-topology", MorphismType.ANALOGY,
      {"analogy": "homology-in-algebra-and-topology"}),
+    # LA TRADUCCION LLEVA SU TEOREMA (14-10-2026): es la inmersion de
+    # Freyd–Mitchell, `CategoryTheory.Abelian.freyd_mitchell`. Toda categoria
+    # abeliana entra plena, fiel y exactamente en una de modulos, y por eso lo
+    # que se demuestra para modulos se traslada a ella. La flecha ya existia;
+    # se le pone la construccion en vez de anadir otra paralela que diria lo
+    # mismo. Y es TRADUCCION, no DEPENDENCIA: con la dependencia de arriba
+    # cerraria un ciclo y el orden de Lean dejaria de ser antisimetrico.
     ("homological-algebra", "homological-algebra-cat", MorphismType.TRANSLATION,
-     {"translation": "module-to-abelian-category"}),
+     {"translation": "module-to-abelian-category",
+      "construccion": "freyd-mitchell",
+      "teorema_lean": "ConstruccionesNombradas.freyd_mitchell_traduccion"}),
     # Geometry <-> Category Theory
     ("algebraic-geometry", "homological-algebra-cat", MorphismType.STUDY,
      {"relation": "sheaf-cohomology-via-derived-categories"}),
