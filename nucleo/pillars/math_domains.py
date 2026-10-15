@@ -2088,8 +2088,14 @@ INTER_PILLAR_TRANSLATIONS = [
     # El orden de ENSEÑANZA no se perdio para siempre: desde el 02-10-2026 es
     # una flecha de estudio, `homological-algebra => homological-algebra-cat`
     # (ver su definicion), y en el orden de estudio anula a esta.
+    #
+    # LA CONSTRUCCION QUE LA REALIZA (14-10-2026): los modulos sobre un anillo
+    # forman una categoria abeliana, la instancia `ModuleCat.abelian` de
+    # Mathlib. El testigo la cita por su nombre.
     ("homological-algebra-cat", "homological-algebra", MorphismType.DEPENDENCY,
-     {"relation": "complexes-live-over-an-abelian-category"}),
+     {"relation": "complexes-live-over-an-abelian-category",
+      "construccion": "modulos-abeliana",
+      "teorema_lean": "ConstruccionesNombradas.modulos_abeliana"}),
     # Algebra <-> Category Theory
     ("homological-algebra", "algebraic-topology", MorphismType.ANALOGY,
      {"analogy": "homology-in-algebra-and-topology"}),
