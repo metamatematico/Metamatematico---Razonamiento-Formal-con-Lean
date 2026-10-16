@@ -9,7 +9,7 @@ rl:
   # Pesos de recompensa
   lambda_1: 0.1   # Eficiencia
   lambda_2: 0.05  # Organizacion
-  lambda_3: 0.2   # Emergencia
+  lambda_3: 0.2   # Patron nuevo (la v6.0 lo llamaba emergencia)
 
   # Penalizaciones
   alpha: 0.1      # Por skill usado

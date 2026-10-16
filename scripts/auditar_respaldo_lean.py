@@ -107,9 +107,9 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
      "IsJoin equivale a IsColimit de Mathlib"),
     ("complexificacion.py", "complexificar", "eta_es_colimite",
      "todo patron adquiere colimite en K': el hueco se cierra por construccion"),
-    ("complexificacion.py", "_id_emergente", "SC_homologos_mismo_colimite",
+    ("complexificacion.py", "_id_de_ligadura", "SC_homologos_mismo_colimite",
      "el id deriva del CONJUNTO DE COTAS: homologos comparten objeto (SC)"),
-    ("complexificacion.py", "ObjetoEmergente", "hueco_iff_objeto_nuevo",
+    ("complexificacion.py", "Ligadura", "hueco_iff_objeto_nuevo",
      "los huecos son exactamente los objetos que no vienen de K"),
     ("complexificacion.py", "ResultadoComplexificacion", "eta_eq_iota_of_isLUB",
      "lo que ya tenia colimite no recibe objeto nuevo: la preservacion"),
@@ -209,8 +209,8 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
      "compatibilidad (Def 3.2) = ley de funtor sobre el orden del tiempo"),
     ("evolution.py", "apply_option", "eliminado_es_absorbente",
      "lo eliminado no vuelve: ninguna composicion posterior lo recupera"),
-    ("evolution.py", "measure_emergence", "soloCrece_cadena",
-     "emergence_ratio es comparable entre tiempos si nada se elimina"),
+    ("evolution.py", "measure_complex_links", "soloCrece_cadena",
+     "complex_ratio es comparable entre tiempos si nada se elimina"),
     ("evolution.py", "detect_complex_links", "complex_needs_unconnected",
      "un enlace complejo exige descomposiciones intermedias no conectadas"),
 ]
@@ -248,7 +248,8 @@ def operaciones_python() -> dict:
     nombrar una funcion de Python INEXISTENTE y pasar como "sin respaldo" sin
     que nadie lo notara. Ocurrio: `complexify`, `transition_functor` y
     `detect_emergence` no existen; las reales se llaman `apply_option`,
-    `TransitionFunctor` y `measure_emergence`.
+    `TransitionFunctor` y `measure_complex_links` (hasta el 15-10-2026,
+    `measure_emergence`: contaba enlaces complejos, no emergencia).
     """
     out = {}
     for modulo, ruta in UBICACION.items():

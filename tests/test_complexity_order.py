@@ -1,5 +1,5 @@
 """
-Tests for the emergent complexity order (cn) hierarchy.
+Tests for the complexity order (cn) hierarchy.
 
 Verifies that:
   - cn(X) = 0 for atomic skills (no colimit registration)
@@ -389,7 +389,7 @@ class TestBuildHierarchyToFixpoint:
 #
 # level y cn son magnitudes ORTOGONALES y no deben pisarse:
 #   level = profundidad taxonomica (curada por el humano, estatica)
-#   cn    = orden de complejidad constructivo (emergente, lo fija el sistema)
+#   cn    = orden de complejidad constructivo (calculado, lo fija el sistema)
 #
 # Antes, apply_complexity_order escribia cn dentro de level. Con 0 colimites
 # registrados eso aplanaba los 172 skills del grafo real al nivel 0, destruyendo
@@ -463,7 +463,7 @@ class TestLevelCnSeparation:
 
 
 # ---------------------------------------------------------------------------
-# Altura no es emergencia
+# Altura no es irreducibilidad
 # ---------------------------------------------------------------------------
 
 class TestOrdenIrreducible:
@@ -557,13 +557,14 @@ class TestOrdenIrreducible:
                      for c in cb.all_colimits if c.skill_id == k and c.pattern_id]
             assert any(all(o.get(x, 0) == 0 for x in comps) for comps in bajas)
 
-    def test_los_emergentes_de_verdad(self, sistema):
-        """La cifra que el sistema debe publicar cuando afirme emergencia EN
-        EL MODELO DELGADO. NO es `max_cn`, que valia 3 por `graded-objects`,
+    def test_los_de_orden_irreducible_alto(self, sistema):
+        """La cifra de orden que el sistema publica EN EL MODELO DELGADO.
+        Hasta el 15-10-2026 este test se llamaba «los emergentes de verdad».
+        NO es `max_cn`, que valia 3 por `graded-objects`,
         un inflado; desde el 02-10-2026 vale 2, porque en el orden de estudio
         `homological-algebra` ya no es colimite y nada se infla debajo.
 
-        Y ni siquiera estos dos son emergencia de Ehresmann: en una categoria
+        Y no son emergencia de Ehresmann: en una categoria
         delgada todo colimite iterado se aplana (`lub_de_lubs`), y el orden
         irreducible de aqui es una altura sobre las descomposiciones que el
         sistema registra. La emergencia en su sentido —un enlace COMPLEJO que
@@ -594,21 +595,21 @@ class TestOrdenIrreducible:
         orden 3. Cada paso es una flecha de la jerarquia algebraica, no una
         flecha al reves como la de los haces.
         """
-        from nucleo.graph.complexity import objetos_emergentes
+        from nucleo.graph.complexity import objetos_de_orden_alto
         g, _pm, cb, cn = sistema
         assert max(cn.values()) == 3
-        assert set(objetos_emergentes(g, cb)) == {"affine-varieties", "convexity",
+        assert set(objetos_de_orden_alto(g, cb)) == {"affine-varieties", "convexity",
                                                   "ordered-rings"}
         from nucleo.graph.complexity import orden_irreducible
         assert max(orden_irreducible(g, cb).values()) == 3
 
-    def test_un_emergente_no_tiene_ninguna_descomposicion_baja(self, sistema):
+    def test_uno_de_orden_alto_no_tiene_ninguna_descomposicion_baja(self, sistema):
         """Lo que significa ser irreducible: TODA descomposicion tiene alguna
         componente que a su vez es colimite."""
-        from nucleo.graph.complexity import orden_irreducible, objetos_emergentes
+        from nucleo.graph.complexity import orden_irreducible, objetos_de_orden_alto
         g, pm, cb, _cn = sistema
         o = orden_irreducible(g, cb)
-        for obj in objetos_emergentes(g, cb):
+        for obj in objetos_de_orden_alto(g, cb):
             ds = [pm.get_pattern(c.pattern_id) for c in cb.all_colimits
                   if c.skill_id == obj and c.pattern_id]
             ds = [d for d in ds if d is not None]

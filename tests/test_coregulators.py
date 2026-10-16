@@ -209,12 +209,14 @@ class TestStrategicCR:
         """Con enlaces complejos de Ehresmann, propone ligadura.
 
         El testigo ya no es "componer dos flechas": eso no produce enlaces
-        complejos bajo la definicion correcta. Se reutiliza el grafo de
-        test_emergence: dos colimites cuyas descomposiciones no estan
-        conectadas por ningun clúster.
+        complejos bajo la definicion correcta. Se reutiliza el de
+        tests/test_enlaces_complejos.py: a → c, composicion de simples a
+        traves de un b multifacetico, que no es simple. (Hasta el 15-10-2026
+        se usaba un enlace sin explicar, que el clasificador contaba como
+        complejo.)
         """
-        from tests.test_emergence import _emergencia
-        g, pm, cb = _emergencia()
+        from tests.test_enlaces_complejos import _complejo
+        g, pm, cb = _complejo()
 
         cr = StrategicCoRegulator(
             frequency=1, pattern_manager=pm, colimit_builder=cb

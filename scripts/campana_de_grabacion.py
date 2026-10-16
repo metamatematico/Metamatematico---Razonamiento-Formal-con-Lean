@@ -38,7 +38,7 @@ comparación queda hecha para siempre y `replay.py` la repite gratis.
                       `_find_relevant_context` ENTERO y con él se iban también
                       los imports, así que no aislaba el vocabulario
     con-estructura    completo MÁS el bloque estructural que hoy está apagado
-                      (prerrequisitos, tácticas y competencia emergente), que
+                      (prerrequisitos, tácticas y concepto compuesto), que
                       es la otra capacidad sin evidencia
 
 Con tres configuraciones el mismo gasto contesta DOS preguntas: si el

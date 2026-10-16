@@ -54,12 +54,15 @@ class CategorySnapshot:
         skills: Copia de skills en el momento t
         morphisms: Copia de morfismos en el momento t
         stats: Estadisticas del grafo en t
+        complex_link_ids: Enlaces complejos en t, clasificados AL TOMAR la
+            instantanea con la misma definicion que el instante actual
         created_at: Momento real de creacion
     """
     timestamp: int
     skills: dict[str, Skill] = field(default_factory=dict)
     morphisms: dict[str, Morphism] = field(default_factory=dict)
     stats: dict[str, Any] = field(default_factory=dict)
+    complex_link_ids: list[str] = field(default_factory=list)
     created_at: datetime = field(default_factory=datetime.now)
 
     @property
@@ -258,11 +261,20 @@ class EvolutionarySystem:
         for morph in self._graph.morphisms:
             morphisms[morph.id] = copy.copy(morph)
 
+        # Los enlaces complejos se clasifican AHORA, con la misma definicion
+        # que el instante actual. Despues ya no se puede: el grafo vivo cambia
+        # y los gestores no guardan su pasado. Hasta el 15-10-2026 se contaban
+        # para un t pasado los morfismos con `composed_from` —otra magnitud—, y
+        # el crecimiento comparaba dos cosas distintas.
+        complejos = [m.id for m in self._graph.get_complex_links(
+            self._pattern_manager, self._colimit_builder)]
+
         return CategorySnapshot(
             timestamp=t,
             skills=skills,
             morphisms=morphisms,
             stats=dict(self._graph.stats),
+            complex_link_ids=complejos,
         )
 
     def get_snapshot(self, t: int) -> Optional[CategorySnapshot]:
@@ -506,16 +518,17 @@ class EvolutionarySystem:
                 del self._functors[(t1, t2)]
 
     # =========================================================================
-    # EMERGENCIA (Def 6.3, Thm 8.6 v7.0)
+    # ENLACES COMPLEJOS (Def 6.3, Thm 8.6 v7.0)
     # =========================================================================
 
     def detect_complex_links(self, t: Optional[int] = None) -> list[str]:
         """
         Encontrar enlaces complejos en Skill_t (Def 6.3 v7.0).
 
-        Los enlaces complejos son composiciones de simples que NO
-        factorizan a traves de un unico cluster. Representan
-        propiedades emergentes del sistema.
+        Un enlace complejo es una composicion de simples que no es simple
+        (EhresmannLinks.lean). Es la condicion necesaria de la emergencia, no
+        la emergencia: esta exige ademas que un enlace complejo impida aplanar
+        una descomposicion (`multiplicidad_declarada.analizar`).
 
         Args:
             t: Tiempo a inspeccionar (None = actual)
@@ -524,16 +537,11 @@ class EvolutionarySystem:
             Lista de IDs de morfismos complejos
         """
         if t is not None and t != self._current_time:
-            # Para tiempos pasados, usar snapshot (solo structural check)
+            # Tiempos pasados: lo que se clasifico al tomar la instantanea.
             snap = self._snapshots.get(t)
             if not snap:
                 return []
-            # No podemos clasificar links en un snapshot sin el grafo vivo
-            # Retornamos los que estan marcados como compuestos
-            return [
-                mid for mid, morph in snap.morphisms.items()
-                if morph.metadata.get("composed_from")
-            ]
+            return list(snap.complex_link_ids)
 
         # Tiempo actual: usar el grafo vivo
         return [
@@ -542,25 +550,25 @@ class EvolutionarySystem:
             )
         ]
 
-    def measure_emergence(self, t: Optional[int] = None) -> dict[str, Any]:
+    def measure_complex_links(self, t: Optional[int] = None) -> dict[str, Any]:
         """
-        Medir emergencia en Skill_t (Thm 8.6 v7.0).
+        Medir los enlaces complejos de Skill_t (Thm 8.6 v7.0).
 
-        La emergencia se manifiesta a traves de enlaces complejos:
-        propiedades del sistema compuesto que no se reducen a
-        ningun subsistema individual.
+        La v7.0 llama a esto «emergencia», y no lo es: cuenta enlaces
+        complejos, que son su condicion necesaria. Si hay emergencia lo decide
+        `multiplicidad_declarada.analizar` (data/emergencia.json).
 
         Metricas:
         - num_complex_links: cantidad de enlaces complejos
         - max_level: maximo nivel jerarquico alcanzado
         - complexity_growth: crecimiento respecto a t-1
-        - emergence_ratio: proporcion de enlaces complejos
+        - complex_ratio: proporcion de enlaces complejos
 
         Args:
             t: Tiempo a medir (None = actual)
 
         Returns:
-            Dict con metricas de emergencia
+            Dict con las metricas de enlaces complejos
         """
         current_t = t if t is not None else self._current_time
 
@@ -581,7 +589,7 @@ class EvolutionarySystem:
             elif num_complex > 0:
                 complexity_growth = 1.0  # Infinito, cap at 1.0
 
-        emergence_ratio = (
+        complex_ratio = (
             num_complex / max(total_morphisms, 1)
         )
 
@@ -589,7 +597,7 @@ class EvolutionarySystem:
             "num_complex_links": num_complex,
             "max_level": max_level,
             "complexity_growth": complexity_growth,
-            "emergence_ratio": emergence_ratio,
+            "complex_ratio": complex_ratio,
             "timestamp": current_t,
         }
 
@@ -614,26 +622,27 @@ class EvolutionarySystem:
             "time": self._current_time,
         }
 
-    def verify_emergence_growth(self) -> dict[str, Any]:
+    def verify_complex_link_growth(self) -> dict[str, Any]:
         """
-        Theorem 8.6 (Emergence): After merge with complex link,
-        max complexity order should grow.
+        Theorem 8.6 (v7.0 lo titula «Emergence»): after merge with complex
+        link, max complexity order should grow.
 
-        Compares emergence metrics between current and previous time step.
+        Lo que se comprueba es el crecimiento de los enlaces complejos y del
+        nivel maximo entre el instante actual y el anterior, no emergencia.
 
         Returns:
-            Dict with emergence growth verification
+            Dict with the complex-link growth verification
         """
-        current = self.measure_emergence()
+        current = self.measure_complex_links()
 
         if self._current_time == 0:
             return {
                 "satisfies": True,
                 "reason": "Initial state (t=0), no growth to measure",
-                "current_emergence": current,
+                "current_complex_links": current,
             }
 
-        prev = self.measure_emergence(self._current_time - 1)
+        prev = self.measure_complex_links(self._current_time - 1)
         grew = current["num_complex_links"] >= prev["num_complex_links"]
         max_level_grew = current["max_level"] >= prev["max_level"]
 
@@ -674,19 +683,19 @@ class EvolutionarySystem:
             Dict with status of each theorem
         """
         consistency = self.verify_consistency()
-        emergence = self.verify_emergence_growth()
+        crecimiento = self.verify_complex_link_growth()
         coverage = self.verify_coverage_preservation()
 
         all_satisfied = (
             consistency["satisfies"]
-            and emergence["satisfies"]
+            and crecimiento["satisfies"]
             and coverage["satisfies"]
         )
 
         return {
             "all_satisfied": all_satisfied,
             "8.5_consistency": consistency,
-            "8.6_emergence": emergence,
+            "8.6_complex_link_growth": crecimiento,
             "8.7_coverage_preservation": coverage,
         }
 
@@ -697,12 +706,12 @@ class EvolutionarySystem:
     @property
     def stats(self) -> dict[str, Any]:
         """Estadisticas del sistema evolutivo."""
-        emergence = self.measure_emergence()
+        complejos = self.measure_complex_links()
         return {
             "current_time": self._current_time,
             "num_snapshots": len(self._snapshots),
             "num_functors": len(self._functors),
             "current_skills": self._graph.stats["num_skills"],
             "current_morphisms": self._graph.stats["num_morphisms"],
-            "emergence": emergence,
+            "complex_links": complejos,
         }

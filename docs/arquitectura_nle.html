@@ -266,7 +266,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
     459 teoremas Lean · 0 sorry<br>
-    1413 tests · 78 suites
+    1418 tests · 78 suites
   </p>
 </nav>
 
@@ -296,7 +296,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     ya es un tipo, y quien busca bien sobre tipos es Lean. Ésa es la
     <em>frontera de formalización</em>, y de ella salen las cinco capas: tres
     antes (lengua, concepto, territorio), dos después (evidencia,
-    emergencia).</p>
+    ligadura).</p>
     <p class="lede">Sirve a quien <strong>estudia</strong> —un veredicto sobre
     lo que uno mismo escribió, no sobre lo que dice el libro—, a quien
     <strong>enseña</strong> —comprobar que un enunciado dice lo que uno cree
@@ -310,7 +310,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
       <div><div class="n">459</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">1413</div><div class="l">tests en verde</div></div>
+      <div><div class="n">1418</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -894,7 +894,7 @@ svg .sLine{stroke:var(--muted); fill:none}
                   <b>LEAN VERIFICA</b>
                        │
   <b>L3  EVIDENCIA</b>    forma del objetivo → qué cierra     DESPUÉS
-  <b>L4  EMERGENCIA</b>   colímites sobre teoremas aceptados
+  <b>L4  LIGADURA</b>     colímites sobre teoremas aceptados
                        │
                   <b>LA RESPUESTA</b>   veredicto delante del texto</pre>
 
@@ -928,7 +928,7 @@ svg .sLine{stroke:var(--muted); fill:none}
           <tr><td><strong>L2</strong> territorio</td><td><span class="pill">alcance, sin nombres</span></td><td>— por diseño</td><td>no transfiere</td></tr>
           <tr><td><strong>Lean</strong></td><td><span class="pill v">sí</span></td><td><code>verificacion_con_lean</code><span class="sub">la excepción declarada: no pasa por la regla</span></td><td>el veredicto</td></tr>
           <tr><td><strong>L3</strong> evidencia</td><td><span class="pill v">sí · desde el 10-09</span></td><td><code>modelo_de_orden_de_cascada</code></td><td class="mono">0,621 vs 0,318<br>1,57 vs 2,44 posiciones</td></tr>
-          <tr><td><strong>L4</strong> emergencia</td><td><span class="pill v">sí · desde el 10-09</span></td><td>siembra al arrancar<span class="sub">28 pares con exceso ≥ 1,5</span></td><td class="mono">exceso hasta +6,74</td></tr>
+          <tr><td><strong>L4</strong> ligadura</td><td><span class="pill v">sí · desde el 10-09</span></td><td>siembra al arrancar<span class="sub">28 pares con exceso ≥ 1,5</span></td><td class="mono">exceso hasta +6,74</td></tr>
           <tr><td>bloque estructural<span class="sub">la explicabilidad en el prompt</span></td><td><span class="pill a">no</span></td><td><code>contexto_estructural_en_el_prompt</code></td><td>sin evidencia — el decisor lo deja fuera</td></tr>
           <tr><td><strong>sesión de Lean</strong><span class="sub">la cascada, sobre la sesión viva</span></td><td><span class="pill v">sí · desde el 21-09</span></td><td><code>cascada_por_estado</code></td><td class="mono">mismos 9 cierres<br>fallos: 276 s → 40,4 s</td></tr>
           <tr><td><strong>lazo por pasos</strong><span class="sub">mediador, proponentes, φ</span></td><td><span class="pill a">no</span></td><td><code>lazo_por_pasos</code></td><td>construido; su puerta con modelo no se ha corrido (<a href="#lazo">§19</a>)</td></tr>
@@ -1053,8 +1053,8 @@ svg .sLine{stroke:var(--muted); fill:none}
 
     <div class="nota">
       <b>Lo que sigue fuera, y por qué</b>
-      <p>El bloque estructural —prerrequisitos, tácticas sugeridas, competencia
-      emergente y skills que suelen acompañar, que es lo que el grafo sabe por
+      <p>El bloque estructural —prerrequisitos, tácticas sugeridas, concepto
+      compuesto y skills que suelen acompañar, que es lo que el grafo sabe por
       sus <em>aristas</em>— está escrito y <strong>apagado</strong>. Su efecto
       sólo se ve en lo que el modelo escribe, y eso cuesta una llamada. Este
       repositorio ya ha medido <strong>dos veces</strong> que añadir contenido
@@ -1115,7 +1115,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     bate al nulo fuerte por 0,87 posiciones. Es la pieza que más mejora la
     búsqueda de todo el sistema.</p>
 
-    <h4>L4 — Emergencia</h4>
+    <h4>L4 — Ligadura</h4>
     <p><strong>Por qué.</strong> El paisaje de CR_org, de donde salen los
     patrones que se ligan en colímites, se alimentaba de lo que el emparejador
     léxico <em>adivinaba</em>: el grafo llevaba la cuenta de sus propias
@@ -1123,7 +1123,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     <strong>Qué hace.</strong> Dos conceptos coocurren si un teorema que Lean
     <em>aceptó</em> habla de los dos — 40 025 teoremas de Mathlib, corregido por
     frecuencia.<br>
-    <strong>Qué muestra.</strong> Que los pares que emergen son relaciones
+    <strong>Qué muestra.</strong> Que los pares que coocurren son relaciones
     genuinas, medidas por el exceso sobre lo esperado:</p>
 
     <div class="tabla">
@@ -3741,7 +3741,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
     </div>
 
     <div class="nota a">
-      <b>La emergencia, sin delgadez: lo que decide Lean</b>
+      <b>La emergencia, buscada sin delgadez: no aparece</b>
       <p>Lo que el grafo llamaba emergencia aparecía y desaparecía con cada
       flecha corregida: era el preorden, no la matemática. En una categoría
       delgada nada sube de orden 1 (<code>lub_de_lubs</code>), y tampoco en la
@@ -4177,7 +4177,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <section id="tests">
     <div class="head"><span class="num">18</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>1 413 tests en 78 suites</strong>, verdes en los dos intérpretes
+    <p><strong>1 418 tests en 78 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>

@@ -160,7 +160,7 @@ class TestRewardComponents:
             r_task=5.0,
             r_efficiency=-0.5,
             r_organization=0.1,
-            r_emergence=1.0
+            r_new_pattern=1.0
         )
 
         # Con pesos por defecto: 5 + 0.1*(-0.5) + 0.05*0.1 + 0.2*1.0
@@ -175,7 +175,7 @@ class TestRewardComponents:
             r_task=10.0,
             r_efficiency=-1.0,
             r_organization=0.5,
-            r_emergence=0.0
+            r_new_pattern=0.0
         )
 
         total = rewards.total(lambda_1=0.5, lambda_2=0.5, lambda_3=0.0)

@@ -14,6 +14,12 @@ Ehresmann:
     mediante la complexificacion, y el objeto nuevo que aparece es
     precisamente el fenomeno emergente.
 
+Eso propone Ehresmann. Aqui el objeto nuevo NO es emergente: `eta(P)` tiene
+orden irreducible 1, siempre (`ComplexificacionLibre.lean`,
+`Nucleo._complexificar_hasta_punto_fijo`). Por eso se llama `Ligadura`: es el
+colimite que liga el patron, y nada mas. Hasta el 15-10-2026 se llamaba
+`ObjetoEmergente`.
+
 Mientras el sistema no complexifique, K' = K, y la pregunta por el orden de
 complejidad no llega a plantearse: no hay nada que reducir porque no se
 construyo nada.
@@ -73,8 +79,9 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass
-class ObjetoEmergente:
-    """Un objeto que la complexificacion añadio a K'."""
+class Ligadura:
+    """La ligadura de un patron: el colimite que la complexificacion añadio a
+    K'. No es un objeto emergente: su orden irreducible es 1."""
     skill_id: str
     component_ids: list[str]
     cotas: list[str]                 # las cotas superiores que lo definen
@@ -84,13 +91,13 @@ class ObjetoEmergente:
         comps = ", ".join(self.component_ids[:3])
         if len(self.component_ids) > 3:
             comps += f" (+{len(self.component_ids) - 3})"
-        return f"ObjetoEmergente({self.skill_id} = join[{comps}])"
+        return f"Ligadura({self.skill_id} = join[{comps}])"
 
 
 @dataclass
 class ResultadoComplexificacion:
     """Lo que produjo un paso K -> K'."""
-    nuevos: list[ObjetoEmergente] = field(default_factory=list)
+    nuevos: list[Ligadura] = field(default_factory=list)
     huecos_cerrados: int = 0
     colimites_preservados: list[str] = field(default_factory=list)
     colimites_rotos: list[str] = field(default_factory=list)
@@ -107,6 +114,12 @@ class ResultadoComplexificacion:
     #: co-cono, porque `camino directo` y `camino por el enlace` son dos
     #: caminos paralelos que la congruencia automatica no identifica.
     relaciones_nuevas: list = field(default_factory=list)
+    #: Huecos de K que el caso delgado no cierra: una componente es cota de
+    #: todas, luego en el preorden ese patron YA tiene supremo —la
+    #: componente— y solo falla como co-cono en K, que no es delgada. Meter
+    #: eta(P) entre las componentes y esa cota la dejaria por encima y por
+    #: debajo de eta(P): un ciclo, y el orden deja de ser antisimetrico.
+    huecos_de_K: list = field(default_factory=list)
 
     @property
     def preserva(self) -> bool:
@@ -119,11 +132,12 @@ class ResultadoComplexificacion:
                     f"{len(self.colimites_rotos)} colimites rotos)")
         return (f"ResultadoComplexificacion(+{len(self.nuevos)} objetos, "
                 f"{self.huecos_cerrados} huecos cerrados, "
+                f"{len(self.huecos_de_K)} de K sin cerrar, "
                 f"{len(self.colimites_preservados)} colimites preservados, "
                 f"{len(self.colimites_rotos)} rotos)")
 
 
-def _id_emergente(cotas: frozenset[str]) -> str:
+def _id_de_ligadura(cotas: frozenset[str]) -> str:
     """
     Id estable a partir del CONJUNTO DE COTAS, no de las componentes.
 
@@ -133,7 +147,7 @@ def _id_emergente(cotas: frozenset[str]) -> str:
     se violaria SC — la deficiencia (b) que Ehresmann señala en §3.2.
     """
     h = hashlib.sha1("|".join(sorted(cotas)).encode("utf-8")).hexdigest()[:8]
-    return f"emergente-{h}"
+    return f"ligadura-{h}"
 
 
 def _minimales(ids: list[str], graph: "SkillCategory") -> list[str]:
@@ -215,7 +229,7 @@ def complexificar(
             previos.append((col.skill_id, list(pat.component_ids)))
 
     # ── Agrupar los huecos por campo de cotas: SC ──────────────────────────
-    por_cotas: dict[frozenset, ObjetoEmergente] = {}
+    por_cotas: dict[frozenset, Ligadura] = {}
     sin_cotas = 0
     for gap in gaps:
         # Un hueco YA CERRADO no vuelve a abrirse. Sin esta guarda el paso no
@@ -229,6 +243,23 @@ def complexificar(
             )
             continue
         cotas = find_cocones(list(gap.component_ids), graph)
+        # HUECO DE K, NO DEL PREORDEN. Si una componente es cota de todas, es
+        # su supremo en el preorden: en el caso delgado el patron no es un
+        # hueco (`hueco_iff_objeto_nuevo`, Complexificacion.lean), y solo lo
+        # es en K porque sus caminos paralelos no conmutan. Hasta el
+        # 15-10-2026 se le insertaba eta(P) igual: quedaba equivalente a esa
+        # componente —field-theory y derived-category—, el orden perdia la
+        # antisimetria, y quien salia de colimite lo decidia el orden
+        # alfabetico de los ids (con `emergente-` se cerraban 2 huecos y
+        # quedaban 8; con `a-`, 3 y 5).
+        tope = [c for c in gap.component_ids if c in cotas]
+        if tope:
+            res.huecos_de_K.append((sorted(gap.component_ids), tope[0]))
+            logger.debug(
+                f"hueco de K, no del preorden (su supremo es {tope[0]}): "
+                f"{list(gap.component_ids)[:3]}…"
+            )
+            continue
         if not cotas:
             sin_cotas += 1
             logger.debug(
@@ -246,8 +277,8 @@ def complexificar(
             if gap.pattern_id:
                 obj.patrones.append(gap.pattern_id)
         else:
-            por_cotas[clave] = ObjetoEmergente(
-                skill_id=_id_emergente(clave),
+            por_cotas[clave] = Ligadura(
+                skill_id=_id_de_ligadura(clave),
                 component_ids=list(gap.component_ids),
                 cotas=sorted(cotas),
                 patrones=[gap.pattern_id] if gap.pattern_id else [],
@@ -271,7 +302,7 @@ def complexificar(
             id=obj.skill_id,
             name=f"join[{', '.join(obj.component_ids[:3])}]",
             description=(
-                "Objeto emergente: colimite del patron, aportado por la "
+                "Ligadura: colimite del patron, aportado por la "
                 "complexificacion. Falta nombrarlo — el concepto que le "
                 "corresponde lo aporta la matematica, no la construccion."
             ),
@@ -280,7 +311,7 @@ def complexificar(
             # las componentes y se marca provisional. cn lo calcula el sistema.
             level=max((c.level for c in comps), default=0),
             metadata={
-                "emergente": True,
+                "ligadura": True,
                 "level_provisional": True,
                 "componentes": list(obj.component_ids),
                 "cotas": list(obj.cotas),

@@ -166,13 +166,13 @@ theorem compatibilidad_transitiva
   unfold Compatible at *
   rw [← h134, ← h123, ← h234, comp_assoc]
 
-/-! ## 4. Emergencia medida sobre la evolución -/
+/-! ## 4. Enlaces complejos medidos sobre la evolución -/
 
 /--
 `SoloCrece f` : la transición no elimina nada.
 
 Cuando se cumple, el número de objetos no puede bajar, y `complexity_growth`
-—que `measure_emergence` calcula como diferencia entre tiempos— mide
+—que `measure_complex_links` calcula como diferencia entre tiempos— mide
 crecimiento real y no reciclaje.
 -/
 def SoloCrece (f : Transicion O) : Prop := ∀ s : O, f s ≠ none
@@ -187,7 +187,7 @@ theorem soloCrece_comp {g f : Transicion O}
 /--
 **Teorema.** Si ningún paso elimina, ninguna cadena elimina.
 
-Es la hipótesis bajo la cual `emergence_ratio` es comparable entre tiempos: si
+Es la hipótesis bajo la cual `complex_ratio` es comparable entre tiempos: si
 se eliminan objetos, el denominador cambia por dos motivos distintos y la
 proporción deja de medir lo mismo.
 -/

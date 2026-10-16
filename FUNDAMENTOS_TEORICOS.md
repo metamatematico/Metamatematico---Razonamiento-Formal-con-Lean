@@ -38,7 +38,10 @@ El paper presenta la especificación formal completa del sistema, incluyendo axi
 Los sistemas cognitivos (incluyendo sistemas matemáticos formales) exhiben:
 
 - **Jerarquía**: Conocimiento organizado en niveles de abstracción
-- **Emergencia**: Conceptos nuevos surgen de la combinación de existentes
+- **Emergencia**: objetos que no se reducen a sus componentes. Combinar
+  conceptos existentes da un colímite, que todavía no lo es: en Ehresmann un
+  objeto es emergente si su orden es ≥ 2 porque un enlace complejo impide
+  aplanar su descomposición. En este sistema se mide, y da cero
 - **Evolución**: El sistema se adapta y crece con el tiempo
 - **Memoria**: Patrones exitosos se consolidan y reutilizan
 
@@ -336,7 +339,8 @@ Sea Pillar(Sk) = {s ∈ Ob(Sk) : level(s) = 0} los skills fundamentales. Entonce
 
 ---
 
-**Teorema 8.6 (Emergencia)**:
+**Teorema 8.6** (la v7.0 lo titula «Emergencia»; dice que la complejidad no
+decrece, que no es lo mismo):
 
 Sea complexity(Sk_t) = ∑_{s ∈ Ob(Sk_t)} level(s). Entonces:
 
@@ -464,7 +468,7 @@ CR_tac → CR_org → CR_str
 **Flujo de información**:
 1. CR_tac genera acciones de bajo nivel → alimenta CR_org
 2. CR_org detecta patrones → alimenta CR_str
-3. CR_str crea emergencia → actualiza estructura global
+3. CR_str liga los enlaces complejos en patrones → actualiza estructura global
 4. CR_int verifica todo → repara si es necesario
 
 ### Recursos Compartidos

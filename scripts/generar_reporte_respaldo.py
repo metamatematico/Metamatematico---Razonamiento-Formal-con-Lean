@@ -8,8 +8,10 @@ docs/funtor_pi.tex.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -24,8 +26,11 @@ except Exception:
 
 def esc(t: str) -> str:
     """Escapa lo que LaTeX interpreta."""
+    # los cuantificadores van al final, para que su $ no se escape: pdflatex
+    # no los acepta en texto y xelatex los deja en blanco
     for a, b in [("\\", r"\textbackslash{}"), ("_", r"\_"), ("%", r"\%"),
-                 ("&", r"\&"), ("#", r"\#"), ("$", r"\$")]:
+                 ("&", r"\&"), ("#", r"\#"), ("$", r"\$"),
+                 ("∃", r"$\exists$"), ("∀", r"$\forall$")]:
         t = t.replace(a, b)
     return t
 
@@ -56,6 +61,29 @@ def main() -> int:
         f"\\texttt{{{esc(x['modulo'])}}} & \\texttt{{{esc(x['operacion'])}}} & "
         f"\\footnotesize {esc(x['afirma'])} \\\\" for x in sin)
 
+    # lo que queda sin respaldo, dicho desde los datos: hasta el 15-10-2026
+    # el texto decía a mano «las tres pertenecen a evolution.py... detección
+    # de emergencia», y quedaba una sola, en otro módulo
+    if not sin:
+        cierre_sin = r"\noindent No queda ninguna."
+    else:
+        mods = sorted({x["modulo"] for x in sin})
+        cierre_sin = (r"\noindent " + ("Queda una" if len(sin) == 1 else f"Quedan {len(sin)}")
+                      + ", en " + ", ".join(r"\texttt{" + esc(m) + "}" for m in mods) + ".")
+
+    # la emergencia, medida: el informe la cuenta, no la afirma
+    em_ruta = RAIZ / "data" / "emergencia.json"
+    if em_ruta.exists():
+        em = json.loads(em_ruta.read_text(encoding="utf-8"))["declaraciones"]
+        n_em = sum(len(x["emergentes"]) for x in em.values())
+        cortadas = sum(1 for x in em.values() if x.get("truncado"))
+        txt_em = ("cero emergentes" if n_em == 0 else f"{n_em} emergentes") + (
+            f"; en {cortadas} de sus {len(em)} declaraciones $K$ está cortada, porque "
+            r"una construcción está en un ciclo, y esas filas no están certificadas"
+            if cortadas else "")
+    else:
+        txt_em = "nada todavía: falta \\texttt{data/emergencia.json}"
+
     sorries = d.get("sorries", [])
     txt_sorry = ("\n".join(r"\item \texttt{" + esc(s.replace("warning: ", "")) + "}"
                            for s in sorries)
@@ -64,6 +92,7 @@ def main() -> int:
     tex = r"""\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[spanish,es-noquoting]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -145,7 +174,7 @@ distinguible de un hueco olvidado, y \texttt{tests/test\_respaldo\_lean.py}
 falla si esta lista cambia sin que alguien lo declare.
 
 \begin{center}
-\begin{tabular}{@{}p{2.4cm}p{4.2cm}p{7.5cm}@{}}
+\begin{tabular}{@{}p{2.2cm}p{5.6cm}p{6.3cm}@{}}
 \toprule
 Módulo & Operación & Qué afirma \\
 \midrule
@@ -154,34 +183,36 @@ Módulo & Operación & Qué afirma \\
 \end{tabular}
 \end{center}
 
-\noindent Las tres pertenecen a \texttt{evolution.py}, es decir, al núcleo
-evolutivo de Ehresmann: complexificación, funtor de transición y detección de
-emergencia. Es el frente abierto.
+""" + cierre_sin + r"""
 
-\section{Un resultado negativo que conviene leer}
+\section{Un resultado negativo, y su alcance}
 
-Al formalizar la distinción simple/complejo de Ehresmann se intentó demostrar
-el teorema central de la emergencia: que la composición de dos enlaces simples
-puede no ser simple. \textbf{Lean lo refutó.}
-
-La razón es estructural, no un descuido del diseño. Si $a \le k \le b$ y
-$b \le n \le d$, la transitividad da $k \le d$, de modo que el propio $k$
-factoriza $a \to d$. El teorema verdadero es el contrario:
+Al formalizar la distinción simple/complejo se empezó con una noción de simple
+que no es la de Ehresmann: \emph{factorizar por un objeto-clúster}. Con ella se
+intentó exhibir dos enlaces simples cuya composición no fuera simple, y Lean lo
+refutó. Si $a \le k \le b$ y $b \le n \le d$, la transitividad da $k \le d$, de
+modo que el propio $k$ factoriza $a \to d$. El teorema verdadero es el
+contrario:
 
 \[
   \text{\texttt{composite\_of\_simple\_is\_simple}}:\quad
   \text{simple}(a,b) \wedge \text{simple}(b,d) \;\Rightarrow\; \text{simple}(a,d).
 \]
 
-En una categoría delgada los enlaces simples son cerrados por composición, y la
-distinción de Ehresmann pierde su contenido dinámico: los complejos no
-\emph{emergen} al componer, solo aparecen donde \emph{faltan} clústeres.
+De ahí se concluyó que la emergencia era imposible, y \textbf{la conclusión no
+se seguía}: la definición era otra. En Ehresmann un enlace es simple si lo
+\emph{induce un clúster} entre descomposiciones, y complejo si es composición de
+simples y no es simple. Con esa definición los enlaces complejos existen
+(\texttt{enlaces\_complejos\_existen}, en un modelo de juguete) y exigen un
+objeto intermedio con dos descomposiciones no conectadas
+(\texttt{complex\_needs\_unconnected}).
 
-La delgadez es la hipótesis que hace que join $=$ colímite, y de ella dependen
-\texttt{JoinColimit.lean} e \texttt{IsColimitBridge.lean}. Recuperar la
-emergencia exigiría abandonarla —admitir más de un morfismo entre dos
-habilidades y distinguir \emph{cómo} se llega, no solo si se llega—, lo que es
-un cambio de modelo y no un ajuste. Queda registrado como límite conocido.
+Un enlace complejo es la condición necesaria de la emergencia, no la emergencia.
+Emergente es un objeto de orden $\ge 2$ porque un enlace complejo impide aplanar
+su descomposición. En una categoría delgada no hay ninguno: nada sube de orden 1
+(\texttt{lub\_de\_lubs}). Por eso se busca en $K$, la categoría de firmas de
+caminos, que no es delgada (\texttt{K\_no\_es\_delgada}), y sobre el grafo
+entero \texttt{scripts/emergencia\_de\_ehresmann.py} da """ + txt_em + r""".
 
 \section{Declaraciones con \texttt{sorry}}
 
@@ -218,6 +249,22 @@ un cambio de modelo y no un ajuste. Queda registrado como límite conocido.
         pdf = TEX.with_suffix(".pdf")
         print(f"PDF: {'OK' if pdf.exists() else 'FALLO'}"
               + ("" if pdf.exists() else "\n" + r.stderr[-800:]))
+    elif shutil.which("pdflatex"):
+        # el tectonic de arriba vivía en el scratchpad de otra sesión; sin él,
+        # pdflatex en un directorio temporal, para no dejar auxiliares en docs/
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copy(TEX, tmp)
+            for _ in range(2):          # dos pasadas: longtable
+                r = subprocess.run(["pdflatex", "-interaction=nonstopmode",
+                                    "-halt-on-error", TEX.name], cwd=tmp,
+                                   capture_output=True, text=True, errors="replace",
+                                   timeout=600)
+            hecho = Path(tmp) / TEX.with_suffix(".pdf").name
+            if r.returncode == 0 and hecho.exists():
+                shutil.copy(hecho, TEX.with_suffix(".pdf"))
+                print("PDF: OK (pdflatex)")
+            else:
+                print("PDF: FALLO (pdflatex)\n" + (r.stdout or "")[-800:])
     return 0
 
 

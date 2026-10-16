@@ -5,8 +5,9 @@ EL PROBLEMA QUE RESUELVE
 ------------------------
 `CoRegulatorNetwork.record_activation` existe para alimentar el paisaje de uso
 de CR_org: cuando un grupo de competencias se repite, CR_org lo liga en un
-colímite (Def. 4.1). Es la maquinaria de emergencia del marco de Ehresmann, y
-está implementada y verificada en Lean.
+colímite (Def. 4.1). Es la maquinaria de ligadura del marco de Ehresmann —la
+que podría dar lugar a emergencia, no la emergencia—, y está implementada y
+verificada en Lean.
 
 Pero hoy se alimenta de esto, en `core.py::_find_relevant_context`:
 

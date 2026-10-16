@@ -4,7 +4,7 @@
   "morfismos": 1687,
   "hash": "fb89bc8faaf214f9"
  },
- "fecha": "2026-10-04",
+ "fecha": "2026-10-15",
  "declaraciones": {
   "colimites de cada orden": {
    "descomposiciones": 49,
@@ -21,7 +21,8 @@
    "bloqueados_sin_explicar": {
     "convex-optimization": 2,
     "convexity": 2
-   }
+   },
+   "truncado": true
   },
   "predecesores": {
    "descomposiciones": 69,
@@ -94,6 +95,7 @@
     "sequences-series": 2,
     "variational-methods": 2
    },
+   "truncado": true,
    "nulo": {
     "replicas": 40,
     "semilla": 20261004,
@@ -143,6 +145,7 @@
     "ring-theory": 3,
     "tensor-products": 3
    },
+   "truncado": false,
    "testigos_multifaceticos": {
     "universal-properties": [
      "CategoryTheory.Limits.Cocone.isColimitYonedaEquiv",
@@ -160,5 +163,7 @@
     ]
    }
   }
- }
+ },
+ "aristas_de_construccion": 15,
+ "max_construcciones": 4
 }

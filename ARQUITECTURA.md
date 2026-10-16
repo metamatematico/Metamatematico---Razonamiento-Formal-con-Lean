@@ -82,7 +82,7 @@ formalizar gana; toda la que actúa después pierde o empata:
  │  L3  EVIDENCIA      forma del objetivo → qué lo cierra
  │      Lean actúa: exact? apply? aesop · cascada rankeada
  │                                │
- │  L4  EMERGENCIA     colímites sobre teoremas que Lean aceptó
+ │  L4  LIGADURA       colímites sobre teoremas que Lean aceptó
  └──────────────────────────────┴────────────────────
 ```
 
@@ -186,7 +186,7 @@ caliente: un `Pipeline` guarda la *referencia* a sus transformadores, así que
 desde un guion la deserialización fallaría en producción, en silencio y sólo por
 el camino real.
 
-### L4 — Emergencia
+### L4 — Ligadura
 
 **Por qué.** `record_activation` alimenta el paisaje de CR_org, de donde salen
 los patrones que se ligan en colímites. Pero se alimentaba de lo que el
@@ -198,7 +198,7 @@ Lean aceptó habla de los dos. El material son los 40 025 teoremas de Mathlib
 con enunciado, y se corrige por frecuencia: el exceso es log₂(observado ÷
 esperado).
 
-**Qué muestra.** Los pares que emergen son relaciones matemáticas genuinas:
+**Qué muestra.** Los pares que coocurren son relaciones matemáticas genuinas:
 
 ```
   +6.74  derived-category + homological-algebra
@@ -324,10 +324,11 @@ Lo mismo, más los recibos que a un alumno no le hacen falta:
 > esperado. Mientras que `cic + linear-algebra`, con 134 coocurrencias, tiene
 > exceso **+0.11**: azar puro, porque `cic` declara `Type`.
 >
-> **Y hay emergencia en sentido técnico, no metafórico.** Cuatro objetos tienen
-> orden irreducible ≥ 2 — el *mínimo* sobre sus descomposiciones, no el máximo.
-> La distinción decide: de los objetos con altura 2, uno resulta tener orden
-> irreducible 1 y por tanto **no** es emergente.
+> **Y no hay emergencia, aunque aquí se afirmó hasta el 15-10-2026.** Tres
+> objetos tienen orden irreducible ≥ 2 —el *mínimo* sobre sus
+> descomposiciones, no el máximo—, y eso no basta: Ehresmann llama emergente a
+> un objeto solo si lo que impide aplanarlo es un enlace complejo. Medido sobre
+> el grafo entero, sin delgadez, da cero (README, sección de Ehresmann).
 
 ### Lo que NO se explica, y conviene decirlo
 
@@ -353,7 +354,7 @@ Lo mismo, más los recibos que a un alumno no le hacen falta:
 | Cualificación de nombres | **conectada** | índice de 217 419 |
 | Coocurrencia verificada (L4) | **conectada** | 28 pares sembrados |
 | Premisas híbridas | **conectada** | margen estrecho: 1.24 vs 1.04 |
-| Colímites y emergencia | calculados, no inyectados al prompt | sin evidencia |
+| Colímites y orden de complejidad | calculados, no inyectados al prompt | sin evidencia |
 | Complejificación | implementada, desactivada | inserta objetos sin nombre |
 | Elección de imports | apagada por medición | empata con una constante |
 | Reconocedor de área | no cableado | gana en su banco, no en el real |

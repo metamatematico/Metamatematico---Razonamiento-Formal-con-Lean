@@ -78,7 +78,11 @@ def resumen(an) -> dict:
             "simples": len(an.simples),
             "complejos": [list(t[:3]) for t in an.complejos],
             "emergentes": dict(sorted(an.emergentes.items())),
-            "bloqueados_sin_explicar": dict(sorted(an.bloqueados_sin_explicar.items()))}
+            "bloqueados_sin_explicar": dict(sorted(an.bloqueados_sin_explicar.items())),
+            # K corta las firmas cuando una construcción queda en un ciclo del
+            # carcaj: entonces lo de arriba vale hasta MAX_CONSTRUCCIONES y no
+            # está certificado. Hasta el 15-10-2026 no salía de `analizar`.
+            "truncado": an.truncado}
 
 
 def main() -> int:
@@ -92,6 +96,11 @@ def main() -> int:
     t0 = time.time()
     g = cargar_grafo()
     out = {"grafo": huella(g), "fecha": time.strftime("%Y-%m-%d"), "declaraciones": {}}
+    # las aristas cuya construcción distingue caminos en K, y el tope de
+    # construcciones por firma: el README las lee de aquí, no las escribe
+    out["aristas_de_construccion"] = sum(
+        1 for m in g.morphisms if m.morphism_type != MT.IDENTITY and md.firma_de(m))
+    out["max_construcciones"] = md.MAX_CONSTRUCCIONES
 
     # 1 · colímites de cada orden
     col, _ = md.descomposiciones_declaradas(g)
@@ -142,9 +151,11 @@ def main() -> int:
 
     for nombre, d in out["declaraciones"].items():
         print("%-26s descomp %3d · multifacéticos %s · complejos %d · emergentes %d · "
-              "bloqueados sin explicar %d" % (nombre, d["descomposiciones"], d["multifaceticos"],
-                                               len(d["complejos"]), len(d["emergentes"]),
-                                               len(d["bloqueados_sin_explicar"])))
+              "bloqueados sin explicar %d%s" % (nombre, d["descomposiciones"], d["multifaceticos"],
+                                                 len(d["complejos"]), len(d["emergentes"]),
+                                                 len(d["bloqueados_sin_explicar"]),
+                                                 " · K CORTADA en %d construcciones"
+                                                 % md.MAX_CONSTRUCCIONES if d["truncado"] else ""))
     nu = out["declaraciones"]["predecesores"]["nulo"]
     print("nulo de predecesores: complejos mediana %d, p95 %d -> %s"
           % (nu["complejos"]["mediana"], nu["complejos"]["p95"],

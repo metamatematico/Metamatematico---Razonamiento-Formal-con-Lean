@@ -50,7 +50,7 @@ class MultiAgentOrchestrator:
         """
         Args:
             lazy:            Si True, los agentes se crean bajo demanda (ahorra RAM).
-            pattern_manager: PatternManager del MES (opcional, para skills emergentes).
+            pattern_manager: PatternManager del MES (opcional, para los colímites de convergencia).
             colimit_builder: ColimitBuilder del MES (opcional).
             skill_graph:     SkillCategory global (opcional).
         """

@@ -976,7 +976,7 @@ class TestSoloLosObjetosSonComponentes:
             for c in p.component_ids:
                 e = VEREDICTO.get(c)
                 if e is None:
-                    continue          # objeto emergente: legítimo
+                    continue          # una ligadura que insertó el sistema: legítima
                 assert e.marca in VERTICES, (
                     f"«{c}» es {e.marca} y aparece como componente de "
                     f"{sorted(p.component_ids)}: es un error de tipo"

@@ -289,8 +289,10 @@ theorem AC_no_simple : ¬ EsSimple Mod Obj.A Obj.C := by
 /--
 **Teorema (existencia de enlaces complejos).**
 
-Hay dos enlaces simples cuya composición no es simple. Es exactamente la
-emergencia de Ehresmann, y existe.
+Hay dos enlaces simples cuya composición no es simple: un enlace complejo, en
+un modelo de juguete. Es la condición necesaria de la emergencia de Ehresmann,
+no la emergencia: ésta exige además que un enlace complejo impida aplanar una
+descomposición (`MultiplicidadDeclarada.lean`).
 -/
 theorem enlaces_complejos_existen :
     EsSimple Mod Obj.A Obj.B ∧ EsSimple Mod Obj.B Obj.C ∧

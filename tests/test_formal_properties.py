@@ -13,7 +13,8 @@ Axiomas:
 
 Teoremas:
 - 8.5 Consistency: Complejificacion preserva axiomas
-- 8.6 Emergence: Merge con enlace complejo produce emergencia
+- 8.6 (la v7.0 lo titula «Emergence»): tras ligar, los enlaces complejos y
+  el nivel maximo no bajan. Es crecimiento de enlaces complejos, no emergencia
 - 8.7 Coverage Preservation: Cobertura se mantiene bajo transicion
 """
 
@@ -295,27 +296,27 @@ class TestTheorem85Consistency:
 # THEOREM 8.6: EMERGENCE
 # =============================================================================
 
-class TestTheorem86Emergence:
-    """Thm 8.6: Merge with complex link produces emergence."""
+class TestTheorem86ComplexLinkGrowth:
+    """Thm 8.6 (v7.0: «Emergence»): crecimiento de los enlaces complejos."""
 
-    def test_emergence_at_t0(self):
-        """Emergence is trivially satisfied at t=0."""
+    def test_trivial_en_t0(self):
+        """At t=0 there is no growth to measure."""
         g = _build_foundational_graph()
         evo = EvolutionarySystem(g)
-        result = evo.verify_emergence_growth()
+        result = evo.verify_complex_link_growth()
         assert result["satisfies"] is True
 
-    def test_emergence_measured(self):
-        """Emergence metrics are computed."""
+    def test_metricas_calculadas(self):
+        """Complex-link metrics are computed."""
         g = _build_foundational_graph()
         evo = EvolutionarySystem(g)
-        result = evo.measure_emergence()
+        result = evo.measure_complex_links()
         assert "num_complex_links" in result
         assert "max_level" in result
-        assert "emergence_ratio" in result
+        assert "complex_ratio" in result
 
-    def test_emergence_after_complexification(self):
-        """After adding skills, emergence check passes."""
+    def test_crecimiento_tras_complejificar(self):
+        """After adding skills, the growth check passes."""
         g = _build_foundational_graph()
         evo = EvolutionarySystem(g)
 
@@ -328,7 +329,7 @@ class TestTheorem86Emergence:
         evo.apply_option(option)
         g.add_morphism("functor", "homological", MorphismType.DEPENDENCY)
 
-        result = evo.verify_emergence_growth()
+        result = evo.verify_complex_link_growth()
         assert result["satisfies"] is True
 
 
@@ -404,7 +405,7 @@ class TestVerifyAllTheorems:
         result = evo.verify_all_theorems()
         assert result["all_satisfied"] is True
         assert result["8.5_consistency"]["satisfies"] is True
-        assert result["8.6_emergence"]["satisfies"] is True
+        assert result["8.6_complex_link_growth"]["satisfies"] is True
         assert result["8.7_coverage_preservation"]["satisfies"] is True
 
     def test_all_theorems_after_evolution(self):
