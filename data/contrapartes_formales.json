@@ -5,9 +5,9 @@
   "hash": "fb89bc8faaf214f9"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-10-04",
+ "fecha": "2026-10-14",
  "importar": "Mathlib",
- "segundos_lean": 157.66278409957886,
+ "segundos_lean": null,
  "semilla_nulo": 20260927,
  "portadores": [
   "Complex",
@@ -7397,11 +7397,11 @@
    "a": "homological-algebra",
    "tipo": "DEPENDENCY",
    "grupo": "dependencia a mano",
-   "nivel": "N3",
+   "nivel": "N4",
    "nivel_sin_portadores": "N3",
    "direccion": "confirma",
-   "teorema_lean": null,
-   "construccion_declarada": null,
+   "teorema_lean": "ConstruccionesNombradas.modulos_abeliana",
+   "construccion_declarada": "modulos-abeliana",
    "imports": null,
    "nombres_de": [
     "CategoryTheory.Abelian"
@@ -7467,11 +7467,11 @@
    "a": "homological-algebra-cat",
    "tipo": "TRANSLATION",
    "grupo": "traducción",
-   "nivel": "N3",
+   "nivel": "N4",
    "nivel_sin_portadores": "N3",
    "direccion": "no se juzga: no es de orden",
-   "teorema_lean": null,
-   "construccion_declarada": null,
+   "teorema_lean": "ConstruccionesNombradas.freyd_mitchell_traduccion",
+   "construccion_declarada": "freyd-mitchell",
    "imports": "invertida",
    "nombres_de": [
     "HomologicalComplex",
