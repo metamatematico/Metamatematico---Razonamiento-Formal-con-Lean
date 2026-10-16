@@ -29,7 +29,7 @@ class RLConfig:
     - gamma: Factor de descuento [0.95, 0.999]
     - lambda_1: Peso eficiencia [0.01, 0.5]
     - lambda_2: Peso organizacion [0.01, 0.2]
-    - lambda_3: Peso emergencia [0.1, 0.5]
+    - lambda_3: Peso patron nuevo [0.1, 0.5]
     - lambda_4: Peso jerarquia [0.05, 0.3] (v7.0)
     - lambda_5: Peso memoria [0.03, 0.2] (v7.0)
     - history_size: Tamano del historial [5, 50]
@@ -40,7 +40,7 @@ class RLConfig:
     # Pesos de recompensa v6.0
     lambda_1: float = 0.1   # Eficiencia (bajo: no sacrificar calidad)
     lambda_2: float = 0.05  # Organizacion (bajo: cambios graduales)
-    lambda_3: float = 0.2   # Emergencia (moderado: fomentar exploracion)
+    lambda_3: float = 0.2   # Patron nuevo (moderado: fomentar exploracion)
 
     # Pesos de recompensa v7.0 MES
     lambda_4: float = 0.1   # Jerarquia: fomentar formacion de niveles
@@ -202,15 +202,20 @@ class NucleoConfig:
     #
     # POR DEFECTO OFF, y no por prudencia generica: el paso INSERTA VERTICES
     # SIN NOMBRE en el grafo de conocimiento. Son legitimos —cierran huecos
-    # reales y preservan los 27 colimites previos, medido— pero son objetos que
+    # reales y preservan los colimites previos, medido— pero son objetos que
     # la matematica todavia no ha nombrado, y hacer que aparezcan solos en cada
     # arranque es una decision del autor, no del codigo.
     #
-    # Medido sobre el grafo real: +7 objetos, 7 huecos cerrados (19 -> 12),
-    # 27 colimites preservados, 0 rotos, punto fijo en 2 pasos.
+    # Medido el 15-10-2026 sobre el grafo del runtime: +1 objeto —el de
+    # {homological-algebra, point-set-topology}—, 1 hueco cerrado, 0 colimites
+    # rotos, punto fijo en 2 pasos. Otros 2 huecos son de K y el caso delgado
+    # no los cierra: su supremo en el preorden es una componente
+    # (field-theory, derived-category). Hasta ese dia se les insertaba un
+    # objeto equivalente a esa componente, un ciclo. (La cifra anterior de
+    # este comentario, +7 objetos y 7 huecos, era de un grafo mas viejo.)
     #
     # Lo que NO hace, y conviene saberlo antes de activarlo: no produce
-    # emergencia. Los 7 objetos tienen orden irreducible 1, porque eta(P) se
+    # emergencia. El objeto tiene orden irreducible 1, porque eta(P) se
     # inserta justo encima de las componentes de P y todas son de orden 0.
     complexificacion_automatica: bool = False
 

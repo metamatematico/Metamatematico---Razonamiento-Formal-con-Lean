@@ -146,18 +146,27 @@ class LinkComplexity(Enum):
     descomposiciones de sus extremos. No es "factoriza por un objeto-clúster":
     esa lectura se refuto en su momento y aun asi seguia implementada aqui.
 
-    - IDENTITY  : enlace identidad id_s.
-    - SIMPLE    : inducido por un clúster entre descomposiciones.
-    - COMPLEX   : ambos extremos son colimites, pero NINGUN par de sus
-                  descomposiciones esta conectado por un clúster. Es el
-                  vehiculo de la emergencia (`complex_needs_unconnected`).
-    - NO_APLICA : algun extremo no es colimite de ningun patron, luego no hay
-                  descomposiciones entre las que buscar un clúster. Ehresmann
-                  no clasifica ese enlace; decir "SIMPLE" seria inventar.
+    - IDENTITY     : enlace identidad id_s.
+    - SIMPLE       : inducido por un clúster entre descomposiciones.
+    - COMPLEX      : COMPOSICION DE SIMPLES que no es simple: hay un objeto b
+                     con `a → b` y `b → c` simples y ningun clúster induce
+                     `a → c`. Por `complex_needs_unconnected`, b tiene dos
+                     descomposiciones no conectadas. Es la condicion necesaria
+                     de la emergencia, no la emergencia: esta exige ademas que
+                     un enlace complejo impida aplanar una descomposicion
+                     (`multiplicidad_declarada.analizar`).
+    - SIN_EXPLICAR : ambos extremos son colimites, no es simple y tampoco es
+                     composicion de simples. Ehresmann lo deja fuera de las dos
+                     clases. Hasta el 15-10-2026 se contaba como COMPLEX.
+    - NO_APLICA    : algun extremo no es colimite de ningun patron, luego no
+                     hay descomposiciones entre las que buscar un clúster.
+                     Ehresmann no clasifica ese enlace; decir "SIMPLE" seria
+                     inventar.
     """
     IDENTITY = auto()
     SIMPLE = auto()
     COMPLEX = auto()
+    SIN_EXPLICAR = auto()
     NO_APLICA = auto()
 
 
@@ -188,7 +197,7 @@ class Skill:
         level: Nivel jerarquico TAXONOMICO (curado por el humano).
             Dice donde se situa el concepto en la jerarquia de las
             matematicas. Es un hecho sobre las matematicas, estatico.
-        cn: Orden de complejidad CONSTRUCTIVO (emergente, lo fija el
+        cn: Orden de complejidad CONSTRUCTIVO (calculado, lo fija el
             sistema). cn(J) = 1 + max{cn(Pi)} si J = join[P]; cn = 0 si el
             skill es atomico, es decir, fue declarado y no construido como
             colimite. Es un hecho sobre la historia del sistema.
@@ -210,7 +219,7 @@ class Skill:
     description: str = ""
     pillar: Optional[PillarType] = None
     level: int = 0  # v7.0: Nivel jerarquico taxonomico (curado, estatico)
-    cn: int = 0     # Orden de complejidad constructivo (emergente, calculado)
+    cn: int = 0     # Orden de complejidad constructivo (calculado)
     content: dict[str, Any] = field(default_factory=dict)
     metadata: dict[str, Any] = field(default_factory=dict)
     status: SkillStatus = SkillStatus.ACTIVE
@@ -374,21 +383,23 @@ class RewardComponents:
     """
     Componentes de la funcion de recompensa.
 
-    v6.0: R(x, a) = r_task + l1*r_e + l2*r_org + l3*r_emerge
+    v6.0: R(x, a) = r_task + l1*r_e + l2*r_org + l3*r_new_pattern
     v7.0: R'(x, a) = ... + l4*r_hier + l5*r_mem (Eq. 5)
 
     Attributes:
         r_task: Recompensa por exito de tarea {-5, -1, +1, +5, +10}
         r_efficiency: Penalizacion por ineficiencia
         r_organization: Bonus por mejorar estructura del grafo
-        r_emergence: Bonus por descubrir patrones nuevos
+        r_new_pattern: Bonus por descubrir patrones nuevos. La v6.0 lo
+            llamaba «emergencia», y no lo es: un patron nuevo no es un
+            objeto emergente.
         r_hierarchy: Bonus por formacion de niveles (v7.0)
         r_memory: Bonus por consolidacion de memoria (v7.0)
     """
     r_task: float = 0.0
     r_efficiency: float = 0.0
     r_organization: float = 0.0
-    r_emergence: float = 0.0
+    r_new_pattern: float = 0.0
     # v7.0 MES terms
     r_hierarchy: float = 0.0
     r_memory: float = 0.0
@@ -406,7 +417,7 @@ class RewardComponents:
             self.r_task +
             lambda_1 * self.r_efficiency +
             lambda_2 * self.r_organization +
-            lambda_3 * self.r_emergence +
+            lambda_3 * self.r_new_pattern +
             lambda_4 * self.r_hierarchy +
             lambda_5 * self.r_memory
         )

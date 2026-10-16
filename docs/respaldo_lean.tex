@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[spanish,es-noquoting]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -23,7 +24,7 @@ librería detrás de \texttt{nucleo/graph/} ni de \texttt{nucleo/mes/}, solo
 \texttt{dataclasses}, diccionarios y recorridos en anchura. Eso hace que cada
 propiedad categórica sea una afirmación del autor hasta que Lean~4 la respalda.
 Este documento audita, operación por operación, cuáles lo están. El resultado
-es 38 de 39 (97\,\%). Todas las cifras
+es 62 de 63 (98\,\%). Todas las cifras
 proceden de \texttt{data/respaldo\_lean.json}, generado por
 \texttt{scripts/auditar\_respaldo\_lean.py}; ninguna se escribe a mano.
 \end{abstract}
@@ -52,17 +53,17 @@ código: los tres salieron al medir y al formalizar.
 \toprule
  & Operaciones & \% \\
 \midrule
-Respaldadas por un teorema & 38 & 97 \\
-Sin respaldo formal & 1 & 3 \\
+Respaldadas por un teorema & 62 & 98 \\
+Sin respaldo formal & 1 & 2 \\
 Mapeo roto & 0 & 0 \\
 \midrule
-Total auditado & 39 & 100 \\
+Total auditado & 63 & 100 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent Declaraciones formales disponibles en
-\texttt{MetamathProver/CategoryFoundations/}: \textbf{197}.
+\texttt{MetamathProver/CategoryFoundations/}: \textbf{341}.
 
 \section{Operaciones respaldadas}
 
@@ -83,9 +84,9 @@ Total auditado & 39 & 100 \\
   & \texttt{is\_preorder\_leq} & \texttt{preorder\_le\_of\_hom} \\
   &  & \footnotesize a<=b syss hay morfismo a->b \\
   & \texttt{classify\_link} & \texttt{simple\_of\_cluster} \\
-  &  & \footnotesize simple = INDUCIDO por un cluster entre descomposiciones (Ehresmann); la lectura por factorizacion esta en composite\_of\_simple\_is\_simple \\
-  & \texttt{verify\_axioms} & \texttt{path\_category\_axioms} \\
-  &  & \footnotesize los axiomas de categoria valen en la categoria libre del quiver \\
+  &  & \footnotesize simple = INDUCIDO por un cluster entre descomposiciones (Ehresmann). La lectura por factorizacion, que es la que estuvo implementada, esta en composite\_of\_simple\_is\_simple y NO es la definicion \\
+  & \texttt{verify\_axioms} & \texttt{categoriaDelOrden} \\
+  &  & \footnotesize cada lectura del grafo es un orden parcial: identidad y composicion asociativa \\
   & \texttt{apply\_complexity\_order} & \texttt{hierarchy\_well\_founded} \\
   &  & \footnotesize la iteracion de cn alcanza punto fijo \\
   & \texttt{verify\_pillar\_multiplicity} & \texttt{MultiplicityPrinciple} \\
@@ -105,15 +106,56 @@ Total auditado & 39 & 100 \\
   &  & \footnotesize cn(join) > cn de cada componente \\
   & \texttt{\_find\_upper\_bounds} & \texttt{colimit\_is\_upper\_bound} \\
   &  & \footnotesize las cotas superiores del patron \\
+  & \texttt{TrivialColimit} & \texttt{join\_propio\_rompe\_aciclicidad} \\
+  &  & \footnotesize si el colimite es una componente el patron TIENE colimite pero romperia AciclicoMulti: no es hueco y no entra en la recursion de cn \\
 \midrule \multicolumn{3}{l}{\textit{patterns.py}} \\
   & \texttt{verify\_cocone} & \texttt{isCocone} \\
   &  & \footnotesize el co-cono conmuta \\
   & \texttt{is\_join} & \texttt{join\_is\_minimal\_upper\_bound} \\
   &  & \footnotesize minimalidad entre las cotas superiores \\
   & \texttt{verify\_universal\_property} & \texttt{join\_mediating\_morphism\_unique} \\
-  &  & \footnotesize el mediador existe y es UNICO (∃!h, no ∃h) \\
+  &  & \footnotesize el mediador existe y es UNICO ($\exists$!h, no $\exists$h) \\
   & \texttt{build\_colimit} & \texttt{isJoin\_iff\_nonempty\_isColimit} \\
   &  & \footnotesize IsJoin equivale a IsColimit de Mathlib \\
+\midrule \multicolumn{3}{l}{\textit{complexificacion.py}} \\
+  & \texttt{complexificar} & \texttt{eta\_es\_colimite} \\
+  &  & \footnotesize todo patron adquiere colimite en K': el hueco se cierra por construccion \\
+  & \texttt{\_id\_de\_ligadura} & \texttt{SC\_homologos\_mismo\_colimite} \\
+  &  & \footnotesize el id deriva del CONJUNTO DE COTAS: homologos comparten objeto (SC) \\
+  & \texttt{Ligadura} & \texttt{hueco\_iff\_objeto\_nuevo} \\
+  &  & \footnotesize los huecos son exactamente los objetos que no vienen de K \\
+  & \texttt{ResultadoComplexificacion} & \texttt{eta\_eq\_iota\_of\_isLUB} \\
+  &  & \footnotesize lo que ya tenia colimite no recibe objeto nuevo: la preservacion \\
+  & \texttt{\_minimales} & \texttt{factorizacion\_unica} \\
+  &  & \footnotesize conectar solo con las cotas minimales da el mismo orden; la extension esta determinada de modo unico por K y la preservacion de colimites \\
+\midrule \multicolumn{3}{l}{\textit{no\_delgado.py}} \\
+  & \texttt{multiplicidad} & \texttt{hom\_no\_es\_delgado} \\
+  &  & \footnotesize donde |Hom(a,b)| > 1; con 0 pares lub\_de\_lubs se aplica a todo el grafo \\
+  & \texttt{caminos} & \texttt{categoriaDeFirmas} \\
+  &  & \footnotesize los caminos con su firma forman una categoria (componer = concatenar); firmas distintas son morfismos distintos (no\_delgada\_si\_firmas\_distintas) \\
+  & \texttt{es\_cocono\_libre} & \texttt{cota\_superior\_no\_implica\_cocono} \\
+  &  & \footnotesize co-cono = familia compatible bajo precomposicion, NO cota superior \\
+  & \texttt{comparar\_cocono} & \texttt{delgado\_cocono\_automatico} \\
+  &  & \footnotesize con |Hom| <= 1 la conmutacion se cumple sola y las dos lecturas coinciden \\
+  & \texttt{congruencia\_automatica} & \texttt{delgado\_cocono\_automatico} \\
+  &  & \footnotesize solo identifica aristas que difieren en el TIPO: la semantica que el propio sistema declara, no una decision nueva \\
+  & \texttt{pendientes\_de\_decidir} & \texttt{cota\_superior\_no\_implica\_cocono} \\
+  &  & \footnotesize las igualdades de caminos que la conmutacion exige y nadie ha declarado \\
+  & \texttt{registrar\_morfismos\_certificados} & \texttt{no\_hay\_iso} \\
+  &  & \footnotesize los tres morfismos group-theory -> ring-theory no son isomorfos entre si \\
+  & \texttt{Congruencia} & \texttt{cocono\_monotono\_en\_la\_congruencia} \\
+  &  & \footnotesize mas identificaciones, mas co-conos: el espectro esta ordenado \\
+  & \texttt{hay\_cocono\_cong} & \texttt{esCoconoMod} \\
+  &  & \footnotesize co-cono modulo una congruencia declarada \\
+  & \texttt{espectro} & \texttt{el\_espectro\_no\_es\_trivial} \\
+  &  & \footnotesize los dos extremos difieren, luego hay algo que elegir en medio \\
+  & \texttt{congruencia\_respeta\_certificados} & \texttt{no\_hay\_iso} \\
+  &  & \footnotesize la congruencia DELGADA identifica morfismos que Lean demostro distintos: no es una simplificacion, es una identificacion falsa \\
+\midrule \multicolumn{3}{l}{\textit{patterns.py}} \\
+  & \texttt{hay\_cluster} & \texttt{Conectados} \\
+  &  & \footnotesize cluster dirigido P->Q: toda componente de P alcanza alguna de Q (todo-existe) \\
+  & \texttt{decomposiciones\_de} & \texttt{Descomposicion} \\
+  &  & \footnotesize los patrones cuyo colimite es el objeto; que haya varios es el MP \\
   & \texttt{verify\_multiplicity\_principle} & \texttt{multiplicidad\_necesaria\_para\_complejidad} \\
   &  & \footnotesize sin Principio de Multiplicidad todo compuesto de simples es simple: MP es condicion NECESARIA de la complejidad, no un adorno sobre robustez \\
   & \texttt{detect\_pattern\_in\_graph} & \texttt{enlaces\_complejos\_existen} \\
@@ -141,6 +183,17 @@ Total auditado & 39 & 100 \\
   &  & \footnotesize y NO preservan la minimalidad: contraejemplo finito \\
   & \texttt{CategoriaAgentes.alcanzables\_desde} & \texttt{refleja\_no\_alcanzabilidad} \\
   &  & \footnotesize pi refleja la no-alcanzabilidad \\
+\midrule \multicolumn{3}{l}{\textit{fibracion.py}} \\
+  & \texttt{levantar} & \texttt{cartesiano\_unico} \\
+  &  & \footnotesize el levantamiento cartesiano es unico salvo equivalencia \\
+  & \texttt{verificar\_fibracion} & \texttt{EsFibracion} \\
+  &  & \footnotesize todo b' <= pi(e) se levanta cartesianamente a e \\
+  & \texttt{verificar\_fibracion (para que sirve)} & \texttt{reindexado\_monotono} \\
+  &  & \footnotesize en una fibracion cada flecha de la base induce una aplicacion MONOTONA fibra(b) -> fibra(b'): la manera de trasladar una pregunta de un area a otra \\
+  & \texttt{verificar\_fibracion (encadenar areas)} & \texttt{reindexado\_compuesto} \\
+  &  & \footnotesize restringir por b' y luego por b'' es lo mismo que restringir por b'' \\
+  & \texttt{verificar\_fibracion (no es vacuo)} & \texttt{no\_toda\_monotona\_es\_fibracion} \\
+  &  & \footnotesize hay monotonas que NO son fibracion: contraejemplo finito, sin el comprobar la condicion no distinguiria nada \\
 \midrule \multicolumn{3}{l}{\textit{evolution.py}} \\
   & \texttt{TransitionFunctor} & \texttt{comp} \\
   &  & \footnotesize funtor parcial entre instantaneas: none = objeto eliminado \\
@@ -150,8 +203,8 @@ Total auditado & 39 & 100 \\
   &  & \footnotesize compatibilidad (Def 3.2) = ley de funtor sobre el orden del tiempo \\
   & \texttt{apply\_option} & \texttt{eliminado\_es\_absorbente} \\
   &  & \footnotesize lo eliminado no vuelve: ninguna composicion posterior lo recupera \\
-  & \texttt{measure\_emergence} & \texttt{soloCrece\_cadena} \\
-  &  & \footnotesize emergence\_ratio es comparable entre tiempos si nada se elimina \\
+  & \texttt{measure\_complex\_links} & \texttt{soloCrece\_cadena} \\
+  &  & \footnotesize complex\_ratio es comparable entre tiempos si nada se elimina \\
   & \texttt{detect\_complex\_links} & \texttt{complex\_needs\_unconnected} \\
   &  & \footnotesize un enlace complejo exige descomposiciones intermedias no conectadas \\
 \bottomrule
@@ -164,7 +217,7 @@ distinguible de un hueco olvidado, y \texttt{tests/test\_respaldo\_lean.py}
 falla si esta lista cambia sin que alguien lo declare.
 
 \begin{center}
-\begin{tabular}{@{}p{2.4cm}p{4.2cm}p{7.5cm}@{}}
+\begin{tabular}{@{}p{2.2cm}p{5.6cm}p{6.3cm}@{}}
 \toprule
 Módulo & Operación & Qué afirma \\
 \midrule
@@ -173,34 +226,36 @@ Módulo & Operación & Qué afirma \\
 \end{tabular}
 \end{center}
 
-\noindent Las tres pertenecen a \texttt{evolution.py}, es decir, al núcleo
-evolutivo de Ehresmann: complexificación, funtor de transición y detección de
-emergencia. Es el frente abierto.
+\noindent Queda una, en \texttt{patterns.py}.
 
-\section{Un resultado negativo que conviene leer}
+\section{Un resultado negativo, y su alcance}
 
-Al formalizar la distinción simple/complejo de Ehresmann se intentó demostrar
-el teorema central de la emergencia: que la composición de dos enlaces simples
-puede no ser simple. \textbf{Lean lo refutó.}
-
-La razón es estructural, no un descuido del diseño. Si $a \le k \le b$ y
-$b \le n \le d$, la transitividad da $k \le d$, de modo que el propio $k$
-factoriza $a \to d$. El teorema verdadero es el contrario:
+Al formalizar la distinción simple/complejo se empezó con una noción de simple
+que no es la de Ehresmann: \emph{factorizar por un objeto-clúster}. Con ella se
+intentó exhibir dos enlaces simples cuya composición no fuera simple, y Lean lo
+refutó. Si $a \le k \le b$ y $b \le n \le d$, la transitividad da $k \le d$, de
+modo que el propio $k$ factoriza $a \to d$. El teorema verdadero es el
+contrario:
 
 \[
   \text{\texttt{composite\_of\_simple\_is\_simple}}:\quad
   \text{simple}(a,b) \wedge \text{simple}(b,d) \;\Rightarrow\; \text{simple}(a,d).
 \]
 
-En una categoría delgada los enlaces simples son cerrados por composición, y la
-distinción de Ehresmann pierde su contenido dinámico: los complejos no
-\emph{emergen} al componer, solo aparecen donde \emph{faltan} clústeres.
+De ahí se concluyó que la emergencia era imposible, y \textbf{la conclusión no
+se seguía}: la definición era otra. En Ehresmann un enlace es simple si lo
+\emph{induce un clúster} entre descomposiciones, y complejo si es composición de
+simples y no es simple. Con esa definición los enlaces complejos existen
+(\texttt{enlaces\_complejos\_existen}, en un modelo de juguete) y exigen un
+objeto intermedio con dos descomposiciones no conectadas
+(\texttt{complex\_needs\_unconnected}).
 
-La delgadez es la hipótesis que hace que join $=$ colímite, y de ella dependen
-\texttt{JoinColimit.lean} e \texttt{IsColimitBridge.lean}. Recuperar la
-emergencia exigiría abandonarla —admitir más de un morfismo entre dos
-habilidades y distinguir \emph{cómo} se llega, no solo si se llega—, lo que es
-un cambio de modelo y no un ajuste. Queda registrado como límite conocido.
+Un enlace complejo es la condición necesaria de la emergencia, no la emergencia.
+Emergente es un objeto de orden $\ge 2$ porque un enlace complejo impide aplanar
+su descomposición. En una categoría delgada no hay ninguno: nada sube de orden 1
+(\texttt{lub\_de\_lubs}). Por eso se busca en $K$, la categoría de firmas de
+caminos, que no es delgada (\texttt{K\_no\_es\_delgada}), y sobre el grafo
+entero \texttt{scripts/emergencia\_de\_ehresmann.py} da cero emergentes; en 2 de sus 3 declaraciones $K$ está cortada, porque una construcción está en un ciclo, y esas filas no están certificadas.
 
 \section{Declaraciones con \texttt{sorry}}
 
@@ -219,7 +274,7 @@ un cambio de modelo y no un ajuste. Queda registrado como límite conocido.
 \item \texttt{scripts/generar\_reporte\_respaldo.py} — genera este documento.
 \item \texttt{tests/test\_respaldo\_lean.py} — falla si el mapeo se rompe o si
       el respaldo retrocede.
-\item \texttt{MetamathProver/CategoryFoundations/} — 197 declaraciones.
+\item \texttt{MetamathProver/CategoryFoundations/} — 341 declaraciones.
 \end{itemize}
 
 \end{document}

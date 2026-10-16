@@ -1,14 +1,15 @@
 """
-Complexity Order — Emergent Hierarchy for the NLE Skill Graph
-=============================================================
+Complexity Order — the colimit hierarchy of the NLE Skill Graph
+===============================================================
 
-Implements cn(X): the emergent hierarchical depth of a skill.
+Implements cn(X): the hierarchical depth of a skill.
 
     cn(X) = 0           if X is not the colimit (join) of any pattern
     cn(X) = 1 + max{cn(P_i) | P_i ∈ components(X)}  if X = join[P]
 
-The hierarchy is NOT assigned manually. It emerges from the colimit
-structure of the skill graph (Ehresmann MES §2, v7.0).
+The hierarchy is NOT assigned manually. It is read off the colimit
+structure of the skill graph (Ehresmann MES §2, v7.0). It is not
+emergence: see `objetos_de_orden_alto`.
 
 In the thin category of skills (preorder):
   - colimit of a diagram = join (supremum in the preorder)
@@ -65,8 +66,8 @@ def orden_irreducible(
     `cn_ge_of_mem_decomp` y `hierarchy_well_founded_multi`, y es la que da la
     buena fundacion que hace terminar la iteracion.
 
-    Pero la altura no es la irreducibilidad. Para preguntar «¿es X emergente?»
-    hace falta lo contrario: si X admite ALGUNA descomposicion cuyas
+    Pero la altura no es la irreducibilidad. Para preguntar «¿se reduce X a
+    orden 1?» hace falta lo contrario: si X admite ALGUNA descomposicion cuyas
     componentes sean todas de orden 0, entonces X es un colimite simple de
     objetos de base y su orden de complejidad en el sentido de Ehresmann es 1,
     por muchas otras descomposiciones altas que tenga.
@@ -118,18 +119,26 @@ def orden_irreducible(
     return orden
 
 
-def objetos_emergentes(
+def objetos_de_orden_alto(
     graph: "SkillCategory",
     colimit_builder: "ColimitBuilder",
     minimo: int = 2,
 ) -> dict[str, int]:
     """
-    Los objetos genuinamente emergentes: irreducibles a orden < `minimo`.
+    Los objetos de orden irreducible >= `minimo`: los que no se reducen a un
+    colimite de orden menor.
 
-    Esta es la cifra que el sistema debe publicar cuando afirme emergencia, no
-    `max_cn`. Un objeto con `cn = 2` puede tener orden irreducible 1, y
-    entonces no es emergencia: es un colimite simple con una descomposicion
-    alta al lado.
+    Es la cifra de orden que hay que publicar, no `max_cn`: un objeto con
+    `cn = 2` puede tener orden irreducible 1, y entonces es un colimite
+    simple con una descomposicion alta al lado.
+
+    NO SON EMERGENTES. Hasta el 15-10-2026 esta funcion se llamaba
+    `objetos_emergentes`, y no lo eran: Ehresmann llama emergente a un
+    objeto de orden >= 2 solo si lo que impide aplanarlo es un enlace
+    COMPLEJO, y eso lo decide `multiplicidad_declarada.analizar`. En el
+    grafo de hoy los tres que salen (affine-varieties, convexity,
+    ordered-rings) los bloquean enlaces sin explicar: cero emergentes
+    (data/emergencia.json).
     """
     orden = orden_irreducible(graph, colimit_builder)
     return {k: v for k, v in orden.items() if v >= minimo}
@@ -607,8 +616,8 @@ def _detect_convergence_patterns(
     #
     # MEDIDO al imponerlo: los huecos caen de 18 a 2 —la mayoria no eran
     # conceptos que faltasen, sino patrones que no debieron existir— y los
-    # colimites de 31 a 22. Y lo que importa: los CUATRO objetos genuinamente
-    # emergentes y el orden maximo 3 no se mueven. Lo que se va es espurio:
+    # colimites de 31 a 22. Y lo que importa: los CUATRO objetos de orden
+    # irreducible >= 2 y el orden maximo 3 no se mueven. Lo que se va es espurio:
     # seis de los siete apices perdidos tampoco eran vertices.
     #
     # Lo que NO esta en el veredicto se conserva: los objetos que inserta la
@@ -741,7 +750,7 @@ def build_hierarchy_to_fixpoint(
     cong=None,
 ) -> "tuple[dict[str, int], list[ConceptGap]]":
     """
-    Descubre la jerarquia emergente hasta el punto fijo.
+    Descubre la jerarquia de colimites hasta el punto fijo.
 
     En cada paso:
       1. Detecta patrones de convergencia (nodos con >= 2 predecesores).

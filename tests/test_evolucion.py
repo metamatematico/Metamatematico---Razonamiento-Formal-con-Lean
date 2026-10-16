@@ -13,7 +13,8 @@ tests comprueban, sobre el sistema evolutivo real, las propiedades que
 
 Nota sobre nombres: el MAPEO de la auditoria nombraba `complexify`,
 `transition_functor` y `detect_emergence`, que NO EXISTEN. Las reales son
-`apply_option`, `TransitionFunctor` y `measure_emergence`. La auditoria no lo
+`apply_option`, `TransitionFunctor` y `measure_complex_links` (que se llamo
+`measure_emergence` hasta el 15-10-2026). La auditoria no lo
 detectaba porque solo validaba el lado de Lean; ahora valida los dos.
 """
 import pytest
@@ -125,9 +126,9 @@ class TestSistemaReal:
             "verify_compatibility deberia tomar una tripleta"
         )
 
-    def test_measure_emergence_devuelve_las_metricas(self, sistema):
-        m = sistema.measure_emergence()
-        for clave in ("num_complex_links", "emergence_ratio"):
+    def test_measure_complex_links_devuelve_las_metricas(self, sistema):
+        m = sistema.measure_complex_links()
+        for clave in ("num_complex_links", "complex_ratio"):
             assert clave in m, f"falta {clave} en {list(m)}"
 
     def test_las_funciones_del_mapeo_existen(self):
@@ -140,5 +141,5 @@ class TestSistemaReal:
                        "CategorySnapshot"):
             assert hasattr(ev, nombre), f"falta {nombre}"
         for metodo in ("apply_option", "verify_compatibility",
-                       "detect_complex_links", "measure_emergence"):
+                       "detect_complex_links", "measure_complex_links"):
             assert hasattr(ev.EvolutionarySystem, metodo), f"falta {metodo}"

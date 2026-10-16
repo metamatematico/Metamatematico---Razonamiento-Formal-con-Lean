@@ -1416,7 +1416,7 @@ capacidad contra su modelo nulo.
 | | L2 Territorio | 147 generados · alcance temático | no transfiere |
 | ⎯ | **Lean verifica** | la decisión sale del modelo | el veredicto |
 | **después** | L3 Evidencia | forma del objetivo → qué la cierra | 1,57 vs 2,44 posiciones |
-| | L4 Emergencia | colímites sobre teoremas aceptados | exceso hasta +6,74 |
+| | L4 Ligadura | colímites sobre teoremas aceptados | exceso hasta +6,74 |
 
 Cada capacidad corre **si y sólo si** su medición gana a un modelo nulo
 explícito, y el veredicto se lee del fichero de medición en tiempo de

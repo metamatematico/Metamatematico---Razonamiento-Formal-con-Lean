@@ -532,9 +532,11 @@ class Nucleo:
         # que solo son alcanzables. La llena initialize().
         self._congruencia = None
 
-        # Objetos con orden IRREDUCIBLE >= 2: los genuinamente emergentes.
-        # Distinto de `max_cn`, que es una altura y puede estar inflada.
-        self._emergentes: dict = {}
+        # Objetos de orden IRREDUCIBLE >= 2. No son emergentes: Ehresmann
+        # exige ademas que un enlace complejo impida aplanarlos, y la medicion
+        # (data/emergencia.json) da cero. Distinto de `max_cn`, que es una
+        # altura y puede estar inflada.
+        self._orden_alto: dict = {}
 
         # Feedback tracking — last experience for retroactive update
         self._last_experience_id: Optional[str] = None
@@ -666,13 +668,13 @@ class Nucleo:
             cr_int_frequency=self.config.mes.cr_int_period,
         )
 
-        # L4 — EMERGENCIA. El paisaje de CR_org, sembrado con TEOREMAS QUE
+        # L4 — LIGADURA. El paisaje de CR_org, sembrado con TEOREMAS QUE
         # LEAN ACEPTO en vez de con lo que el emparejador lexico adivino.
         #
         # ESTE ERA EL PUNTO CIEGO. Los colimites se ligan sobre los patrones
         # del paisaje, y el paisaje se alimentaba de las skills que el
         # emparejador activaba en cada consulta — es decir, el grafo llevaba
-        # la cuenta de sus PROPIAS CONJETURAS y luego declaraba emergente lo
+        # la cuenta de sus PROPIAS CONJETURAS y luego ligaba en colimites lo
         # que el mismo habia supuesto. `cargar_coocurrencia_verificada`
         # existia en la fachada y en CR_org, y no la llamaba nadie.
         #
@@ -698,7 +700,7 @@ class Nucleo:
         if memory_path.exists():
             self._memory.load(memory_path)
 
-        # ── Jerarquia emergente: MEDIR el orden de complejidad ─────────────
+        # ── Jerarquia de colimites: MEDIR el orden de complejidad ──────────
         # ComplexityOrder.lean: cn(J) = 1 + max{cn(Pi)} para J = join[P].
         # Se escribe en skill.cn; skill.level (taxonomia curada) no se toca.
         #
@@ -716,7 +718,7 @@ class Nucleo:
         # complejificacion esta produciendo algo.
         try:
             from nucleo.graph.complexity import (
-                build_hierarchy_to_fixpoint, objetos_emergentes,
+                build_hierarchy_to_fixpoint, objetos_de_orden_alto,
             )
             from nucleo.graph.no_delgado import congruencia_declarada
 
@@ -733,18 +735,18 @@ class Nucleo:
             if self.config.complexificacion_automatica:
                 self._complexificar_hasta_punto_fijo()
 
-            # `max_cn` es una ALTURA (maximo sobre descomposiciones), no una
-            # medida de emergencia: un objeto puede tener cn alto y ser
-            # reducible a un colimite de objetos de base. Se publican las dos.
-            emergentes = objetos_emergentes(self._graph, self._colimit_builder)
-            self._emergentes = emergentes
-            self._marcar_emergentes(emergentes)
+            # `max_cn` es una ALTURA (maximo sobre descomposiciones), no el
+            # orden irreducible: un objeto puede tener cn alto y ser reducible
+            # a un colimite de objetos de base. Se publican las dos.
+            orden_alto = objetos_de_orden_alto(self._graph, self._colimit_builder)
+            self._orden_alto = orden_alto
+            self._marcar_compuestos(orden_alto)
             logger.info(
-                f"Jerarquia emergente: max_cn={self._graph.stats['max_cn']}, "
+                f"Jerarquia de colimites: max_cn={self._graph.stats['max_cn']}, "
                 f"colimites={self._graph.stats['num_joins']}, "
                 f"huecos conceptuales={len(self._concept_gaps)}, "
                 f"skills={len(self._graph.skill_ids)}, "
-                f"EMERGENTES (orden irreducible >= 2)={len(emergentes)}"
+                f"de orden irreducible >= 2={len(orden_alto)}"
             )
         except Exception as e:
             logger.warning(
@@ -802,8 +804,8 @@ class Nucleo:
 
         HASTA AQUI NO LLEGABA NADA. `_find_relevant_context` recorre el grafo
         para producir `prerequisites`, `suggested_tactics`, `proof_strategies`
-        y —desde que la emergencia se marca en los nodos— `competencia_
-        emergente` y `skills_que_suelen_acompanar`. Ninguno se leia: eran el
+        y —desde que los conceptos compuestos se marcan en los nodos—
+        `concepto_compuesto` y `skills_que_suelen_acompanar`. Ninguno se leia: eran el
         UNICO uso de los 1029 morfismos no triviales del grafo, y morian en el
         dict.
 
@@ -848,16 +850,16 @@ class Nucleo:
         #     prerequisites        221 conjuntos distintos, el mayor 3 %
         #     suggested_tactics      9 conjuntos, el mayor 52 %  (flojo)
         #     proof_strategies       3 conjuntos, el mayor 82 %  (constante)
-        #     competencia emergente dispara en 83 de 371, el 22,4 %
-        comp = context.get("competencia_emergente") or []
+        #     concepto compuesto dispara en 83 de 371, el 22,4 %
+        comp = context.get("concepto_compuesto") or []
         herm = context.get("skills_que_suelen_acompanar") or []
         if comp:
-            # La competencia emergente es el objeto por el que factoriza toda
+            # El concepto compuesto es el colimite por el que factoriza toda
             # accion colectiva del patron (Def. 2.2): decir sus componentes es
             # decirle al modelo que conceptos suelen hacer falta JUNTOS aunque
             # el enunciado solo nombre uno.
-            lineas.append("  This statement sits under the emergent "
-                          "competence: " + ", ".join(comp[:2]))
+            lineas.append("  This statement sits under the composite "
+                          "concept: " + ", ".join(comp[:2]))
             if herm:
                 lineas.append("  Concepts that usually come with it: "
                               + ", ".join(herm[:5]))
@@ -867,22 +869,28 @@ class Nucleo:
                 "(guidance, not verified names):\n"
                 + "\n".join(lineas) + "\n\n")
 
-    def _marcar_emergentes(self, emergentes: dict) -> None:
-        """Escribe la emergencia EN EL GRAFO, que es donde se lee.
+    def _marcar_compuestos(self, orden_alto: dict) -> None:
+        """Marca EN EL GRAFO los conceptos compuestos, que es donde se leen.
+
+        Se marcan los de orden irreducible >= 2 (`objetos_de_orden_alto`)
+        con `metadata["compuesto"]`. NO SON EMERGENTES: hasta el 15-10-2026
+        la marca se llamaba `emergent` y el modo demo hablaba de «competencia
+        emergente» para objetos que la medicion de Ehresmann deja en
+        «bloqueados sin explicar». Un concepto compuesto es un colimite: el
+        objeto que integra a sus componentes.
 
         EL CABLE QUE FALTABA, Y LLEVABA TIEMPO CORTADO.
 
-        `objetos_emergentes` encuentra los objetos de orden irreducible >= 2 y
-        el resultado se guardaba SOLO en `self._emergentes`. Pero quien
-        pregunta por la emergencia es `_find_relevant_context`, y pregunta por
-        otro sitio: recorre los vecinos de las skills emparejadas y mira
-        `metadata["emergent"]`.
+        El resultado se guardaba SOLO en `self._orden_alto`. Pero quien
+        pregunta por el es `_find_relevant_context`, y pregunta por otro
+        sitio: recorre los vecinos de las skills emparejadas y mira la marca
+        del nodo.
 
-        Nadie escribia esa clave durante el arranque —solo la escriben
-        `patterns.build_colimit` y `mes_bridge`, que no corren aqui— asi que
-        la comprobacion se hacia sobre 0 nodos SIEMPRE. La rama de
-        «competencia emergente» y la de «skills que suelen acompañar» eran
-        inalcanzables: codigo muerto que parecia vivo.
+        Nadie escribia esa clave durante el arranque —solo la escribe
+        `patterns.build_colimit`, que no corre aqui— asi que la comprobacion
+        se hacia sobre 0 nodos SIEMPRE. La rama del concepto compuesto y la
+        de «skills que suelen acompañar» eran inalcanzables: codigo muerto
+        que parecia vivo.
 
         Es el fallo mas caro de los baratos: la parte del sistema que sostiene
         la tesis —que el grafo RECUERDA que unos skills resuelven problemas
@@ -890,13 +898,13 @@ class Nucleo:
         por una clave que nadie ponia.
 
         Se escriben las tres cosas que el lector necesita:
-          emergent           el booleano que abre la rama
-          orden_irreducible  por que es emergente y no un colimite simple
+          compuesto          el booleano que abre la rama
+          orden_irreducible  por que no es un colimite simple de la base
           components         los objetos de los que es colimite, que es lo que
                              permite recuperar los hermanos que la consulta
                              no nombro
         """
-        if not emergentes:
+        if not orden_alto:
             return
         cb = getattr(self, "_colimit_builder", None)
         pm = getattr(cb, "_pattern_manager", None) if cb else None
@@ -908,7 +916,7 @@ class Nucleo:
         if cb is not None and pm is not None:
             try:
                 for col in cb.all_colimits:
-                    if col.skill_id not in emergentes or not col.pattern_id:
+                    if col.skill_id not in orden_alto or not col.pattern_id:
                         continue
                     pat = pm.get_pattern(col.pattern_id)
                     if pat is None or not pat.component_ids:
@@ -921,20 +929,21 @@ class Nucleo:
                 logger.debug("componentes del colimite no disponibles: %s", exc)
 
         marcados = 0
-        for sid, orden in emergentes.items():
+        for sid, orden in orden_alto.items():
             skill = self._graph.get_skill(sid)
             if skill is None:
                 continue
             if skill.metadata is None:
                 skill.metadata = {}
-            skill.metadata["emergent"] = True
+            skill.metadata["compuesto"] = True
             skill.metadata["orden_irreducible"] = orden
             if componentes.get(sid):
                 skill.metadata["components"] = componentes[sid]
             marcados += 1
         logger.info(
-            "emergencia marcada en el grafo: %d objetos, %d con componentes",
-            marcados, sum(1 for s in emergentes if componentes.get(s)))
+            "conceptos compuestos marcados en el grafo: %d objetos, %d con "
+            "componentes", marcados,
+            sum(1 for s in orden_alto if componentes.get(s)))
 
     def _complexificar_hasta_punto_fijo(self, max_pasos: int = 5) -> list:
         """
@@ -1873,7 +1882,7 @@ class Nucleo:
             # Las claves son las que devuelve _find_relevant_context, no "skills".
             skills_found = ctx.get("relevant_skills", [])
             pilar = ctx.get("pillar") or "—"
-            competencia = ctx.get("competencia_emergente")
+            compuesto = ctx.get("concepto_compuesto") or []
 
             if not self._es_consulta_matematica(input_text):
                 title = "Modo demo"
@@ -1897,8 +1906,11 @@ class Nucleo:
                     lineas.append(
                         "No se activó ningún skill concreto del grafo para esta consulta."
                     )
-                if competencia:
-                    lineas.append(f"Competencia emergente reconocida: **{competencia}**.")
+                if compuesto:
+                    # es una lista: hasta el 15-10-2026 salia tal cual,
+                    # «**['Convexity']**», y con la palabra «emergente»
+                    lineas.append("Concepto compuesto que lo integra: **"
+                                  + ", ".join(compuesto) + "**.")
                 lineas += [
                     "",
                     "Para obtener enunciado preciso, demostración paso a paso y "
@@ -4598,7 +4610,7 @@ class Nucleo:
             "num_skills": self._graph.stats["num_skills"] if self._graph else 0,
             "num_interactions": len(self._state.history),
         }
-        # Jerarquia: taxonomia curada (level) vs construccion emergente (cn).
+        # Jerarquia: taxonomia curada (level) vs orden calculado (cn).
         # max_cn = 0 y num_joins = 0 significa que el sistema aun no ha
         # construido ningun concepto propio — es la metrica honesta del
         # motor de complejificacion, no un error.
@@ -4690,7 +4702,7 @@ class Nucleo:
                 if nbr_id.startswith("strategy-") and nbr_id not in strategies:
                     strategies.append(nbr_id)
 
-        # ── Competencias emergentes ──────────────────────────────────────
+        # ── Conceptos compuestos ─────────────────────────────────────────
         # Si una skill que casa con la consulta pertenece a un colimite, ese
         # colimite es el objeto por el que factoriza toda accion colectiva del
         # patron (Def. 2.2). Alcanzarlo cuesta un salto —el co-cono va de cada
@@ -4706,7 +4718,7 @@ class Nucleo:
             for nbr_id in graph.neighbors(sid):
                 nbr = graph.get_skill(nbr_id)
                 meta = (nbr.metadata or {}) if nbr else {}
-                if not meta.get("emergent"):
+                if not meta.get("compuesto"):
                     continue
                 if nbr.name not in competencias:
                     competencias.append(nbr.name)
@@ -4738,7 +4750,7 @@ class Nucleo:
         }
         # Solo se anaden si existen: un bloque vacio en el prompt es ruido.
         if competencias:
-            ctx["competencia_emergente"] = competencias[:2]
+            ctx["concepto_compuesto"] = competencias[:2]
         if hermanos:
             ctx["skills_que_suelen_acompanar"] = hermanos[:5]
 

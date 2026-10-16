@@ -478,8 +478,21 @@ def emergencia(d) -> str:
             len(x["complejos"]), len(x["emergentes"]), len(x["bloqueados_sin_explicar"]))
     testigos = "; ".join("`%s`: %s" % (c, ", ".join("`%s`" % t for t in ts if t != "definicional"))
                          for c, ts in sorted(lean.get("testigos_multifaceticos", {}).items()))
+    # el título dice el resultado; hasta el 15-10-2026 decía «por
+    # complexificación», como si la emergencia ocurriera
+    n_em = sum(len(x["emergentes"]) for x in (col, pre, lean))
+    titulo = "no aparece" if n_em == 0 else "%d emergentes" % n_em
+    cortadas = [etq for etq, x in (("los colímites de cada orden", col),
+                                   ("predecesores en cada lectura", pre),
+                                   ("decididas por Lean", lean)) if x.get("truncado")]
+    corte = "" if not cortadas else "\n" + textwrap.fill(
+        "**K cortada.** Una construcción está en un ciclo del carcaj, y los Hom de "
+        "K que pasan por él son infinitos: `multiplicidad_declarada.py` corta las "
+        "firmas en %d construcciones. Las filas «%s» valen hasta ahí y no están "
+        "certificadas." % (d["emer"]["max_construcciones"], "» y «".join(cortadas)),
+        78) + "\n"
     return """
-### La emergencia de Ehresmann, por complexificación
+### La emergencia de Ehresmann, buscada en todo el grafo: %(titulo)s
 
 Lo que el grafo llamaba emergencia aparecía y desaparecía con cada flecha
 corregida: un objeto de orden 3 cayó el 28-09 y uno de orden 2 el 02-10. Era
@@ -500,7 +513,7 @@ descomposición. Tres resultados en Lean dicen dónde puede estar eso y dónde n
   (`MultiplicidadDeclarada.lean`).
 
 `nucleo/graph/multiplicidad_declarada.py` lo calcula sobre TODO el grafo, sin
-delgadez: un morfismo es la firma de un camino —solo las 13 aristas de
+delgadez: un morfismo es la firma de un camino —solo las %(nac)d aristas de
 construcción, como H_* y H^* o los tres funtores de grupos a anillos,
 distinguen caminos—, los enlaces distinguidos de una descomposición son los de
 su lectura y las áreas no son partes. Con tres declaraciones de qué es una
@@ -530,10 +543,11 @@ python -m scripts.emergencia_de_ehresmann  # las tres declaraciones y su nulo
 «Bloqueado sin explicar» es un orden alto que bloquea un enlace que no es
 simple ni complejo: estructura que falta declarar, no emergencia. Se publica
 aparte para que nunca se confunda con ella.
-""" % dict(f1=fila("los colímites de cada orden", col), f2=fila("predecesores en cada lectura", pre),
+%(corte)s""" % dict(f1=fila("los colímites de cada orden", col), f2=fila("predecesores en cada lectura", pre),
            f3=fila("decididas por Lean", lean), npc=len(pre["complejos"]),
            nm=nu["complejos"]["mediana"], n95=nu["complejos"]["p95"],
-           dl=_lo_que_decide_lean(lean, testigos))
+           dl=_lo_que_decide_lean(lean, testigos), titulo=titulo,
+           nac=d["emer"]["aristas_de_construccion"], corte=corte)
 
 
 def _puerta_de_las_ampliaciones(am) -> str:

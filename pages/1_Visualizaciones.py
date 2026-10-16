@@ -1048,7 +1048,7 @@ def fig_architecture():
     box(7.95, 2.45, 2.3, 1.0, "Cascada", "12 tácticas en UN compilado\n`first |` + `done`",
         DESPUES, "#2dd4bf")
 
-    box(10.75, 3.9, 2.55, 1.05, "L4  EMERGENCIA",
+    box(10.75, 3.9, 2.55, 1.05, "L4  LIGADURA",
         "colímites sobre 40 025\nteoremas que Lean aceptó",
         "#1a0d2e", "#c084fc")
 
@@ -1367,7 +1367,7 @@ def fig_mes_complexification(query=None):
     ax.scatter(0, 1.5, s=600, c="#f59e0b", zorder=6, edgecolors="#fbbf24", lw=2)
     ax.text(0, 1.5, "cP", ha="center", va="center", fontsize=10,
             color="black", fontweight="bold", zorder=7)
-    ax.text(0, 2.1, "Álgebra Abstracta\n(skill emergente)", ha="center",
+    ax.text(0, 2.1, "Álgebra Abstracta\n(join del patrón)", ha="center",
             fontsize=7.5, color="#fbbf24")
     for x, y, _, _ in nodes_pat:
         ax.annotate("", xy=(0, 1.5), xytext=(x, y),
@@ -1402,7 +1402,7 @@ def fig_mes_complexification(query=None):
             fontsize=7, color="#9ca3af",
             bbox=dict(boxstyle="round", facecolor="#161b22", edgecolor="#21262d"))
 
-    fig.suptitle("Memory Evolutive Systems — Extensión del Grafo y Emergencia", color=FG, fontsize=11, y=1.01)
+    fig.suptitle("Memory Evolutive Systems — Extensión del grafo por colímites", color=FG, fontsize=11, y=1.01)
     fig.tight_layout()
     return fig
 
@@ -1410,7 +1410,7 @@ def fig_mes_complexification(query=None):
 # ─── PIPELINE CR_TAC ─────────────────────────────────────────────────────────
 
 # =============================================================================
-# EMERGENCIA — co-conos, co-conos limite y huecos conceptuales
+# COLIMITES — co-conos, co-conos limite y huecos conceptuales
 # =============================================================================
 
 def _get_nucleo_viz():
@@ -1441,7 +1441,7 @@ def _get_nucleo_error_viz() -> str:
     return ""
 
 
-def _emergencia_data():
+def _colimites_data():
     """
     Extrae del Nucleo los co-conos limite descubiertos y los huecos.
 
@@ -2362,7 +2362,7 @@ _MEDICIONES = [
     "⊛ Estado del sistema",
     "🔍 Traza de Prueba",
     "🤖 Agentes",
-    "⧉ Emergencia",
+    "⧉ Colímites",
     "📐 Sintaxis",
     "📊 Mediciones",
 ])
@@ -2469,7 +2469,7 @@ with tab4:
                 f"el patrón P, el join[P] (cota superior mínima verificada) y la estructura K' extendida."
             )
         else:
-            st.markdown("**Extensión del grafo** — cómo el sistema genera skills emergentes calculando el join del patrón en la categoría thin G (ejemplo: Álgebra Abstracta).")
+            st.markdown("**Extensión del grafo** — cómo el sistema calcula el join del patrón —su colímite— en la categoría thin G (ejemplo: Álgebra Abstracta).")
         try:
             with st.spinner("Generando diagrama MES..."):
                 fig = fig_mes_complexification(query=_cq or None)
@@ -2512,11 +2512,11 @@ with tab4:
         st.markdown("""
 Un **patrón** P es un funtor P: I → K que selecciona una colección de skills conectados.
 
-El **join[P]** es la cota superior mínima del patrón en la categoría thin G — el skill emergente que todos los componentes de P alcanzan. Verificado por `is_join()` (Principio 3.1).
+El **join[P]** es la cota superior mínima del patrón en la categoría thin G — el skill que todos los componentes de P alcanzan y que los integra. Verificado por `is_join()` (Principio 3.1).
 
 La **extensión del grafo** K' añade join[P] al grafo junto con los morfismos del co-cono, generando un nuevo nivel de abstracción. El reclamo matemático recae sobre el join (objeto del grafo), no sobre el agente-envoltorio.
 
-Este proceso modela cómo el sistema *aprende*: combina skills conocidos para crear competencias emergentes (Axiomas 8.1–8.4 del paper NLE v7.0).
+Este proceso modela cómo el sistema *aprende*: combina skills conocidos en competencias compuestas (Axiomas 8.1–8.4 del paper NLE v7.0). Un colímite no es emergencia: en Ehresmann, emergente es un objeto de orden ≥ 2 que un enlace complejo impide aplanar, y eso lo mide `scripts/emergencia_de_ehresmann.py`.
 
 **Verificado formalmente**: 519 tests confirman:
 - Propiedad universal del join (is_join)
@@ -2569,7 +2569,7 @@ with tab6:
     # cada ampliacion del dominio (decian 76 con 172 skills cargados).
     _n_skills6, _sub6 = None, ""
     try:
-        _em6, _est6 = _emergencia_data()
+        _em6, _est6 = _colimites_data()
         if _em6:
             _ld6 = {int(k): v for k, v in _em6["hierarchy"].get("level_distribution", {}).items()}
             _n_skills6 = sum(_ld6.values())
@@ -2590,7 +2590,7 @@ with tab6:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1413", "78 suites")
+    col3.metric("Tests", "1418", "78 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
@@ -2862,7 +2862,7 @@ with tab8:
 
 # =============================================================================
 with tab9:
-    st.markdown("### ⧉ Emergencia — co-conos límite y huecos conceptuales")
+    st.markdown("### ⧉ Colímites — co-conos límite y huecos conceptuales")
     st.caption(
         "El grafo **descubre** sus colímites; no los fabrica. Un co-cono sobre un "
         "patrón P es una cota superior de sus componentes; el **co-cono límite** es "
@@ -2872,9 +2872,9 @@ with tab9:
 
     _em, _estado = None, "sin_nucleo"
     try:
-        _em, _estado = _emergencia_data()
+        _em, _estado = _colimites_data()
     except Exception as _e:
-        st.error(f"No se pudo leer el estado de emergencia: {_e}")
+        st.error(f"No se pudo leer el estado de los colímites: {_e}")
 
     if _estado == "obsoleto":
         st.warning(
@@ -2924,13 +2924,13 @@ with tab9:
                 + ", ".join(f"`{c['apex']}` ({c['n_descomposiciones']} descomposiciones)"
                             for c in sorted(_multi, key=lambda d: -d["n_descomposiciones"])[:3])
                 + ". Sin objetos así, todo compuesto de enlaces simples sería simple "
-                  "y el sistema no podría producir complejidad emergente."
+                  "y no habría enlaces complejos, la condición necesaria de la emergencia."
             )
 
         st.divider()
 
         # ── Jerarquía: taxonomía vs construcción ─────────────────────────────
-        st.markdown("#### Taxonomía curada vs. construcción emergente")
+        st.markdown("#### Taxonomía curada vs. capas de colímites")
         st.caption(
             "`level` = dónde sitúan las matemáticas al concepto (lo cura el humano). "
             "`cn` = cuántas capas de colímites construyó el sistema. "
@@ -2941,7 +2941,7 @@ with tab9:
         _figh, _axh = plt.subplots(1, 2, figsize=(11, 3.2), facecolor=BG)
         for _ax, _d, _t, _c in (
             (_axh[0], _ld, "level — taxonomía curada", "#60a5fa"),
-            (_axh[1], _cd, "cn — construcción emergente", "#22c55e"),
+            (_axh[1], _cd, "cn — capas de colímites", "#22c55e"),
         ):
             _ax.set_facecolor(BG)
             _ks = sorted(_d)

@@ -313,7 +313,7 @@ def test_el_kernel_confirma_lo_que_el_readme_dice_de_la_forma():
             "el README no da el nivel «%s» como lo midió el kernel" % etq)
 
 
-# ── la emergencia de Ehresmann, por complexificación ───────────────────────
+# ── la emergencia de Ehresmann, buscada en todo el grafo ───────────────────
 EMERGENCIA = os.path.join(RAIZ, "data", "emergencia.json")
 
 

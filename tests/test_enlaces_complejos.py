@@ -1,11 +1,15 @@
 """
-Tests de Enlaces Simples/Complejos y Emergencia
-=================================================
+Tests de enlaces simples y complejos, y de sus metricas en la evolucion
+======================================================================
 
 Verifica la implementacion de Def 6.3 y Thm 8.6 del documento v7.0:
-- Clasificacion de enlaces: IDENTITY, SIMPLE, COMPLEX
-- Deteccion de enlaces complejos (emergencia)
-- Medicion de emergencia
+- Clasificacion de enlaces: IDENTITY, SIMPLE, COMPLEX, SIN_EXPLICAR, NO_APLICA
+- Deteccion de enlaces complejos
+- Sus metricas a lo largo del tiempo
+
+Hasta el 15-10-2026 este fichero se llamaba test_emergence.py y contaba como
+«emergencia» los enlaces complejos. No lo son: son su condicion necesaria. Si
+hay emergencia lo decide `multiplicidad_declarada` (test_multiplicidad_declarada).
 """
 
 import pytest
@@ -22,9 +26,9 @@ from nucleo.mes.patterns import PatternManager, ColimitBuilder
 # FIXTURES
 # =============================================================================
 
-def _emergencia():
+def _no_simple():
     """
-    Testigo de un enlace COMPLEJO de verdad, en el sentido de Ehresmann.
+    Testigo de un enlace que NO ES SIMPLE y tampoco complejo: sin explicar.
 
         p1 ──┐                q1 ──┐
              ├─→ A ─────────→ B ←──┤
@@ -36,15 +40,17 @@ def _emergencia():
       {p1,p2} → {q1,q2} exigiria que p1 alcanzase q1 o q2, y p1 solo alcanza
       A y B.
 
-    Por `EsSimple` (EhresmannLinks.lean) no es simple; ambos extremos son
-    colimites, luego es COMPLEX. Es la forma que `complex_needs_unconnected`
-    predice: complejidad requiere descomposiciones NO conectadas.
+    Por `EsSimple` (EhresmannLinks.lean) no es simple, y tampoco es
+    composicion de simples: entre A y B no hay ningun colimite. Ehresmann no
+    lo llama complejo. Hasta el 15-10-2026 este testigo se llamaba
+    `_emergencia` y se presentaba como «un enlace COMPLEJO de verdad»: el
+    clasificador solo miraba la primera mitad de la definicion.
 
     Devuelve (grafo, pattern_manager, colimit_builder) — los tres compartidos,
     que es justo lo que la clasificacion necesita para poder decidir.
     """
     from nucleo.graph.complexity import build_join_for_pattern
-    g = SkillCategory(name="EmergenciaReal")
+    g = SkillCategory(name="NoSimple")
     for sid in ("p1", "p2", "q1", "q2", "A", "B"):
         g.add_skill(Skill(id=sid, name=sid, pillar=PillarType.SET, level=0))
     for src in ("p1", "p2"):
@@ -60,9 +66,49 @@ def _emergencia():
     return g, pm, cb
 
 
+def _complejo():
+    """
+    Testigo de un enlace COMPLEJO de verdad: composicion de simples que no
+    es simple (EhresmannLinks.lean).
+
+        p1 → q1 ─┐                 r1 → s1 ─┐
+        p2 → q2 ─┴→ b ←─ r1, r2    r2 → s2 ─┴→ c
+        p1, p2 → a          a → b → c,  y  a → c
+
+    · a = colim{p1, p2} y c = colim{s1, s2}
+    · b = colim{q1, q2} = colim{r1, r2}: MULTIFACETICO, dos descomposiciones
+      sin clúster entre ellas (ninguna q alcanza una r, ni al reves)
+    · a → b es simple: clúster {p1,p2} → {q1,q2}, por p1 → q1 y p2 → q2
+    · b → c es simple: clúster {r1,r2} → {s1,s2}, por r1 → s1 y r2 → s2
+    · a → c NO es simple: p1 no alcanza ni s1 ni s2
+
+    El compuesto a → b → c pasa por dos descomposiciones de b no conectadas:
+    la forma que `complex_needs_unconnected` exige.
+    """
+    from nucleo.graph.complexity import build_join_for_pattern
+    g = SkillCategory(name="Complejo")
+    for sid in ("p1", "p2", "q1", "q2", "r1", "r2", "s1", "s2", "a", "b", "c"):
+        g.add_skill(Skill(id=sid, name=sid, pillar=PillarType.SET, level=0))
+    for s, t in (("p1", "q1"), ("p2", "q2"), ("p1", "a"), ("p2", "a"),
+                 ("q1", "b"), ("q2", "b"), ("r1", "b"), ("r2", "b"),
+                 ("r1", "s1"), ("r2", "s2"), ("s1", "c"), ("s2", "c"),
+                 ("a", "b"), ("b", "c"), ("a", "c")):
+        g.add_morphism(s, t, MorphismType.DEPENDENCY)
+    pm = PatternManager()
+    cb = ColimitBuilder(pm)
+    for comps in (["p1", "p2"], ["q1", "q2"], ["r1", "r2"], ["s1", "s2"]):
+        build_join_for_pattern(pm.create_pattern(comps, [], graph=g), g, cb)
+    return g, pm, cb
+
+
 @pytest.fixture
-def emergencia():
-    return _emergencia()
+def no_simple():
+    return _no_simple()
+
+
+@pytest.fixture
+def complejo():
+    return _complejo()
 
 
 @pytest.fixture
@@ -144,64 +190,85 @@ class TestLinkClassification:
 
         assert graph.classify_link(m.id, pm, cb) != LinkComplexity.COMPLEX
 
-    def test_enlace_complejo_genuino(self, emergencia):
-        """A → B es COMPLEX: ningun clúster une {p1,p2} con {q1,q2}."""
-        g, pm, cb = emergencia
-        m = g.hom("A", "B")[0]
-        assert g.classify_link(m.id, pm, cb) == LinkComplexity.COMPLEX
+    def test_no_simple_y_sin_composicion_es_sin_explicar(self, no_simple):
+        """A → B no es simple ni composicion de simples: SIN_EXPLICAR.
 
-    def test_enlace_simple_genuino(self, emergencia):
+        Hasta el 15-10-2026 este test afirmaba COMPLEX.
+        """
+        g, pm, cb = no_simple
+        m = g.hom("A", "B")[0]
+        assert g.classify_link(m.id, pm, cb) == LinkComplexity.SIN_EXPLICAR
+
+    def test_enlace_complejo_genuino(self, complejo):
+        """a → c es COMPLEX: composicion de los simples a → b y b → c."""
+        g, pm, cb = complejo
+        assert g.classify_link(g.hom("a", "b")[0].id, pm, cb) == LinkComplexity.SIMPLE
+        assert g.classify_link(g.hom("b", "c")[0].id, pm, cb) == LinkComplexity.SIMPLE
+        assert g.classify_link(g.hom("a", "c")[0].id, pm, cb) == LinkComplexity.COMPLEX
+
+    def test_el_intermedio_es_multifacetico(self, complejo):
+        """`complex_needs_unconnected`: b tiene dos descomposiciones sin
+        clúster entre ellas, en ningun sentido."""
+        g, pm, cb = complejo
+        Q, Q2 = cb.decomposiciones_de("b")
+        assert not pm.hay_cluster(Q, Q2, g)
+        assert not pm.hay_cluster(Q2, Q, g)
+
+    def test_enlace_simple_genuino(self, no_simple):
         """Si se añade el clúster, el mismo enlace pasa a SIMPLE."""
-        g, pm, cb = emergencia
+        g, pm, cb = no_simple
         # Ahora toda componente de {p1,p2} alcanza alguna de {q1,q2}.
         g.add_morphism("p1", "q1", MorphismType.DEPENDENCY)
         g.add_morphism("p2", "q2", MorphismType.DEPENDENCY)
         m = g.hom("A", "B")[0]
         assert g.classify_link(m.id, pm, cb) == LinkComplexity.SIMPLE
 
-    def test_get_complex_links(self, emergencia):
-        """get_complex_links encuentra exactamente el enlace A → B."""
-        g, pm, cb = emergencia
+    def test_get_complex_links(self, complejo):
+        """get_complex_links encuentra exactamente el enlace a → c."""
+        g, pm, cb = complejo
         complex_links = g.get_complex_links(pm, cb)
         assert len(complex_links) == 1
-        assert complex_links[0].source_id == "A"
-        assert complex_links[0].target_id == "B"
+        assert complex_links[0].source_id == "a"
+        assert complex_links[0].target_id == "c"
 
-    def test_get_complex_links_sin_gestores_avisa(self, emergencia):
+    def test_un_enlace_sin_explicar_no_cuenta_como_complejo(self, no_simple):
+        g, pm, cb = no_simple
+        assert g.get_complex_links(pm, cb) == []
+
+    def test_get_complex_links_sin_gestores_avisa(self, complejo):
         """Devolver [] en silencio fue el origen del problema anterior."""
-        g, pm, cb = emergencia
+        g, pm, cb = complejo
         assert g.get_complex_links() == []
 
 
 # =============================================================================
-# EMERGENCE DETECTION (Thm 8.6)
+# METRICAS DE ENLACES COMPLEJOS (Thm 8.6)
 # =============================================================================
 
-class TestEmergenceDetection:
-    """Tests para deteccion de emergencia."""
+class TestMetricasDeEnlacesComplejos:
+    """Las metricas de enlaces complejos a lo largo del tiempo."""
 
-    def test_no_emergence_initially(self, graph):
-        """Sin emergencia en un grafo basico."""
+    def test_sin_enlaces_complejos_al_principio(self, graph):
+        """Ningun enlace complejo en un grafo basico."""
         evo = EvolutionarySystem(graph)
-        emergence = evo.measure_emergence()
-        assert emergence["num_complex_links"] == 0
-        assert emergence["emergence_ratio"] == 0.0
+        m = evo.measure_complex_links()
+        assert m["num_complex_links"] == 0
+        assert m["complex_ratio"] == 0.0
 
-    def test_emergence_con_enlace_complejo_genuino(self, emergencia):
-        """La emergencia se mide sobre enlaces complejos de Ehresmann.
-
-        Antes bastaba componer dos flechas cualesquiera. Ahora hace falta lo
-        que el teorema exige: dos colimites con descomposiciones no conectadas.
+    def test_cuenta_el_enlace_complejo_genuino(self, complejo):
+        """Se cuentan enlaces complejos de Ehresmann, no compuestos sueltos:
+        hace falta una composicion de simples a traves de descomposiciones
+        no conectadas.
         """
-        g, pm, cb = emergencia
+        g, pm, cb = complejo
         evo = EvolutionarySystem(g, pattern_manager=pm, colimit_builder=cb)
 
-        emergence = evo.measure_emergence()
-        assert emergence["num_complex_links"] == 1
-        assert emergence["emergence_ratio"] > 0
+        m = evo.measure_complex_links()
+        assert m["num_complex_links"] == 1
+        assert m["complex_ratio"] > 0
 
-    def test_componer_dos_flechas_no_produce_emergencia(self, graph):
-        """Un compuesto entre objetos que no son colimites no es emergencia."""
+    def test_componer_dos_flechas_no_produce_enlaces_complejos(self, graph):
+        """Un compuesto entre objetos que no son colimites no es complejo."""
         pm = PatternManager()
         cb = ColimitBuilder(pm)
         evo = EvolutionarySystem(graph, pattern_manager=pm, colimit_builder=cb)
@@ -210,45 +277,62 @@ class TestEmergenceDetection:
         g2 = graph.hom("s2", "s3")[0]
         graph.compose(g2.id, f.id)
 
-        assert evo.measure_emergence()["num_complex_links"] == 0
+        assert evo.measure_complex_links()["num_complex_links"] == 0
 
-    def test_emergence_growth_tracking(self, emergencia):
-        """Crecimiento de emergencia entre pasos temporales."""
-        g, pm, cb = emergencia
+    def test_crecimiento_entre_pasos(self, complejo):
+        """Crecimiento de los enlaces complejos entre pasos temporales."""
+        g, pm, cb = complejo
         evo = EvolutionarySystem(g, pattern_manager=pm, colimit_builder=cb)
 
         s4 = Skill(id="s4", name="Extra", level=0)
         g.add_skill(s4)
-        g.add_morphism("B", "s4", MorphismType.DEPENDENCY)
+        g.add_morphism("c", "s4", MorphismType.DEPENDENCY)
         evo.apply_option(Option(absorptions=["s4"]))
         evo.apply_option(Option())
 
-        emergence = evo.measure_emergence()
-        assert emergence["num_complex_links"] >= 1
-        assert emergence["complexity_growth"] >= 0
+        m = evo.measure_complex_links()
+        assert m["num_complex_links"] >= 1
+        assert m["complexity_growth"] >= 0
 
-    def test_detect_complex_links_current(self, emergencia):
+    def test_el_crecimiento_compara_la_misma_magnitud(self, complejo):
+        """Si nada cambia, el crecimiento es 0.
+
+        Hasta el 15-10-2026, para un t pasado se contaban los morfismos con
+        `composed_from`, no los enlaces complejos: aqui daba 0 en t=0 y 1 en
+        t=1, un crecimiento del 100 % sin que cambiara nada. Ahora cada
+        instantanea guarda los suyos, clasificados al tomarla.
+        """
+        g, pm, cb = complejo
+        evo = EvolutionarySystem(g, pattern_manager=pm, colimit_builder=cb)
+        evo.apply_option(Option())
+
+        assert evo.detect_complex_links(0) == evo.detect_complex_links()
+        m = evo.measure_complex_links()
+        assert m["num_complex_links"] == 1
+        assert m["complexity_growth"] == 0.0
+
+    def test_detect_complex_links_current(self, complejo):
         """detect_complex_links en tiempo actual."""
-        g, pm, cb = emergencia
+        g, pm, cb = complejo
         evo = EvolutionarySystem(g, pattern_manager=pm, colimit_builder=cb)
 
         complex_ids = evo.detect_complex_links()
         assert len(complex_ids) == 1
 
-    def test_emergence_in_stats(self, graph):
-        """Metricas de emergencia incluidas en stats."""
+    def test_metricas_en_stats(self, graph):
+        """Las metricas de enlaces complejos estan en stats."""
         evo = EvolutionarySystem(graph)
         stats = evo.stats
-        assert "emergence" in stats
-        assert "num_complex_links" in stats["emergence"]
+        assert "complex_links" in stats
+        assert "num_complex_links" in stats["complex_links"]
 
 
 # =============================================================================
-# COLIMIT EMERGENCE INTERACTION
+# COLIMITES, CLASIFICACION Y LIGADURA
 # =============================================================================
 
-class TestColimitEmergence:
-    """Tests para interaccion entre colimites y emergencia."""
+class TestColimitesYLigadura:
+    """Interaccion entre colimites, clasificacion y ligadura."""
 
     def test_los_cocono_no_son_clasificables(self, graph):
         """Los morfismos de co-cono van de una COMPONENTE al colimite.

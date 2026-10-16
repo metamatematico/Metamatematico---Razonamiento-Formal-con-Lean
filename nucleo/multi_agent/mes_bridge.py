@@ -10,8 +10,8 @@ Implementa la arquitectura MES completa para los agentes multi-categoría:
   - Reporte al ColimitBuilder cuando convergen dos agentes en un problema
 
   Cuando dos o más agentes resuelven un mismo problema por rutas distintas,
-  el ColimitBuilder construye una skill emergente (colímite) que captura
-  la solución más general — conforme al Teorema 2.10 del paper v7.0.
+  el ColimitBuilder construye el colímite del patrón de convergencia, que
+  captura la solución más general — conforme al Teorema 2.10 del paper v7.0.
 
 Flujo:
   query → agente_cat → Lean → éxito
@@ -23,7 +23,7 @@ Flujo:
                               ↓
                     ¿Otro agente resolvió lo mismo?
                               ↓ sí
-                    ColimitBuilder → SkillNodo emergente
+                    ColimitBuilder → colímite + registro de convergencia
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ class MESBridge:
         Args:
             pattern_manager: PatternManager del sistema MES.
             colimit_builder: ColimitBuilder del sistema MES.
-            skill_graph:     SkillCategory global (para registrar skills emergentes).
+            skill_graph:     SkillCategory global (para registrar las convergencias).
         """
         self.pattern_manager = pattern_manager
         self.colimit_builder = colimit_builder
@@ -79,12 +79,14 @@ class MESBridge:
         # Usado para detectar convergencia entre agentes
         self._solutions_by_query: Dict[str, List[AgentSolution]] = {}
 
-        # Skills emergentes creadas por convergencia
-        self._emergent_skills: List[Dict[str, Any]] = []
+        # Registros de convergencia entre agentes. Hasta el 15-10-2026 se
+        # llamaban «skills emergentes»: son un registro, y el colimite que se
+        # construye con ellos no es un objeto emergente.
+        self._convergencias: List[Dict[str, Any]] = []
 
         # Estadísticas
         self.total_recorded = 0
-        self.total_emergent = 0
+        self.total_convergencias = 0
 
     def get_memory(self, category: str):
         """Obtiene (o crea) la ProceduralMemory para una categoría."""
@@ -113,7 +115,7 @@ class MESBridge:
         1. Guarda en ProceduralMemory de la categoría.
         2. Crea o actualiza patrón en PatternManager global.
         3. Comprueba si otro agente ya resolvió la misma query (convergencia).
-        4. Si hay convergencia → llama a ColimitBuilder para skill emergente.
+        4. Si hay convergencia → llama a ColimitBuilder para el colímite.
 
         Args:
             category:    Categoría del agente ("algebra", "geometry", etc.)
@@ -188,13 +190,13 @@ class MESBridge:
     ) -> None:
         """
         Dos o más agentes resolvieron el mismo problema.
-        Construye una skill emergente (colímite) que captura la solución general.
+        Construye el colímite del patrón de convergencia y deja un registro.
         """
         cats_str = "+".join(sorted(categories))
-        emergent_id = f"emergent_{cats_str}_{hash(query) % 10000:04d}"
+        conv_id = f"convergencia_{cats_str}_{hash(query) % 10000:04d}"
 
         # Verificar que no existe ya
-        if any(e["id"] == emergent_id for e in self._emergent_skills):
+        if any(e["id"] == conv_id for e in self._convergencias):
             return
 
         logger.info(
@@ -221,40 +223,40 @@ class MESBridge:
                     )
                 if pat:
                     _, colimit = self.colimit_builder.build_colimit(pat, self.skill_graph, verify=False)
-                    logger.info(f"Skill emergente construida: {colimit.id}")
+                    logger.info(f"Colímite de convergencia construido: {colimit.id}")
             except Exception as e:
                 logger.debug(f"ColimitBuilder error (no bloqueante): {e}")
 
-        # Registrar skill emergente
-        emergent = {
-            "id": emergent_id,
+        # Registrar la convergencia
+        registro = {
+            "id": conv_id,
             "categories": list(categories),
             "query_snippet": query[:100],
             "tactics": list({s.tactic for s in solutions}),
             "avg_reward": sum(s.reward for s in solutions) / len(solutions),
             "created_at": datetime.now().isoformat(),
         }
-        self._emergent_skills.append(emergent)
-        self.total_emergent += 1
+        self._convergencias.append(registro)
+        self.total_convergencias += 1
 
         # Añadir al grafo de skills si está disponible.
         # nucleo.graph.skills no existe: el módulo real es nucleo.graph.category,
         # y add_skill() espera un nucleo.types.Skill, no un SkillNode (ese es un
         # wrapper interno que SkillCategory construye por sí sola).
-        if self.skill_graph is not None and not self.skill_graph.get_skill(emergent_id):
+        if self.skill_graph is not None and not self.skill_graph.get_skill(conv_id):
             try:
                 from nucleo.types import Skill
                 skill = Skill(
-                    id=emergent_id,
-                    name=f"Emergent: {cats_str}",
-                    description=f"Habilidad emergente por convergencia de agentes: {cats_str}",
+                    id=conv_id,
+                    name=f"Convergencia: {cats_str}",
+                    description=f"Convergencia de agentes: {cats_str}",
                     level=2,
-                    metadata={"emergent": True, "categories": list(categories)},
+                    metadata={"convergencia": True, "categories": list(categories)},
                 )
                 self.skill_graph.add_skill(skill)
-                logger.info(f"Skill emergente añadida al grafo: {emergent_id}")
+                logger.info(f"Convergencia añadida al grafo: {conv_id}")
             except Exception as e:
-                logger.debug(f"No se pudo añadir skill emergente al grafo: {e}")
+                logger.debug(f"No se pudo añadir la convergencia al grafo: {e}")
 
     def _representative_skill_ids(self, categories: set) -> List[str]:
         """
@@ -307,24 +309,24 @@ class MESBridge:
         """Estadísticas del bridge MES."""
         return {
             "total_recorded": self.total_recorded,
-            "total_emergent": self.total_emergent,
+            "total_convergencias": self.total_convergencias,
             "categories_with_memory": list(self._procedural_memories.keys()),
             "convergent_queries": len([
                 k for k, v in self._solutions_by_query.items()
                 if len({s.category for s in v}) >= 2
             ]),
-            "emergent_skills": [e["id"] for e in self._emergent_skills[-10:]],
+            "convergencias": [e["id"] for e in self._convergencias[-10:]],
         }
 
     def print_stats(self):
         s = self.stats()
         print(f"\n=== MES Bridge Stats ===")
         print(f"  Soluciones registradas : {s['total_recorded']}")
-        print(f"  Skills emergentes      : {s['total_emergent']}")
+        print(f"  Convergencias          : {s['total_convergencias']}")
         print(f"  Queries convergentes   : {s['convergent_queries']}")
         print(f"  Memorias por categoría : {len(s['categories_with_memory'])}")
-        if s['emergent_skills']:
-            print(f"  Últimas emergentes     : {s['emergent_skills']}")
+        if s['convergencias']:
+            print(f"  Últimas convergencias  : {s['convergencias']}")
 
 
 # ──────────────────────────────────────────────────────────────────────────────

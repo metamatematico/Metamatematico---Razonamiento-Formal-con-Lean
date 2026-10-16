@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1413_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1418_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -630,7 +630,7 @@ colímite correcto cuya pata es un camino, y —peor— confirmaba uno incorrect
 cuya cota rival solo se alcanza por un camino. Desde el 02-10 viaja el orden
 delgado entero, y dos tests fijan los dos sentidos.
 
-### La emergencia de Ehresmann, por complexificación
+### La emergencia de Ehresmann, buscada en todo el grafo: no aparece
 
 Lo que el grafo llamaba emergencia aparecía y desaparecía con cada flecha
 corregida: un objeto de orden 3 cayó el 28-09 y uno de orden 2 el 02-10. Era
@@ -651,7 +651,7 @@ descomposición. Tres resultados en Lean dicen dónde puede estar eso y dónde n
   (`MultiplicidadDeclarada.lean`).
 
 `nucleo/graph/multiplicidad_declarada.py` lo calcula sobre TODO el grafo, sin
-delgadez: un morfismo es la firma de un camino —solo las 13 aristas de
+delgadez: un morfismo es la firma de un camino —solo las 15 aristas de
 construcción, como H_* y H^* o los tres funtores de grupos a anillos,
 distinguen caminos—, los enlaces distinguidos de una descomposición son los de
 su lectura y las áreas no son partes. Con tres declaraciones de qué es una
@@ -683,6 +683,11 @@ python -m scripts.emergencia_de_ehresmann  # las tres declaraciones y su nulo
 «Bloqueado sin explicar» es un orden alto que bloquea un enlace que no es
 simple ni complejo: estructura que falta declarar, no emergencia. Se publica
 aparte para que nunca se confunda con ella.
+
+**K cortada.** Una construcción está en un ciclo del carcaj, y los Hom de K
+que pasan por él son infinitos: `multiplicidad_declarada.py` corta las firmas
+en 4 construcciones. Las filas «los colímites de cada orden» y «predecesores
+en cada lectura» valen hasta ahí y no están certificadas.
 
 ### El carcaj, su transcripción y el mapa de Lean
 
@@ -816,10 +821,12 @@ gana en sumatorias, funciones elementales y conjuntos finitos pesa más.
 
 Lo que la tanda movió en el grafo, además del vocabulario:
 
-- **Un emergente nuevo.** `convexity` es colímite de `linear-algebra` y
-  `ordered-rings` —un conjunto convexo vive en un espacio vectorial sobre un
+- **Un objeto nuevo de orden 2.** `convexity` es colímite de `linear-algebra`
+  y `ordered-rings` —un conjunto convexo vive en un espacio vectorial sobre un
   cuerpo ordenado— y es el tercer objeto de orden 2, con `affine-varieties` y
-  `graded-objects`. El orden máximo sigue en 2.
+  `graded-objects`. El orden máximo sigue en 2. No es emergente, aunque aquí
+  se dijo hasta el 15-10-2026: lo que impide aplanarlo es un enlace sin
+  explicar, no uno complejo (sección de Ehresmann).
 - **Los conos de área crecieron, y la guardia se revisó.** `ordered-rings →
   real-analysis` une álgebra y análisis: el cono de `area-algebra` pasó de 77
   a 132 nodos, y un nodo cae de media en 2,22 conos de área (antes 1,54). La
@@ -1358,7 +1365,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1413 tests en 78 suites.** Los que más valen no comprueban que el código
+**1418 tests en 78 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1625,7 +1632,7 @@ nucleo/
   rutas.py                dónde está cada cosa, sin rutas absolutas
   graph/                  la categoría de conceptos
     interpretacion.py     el veredicto: qué es cada nodo, y su `teoria`
-    complexity.py         colímites, orden, emergencia
+    complexity.py         colímites y orden de complejidad
     estados.py            la categoría de estados de prueba
   lean/
     client.py             habla con Lean — el fichero, que es quien decide
@@ -1642,7 +1649,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           459 teoremas Lean · 34 archivos
-tests/                    1413 tests en 78 suites
+tests/                    1418 tests en 78 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```

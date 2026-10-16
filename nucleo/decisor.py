@@ -329,7 +329,7 @@ CAPACIDADES: list[Capacidad] = [
         nombre="contexto_estructural_en_el_prompt",
         que_hace="añade al prompt de formalización lo que el grafo sabe por sus"
                  " ARISTAS: prerrequisitos, tácticas y estrategias conectadas,"
-                 " y la competencia emergente con los skills que la acompañan",
+                 " y el concepto compuesto con los skills que lo acompañan",
         coste=LLAMADA,
         donde="nucleo/core.py::_find_relevant_context",
         sin_evidencia_porque=(

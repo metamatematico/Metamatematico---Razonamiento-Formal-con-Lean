@@ -19,7 +19,7 @@ import MetamathProver.CategoryFoundations.SkillCategory
 import MetamathProver.CategoryFoundations.ColimitVerifier
 -- Central theorem: join = colimit in the preorder (thin) interpretation
 import MetamathProver.CategoryFoundations.JoinColimit
--- Emergent hierarchy: complexity order and its well-foundedness
+-- Colimit hierarchy: complexity order and its well-foundedness
 import MetamathProver.CategoryFoundations.ComplexityOrder
 -- Co-regulator network: priority order, global decision protocol, E-equivalence,
 -- ASSIST/RESPOND routing, and tactic cascade specification
@@ -34,9 +34,11 @@ import MetamathProver.CategoryFoundations.IsColimitBridge
 import MetamathProver.CategoryFoundations.QuotientFunctor
 -- La fibracion: la condicion que hace utilizable la base de areas
 import MetamathProver.CategoryFoundations.Fibracion
--- Enlaces simples/complejos y principio de multiplicidad. Resultado principal
--- NEGATIVO: en una categoria delgada los simples son cerrados por composicion,
--- de modo que la emergencia de Ehresmann no puede darse en este modelo.
+-- Enlaces simples/complejos con una nocion de simple que NO es la de Ehresmann
+-- (factorizar por un objeto-cluster): con ella los simples cierran por
+-- composicion. No dice que la emergencia sea imposible —el propio fichero lo
+-- aclara—: la nocion de Ehresmann esta en EhresmannLinks, y lo que cierra el
+-- caso delgado es `lub_de_lubs` (Complexificacion).
 import MetamathProver.CategoryFoundations.SimpleComplexLinks
 -- Enlaces simples/complejos en el sentido REAL de Ehresmann: inducidos por un
 -- cluster entre descomposiciones, no por factorizar via un objeto. Demuestra

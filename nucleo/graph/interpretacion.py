@@ -134,7 +134,7 @@ class Etiqueta:
     #:
     #: `lean` contesta «que es este nodo, categoricamente»: para group-theory
     #: la respuesta es `GrpCat`, la categoria cuyos objetos son grupos. Es
-    #: correcta, y es la que sostiene los colimites y la emergencia.
+    #: correcta, y es la que sostiene los colimites y la medicion de Ehresmann.
     #:
     #: Pero el mismo campo se estaba usando para contestar otra pregunta muy
     #: distinta: «que modulo tiene que importar Lean para una consulta sobre
@@ -419,7 +419,7 @@ VEREDICTO: dict[str, Etiqueta] = {
         # 04-10-2026, por decision del usuario: FUERA `CategoryTheory.Over`.
         # Es la categoria coma de CUALQUIER categoria, y metia este concepto
         # en construcciones que no son suyas —dos de las descomposiciones de
-        # universal-properties en la emergencia de Ehresmann—. Pero sin nada
+        # universal-properties en la medicion de Ehresmann—. Pero sin nada
         # en su lugar el concepto denotaria solo `AlgebraicGeometry.Scheme`,
         # lo mismo que algebraic-geometry: para Lean, el mismo nodo. Lo que
         # lo distingue es lo que su objeto dice, «separado y de tipo finito»,

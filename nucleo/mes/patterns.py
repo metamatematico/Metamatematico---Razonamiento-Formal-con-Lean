@@ -1119,7 +1119,7 @@ class ColimitBuilder:
             id=f"skill_{uuid.uuid4().hex[:8]}",
             name=colimit_name,
             description=(
-                "Competencia emergente: integra "
+                "Concepto compuesto: integra "
                 + ", ".join(pattern.component_ids)
             ),
             pillar=colimit_pillar,
@@ -1128,7 +1128,7 @@ class ColimitBuilder:
             pattern_ids=pattern.component_ids.copy(),
             metadata={
                 "pattern_id": pattern.id,
-                "emergent": True,
+                "compuesto": True,
                 "components": list(pattern.component_ids),
             },
         )

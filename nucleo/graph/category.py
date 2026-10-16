@@ -740,7 +740,7 @@ class SkillCategory:
 
     def apply_complexity_order(self, cn_dict: dict[str, int]) -> None:
         """
-        Escribe el orden de complejidad emergente en skill.cn.
+        Escribe el orden de complejidad calculado en skill.cn.
 
         NO toca skill.level. Son magnitudes distintas y ortogonales:
 
@@ -982,14 +982,27 @@ class SkillCategory:
             EsSimple a b := ∃ P Q, binding P = a ∧ binding Q = b ∧ Cluster P Q
 
         `f : a → b` es SIMPLE si esta INDUCIDO por un clúster entre
-        descomposiciones de sus extremos. COMPLEX si ambos extremos son
-        colimites y ningun par de descomposiciones esta conectado por un
-        clúster — que es la hipotesis de `complex_needs_unconnected`, el
-        resultado que hace del Principio de Multiplicidad la condicion
-        necesaria de la emergencia.
+        descomposiciones de sus extremos. Es COMPLEX si es COMPOSICION DE
+        SIMPLES y no es simple —«`f` es complejo si es composición de simples y
+        no es simple», EhresmannLinks.lean—: hay un colimite intermedio `m` con
+        `a → m` y `m → b` simples. En la lectura delgada de este clasificador
+        (clústeres por alcanzabilidad) ese compuesto ES el enlace `a → b`. Por
+        `complex_needs_unconnected`, `m` tiene entonces dos descomposiciones no
+        conectadas: el Principio de Multiplicidad es la condicion necesaria.
+
+        Un enlace entre colimites que no es simple NI composicion de simples es
+        SIN_EXPLICAR. Ehresmann no lo llama complejo.
 
         QUE HACIA ANTES
         ---------------
+        Hasta el 15-10-2026 devolvia COMPLEX en cuanto no habia clúster: le
+        faltaba la mitad de la definicion, «composicion de simples». El testigo
+        de los tests —dos colimites A → B sin clúster y sin nada en medio— era
+        un enlace sin explicar, no uno complejo. En el grafo real no cambiaba
+        ninguna cifra (0 enlaces de cada clase al arrancar), pero `CR_str` y
+        `EvolutionarySystem` contaban como complejo lo que no lo era.
+
+        Y antes de eso:
         Implementaba la lectura por FACTORIZACION —«existe un colimite C con
         A → C → B»— que es justamente la que se refuto al formalizar: un
         compuesto puede pasar por objetos-clúster sin estar inducido por
@@ -1025,18 +1038,36 @@ class SkillCategory:
             )
             return LinkComplexity.NO_APLICA
 
-        descomp_src = colimit_builder.decomposiciones_de(morph.source_id)
-        descomp_tgt = colimit_builder.decomposiciones_de(morph.target_id)
-        if not descomp_src or not descomp_tgt:
+        a, b = morph.source_id, morph.target_id
+        if (not colimit_builder.decomposiciones_de(a)
+                or not colimit_builder.decomposiciones_de(b)):
             # Algun extremo no es colimite: Ehresmann no clasifica este enlace.
             return LinkComplexity.NO_APLICA
 
-        for P in descomp_src:
-            for Q in descomp_tgt:
-                if pattern_manager.hay_cluster(P, Q, self):
-                    return LinkComplexity.SIMPLE
+        if self._es_simple(a, b, pattern_manager, colimit_builder):
+            return LinkComplexity.SIMPLE
 
-        return LinkComplexity.COMPLEX
+        # Composicion de simples a traves de un colimite intermedio. Los
+        # extremos no hacen falta: `a → a` es simple, pero `a → b` no lo es.
+        intermedios = sorted({c.skill_id for c in colimit_builder.all_colimits})
+        for m in intermedios:
+            if m in (a, b):
+                continue
+            if (self._es_simple(a, m, pattern_manager, colimit_builder)
+                    and self._es_simple(m, b, pattern_manager, colimit_builder)):
+                return LinkComplexity.COMPLEX
+
+        return LinkComplexity.SIN_EXPLICAR
+
+    def _es_simple(self, a: str, b: str, pattern_manager: Any,
+                   colimit_builder: Any) -> bool:
+        """`EsSimple a b` (EhresmannLinks.lean): algun clúster entre una
+        descomposicion de `a` y una de `b`."""
+        return any(
+            pattern_manager.hay_cluster(P, Q, self)
+            for P in colimit_builder.decomposiciones_de(a)
+            for Q in colimit_builder.decomposiciones_de(b)
+        )
 
     def get_complex_links(
         self,
@@ -1044,8 +1075,9 @@ class SkillCategory:
         colimit_builder: Optional[Any] = None,
     ) -> list[Morphism]:
         """
-        Enlaces COMPLEX del grafo: los que unen dos colimites sin clúster entre
-        sus descomposiciones. Son el vehiculo formal de la emergencia.
+        Enlaces COMPLEX del grafo: composiciones de simples que no son simples.
+        Son la condicion necesaria de la emergencia de Ehresmann, no la
+        emergencia: la emergencia la decide `multiplicidad_declarada.analizar`.
 
         Sin los gestores no se puede decidir, y devolver [] en silencio es como
         empezo el problema anterior: se avisa.

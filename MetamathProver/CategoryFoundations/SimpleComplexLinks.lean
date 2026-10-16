@@ -117,11 +117,12 @@ theorem identity_simple_iff_mem {α : Type u} [PartialOrder α]
   · intro h
     exact ⟨a, h, le_refl a, le_refl a⟩
 
-/-! ## 2. En una categoría delgada NO hay emergencia por composición -/
+/-! ## 2. En una categoría delgada, con esta noción, componer no crea complejos -/
 
 /-
 Esta sección iba a exhibir enlaces simples cuya composición no lo fuera —lo que
-Ehresmann llama emergencia. El intento fracasó, y el fracaso es el resultado.
+Ehresmann llama un enlace complejo, condición necesaria de la emergencia—. El
+intento fracasó, y el fracaso es el resultado.
 
 `decide` refutó el contraejemplo, y al mirar por qué la razón resultó ser
 estructural y no un descuido del diseño: si `a ≤ k ≤ b` y `b ≤ n ≤ d`, la
@@ -178,7 +179,7 @@ ALCANCE DEL RESULTADO
 ---------------------
 Este teorema habla de la noción de simple definida ARRIBA —factorizar por un
 objeto-clúster— y de categorías delgadas. Dice que con esa lectura no hay
-complejidad emergente, y nada más.
+enlaces complejos, y nada más.
 
 NO dice que la emergencia de Ehresmann sea imposible en el sistema. Esa
 conclusión se sacó en su momento y era errónea, porque la definición formalizada

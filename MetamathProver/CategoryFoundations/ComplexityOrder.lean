@@ -1,4 +1,4 @@
--- ComplexityOrder.lean: Formal Foundations for the NLE Emergent Skill Hierarchy
+-- ComplexityOrder.lean: Formal Foundations for the NLE Colimit Skill Hierarchy
 -- (Imports must precede the module docstring in Lean 4.29+)
 
 import Mathlib.Tactic
@@ -6,10 +6,11 @@ import Mathlib.Tactic
 /-!
 # ComplexityOrder.lean
 
-## Formal Foundations for the NLE Emergent Skill Hierarchy
+## Formal Foundations for the NLE Colimit Skill Hierarchy
 
-This file proves the mathematical results that justify the emergent
-hierarchy construction in `nucleo/graph/complexity.py`.
+This file proves the mathematical results that justify the colimit
+hierarchy construction in `nucleo/graph/complexity.py`. It is not emergence
+in Ehresmann's sense (see `EhresmannLinks.lean`).
 
 ### The NLE claim (precise version)
 

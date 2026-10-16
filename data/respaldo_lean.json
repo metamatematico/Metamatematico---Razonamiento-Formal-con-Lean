@@ -1,5 +1,5 @@
 {
-  "declaraciones_lean": 339,
+  "declaraciones_lean": 341,
   "auditadas": 63,
   "respaldadas": [
     {
@@ -158,14 +158,14 @@
     },
     {
       "modulo": "complexificacion.py",
-      "operacion": "_id_emergente",
+      "operacion": "_id_de_ligadura",
       "teorema": "SC_homologos_mismo_colimite",
       "fichero": "Complexificacion.lean",
       "afirma": "el id deriva del CONJUNTO DE COTAS: homologos comparten objeto (SC)"
     },
     {
       "modulo": "complexificacion.py",
-      "operacion": "ObjetoEmergente",
+      "operacion": "Ligadura",
       "teorema": "hueco_iff_objeto_nuevo",
       "fichero": "Complexificacion.lean",
       "afirma": "los huecos son exactamente los objetos que no vienen de K"
@@ -424,10 +424,10 @@
     },
     {
       "modulo": "evolution.py",
-      "operacion": "measure_emergence",
+      "operacion": "measure_complex_links",
       "teorema": "soloCrece_cadena",
       "fichero": "Evolution.lean",
-      "afirma": "emergence_ratio es comparable entre tiempos si nada se elimina"
+      "afirma": "complex_ratio es comparable entre tiempos si nada se elimina"
     },
     {
       "modulo": "evolution.py",
@@ -445,5 +445,6 @@
     }
   ],
   "mapeo_roto": [],
-  "operaciones_fantasma": []
+  "operaciones_fantasma": [],
+  "sorries": []
 }

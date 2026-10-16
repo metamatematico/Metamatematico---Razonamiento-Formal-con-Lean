@@ -68,8 +68,10 @@ if TYPE_CHECKING:
 #: Etiquetas de `construccion` que son de CAPA, no matemática: no distinguen
 #: caminos. Las costuras hacia tácticas empiezan por "tactica-".
 ESTRUCTURALES = frozenset({"jerarquia", "cobertura", "curada-no-derivada"})
-#: Tope de construcciones en una firma. Las construcciones del grafo no están
-#: en ciclos, así que no se alcanza; si se alcanzara, `truncado` lo dice.
+#: Tope de construcciones en una firma. Mientras ninguna construcción esté en
+#: un ciclo del carcaj, ninguna firma lo alcanza. Si alguna lo está, los Hom
+#: de K son infinitos y aquí se cortan: `truncado` lo dice, y
+#: `scripts/emergencia_de_ehresmann.py` lo publica con cada declaración.
 MAX_CONSTRUCCIONES = 4
 
 
@@ -288,16 +290,24 @@ def hay_cluster(K: CategoriaDeFirmas, P: Descomposicion, Q: Descomposicion,
             r.setdefault(c.clase[e], e)
         reps.append(r)
     opciones = [list(c.clases) for c in cl]
+    # Solo se enumeran las componentes que toca algún enlace distinguido. Las
+    # demás no restringen nada y cualquier clase suya vale —ninguna está
+    # vacía, se comprobó arriba—, así que el predicado es el mismo. Antes se
+    # enumeraban todas: en el nulo de `emergencia_de_ehresmann` una réplica
+    # pidió 211 680 combinaciones para un patrón de tres componentes cuyo
+    # único enlace toca dos, y la medición entera abortaba.
+    implicadas = sorted({i for i, _k, _s in P.enlaces} | {k for _i, k, _s in P.enlaces})
+    pos = {x: n for n, x in enumerate(implicadas)}
     n = 1
-    for o in opciones:
-        n *= len(o)
+    for x in implicadas:
+        n *= len(opciones[x])
     if n > limite:
         raise ValueError("demasiadas combinaciones para decidir el cluster: %d" % n)
-    for eleccion in itertools.product(*opciones):
+    for eleccion in itertools.product(*(opciones[x] for x in implicadas)):
         ok = True
         for d in P.enlaces:
             i, k, _s = d
-            if imagen(d, reps[k][eleccion[k]]) != eleccion[i]:
+            if imagen(d, reps[k][eleccion[pos[k]]]) != eleccion[pos[i]]:
                 ok = False
                 break
         if ok:

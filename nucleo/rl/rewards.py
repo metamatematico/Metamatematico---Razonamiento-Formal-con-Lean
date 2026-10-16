@@ -2,14 +2,15 @@
 Funcion de Recompensa - MES v7.0
 ================================
 
-R(x, a) = r_task + lambda_1*r_e + lambda_2*r_org + lambda_3*r_emerge
+R(x, a) = r_task + lambda_1*r_e + lambda_2*r_org + lambda_3*r_new_pattern
                  + lambda_4*r_hierarchy + lambda_5*r_memory
 
 Componentes (Definicion 4.3 + MES v7.0):
 - r_task in {-5, -1, +1, +5, +10}: Exito de tarea
 - r_e = -alpha*|S'| - beta*Dt: Eficiencia
 - r_org = delta*DC(G) + epsilon*Dk(G): Organizacion
-- r_emerge = eta*1[patron_nuevo]: Emergencia
+- r_new_pattern = eta*1[patron_nuevo]: Patron nuevo (la v6.0 lo llamaba
+  «emergencia»; un patron nuevo no es un objeto emergente)
 - r_hierarchy: Calidad de jerarquia de niveles (MES)
 - r_memory: Consolidacion de memoria (MES)
 """
@@ -40,7 +41,7 @@ class RewardConfig:
     # Pesos lambda (v6.0)
     lambda_1: float = 0.1   # Eficiencia
     lambda_2: float = 0.05  # Organizacion
-    lambda_3: float = 0.2   # Emergencia
+    lambda_3: float = 0.2   # Patron nuevo
 
     # Pesos lambda (MES v7.0)
     lambda_4: float = 0.1   # Jerarquia de niveles
@@ -54,7 +55,7 @@ class RewardConfig:
     delta: float = 0.5      # Coherencia
     epsilon: float = 0.3    # Cobertura
 
-    # Bonus emergencia
+    # Bonus por patron nuevo
     eta: float = 2.0        # Patron nuevo
 
     # Bonuses MES v7.0
@@ -67,7 +68,7 @@ class RewardFunction:
     Funcion de recompensa del Nucleo (MES v7.0).
 
     Calcula R(x, a) combinando los seis componentes:
-    - r_task, r_efficiency, r_organization, r_emergence (v6.0)
+    - r_task, r_efficiency, r_organization, r_new_pattern (v6.0)
     - r_hierarchy, r_memory (MES v7.0)
     """
 
@@ -118,8 +119,8 @@ class RewardFunction:
         # r_org: Organizacion
         r_org = self._compute_organization_reward(state, next_state, graph)
 
-        # r_emerge: Emergencia
-        r_emerge = self._compute_emergence_reward(new_pattern_detected)
+        # r_new_pattern: patron nuevo
+        r_new = self._compute_new_pattern_reward(new_pattern_detected)
 
         # r_hierarchy: Jerarquia (MES v7.0)
         r_hierarchy = self._compute_hierarchy_reward(
@@ -135,7 +136,7 @@ class RewardFunction:
             r_task=r_task,
             r_efficiency=r_e,
             r_organization=r_org,
-            r_emergence=r_emerge,
+            r_new_pattern=r_new,
             r_hierarchy=r_hierarchy,
             r_memory=r_memory,
         )
@@ -197,12 +198,12 @@ class RewardFunction:
 
         return r_coherence + r_coverage
 
-    def _compute_emergence_reward(
+    def _compute_new_pattern_reward(
         self,
         new_pattern_detected: bool
     ) -> float:
         """
-        r_emerge = eta*1[patron_nuevo]
+        r_new_pattern = eta*1[patron_nuevo]
 
         Bonus por descubrir patrones nuevos.
         """

@@ -483,7 +483,16 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           # índice tiene la suya, y la página la lee de los datos
           "200 000 declaraciones", "200 mil declaraciones", "nueve preguntas reales",
           # antes del test de orden determinista del grafo (10-10-2026)
-          "1412 tests", "1 412 tests"]
+          "1412 tests", "1 412 tests",
+          # la emergencia mal nombrada (15-10-2026): un orden 2, un colímite,
+          # un enlace complejo o un patrón nuevo no son emergencia de Ehresmann
+          "competencia emergente", "Competencia emergente", "emergent competence",
+          "Un emergente nuevo", "L4 — Emergencia", "L4 EMERGENCIA", "L4 emergencia",
+          "capa de emergencia", "maquinaria de emergencia",
+          "(evidencia, emergencia)", "pares que emergen",
+          # antes de los tests de enlaces complejos y de la complexificacion
+          # sin ciclos (15-10-2026)
+          "1413 tests", "1 413 tests"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

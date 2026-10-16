@@ -2467,7 +2467,7 @@ def load_mathlib_coverage(graph) -> dict:
 # especializada. `Algebra` no es el colimite de sus ramas; es su base.
 #
 # De ahi que estos nodos entren con cn=0, como bases declaradas, y no como
-# objetos emergentes. Lo construido esta mas arriba, en lo que las liga.
+# colimites construidos. Lo construido esta mas arriba, en lo que las liga.
 #
 # POR QUE ESTO Y NO EL DAG DE IMPORTS. Se probo: el DAG solo relacionaba 7 de
 # los 125, porque cada lado apunta a zonas distintas de Mathlib. El anidamiento

@@ -856,7 +856,7 @@ class StrategicCoRegulator(CoRegulator):
         )
 
     def build_landscape(self, graph: SkillCategory) -> Landscape:
-        """Construir paisaje estrategico: niveles y patrones emergentes."""
+        """Construir paisaje estrategico: niveles y enlaces complejos."""
         level_counts: dict[int, int] = {}
         for skill_id in graph.skill_ids:
             skill = graph.get_skill(skill_id)
@@ -893,7 +893,8 @@ class StrategicCoRegulator(CoRegulator):
         """
         Seleccionar complejificaciones estrategicas (Seccion 4.3 v7.0).
 
-        Busca enlaces complejos (emergencia) y crea patrones
+        Busca enlaces complejos —condicion necesaria de la emergencia, no la
+        emergencia— y crea patrones
         para complejificar, creando nuevos niveles jerarquicos.
         """
         graph = self._current_graph
@@ -956,7 +957,7 @@ class StrategicCoRegulator(CoRegulator):
         return MESActionType.RESPONSE
 
     def evaluate(self, anticipated: Landscape, actual: Landscape) -> float:
-        """Evaluar emergencia de nuevos niveles."""
+        """Evaluar si aparecieron niveles nuevos."""
         prev_max = anticipated.metrics.get("max_level", 0)
         curr_max = actual.metrics.get("max_level", 0)
         return 2.0 if curr_max > prev_max else 1.0
