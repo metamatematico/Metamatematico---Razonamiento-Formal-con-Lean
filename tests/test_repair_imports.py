@@ -150,3 +150,64 @@ class TestNamespacesDeMathlib:
         assert "QuaternionBasis" not in rep, (
             "sigue añadiendo modulos irrelevantes para un error de namespace"
         )
+
+
+class TestCampoDeNotacionDePunto:
+    """
+    Un campo cuyo modulo falta no da «unknown identifier»: da
+
+        Invalid field `IsSymm`: The environment does not contain
+        `Function.IsSymm` … from an expression A of type `Fin n → Fin n → ℝ`
+
+    aunque el codigo declare `A : Matrix (Fin n) (Fin n) ℝ`. Consulta «teorema
+    espectral» (15-10-2026): la cabecera estrecha no traia
+    `Mathlib.LinearAlgebra.Matrix.Symmetric` ni `...Matrix.IsDiag`, ningun
+    patron lo veia y la reparacion iba al modelo, que no puede adivinar un
+    import. Con los dos añadidos, el enunciado del modelo compila (solo queda
+    el `sorry`).
+    """
+
+    CODIGO = (
+        "import Mathlib.LinearAlgebra.Matrix.Defs\n"
+        "import Mathlib.Data.Real.Basic\n"
+        "\n"
+        "theorem t {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm) :\n"
+        "    ∃ D : Matrix (Fin n) (Fin n) ℝ, D.IsDiag := sorry\n"
+    )
+    ERR_SYMM = ("Invalid field `IsSymm`: The environment does not contain "
+                "`Function.IsSymm`, so it is not possible to project the field "
+                "`IsSymm` from an expression\n  A\nof type `Fin n → Fin n → ℝ`")
+    ERR_DIAG = ("Invalid field `IsDiag`: The environment does not contain "
+                "`Function.IsDiag`, so it is not possible to project the field "
+                "`IsDiag` from an expression\n  D\nof type `Fin n → Fin n → ℝ`")
+
+    def test_añade_el_modulo_del_campo(self):
+        from nucleo.lean.client import LeanClient
+        rep = LeanClient(project_path=".").repair_imports(self.CODIGO, [self.ERR_SYMM])
+        assert rep is not None, "repair_imports no vio el campo"
+        assert "import Mathlib.LinearAlgebra.Matrix.Symmetric" in rep
+
+    def test_los_dos_campos_de_una_vez(self):
+        from nucleo.lean.client import LeanClient
+        rep = LeanClient(project_path=".").repair_imports(
+            self.CODIGO, [self.ERR_SYMM, self.ERR_DIAG])
+        assert "import Mathlib.LinearAlgebra.Matrix.Symmetric" in rep
+        assert "import Mathlib.LinearAlgebra.Matrix.IsDiag" in rep
+
+    def test_el_tipo_declarado_manda(self):
+        """`A : Matrix …` en el codigo da `Matrix.IsSymm`, y no `SetRel.IsSymm`."""
+        from nucleo.lean.client import LeanClient
+        c = LeanClient(project_path=".")
+        assert c._modulos_de_campos(self.CODIGO, [self.ERR_SYMM]) == [
+            "Mathlib.LinearAlgebra.Matrix.Symmetric"]
+
+    def test_sin_candidato_claro_no_importa(self):
+        from nucleo.lean.client import LeanClient
+        err = ("Invalid field `IsSymm`: The environment does not contain "
+               "`LinearMap.IsSymmX` … from an expression\n  f\nof type `M →ₗ[R] M`")
+        assert LeanClient(project_path=".")._modulos_de_campos("theorem t := f", [err]) == []
+
+    def test_un_error_ajeno_no_dispara_nada(self):
+        from nucleo.lean.client import LeanClient
+        assert LeanClient(project_path=".").repair_imports(
+            self.CODIGO, ["type mismatch"]) is None

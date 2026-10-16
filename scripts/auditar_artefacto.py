@@ -495,7 +495,9 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "1413 tests", "1 413 tests",
           # antes de ConstruccionesNombradas.lean (14-10-2026); la nota
           # fechada del diagnostico conserva su «459 teoremas en 34 archivos.»
-          "459 teoremas Lean", "en 34 archivos,", "18 ARCHIVOS · 251"]
+          "459 teoremas Lean", "en 34 archivos,", "18 ARCHIVOS · 251",
+          # antes de los tests del teorema espectral (15-10-2026)
+          "1418 tests", "1 418 tests"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

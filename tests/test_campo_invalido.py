@@ -147,3 +147,96 @@ class TestElGrafoNoTieneLaCulpa:
         from nucleo.graph.interpretacion import VEREDICTO
         nota = (VEREDICTO["compactness-theorem"].nota or "")
         assert "isSatisfiable_iff_isFinitelySatisfiable" in nota
+
+
+# ── consulta «Demuéstrame el teorema espectral del álgebra lineal» (15-10-2026)
+#
+# El modelo escribió `A.IsSymm` con `A : Fin n → Fin n → ℝ`. Lean:
+#
+#     Invalid field `IsSymm`: The environment does not contain
+#     `Function.IsSymm`, so it is not possible to project the field `IsSymm`
+#     from an expression A of type `Fin n → Fin n → ℝ`
+#
+# y el diagnóstico propuso `SetRel.IsSymm` —el primero del fichero del índice,
+# que es de RELACIONES—, mientras la «Corrección automática» de encima decía,
+# con razón, que `Matrix.IsSymm` existe. Esa pista mala es la que se le
+# devolvió al modelo para reparar. Comprobado en Lean: `Matrix.IsSymm A`
+# elabora con ese mismo `A`, y el teorema espectral real sale en tres líneas
+# de `Matrix.IsHermitian.spectral_theorem`.
+ERROR_ESPECTRAL = (
+    "Invalid field `IsSymm`: The environment does not contain "
+    "`Function.IsSymm`, so it is not possible to project the field `IsSymm` "
+    "from an expression\n  A\nof type `Fin n → Fin n → ℝ`"
+)
+
+
+class TestElTipoDecideElCampo:
+    """Con varios candidatos, manda el tipo del término, no el orden del índice."""
+
+    def test_una_funcion_de_dos_argumentos_es_una_matriz(self, n):
+        hint = Nucleo._lean_hint(n, ERROR_ESPECTRAL)
+        assert "`Matrix.IsSymm`" in hint
+        assert "Matrix (Fin n) (Fin n) ℝ" in hint
+        assert "`Matrix.IsSymm A`" in hint, "la reparación que Lean acepta"
+
+    def test_setrel_ya_no_es_la_respuesta(self, n):
+        hint = Nucleo._lean_hint(n, ERROR_ESPECTRAL)
+        if "SetRel.IsSymm" in hint:
+            assert hint.index("Matrix.IsSymm") < hint.index("SetRel.IsSymm")
+            assert "para otros tipos" in hint
+
+    def test_tambien_sin_comillas_invertidas(self, n):
+        """Como lo enseñó la interfaz, sin las comillas de Lean 4.29."""
+        hint = Nucleo._lean_hint(n, ERROR_ESPECTRAL.replace("`", "").replace("\n", " "))
+        assert "`Matrix.IsSymm`" in hint and "`Matrix.IsSymm A`" in hint
+
+    def test_la_misma_familia_det(self, n):
+        hint = Nucleo._lean_hint(
+            n, "Invalid field det: The environment does not contain Function.det, "
+               "so it is not possible to project the field det from an "
+               "expression M of type Fin 3 → Fin 3 → ℚ")
+        assert "`Matrix.det`" in hint and "`Matrix.det M`" in hint
+
+    def test_un_morfismo_empaquetado_no_se_toma_por_matriz(self, n):
+        """`M →ₗ[R] M` es un mapa lineal: no hay sinónimo que proponer."""
+        hint = Nucleo._lean_hint(
+            n, "Invalid field IsSymm: The environment does not contain "
+               "LinearMap.IsSymmX, so it is not possible to project the field "
+               "IsSymm from an expression f of type M →ₗ[R] M")
+        assert "una matriz" not in hint
+        assert "El parecido de nombre no decide" in hint
+
+
+class TestOrdenarPorTipo:
+    """La regla, en `nucleo.lean.nombres`, sin pasar por el núcleo."""
+
+    def test_matriz(self):
+        from nucleo.lean.nombres import ordenar_por_tipo
+        orden, motivo, sugerido = ordenar_por_tipo(
+            ["SetRel.IsSymm", "Matrix.IsSymm", "LinearMap.IsSymm"], "Fin n → Fin n → ℝ")
+        assert orden[0] == "Matrix.IsSymm" and motivo
+        assert sugerido == "Matrix (Fin n) (Fin n) ℝ"
+
+    def test_predicado_es_conjunto(self):
+        from nucleo.lean.nombres import ordenar_por_tipo
+        orden, motivo, sugerido = ordenar_por_tipo(
+            ["Finset.Nonempty", "Set.Nonempty"], "ℕ → Prop")
+        assert orden[0] == "Set.Nonempty" and sugerido == "Set ℕ"
+
+    def test_sin_sinonimo_no_inventa_motivo(self):
+        from nucleo.lean.nombres import ordenar_por_tipo
+        orden, motivo, _ = ordenar_por_tipo(["B.f", "A.f"], "ℕ → ℕ → ℕ → ℕ")
+        assert orden == ["A.f", "B.f"] and motivo == ""
+
+    def test_todos_los_candidatos_no_los_cuatro_primeros(self):
+        from nucleo.lean.nombres import con_nombre_corto
+        assert "Matrix.IsSymm" in con_nombre_corto("IsSymm")
+        assert all("." in c for c in con_nombre_corto("IsSymm"))
+
+    def test_dice_primero_el_import(self, n):
+        """El mismo mensaje sale con `A` ya declarada `Matrix …` si falta el
+        módulo del campo: Lean despliega `Matrix` a funciones. Comprobado en
+        Lean el 15-10-2026 con la cabecera estrecha de la respuesta."""
+        hint = Nucleo._lean_hint(n, ERROR_ESPECTRAL)
+        assert "import Mathlib.LinearAlgebra.Matrix.Symmetric" in hint
+        assert "Si el término ya es una matriz" in hint
