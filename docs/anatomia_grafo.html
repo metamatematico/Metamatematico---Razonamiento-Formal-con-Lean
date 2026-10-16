@@ -681,21 +681,21 @@ area-geometry         10 · 22        area-representationtheory  3 · 11</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Desglose de los 1687 morfismos del grafo por tipo y por procedencia. Las 633 dependencias, la lectura de Lean, se reparten en 195 curadas a mano sin metadatos de construcción, 304 derivadas de la jerarquía de módulos de Mathlib, 124 de cobertura que cosen los nodos generados a su área, y 10 con una construcción matemática nombrada explícitamente como el colapso o los funtores de grupos a anillos. A su lado, 97 flechas de estudio: el orden de estudio, lo que Lean no ve y hace navegable el grafo, con 4 construcciones nombradas como la localización o la homología. Las 583 traducciones son sólo 4 traducciones reales entre pilares; las otras 579 son aristas de concepto a táctica, y 578 de ellas llevan una cuota medida sobre Mathlib que dice qué porcentaje de las pruebas de esa área usan esa táctica. Las 7 analogías son correspondencias débiles marcadas explícitamente como tales. Y las 367 identidades son una por objeto, como exige la definición de categoría." viewBox="0 0 1000 400" style="min-width:680px">
+<svg role="img" aria-label="Desglose de los 1687 morfismos del grafo por tipo y por procedencia. Las 633 dependencias, la lectura de Lean, se reparten en 194 curadas a mano sin metadatos de construcción, 304 derivadas de la jerarquía de módulos de Mathlib, 124 de cobertura que cosen los nodos generados a su área, y 11 con una construcción nombrada explícitamente como el colapso, los funtores de grupos a anillos o que los módulos forman una categoría abeliana. A su lado, 97 flechas de estudio: el orden de estudio, lo que Lean no ve y hace navegable el grafo, con 4 construcciones nombradas como la localización o la homología. Las 583 traducciones son sólo 4 traducciones reales entre pilares, una de ellas con construcción nombrada, la de Freyd–Mitchell; las otras 579 son aristas de concepto a táctica, y 578 de ellas llevan una cuota medida sobre Mathlib que dice qué porcentaje de las pruebas de esa área usan esa táctica. Las 7 analogías son correspondencias débiles marcadas explícitamente como tales. Y las 367 identidades son una por objeto, como exige la definición de categoría." viewBox="0 0 1000 400" style="min-width:680px">
   <text class="m d" x="16" y="16" font-size="10.5" letter-spacing="1.3">DEPENDENCY · 633, LA LECTURA DE LEAN — Y STUDY · 97, EL ORDEN DE ESTUDIO</text>
-  <rect x="16" y="28" width="253" height="34" rx="6" fill="var(--nuestro)" opacity=".9"/>
-  <text x="30" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">curadas a mano · 195</text>
-  <rect x="273" y="28" width="395" height="34" rx="6" fill="var(--mathlib)" opacity=".82"/>
-  <text x="287" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">jerarquía de módulos · 304</text>
-  <rect x="672" y="28" width="161" height="34" rx="6" fill="var(--mathlib)" opacity=".55"/>
-  <text class="t" x="686" y="50" font-size="12" font-weight="600">cobertura · 124</text>
-  <rect x="837" y="28" width="13" height="34" rx="4" fill="var(--estr)" opacity=".85"/>
+  <rect x="16" y="28" width="252" height="34" rx="6" fill="var(--nuestro)" opacity=".9"/>
+  <text x="30" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">curadas a mano · 194</text>
+  <rect x="272" y="28" width="395" height="34" rx="6" fill="var(--mathlib)" opacity=".82"/>
+  <text x="286" y="50" font-size="12" font-weight="600" fill="#fff" font-family="'IBM Plex Sans',sans-serif">jerarquía de módulos · 304</text>
+  <rect x="671" y="28" width="161" height="34" rx="6" fill="var(--mathlib)" opacity=".55"/>
+  <text class="t" x="685" y="50" font-size="12" font-weight="600">cobertura · 124</text>
+  <rect x="836" y="28" width="14" height="34" rx="4" fill="var(--estr)" opacity=".85"/>
   <rect x="858" y="28" width="126" height="34" rx="6" fill="var(--nuestro)" opacity=".42"/>
   <text class="t" x="868" y="50" font-size="12" font-weight="600">STUDY · 97</text>
   <text class="d" x="16" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">sin construcción declarada</text>
-  <text class="d" x="273" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">construccion=jerarquia</text>
-  <text class="d" x="672" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">construccion=cobertura</text>
-  <text class="d" x="850" y="94" font-size="10.5" font-family="'IBM Plex Mono',monospace" text-anchor="end">10 nombradas ↑</text>
+  <text class="d" x="272" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">construccion=jerarquia</text>
+  <text class="d" x="671" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">construccion=cobertura</text>
+  <text class="d" x="850" y="94" font-size="10.5" font-family="'IBM Plex Mono',monospace" text-anchor="end">11 nombradas ↑</text>
   <text class="d" x="858" y="78" font-size="10.5" font-family="'IBM Plex Mono',monospace">Lean no lo juzga</text>
 
   <line x1="16" y1="112" x2="984" y2="112" stroke="var(--border)" stroke-width="1"/>
@@ -772,16 +772,25 @@ probability    simp <b>52 %</b> · rewrite 28 % · aesop     11 %</pre>
     construcción matemática diferente con su propio certificado en Lean.</p>
 
     <div class="nota">
-      <b>Las 14 construcciones nombradas</b>
-      <p>Catorce flechas llevan escrito <em>qué construcción matemática
-      son</em>, diez dependencias y cuatro de estudio:
+      <b>Las 16 construcciones nombradas</b>
+      <p>Dieciséis flechas llevan escrito <em>qué construcción son</em>: once
+      dependencias, cuatro de estudio y una traducción. Una de ellas,
+      <code>curada-no-derivada</code>, marca de dónde viene la flecha; las
+      otras quince son construcciones matemáticas:
       <code>localizacion</code> (homological-algebra ⇒ derived-category, el
       cociente por cuasi-isomorfismos), <code>colapso</code>,
       <code>cadenas-singulares</code>, <code>H_*</code> y <code>H^*</code>
       (los funtores de homología y cohomología),
       <code>linearization</code> (la linealización de un G-conjunto),
       <code>inclusion-de-aciclicos</code>,
-      <code>anillo-matrices</code>, <code>grupo-unidades</code>…</p>
+      <code>anillo-matrices</code>, <code>grupo-unidades</code>… y, desde el
+      14-10, <code>modulos-abeliana</code> (los módulos sobre un anillo forman
+      una categoría abeliana) y <code>freyd-mitchell</code> (toda categoría
+      abeliana se sumerge de forma plena, fiel y exacta en una de módulos),
+      cada una con su teorema en <code>ConstruccionesNombradas.lean</code>.
+      Esas dos van en sentidos opuestos y cierran un ciclo: en <i>K</i> los
+      morfismos que pasan por él son infinitos, y la medición de Ehresmann lo
+      publica como «K cortada».</p>
       <p>No es documentación: es el campo por el que la auditoría formal
       encuentra qué teorema debe respaldar cada operación del Python.</p>
     </div>

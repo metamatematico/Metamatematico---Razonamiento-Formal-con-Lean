@@ -5,10 +5,10 @@
   "hash": "fb89bc8faaf214f9"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-10-04",
+ "fecha": "2026-10-14",
  "fuentes": {
-  "contrapartes_formales": "2026-10-04",
-  "categorias_del_grafo": "2026-10-04"
+  "contrapartes_formales": "2026-10-14",
+  "categorias_del_grafo": "2026-10-14"
  },
  "conceptos": {
   "abelian-categories": {
@@ -12222,9 +12222,10 @@
    "a": "homological-algebra",
    "tipo": "DEPENDENCY",
    "grupo": "dependencia a mano",
-   "contraparte": "N3",
+   "contraparte": "N4",
    "direccion": "confirma",
-   "por": "de CategoryTheory.Abelian se construye HomologicalComplex: 1 (CategoryTheory.SpectralSequence.page)"
+   "por": "teorema propio: ConstruccionesNombradas.modulos_abeliana",
+   "teorema_lean": "ConstruccionesNombradas.modulos_abeliana"
   },
   {
    "de": "homological-algebra",
@@ -12240,9 +12241,10 @@
    "a": "homological-algebra-cat",
    "tipo": "TRANSLATION",
    "grupo": "traducción",
-   "contraparte": "N3",
+   "contraparte": "N4",
    "direccion": "no se juzga: no es de orden",
-   "por": "de CategoryTheory.Abelian se construye HomologicalComplex: 1 (CategoryTheory.SpectralSequence.page)"
+   "por": "teorema propio: ConstruccionesNombradas.freyd_mitchell_traduccion",
+   "teorema_lean": "ConstruccionesNombradas.freyd_mitchell_traduccion"
   },
   {
    "de": "algebraic-geometry",
@@ -21506,18 +21508,18 @@
    },
    "dependencia a mano": {
     "sin nombres": 102,
-    "N3": 83,
+    "N3": 82,
     "N0": 46,
     "puente": 43,
     "N2": 22,
-    "N4": 6
+    "N4": 7
    },
    "jerarquía de módulos": {
     "estructural": 304
    },
    "traducción": {
     "sin nombres": 582,
-    "N3": 1
+    "N4": 1
    }
   },
   "invertidas": [

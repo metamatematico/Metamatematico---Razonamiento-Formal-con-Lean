@@ -6,7 +6,7 @@ import MetamathProver.Verdad.Relaciones
 
 GENERADO por `scripts/verdad_en_lean.py`: no se edita a mano.
 
-Grafo 367 nodos / 1687 morfismos (huella fb89bc8faaf214f9), Mathlib 401ee04251820d5c3604d9fb076a31c70690eb55, 2026-10-04.
+Grafo 367 nodos / 1687 morfismos (huella fb89bc8faaf214f9), Mathlib 401ee04251820d5c3604d9fb076a31c70690eb55, 2026-10-14.
 
 Cada `afirma "a" "b"` es una dependencia del modelo que Lean dio por
 verdadera: alguna constante que denota a `b` extiende o usa a alguna que

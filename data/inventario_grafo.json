@@ -1399,7 +1399,7 @@
    "n": 7
   }
  ],
- "construcciones_distintas": 22,
+ "construcciones_distintas": 24,
  "construcciones_top": [
   [
    "jerarquia",
@@ -1463,6 +1463,18 @@
   "False": 5
  },
  "certificadas_lean": [
+  {
+   "o": "homological-algebra-cat",
+   "d": "homological-algebra",
+   "t": "ConstruccionesNombradas.modulos_abeliana",
+   "a": ""
+  },
+  {
+   "o": "homological-algebra",
+   "d": "homological-algebra-cat",
+   "t": "ConstruccionesNombradas.freyd_mitchell_traduccion",
+   "a": ""
+  },
   {
    "o": "group-theory",
    "d": "ring-theory",
@@ -1869,11 +1881,11 @@
    8
   ],
   [
-   "Set",
+   "Real",
    7
   ],
   [
-   "Real",
+   "Set",
    7
   ],
   [
@@ -1885,11 +1897,11 @@
    5
   ],
   [
-   "AlgebraicGeometry",
+   "Finset",
    4
   ],
   [
-   "Finset",
+   "AlgebraicGeometry",
    4
   ],
   [
@@ -1897,11 +1909,11 @@
    4
   ],
   [
-   "NumberField",
+   "ProbabilityTheory",
    3
   ],
   [
-   "Nat",
+   "Polynomial",
    3
   ]
  ],
@@ -2199,9 +2211,9 @@
    "tasa": 0.0034,
    "es_fibracion": false,
    "por_que_falla": {
-    "sin soporte del area de abajo": 6308,
     "el mayor esta en otra fibra": 458,
-    "hay soporte pero ninguno domina": 242
+    "hay soporte pero ninguno domina": 242,
+    "sin soporte del area de abajo": 6308
    },
    "morfismos_de_orden": 729,
    "morfismos_dentro_de_area": 434,
@@ -2210,29 +2222,29 @@
    "relaciones_entre_areas_por_clausura": 462,
    "nulo_media": 0.0396,
    "fibras": {
-    "AlgebraicTopology": 2,
     "Algebra": 62,
-    "Analysis": 47,
     "AlgebraicGeometry": 3,
-    "fundacional": 18,
-    "Logic": 13,
-    "Combinatorics": 23,
+    "AlgebraicTopology": 2,
+    "Analysis": 47,
     "CategoryTheory": 25,
-    "Topology": 23,
-    "OrderTheory": 13,
-    "RingTheory": 14,
-    "GroupTheory": 4,
-    "Dynamics": 1,
-    "RepresentationTheory": 2,
-    "ModelTheory": 1,
-    "LinearAlgebra": 13,
-    "NumberTheory": 27,
+    "Combinatorics": 23,
     "Computability": 14,
-    "SetTheory": 16,
-    "Geometry": 24,
-    "Probability": 15,
+    "Dynamics": 1,
     "FieldTheory": 2,
-    "MeasureTheory": 5
+    "Geometry": 24,
+    "GroupTheory": 4,
+    "LinearAlgebra": 13,
+    "Logic": 13,
+    "MeasureTheory": 5,
+    "ModelTheory": 1,
+    "NumberTheory": 27,
+    "OrderTheory": 13,
+    "Probability": 15,
+    "RepresentationTheory": 2,
+    "RingTheory": 14,
+    "SetTheory": 16,
+    "Topology": 23,
+    "fundacional": 18
    }
   },
   "emparejamiento": {

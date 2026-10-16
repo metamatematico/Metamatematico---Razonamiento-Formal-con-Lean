@@ -265,7 +265,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     367 nodos · 1 687 morfismos<br>
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
-    459 teoremas Lean · 0 sorry<br>
+    461 teoremas Lean · 0 sorry<br>
     1418 tests · 78 suites
   </p>
 </nav>
@@ -309,7 +309,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">367</div><div class="l">nodos en el grafo</div></div>
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
-      <div><div class="n">459</div><div class="l">teoremas Lean, 0 sorry</div></div>
+      <div><div class="n">461</div><div class="l">teoremas Lean, 0 sorry</div></div>
       <div><div class="n">1418</div><div class="l">tests en verde</div></div>
     </div>
   </header>
@@ -1163,7 +1163,7 @@ svg .sLine{stroke:var(--muted); fill:none}
           <tr><td><strong>L3</strong> rankeador</td><td><strong>la más efectiva</strong></td><td>poco</td><td class="mono">3,7× menos compilaciones</td></tr>
           <tr><td><strong>L4</strong> coocurrencia</td><td>no</td><td><strong>mucho</strong></td><td class="mono">exceso hasta +6,74</td></tr>
           <tr><td>la reparación</td><td><strong>sí</strong></td><td>no</td><td class="mono">rescata 4, rompe 0</td></tr>
-          <tr><td>459 teoremas Lean</td><td>no</td><td><strong>el fundamento</strong></td><td class="mono">62 de 63 operaciones</td></tr>
+          <tr><td>461 teoremas Lean</td><td>no</td><td><strong>el fundamento</strong></td><td class="mono">62 de 63 operaciones</td></tr>
         </tbody>
       </table>
     </div>
@@ -3607,15 +3607,15 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
 
     <p>Las construcciones categóricas del núcleo no se implementan primero en
     Python y se justifican después: <strong>se demuestran en Lean, y el Python
-    se audita contra los teoremas</strong>. El corpus son 459 teoremas y lemas
-    en 34 archivos, <strong>sin un solo <code>sorry</code></strong> — y eso se
+    se audita contra los teoremas</strong>. El corpus son 461 teoremas y lemas
+    en 35 archivos, <strong>sin un solo <code>sorry</code></strong> — y eso se
     comprueba preguntándole al compilador con <code>#print axioms</code>, no con
     <code>grep</code>: ninguna constante depende de <code>sorryAx</code>.</p>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Mapa del corpus formal en Lean. A la izquierda, dieciocho archivos de fundamentos categóricos que suman 251 teoremas: la red de co-reguladores con treinta y nueve, la complexificación con treinta y dos, los enlaces de Ehresmann con veinticinco, el orden de complejidad con veinticuatro, la multiplicidad del grafo con veintitrés, los enlaces simples y complejos con doce, la evolución con doce, el funtor cociente con once, el colímite como join con diez, los morfismos de grupo y anillo con diez, el verificador de colímites con diez, las flechas como objetos con ocho, el puente con IsColimit de Mathlib con seis, la multiplicidad declarada con ocho, la fibración con cinco, la complexificación libre con cinco, las dos categorías con diez y la categoría de skills con uno. A la derecha, ocho archivos de teoremas matemáticos clásicos que suman ciento setenta y siete: los tres teoremas de isomorfía y el teorema del retículo, tanto para grupos como para anillos. Al pie, el resultado de la auditoría: de sesenta y tres operaciones del Python auditadas, sesenta y dos tienen un teorema Lean que las respalda, lo que da un noventa y ocho por ciento, con cero mapeos rotos y cero operaciones fantasma." viewBox="0 0 1000 456" style="min-width:660px">
-  <text class="sMono sDim" x="16" y="18" font-size="10.5" letter-spacing="1.3">CATEGORYFOUNDATIONS · 18 ARCHIVOS · 251 TEOREMAS</text>
+<svg role="img" aria-label="Mapa del corpus formal en Lean. A la izquierda, diecinueve archivos de fundamentos categóricos que suman 253 teoremas: la red de co-reguladores con treinta y nueve, la complexificación con treinta y dos, los enlaces de Ehresmann con veinticinco, el orden de complejidad con veinticuatro, la multiplicidad del grafo con veintitrés, los enlaces simples y complejos con doce, la evolución con doce, el funtor cociente con once, el colímite como join con diez, los morfismos de grupo y anillo con diez, el verificador de colímites con diez, las flechas como objetos con ocho, el puente con IsColimit de Mathlib con seis, la multiplicidad declarada con ocho, la fibración con cinco, la complexificación libre con cinco, las dos categorías con diez, la categoría de skills con uno y las construcciones nombradas con dos. A la derecha, ocho archivos de teoremas matemáticos clásicos que suman ciento setenta y siete: los tres teoremas de isomorfía y el teorema del retículo, tanto para grupos como para anillos. Al pie, el resultado de la auditoría: de sesenta y tres operaciones del Python auditadas, sesenta y dos tienen un teorema Lean que las respalda, lo que da un noventa y ocho por ciento, con cero mapeos rotos y cero operaciones fantasma." viewBox="0 0 1000 456" style="min-width:660px">
+  <text class="sMono sDim" x="16" y="18" font-size="10.5" letter-spacing="1.3">CATEGORYFOUNDATIONS · 19 ARCHIVOS · 253 TEOREMAS</text>
 
   <rect x="16" y="30" width="470" height="324" rx="10" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
   <text class="sMono" x="34" y="52" font-size="11">CoRegulatorNetwork</text><text class="sMono sDim" x="404" y="52" font-size="11" text-anchor="end">39</text>
@@ -3651,6 +3651,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <text class="sMono" x="34" y="322" font-size="11">ComplexificacionLibre</text><text class="sMono sDim" x="404" y="322" font-size="11" text-anchor="end">5</text>
   <rect x="200" y="313" width="25" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
   <text class="sMono sDim" x="420" y="322" font-size="10">+ SkillCategory · 1</text>
+  <text class="sMono sDim" x="420" y="340" font-size="10">+ ConstruccionesNombradas · 2</text>
   <text class="sMono" x="34" y="340" font-size="11">DosCategorias</text><text class="sMono sDim" x="404" y="340" font-size="11" text-anchor="end">10</text>
   <rect x="200" y="331" width="50" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
 
