@@ -215,6 +215,82 @@ def nombre_completo(nombre: str) -> str:
     return ""
 
 
+def con_nombre_corto(corto: str) -> list:
+    """Todos los nombres CUALIFICADOS cuyo ultimo componente es `corto`.
+
+    Es lo que hace falta para un campo de notacion de punto: `A.IsSymm`
+    solo puede resolverse como `<Espacio>.IsSymm`, asi que interesan todos
+    los que hay —cinco para `IsSymm`, ocho para `det`—, no los primeros que
+    devuelva una busqueda por parecido.
+    """
+    _cargar()
+    if not corto or not _CORTOS:
+        return []
+    return sorted(x for x in _CORTOS.get(corto, ()) if "." in x)
+
+
+#: Una flecha pegada a algo (`→ₗ[R]`, `→+*`, `→L[𝕜]`) es un morfismo
+#: empaquetado, no un tipo de funciones: ahi no hay sinonimo que buscar.
+_FLECHA_EMPAQUETADA = re.compile(r"→\S")
+
+
+def _partes_de_la_flecha(tipo: str) -> list:
+    """`X → Y → Z` en [X, Y, Z], sin partir lo que va entre parentesis."""
+    partes, nivel, actual = [], 0, ""
+    for ch in tipo.replace("->", "→"):
+        if ch in "([{⟨":
+            nivel += 1
+        elif ch in ")]}⟩":
+            nivel -= 1
+        if ch == "→" and nivel == 0:
+            partes.append(actual.strip())
+            actual = ""
+        else:
+            actual += ch
+    partes.append(actual.strip())
+    return [p for p in partes if p]
+
+
+def _entre_parentesis(s: str) -> str:
+    return "(%s)" % s if " " in s else s
+
+
+def ordenar_por_tipo(candidatos: list, tipo: str) -> tuple:
+    """Los candidatos para un campo, con el que encaja con el TIPO delante.
+
+    Devuelve `(candidatos, motivo, tipo_sugerido)`; `motivo` va vacio cuando
+    el tipo no decide nada, y entonces el orden es solo alfabetico.
+
+    Lo que decide es que en Mathlib algunos tipos SON, por definicion, tipos
+    de funciones: `Matrix m n α` es `m → n → α` y `Set α` es `α → Prop`. Un
+    termino escrito como funcion tiene sus campos en el espacio del sinonimo,
+    y la notacion de punto, que busca en `Function`, no los encuentra.
+    Hasta el 15-10-2026 se daba el primero del fichero del indice: para un
+    termino `Fin n → Fin n → ℝ` salia `SetRel.IsSymm` y no `Matrix.IsSymm`.
+    """
+    candidatos = sorted(candidatos)
+    if not tipo or _FLECHA_EMPAQUETADA.search(tipo):
+        return candidatos, "", ""
+    partes = _partes_de_la_flecha(tipo)
+    espacio = motivo = sugerido = ""
+    destino = partes[-1] if partes else ""
+    if len(partes) == 3 and not destino.startswith(("Prop", "Type", "Sort")):
+        espacio = "Matrix"
+        sugerido = "Matrix %s %s %s" % tuple(_entre_parentesis(p) for p in partes)
+        motivo = ("una función de dos argumentos con valores en `%s` es, en "
+                  "Mathlib, una matriz: `Matrix m n α` es por definición "
+                  "`m → n → α`" % destino)
+    elif len(partes) == 2 and destino == "Prop":
+        espacio = "Set"
+        sugerido = "Set %s" % _entre_parentesis(partes[0])
+        motivo = ("un predicado con valores en `Prop` es, en Mathlib, un "
+                  "conjunto: `Set α` es por definición `α → Prop`")
+    delante = [c for c in candidatos if c.rsplit(".", 1)[0] == espacio]
+    if not delante:
+        return candidatos, "", ""
+    return delante + [c for c in candidatos if c not in delante], motivo, sugerido
+
+
 def parecidos(nombre: str, k: int = 5) -> list:
     """Los nombres reales mas cercanos. Para cuando el nombre SI falta."""
     _cargar()

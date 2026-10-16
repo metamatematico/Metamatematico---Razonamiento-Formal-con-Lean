@@ -3648,24 +3648,77 @@ class Nucleo:
                 campo = _mc.group(1) if _mc else ""
                 _mt = re.search(r"of type\s+(.+?)\s*$", error or "",
                                 re.I | re.M)
-                tipo = (_mt.group(1).strip().rstrip(".") if _mt else "")
+                # Lean 4.29 pone el tipo y el nombre entre comillas invertidas
+                tipo = (_mt.group(1).strip().rstrip(".").strip("`").strip()
+                        if _mt else "")
                 _mn = re.search(r"does not contain\s+['`]?([\w.']+)",
                                 error or "", re.I)
-                buscado = _mn.group(1) if _mn else ""
-                reales = [c for c in _nom.parecidos(campo, 4)
-                          if c.endswith("." + campo)] if campo else []
+                buscado = _mn.group(1).strip("`") if _mn else ""
+                _me = re.search(r"from an expression\s+(.+?)\s+of type",
+                                error or "", re.I | re.S)
+                termino = " ".join(_me.group(1).split()) if _me else ""
+                # TODOS los que tienen ese campo, con el que encaja con el TIPO
+                # delante.
+                #
+                # Antes se tomaban los cuatro primeros de `parecidos` y se daba
+                # el primero como LA respuesta, en el orden del fichero del
+                # indice. Consulta «teorema espectral» (15-10-2026): para
+                # `A.IsSymm` con `A : Fin n → Fin n → ℝ` salia `SetRel.IsSymm`
+                # —relaciones— y no `Matrix.IsSymm`, y esa es la pista que
+                # `_revisar_con_lean` le devuelve al modelo: la reparacion salio
+                # por el camino equivocado, y la «Correccion automatica» de
+                # encima decia lo contrario.
+                reales = _nom.con_nombre_corto(campo) if campo else []
                 if campo and reales:
-                    modulo = _nom.modulo_de(reales[0])
-                    donde = ("`%s`%s" % (reales[0],
-                                         " (en `%s`)" % modulo if modulo else ""))
+                    reales, motivo, sugerido = _nom.ordenar_por_tipo(reales, tipo)
+
+                    def _donde(c):
+                        m = _nom.modulo_de(c)
+                        return "`%s`%s" % (c, " (en `%s`)" % m if m else "")
+
                     extra = (" El término es de tipo `%s`, y por eso `.%s` se "
                              "busca como `%s`." % (tipo, campo, buscado)
                              if tipo and buscado else "")
-                    return ("la notación de punto se resuelve por el TIPO del "
-                            "término, no por el nombre del campo.%s `%s` SÍ "
-                            "existe en Mathlib, como %s: o el término tiene "
-                            "que ser de ese tipo, o hay que escribir el nombre "
-                            "completo." % (extra, campo, donde))
+                    cabeza = ("la notación de punto se resuelve por el TIPO del "
+                              "término, no por el nombre del campo.%s" % extra)
+                    if motivo:
+                        simple = re.fullmatch(r"[\w.'↑]+", termino or "")
+                        aplicado = ("`%s %s`" % (reales[0], termino if simple
+                                                  else "(%s)" % termino)
+                                    if termino and len(termino) <= 40
+                                    else "el nombre completo")
+                        otros = reales[1:4]
+                        cola = (" Con ese campo hay también %s, para otros "
+                                "tipos." % ", ".join("`%s`" % c for c in otros)
+                                if otros else "")
+                        # PRIMERO EL IMPORT. El mismo mensaje sale con el
+                        # termino ya declarado `Matrix …`: si el modulo del
+                        # campo no esta, Lean despliega `Matrix` a funciones
+                        # y busca en `Function` (comprobado, 15-10-2026).
+                        mod = _nom.modulo_de(reales[0])
+                        falta = (" Si el término ya es %s, lo que falta es "
+                                 "`import %s`: sin ese módulo Lean no encuentra "
+                                 "el campo, despliega el tipo a funciones y lo "
+                                 "busca en `Function`. Si no lo es,"
+                                 % ("una matriz" if sugerido.startswith("Matrix")
+                                    else "un conjunto", mod)
+                                 if mod else "")
+                        return ("%s Y %s, así que el campo que encaja es %s.%s "
+                                "declara el término como `%s`, o escribe %s.%s"
+                                % (cabeza, motivo, _donde(reales[0]), falta,
+                                   sugerido, aplicado, cola))
+                    if len(reales) == 1:
+                        return ("%s `%s` SÍ existe en Mathlib, como %s: o el "
+                                "término tiene que ser de ese tipo, o hay que "
+                                "escribir el nombre completo."
+                                % (cabeza, campo, _donde(reales[0])))
+                    return ("%s `%s` SÍ existe en Mathlib, en %d tipos "
+                            "distintos: %s. El que sirve es el del tipo que "
+                            "querías para el término: decláralo de ese tipo, o "
+                            "escribe el nombre completo. El parecido de nombre "
+                            "no decide cuál."
+                            % (cabeza, campo, len(reales),
+                               ", ".join(_donde(c) for c in reales[:5])))
                 if campo:
                     return ("`.%s` no se puede proyectar de ese término: la "
                             "notación de punto se resuelve por su TIPO, y ese "

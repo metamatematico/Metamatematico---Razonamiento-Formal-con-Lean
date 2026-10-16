@@ -599,6 +599,67 @@ class LeanClient:
         """Modulo de Mathlib que declara `qualified`, o None."""
         return self.find_modules_for_identifiers([qualified]).get(qualified)
 
+    #: «Invalid field `IsSymm`: The environment does not contain …»
+    _RE_CAMPO = re.compile(r"invalid field\s+[`']?([A-Za-z_][\w']*)[`']?", re.I)
+
+    def _modulos_de_campos(self, code: str, errores: list[str]) -> list[str]:
+        """Los modulos que definen los campos de notacion de punto que Lean
+        no encontro.
+
+        UN CAMPO CUYO MODULO FALTA NO DA «UNKNOWN IDENTIFIER». Da
+
+            Invalid field `IsSymm`: The environment does not contain
+            `Function.IsSymm` … from an expression A of type
+            `Fin n → Fin n → ℝ`
+
+        aunque el codigo declare `A : Matrix (Fin n) (Fin n) ℝ`: sin
+        `Mathlib.LinearAlgebra.Matrix.Symmetric`, Lean no encuentra
+        `Matrix.IsSymm`, despliega `Matrix` a funciones y busca en `Function`
+        (comprobado el 15-10-2026, consulta «teorema espectral»). Ningun
+        patron de `_RE_UNKNOWN` lo veia, asi que el import no se añadia nunca
+        y la reparacion iba al modelo, que no puede adivinarlo.
+
+        El campo se resuelve primero por el tipo con que el codigo DECLARA el
+        termino, y si no, por el sinonimo del tipo desplegado
+        (`nombres.ordenar_por_tipo`). Sin candidato claro no se importa nada.
+        """
+        try:
+            from nucleo.lean import nombres as _nom
+        except Exception:                                   # noqa: BLE001
+            return []
+        out: list[str] = []
+        for err in errores or []:
+            mc = self._RE_CAMPO.search(err or "")
+            if not mc:
+                continue
+            campo = mc.group(1)
+            me = re.search(r"from an expression\s+(.+?)\s+of type", err,
+                           re.I | re.S)
+            termino = " ".join(me.group(1).split()) if me else ""
+            mt = re.search(r"of type\s+(.+?)\s*$", err, re.I | re.M)
+            tipo = (mt.group(1).strip().rstrip(".").strip("`").strip()
+                    if mt else "")
+            cand = ""
+            # 1. el tipo con que el codigo declara el termino: `(A : Matrix …)`
+            if termino and re.fullmatch(r"[\w'₀-₉]+", termino):
+                md = re.search(r"[({⦃]\s*(?:[\w'₀-₉]+\s+)*" + re.escape(termino)
+                               + r"(?:\s+[\w'₀-₉]+)*\s*:\s*([A-Z][\w.]*)", code)
+                if md:
+                    q = md.group(1) + "." + campo
+                    if _nom.nombre_completo(q) == q:
+                        cand = q
+            # 2. si no, el sinonimo del tipo desplegado: `m → n → α` es Matrix
+            if not cand:
+                orden, motivo, _ = _nom.ordenar_por_tipo(
+                    _nom.con_nombre_corto(campo), tipo)
+                if motivo and orden:
+                    cand = orden[0]
+            mod = _nom.modulo_de(cand) if cand else ""
+            if mod and mod not in out:
+                out.append(mod)
+                logger.info("Lean: el campo '%s' es %s, de %s", campo, cand, mod)
+        return out
+
     def repair_imports(self, code: str, errores: list[str]) -> Optional[str]:
         """Añade los imports que faltan segun los errores de Lean.
 
@@ -618,11 +679,17 @@ class LeanClient:
                         continue
                     if ident and ident not in desconocidos:
                         desconocidos.append(ident)
-        if not desconocidos:
+        campos = self._modulos_de_campos(code, errores)
+        if not desconocidos and not campos:
             return None
 
         ya = {l.strip() for l in code.splitlines() if l.strip().startswith("import")}
         nuevos: list[str] = []
+        for mod in campos:
+            linea = f"import {mod}"
+            if linea not in ya and linea not in nuevos:
+                nuevos.append(linea)
+                logger.info(f"Lean: reparando un campo con '{linea}'")
         # cota: no perseguir 40 errores en cascada, y una sola pasada por las
         # fuentes para todos los candidatos
         # Pistas de afinidad para desempatar homonimos: los terminos que
@@ -631,7 +698,8 @@ class LeanClient:
         self._pistas_reparacion = {
             t for t in _re_p.findall(r"[A-Z][a-zA-Z]{2,}", code)
         } | {"Order", "Basic"}
-        modulos = self.find_modules_for_identifiers(desconocidos[:8])
+        modulos = (self.find_modules_for_identifiers(desconocidos[:8])
+                   if desconocidos else {})
         _ns = getattr(self, "_namespaces_detectados", {}) or {}
         for ident in desconocidos[:8]:
             if ident in _ns:
