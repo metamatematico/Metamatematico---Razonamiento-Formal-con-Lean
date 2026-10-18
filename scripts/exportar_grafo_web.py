@@ -48,6 +48,80 @@ LETRA = {"verdadera": "V", "al revés": "R", "sin relación": "N",
 CLASE = {"grano": "g", "teorema": "t", "narrativa": "c", "navegación": "n"}
 FORMA = "E:/Metamatematico/data/forma_sobre_verdad.json"
 NARRATIVA = "E:/Metamatematico/data/narrativa.json"
+#: el triángulo F = F'∘τ y el testigo de que F no es un funtor
+TRIANGULO = "E:/Metamatematico/data/triangulo.json"
+DOS_CATEGORIAS = "E:/Metamatematico/data/dos_categorias.json"
+TRANSCRIPCION = "E:/Metamatematico/MetamathProver/Verdad/LasDosCategorias.lean"
+
+
+def _triangulo(g):
+    """El triángulo F = F'∘τ, y el testigo de que F no es un funtor, si se
+    midieron sobre ESTE grafo; `None` si no.
+
+    Tres objetos que no se mezclan: el carcaj (el grafo vivo), su
+    transcripción τ a datos de Lean (`Verdad/LasDosCategorias.lean`) y el mapa
+    de Lean. F juzga cada flecha desde el grafo; F' la juzga desde la
+    transcripción, dentro de Lean. `data/triangulo.json` dice si dan lo mismo,
+    y `data/dos_categorias.json` trae el testigo de `F_no_es_funtor`.
+
+    De la transcripción se lee la posición de cada nodo en cada orden: es lo
+    que τ le hace a un objeto, y lo que la ficha le enseña al lector. Se lee
+    del fichero de Lean y no se recalcula: la posición que vale es la que
+    Lean comprobó.
+    """
+    import os
+    from nucleo.graph.huella import desajuste, huella
+    hg = huella(g)
+    for f in (TRIANGULO, DOS_CATEGORIAS, TRANSCRIPCION):
+        if not os.path.exists(f):
+            print("  sin %s: el explorador sale sin el triángulo" % f)
+            return None
+    tri = json.load(io.open(TRIANGULO, encoding="utf-8"))
+    dos = json.load(io.open(DOS_CATEGORIAS, encoding="utf-8"))
+    for nombre, x in (("triangulo.json", tri), ("dos_categorias.json", dos)):
+        d = desajuste(x.get("grafo"), hg)
+        if d:
+            print("  AVISO: %s es de otro grafo (%s): sin el triángulo" % (nombre, d))
+            return None
+    lean = io.open(TRANSCRIPCION, encoding="utf-8").read()
+    if hg["hash"] not in lean[:400]:
+        print("  AVISO: la transcripción es de otro grafo: sin el triángulo")
+        return None
+
+    def lista(prefijo):
+        partes = sorted((int(i), cuerpo) for i, cuerpo in re.findall(
+            r"def %s_(\d+) : List String :=\s*\[(.*?)\]" % prefijo, lean, re.S))
+        return [x for _, c in partes for x in re.findall(r'"([^"]*)"', c)]
+
+    estudio, lean_ = lista("nombresEstudio"), lista("nombresLean")
+    ids = set(g.skill_ids)
+    if not (len(estudio) == len(lean_) == len(ids)
+            and set(estudio) == set(lean_) == ids):
+        print("  AVISO: la transcripción no tiene los mismos nodos: sin el triángulo")
+        return None
+    pe = {s: i for i, s in enumerate(estudio)}
+    pl = {s: i for i, s in enumerate(lean_)}
+    o, F, nu = tri["ordenes"], dos["F"], dos["nuestra"]
+    testigo = [x.split(" -> ") for x in F["testigo"]]
+    meta = {
+        "fecha": tri.get("fecha"), "compila": tri.get("compila"),
+        "conmuta": tri.get("conmuta", {}), "objetos": hg["nodos"],
+        "lean": {"flechas": o["Lean"]["flechas_transcripcion"],
+                 "fuera": o["Lean"].get("fuera", [])},
+        "estudio": {"flechas": o["Estudio"]["flechas_transcripcion"],
+                    "fuera": o["Estudio"].get("fuera", [])},
+        "K": {"aristas": nu.get("aristas_K"),
+              "entre_ring_y_field": nu.get("K_entre_ring_y_field")},
+        "jerarquia": dos.get("lean", {}),
+        "F": {"es_funtor": F["es_funtor"], "testigo": testigo,
+              "den": F["denotaciones_del_testigo"],
+              "aditivos": {"monoids": F["aditivos_monoids"],
+                           "group-theory": F["aditivos_group_theory"]},
+              # cuántas elecciones de clases respeta cada flecha del testigo SOLA
+              "solas": {" -> ".join(p): F["cada_flecha_sola_admite"].get(" -> ".join(p))
+                        for p in testigo}},
+    }
+    return {"tau": {s: [pe[s], pl[s]] for s in ids}, "meta": meta}
 
 
 def _verdad(g):
@@ -287,6 +361,7 @@ def main():
     print("nodos colocados: %d · encimados (<3 px): %d" % (len(pos), encimados))
 
     ver = _verdad(g)
+    tri = _triangulo(g)
 
     # ── nodos ────────────────────────────────────────────────────────────
     ent = collections.Counter()
@@ -325,6 +400,9 @@ def main():
             "x": pos[s.id][0], "y": pos[s.id][1],
             "ent": ent[s.id], "sal": sal[s.id],
         })
+        if tri:
+            # τ: la posición del nodo en la transcripción, en cada orden
+            nodos[-1]["te"], nodos[-1]["tl"] = tri["tau"][s.id]
         if ver:
             # lo que el nodo ES en Lean: constantes, o prefijos de módulo si
             # es un área; los teoremas cuyo enunciado las menciona; y dónde
@@ -362,6 +440,8 @@ def main():
     }
     if ver:
         datos["verdad"] = ver["meta"]
+    if tri:
+        datos["triangulo"] = tri["meta"]
     io.open(SALIDA, "w", encoding="utf-8").write(
         json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
     import os
