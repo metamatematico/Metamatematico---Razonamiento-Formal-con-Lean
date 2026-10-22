@@ -21,7 +21,8 @@ la detección, que es donde estuvieron los fallos— así que corren siempre.
 """
 import pytest
 
-from nucleo.graph.traductor import (NOTACION, es_espanol, proteger, restaurar)
+from nucleo.graph.traductor import (NOTACION, apellido, es_espanol, proteger,
+                                    restaurar)
 
 
 class TestDeteccion:
@@ -102,6 +103,58 @@ class TestProteccion:
         assert NOTACION.search(r"demuestra que \sin x < x")
 
 
+def _con_vocabulario():
+    from nucleo.graph.traductor import _vocabulario
+    if not _vocabulario():
+        pytest.skip("sin el vocabulario del traductor (scripts/preparar_traductor.py)")
+
+
+class TestApellidos:
+    """«Demiuestra el teorema de interpolación de lagranje» llegó al modelo
+    como «Demiisters the interpolation theorem of the farm», y el modelo
+    contestó el teorema chino del resto (18-10-2026). El traductor destroza
+    los apellidos en minúscula o mal escritos —«rolle» -> «role», «bolsano» ->
+    «bagan»—; ahora los protege como a la notación, con la lista que
+    `scripts/eponimos_de_mathlib.py` saca del propio Mathlib.
+    """
+
+    @pytest.mark.parametrize("palabra,anterior,esperado", [
+        ("rolle", "de", "Rolle"),
+        ("schwarz", "-", "Schwarz"),
+        ("Fermat", "", "Fermat"),
+        ("catalán", "de", "Catalan"),
+    ])
+    def test_el_apellido_vuelve_escrito_como_en_mathlib(self, palabra, anterior, esperado):
+        assert apellido(palabra, anterior) == esperado
+
+    @pytest.mark.parametrize("palabra,esperado", [
+        ("lagranje", "Lagrange"), ("bolsano", "Bolzano"), ("silow", "Sylow"),
+    ])
+    def test_con_una_errata_tambien(self, palabra, esperado):
+        _con_vocabulario()
+        assert apellido(palabra, "de") == esperado
+
+    @pytest.mark.parametrize("palabra,anterior", [
+        ("descartes", "si"),   # «si descartes un caso»: sin contexto no es Descartes
+        ("granja", "la"),
+    ])
+    def test_sin_contexto_no_hay_apellido(self, palabra, anterior):
+        assert apellido(palabra, anterior) == ""
+
+    @pytest.mark.parametrize("palabra", ["bases", "nivel", "haces", "razón", "cartas"])
+    def test_una_palabra_que_el_traductor_conoce_no_se_corrige(self, palabra):
+        """Medido sobre las 28 819 palabras enteras del vocabulario: sin esta
+        guardia, «cambio de bases» salía Bayes y «curvas de nivel», Niven."""
+        _con_vocabulario()
+        assert apellido(palabra, "de") == ""
+
+    def test_proteger_y_restaurar_lo_devuelve_bien_escrito(self):
+        _con_vocabulario()
+        protegido, piezas = proteger("Demiuestra el teorema de interpolación de lagranje")
+        assert piezas == ["Lagrange"] and "lagranje" not in protegido
+        assert restaurar(protegido, piezas).endswith("Lagrange")
+
+
 # ---------------------------------------------------------------------------
 # La frontera: el sistema trabaja en inglés, el alumno lee español
 # ---------------------------------------------------------------------------
@@ -120,6 +173,16 @@ class TestFronteraDelIdioma:
     Ninguna se puede comprobar llamando al modelo —haría falta API— así que se
     comprueban sobre el código y sobre el estado que deja la frontera.
     """
+
+    def test_el_formalizador_ve_lo_que_escribio_el_alumno(self):
+        """El formalizador solo veía la traducción, y cuando esta se rompe no
+        tenía de dónde recuperarla: «…of the farm» acabó en el teorema chino
+        del resto. Los dos prompts de formalización llevan el original."""
+        import inspect
+        from nucleo.core import Nucleo
+        fuente = inspect.getsource(Nucleo._math_via_lean)
+        assert "The student's own words, before machine translation" in fuente
+        assert fuente.count("+ _linea_original") == 2
 
     def test_la_respuesta_se_fija_en_espanol_si_se_tradujo(self):
         """`edu_prompt` decía «Responde en el mismo idioma que el usuario».

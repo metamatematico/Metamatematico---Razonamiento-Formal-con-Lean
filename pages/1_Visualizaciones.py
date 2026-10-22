@@ -944,6 +944,23 @@ def fig_tsne(method="tsne", query=None):
 
 # ─── ARQUITECTURA NLE ─────────────────────────────────────────────────────────
 
+@st.cache_data(ttl=600, show_spinner=False)
+def _cifras_de_la_figura() -> dict:
+    """Las cifras que pinta la figura, ya escritas: las del grafo y los
+    teoremas sobre los que L4 calcula sus colimites. Sin fuente, «—»."""
+    c = {}
+    try:
+        from nucleo.cifras import cifras_del_grafo, con_miles
+        c = {k: con_miles(v) for k, v in cifras_del_grafo().items()}
+        import json
+        from nucleo.rutas import dato
+        c["teoremas_l4"] = con_miles(json.loads(dato(
+            "l4_coocurrencia_verificada.json").read_text(encoding="utf-8"))["teoremas"])
+    except Exception:
+        pass
+    return c
+
+
 def fig_architecture():
     """Las cinco capas y la frontera de formalizacion.
 
@@ -1010,19 +1027,18 @@ def fig_architecture():
     box(0.2, 4.75, 1.7, 1.0, "Sintaxis", "árbol + rasgos\ndelimitadores",
         "#0b1f22", "#2dd4bf")
 
-    try:
-        _n_sk = len(_skills_viz())
-    except Exception:
-        _n_sk = 0
+    # Contadas en el grafo. Decia «4 687» y «147» escritos a mano y, en L1,
+    # el numero de TODOS los nodos del grafo como si fueran los curados.
+    _c = _cifras_de_la_figura()
 
     box(2.3, 6.15, 2.5, 1.0, "L0  LENGUA",
-        "4 687 palabras clave ES/EN\n62,1 % vs 33,3 % del nulo",
+        f"{_c.get('palabras_clave', '—')} palabras clave ES/EN\n62,1 % vs 33,3 % del nulo",
         ANTES, "#818cf8")
     box(2.3, 4.75, 2.5, 1.0, "L1  CONCEPTO",
-        f"{_n_sk or 158} curados · #check\n21,6 % vs 1,45 %  (14,9x)",
+        f"{_c.get('conceptos', '—')} curados · #check\n21,6 % vs 1,45 %  (14,9x)",
         ANTES, "#818cf8", borde=VERDE)
     box(2.3, 3.35, 2.5, 1.0, "L2  TERRITORIO",
-        "147 generados · alcance\nno transfiere (3 vías)",
+        f"{_c.get('generados', '—')} generados · alcance\nno transfiere (3 vías)",
         ANTES, "#6b6f8f")
 
     box(5.15, 4.75, 2.1, 1.0, "Prompt", "vocabulario verificado\n+ few-shot miniF2F",
@@ -1049,7 +1065,7 @@ def fig_architecture():
         DESPUES, "#2dd4bf")
 
     box(10.75, 3.9, 2.55, 1.05, "L4  LIGADURA",
-        "colímites sobre 40 025\nteoremas que Lean aceptó",
+        f"colímites sobre {_c.get('teoremas_l4', '—')}\nteoremas que Lean aceptó",
         "#1a0d2e", "#c084fc")
 
     box(10.75, 5.55, 2.55, 1.15, "Veredicto",
@@ -2590,7 +2606,7 @@ with tab6:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1433", "78 suites")
+    col3.metric("Tests", "1469", "78 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 

@@ -292,14 +292,42 @@ def ordenar_por_tipo(candidatos: list, tipo: str) -> tuple:
 
 
 def parecidos(nombre: str, k: int = 5) -> list:
-    """Los nombres reales mas cercanos. Para cuando el nombre SI falta."""
+    """Los nombres reales mas cercanos. Para cuando el nombre SI falta.
+
+    PRIMERO LOS DE SU BARRIO. Para `Int.ModEq.comm` salian
+    `QuaternionAlgebra.comm` y `Associated.comm` —el mismo nombre corto en
+    cualquier rincon de Mathlib— cuando existen `Int.modEq_comm` y
+    `Int.ModEq.symm` (consulta de Lagrange, 18-10-2026). Van delante, en este
+    orden: la forma aplanada que usa Mathlib (`A.B.c` -> `A.b_c`) y los
+    hermanos del mismo namespace con nombre corto parecido. Despues, lo de
+    antes.
+    """
     _cargar()
     if not _NOMBRES:
         return []
     n = nombre.strip().strip("`").lstrip("@")
-    corto = n.rsplit(".", 1)[-1]
-    # primero los que comparten el nombre corto: son los candidatos de verdad
-    directos = list(_CORTOS.get(corto, ()))[:k]
+    partes = n.split(".")
+    corto = partes[-1]
+    directos: list = []
+    if len(partes) >= 3:
+        medio = partes[-2]
+        plano = ".".join(partes[:-2] + [medio[:1].lower() + medio[1:] + "_" + corto])
+        if plano in _NOMBRES:
+            directos.append(plano)
+    if len(partes) >= 2:
+        pref = ".".join(partes[:-1]) + "."
+        hermanos = {x[len(pref):]: x for x in _NOMBRES
+                    if x.startswith(pref) and "." not in x[len(pref):]}
+        for c in difflib.get_close_matches(corto, list(hermanos), n=k, cutoff=0.5):
+            if hermanos[c] not in directos:
+                directos.append(hermanos[c])
+    if len(directos) >= k:
+        return directos[:k]
+    # luego los que comparten el nombre corto en cualquier namespace
+    for x in _CORTOS.get(corto, ()):
+        if x not in directos and x != n:
+            directos.append(x)
+    directos = directos[:k]
     if len(directos) >= k:
         return directos
     resto = difflib.get_close_matches(n, list(_CORTOS.keys()), n=k, cutoff=0.72)
@@ -709,4 +737,40 @@ def enunciados_de(nombres) -> dict:
             continue
         if len(fuera) == len(pedidos):
             break
+    return fuera
+
+
+#: Lo que liga un nombre dentro de una firma: un binder `(x y : T)`, `{x : T}`,
+#: `⦃x : T⦄`, `[inst : C]`, un conjunto `{ x : A | … }` o un cuantificador.
+_LIGADOR = re.compile(r"[({\[⦃]\s*([^:(){}\[\]⦃⦄|]+?)\s*:")
+_CUANTIFICADO = re.compile(
+    r"(?:∀|∃!?|fun|λ|∑|∏|⋃|⋂|⨆|⨅)\s*([^,:=>∈↦]+?)\s*(?:,|:|=>|∈|↦)")
+#: Nombre corto en minuscula: `r`, `v`, `s`, `i`, `x₁`, `f'`. Los tipos (`F`,
+#: `ι`) son casi siempre implicitos; los que importan aqui son los terminos.
+_CORTO = re.compile(r"(?<![\w.'₀-₉])([a-z][₀-₉'0-9]?)(?![\w.'₀-₉])")
+
+
+def variables_sin_ligar(firma: str) -> list:
+    """Los nombres cortos que la firma USA y no LIGA: vienen de un `variable`
+    de la seccion, y la firma del indice no los enseña.
+
+    EL INDICE LEE LA FIRMA DEL FUENTE, y en Mathlib muchos argumentos los pone
+    la seccion. `Lagrange.eval_interpolate_at_node` sale como
+
+        (hvs : Set.InjOn v s) (hi : i ∈ s) : eval (v i) (interpolate s v r) = r i
+
+    y su primer argumento EXPLICITO es `r`, de `variable … (r r' : ι → F)`, que
+    esa linea no muestra. La revision se la daba al modelo como «la firma
+    REAL», el modelo la creyo, pasó `(v := f)` y empeoro el codigo en vez de
+    arreglarlo (18-10-2026). Con un argumento bien puesto la prueba compilaba.
+    """
+    ligados: set = set()
+    for patron in (_LIGADOR, _CUANTIFICADO):
+        for m in patron.finditer(firma or ""):
+            ligados.update(m.group(1).split())
+    fuera: list = []
+    for m in _CORTO.finditer(firma or ""):
+        n = m.group(1)
+        if n not in ligados and n not in fuera:
+            fuera.append(n)
     return fuera

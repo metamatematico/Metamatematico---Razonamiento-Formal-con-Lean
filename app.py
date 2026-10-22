@@ -234,6 +234,25 @@ def _do_update() -> tuple[bool, str]:
     return True, f"{out1}\n\n{pip_out}".strip()
 
 
+@st.cache_data(ttl=600, show_spinner=False)
+def _cifras_del_sistema() -> dict:
+    """Las cifras de la cabecera y de la barra lateral, contadas en su fuente.
+
+    Iban escritas a mano —«353 objetos · 1 586 morfismos», «387 teoremas»— y
+    ningun guardian miraba la app: el 18-10-2026 seguian ahi con el grafo en
+    367 objetos y el corpus de Lean en 461 teoremas. Contarlas cuesta 0,9 s
+    una vez por proceso; los diez minutos de cache recogen un .lean nuevo sin
+    reiniciar. Si no se pueden contar sale «—», nunca una cifra vieja.
+    """
+    try:
+        from nucleo.cifras import cifras_del_grafo, con_miles, corpus_lean
+        return {k: con_miles(v)
+                for k, v in {**cifras_del_grafo(), **corpus_lean()}.items()}
+    except Exception as e:
+        log.warning("No se pudieron contar las cifras del grafo: %s", e)
+        return {}
+
+
 def _limpiar_api_key(raw: str) -> tuple[str, str]:
     """
     Limpia y valida una API key pegada a mano.
@@ -1168,6 +1187,8 @@ div[data-testid="stCaption"] { color: var(--text-3) !important; }
     if "onboarded" not in st.session_state:
         st.session_state["onboarded"] = False
 
+    _c = _cifras_del_sistema()
+
     # ── Sidebar ───────────────────────────────────────────────────────────────
     with st.sidebar:
         st.markdown("""
@@ -1399,7 +1420,7 @@ div[data-testid="stCaption"] { color: var(--text-3) !important; }
         st.divider()
 
         with st.expander("¿Qué es el NLE?"):
-            st.markdown("""
+            st.markdown(f"""
 **Metamatemático toma una pregunta de matemáticas en castellano o en inglés,
 la traduce a un enunciado de Lean 4 y deja que el kernel decida si es cierta.**
 No responde: verifica. Y cuando no puede verificar, dice cuál de ocho cosas
@@ -1412,8 +1433,8 @@ capacidad contra su modelo nulo.
 | | Capa | Qué hace | Mide |
 |---|---|---|---|
 | **antes** | L0 Lengua | palabras clave ES/EN → concepto | 62,1 % vs 33,3 % |
-| | L1 Concepto | 158 conceptos · vocabulario con `#check` | 21,6 % vs 1,45 % |
-| | L2 Territorio | 147 generados · alcance temático | no transfiere |
+| | L1 Concepto | {_c.get('conceptos', '—')} conceptos · vocabulario con `#check` | 21,6 % vs 1,45 % |
+| | L2 Territorio | {_c.get('generados', '—')} generados · alcance temático | no transfiere |
 | ⎯ | **Lean verifica** | la decisión sale del modelo | el veredicto |
 | **después** | L3 Evidencia | forma del objetivo → qué la cierra | 1,57 vs 2,44 posiciones |
 | | L4 Ligadura | colímites sobre teoremas aceptados | exceso hasta +6,74 |
@@ -1426,7 +1447,8 @@ queda en `data/descartado.json`.
 """)
         st.markdown(
             '<div style="font-size:0.64rem;color:#5858a0;line-height:1.7;margin-top:.5rem">'
-            '353 objetos · 1 586 morfismos · 206 nodos curados<br>'
+            f'{_c.get("objetos", "—")} objetos · {_c.get("morfismos", "—")} morfismos · '
+            f'{_c.get("curados", "—")} nodos curados<br>'
             'Cinco capas · gobierno por evidencia<br>'
             'Lean 4 · FOL · ZFC · Teoría de Tipos'
             '</div>',
@@ -1470,15 +1492,15 @@ queda en `data/descartado.json`.
             st.rerun()
 
     # ── Hero compacto ──────────────────────────────────────────────────────────
-    st.markdown("""
+    st.markdown(f"""
 <div class="meta-hero">
   <div>
     <div class="meta-name">METAMATEMÁTICO</div>
     <div class="meta-sub">Razonamiento formal · Lean 4 · Núcleo Lógico Evolutivo · BIOMAT</div>
     <div style="margin-top:.4rem">
       <span class="meta-badge">5 capas</span>
-      <span class="meta-badge">353 objetos</span>
-      <span class="meta-badge">387 teoremas · 0 sorry</span>
+      <span class="meta-badge">{_c.get('objetos', '—')} objetos</span>
+      <span class="meta-badge">{_c.get('teoremas', '—')} teoremas · {_c.get('sorry', '—')} sorry</span>
       <span class="meta-badge">Lean 4</span>
     </div>
   </div>

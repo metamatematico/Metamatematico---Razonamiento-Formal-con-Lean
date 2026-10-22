@@ -2253,6 +2253,21 @@ class Nucleo:
             if _enunciar else ""
         )
 
+        # LO QUE EL ALUMNO ESCRIBIO, AL LADO DE LA TRADUCCION. El formalizador
+        # solo veia la traduccion automatica, y cuando esta se rompe no hay de
+        # donde recuperarlo: «Demiuestra el teorema de interpolación de
+        # lagranje» llego como «Demiisters the interpolation theorem of the
+        # farm» y el modelo contesto el teorema chino del resto (18-10-2026).
+        # El contexto del grafo se sigue construyendo sobre la traduccion; el
+        # original es solo para leer bien lo que se pregunta.
+        _original = (getattr(self, "_consulta_original", "") or "").strip()
+        _linea_original = (
+            f"The student's own words, before machine translation: «{_original}»\n"
+            "The statement above is a machine translation of them, and it can "
+            "break on names and misspelled words. If a word above makes no "
+            "mathematical sense, read the original.\n\n"
+            if _original and _original != (input_text or "").strip() else "")
+
         # ── Paso 1: Prompt de formalización — diferente para definiciones vs pruebas
         if _is_definitional:
             # Queries "qué es X" → Lean muestra la definición/tipo que ya existe
@@ -2261,6 +2276,7 @@ class Nucleo:
                 "Your only task is to write ONE Lean 4 code block that "
                 "formalizes the DEFINITION or shows the concept in Mathlib.\n\n"
                 f"Query: {input_text}\n\n"
+                + _linea_original
                 + (f"Mathlib references for this topic:\n```lean\n{extra_ref}\n```\n\n"
                    if extra_ref else "")
                 + "MANDATORY instructions:\n"
@@ -2281,6 +2297,7 @@ class Nucleo:
                 "Your only task is to write ONE Lean 4 code block (not several) "
                 "formalizing the following mathematical statement or question.\n\n"
                 f"Statement: {input_text}\n\n"
+                + _linea_original
                 + extra_ref
                 + (
                     f"Reference examples in Lean 4 (LeanWorkbook, real proofs):\n"
@@ -2628,35 +2645,31 @@ class Nucleo:
         # El fallo mas comun de un LLM escribiendo Lean es usar un lema que
         # existe pero cuyo modulo no importa. En vez de mantener parches por
         # area, se busca la declaracion en las fuentes de Mathlib (~2 s) y se
-        # reintenta una vez. Solo se acepta el reintento si mejora: no se
-        # sustituye un resultado por otro peor.
-        if result.status == LeanResultStatus.ERROR:
+        # reintenta. Solo se acepta el reintento si mejora: no se sustituye un
+        # resultado por otro peor.
+        #
+        # HASTA TRES RONDAS: un nombre resuelto deja a Lean seguir leyendo, y
+        # lo siguiente puede ser otro nombre real de OTRO modulo. Y los nombres
+        # que se intentaron se apuntan: si Lean sigue sin resolverlos, el error
+        # deja de ser «mecanico» y va a revision (paso 2c).
+        _nombres_intentados: set = set()
+        for _ronda_imports in range(3):
+            if result.status != LeanResultStatus.ERROR:
+                break
+            _nombres_intentados |= self._nombres_desconocidos(result)
             _reparado = self._lean.repair_imports(
                 lean_code, result.error_messages
             )
-            if _reparado:
-                _r2 = await self._lean.check_code(_reparado)
-                _mejora = (
-                    _r2.status in (LeanResultStatus.SUCCESS,
-                                   LeanResultStatus.SORRY)
-                    or len(_r2.error_messages) < len(result.error_messages)
-                )
-                if _mejora:
-                    # EL MOTIVO, NO SOLO EL ESTADO. Este mensaje decia
-                    # «reparacion efectiva (ERROR -> ERROR)», que leido en el
-                    # log parece una contradiccion: dos estados iguales y una
-                    # afirmacion de que algo mejoro. Mejoraba de verdad —caian
-                    # errores— pero eso no se veia, y un log que afirma sin
-                    # enseñar el motivo es peor que uno que calla.
-                    _antes, _despues = (len(result.error_messages),
-                                        len(_r2.error_messages))
-                    _porque = (f"{result.status.name} -> {_r2.status.name}"
-                               if result.status != _r2.status
-                               else f"{result.status.name}, pero "
-                                    f"{_antes} -> {_despues} errores")
-                    logger.info(f"Lean: reparacion de imports efectiva ({_porque})")
-                    _reparacion_hecha = _porque
-                    lean_code, result = _reparado, _r2
+            if not _reparado:
+                break
+            _r2 = await self._lean.check_code(_reparado)
+            _porque = self._mejora_de_la_reparacion(result, _r2)
+            if not _porque:
+                break
+            logger.info(f"Lean: reparacion de imports efectiva ({_porque})")
+            _reparacion_hecha = "; ".join(
+                x for x in (_reparacion_hecha, _porque) if x)
+            lean_code, result = _reparado, _r2
 
         # ── Paso 2c: revision con el veredicto de Lean como realimentacion ──
         # Triaje por severidad. repair_imports solo arregla errores MECANICOS
@@ -2670,6 +2683,18 @@ class Nucleo:
         _rondas_revision = 0
         if result.status == LeanResultStatus.ERROR:
             _es_mecanico = self._es_error_mecanico(result)
+            # LO QUE LA REPARACION YA INTENTO NO ES MECANICO. «Mecanico»
+            # significa «repair_imports lo arregla solo»; si ya lo intento y
+            # Lean sigue sin el nombre, saltarse la revision dejaba la consulta
+            # en un callejon: el alumno recibia «lo que falta es ese import»
+            # de un import que el sistema ya habia puesto (Lagrange,
+            # 18-10-2026).
+            _sin_resolver = self._nombres_desconocidos(result) & _nombres_intentados
+            if _es_mecanico and _sin_resolver:
+                logger.info("Lean: la reparacion de imports ya intento %s y "
+                            "Lean sigue sin resolverlo; va a revision",
+                            ", ".join(sorted(_sin_resolver)))
+                _es_mecanico = False
             if not _es_mecanico:
                 lean_code, result, _rondas_revision = await self._revisar_con_lean(
                     lean_code, result, formalize_prompt, lean_system, context
@@ -3456,6 +3481,53 @@ class Nucleo:
     _TIPOS_MECANICOS = ("lean.unknownIdentifier", "lean.unknownConstant",
                         "unknownIdentifier", "unknownConstant")
 
+    def _nombres_desconocidos(self, result) -> set:
+        """Los nombres que Lean no pudo resolver en este resultado, leidos con
+        los mismos patrones que `repair_imports`: «resuelto» tiene que
+        significar lo mismo a los dos lados."""
+        patrones = getattr(self._lean, "_RE_UNKNOWN", None) or []
+        nombres: set = set()
+        for err in getattr(result, "error_messages", None) or []:
+            for patron in patrones:
+                for m in patron.finditer(err or ""):
+                    nombre = m.group(1).strip(" '\"`")
+                    if nombre:
+                        nombres.add(nombre)
+        return nombres
+
+    def _mejora_de_la_reparacion(self, antes, despues) -> str:
+        """Por que el reintento con los imports reparados es mejor que el
+        original, o "" si no lo es.
+
+        CONTAR ERRORES NO BASTA. Un nombre que Lean no conoce corta la
+        elaboracion de su termino y lo que va detras no se mira. Con el import
+        puesto, Lean sigue leyendo y puede encontrar MAS errores que antes: el
+        codigo esta mas cerca de compilar y el recuento dice que esta peor. Con
+        ese criterio se tiraba la reparacion, y al alumno le llegaba el
+        «Unknown identifier» del primer intento con el diagnostico «lo que
+        falta es ese import»... de un import que el sistema ya habia puesto
+        (consulta de Lagrange, 18-10-2026).
+
+        Ahora tambien mejora si resuelve nombres sin dejar mas nombres
+        desconocidos de los que habia.
+        """
+        if despues.status in (LeanResultStatus.SUCCESS, LeanResultStatus.SORRY):
+            return f"{antes.status.name} -> {despues.status.name}"
+        n_antes = len(antes.error_messages or [])
+        n_despues = len(despues.error_messages or [])
+        if n_despues < n_antes:
+            # EL MOTIVO, NO SOLO EL ESTADO: «reparacion efectiva (ERROR ->
+            # ERROR)» parecia una contradiccion en el log.
+            return f"{antes.status.name}, pero {n_antes} -> {n_despues} errores"
+        d_antes = self._nombres_desconocidos(antes)
+        d_despues = self._nombres_desconocidos(despues)
+        resueltos = d_antes - d_despues
+        if resueltos and len(d_despues) <= len(d_antes):
+            return (f"{antes.status.name}, pero resuelve "
+                    f"{', '.join(sorted(resueltos))}; Lean sigue leyendo y da "
+                    f"{n_despues} errores")
+        return ""
+
     def _es_error_mecanico(self, result) -> bool:
         """¿El fallo es de MODULO y no de matematicas?
 
@@ -3967,14 +4039,33 @@ class Nucleo:
                     r"\b[A-Z][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)+",
                     mejor_code))
                 firmas = _nom.enunciados_de(candidatos)
+                # LA FIRMA DEL INDICE NO ES LA FIRMA ENTERA. Se lee del fuente,
+                # y los argumentos que pone un `variable` de la seccion no
+                # salen: en una muestra de 3 000, 1 203 firmas usan alguno.
+                # Presentarla como «la firma REAL» hizo que el modelo creyera
+                # que `Lagrange.eval_interpolate_at_node` no tenia el argumento
+                # explicito `r` y estropeara una prueba a la que le faltaba
+                # solo eso (18-10-2026). Se dice lo que falta, y que el error
+                # de Lean manda sobre el orden de los argumentos.
+                def _linea_firma(nombre, firma):
+                    linea = "  %s %s" % (nombre, firma)
+                    sueltas = _nom.variables_sin_ligar(firma)
+                    if sueltas:
+                        linea += ("\n      (also takes section variables this "
+                                  "line omits: %s — implicit or EXPLICIT; "
+                                  "explicit ones come BEFORE the arguments "
+                                  "shown)" % ", ".join(sueltas))
+                    return linea
                 if firmas:
                     bloque_firmas = (
-                        "\nThe REAL signatures of the Mathlib names your code "
-                        "uses (read from the library, not guessed):\n"
-                        + "\n".join("  %s %s" % (k, v)
+                        "\nSignatures of the Mathlib names your code uses, as "
+                        "declared in the source:\n"
+                        + "\n".join(_linea_firma(k, v)
                                     for k, v in sorted(firmas.items())[:8])
                         + "\nIf your proof assumed a different shape, that is "
-                          "the error: match these.\n")
+                          "likely the error. Where a line omits section "
+                          "variables, Lean's error says which argument it "
+                          "expected: follow it.\n")
             except Exception:
                 logger.debug("sin firmas para la revision", exc_info=True)
 

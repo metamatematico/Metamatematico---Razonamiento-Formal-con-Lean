@@ -126,15 +126,129 @@ def _cargar():
     return _CACHE
 
 
+#: Los apellidos con que Mathlib nombra sus resultados («Lagrange's theorem»),
+#: sacados de su fuente por `scripts/eponimos_de_mathlib.py`.
+_EPONIMOS: Optional[dict] = None
+#: Lo que deja claro que la palabra que sigue es un apellido: «teorema DE
+#: lagranje», «bolzano Y weierstrass», «cauchy-schwarz».
+_ANTES_DE_APELLIDO = {"de", "del", "y", "e", "-"}
+_PALABRA = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]+|-")
+
+
+def _plano(s: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", (s or "").lower())
+                   if not unicodedata.combining(c))
+
+
+def _eponimos() -> dict:
+    """apellido en minuscula y sin acentos -> como lo escribe Mathlib."""
+    global _EPONIMOS
+    if _EPONIMOS is None:
+        _EPONIMOS = {}
+        try:
+            import json
+            from nucleo.rutas import dato
+            d = json.load(open(dato("eponimos_mathlib.json"), encoding="utf-8"))
+            veces = d.get("apariciones", {})
+            # `Bezout` y `Bézout` son el mismo: manda la forma mas usada
+            for e in sorted(d.get("eponimos", []), key=lambda x: -veces.get(x, 0)):
+                _EPONIMOS.setdefault(_plano(e), e)
+        except Exception as exc:                  # noqa: BLE001
+            logger.debug("sin lista de apellidos: %s", exc)
+    return _EPONIMOS
+
+
+def _a_un_cambio(a: str, b: str) -> bool:
+    """¿Difieren `a` y `b` en una edicion como mucho: una letra cambiada, una
+    de mas, una de menos o dos vecinas cruzadas?"""
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    i = 0
+    while i < min(la, lb) and a[i] == b[i]:
+        i += 1
+    if la == lb:
+        return (a[i + 1:] == b[i + 1:]
+                or (i + 1 < la and a[i] == b[i + 1] and a[i + 1] == b[i]
+                    and a[i + 2:] == b[i + 2:]))
+    return a[i + 1:] == b[i:] if la > lb else a[i:] == b[i + 1:]
+
+
+_VOCABULARIO: Optional[frozenset] = None
+
+
+def _vocabulario() -> frozenset:
+    """Las palabras ENTERAS que conoce el traductor, sin acentos."""
+    global _VOCABULARIO
+    if _VOCABULARIO is None:
+        try:
+            import json
+            voc = json.load(open(os.path.join(MODELO, "vocab.json"), encoding="utf-8"))
+            _VOCABULARIO = frozenset(_plano(k[1:]) for k in voc if k.startswith("▁"))
+        except Exception as exc:                  # noqa: BLE001
+            logger.debug("sin vocabulario del traductor: %s", exc)
+            _VOCABULARIO = frozenset()
+    return _VOCABULARIO
+
+
+def apellido(palabra: str, anterior: str = "") -> str:
+    """El apellido de Mathlib que nombra esta palabra, escrito como en Mathlib,
+    o "" si no nombra ninguno.
+
+    SOLO CON CONTEXTO: con mayuscula, o detras de «de», «del», «y» o un guion.
+    Sin el, «si descartes un caso» se leeria como Descartes.
+
+    LA ERRATA SOLO EN LO QUE EL TRADUCTOR NO CONOCE. A una edicion,
+    «lagranje» es Lagrange y «bolsano» es Bolzano; pero medido sobre las
+    28 819 palabras enteras del vocabulario del traductor, la misma regla
+    cambiaba 90 palabras de verdad: «cambio de bases» por Bayes, «curvas de
+    nivel» por Niven, «teoría de haces» por Hales. Esas el traductor las
+    conoce; las erratas, no. Sin vocabulario, solo coincidencias exactas.
+    """
+    if not palabra or not (palabra[:1].isupper()
+                           or (anterior or "").lower() in _ANTES_DE_APELLIDO):
+        return ""
+    ep = _eponimos()
+    p = _plano(palabra)
+    if p in ep:
+        return ep[p]
+    vocabulario = _vocabulario()
+    if len(p) < 5 or not vocabulario or p in vocabulario:
+        return ""
+    for plano, canon in ep.items():
+        if plano[:1] == p[:1] and len(plano) >= 5 and _a_un_cambio(p, plano):
+            return canon
+    return ""
+
+
 def proteger(texto: str) -> tuple[str, list[str]]:
-    """Saca la notación y deja marcas en su sitio."""
+    """Saca la notación y los apellidos y deja marcas en su sitio.
+
+    LOS APELLIDOS SE PROTEGEN COMO LA NOTACION. El traductor los traduce como
+    palabras si llegan en minuscula o mal escritos —«lagranje» -> «the farm»,
+    «rolle» -> «role», «bolsano» -> «bagan» (18-10-2026)— y con la consulta
+    destrozada el modelo contesto el teorema chino del resto. Vuelven ESCRITOS
+    COMO EN MATHLIB, no como los tecleo el alumno.
+    """
     piezas: list[str] = []
 
     def guarda(m):
         piezas.append(m.group(0))
         return " " + (_MARCA % (len(piezas) - 1)) + " "
 
-    return NOTACION.sub(guarda, texto or ""), piezas
+    texto = NOTACION.sub(guarda, texto or "")
+    trozos, desde, anterior = [], 0, ""
+    for m in _PALABRA.finditer(texto):
+        canon = "" if m.group(0) == "-" else apellido(m.group(0), anterior)
+        if canon:
+            piezas.append(canon)
+            trozos.append(texto[desde:m.start()] + _MARCA % (len(piezas) - 1))
+            desde = m.end()
+        anterior = m.group(0)
+    return "".join(trozos) + texto[desde:], piezas
 
 
 def restaurar(texto: str, piezas: list[str]) -> str:

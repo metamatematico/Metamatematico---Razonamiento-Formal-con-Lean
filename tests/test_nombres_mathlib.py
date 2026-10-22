@@ -63,6 +63,13 @@ class TestExistencia:
     def test_para_lo_que_falta_hay_candidatos(self):
         assert N.parecidos("Module.Basis.exists_basis", 3)
 
+    def test_los_candidatos_empiezan_por_su_namespace(self):
+        """Para `Int.ModEq.comm` salían `QuaternionAlgebra.comm` y
+        `Associated.comm`; existen `Int.modEq_comm` —la forma aplanada que usa
+        Mathlib— y `Int.ModEq.symm`."""
+        assert N.parecidos("Int.ModEq.comm", 4)[:2] == ["Int.modEq_comm",
+                                                        "Int.ModEq.symm"]
+
 
 class TestAfirmaciones:
 

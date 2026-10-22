@@ -657,3 +657,75 @@ class TestCifrasDelGrafo:
         finally:
             informe, sys.stdout = sys.stdout.getvalue(), salida
         assert codigo == 0, "el diagrama corta el flujo:\n" + informe
+
+
+class TestLaAppNoEscribeCifrasDelGrafo:
+    """La app y sus paginas no escriben a mano lo que el grafo cuenta.
+
+    El 18-10-2026 la cabecera decia «353 objetos» y «387 teoremas · 0 sorry»,
+    la barra lateral «1 586 morfismos · 206 nodos curados» y la figura del
+    flujo «147 generados» y «4 687 palabras clave», con el grafo en 367
+    objetos y 1 687 morfismos y el corpus de Lean en 461 teoremas. Los
+    guardianes de arriba leen el README y los artefactos; la app, que es lo
+    que se usa, no la miraba ninguno. Ahora esas cifras salen de
+    `nucleo/cifras.py`, y este test caza la siguiente que se escriba a mano.
+
+    Solo mira las cadenas que se pintan: los comentarios y los docstrings
+    cuentan historia («los 75 nodos obsoletos») y no son cifras de hoy.
+    """
+
+    PALABRAS = (r"objetos|morfismos|nodos curados|curados|teoremas|generados"
+                r"|conceptos|palabras clave")
+
+    @staticmethod
+    def _cadenas_que_se_pintan(ruta):
+        arbol = ast.parse(io.open(ruta, encoding="utf-8").read())
+        docstrings = set()
+        for nodo in ast.walk(arbol):
+            if isinstance(nodo, (ast.Module, ast.ClassDef, ast.FunctionDef,
+                                 ast.AsyncFunctionDef)) and nodo.body:
+                primero = nodo.body[0]
+                if (isinstance(primero, ast.Expr)
+                        and isinstance(primero.value, ast.Constant)
+                        and isinstance(primero.value.value, str)):
+                    docstrings.add(id(primero.value))
+        for nodo in ast.walk(arbol):
+            if (isinstance(nodo, ast.Constant) and isinstance(nodo.value, str)
+                    and id(nodo) not in docstrings):
+                yield nodo.lineno, nodo.value
+
+    def test_ninguna_cifra_del_grafo_va_escrita_a_mano(self):
+        cifra = re.compile(r"(?<![\w.,])\d[\d   ]*\s+(?:%s)\b"
+                           % self.PALABRAS)
+        malas = []
+        for ruta in [RAIZ / "app.py"] + sorted((RAIZ / "pages").glob("*.py")):
+            for linea, texto in self._cadenas_que_se_pintan(ruta):
+                malas.extend("%s:%d «%s»" % (ruta.name, linea, m.group(0))
+                             for m in cifra.finditer(texto))
+        assert not malas, (
+            "cifras del grafo escritas a mano en la app: %s. Se leen de "
+            "nucleo/cifras.py" % "; ".join(malas))
+
+    def test_la_app_cuenta_como_el_guardian_de_la_documentacion(self):
+        """Misma etiqueta, misma definicion: si `nucleo/cifras.py` contara de
+        otra manera, la app y el README dirian dos «nodos curados» distintos
+        y los dos parecerian ciertos."""
+        from nucleo.cifras import cifras_del_grafo
+        c = cifras_del_grafo()
+        r = TestCifrasDelGrafo()._real()
+        assert (c["objetos"], c["morfismos"], c["curados"]) == (
+            r["nodos"], r["morfismos"], r["curados"])
+        assert c["generados"] == r["nodos"] - r["curados"]
+
+    def test_el_readme_declara_el_corpus_que_hay(self):
+        """«461 teoremas Lean · 35 archivos» en el README, contra la cuenta
+        con la que la app escribe su cabecera."""
+        from nucleo.cifras import corpus_lean
+        lean = corpus_lean()
+        readme = io.open(RAIZ / "README.md", encoding="utf-8").read()
+        m = re.search(r"(\d+) teoremas Lean · (\d+) archivos", readme)
+        assert m, "el README ya no declara el corpus de Lean"
+        assert (int(m.group(1)), int(m.group(2))) == (
+            lean["teoremas"], lean["ficheros"]), (
+            "el README dice %s teoremas en %s archivos y son %d en %d"
+            % (m.group(1), m.group(2), lean["teoremas"], lean["ficheros"]))
