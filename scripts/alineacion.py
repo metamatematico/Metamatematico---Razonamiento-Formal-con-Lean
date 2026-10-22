@@ -370,6 +370,11 @@ MEDICIONES = (
     # su camino de estudio y los veredictos de Lean son del grafo de hoy; se
     # rehace con `python -m scripts.entorno_del_alumno --pagina`
     "entorno_del_alumno.json",
+    # traductor local contra Claude, con la vara de L1 sobre ProofNet en
+    # español (18-10-2026); se rehace con
+    # `python -m scripts.traductor_local_contra_claude` (el banco en español
+    # queda en data/proofnet_es.json y no se vuelve a pagar)
+    "traductor_local_contra_claude.json",
 )
 
 

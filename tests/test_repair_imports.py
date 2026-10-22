@@ -211,3 +211,158 @@ class TestCampoDeNotacionDePunto:
         from nucleo.lean.client import LeanClient
         assert LeanClient(project_path=".").repair_imports(
             self.CODIGO, ["type mismatch"]) is None
+
+
+class TestLaReparacionQueAvanza:
+    """
+    Consulta «Demuestra el teorema de interpolación de lagranje» (18-10-2026).
+    El modelo uso `Lagrange.interpolate` bajo la cabecera estrecha y fallaron
+    tres cosas en cadena:
+
+    1. El barrido de fuentes sacaba del namespace a `def interpolate`: el
+       `end BasisDivisor` de una SECCION cerraba el `namespace Lagrange`. Sin
+       namespace no habia desempate, y se importaba tambien el `interpolate`
+       homonimo de `Topology.MetricSpace.Holder`.
+    2. El reintento con el import puesto se tiraba si no bajaba el numero de
+       errores; y resolver un nombre deja a Lean seguir y encontrar MAS.
+    3. Tirado el reintento, el error seguia siendo «mecanico» y la revision no
+       corria: el alumno recibia «lo que falta es ese import» de un import que
+       el sistema ya habia puesto.
+
+    Con el import y un argumento bien puesto, la prueba del modelo compila.
+    """
+
+    CODIGO = (
+        "noncomputable def lagrangeInterp (s : Finset ℝ) (f : ℝ → ℝ) : Polynomial ℝ :=\n"
+        "  Lagrange.interpolate s id f\n"
+    )
+    ERR = "Unknown identifier `Lagrange.interpolate`"
+
+    def test_una_seccion_no_cierra_el_namespace(self):
+        mods = LeanClient(project_path=".").find_modules_for_identifiers(
+            ["Lagrange.interpolate", "Lagrange.eval_interpolate_at_node"])
+        assert mods == {
+            "Lagrange.interpolate": "Mathlib.LinearAlgebra.Lagrange",
+            "Lagrange.eval_interpolate_at_node": "Mathlib.LinearAlgebra.Lagrange",
+        }, mods
+
+    def test_lo_cualificado_lo_resuelve_el_indice_sin_homonimos(self):
+        rep = LeanClient(project_path=".").repair_imports(self.CODIGO, [self.ERR])
+        assert [l for l in rep.splitlines() if l.startswith("import")] == [
+            "import Mathlib.LinearAlgebra.Lagrange"], rep
+
+    def test_no_arrastra_lo_detectado_en_la_consulta_anterior(self):
+        c = LeanClient(project_path=".")
+        c._renombres_detectados = {"Lagrange.interpolate": "Lagrange.interpolate₀"}
+        c._namespaces_detectados = {"Basis": "Module"}
+        rep = c.repair_imports(self.CODIGO, [self.ERR])
+        assert "interpolate₀" not in rep and "open Module" not in rep
+        assert c._renombres_detectados == {} and c._namespaces_detectados == {}
+
+    @staticmethod
+    def _nucleo():
+        from nucleo.core import Nucleo
+        n = Nucleo.__new__(Nucleo)
+        n._lean = LeanClient(project_path=".")
+        return n
+
+    @staticmethod
+    def _error(*mensajes):
+        from nucleo.lean.client import LeanResult, LeanResultStatus
+        return LeanResult(status=LeanResultStatus.ERROR, output="",
+                          messages=[{"severity": "error", "data": m} for m in mensajes])
+
+    def test_resolver_el_nombre_es_mejora_aunque_salgan_mas_errores(self):
+        antes = self._error(self.ERR)
+        despues = self._error("Application type mismatch: The argument hx …",
+                              "unsolved goals …")
+        motivo = self._nucleo()._mejora_de_la_reparacion(antes, despues)
+        assert "resuelve Lagrange.interpolate" in motivo, motivo
+
+    def test_si_no_resuelve_nada_no_es_mejora(self):
+        antes = self._error(self.ERR)
+        despues = self._error(self.ERR, "type mismatch")
+        assert self._nucleo()._mejora_de_la_reparacion(antes, despues) == ""
+
+    def test_cambiar_un_desconocido_por_dos_no_es_mejora(self):
+        antes = self._error(self.ERR)
+        despues = self._error("Unknown identifier `Foo.bar`",
+                              "Unknown identifier `Foo.baz`")
+        assert self._nucleo()._mejora_de_la_reparacion(antes, despues) == ""
+
+    def test_menos_errores_sigue_siendo_mejora(self):
+        antes = self._error(self.ERR, self.ERR, "x")
+        despues = self._error("Application type mismatch")
+        assert self._nucleo()._mejora_de_la_reparacion(antes, despues) == (
+            "ERROR, pero 3 -> 1 errores")
+
+
+class TestElTeoremaEspectralConSuNombre:
+    """
+    «Demuestra el teorema espectral del álgebra lineal» (18-10-2026). El modelo
+    dejo `sorry` porque el sistema no le ofrecio `Matrix.IsHermitian.
+    spectral_theorem`. Con ese lema, su mismo enunciado no pasaba la
+    reparacion de imports por dos huecos, y con ellos cerrados compila en dos
+    rondas:
+
+    1. `have hH : A.IsHermitian` y luego `hH.eigenvectorUnitary`: Lean
+       despliega la definicion, busca el campo en `Eq` y la reparacion de
+       campos solo leia tipos declarados entre parentesis.
+    2. «Unknown constant `Matrix.mem_unitaryGroup_iff.mp`»: el nombre entero no
+       es una declaracion —`.mp` es la proyeccion del `Iff`— y ademas el
+       filtro de nombres cortos lo tiraba por acabar en dos letras.
+    """
+
+    ERR_CAMPO = ("Invalid field `eigenvectorUnitary`: The environment does not "
+                 "contain `Eq.eigenvectorUnitary`, so it is not possible to "
+                 "project the field `eigenvectorUnitary` from an expression\n"
+                 "  hH\nof type `Aᴴ = A`")
+
+    def test_el_campo_de_un_have_se_resuelve_por_su_cabeza(self):
+        codigo = ("theorem t (A : Matrix (Fin 2) (Fin 2) ℝ) : True := by\n"
+                  "  have hH : A.IsHermitian := sorry\n"
+                  "  have U := hH.eigenvectorUnitary\n  trivial\n")
+        assert LeanClient(project_path=".")._modulos_de_campos(
+            codigo, [self.ERR_CAMPO]) == ["Mathlib.Analysis.Matrix.Spectrum"]
+
+    def test_un_campo_con_un_solo_candidato_no_necesita_tipo(self):
+        assert LeanClient(project_path=".")._modulos_de_campos(
+            "theorem t := hH.eigenvectorUnitary", [self.ERR_CAMPO]) == [
+            "Mathlib.Analysis.Matrix.Spectrum"]
+
+    def test_la_proyeccion_de_un_lema_no_esconde_su_modulo(self):
+        rep = LeanClient(project_path=".").repair_imports(
+            "theorem t : True := by\n  exact Matrix.mem_unitaryGroup_iff.mp U.2\n",
+            ["Unknown constant `Matrix.mem_unitaryGroup_iff.mp`"])
+        assert "import Mathlib.LinearAlgebra.UnitaryGroup" in (rep or ""), rep
+
+    def test_un_nombre_cualificado_corto_no_se_tira(self):
+        rep = LeanClient(project_path=".").repair_imports(
+            "theorem t : 0 < Real.pi := Real.pi_pos\n",
+            ["Unknown identifier `Real.pi`"])
+        assert rep and any(l.startswith("import Mathlib.") for l in rep.splitlines())
+
+    def test_un_nombre_suelto_corto_sigue_sin_buscarse(self):
+        assert LeanClient(project_path=".").repair_imports(
+            "theorem t : True := trivial\n", ["Unknown identifier `C`"]) is None
+
+
+class TestLaFirmaDelIndiceNoEsEntera:
+    """El indice lee la firma del fuente y no ve los `variable` de la seccion:
+    la de `Lagrange.eval_interpolate_at_node` no enseña su primer argumento
+    explicito, `r`. La revision se la daba al modelo como «la firma REAL»."""
+
+    def test_nombra_lo_que_viene_de_la_seccion(self):
+        from nucleo.lean.nombres import variables_sin_ligar
+        assert variables_sin_ligar(
+            "(hvs : Set.InjOn v s) (hi : i ∈ s) : eval (v i) (interpolate s v r) = r i"
+        ) == ["v", "s", "i", "r"]
+
+    @pytest.mark.parametrize("firma", [
+        "(s : Finset ι) (v : ι → F) : (ι → F) →ₗ[F] F[X]",
+        ": ∃ s : Set V, Nonempty (Basis s K V)",
+        "(R A : Type*) [CommRing R] [Ring A] : { x : A | IsAlgebraic R x }.Infinite",
+    ])
+    def test_lo_ligado_no_se_marca(self, firma):
+        from nucleo.lean.nombres import variables_sin_ligar
+        assert variables_sin_ligar(firma) == []

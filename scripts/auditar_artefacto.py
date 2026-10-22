@@ -284,26 +284,11 @@ PARES += [
 # ── EL CORPUS LEAN, EL DAG Y EL GRAFO, contados en su fuente ────────────────
 #: Decía «387 teoremas en 22 archivos» con 405 en 23: el corpus creció
 #: (FlechasComoObjetos.lean, 2026-09-12) y la cifra estaba escrita a mano.
+#: La app tambien la escribia a mano —«387 teoremas»— hasta el 18-10-2026.
+#: Ahora las dos leen la misma cuenta.
 import glob as _glob                                          # noqa: E402
 import networkx as _nx                                        # noqa: E402
-
-
-def _teoremas(ruta):
-    t = io.open(ruta, encoding="utf-8").read()
-    fuera, prof, i = [], 0, 0
-    while i < len(t):                      # comentarios de bloque anidados
-        if t.startswith("/-", i):
-            prof, i = prof + 1, i + 2
-        elif prof and t.startswith("-/", i):
-            prof, i = prof - 1, i + 2
-        else:
-            if not prof:
-                fuera.append(t[i])
-            i += 1
-    t = re.sub(r"--[^\n]*", "", "".join(fuera))
-    return len(re.findall(r"(?m)^\s*(?:@\[[^\]]*\]\s*)?"
-                          r"(?:private\s+|protected\s+|noncomputable\s+)*"
-                          r"(?:theorem|lemma)\s+\S", t))
+from nucleo.cifras import contar_teoremas as _teoremas        # noqa: E402
 
 
 _lean = sorted(_glob.glob(R + "MetamathProver/**/*.lean", recursive=True))
@@ -497,7 +482,15 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           # fechada del diagnostico conserva su «459 teoremas en 34 archivos.»
           "459 teoremas Lean", "en 34 archivos,", "18 ARCHIVOS · 251",
           # antes de los tests del teorema espectral (15-10-2026)
-          "1418 tests", "1 418 tests"]
+          "1418 tests", "1 418 tests",
+          # antes de la guardia de las cifras de la app (18-10-2026)
+          "1433 tests", "1 433 tests",
+          # antes de los tests de la reparacion que avanza (Lagrange, 18-10-2026)
+          "1436 tests", "1 436 tests",
+          # antes de los tests del teorema espectral con su nombre (18-10-2026)
+          "1447 tests", "1 447 tests",
+          # antes de los tests de los apellidos del traductor (18-10-2026)
+          "1452 tests", "1 452 tests"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

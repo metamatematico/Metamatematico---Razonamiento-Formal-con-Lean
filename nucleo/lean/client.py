@@ -458,6 +458,16 @@ class LeanClient:
     #: el lema se renombro, y lo que hay que hacer es sustituirlo.
     _SUFIJOS_RENOMBRE = ("\u2080", "'", "_of_pos", "\u2081")
     _RE_NS = re.compile(r"^namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)")
+    #: Lo demas que un `end` cierra. Contar solo los `namespace` hacia que el
+    #: `end BasisDivisor` de una seccion sacara de la pila al namespace que la
+    #: contenia: en `Mathlib/LinearAlgebra/Lagrange.lean`, `def interpolate`
+    #: quedaba registrado sin namespace, `Lagrange.interpolate` no casaba con
+    #: su modulo por el desempate de namespace, y se importaba tambien el
+    #: `interpolate` homonimo de `Topology.MetricSpace.Holder` (18-10-2026).
+    #: Mathlib abre cada fichero con `@[expose] public section` sin cerrarla.
+    _RE_BLOQUE = re.compile(
+        r"^(?:@\[[^\]]*\]\s*)?(?:public\s+|noncomputable\s+)*section\b|^mutual\s*$")
+    _RE_END = re.compile(r"^end(?:\s+[A-Za-z_][\w'.]*)?\s*$")
 
     def _mathlib_lean_files(self) -> list[Path]:
         """Lista cacheada de fuentes .lean de Mathlib."""
@@ -508,13 +518,18 @@ class LeanClient:
             bases_aqui = [b for b in por_base if b in texto]
             if not bases_aqui:
                 continue                          # descarte rapido
-            pila: list[str] = []
+            # (nombre, es_namespace): las secciones entran para que su `end`
+            # cierre la seccion y no el namespace de fuera
+            pila: list[tuple[str, bool]] = []
             for linea in texto.splitlines():
                 m_ns = self._RE_NS.match(linea)
                 if m_ns:
-                    pila.append(m_ns.group(1))
+                    pila.append((m_ns.group(1), True))
                     continue
-                if linea.startswith("end "):
+                if self._RE_BLOQUE.match(linea):
+                    pila.append(("", False))
+                    continue
+                if self._RE_END.match(linea):
                     if pila:
                         pila.pop()
                     continue
@@ -523,7 +538,8 @@ class LeanClient:
                     modulo = ".".join(
                         f.with_suffix("").relative_to(raiz).parts
                     )
-                    hallados[m.group(1)].append((".".join(pila), modulo))
+                    ns = ".".join(n for n, es_ns in pila if es_ns)
+                    hallados[m.group(1)].append((ns, modulo))
 
         resultado: dict[str, str] = {}
         for base, quals in por_base.items():
@@ -640,20 +656,36 @@ class LeanClient:
             tipo = (mt.group(1).strip().rstrip(".").strip("`").strip()
                     if mt else "")
             cand = ""
-            # 1. el tipo con que el codigo declara el termino: `(A : Matrix …)`
+            todos = _nom.con_nombre_corto(campo)
+            # 1. el tipo con que el codigo DECLARA el termino, en un binder
+            #    —`(A : Matrix …)`, `(hA : A.IsHermitian)`— o en un `have`.
+            #    Manda su cabeza: `A.IsHermitian` pide `….IsHermitian.campo`.
+            #    El `have` faltaba: `have hH : A.IsHermitian` y luego
+            #    `hH.eigenvectorUnitary` daba «Invalid field … from hH of type
+            #    `Aᴴ = A`» —Lean despliega la definicion y busca en `Eq`— y no
+            #    se importaba nada (teorema espectral, 18-10-2026).
             if termino and re.fullmatch(r"[\w'₀-₉]+", termino):
-                md = re.search(r"[({⦃]\s*(?:[\w'₀-₉]+\s+)*" + re.escape(termino)
-                               + r"(?:\s+[\w'₀-₉]+)*\s*:\s*([A-Z][\w.]*)", code)
-                if md:
-                    q = md.group(1) + "." + campo
-                    if _nom.nombre_completo(q) == q:
-                        cand = q
+                md = (re.search(r"[({⦃]\s*(?:[\w'₀-₉]+\s+)*" + re.escape(termino)
+                                + r"(?:\s+[\w'₀-₉]+)*\s*:\s*([\w.']+)", code)
+                      or re.search(r"\b(?:have|haveI|let|obtain)\s+"
+                                   + re.escape(termino) + r"\s*:\s*([\w.']+)", code))
+                cabeza = ([p for p in md.group(1).split(".") if p[:1].isupper()]
+                          if md else [])
+                if cabeza:
+                    encajan = [x for x in todos
+                               if x == cabeza[-1] + "." + campo
+                               or x.endswith("." + cabeza[-1] + "." + campo)]
+                    if len(encajan) == 1:
+                        cand = encajan[0]
             # 2. si no, el sinonimo del tipo desplegado: `m → n → α` es Matrix
             if not cand:
-                orden, motivo, _ = _nom.ordenar_por_tipo(
-                    _nom.con_nombre_corto(campo), tipo)
+                orden, motivo, _ = _nom.ordenar_por_tipo(todos, tipo)
                 if motivo and orden:
                     cand = orden[0]
+            # 3. y si el indice solo conoce UN campo con ese nombre, es ese:
+            #    no hay nada que desempatar.
+            if not cand and len(todos) == 1:
+                cand = todos[0]
             mod = _nom.modulo_de(cand) if cand else ""
             if mod and mod not in out:
                 out.append(mod)
@@ -675,7 +707,12 @@ class LeanClient:
                     # propios mensajes de Lean ("where C is a constant"), y
                     # arrastran imports irrelevantes que solo cuestan tiempo
                     # de compilacion.
-                    if len(ident.split(".")[-1]) < 3:
+                    #
+                    # Pero SOLO LOS SUELTOS. Se miraba el ultimo componente, y
+                    # `Real.pi` o `Matrix.mem_unitaryGroup_iff.mp` —un lema con
+                    # su proyeccion— acaban en dos letras: se tiraban sin
+                    # buscarlos (teorema espectral, 18-10-2026).
+                    if "." not in ident and len(ident) < 3:
                         continue
                     if ident and ident not in desconocidos:
                         desconocidos.append(ident)
@@ -698,8 +735,44 @@ class LeanClient:
         self._pistas_reparacion = {
             t for t in _re_p.findall(r"[A-Z][a-zA-Z]{2,}", code)
         } | {"Order", "Basic"}
-        modulos = (self.find_modules_for_identifiers(desconocidos[:8])
-                   if desconocidos else {})
+
+        # LO QUE YA VIENE CUALIFICADO Y CONSTA TAL CUAL se resuelve en el
+        # indice, que sale del entorno de Lean: `Lagrange.interpolate` es de
+        # `Mathlib.LinearAlgebra.Lagrange`, sin conjetura. El barrido de las
+        # fuentes queda para lo que el indice no zanja —nombres cortos con
+        # homonimos, renombres— y deja de colar el homonimo de otra rama.
+        #
+        # Lo detectado se vacia en cada llamada: si no habia nada que barrer,
+        # quedaban los renombres y namespaces de la consulta ANTERIOR.
+        self._renombres_detectados, self._namespaces_detectados = {}, {}
+        exactos: dict[str, str] = {}
+        #
+        # Y SI EL NOMBRE ENTERO NO CONSTA, SU PREFIJO. Lean da «Unknown
+        # constant `Matrix.mem_unitaryGroup_iff.mp`» cuando no conoce el lema:
+        # `.mp` no es una declaracion sino la proyeccion del `Iff`, y buscar el
+        # nombre entero no encontraba nada (teorema espectral, 18-10-2026). Se
+        # quita UN componente, y solo si es de proyeccion —minuscula o cifra:
+        # `.mp`, `.mpr`, `.1`, `.symm`—.
+        try:
+            from nucleo.lean import nombres as _nom_idx
+            for ident in desconocidos[:8]:
+                if "." not in ident:
+                    continue
+                base, _, ultimo = ident.rpartition(".")
+                for nombre in (ident, base if "." in base and
+                               (ultimo[:1].islower() or ultimo.isdigit()) else ""):
+                    if nombre and _nom_idx.nombre_completo(nombre) == nombre:
+                        mod = _nom_idx.modulo_de(nombre)
+                        if mod:
+                            exactos[ident] = mod
+                        break
+        except Exception:                                       # noqa: BLE001
+            logger.debug("indice de nombres no disponible en la reparacion",
+                         exc_info=True)
+        pendientes = [d for d in desconocidos[:8] if d not in exactos]
+        modulos = (self.find_modules_for_identifiers(pendientes)
+                   if pendientes else {})
+        modulos.update(exactos)
         _ns = getattr(self, "_namespaces_detectados", {}) or {}
         for ident in desconocidos[:8]:
             if ident in _ns:
@@ -727,13 +800,17 @@ class LeanClient:
             # resuelve ESE y se importa SU modulo. Y si el codigo no nombra
             # ninguno, se cae a los modulos mas poblados del namespace, que es
             # mejor que nada pero se marca como lo que es: una conjetura.
+            #
+            # Un nombre que el indice ya resolvio tal cual es una declaracion,
+            # no un namespace: no pasa por aqui.
             try:
                 from nucleo.lean import nombres as _nom
                 usados = sorted({
                     m.group(0) for m in re.finditer(
                         re.escape(ident) + r"\.[A-Za-z_][\w.']*", code)})
-                mods_ns = [x for x in (_nom.modulo_de(u) for u in usados) if x]
-                if not mods_ns:
+                mods_ns = ([] if ident in exactos else
+                           [x for x in (_nom.modulo_de(u) for u in usados) if x])
+                if not mods_ns and ident not in exactos:
                     mods_ns = _nom.modulos_del_namespace(ident)
                     if mods_ns:
                         logger.info("Lean: '%s' es un namespace y el codigo no "
