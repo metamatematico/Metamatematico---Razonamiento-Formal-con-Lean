@@ -125,6 +125,31 @@ pre b{color:var(--tinta); font-weight:600}
 <div class="hoja">
 
 <h1>Diagnóstico del Metamatemático</h1>
+<div class="nota azul">
+<strong>Dónde estamos, 25-10-2026.</strong> Todo lo de octubre está en el commit
+<code>fa99273</code> de la rama <code>respaldo-02-10</code>: 1&nbsp;508 tests verdes,
+<code>lake build</code> con 16&nbsp;308 trabajos y el auditor de alineación sin
+hallazgos en sus 25 mediciones.
+<ul>
+<li><strong>Lo que está medido que ayuda.</strong> El aparato triplica al modelo
+solo: de 4 a 12 enunciados verificados de 20, p&nbsp;=&nbsp;0,008. Los nombres
+del grafo y de los mapas de Mathlib aciertan el 23,9&nbsp;% y el 28,9&nbsp;%,
+frente al 1,45&nbsp;% del nulo. La cabecera reparada hace elaborar 35 de las 66
+formalizaciones grabadas, frente a 32, y la notación de los complejos, 45 de 50
+pruebas, frente a ninguna. El rankeador acierta la táctica el 62&nbsp;%, frente
+al 32&nbsp;%.</li>
+<li><strong>Lo que no se ve.</strong> El grafo dentro del aparato (11 frente a 12,
+p&nbsp;=&nbsp;1), los mapas en lo que verifica Lean (31 frente a 29) y la
+emergencia (0 emergentes, 13 bloqueados).</li>
+<li><strong>La cifra que sostiene lo demás está vieja.</strong> El 4&nbsp;→&nbsp;12
+se midió el 10-09, antes de la cabecera, de la revisión con firmas, de los mapas
+y del enrutado por la forma. Se sabe que mejoraron piezas, no cuánto mejoró el
+conjunto: repetirla con el sistema de hoy es lo siguiente.</li>
+<li><strong>Lo que no deja rastro.</strong> La app no graba el código que escribe
+el modelo y el lanzador vacía su registro al arrancar: un fallo como el del
+teorema espectral hay que reconstruirlo.</li>
+</ul>
+</div>
 <div class="nota ambar">
 <strong>Revisado el 09-10-2026.</strong> Esta es la revisión del 18 al 21 de
 septiembre. Desde entonces, las diez capacidades que no batían a su nulo se
