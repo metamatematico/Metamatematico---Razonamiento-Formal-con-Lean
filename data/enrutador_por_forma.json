@@ -1,0 +1,61 @@
+{
+ "prosa_tomada_por_codigo": {
+  "proofnet_ingles": {
+   "n": 371,
+   "viejo": 12,
+   "nuevo": 0
+  },
+  "proofnet_espanol": {
+   "n": 100,
+   "viejo": 3,
+   "nuevo": 0
+  },
+  "consultas_en_espanol": {
+   "n": 12,
+   "viejo": 0,
+   "nuevo": 0
+  },
+  "palabras_trampa": {
+   "n": 9,
+   "viejo": 5,
+   "nuevo": 0
+  },
+  "banco_L0_muestra": {
+   "n": 2000,
+   "viejo": 38,
+   "nuevo": 0
+  },
+  "leanworkbook_lenguaje_natural": {
+   "n": 240,
+   "viejo": 8,
+   "nuevo": 0
+  }
+ },
+ "codigo_tomado_por_prosa": {
+  "proofnet_formal_lean3": {
+   "n": 371,
+   "viejo": 361,
+   "nuevo": 0
+  },
+  "leanworkbook_lean4": {
+   "n": 240,
+   "viejo": 0,
+   "nuevo": 0
+  },
+  "leanworkbook_con_bloque": {
+   "n": 240,
+   "viejo": 0,
+   "nuevo": 0
+  },
+  "leanworkbook_tras_prosa": {
+   "n": 240,
+   "viejo": 0,
+   "nuevo": 0
+  },
+  "pegado_a_mano": {
+   "n": 5,
+   "viejo": 3,
+   "nuevo": 0
+  }
+ }
+}

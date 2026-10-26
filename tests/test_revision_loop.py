@@ -133,6 +133,29 @@ class TestRevisarConLean:
 
         assert len(llm.prompts) <= 2
 
+    def test_la_revision_pasa_por_la_reparacion_de_imports(self):
+        """El codigo de la revision iba a Lean sin reparar: un nombre nuevo
+        cuyo modulo faltaba tumbaba una revision que con su import compilaba.
+        Ahora pasa por las mismas rondas que el primer intento."""
+        class _LeanQueRepara(_LeanFalso):
+            def repair_imports(self, code, errores):
+                if any("ContractingWith" in e for e in errores):
+                    return "import Mathlib.Topology.MetricSpace.Contracting\n" + code
+                return None
+
+        llm = _LLMFalso("theorem t : ... := hc.fixedPoint_unique hy")
+        lean = _LeanQueRepara(_res_error("Unknown identifier `ContractingWith`"),
+                              _res_ok())
+        n = _nucleo(llm, lean)
+
+        code, res, rondas = _correr(n._revisar_con_lean(
+            "original", _res_error("type mismatch"), "P", "S", {},
+        ))
+
+        assert res.status == LeanResultStatus.SUCCESS
+        assert rondas == 1
+        assert code.startswith("import Mathlib.Topology.MetricSpace.Contracting")
+
     def test_no_se_revisa_lo_que_no_es_error(self):
         """SUCCESS y SORRY no se tocan: SORRY lo cubre SolverCascade."""
         for estado in (LeanResultStatus.SUCCESS, LeanResultStatus.SORRY):

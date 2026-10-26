@@ -2,17 +2,21 @@
 Nucleo Logico Evolutivo - Core
 ==============================
 
-Orquestador principal del sistema Sigma_t = (L, CR_t, G_t, F)
+Orquestador principal del sistema Sigma_t = (L, G_t, F)
 
 Donde:
 - L: Modelo de Lenguaje (Claude)
-- CR_t: Red de Co-reguladores (Dinamica Global)
 - G_t: Grafo Categorico de Skills
 - F: Pilares Fundamentales
 
 Este modulo coordina la interaccion entre todos los componentes.
-La Dinamica Global reemplaza al agente RL monolitico con una
-red de 4 co-reguladores autonomos (Seccion 8, paper v7.0).
+
+LA RED DE CO-REGULADORES SE QUITO el 22-10-2026. Era una analogia en Python
+del formalismo de Ehresmann y, medido sobre 96 consultas, no cambiaba ninguna
+decision ni el grafo: la accion la decidia una lista de palabras clave, y lo
+demas proponia cosas que se tiraban. Que hacer con cada consulta lo decide
+ahora la forma del texto (`nucleo/lean/codigo.py`). La cifra queda en
+data/descartado.json.
 """
 
 from __future__ import annotations
@@ -43,7 +47,7 @@ from nucleo.lean.sorry_analyzer import find_sorries_in_text
 from nucleo.lean.parser import LeanParser, parse_error_structured
 from nucleo.mes.patterns import PatternManager, ColimitBuilder
 from nucleo.mes.memory import MESMemory
-from nucleo.mes.co_regulators import CoRegulatorNetwork, GlobalDecision
+from nucleo.lean.codigo import codigo_lean, trae_codigo_lean
 from nucleo.pillars.math_domains import load_math_domains
 from nucleo.eval.math_evaluator import MathEvaluator, EvaluationResult
 
@@ -214,6 +218,7 @@ _TODAS_LAS_GOBERNADAS = frozenset({
     "contexto_estructural_en_el_prompt",
     "modelo_de_orden_de_cascada",
     "cascada_por_estado",
+    "mapas_de_mathlib_en_el_prompt",
 })
 
 
@@ -498,7 +503,6 @@ class Nucleo:
         self._pattern_manager: Optional[PatternManager] = None
         self._colimit_builder: Optional[ColimitBuilder] = None
         self._memory: Optional[MESMemory] = None
-        self._cr_network: Optional[CoRegulatorNetwork] = None
 
         # lean4-skills integration (v7.0 Phase 6)
         self._solver_cascade: Optional[SolverCascade] = None
@@ -508,7 +512,8 @@ class Nucleo:
         self._state = NucleoState()
         self._mode = NucleoMode.INTERACTIVE
         self._initialized = False
-        self._last_decision: Optional[GlobalDecision] = None
+        # la accion de la ultima consulta: RESPONSE o ASSIST
+        self._ultima_accion: Optional[ActionType] = None
 
         # Banco de ejemplos few-shot Lean (cargado desde lean_examples.json)
         self._lean_examples: dict = {}
@@ -618,10 +623,10 @@ class Nucleo:
         # Cada posicion es una invocacion de Lean de 12 a 30 s.
         #
         # SOUNDNESS: `rank` devuelve una PERMUTACION de la lista que recibe.
-        # Es la hipotesis de `gnnRankTactics_perm` y del teorema
-        # `cascade_gnn_iff_exists` (CoRegulatorNetwork.lean): reordenar no
-        # puede hacer demostrable lo que no lo es, asi que el orden es libre
-        # para optimizar y esto no puede cambiar ningun veredicto.
+        # Es la hipotesis del teorema `cascade_perm_iff`
+        # (CascadaDeTacticas.lean, sin axiomas propios): reordenar no puede
+        # hacer demostrable lo que no lo es, asi que el orden es libre para
+        # optimizar y esto no puede cambiar ningun veredicto.
         #
         # Se construye aqui y se ENCIENDE POR CONSULTA en `_math_via_lean`,
         # segun lo que diga el decisor de `modelo_de_orden_de_cascada`. El
@@ -650,50 +655,21 @@ class Nucleo:
             consolidation_threshold=self.config.mes.consolidation_threshold,
             econcept_min_records=self.config.mes.econcept_min_records,
         )
-        # Se comparten el gestor de patrones y el constructor de colimites con
-        # los co-reguladores. Sin esto, el sistema evolutivo se creaba un
-        # registro vacio propio y las ligaduras propuestas por los CRs no se
-        # encontraban: la complejificacion se descartaba sin dejar rastro.
+        # El sistema evolutivo comparte el gestor de patrones y el constructor
+        # de colimites con la jerarquia: sin eso se crearia un registro vacio
+        # propio y no veria los colimites que la jerarquia descubre.
+        #
+        # L4 YA NO SE SIEMBRA AQUI. La coocurrencia verificada
+        # (data/l4_coocurrencia_verificada.json) alimentaba el paisaje del
+        # co-regulador organizativo, que proponia ligaduras; y una ligadura
+        # nunca fabrica un vertice —solo registra un colimite que ya existe—,
+        # asi que no podia cambiar el grafo. Medido: 10 propuestas en 96
+        # consultas, 0 cambios. Se quito con los co-reguladores el 22-10-2026.
         self._evolution = EvolutionarySystem(
             self._graph,
             pattern_manager=self._pattern_manager,
             colimit_builder=self._colimit_builder,
         )
-        self._cr_network = CoRegulatorNetwork(
-            memory=self._memory,
-            pattern_manager=self._pattern_manager,
-            colimit_builder=self._colimit_builder,
-            cr_org_frequency=self.config.mes.cr_org_frequency,
-            cr_str_frequency=self.config.mes.cr_str_frequency,
-            cr_int_frequency=self.config.mes.cr_int_period,
-        )
-
-        # L4 — LIGADURA. El paisaje de CR_org, sembrado con TEOREMAS QUE
-        # LEAN ACEPTO en vez de con lo que el emparejador lexico adivino.
-        #
-        # ESTE ERA EL PUNTO CIEGO. Los colimites se ligan sobre los patrones
-        # del paisaje, y el paisaje se alimentaba de las skills que el
-        # emparejador activaba en cada consulta — es decir, el grafo llevaba
-        # la cuenta de sus PROPIAS CONJETURAS y luego ligaba en colimites lo
-        # que el mismo habia supuesto. `cargar_coocurrencia_verificada`
-        # existia en la fachada y en CR_org, y no la llamaba nadie.
-        #
-        # Ahora dos conceptos coocurren si un teorema real habla de los dos:
-        # 40 025 teoremas de Mathlib, con el exceso corregido por frecuencia
-        # (data/l4_coocurrencia_verificada.json). La correccion es lo que lo
-        # hace fiable — en crudo el cuarto par mas frecuente es
-        # `cic + linear-algebra`, con exceso +0,11: azar puro, porque `cic`
-        # declara `Type` y eso sale en todos los enunciados.
-        #
-        # No bloquea el arranque: si el fichero no esta, se sigue sin sembrar.
-        try:
-            _sembrados = self._cr_network.cargar_coocurrencia_verificada()
-            if _sembrados:
-                logger.info(
-                    "L4: paisaje sembrado con %d pares de conceptos que "
-                    "coocurren en teoremas verificados por Lean", _sembrados)
-        except Exception as e:                                  # noqa: BLE001
-            logger.info("L4 sin sembrar (%s: %s)", type(e).__name__, e)
 
         # Cargar memoria persistente si existe
         memory_path = self.config.data_dir / "memory.json"
@@ -758,18 +734,9 @@ class Nucleo:
                 from nucleo.graph.no_delgado import Congruencia
                 self._congruencia = Congruencia()
 
-        # Los huecos son el material de trabajo de CR_org y CR_str: cada uno
-        # señala donde falta el concepto que unifica un patron.
-        #
-        # (ver `_complexificar_hasta_punto_fijo` para el paso que los cierra)
-        #
-        # Va en su propio try: cuando esto vivia dentro del bloque anterior,
-        # un AttributeError aqui reseteaba self._concept_gaps a [] y los 26
-        # huecos ya calculados desaparecian sin rastro visible.
-        try:
-            self._cr_network.set_concept_gaps(self._concept_gaps)
-        except Exception as e:
-            logger.warning(f"set_concept_gaps fallo: {e}", exc_info=True)
+        # Los huecos señalan donde falta el concepto que unifica un patron;
+        # `_intentar_llenar_hueco` los trabaja (ver tambien
+        # `_complexificar_hasta_punto_fijo`).
 
         # LA RED NEURONAL SE RETIRO. Ver `ARQUITECTURA.md`.
         #
@@ -1333,52 +1300,43 @@ class Nucleo:
             "timestamp": datetime.now().isoformat()
         })
 
-        # Dinamica Global: CRs deciden accion
-        decision = self._cr_network.decide(input_text, self._graph)
-        self._last_decision = decision
+        # QUE HACER CON LA CONSULTA. Si trae codigo Lean, Lean lo verifica tal
+        # cual (ASSIST); si no, se responde, y si es matematica pasa por Lean
+        # igual (RESPONSE -> _math_via_lean). Lo decide la FORMA del texto, no
+        # una lista de palabras: la red de co-reguladores mandaba «grupo
+        # simple» a ASSIST y codigo con `example` a RESPONSE. Medido sobre
+        # 2 732 textos de prosa y 1 096 de codigo: 66 y 364 errores, frente a
+        # 0 y 0 (data/enrutador_por_forma.json). Se mira lo que ESCRIBIO EL
+        # ALUMNO: el codigo pegado sin comillas pasa por el traductor, que
+        # deja `ℕ` en `N` y traduce los comentarios (22-10-2026).
+        accion = (ActionType.ASSIST if trae_codigo_lean(self._consulta_original)
+                  else ActionType.RESPONSE)
+        self._ultima_accion = accion
 
         if self._on_action:
-            self._on_action(decision)
+            self._on_action(accion)
 
-        # Ejecutar accion segun decision de los CRs
-        action = Action(action_type=decision.action_type)
-        response = await self._execute_action(action, input_text)
-        # Preservar confianza calculada por Lean; usar la de los CRs solo como fallback
-        if response.confidence == 0.0:
-            response.confidence = decision.confidence
-        response.metadata["source_cr"] = decision.source_cr.name
-        response.metadata["cr_proposals"] = decision.cr_proposals
+        response = await self._execute_action(Action(action_type=accion), input_text)
 
         # Actualizar historial
         self._state.history.append({
             "role": "assistant",
             "content": response.content,
-            "action": decision.action_type.name,
-            "source_cr": decision.source_cr.name,
+            "action": accion.name,
             "timestamp": datetime.now().isoformat()
         })
 
         # Evaluar resultado y registrar en memoria
-        success = self._evaluate_result(decision, response)
+        success = self._evaluate_result(accion, response)
 
         if self._on_reward:
             self._on_reward(success)
 
-        # CRs evaluan post-ejecucion
-        self._cr_network.record_result(decision, success, self._graph)
-
         # Registrar en memoria MES
-        self._record_experience(input_text, decision, success)
+        self._record_experience(input_text, accion, success)
 
-        # Complejificacion del grafo. Va DESPUES de producir la respuesta para
-        # que la consulta actual se resuelva sobre un grafo estable; los
-        # cambios benefician a las siguientes.
-        self._apply_structural_evolution()
-
-        # Llenado de un hueco conceptual por interaccion. Cierra el ciclo MES:
-        # CR_org/CR_str detectan donde falta el concepto que unifica un patron,
-        # y aqui se intenta conseguirlo (LLM propone, Lean verifica). Hasta
-        # ahora llenar_hueco_conceptual existia pero no lo llamaba nadie.
+        # Llenado de un hueco conceptual: donde a un patron le falta el
+        # concepto que lo unifica, el LLM lo propone y Lean lo verifica.
         await self._intentar_llenar_hueco()
 
         return response
@@ -1419,17 +1377,8 @@ class Nucleo:
             )
 
         elif action.action_type == ActionType.ASSIST:
-            # CR_tac decidio ASSIST (usuario adjunto codigo Lean)
+            # el usuario trae codigo Lean: se verifica tal cual
             return await self._assist_lean(input_text)
-
-        elif action.action_type == ActionType.REORGANIZE:
-            # Reorganizar grafo (accion interna)
-            self._reorganize_graph()
-            return NucleoResponse(
-                content="[Grafo reorganizado internamente]",
-                action_type=ActionType.REORGANIZE,
-                confidence=0.5
-            )
 
         # Default
         return NucleoResponse(
@@ -1459,11 +1408,18 @@ class Nucleo:
 
         # ── Caso A: usuario pide formalizacion sin adjuntar codigo ───────────
         # El pipeline Lean-primero aplica siempre: Lean verifica, LLM traduce.
-        # LA MISMA ETIQUETA QUE EN `_extract_lean_code`. Buscar la cadena
-        # «```lean» a pelo no reconoce «```lean4», que es como la escribe casi
-        # todo el mundo, asi que un usuario que adjuntaba codigo acababa en la
-        # rama de «no adjunto nada».
-        if not self._BLOQUE_LEAN.search(input_text or ""):
+        # EL CODIGO SE RECONOCE POR SU FORMA, con la misma funcion que enruta
+        # la consulta (`nucleo/lean/codigo.py`): un bloque ```lean, pero
+        # tambien una declaracion suelta —«Ayúdame con esta prueba: example
+        # (a b : ℕ) … := by ring»—. Antes solo contaba el bloque, y el codigo
+        # pegado sin comillas lo reescribia el modelo en vez de verificarlo.
+        # Y SE SACA DE LO QUE ESCRIBIO EL ALUMNO, no de la traduccion: el
+        # tokenizador del traductor normaliza `ℕ` a `N` y `ℝ` a `R`, y Lean
+        # recibia «example (a b : N) …», que no compila (22-10-2026). El
+        # bloque con comillas el traductor no lo toca; lo suelto, si.
+        original = getattr(self, "_consulta_original", None) or ""
+        codigo_del_usuario = codigo_lean(original) or codigo_lean(input_text)
+        if not codigo_del_usuario:
             # Defensa en profundidad: la rama RESPONSE filtra por
             # _is_mathematical, pero ASSIST no lo hacia. Si el clasificador se
             # equivoca (o la red devuelve ASSIST para todo), un saludo acababa
@@ -1481,7 +1437,8 @@ class Nucleo:
             return await self._math_via_lean(input_text)
 
         # ── Caso B: usuario envió código Lean → verificar, luego explicar ───
-        code = self._extract_lean_code(input_text)
+        # solo el codigo: la prosa de alrededor no va al verificador
+        code = codigo_del_usuario
 
         result = await self._lean.check_code(code)
 
@@ -2158,6 +2115,28 @@ class Nucleo:
         except Exception as e:                                  # noqa: BLE001
             logger.debug("no se pudo fijar el rankeador (%s)", type(e).__name__)
 
+        # LOS MAPAS DE MATHLIB, AL LADO DEL CARCAJ.
+        #
+        # Mathlib trae mapas curados tema -> declaracion (docs/*.yaml,
+        # `nucleo/lean/mapas.py`). Medido con la vara de L1
+        # (scripts/mapas_de_mathlib_contra_el_carcaj.py): a igual volumen
+        # nombran como el carcaj y aciertan en enunciados distintos —juntos, la
+        # cobertura sobre ProofNet pasa de 16,6 % a 21,2 %—. Y traen TEOREMAS,
+        # que el carcaj no ofrece: «teorema del punto fijo» ->
+        # `ContractingWith.exists_fixedPoint`, que el grafo no tenia
+        # (23-10-2026). Entran con la misma forma que los del carcaj
+        # —«Mathlib · <tema>» -> nombres— y `_modulos_de_los_nombres` trae su
+        # modulo igual.
+        if "mapas_de_mathlib_en_el_prompt" in _corre:
+            try:
+                from nucleo.lean import mapas as _mapas
+                for _titulo, _decls in _mapas.temas_para(input_text, PLAZAS_CON_NOMBRES):
+                    context.setdefault("mathlib_verificado", {})[
+                        "Mathlib · " + _titulo] = ", ".join(
+                            d["nombre"] for d in _decls[:3])
+            except Exception:                                   # noqa: BLE001
+                logger.debug("mapas de Mathlib no disponibles", exc_info=True)
+
         # `_domain_tactic` NO llega a la cascada —ahí va `_tactica_aprendida`,
         # ver la llamada a `_try_solve_sorries`—: es la etiqueta con que se
         # reporta el resultado a la memoria de aprendizaje.
@@ -2653,23 +2632,8 @@ class Nucleo:
         # que se intentaron se apuntan: si Lean sigue sin resolverlos, el error
         # deja de ser «mecanico» y va a revision (paso 2c).
         _nombres_intentados: set = set()
-        for _ronda_imports in range(3):
-            if result.status != LeanResultStatus.ERROR:
-                break
-            _nombres_intentados |= self._nombres_desconocidos(result)
-            _reparado = self._lean.repair_imports(
-                lean_code, result.error_messages
-            )
-            if not _reparado:
-                break
-            _r2 = await self._lean.check_code(_reparado)
-            _porque = self._mejora_de_la_reparacion(result, _r2)
-            if not _porque:
-                break
-            logger.info(f"Lean: reparacion de imports efectiva ({_porque})")
-            _reparacion_hecha = "; ".join(
-                x for x in (_reparacion_hecha, _porque) if x)
-            lean_code, result = _reparado, _r2
+        lean_code, result, _reparacion_hecha = await self._reparar_imports(
+            lean_code, result, _nombres_intentados)
 
         # ── Paso 2c: revision con el veredicto de Lean como realimentacion ──
         # Triaje por severidad. repair_imports solo arregla errores MECANICOS
@@ -3484,8 +3448,14 @@ class Nucleo:
     def _nombres_desconocidos(self, result) -> set:
         """Los nombres que Lean no pudo resolver en este resultado, leidos con
         los mismos patrones que `repair_imports`: «resuelto» tiene que
-        significar lo mismo a los dos lados."""
+        significar lo mismo a los dos lados.
+
+        Los campos de notacion de punto van con su punto delante,
+        `.IsHermitian`, para no confundirlos con un identificador: ver
+        `_CAMPOS_SON_NOMBRES`."""
         patrones = getattr(self._lean, "_RE_UNKNOWN", None) or []
+        campo = (getattr(self._lean, "_RE_CAMPO", None)
+                 if self._CAMPOS_SON_NOMBRES else None)
         nombres: set = set()
         for err in getattr(result, "error_messages", None) or []:
             for patron in patrones:
@@ -3493,7 +3463,24 @@ class Nucleo:
                     nombre = m.group(1).strip(" '\"`")
                     if nombre:
                         nombres.add(nombre)
+            # «invalid field notation, type is not of the form (C ...)» no
+            # nombra campo: la palabra que sigue es «notation»
+            mc = campo.search(err or "") if campo is not None else None
+            if mc and mc.group(1) != "notation":
+                nombres.add("." + mc.group(1))
         return nombres
+
+    #: UN CAMPO QUE LA REPARACION RESUELVE TAMBIEN ES UN NOMBRE RESUELTO.
+    #: `repair_imports` pone el modulo de un campo de notacion de punto desde
+    #: el 15-10 (`LeanClient._modulos_de_campos`), pero aqui solo se leian los
+    #: `_RE_UNKNOWN`: para un campo no habia «resuelto» posible, y la ronda que
+    #: lo arreglaba se tiraba en cuanto Lean, leyendo mas alla, encontraba
+    #: tantos errores como antes. Al alumno le llegaba «Invalid field
+    #: `IsHermitian`» con el diagnostico «lo que falta es `import
+    #: Mathlib.LinearAlgebra.Matrix.Hermitian`», el import que el sistema
+    #: acababa de poner (teorema espectral, 23-10-2026). Interruptor para
+    #: medirlo contra su ausencia (scripts/campos_en_la_reparacion.py).
+    _CAMPOS_SON_NOMBRES = True
 
     def _mejora_de_la_reparacion(self, antes, despues) -> str:
         """Por que el reintento con los imports reparados es mejor que el
@@ -3508,8 +3495,8 @@ class Nucleo:
         falta es ese import»... de un import que el sistema ya habia puesto
         (consulta de Lagrange, 18-10-2026).
 
-        Ahora tambien mejora si resuelve nombres sin dejar mas nombres
-        desconocidos de los que habia.
+        Ahora tambien mejora si resuelve nombres, aunque aparezcan otros: ver
+        `_NOMBRES_NUEVOS_SON_AVANCE`.
         """
         if despues.status in (LeanResultStatus.SUCCESS, LeanResultStatus.SORRY):
             return f"{antes.status.name} -> {despues.status.name}"
@@ -3522,11 +3509,52 @@ class Nucleo:
         d_antes = self._nombres_desconocidos(antes)
         d_despues = self._nombres_desconocidos(despues)
         resueltos = d_antes - d_despues
-        if resueltos and len(d_despues) <= len(d_antes):
+        if resueltos and (self._NOMBRES_NUEVOS_SON_AVANCE
+                          or len(d_despues) <= len(d_antes)):
             return (f"{antes.status.name}, pero resuelve "
                     f"{', '.join(sorted(resueltos))}; Lean sigue leyendo y da "
                     f"{n_despues} errores")
         return ""
+
+    #: RESOLVER UN NOMBRE ES AVANZAR AUNQUE APAREZCAN OTROS. Un import no crea
+    #: nombres desconocidos: deja a Lean leer lo que habia detras. Con
+    #: `relaxedAutoImplicit` apagado Lean se para en el primer nombre de la
+    #: firma, y al resolverlo encuentra los del cuerpo. Exigir que no quedaran
+    #: mas nombres desconocidos que antes tiraba la reparacion y devolvia al
+    #: alumno el primer error —«Unknown identifier `MetricSpace`»—, el unico
+    #: que el modelo no puede arreglar porque la cabecera la pone el sistema
+    #: (teorema del punto fijo, 22-10-2026, segunda corrida). Interruptor para
+    #: medirlo contra su ausencia (scripts/cabecera_de_los_nombres.py).
+    _NOMBRES_NUEVOS_SON_AVANCE = True
+
+    async def _reparar_imports(self, lean_code, result, intentados=None):
+        """Hasta tres rondas de `repair_imports`, cada una aceptada solo si
+        mejora. `(codigo, resultado, que_se_reparo)`.
+
+        LO MISMO PARA EL PRIMER INTENTO Y PARA CADA REVISION. Solo el primero
+        pasaba por aqui: el codigo que devolvia la revision iba a Lean sin
+        reparar, y un nombre nuevo cuyo modulo faltaba tumbaba una revision que
+        con su import compilaba (22-10-2026). `intentados` recoge los nombres
+        que se intentaron resolver, para el triaje del paso 2c.
+        """
+        reparar = getattr(self._lean, "repair_imports", None)
+        hecho = ""
+        for _ in range(3):
+            if result.status != LeanResultStatus.ERROR or reparar is None:
+                break
+            if intentados is not None:
+                intentados |= self._nombres_desconocidos(result)
+            reparado = reparar(lean_code, result.error_messages)
+            if not reparado:
+                break
+            r2 = await self._lean.check_code(reparado)
+            porque = self._mejora_de_la_reparacion(result, r2)
+            if not porque:
+                break
+            logger.info(f"Lean: reparacion de imports efectiva ({porque})")
+            hecho = "; ".join(x for x in (hecho, porque) if x)
+            lean_code, result = reparado, r2
+        return lean_code, result, hecho
 
     def _es_error_mecanico(self, result) -> bool:
         """¿El fallo es de MODULO y no de matematicas?
@@ -3860,7 +3888,7 @@ class Nucleo:
 
         if res.get("ok"):
             # El grafo cambio: el hueco dejo de serlo y puede haber colimites
-            # nuevos. Se recalcula el orden de complejidad y se reparte.
+            # nuevos. Se recalcula el orden de complejidad.
             self._concept_gaps = [
                 g for g in self._concept_gaps
                 if frozenset(g.component_ids) != frozenset(gap.component_ids)
@@ -3869,7 +3897,6 @@ class Nucleo:
                 from nucleo.graph.complexity import compute_complexity_order
                 cn = compute_complexity_order(self._graph, self._colimit_builder)
                 self._graph.apply_complexity_order(cn)
-                self._cr_network.set_concept_gaps(self._concept_gaps)
             except Exception as e:
                 logger.debug(f"recalculo de cn tras llenar hueco: {e}")
             logger.info(
@@ -4105,9 +4132,16 @@ class Nucleo:
                 break
 
             res_n = await self._lean.check_code(code_n)
+            code_n, res_n, _ = await self._reparar_imports(code_n, res_n)
             hechas = ronda
 
-            # Mismo criterio de mejora que repair_imports.
+            # NO es el criterio de `_mejora_de_la_reparacion`, aunque aqui
+            # decia que si. Alli el codigo es el mismo con mas imports, y un
+            # nombre que desaparece esta resuelto; aqui lo reescribio el modelo
+            # y puede haberlo borrado. Se acepta solo con MENOS errores o si
+            # compila. Que un empate deje correr la segunda ronda es una
+            # decision pendiente: medirlo cuesta API (teorema espectral,
+            # 23-10-2026: «7 -> 7 errores, descartada»).
             mejora = (
                 res_n.status in (LeanResultStatus.SUCCESS, LeanResultStatus.SORRY)
                 or len(res_n.error_messages) < len(mejor_res.error_messages)
@@ -4311,59 +4345,6 @@ class Nucleo:
         )
         return res
 
-    def _apply_structural_evolution(self) -> None:
-        """Aplicar al grafo las opciones de los co-reguladores estructurales.
-
-        Paper v7.0, Seccion 6.1: `Skill_{t+1} = Compl(Skill_t, Op_t)`.
-
-        CR_org, CR_str y CR_int tienen como efector el GRAFO, no la respuesta
-        (Def. 4.1: motor de reorganizacion, motor de complejificacion y sistema
-        de reparacion de fracturas). Corren a su propia escala temporal, que
-        `should_activate()` ya gobierna: CR_org cada k interacciones, CR_str
-        cada K sesiones.
-
-        Hasta ahora ejecutaban su ciclo en cada consulta y su Option se tiraba,
-        porque `decide()` solo conserva el tipo de accion del ganador y
-        `_reorganize_graph()` unicamente se invoca con la accion REORGANIZE,
-        que en la practica no se elige nunca. Resultado: el grafo era
-        `Skill_t -> Skill_t` y la complejificacion no ocurria jamas.
-
-        CR_tac se excluye a proposito: su efector es la interfaz LLM<->Lean.
-        """
-        if not (self._evolution and self._cr_network):
-            return
-        resultados = getattr(self._cr_network, "_last_cycle_results", None) or []
-        for cr_type, _accion, option in resultados:
-            if cr_type == CoRegulatorType.TACTICAL:
-                continue
-            if not (option.bindings or option.absorptions or option.eliminations):
-                continue
-            try:
-                antes = len(self._graph.skill_ids)
-                self._evolution.apply_option(option)
-                despues = len(self._graph.skill_ids)
-                logger.info(
-                    f"Complejificacion por {cr_type.name}: "
-                    f"{antes} -> {despues} skills "
-                    f"(ligaduras={len(option.bindings)}, "
-                    f"absorciones={len(option.absorptions)}, "
-                    f"eliminaciones={len(option.eliminations)})"
-                )
-            except Exception as exc:
-                logger.warning(
-                    f"Complejificacion de {cr_type.name} fallo: "
-                    f"{type(exc).__name__}: {exc}"
-                )
-
-    def _reorganize_graph(self) -> None:
-        """Reorganizar el grafo de skills via co-reguladores MES."""
-        if self._cr_network and self._graph:
-            cr_results = self._cr_network.step(self._graph)
-            for cr_type, action_type, option in cr_results:
-                if option.bindings or option.absorptions or option.eliminations:
-                    if self._evolution:
-                        self._evolution.apply_option(option)
-
     #: El bloque de código de la respuesta del modelo.
     #:
     #: LA ETIQUETA SE CONSUME ENTERA, hasta el salto de línea. La versión
@@ -4403,19 +4384,16 @@ class Nucleo:
 
     def _evaluate_result(
         self,
-        decision: GlobalDecision,
+        accion: ActionType,
         response: NucleoResponse
     ) -> float:
         """
-        Evaluar resultado de la accion (fase 4 del ciclo CR).
-
-        Returns:
-            Valor de exito en [-1, 1]
+        Valor de exito de la respuesta, en [-1, 1].
         """
-        if decision.action_type == ActionType.RESPONSE:
+        if accion == ActionType.RESPONSE:
             return 0.5 if len(response.content) > 50 else 0.1
 
-        elif decision.action_type == ActionType.ASSIST:
+        elif accion == ActionType.ASSIST:
             if response.lean_result and response.lean_result.is_success:
                 return 1.0
             elif response.lean_result:
@@ -4423,45 +4401,43 @@ class Nucleo:
             else:
                 return 0.5
 
-        elif decision.action_type == ActionType.REORGANIZE:
-            return 0.2
-
         return 0.0
 
     def _record_experience(
         self,
         input_text: str,
-        decision: GlobalDecision,
+        accion: ActionType,
         success: float,
     ) -> None:
         """
         Registrar experiencia en memoria MES (Teorema 9.9).
 
-        Enriquecimiento monotono: la memoria solo crece.
+        Enriquecimiento monotono: la memoria solo crece. El registro lleva la
+        ACCION; hasta el 22-10-2026 llevaba el co-regulador que la decidio, que
+        era siempre el tactico (`query-tactical`).
         """
         if not self._memory:
             return
 
         record = ExperienceRecord(
-            pattern_id=f"query-{decision.source_cr.name.lower()}",
+            pattern_id=f"query-{accion.name.lower()}",
             success_value=max(-1.0, min(1.0, success)),
         )
         self._memory.add_record(record)
 
         # Guardar ID del último registro para retroactive feedback
         self._last_experience_id = record.id
-        self._last_action_type   = decision.action_type
+        self._last_action_type   = accion
 
-        # Intentar formar E-concepto
-        self._memory.try_form_concept(
-            record.pattern_id, decision.source_cr
-        )
+        # Intentar formar E-concepto. La memoria sigue etiquetando sus
+        # E-conceptos por tipo de co-regulador; es otra pieza, sin tocar.
+        self._memory.try_form_concept(record.pattern_id, CoRegulatorType.TACTICAL)
 
         # Aprender procedimiento si fue exitoso
         if success > 0.3:
             self._memory.learn_procedure(
                 record.pattern_id,
-                [decision.action_type.name],
+                [accion.name],
                 success=(success > 0.5),
                 query_text=input_text,
             )
@@ -4739,13 +4715,6 @@ class Nucleo:
         return self._graph
 
     @property
-    def cr_network(self) -> CoRegulatorNetwork:
-        """Red de co-reguladores (Dinamica Global)."""
-        if not self._cr_network:
-            raise RuntimeError("Nucleo no inicializado")
-        return self._cr_network
-
-    @property
     def stats(self) -> dict[str, Any]:
         """Estadisticas del sistema."""
         result = {
@@ -4767,19 +4736,12 @@ class Nucleo:
                 "cn_distribution": self._graph.get_cn_distribution(),
                 "concept_gaps": len(self._concept_gaps),
             }
-        # Dinamica Global stats (v7.0)
-        if self._cr_network:
-            result["co_regulators"] = self._cr_network.stats
         if self._memory:
             result["memory"] = self._memory.stats
         if self._evolution:
             result["evolution"] = self._evolution.stats
-        if self._last_decision:
-            result["last_decision"] = {
-                "action": self._last_decision.action_type.name,
-                "source_cr": self._last_decision.source_cr.name,
-                "confidence": self._last_decision.confidence,
-            }
+        if self._ultima_accion:
+            result["ultima_accion"] = self._ultima_accion.name
         return result
 
     # =========================================================================
@@ -4872,19 +4834,6 @@ class Nucleo:
 
         pillar = self._dominant_pillar(matched, graph)
 
-        # Alimentar el paisaje de uso de CR_org: estos son los skills que han
-        # trabajado juntos en esta consulta. Cuando un grupo se repite, CR_org
-        # lo liga en un colimite (Def. 4.1 + Seccion 6.2).
-        # getattr: `_find_relevant_context` se invoca tambien sobre instancias
-        # construidas a medias (los tests de jerarquia lo hacen), donde el
-        # atributo aun no existe.
-        _red = getattr(self, "_cr_network", None)
-        if _red is not None and matched:
-            try:
-                _red.record_activation(matched[:6])
-            except Exception as exc:
-                logger.debug(f"record_activation fallo: {exc}")
-
         ctx = {
             "relevant_skills": matched[:5],
             "prerequisites": deps[:5],
@@ -4961,6 +4910,14 @@ class Nucleo:
             if not pieza:
                 continue
             c = clases.get(pieza)
+            if not c:
+                # los de los mapas de Mathlib traen su tipo: `theorem` le dice
+                # al modelo que es un hecho que se aplica, no un dato
+                try:
+                    from nucleo.lean import mapas as _mapas
+                    c = _mapas.tipo_de(pieza)
+                except Exception:                               # noqa: BLE001
+                    c = ""
             fuera.append("%s (%s)" % (pieza, c) if c else pieza)
         return ", ".join(fuera)
 
@@ -4986,8 +4943,14 @@ class Nucleo:
         self._modulos_mathlib(context)      # asegura el cache cargado
         fuera = []
         for sid in ofrecidos:
-            for m in (Nucleo._MODULOS_CACHE or {}).get(sid, []):
-                if m not in fuera:
+            mods = (Nucleo._MODULOS_CACHE or {}).get(sid, [])
+            if not mods and str(sid).startswith("Mathlib · "):
+                # los de los mapas de Mathlib traen su modulo nombre a nombre
+                from nucleo.lean import mapas as _mapas
+                mods = [_mapas.modulo_de(p.strip())
+                        for p in str(ofrecidos[sid]).split(",") if p.strip()]
+            for m in mods:
+                if m and m not in fuera:
                     fuera.append(m)
         return fuera
 
@@ -5638,14 +5601,8 @@ class Nucleo:
                 cats.append(c)
         dominant_cat = Counter(cats).most_common(1)[0][0] if cats else "foundations"
 
-        # 6. Last CR decision
-        cr_info: dict = {}
-        if self._last_decision:
-            cr_info = {
-                "source_cr":   self._last_decision.source_cr.name,
-                "action_type": self._last_decision.action_type.name,
-                "confidence":  self._last_decision.confidence,
-            }
+        # 6. Que se hizo con la ultima consulta: verificar codigo o responder
+        accion = getattr(self, "_ultima_accion", None)
 
         # LO QUE DE VERDAD LLEGO AL PROMPT, y por que nodo.
         #
@@ -5680,7 +5637,7 @@ class Nucleo:
                 "n_deps":            len(dep_skills),
                 "n_tactics":         len(tactic_skills),
             },
-            "cr_info": cr_info,
+            "accion": accion.name if accion else "",
         }
 
     def _save_memory(self) -> None:
@@ -5696,8 +5653,8 @@ class Nucleo:
     # CALLBACKS
     # =========================================================================
 
-    def on_action(self, callback: Callable[[GlobalDecision], None]) -> None:
-        """Registrar callback para decisiones de los CRs."""
+    def on_action(self, callback: Callable[[ActionType], None]) -> None:
+        """Registrar callback para la accion de cada consulta."""
         self._on_action = callback
 
     def on_reward(self, callback: Callable[[float], None]) -> None:

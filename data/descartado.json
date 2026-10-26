@@ -112,6 +112,28 @@
    "nulo": 1.0,
    "por_que_se_quito": "gratis y sin contraindicación",
    "codigo_en_el_commit": "e7edc19"
+  },
+  {
+   "nombre": "red_de_co_reguladores",
+   "que_hacia": "cuatro co-reguladores en la línea de Ehresmann —táctico, organizativo, estratégico y de integridad— que proponían en cada consulta, arbitraban por prioridad y reorganizaban el grafo",
+   "donde_estaba": "nucleo/mes/co_regulators.py y MetamathProver/CategoryFoundations/CoRegulatorNetwork.lean",
+   "metrica": "decisiones distintas de las del enrutador táctico solo, y cambios al grafo",
+   "contra": "el enrutador táctico solo, sin la red",
+   "real": 0.0,
+   "nulo": 0.0,
+   "por_que_se_quito": "medido el 22-10-2026 sobre 96 consultas reales: la red decidió en 0 casos algo distinto del enrutador solo, y de sus 109 propuestas 10 querían tocar el grafo —todas del organizativo— y aplicadas lo cambiaron 0 veces, porque una ligadura nunca fabrica un vértice. El estratégico no propuso nada aun con 4 huecos conocidos; el de integridad no podía detectar una fractura, porque comparaba el grafo consigo mismo en el mismo instante; y ningún `evaluate()` se llamaba: faltaba justo la evaluación que define a un co-regulador. Era una analogía en Python del formalismo, no su formalización. Con la red se fue la siembra de L4 en el runtime (la coocurrencia verificada sigue medida en data/l4_coocurrencia_verificada.json) y, en Lean, el orden de prioridades y el `axiom gnnRankTactics_perm`; lo cierto de aquel fichero —la cascada— quedó en CascadaDeTacticas.lean, sin axiomas propios",
+   "codigo_en_el_commit": "608905f"
+  },
+  {
+   "nombre": "enrutador_por_palabras_clave",
+   "que_hacia": "el co-regulador táctico: decidía si la consulta traía código Lean buscando palabras —lean, simp, sorry…— como subcadenas, con excepciones como «example»",
+   "donde_estaba": "nucleo/mes/co_regulators.py::TacticalCoRegulator.classify_query",
+   "metrica": "errores de enrutado sobre 2 732 textos de prosa y 1 096 de código",
+   "contra": "la forma del código (nucleo/lean/codigo.py), que lo sustituye",
+   "real": 430,
+   "nulo": 0,
+   "por_que_se_quito": "mandaba «grupo simple», «anillo booleano» o «simplex» a verificar código —66 de 2 732 textos de prosa, el 3 % de ProofNet— y el código escrito con `example` a responder —364 de 1 096, el 97 % de las formalizaciones de ProofNet—, con lo que el modelo reescribía el código del alumno en vez de que Lean lo verificara. La forma del código da 0 y 0 (data/enrutador_por_forma.json; la regla vieja está copiada en scripts/enrutador_por_forma.py para repetir la comparación)",
+   "codigo_en_el_commit": "608905f"
   }
  ]
 }

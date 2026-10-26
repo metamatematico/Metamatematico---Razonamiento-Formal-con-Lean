@@ -304,15 +304,8 @@ class BenchmarkEvaluator:
         )
         print(f"Nucleo listo  provider={self.provider}  model={self.model or 'default'}")
         stats = self._nucleo.stats
-        cr    = stats.get("co_regulators", {})
         mem   = stats.get("memory", {})
         print(f"  Skills en grafo:   {stats.get('num_skills', 0)}")
-        print(f"  Co-reguladores:    4 activos (TAC / ORG / STR / INT)")
-        print(f"    steps  TAC={cr.get('tactical_steps', 0)}  "
-              f"ORG={cr.get('organizational_steps', 0)}  "
-              f"STR={cr.get('strategic_steps', 0)}  "
-              f"INT={cr.get('integrity_steps', 0)}")
-        print(f"    fracturas detectadas: {cr.get('detected_fractures', 0)}")
         print(f"  MES records:       {mem.get('total_records', 0)}")
         print(f"  MES e-concepts:    {mem.get('e_concepts', 0)}")
 
@@ -340,11 +333,8 @@ class BenchmarkEvaluator:
             resp = self._nucleo.process_sync(prompt)
             content = resp.content
 
-            # --- Senales de la ultima decision ---
-            decision_meta = self._nucleo.stats.get("last_decision", {})
-            nle.cr_action     = decision_meta.get("action", "")
-            nle.cr_source     = decision_meta.get("source_cr", "")
-            nle.cr_confidence = decision_meta.get("confidence", 0.0)
+            # --- La accion de la consulta (RESPONSE o ASSIST) ---
+            nle.cr_action = self._nucleo.stats.get("ultima_accion", "")
 
             # Lean: si el NLE uso ASSIST y hay lean_result
             if resp.lean_result is not None:

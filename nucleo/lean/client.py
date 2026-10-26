@@ -227,6 +227,38 @@ class LeanClient:
         "import Mathlib.Data.Real.Basic\n"
     )
 
+    #: `set_option relaxedAutoImplicit false`: solo los nombres de UNA letra
+    #: (con cifras, subindices o primas: `α`, `x₁`, `n'`) se vuelven variables
+    #: implicitas. Un nombre largo que Lean no conoce es un nombre que falta,
+    #: no una variable.
+    #:
+    #: CON AUTOIMPLICIT RELAJADO, UN IMPORT QUE FALTA NO SE NOMBRA. Ante
+    #: `[MetricSpace X]` sin su modulo, Lean hace de `MetricSpace` una variable
+    #: y contesta «invalid binder annotation, type is not a class instance
+    #: ?m.2», sin nombre que buscar: la reparacion de imports no puede actuar,
+    #: y la revision tampoco, porque el sistema le vuelve a quitar al modelo el
+    #: `import Mathlib`. Paso con `Module.Basis` y otra vez con el teorema del
+    #: punto fijo (22-10-2026). Sin relajar, Lean dice «Unknown identifier
+    #: `MetricSpace`», que la reparacion si sabe tratar.
+    #:
+    #: Y ES ADEMAS LO QUE SE VERIFICA. Un concepto que falta convertido en
+    #: variable cambia el enunciado: ya no habla de espacios metricos sino de
+    #: cualquier cosa que se llame asi. Mathlib compila con autoImplicit
+    #: apagado por esa razon.
+    #:
+    #: Medido (scripts/cabecera_de_los_nombres.py): sobre las 66
+    #: formalizaciones grabadas, 34 elaboran frente a 32, con 0 perdidas. Y
+    #: de 1 140 enunciados reales con Mathlib entera dejan de compilar 3
+    #: (scripts/autoimplicit_relajado.py): dos estaban mal formalizados y solo
+    #: compilaban porque un producto se volvia variable —`(abc)^(1/3)` por
+    #: `a*b*c`, `ax^3` por `a*x^3`— y uno nombra un universo de dos letras.
+    #: Interruptor para poder medirlo contra su ausencia.
+    _AUTOIMPLICIT_SOLO_CORTOS = True
+
+    #: Los `import` del modelo suben al principio (ver `_normalize_code`).
+    #: Interruptor para poder medirlo contra su ausencia.
+    _SUBIR_LOS_IMPORT = True
+
     # Imports adicionales disparados por palabras clave en el código
     _TOPIC_IMPORTS: list[tuple[list[str], str]] = [
         # Producto interno / normas
@@ -297,8 +329,21 @@ class LeanClient:
         # Factorizacion en primos: aqui viven primeFactorsList y sus lemas
         (["primeFactorsList", "factors", "factorization"],
          "import Mathlib.Data.Nat.Factors"),
-        (["Complex", "re ", "im ", "Complex.abs"],
+        # `ℂ` SOLO TAMBIEN. La notacion vive en `Mathlib.Data.Complex.Basic`
+        # junto con sus instancias, y sin ella `ℂ` es un nombre de UNA letra:
+        # `relaxedAutoImplicit false` lo sigue dejando volverse variable, y
+        # `(A : Matrix (Fin n) (Fin n) ℂ)` acaba en «failed to synthesize
+        # Star ℂ», que no nombra nada que reparar (teorema espectral,
+        # 23-10-2026). Con «Complex» como unica clave, 137 de las 328 pruebas
+        # de LeanWorkbookProofs que usan `ℂ` se quedaban sin su modulo.
+        (["Complex", "ℂ", "re ", "im ", "Complex.abs"],
          "import Mathlib.Analysis.SpecialFunctions.Complex.Circle"),
+        # La NORMA, por lo mismo: `‖x‖` es notacion, y sin su modulo Lean no
+        # parsea el enunciado —«expected token», que no nombra nada—. La
+        # notacion esta en `Normed.Group.Defs`, pero `Norm ℝ` no: con
+        # `Normed.Field.Basic` compila `‖x‖ = |x|` (12,0 s frente a 11,0,
+        # 23-10-2026).
+        (["‖"], "import Mathlib.Analysis.Normed.Field.Basic"),
         # Teorema fundamental del algebra: aqui vive Complex.exists_root, y
         # tambien la instancia IsAlgClosed de C. Sin este import, al sustituir
         # `import Mathlib` por el header estrecho el lema quedaba inaccesible.
@@ -309,6 +354,12 @@ class LeanClient:
          "import Mathlib.GroupTheory.QuotientGroup.Basic"),
         (["Polynomial", "polynomial"],
          "import Mathlib.RingTheory.Polynomial.Basic"),
+        # `ℝ≥0` y `ℝ≥0∞` son NOTACION CON AMBITO: sin su modulo y su `open
+        # scoped` Lean lee `(K : ℝ≥0)` como `K : ℝ ≥ 0` y contesta «failed to
+        # synthesize LE Type», que no nombra nada que reparar (teorema del
+        # punto fijo, 22-10-2026). Los `open` van en `_normalize_code`.
+        (["ℝ≥0", "NNReal"], "import Mathlib.Data.NNReal.Defs"),
+        (["ℝ≥0∞", "ENNReal"], "import Mathlib.Data.ENNReal.Basic"),
     ]
 
     # Nombres de lemas obsoletos → reemplazo actual en Mathlib 4
@@ -936,6 +987,26 @@ class LeanClient:
             lines = [l for l in lines if l.strip() != "import Mathlib"]
             code = "\n".join(lines)
 
+        # LOS `import` VAN ANTES QUE NADA. El prompt pide que `-- READING:` sea
+        # la primera linea del bloque, y el modelo pone a veces sus imports
+        # detras. La cabecera se inserta delante del primer renglon que no es
+        # un import, asi que sus `open` caian por encima de esos imports y Lean
+        # rechazaba el fichero entero: «invalid 'import' command, it must be
+        # used in the beginning of the file». 4 de las 66 formalizaciones
+        # grabadas morian de esto (22-10-2026). Se suben sin tocar los que
+        # esten dentro de un comentario de bloque.
+        bloques = [(m.start(), m.end())
+                   for m in re.finditer(r"/-[\s\S]*?-/", "\n".join(lines))]
+        imports, resto, pos = [], [], 0
+        for l in lines:
+            en_bloque = any(a <= pos < b for a, b in bloques)
+            (imports if l.strip().startswith("import ") and not en_bloque
+             else resto).append(l)
+            pos += len(l) + 1
+        if self._SUBIR_LOS_IMPORT and imports and lines[:len(imports)] != imports:
+            lines = imports + resto
+            code = "\n".join(lines)
+
         # LOS MODULOS QUE PROPONE EL GRAFO, delante de todo.
         #
         # Van primero porque son los especificos de la consulta; la cabecera
@@ -1006,6 +1077,11 @@ class LeanClient:
         extra_opens = ["open Real"]
         if " ~ " in code or "Perm" in code:
             extra_opens.append("open List")
+        # la notacion con ambito de los reales no negativos (ver _TOPIC_IMPORTS)
+        if "ℝ≥0∞" in code:
+            extra_opens.append("open scoped ENNReal")
+        if "ℝ≥0" in code.replace("ℝ≥0∞", ""):
+            extra_opens.append("open scoped NNReal")
 
         # Los imports que inyecta el propio sistema pasan por el mismo filtro
         # que los del LLM. Sin esto, un modulo renombrado en _TOPIC_IMPORTS
@@ -1016,8 +1092,11 @@ class LeanClient:
             ln for ln in (base_imports + topic_imports)
             if not self._is_unknown_mathlib_import(ln)
         ]
-        if all_new:
-            header = "\n".join(all_new) + "\n" + "\n".join(extra_opens) + "\n"
+
+        ajustes = (["set_option relaxedAutoImplicit false"]
+                   if self._AUTOIMPLICIT_SOLO_CORTOS else [])
+        if all_new or ajustes:
+            header = ("\n".join(all_new + extra_opens + ajustes) + "\n")
             # Los `import` solo son validos al principio del fichero: hay que
             # detenerse en la primera linea que NO sea vacia ni un import. Si
             # se avanzara tambien sobre los `open`, el header caeria detras de

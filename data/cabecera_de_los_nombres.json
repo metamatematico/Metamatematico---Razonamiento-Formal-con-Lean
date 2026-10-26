@@ -1,0 +1,1478 @@
+{
+ "que_mide": "cuantas formalizaciones grabadas ELABORAN (SUCCESS o SORRY) tras los pasos 2a-2b de produccion, con relaxedAutoImplicit apagado y los import del modelo subidos al principio",
+ "nulo": "el mismo sistema sin los interruptores (control)",
+ "brazos": {
+  "control": {
+   "autoimplicit_solo_cortos": false,
+   "subir_los_import": false,
+   "nombres_nuevos_son_avance": false
+  },
+  "tratamiento": {
+   "autoimplicit_solo_cortos": true,
+   "subir_los_import": true,
+   "nombres_nuevos_son_avance": true
+  }
+ },
+ "medido_y_quitado": {
+  "completar_la_cabecera_y_autoimplicit": {
+   "elaboran": 28,
+   "de": 66,
+   "gana": 2,
+   "pierde": 6,
+   "p_signos": 0.2891,
+   "por_que": "el modulo donde se declara un nombre no trae sus instancias (Countable ℚ, UniformSpace ℝ): el error pasa a «failed to synthesize» y la reparacion ya no actua"
+  },
+  "solo_autoimplicit": {
+   "elaboran": 34,
+   "de": 66,
+   "gana": 2,
+   "pierde": 0,
+   "p_signos": 0.5
+  }
+ },
+ "fecha": "2026-10-22",
+ "n": 66,
+ "resumen": {
+  "control": {
+   "n": 66,
+   "estados": {
+    "SUCCESS": 32,
+    "ERROR": 34
+   },
+   "elaboran": 32,
+   "clases_de_error": {
+    "nombre desconocido": 9,
+    "instancia que falta": 8,
+    "tipos que no casan": 5,
+    "otro": 5,
+    "aglutinador sin clase (nombre convertido en variable)": 3,
+    "sintaxis": 2,
+    "tactica que falla": 2
+   },
+   "segundos_medios": 15.1,
+   "compilados_medios": 1.35
+  },
+  "tratamiento": {
+   "n": 66,
+   "estados": {
+    "SUCCESS": 35,
+    "ERROR": 31
+   },
+   "elaboran": 35,
+   "clases_de_error": {
+    "instancia que falta": 10,
+    "nombre desconocido": 10,
+    "tipos que no casan": 5,
+    "sintaxis": 2,
+    "otro": 2,
+    "tactica que falla": 2
+   },
+   "segundos_medios": 15.7,
+   "compilados_medios": 1.39
+  }
+ },
+ "contra_el_control": {
+  "tratamiento": {
+   "gana": [
+    "Demuestra que un espacio métrico compacto es completo",
+    "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+    "Demuestra que un espacio métrico compacto es completo"
+   ],
+   "pierde": [],
+   "p_signos": 0.25
+  }
+ },
+ "detalle": [
+  {
+   "consulta": "¿Cuánto es 127 + 458?",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.5
+   }
+  },
+  {
+   "consulta": "Demuestra que (a+b)^2 = a^2 + 2ab + b^2",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.0
+   }
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 13.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.2
+   }
+  },
+  {
+   "consulta": "Demuestra que n^2 es par si y solo si n es par",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.7
+   }
+  },
+  {
+   "consulta": "Demuestra que en un grupo el elemento neutro es único",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unexpected end of input; expected ':=' or '|'",
+    "clase": "sintaxis",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unexpected end of input; expected ':=' or '|'",
+    "clase": "sintaxis",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.9
+   }
+  },
+  {
+   "consulta": "Demuestra que P implica (Q implica P)",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.0
+   }
+  },
+  {
+   "consulta": "Demuestra que la raíz de 4 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.7
+   }
+  },
+  {
+   "consulta": "It shows that every vector space has a base.",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument s has type Set V of sort `Type u_2` but is expected to have type Type u_3 of sort `Type (u_3 + 1)` in the application Exists.intro s",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument s has type Set V of sort `Type u_2` but is expected to have type Type u_3 of sort `Type (u_3 + 1)` in the application Exists.intro s",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.7
+   }
+  },
+  {
+   "consulta": "It shows that every vector space has a base.",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Application type mismatch: The argument b has type Nonempty (Basis (↑s) K V) of sort `Prop` but is expected to have type Basis (↑s) K V of sort `Type (max u v)` in the application Exists.intro b",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Application type mismatch: The argument b has type Nonempty (Basis (↑s) K V) of sort `Prop` but is expected to have type Basis (↑s) K V of sort `Type (max u v)` in the application Exists.intro b",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.2
+   }
+  },
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsCyclic ↥H Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsCyclic ↥H Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.0
+   }
+  },
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup_isCyclic`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup_isCyclic`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.6
+   }
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.3
+   }
+  },
+  {
+   "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.0
+   }
+  },
+  {
+   "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.2
+   }
+  },
+  {
+   "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid 'import' command, it must be used in the beginning of the file",
+    "clase": "otro",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.343) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 13.4
+   }
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 25.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 25.3
+   }
+  },
+  {
+   "consulta": "Demuestra que los números racionales son numerables",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.6
+   }
+  },
+  {
+   "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.6
+   }
+  },
+  {
+   "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `not_le`: The environment does not contain `And.not_le`, so it is not possible to project the field `not_le` from an expression Cardinal.cantor (Cardinal.mk ℕ) of type Cardinal.mk ℕ ≤ 2 ^ Cardinal.mk ℕ ∧ ¬2 ^ Cardinal.mk ℕ ≤ C",
+    "clase": "otro",
+    "rondas_de_imports": 2,
+    "compilados": 3,
+    "segundos": 29.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `not_le`: The environment does not contain `And.not_le`, so it is not possible to project the field `not_le` from an expression Cardinal.cantor (Cardinal.mk ℕ) of type Cardinal.mk ℕ ≤ 2 ^ Cardinal.mk ℕ ∧ ¬2 ^ Cardinal.mk ℕ ≤ C",
+    "clase": "otro",
+    "rondas_de_imports": 2,
+    "compilados": 3,
+    "segundos": 29.4
+   }
+  },
+  {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.3
+   }
+  },
+  {
+   "consulta": "Demuestra que la serie armónica diverge",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Real.not_summable_iff_tendsto_nat_atTop_of_nonneg`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 23.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Real.not_summable_iff_tendsto_nat_atTop_of_nonneg`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 23.5
+   }
+  },
+  {
+   "consulta": "Demuestra que la derivada de una constante es cero",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.8
+   }
+  },
+  {
+   "consulta": "Demuestra que toda función derivable es continua",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.7
+   }
+  },
+  {
+   "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.7
+   }
+  },
+  {
+   "consulta": "Demuestra que un espacio métrico compacto es completo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid binder annotation, type is not a class instance ?m.2 Note: Use the command `set_option checkBinderAnnotations false` to disable the check",
+    "clase": "aglutinador sin clase (nombre convertido en variable)",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.4
+   }
+  },
+  {
+   "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.9
+   }
+  },
+  {
+   "consulta": "Demuestra que todo espacio vectorial tiene una base",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid binder annotation, type is not a class instance ?m.2 Note: Use the command `set_option checkBinderAnnotations false` to disable the check",
+    "clase": "aglutinador sin clase (nombre convertido en variable)",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid argument name `R` for function `Module.Basis.exists_basis` Hint: Perhaps you meant one of the following parameter names: • `K`: R̵K̲ • `V`: R̵V̲",
+    "clase": "otro",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.8
+   }
+  },
+  {
+   "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ↑hP.unit in the target expression Ring.inverse P.det * A.det * P.det = A.det n : Type u_1 inst✝² : Fintype n inst✝¹ : DecidableEq n R : Type u_2 inst✝ : CommRing R A P : Mat",
+    "clase": "tactica que falla",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 24.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ↑hP.unit in the target expression Ring.inverse P.det * A.det * P.det = A.det n : Type u_1 inst✝² : Fintype n inst✝¹ : DecidableEq n R : Type u_2 inst✝ : CommRing R A P : Mat",
+    "clase": "tactica que falla",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 23.9
+   }
+  },
+  {
+   "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsPrincipalIdealRing K[X] Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 21.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsPrincipalIdealRing K[X] Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 21.6
+   }
+  },
+  {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class CommRing R Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class CommRing R Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.5
+   }
+  },
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.6
+   }
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.4
+   }
+  },
+  {
+   "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.8
+   }
+  },
+  {
+   "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.2
+   }
+  },
+  {
+   "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid 'import' command, it must be used in the beginning of the file",
+    "clase": "otro",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `AddCommGroup.equiv_directSum_zmod_of_fintype`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 14.1
+   }
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 25.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 25.5
+   }
+  },
+  {
+   "consulta": "Demuestra que los números racionales son numerables",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 23.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.7
+   }
+  },
+  {
+   "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.6
+   }
+  },
+  {
+   "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Cardinal.not_countable_of_lt_cardinal_mk`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 24.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Cardinal.not_countable_of_lt_cardinal_mk`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 26.4
+   }
+  },
+  {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 23.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.7
+   }
+  },
+  {
+   "consulta": "Demuestra que la serie armónica diverge",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 26.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 26.3
+   }
+  },
+  {
+   "consulta": "Demuestra que la derivada de una constante es cero",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.7
+   }
+  },
+  {
+   "consulta": "Demuestra que toda función derivable es continua",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.8
+   }
+  },
+  {
+   "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.9
+   }
+  },
+  {
+   "consulta": "Demuestra que un espacio métrico compacto es completo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `CompactSpace.complete_of_metricSpace`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 13.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `CompactSpace.complete_of_metricSpace`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 13.0
+   }
+  },
+  {
+   "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.9
+   }
+  },
+  {
+   "consulta": "Demuestra que todo espacio vectorial tiene una base",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument b has type Nonempty (Module.Basis (↑s) K V) of sort `Prop` but is expected to have type Module.Basis (↑s) K V of sort `Type` in the application Nonempty.intro b",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument b has type Nonempty (Module.Basis (↑s) K V) of sort `Prop` but is expected to have type Module.Basis (↑s) K V of sort `Type` in the application Nonempty.intro b",
+    "clase": "tipos que no casan",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.4
+   }
+  },
+  {
+   "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Function expected at Ring.inverse_eq_inv' but this term has type Ring.inverse = Inv.inv Note: Expected a function because this term is being applied to the argument hP",
+    "clase": "sintaxis",
+    "rondas_de_imports": 1,
+    "compilados": 3,
+    "segundos": 33.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Function expected at Ring.inverse_eq_inv' but this term has type Ring.inverse = Inv.inv Note: Expected a function because this term is being applied to the argument hP",
+    "clase": "sintaxis",
+    "rondas_de_imports": 1,
+    "compilados": 3,
+    "segundos": 33.0
+   }
+  },
+  {
+   "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsPrincipalIdealRing (Polynomial K) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 21.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsPrincipalIdealRing (Polynomial K) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 21.6
+   }
+  },
+  {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid 'import' command, it must be used in the beginning of the file",
+    "clase": "otro",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.3
+   }
+  },
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.2
+   }
+  },
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `IsCyclic.exists_generator`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 2,
+    "segundos": 20.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `IsCyclic.exists_generator`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 0,
+    "compilados": 2,
+    "segundos": 20.2
+   }
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class Fact (Nat.Prime p) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 21.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class Fact (Nat.Prime p) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 21.5
+   }
+  },
+  {
+   "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.0
+   }
+  },
+  {
+   "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 10.2
+   }
+  },
+  {
+   "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid 'import' command, it must be used in the beginning of the file",
+    "clase": "otro",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.343) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 12.8
+   }
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 25.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 25.6
+   }
+  },
+  {
+   "consulta": "Demuestra que los números racionales son numerables",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.7
+   }
+  },
+  {
+   "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.6
+   }
+  },
+  {
+   "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal ⊢ ¬Set.univ.Countable",
+    "clase": "tactica que falla",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 19.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal ⊢ ¬Set.univ.Countable",
+    "clase": "tactica que falla",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 19.3
+   }
+  },
+  {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 22.3
+   }
+  },
+  {
+   "consulta": "Demuestra que la serie armónica diverge",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 26.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
+    "clase": "nombre desconocido",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 26.0
+   }
+  },
+  {
+   "consulta": "Demuestra que la derivada de una constante es cero",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.6
+   }
+  },
+  {
+   "consulta": "Demuestra que toda función derivable es continua",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.6
+   }
+  },
+  {
+   "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "clase": "instancia que falta",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 11.2
+   }
+  },
+  {
+   "consulta": "Demuestra que un espacio métrico compacto es completo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid binder annotation, type is not a class instance ?m.2 Note: Use the command `set_option checkBinderAnnotations false` to disable the check",
+    "clase": "aglutinador sin clase (nombre convertido en variable)",
+    "rondas_de_imports": 0,
+    "compilados": 1,
+    "segundos": 9.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "clase": "",
+    "rondas_de_imports": 1,
+    "compilados": 2,
+    "segundos": 21.9
+   }
+  }
+ ],
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ }
+}

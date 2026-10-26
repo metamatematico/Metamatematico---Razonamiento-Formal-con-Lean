@@ -192,11 +192,8 @@ async def _chat_loop(args: argparse.Namespace) -> int:
     nucleo = Nucleo(config=config)
 
     if verbose:
-        def on_action(decision):
-            console.print(
-                f"  [dim][CR: {decision.source_cr.name} -> "
-                f"{decision.action_type.name}][/]"
-            )
+        def on_action(accion):
+            console.print(f"  [dim][accion: {accion.name}][/]")
         nucleo.on_action(on_action)
 
     await nucleo.initialize()

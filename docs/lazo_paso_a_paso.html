@@ -175,7 +175,7 @@ svg .punta{fill:var(--text-dim)}
     <span><i style="background:var(--llm)"></i>el modelo de lenguaje</span>
     <span><i style="background:var(--lean)"></i>Lean y Mathlib</span>
     <span><i style="background:var(--med)"></i>el lazo (mediador)</span>
-    <span><i style="background:var(--nulo)"></i>el decisor y los co-reguladores</span>
+    <span><i style="background:var(--nulo)"></i>el decisor y el enrutador</span>
   </div>
 </nav>
 
@@ -210,8 +210,8 @@ svg .punta{fill:var(--text-dim)}
     <p class="donde">nucleo/graph/traductor.py · al_ingles</p></div></li>
   <li class="d"><span class="num">2</span><div class="caja">
     <h3>Qué clase de pregunta es</h3>
-    <p>El co-regulador táctico decide la acción. Si la pregunta trae código Lean, se asiste sobre ese código. Si es matemática, va a Lean. Si es conversación, contesta el modelo. Dentro de lo matemático, la revisión de un documento y la demostración «visual» tienen su propio camino; todo lo demás se formaliza.</p>
-    <p class="donde">nucleo/mes/co_regulators.py · nucleo/core.py · _execute_action</p></div></li>
+    <p>La forma del texto decide la acción. Si la pregunta trae código Lean —un bloque, o una declaración con su <code>:=</code>—, Lean lo verifica tal cual. Si es matemática, va a Lean. Si es conversación, contesta el modelo. Dentro de lo matemático, la revisión de un documento y la demostración «visual» tienen su propio camino; todo lo demás se formaliza.</p>
+    <p class="donde">nucleo/lean/codigo.py · nucleo/core.py · _execute_action</p></div></li>
   <li class="d"><span class="num">3</span><div class="caja">
     <h3>El decisor elige qué capacidades corren</h3>
     <p>Antes de gastar nada, el decisor decide qué se ejecuta para esta consulta. La regla es una: una capacidad corre si su guarda dice que aplica a la consulta y su evidencia gana a su modelo nulo; sin evidencia, solo si es gratis. Lee los veredictos de los ficheros de medición, así que no puede encender algo que se midió peor que no hacerlo (§5).</p>
@@ -242,8 +242,8 @@ svg .punta{fill:var(--text-dim)}
     <p class="donde">nucleo/core.py · nucleo/explicabilidad.py · app.py</p></div></li>
   <li class="d"><span class="num">9</span><div class="caja">
     <h3>Después de responder</h3>
-    <p>Se registra la experiencia en la memoria del sistema. Los co-reguladores de organización y de estrategia pueden reorganizar el grafo en memoria: ligar, absorber o eliminar objetos. Cada cinco consultas se intenta llenar un hueco conceptual: el modelo propone el concepto que falta y Lean lo verifica. Estos cambios viven en la sesión; cada vez que el sistema arranca, el grafo se reconstruye desde el código.</p>
-    <p class="donde">nucleo/core.py · _apply_structural_evolution · _intentar_llenar_hueco · nucleo/mes/</p></div></li>
+    <p>Se registra la experiencia en la memoria del sistema. Cada cinco consultas se intenta llenar un hueco conceptual: el modelo propone el concepto que falta y Lean lo verifica. Estos cambios viven en la sesión; cada vez que el sistema arranca, el grafo se reconstruye desde el código.</p>
+    <p class="donde">nucleo/core.py · _record_experience · _intentar_llenar_hueco · nucleo/mes/</p></div></li>
 </ol>
 </section>
 
@@ -288,12 +288,12 @@ svg .punta{fill:var(--text-dim)}
   </div>
   <div class="pieza d">
     <h3>El decisor</h3>
-    <p>Un catálogo de trece capacidades. Cada una tiene su coste, la guarda que dice cuándo aplica y el fichero donde está su medición contra un modelo nulo. Decide por consulta qué corre, y deja escrito por qué no corre lo que no corre.</p>
+    <p>Un catálogo de catorce capacidades. Cada una tiene su coste, la guarda que dice cuándo aplica y el fichero donde está su medición contra un modelo nulo. Decide por consulta qué corre, y deja escrito por qué no corre lo que no corre.</p>
     <p class="donde">nucleo/decisor.py</p>
   </div>
   <div class="pieza d">
-    <h3>Los co-reguladores y la memoria</h3>
-    <p>Cuatro co-reguladores, en la línea de los sistemas evolutivos de memoria de Ehresmann y Vanbremeersch: el táctico, en cada consulta; el de organización, cada cierto número de consultas; el estratégico, entre sesiones; y el de integridad. Con la memoria, registran lo que pasó y reorganizan el grafo en memoria.</p>
+    <h3>La memoria</h3>
+    <p>Registra lo que pasó en cada consulta, en la línea de los sistemas evolutivos de memoria de Ehresmann y Vanbremeersch. Hasta el 22-10-2026 había además cuatro co-reguladores; se quitaron porque, medidos, no cambiaban ninguna decisión ni el grafo (<code>data/descartado.json</code>).</p>
     <p class="donde">nucleo/mes/ · nucleo/rl/</p>
   </div>
   <div class="pieza z">
@@ -491,7 +491,7 @@ python -m scripts.lazo_por_pasos --con-api --ejecutar --tope 5</pre>
   <li><b>Lean es el único juez.</b> El sello de verificado sale del kernel. Las flechas del grafo que Lean da por verdaderas están escritas en Lean y entran en la compilación por defecto: si Mathlib cambia y una deja de ser verdad, la compilación falla con su nombre.</li>
   <li><b>El decisor lee la evidencia; no la lleva escrita a mano.</b> Cada capacidad apunta al fichero de su medición, y el veredicto se recalcula al volver a medir.</li>
   <li><b>Cada medición lleva la huella del grafo</b> que midió: número de nodos, número de morfismos y un resumen de sus identificadores y nombres. Un auditor de alineación avisa si alguna describe un grafo que ya no es el de hoy.</li>
-  <li><b>1&nbsp;469 tests en 78 suites</b> vigilan que el sistema no pueda afirmar más de lo que sabe.</li>
+  <li><b>1&nbsp;508 tests en 81 suites</b> vigilan que el sistema no pueda afirmar más de lo que sabe.</li>
 </ul>
 <p class="pie">Metamatemático · Núcleo Lógico Evolutivo v7.0 · Leonardo Jiménez Martínez · BIOMAT, Centro de Biomatemáticas. Lean <code>v4.29.0-rc4</code> · Mathlib <code>401ee04</code> · grafo de huella <code>fb89bc8faaf214f9</code> (367 nodos, 1&nbsp;687 morfismos).</p>
 </section>

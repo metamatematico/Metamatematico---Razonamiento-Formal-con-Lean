@@ -1437,7 +1437,7 @@ capacidad contra su modelo nulo.
 | | L2 Territorio | {_c.get('generados', '—')} generados · alcance temático | no transfiere |
 | ⎯ | **Lean verifica** | la decisión sale del modelo | el veredicto |
 | **después** | L3 Evidencia | forma del objetivo → qué la cierra | 1,57 vs 2,44 posiciones |
-| | L4 Ligadura | colímites sobre teoremas aceptados | exceso hasta +6,74 |
+| | L4 Ligadura | coocurrencia en teoremas aceptados | exceso hasta +6,74 · sin lector desde el 22-10 |
 
 Cada capacidad corre **si y sólo si** su medición gana a un modelo nulo
 explícito, y el veredicto se lee del fichero de medición en tiempo de
@@ -1775,7 +1775,6 @@ queda en `data/descartado.json`.
                     if _es_demo
                     else (f' · ⬡ {nr.confidence:.0%}' if hasattr(nr, "confidence") else "")
                 )
-                cr_src = nr.metadata.get("source_cr", "") if hasattr(nr, "metadata") else ""
 
                 # Rutas que NO pasan por el verificador (p. ej. demostraciones
                 # geometricas por reordenamiento de areas). Sin este aviso la
@@ -1811,7 +1810,6 @@ queda en `data/descartado.json`.
                     "in_tok":    0,
                     "out_tok":   0,
                     "_meta":     f'{"modo demo — sin API key" if _es_demo else model}{confidence_badge}'
-                                 + (f' · CR:{cr_src}' if cr_src else '')
                                  + (' · ⚠ sin Lean' if _sin_lean else ''),
                     "error":     "",
                     "_lean_code": _lean_code,

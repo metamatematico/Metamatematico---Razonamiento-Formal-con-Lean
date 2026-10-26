@@ -27,15 +27,17 @@ def ranker() -> TacticRanker:
 
 
 class TestSoundness:
-    """La propiedad de la que depende el teorema cascade_gnn_iff_exists."""
+    """La propiedad de la que depende el teorema cascade_perm_iff."""
 
     def test_es_una_permutacion(self, ranker):
         """
         Reordenar no puede anadir ni quitar tacticas.
 
-        Es la hipotesis del axioma `gnnRankTactics_perm`
-        (CoRegulatorNetwork.lean): si el ranking es una permutacion, la
+        Es la hipotesis del teorema `cascade_perm_iff`
+        (CascadaDeTacticas.lean): si el ranking es una permutacion, la
         soundness no depende del orden y este queda libre para optimizar.
+        Hasta el 22-10-2026 esto era un AXIOMA sobre el ranking del GNN
+        retirado; ahora la permutacion es la hipotesis de un teorema.
         """
         base = list(SOLVER_CASCADE)
         goals = [

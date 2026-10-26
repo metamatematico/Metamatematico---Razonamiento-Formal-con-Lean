@@ -718,7 +718,7 @@ class TestLaAppNoEscribeCifrasDelGrafo:
         assert c["generados"] == r["nodos"] - r["curados"]
 
     def test_el_readme_declara_el_corpus_que_hay(self):
-        """«461 teoremas Lean · 35 archivos» en el README, contra la cuenta
+        """«N teoremas Lean · M archivos» en el README, contra la cuenta
         con la que la app escribe su cabecera."""
         from nucleo.cifras import corpus_lean
         lean = corpus_lean()

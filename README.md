@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1469_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1508_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -1105,12 +1105,12 @@ Todas sin API salvo la última.
 ```
 62/63  operaciones del Python con teorema Lean que las respalda
     0  sorry en todo el corpus (preguntado al compilador, no con grep)
-  461  teoremas en 35 archivos Lean
+  429  teoremas en 37 archivos Lean
 ```
 
 `collectAxioms` confirma que ninguna constante depende de `sorryAx`.
 
-Esos 461 teoremas son los **generales**: valen para cualquier grafo y se
+Esos 429 teoremas son los **generales**: valen para cualquier grafo y se
 prueban una vez. No dicen si *este* nodo es colímite de *este* patrón en el
 grafo de hoy, que es una afirmación sobre una instancia finita — y por finita,
 **decidible**. Para eso está la confirmación con el kernel:
@@ -1365,7 +1365,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1469 tests en 78 suites.** Los que más valen no comprueban que el código
+**1508 tests en 81 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1648,8 +1648,8 @@ nucleo/
     grafo_curado.py       el grafo curado a solas, que miden los tests
 
 scripts/                  cada medición, con su método en el docstring
-MetamathProver/           461 teoremas Lean · 35 archivos
-tests/                    1469 tests en 78 suites
+MetamathProver/           429 teoremas Lean · 37 archivos
+tests/                    1508 tests en 81 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```

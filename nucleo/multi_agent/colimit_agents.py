@@ -624,9 +624,9 @@ class ColimitAgentSystem:
       L3: Orquestador — envoltorio de join[todos los L2]
 
     El orquestador L3 es el punto de entrada único del sistema.
-    Las dos clases de agentes (join-estructurales y reguladores) son
-    disjuntas: este sistema gestiona solo los join-estructurales.
-    Los reguladores (Rtac/Rorg/Rstr/Rint) están en co_regulators.py.
+    Este sistema gestiona los agentes join-estructurales. Los reguladores
+    (Rtac/Rorg/Rstr/Rint) vivian en co_regulators.py y se quitaron el
+    22-10-2026 (data/descartado.json).
     """
 
     def __init__(self, graph, pattern_manager, colimit_builder):

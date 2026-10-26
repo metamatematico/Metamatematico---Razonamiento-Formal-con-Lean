@@ -375,6 +375,30 @@ MEDICIONES = (
     # `python -m scripts.traductor_local_contra_claude` (el banco en español
     # queda en data/proofnet_es.json y no se vuelve a pagar)
     "traductor_local_contra_claude.json",
+    # la cabecera que ve Lean, sobre las 66 formalizaciones grabadas
+    # (22-10-2026): los modulos que sugiere el grafo entran en cada compilado;
+    # se rehace con `python -m scripts.cabecera_de_los_nombres` y, detras,
+    # `python -m scripts.restos_con_mathlib_entera`
+    "cabecera_de_los_nombres.json",
+    # los mapas curados de Mathlib contra el carcaj (23-10-2026): el brazo del
+    # carcaj es el grafo; se rehacen con
+    # `python -m scripts.mapas_de_mathlib_contra_el_carcaj` y, la de Lean, con
+    # `python -m scripts.mapas_en_la_verificacion --ejecutar` (cuesta API)
+    "mapas_de_mathlib_contra_el_carcaj.json",
+    "mapas_en_la_verificacion.json",
+    # la reparacion de imports y la cabecera ante el teorema espectral
+    # (23-10-2026): un campo resuelto cuenta como avance, y `ℂ` trae su
+    # modulo, y tambien la norma; se rehacen con
+    # `python -m scripts.campos_en_la_reparacion`,
+    # `python -m scripts.complejos_en_la_cabecera` y
+    # `python -m scripts.normas_en_la_cabecera`
+    "campos_en_la_reparacion.json",
+    "complejos_en_la_cabecera.json",
+    "normas_en_la_cabecera.json",
+    # la teoría de cada concepto (23-10-2026): axiomas, firma y teoremas de
+    # cada clase que denota un concepto; se rehace con
+    # `python -m scripts.teorias_en_lean`
+    "teorias.json",
 )
 
 

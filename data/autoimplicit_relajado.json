@@ -1,0 +1,55 @@
+{
+ "que_mide": "enunciados reales que compilan con autoImplicit relajado y no con `set_option relaxedAutoImplicit false`",
+ "nulo": "el mismo enunciado con import Mathlib, tal cual",
+ "fecha": "2026-10-22",
+ "por_fuente": {
+  "herald": {
+   "n": 300,
+   "compila_tal_cual": 242,
+   "compila_con_ajuste": 241,
+   "regresiones": 1
+  },
+  "leanworkbook": {
+   "n": 600,
+   "compila_tal_cual": 583,
+   "compila_con_ajuste": 582,
+   "regresiones": 1
+  },
+  "lean_examples": {
+   "n": 240,
+   "compila_tal_cual": 212,
+   "compila_con_ajuste": 211,
+   "regresiones": 1
+  }
+ },
+ "regresiones": [
+  {
+   "fuente": "herald",
+   "id": "42949",
+   "enunciado": "theorem Submodule.one_le : (1 : Submodule R A) ≤ P ↔ (1 : A) ∈ P := by sorry",
+   "nombres": [],
+   "error": "unknown universe level `uι`"
+  },
+  {
+   "fuente": "leanworkbook",
+   "id": "lean_workbook_16255",
+   "enunciado": "\n\ntheorem lean_workbook_16255 (a b c : ℝ) (ha : 0 < a ∧ a < 1) (hb : 0 < b ∧ b < 1) (hc : 0 < c ∧ c < 1) (habc : a * b * c = 1) :  a / (1 - a) + b / (1 - b) + c / (1 - c) ≥ 3 * (abc)^(1/3) / (1 - (abc)^(1/3)) := by sorry",
+   "nombres": [
+    "abc"
+   ],
+   "error": "Unknown identifier `abc` Note: It is not possible to treat `abc` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`."
+  },
+  {
+   "fuente": "lean_examples",
+   "id": "lean_workbook_plus_739",
+   "enunciado": "theorem lean_workbook_plus_739 (f : ℝ → ℝ) (hf : f = λ x => x^4 + ax^3 + bx^2 + cx + d) : f (-1) = -1 ∧ f 2 = -4 ∧ f (-3) = -9 ∧ f 4 = -16 → f 1 = -1   :=  by sorry",
+   "nombres": [
+    "ax",
+    "bx",
+    "cx"
+   ],
+   "error": "Unknown identifier `ax` Note: It is not possible to treat `ax` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`."
+  }
+ ],
+ "segundos": 537
+}

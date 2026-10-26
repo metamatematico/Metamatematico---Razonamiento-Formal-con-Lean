@@ -284,11 +284,28 @@ class TestLaReparacionQueAvanza:
         despues = self._error(self.ERR, "type mismatch")
         assert self._nucleo()._mejora_de_la_reparacion(antes, despues) == ""
 
-    def test_cambiar_un_desconocido_por_dos_no_es_mejora(self):
-        antes = self._error(self.ERR)
+    def test_resolver_un_nombre_es_mejora_aunque_aparezcan_otros(self):
+        """Un import no crea nombres desconocidos: deja ver los de detras. Con
+        `relaxedAutoImplicit` apagado Lean se para en el primero de la firma, y
+        exigir que no quedaran mas que antes devolvia al alumno ese primer
+        error, el unico que el modelo no puede arreglar (teorema del punto
+        fijo, 22-10-2026). Este test decia lo contrario con un caso inventado,
+        `Foo.bar` y `Foo.baz`, sin consulta real detras."""
+        antes = self._error("Unknown identifier `MetricSpace`")
+        despues = self._error(
+            "Unknown identifier `ContractingWith.fixedPoint_isFixedPt`",
+            "Unknown identifier `ContractingWith.fixedPoint_unique`")
+        motivo = self._nucleo()._mejora_de_la_reparacion(antes, despues)
+        assert "resuelve MetricSpace" in motivo, motivo
+
+    def test_con_el_interruptor_apagado_el_criterio_de_antes(self):
+        """El control de scripts/cabecera_de_los_nombres.py."""
+        n = self._nucleo()
+        n._NOMBRES_NUEVOS_SON_AVANCE = False
+        antes = self._error("Unknown identifier `MetricSpace`")
         despues = self._error("Unknown identifier `Foo.bar`",
                               "Unknown identifier `Foo.baz`")
-        assert self._nucleo()._mejora_de_la_reparacion(antes, despues) == ""
+        assert n._mejora_de_la_reparacion(antes, despues) == ""
 
     def test_menos_errores_sigue_siendo_mejora(self):
         antes = self._error(self.ERR, self.ERR, "x")

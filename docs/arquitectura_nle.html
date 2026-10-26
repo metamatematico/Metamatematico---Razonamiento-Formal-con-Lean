@@ -265,8 +265,8 @@ svg .sLine{stroke:var(--muted); fill:none}
     367 nodos · 1 687 morfismos<br>
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
-    461 teoremas Lean · 0 sorry<br>
-    1469 tests · 78 suites
+    429 teoremas Lean · 0 sorry<br>
+    1508 tests · 81 suites
   </p>
 </nav>
 
@@ -309,8 +309,8 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">367</div><div class="l">nodos en el grafo</div></div>
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
-      <div><div class="n">461</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">1469</div><div class="l">tests en verde</div></div>
+      <div><div class="n">429</div><div class="l">teoremas Lean, 0 sorry</div></div>
+      <div><div class="n">1508</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -568,9 +568,9 @@ svg .sLine{stroke:var(--muted); fill:none}
   <rect x="770" y="324" width="300" height="604" rx="9" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
   <text class="sTxt" x="788" y="348" font-size="12" font-weight="600">Lo que el diagrama no muestra</text>
 
-  <text class="sTxt sDim" x="788" y="374" font-size="10.5">Los co-reguladores deciden antes y la</text>
+  <text class="sTxt sDim" x="788" y="374" font-size="10.5">La forma del texto decide antes y la</text>
   <text class="sTxt sDim" x="788" y="389" font-size="10.5">memoria evolutiva registra después.</text>
-  <text class="sTxt sDim" x="788" y="404" font-size="10.5">Ninguno formaliza ni verifica.</text>
+  <text class="sTxt sDim" x="788" y="404" font-size="10.5">Ninguna formaliza ni verifica.</text>
 
   <text class="sTxt sDim" x="788" y="431" font-size="10.5">Los dos reintentos sólo se aceptan si</text>
   <text class="sTxt sDim" x="788" y="446" font-size="10.5">MEJORAN el resultado. Nunca se</text>
@@ -689,6 +689,13 @@ svg .sLine{stroke:var(--muted); fill:none}
       total en el <strong>7,7&nbsp;%</strong> de los casos y activa
       <strong>6,95 conceptos</strong> por consulta de media.</p>
     </div>
+
+    <p><strong>Los nombres de los teoremas cruzan enteros.</strong> «Demuestra el
+    teorema chino del resto» salía «Shows the Chinese theorem of the rest», y
+    con eso ni el grafo ni Lean reconocían nada. Desde el 23-10-2026 los
+    nombres en español de 629 teoremas —los de la lista de mil que mantiene
+    Mathlib, con su nombre sacado de Wikidata— se protegen como la notación y
+    vuelven con su título en inglés: «Prove the Chinese remainder theorem».</p>
 
     <p><strong>Y la frontera se cruza de vuelta.</strong> Si preguntó en
     castellano, la respuesta sale en castellano, y eso hay que fijarlo
@@ -894,7 +901,7 @@ svg .sLine{stroke:var(--muted); fill:none}
                   <b>LEAN VERIFICA</b>
                        │
   <b>L3  EVIDENCIA</b>    forma del objetivo → qué cierra     DESPUÉS
-  <b>L4  LIGADURA</b>     colímites sobre teoremas aceptados
+  <b>L4  LIGADURA</b>     coocurrencia medida · sin lector desde el 22-10
                        │
                   <b>LA RESPUESTA</b>   veredicto delante del texto</pre>
 
@@ -912,9 +919,13 @@ svg .sLine{stroke:var(--muted); fill:none}
       <p>Ninguna de las dos cosas daba error. Los tests pasaban, las mediciones
       eran ciertas, y el sistema que corría no era el que este documento
       describía. Es la misma familia de fallo que la §17 persigue: afirmar con
-      más autoridad de la que se tiene. Ahora las dos corren, y hay un
+      más autoridad de la que se tiene. L3 corre desde entonces, y hay un
       guardián —<code>tests/test_capas_cableadas.py</code>— que falla si
-      alguna vuelve a quedarse desconectada.</p>
+      vuelve a quedarse desconectada. L4 se enchufó el mismo día y el
+      22-10-2026 salió del camino: lo que sembraba era el paisaje del
+      co-regulador organizativo, cuyas ligaduras no pueden fabricar un
+      vértice, y medido no cambió el grafo ninguna vez —10 propuestas en 96
+      consultas, 0 cambios—. Se quitó con los co-reguladores.</p>
     </div>
 
     <h3>Qué está cableado hoy</h3>
@@ -928,7 +939,7 @@ svg .sLine{stroke:var(--muted); fill:none}
           <tr><td><strong>L2</strong> territorio</td><td><span class="pill">alcance, sin nombres</span></td><td>— por diseño</td><td>no transfiere</td></tr>
           <tr><td><strong>Lean</strong></td><td><span class="pill v">sí</span></td><td><code>verificacion_con_lean</code><span class="sub">la excepción declarada: no pasa por la regla</span></td><td>el veredicto</td></tr>
           <tr><td><strong>L3</strong> evidencia</td><td><span class="pill v">sí · desde el 10-09</span></td><td><code>modelo_de_orden_de_cascada</code></td><td class="mono">0,621 vs 0,318<br>1,57 vs 2,44 posiciones</td></tr>
-          <tr><td><strong>L4</strong> ligadura</td><td><span class="pill v">sí · desde el 10-09</span></td><td>siembra al arrancar<span class="sub">28 pares con exceso ≥ 1,5</span></td><td class="mono">exceso hasta +6,74</td></tr>
+          <tr><td><strong>L4</strong> ligadura</td><td><span class="pill a">no · desde el 22-10</span></td><td>sin lector<span class="sub">sembraba un co-regulador que no cambiaba el grafo: 0 de 10</span></td><td class="mono">exceso hasta +6,74</td></tr>
           <tr><td>bloque estructural<span class="sub">la explicabilidad en el prompt</span></td><td><span class="pill a">no</span></td><td><code>contexto_estructural_en_el_prompt</code></td><td>sin evidencia — el decisor lo deja fuera</td></tr>
           <tr><td><strong>sesión de Lean</strong><span class="sub">la cascada, sobre la sesión viva</span></td><td><span class="pill v">sí · desde el 21-09</span></td><td><code>cascada_por_estado</code></td><td class="mono">mismos 9 cierres<br>fallos: 276 s → 40,4 s</td></tr>
           <tr><td><strong>lazo por pasos</strong><span class="sub">mediador, proponentes, φ</span></td><td><span class="pill a">no</span></td><td><code>lazo_por_pasos</code></td><td>construido; su puerta con modelo no se ha corrido (<a href="#lazo">§19</a>)</td></tr>
@@ -938,7 +949,7 @@ svg .sLine{stroke:var(--muted); fill:none}
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="La arquitectura de hoy. Arriba, el camino servido, de izquierda a derecha: la consulta en español o inglés entra en el grafo, capas L0 a L2, que da nombres comprobados con check y los módulos; el formalizador, un modelo de lenguaje, escribe el enunciado y la prueba; se cruza la frontera de formalización; Lean compila el fichero, con hasta dos rondas de reparación; sale un veredicto de ocho estados y la respuesta en el idioma de la pregunta. Debajo de Lean, si queda un sorry, la cascada de doce tácticas corre en la sesión viva de Lean, encendida desde el paso 2, y la táctica ganadora vuelve al fichero, que confirma. A la izquierda, el decisor, con trece capacidades, lee los ficheros de medición y sólo deja correr lo que bate a su modelo nulo. Abajo, en una banda discontinua, el lazo por pasos, construido y apagado hasta su puerta con modelo: cinco proponentes, D0 la cascada, D1v los vecinos de estado que entran con más ocho menos cero, D3 el modelo sin medir, D2 apply como sonda y D1d el encoder denso, los dos medidos y quitados del código; el mediador busca primero lo mejor y guarda los fallos de cada estado; la sesión de Lean evalúa cada táctica en centésimas de segundo; el fichero decide sobre la prueba ensamblada. Cada intento va al registro, que alimenta L4, y φ etiqueta cada estado para la explicación por paso, con la exactitud sin revisar." viewBox="0 0 1000 560" style="min-width:760px">
+<svg role="img" aria-label="La arquitectura de hoy. Arriba, el camino servido, de izquierda a derecha: la consulta en español o inglés entra en el grafo, capas L0 a L2, que da nombres comprobados con check y los módulos; el formalizador, un modelo de lenguaje, escribe el enunciado y la prueba; se cruza la frontera de formalización; Lean compila el fichero, con hasta dos rondas de reparación; sale un veredicto de ocho estados y la respuesta en el idioma de la pregunta. Debajo de Lean, si queda un sorry, la cascada de doce tácticas corre en la sesión viva de Lean, encendida desde el paso 2, y la táctica ganadora vuelve al fichero, que confirma. A la izquierda, el decisor, con catorce capacidades, lee los ficheros de medición y sólo deja correr lo que bate a su modelo nulo. Abajo, en una banda discontinua, el lazo por pasos, construido y apagado hasta su puerta con modelo: cinco proponentes, D0 la cascada, D1v los vecinos de estado que entran con más ocho menos cero, D3 el modelo sin medir, D2 apply como sonda y D1d el encoder denso, los dos medidos y quitados del código; el mediador busca primero lo mejor y guarda los fallos de cada estado; la sesión de Lean evalúa cada táctica en centésimas de segundo; el fichero decide sobre la prueba ensamblada. Cada intento va al registro, y φ etiqueta cada estado para la explicación por paso, con la exactitud sin revisar." viewBox="0 0 1000 560" style="min-width:760px">
   <defs>
     <marker id="aHoy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
   </defs>
@@ -987,7 +998,7 @@ svg .sLine{stroke:var(--muted); fill:none}
   <text class="sTxt sDim" x="698" y="150" font-size="10.5">al fichero</text>
 
   <rect x="16" y="170" width="310" height="62" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-  <text class="sTxt" x="30" y="192" font-size="12.5" font-weight="600">el decisor · 13 capacidades</text>
+  <text class="sTxt" x="30" y="192" font-size="12.5" font-weight="600">el decisor · 14 capacidades</text>
   <text class="sMono sDim" x="30" y="210" font-size="10.5">lee data/ · corre lo que bate a su nulo</text>
   <text class="sMono sDim" x="30" y="225" font-size="10.5">gobierna las dos mitades</text>
 
@@ -1034,7 +1045,7 @@ svg .sLine{stroke:var(--muted); fill:none}
 
   <line x1="246" y1="460" x2="246" y2="478" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aHoy)"/>
   <rect x="36" y="480" width="420" height="50" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
-  <text class="sTxt" x="50" y="502" font-size="12" font-weight="600">el registro → L4</text>
+  <text class="sTxt" x="50" y="502" font-size="12" font-weight="600">el registro de intentos</text>
   <text class="sMono sDim" x="50" y="520" font-size="10.5">cada intento, y cada teorema verificado</text>
 
   <line x1="825" y1="460" x2="825" y2="478" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aHoy)"/>
@@ -1116,10 +1127,11 @@ svg .sLine{stroke:var(--muted); fill:none}
     búsqueda de todo el sistema.</p>
 
     <h4>L4 — Ligadura</h4>
-    <p><strong>Por qué.</strong> El paisaje de CR_org, de donde salen los
-    patrones que se ligan en colímites, se alimentaba de lo que el emparejador
-    léxico <em>adivinaba</em>: el grafo llevaba la cuenta de sus propias
-    conjeturas.<br>
+    <p><strong>Por qué.</strong> Para saber qué conceptos trabajan juntos de
+    verdad, y no qué palabras coinciden en una consulta. Hasta el 22-10-2026
+    sembraba el paisaje del co-regulador organizativo; ese lector se quitó con
+    los co-reguladores —sus ligaduras no podían cambiar el grafo— y hoy la
+    medición no tiene consumidor en el runtime.<br>
     <strong>Qué hace.</strong> Dos conceptos coocurren si un teorema que Lean
     <em>aceptó</em> habla de los dos — 40 025 teoremas de Mathlib, corregido por
     frecuencia.<br>
@@ -1161,9 +1173,9 @@ svg .sLine{stroke:var(--muted); fill:none}
           <tr><td><strong>L1</strong> vocabulario</td><td>sí, y no llega al final</td><td><strong>mucho</strong></td><td class="mono">23,9 % vs 1,45 %<span class="sub">p = 1,0 en verificación</span></td></tr>
           <tr><td><strong>L2</strong> territorio</td><td>reconoce temas</td><td>poco</td><td>no transfiere</td></tr>
           <tr><td><strong>L3</strong> rankeador</td><td><strong>la más efectiva</strong></td><td>poco</td><td class="mono">3,7× menos compilaciones</td></tr>
-          <tr><td><strong>L4</strong> coocurrencia</td><td>no</td><td><strong>mucho</strong></td><td class="mono">exceso hasta +6,74</td></tr>
+          <tr><td><strong>L4</strong> coocurrencia</td><td>no</td><td>podría, y no llega al alumno<span class="sub">sin lector desde el 22-10</span></td><td class="mono">exceso hasta +6,74</td></tr>
           <tr><td>la reparación</td><td><strong>sí</strong></td><td>no</td><td class="mono">rescata 4, rompe 0</td></tr>
-          <tr><td>461 teoremas Lean</td><td>no</td><td><strong>el fundamento</strong></td><td class="mono">62 de 63 operaciones</td></tr>
+          <tr><td>429 teoremas Lean</td><td>no</td><td><strong>el fundamento</strong></td><td class="mono">62 de 63 operaciones</td></tr>
         </tbody>
       </table>
     </div>
@@ -1171,12 +1183,12 @@ svg .sLine{stroke:var(--muted); fill:none}
     <p><strong>La pieza que más mejora la búsqueda no es el grafo de
     conceptos</strong>: es L3, el rankeador del estado de prueba, que trabaja
     del lado formal de la frontera. <strong>L1 busca bien y no llega al
-    resultado.</strong> Y <strong>L4 no busca nada y es de lo más valioso para
-    explicar</strong>: no entra en el prompt ni ordena tácticas; lo que aporta es
-    poder decirle a un alumno que <code>group-theory</code> y
+    resultado.</strong> Y <strong>L4 no busca nada; lo que vale es para
+    explicar</strong>: poder decirle a un alumno que <code>group-theory</code> y
     <code>subgroups-cosets</code> aparecen juntos en <strong>206 teoremas que
     Lean aceptó</strong>, veinte veces más de lo que cabría esperar por azar
-    (exceso +4,32).</p>
+    (exceso +4,32). Hoy ninguna pieza se lo dice: su único lector en el
+    runtime era el co-regulador organizativo, que se quitó el 22-10-2026.</p>
   </section>
 
   <section id="capas">
@@ -3028,6 +3040,65 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
       es flecha por flecha: basta que alguna constante de b extienda o use
       alguna de a.</p>
     </div>
+
+    <h3>¿No es redundante el carcaj, si Mathlib ya tiene su mapa?</h3>
+    <p>Mathlib trae en <code>docs/</code> cuatro mapas curados tema → declaración
+    —<code>overview</code>, <code>undergrad</code>, <code>100</code> y
+    <code>1000.yaml</code>, 1&nbsp;019 temas con su nombre en Lean— que su comunidad
+    mantiene para sus páginas y que un CI comprueba contra la librería. Para
+    <em>nombrar</em>, que es lo que del carcaj llega al formalizador, sí lo era:
+    con la vara de L1, una búsqueda léxica sobre esos mapas empata con el carcaj
+    a igual volumen —61 contra 64 enunciados de ProofNet, p&nbsp;=&nbsp;0,86— y
+    acierta en enunciados distintos, así que juntos cubren más: 21,2&nbsp;% frente
+    a 16,6&nbsp;%, sin quitar en ninguno. Y traen teoremas, que el carcaj no
+    ofrece: ante «el teorema del punto fijo» el carcaj callaba y el mapa da
+    <code>ContractingWith.exists_fixedPoint</code>. Desde el 23-10-2026 el decisor
+    los añade al prompt (<code>mapas_de_mathlib_en_el_prompt</code>). Lo que
+    cambia en Lean, con Claude Haiku 5.5 de formalizador y la misma pregunta con
+    y sin los mapas: en 90 pares verifican 31 con mapas y 29 sin ellos —los
+    mapas rescatan 6 y rompen 4, p&nbsp;=&nbsp;0,75—: no se distingue. Lo que
+    sí se mueve, en una medida secundaria que no era la que decidía, es que el
+    enunciado compile: con mapas lo hace en 12 casos en que sin ellos no, y al
+    revés en 3 (p&nbsp;=&nbsp;0,035). Los nombres ayudan a escribir bien el
+    enunciado; cerrar la prueba sigue siendo cosa del modelo
+    (<code>data/mapas_en_la_verificacion.json</code>).</p>
+    <p>Lo que esos mapas no tienen es lo demás del carcaj: son árboles sin
+    flechas. Los prerrequisitos, las construcciones entre áreas y la categoría
+    que este trabajo estudia siguen siendo suyos. Lo más parecido en la
+    comunidad es un <em>blueprint</em>, el grafo humano de un proyecto atado a
+    sus declaraciones de Lean.</p>
+
+    <h3>La teoría de cada concepto</h3>
+    <p>Un concepto del carcaj no guardaba su teoría: era su denotación y un
+    recuento. Desde el 23-10-2026 la lee Lean (<code>Verdad/Teorias.lean</code>).
+    Cuando lo denota una clase o una estructura, sus <strong>axiomas</strong> son
+    los campos proposicionales que Mathlib no cierra por definición: para
+    <code>Group</code>, <code>mul_assoc</code>, <code>one_mul</code>,
+    <code>mul_one</code> e <code>inv_mul_cancel</code>, cada uno con la clase de
+    la que viene; para una categoría, <code>id_comp</code>, <code>comp_id</code> y
+    <code>assoc</code>, que Mathlib intenta probar solo con <code>cat_disch</code>
+    y siguen siendo axiomas. Lo que Mathlib cierra con <code>rfl</code>
+    —<code>npow_zero</code>, <code>sub_eq_add_neg</code>— vale por la definición
+    de una operación derivada: es implementación, no teoría. Así tienen axiomas
+    91 de los 204 conceptos: 63 de las 95 categorías, 11 de las 24
+    subcategorías, 12 de las 45 construcciones, 2 de los 6 objetos y 3 de los 34
+    marcados T, que son sobre todo resultados y técnicas. Los de 165 clases y
+    estructuras los vuelve a comprobar <code>AxiomasCertificados.lean</code> en
+    cada <code>lake build</code>. Si lo denotan teoremas, sus enunciados son su
+    teoría: los axiomas de ZFC son, en Mathlib, teoremas sobre el modelo
+    <code>ZFSet</code>.</p>
+    <p>Sus <strong>teoremas</strong> son su fibra de hechos: los de Mathlib cuyo
+    enunciado menciona alguna constante que lo denota —249&nbsp;683 caen en la
+    fibra de algún concepto—; los <em>de la teoría</em> son los que toman una
+    instancia de su clase —<code>[Group G]</code>— y valen en todo modelo. Lema,
+    teorema y corolario no los distingue Lean: <code>lemma</code> es una macro de
+    Mathlib que se expande a <code>theorem</code>, y «corolario» no es una clase de
+    declaración. Lo que sí queda es la palabra que eligió el autor: 125&nbsp;205
+    con <code>theorem</code>, 46&nbsp;774 con <code>lemma</code>, 2&nbsp;612 con
+    <code>alias</code>, 49&nbsp;941 generados por un atributo a partir de otra
+    declaración y 25&nbsp;151 sin fuente; corolarios, los 42 que su docstring
+    llama así (<code>data/teorias.json</code>; el explorador lo enseña nodo a
+    nodo).</p>
   </section>
 
   <section id="fibra">
@@ -3393,6 +3464,42 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
       que se muestra y el que se le pasa al modelo para que lo explique. Así, el
       bloque de código de la respuesta y el veredicto hablan del mismo
       archivo.</p>
+      <p>Y dos cosas que la cabecera estrecha hacía mal sin que se viera.
+      Con <code>autoImplicit</code> relajado —el de Lean por defecto—, un
+      nombre de Mathlib que la cabecera no trae se volvía una
+      <em>variable</em>: ante <code>[MetricSpace X]</code> Lean contestaba
+      «invalid binder annotation … ?m.2», que no nombra nada, y la
+      reparación de imports no tenía qué buscar. Y los <code>import</code>
+      que el modelo pone detrás de su primera línea —el
+      <code>-- READING:</code> que se le pide— quedaban debajo de la
+      cabecera, y Lean rechazaba el fichero entero. Desde el 22-10-2026 el
+      normalizador pone <code>set_option relaxedAutoImplicit false</code> y
+      sube los <code>import</code>, y una ronda de reparación que resuelve un
+      nombre cuenta como avance aunque Lean encuentre otros detrás: ahora
+      salen de uno en uno. Sobre las 66 formalizaciones grabadas
+      elaboran 35 frente a 32, sin perder ninguna
+      (<code>data/cabecera_de_los_nombres.json</code>). De 1&nbsp;140
+      enunciados reales dejan de compilar 3, y dos de ellos solo compilaban
+      porque un producto —<code>(abc)^(1/3)</code>, <code>ax^3</code>— se
+      volvía variable (<code>data/autoimplicit_relajado.json</code>).
+      Completar la cabecera de antemano con el módulo de cada nombre se
+      midió también, y pierde: ese módulo no trae las instancias.</p>
+      <p>El 23-10-2026, con el teorema espectral, salieron tres más de la
+      misma familia. Una ronda de reparación que resuelve un <em>campo</em>
+      de notación de punto se tiraba, porque el criterio solo sabía leer
+      identificadores, y al alumno se le pedía un import que el sistema ya
+      había puesto. <code>ℂ</code> solo traía su módulo si el código decía
+      «Complex»: sin él es un nombre de una letra, el autoimplicit lo vuelve
+      variable y Lean contesta «failed to synthesize <code>Star ℂ</code>». Y
+      la norma, <code>‖x‖</code>, sin su módulo ni se parsea. Con «ℂ» entre
+      las claves elaboran 45 de 50 pruebas de LeanWorkbook que la usan,
+      frente a ninguna (<code>data/complejos_en_la_cabecera.json</code>); la
+      norma gana 4 y pierde 1 (<code>data/normas_en_la_cabecera.json</code>);
+      el campo no cambia nada en los bancos y arregla la consulta que lo
+      destapó (<code>data/campos_en_la_reparacion.json</code>). Cada notación
+      que falta es un caso nuevo —la que pierde la norma es <code>∑'</code>—,
+      y la salida general, reintentar con Mathlib entera cuando el error no
+      nombra nada, sigue pendiente de decidir.</p>
       <p>La detección de <code>vacuo</code> es deliberadamente estrecha: sólo
       dispara cuando la conclusión es exactamente <code>True</code> tras el
       último <code>:</code> de profundidad cero, de manera que
@@ -3585,14 +3692,21 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       resolver.</figcaption>
     </figure>
 
-    <p>El catálogo tiene trece capacidades. Ante una consulta matemática
-    con Lean disponible corren siete; 0 están apagadas
+    <p>El catálogo tiene catorce capacidades. Ante una consulta matemática
+    con Lean disponible corren ocho; 0 están apagadas
     porque no baten a su nulo; una bate al suyo y no está cableada,
     y el decisor dice por qué en cada caso; dos dependen de
     la consulta, porque su guarda sólo aplica a algunas; y tres
     no tienen medición contra un nulo —entre ellas <code>lazo_por_pasos</code>, el
-    paso 3 del lazo (<a href="#lazo">§19</a>), cuya puerta con modelo no se ha
+    paso 3 del lazo (<a href="#lazo">§18</a>), cuya puerta con modelo no se ha
     corrido—.</p>
+
+    <p>Que ninguna capacidad esté hoy apagada <em>por medición</em> no es que la
+    regla se haya relajado: las diez que no batieron a su nulo se quitaron del
+    código el 21 de septiembre de 2026. <strong>Un candidato evaluado y
+    descartado es información</strong>, así que no desaparece: queda en
+    <code>data/descartado.json</code> —qué hacía, su cifra, su nulo y el commit
+    donde se puede leer entero— y en <a href="#negativos">§16</a>.</p>
 
     <p>Que ninguna capacidad esté hoy apagada <em>por medición</em> no es que la
     regla se haya relajado: las diez que no batieron a su nulo se quitaron del
@@ -3607,53 +3721,52 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
 
     <p>Las construcciones categóricas del núcleo no se implementan primero en
     Python y se justifican después: <strong>se demuestran en Lean, y el Python
-    se audita contra los teoremas</strong>. El corpus son 461 teoremas y lemas
-    en 35 archivos, <strong>sin un solo <code>sorry</code></strong> — y eso se
+    se audita contra los teoremas</strong>. El corpus son 429 teoremas y lemas
+    en 37 archivos, <strong>sin un solo <code>sorry</code></strong> — y eso se
     comprueba preguntándole al compilador con <code>#print axioms</code>, no con
     <code>grep</code>: ninguna constante depende de <code>sorryAx</code>.</p>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Mapa del corpus formal en Lean. A la izquierda, diecinueve archivos de fundamentos categóricos que suman 253 teoremas: la red de co-reguladores con treinta y nueve, la complexificación con treinta y dos, los enlaces de Ehresmann con veinticinco, el orden de complejidad con veinticuatro, la multiplicidad del grafo con veintitrés, los enlaces simples y complejos con doce, la evolución con doce, el funtor cociente con once, el colímite como join con diez, los morfismos de grupo y anillo con diez, el verificador de colímites con diez, las flechas como objetos con ocho, el puente con IsColimit de Mathlib con seis, la multiplicidad declarada con ocho, la fibración con cinco, la complexificación libre con cinco, las dos categorías con diez, la categoría de skills con uno y las construcciones nombradas con dos. A la derecha, ocho archivos de teoremas matemáticos clásicos que suman ciento setenta y siete: los tres teoremas de isomorfía y el teorema del retículo, tanto para grupos como para anillos. Al pie, el resultado de la auditoría: de sesenta y tres operaciones del Python auditadas, sesenta y dos tienen un teorema Lean que las respalda, lo que da un noventa y ocho por ciento, con cero mapeos rotos y cero operaciones fantasma." viewBox="0 0 1000 456" style="min-width:660px">
-  <text class="sMono sDim" x="16" y="18" font-size="10.5" letter-spacing="1.3">CATEGORYFOUNDATIONS · 19 ARCHIVOS · 253 TEOREMAS</text>
+<svg role="img" aria-label="Mapa del corpus formal en Lean. A la izquierda, diecinueve archivos de fundamentos categóricos que suman 221 teoremas: la complexificación con treinta y dos, los enlaces de Ehresmann con veinticinco, el orden de complejidad con veinticuatro, la multiplicidad del grafo con veintitrés, los enlaces simples y complejos con doce, la evolución con doce, el funtor cociente con once, el colímite como join con diez, los morfismos de grupo y anillo con diez, el verificador de colímites con diez, las flechas como objetos con ocho, la cascada de tácticas con siete, el puente con IsColimit de Mathlib con seis, la multiplicidad declarada con ocho, la fibración con cinco, la complexificación libre con cinco, las dos categorías con diez, la categoría de skills con uno y las construcciones nombradas con dos. A la derecha, ocho archivos de teoremas matemáticos clásicos que suman ciento setenta y siete: los tres teoremas de isomorfía y el teorema del retículo, tanto para grupos como para anillos. Al pie, el resultado de la auditoría: de sesenta y tres operaciones del Python auditadas, sesenta y dos tienen un teorema Lean que las respalda, lo que da un noventa y ocho por ciento, con cero mapeos rotos y cero operaciones fantasma." viewBox="0 0 1000 472" style="min-width:660px">
+  <text class="sMono sDim" x="16" y="18" font-size="10.5" letter-spacing="1.3">CATEGORYFOUNDATIONS · 19 ARCHIVOS · 221 TEOREMAS</text>
 
-  <rect x="16" y="30" width="470" height="324" rx="10" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
-  <text class="sMono" x="34" y="52" font-size="11">CoRegulatorNetwork</text><text class="sMono sDim" x="404" y="52" font-size="11" text-anchor="end">39</text>
-  <rect x="200" y="43" width="196" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="70" font-size="11">Complexificacion</text><text class="sMono sDim" x="404" y="70" font-size="11" text-anchor="end">32</text>
-  <rect x="200" y="61" width="161" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="88" font-size="11">EhresmannLinks</text><text class="sMono sDim" x="404" y="88" font-size="11" text-anchor="end">25</text>
-  <rect x="200" y="79" width="126" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="106" font-size="11">ComplexityOrder</text><text class="sMono sDim" x="404" y="106" font-size="11" text-anchor="end">24</text>
-  <rect x="200" y="97" width="121" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="124" font-size="11">MultiplicidadDelGrafo</text><text class="sMono sDim" x="404" y="124" font-size="11" text-anchor="end">23</text>
-  <rect x="200" y="115" width="116" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <rect x="16" y="30" width="470" height="340" rx="10" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
+  <text class="sMono" x="34" y="52" font-size="11">Complexificacion</text><text class="sMono sDim" x="404" y="52" font-size="11" text-anchor="end">32</text>
+  <rect x="200" y="43" width="161" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="70" font-size="11">EhresmannLinks</text><text class="sMono sDim" x="404" y="70" font-size="11" text-anchor="end">25</text>
+  <rect x="200" y="61" width="126" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="88" font-size="11">ComplexityOrder</text><text class="sMono sDim" x="404" y="88" font-size="11" text-anchor="end">24</text>
+  <rect x="200" y="79" width="121" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="106" font-size="11">MultiplicidadDelGrafo</text><text class="sMono sDim" x="404" y="106" font-size="11" text-anchor="end">23</text>
+  <rect x="200" y="97" width="116" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="124" font-size="11">Evolution</text><text class="sMono sDim" x="404" y="124" font-size="11" text-anchor="end">12</text>
+  <rect x="200" y="115" width="60" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
   <text class="sMono" x="34" y="142" font-size="11">SimpleComplexLinks</text><text class="sMono sDim" x="404" y="142" font-size="11" text-anchor="end">12</text>
   <rect x="200" y="133" width="60" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="160" font-size="11">Evolution</text><text class="sMono sDim" x="404" y="160" font-size="11" text-anchor="end">12</text>
-  <rect x="200" y="151" width="60" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="178" font-size="11">QuotientFunctor</text><text class="sMono sDim" x="404" y="178" font-size="11" text-anchor="end">11</text>
-  <rect x="200" y="169" width="55" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="196" font-size="11">JoinColimit</text><text class="sMono sDim" x="404" y="196" font-size="11" text-anchor="end">10</text>
+  <text class="sMono" x="34" y="160" font-size="11">QuotientFunctor</text><text class="sMono sDim" x="404" y="160" font-size="11" text-anchor="end">11</text>
+  <rect x="200" y="151" width="55" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="178" font-size="11">ColimitVerifier</text><text class="sMono sDim" x="404" y="178" font-size="11" text-anchor="end">10</text>
+  <rect x="200" y="169" width="50" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="196" font-size="11">DosCategorias</text><text class="sMono sDim" x="404" y="196" font-size="11" text-anchor="end">10</text>
   <rect x="200" y="187" width="50" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="214" font-size="11">MorfismosGrupoAnillo</text><text class="sMono sDim" x="404" y="214" font-size="11" text-anchor="end">10</text>
+  <text class="sMono" x="34" y="214" font-size="11">JoinColimit</text><text class="sMono sDim" x="404" y="214" font-size="11" text-anchor="end">10</text>
   <rect x="200" y="205" width="50" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="232" font-size="11">ColimitVerifier</text><text class="sMono sDim" x="404" y="232" font-size="11" text-anchor="end">10</text>
+  <text class="sMono" x="34" y="232" font-size="11">MorfismosGrupoAnillo</text><text class="sMono sDim" x="404" y="232" font-size="11" text-anchor="end">10</text>
   <rect x="200" y="223" width="50" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
   <text class="sMono" x="34" y="250" font-size="11">FlechasComoObjetos</text><text class="sMono sDim" x="404" y="250" font-size="11" text-anchor="end">8</text>
   <rect x="200" y="241" width="40" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="268" font-size="11">IsColimitBridge</text><text class="sMono sDim" x="404" y="268" font-size="11" text-anchor="end">6</text>
-  <rect x="200" y="259" width="30" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="286" font-size="11">Fibracion</text><text class="sMono sDim" x="404" y="286" font-size="11" text-anchor="end">5</text>
-  <rect x="200" y="277" width="25" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono" x="34" y="304" font-size="11">MultiplicidadDeclarada</text><text class="sMono sDim" x="404" y="304" font-size="11" text-anchor="end">8</text>
-  <rect x="200" y="295" width="40" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="268" font-size="11">MultiplicidadDeclarada</text><text class="sMono sDim" x="404" y="268" font-size="11" text-anchor="end">8</text>
+  <rect x="200" y="259" width="40" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="286" font-size="11">CascadaDeTacticas</text><text class="sMono sDim" x="404" y="286" font-size="11" text-anchor="end">7</text>
+  <rect x="200" y="277" width="35" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="304" font-size="11">IsColimitBridge</text><text class="sMono sDim" x="404" y="304" font-size="11" text-anchor="end">6</text>
+  <rect x="200" y="295" width="30" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
   <text class="sMono" x="34" y="322" font-size="11">ComplexificacionLibre</text><text class="sMono sDim" x="404" y="322" font-size="11" text-anchor="end">5</text>
   <rect x="200" y="313" width="25" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
-  <text class="sMono sDim" x="420" y="322" font-size="10">+ SkillCategory · 1</text>
-  <text class="sMono sDim" x="420" y="340" font-size="10">+ ConstruccionesNombradas · 2</text>
-  <text class="sMono" x="34" y="340" font-size="11">DosCategorias</text><text class="sMono sDim" x="404" y="340" font-size="11" text-anchor="end">10</text>
-  <rect x="200" y="331" width="50" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono" x="34" y="340" font-size="11">Fibracion</text><text class="sMono sDim" x="404" y="340" font-size="11" text-anchor="end">5</text>
+  <rect x="200" y="331" width="25" height="11" rx="3" fill="var(--grafo)" opacity=".55"/>
+  <text class="sMono sDim" x="34" y="358" font-size="10">+ SkillCategory · 1   + ConstruccionesNombradas · 2</text>
 
   <text class="sMono sDim" x="512" y="18" font-size="10.5" letter-spacing="1.3">TEOREMAS CLÁSICOS · 8 ARCHIVOS · 177 TEOREMAS</text>
   <rect x="512" y="30" width="472" height="150" rx="10" fill="var(--lean-soft)" stroke="var(--lean)" stroke-width="1.4"/>
@@ -3671,11 +3784,11 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <text class="sMono" x="532" y="278" font-size="13" fill="var(--lean)">62 / 63 respaldadas   (98 %)</text>
   <text class="sMono sDim" x="532" y="296" font-size="10.5">0 mapeos rotos · 0 operaciones fantasma</text>
 
-  <rect x="16" y="362" width="968" height="80" rx="9" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
-  <text class="sTxt" x="34" y="384" font-size="12" font-weight="600">LO ÚNICO SIN RESPALDO, Y VA DECLARADO</text>
-  <text class="sTxt sDim" x="34" y="404" font-size="11">`patterns.py :: campos_operativos_isomorfos` es una heurística estructural, NO la homología de Ehresmann.</text>
-  <text class="sTxt sDim" x="34" y="420" font-size="11">Se llama como se llama y no se le atribuye lo que no demuestra. El resto de la auditoría comprueba además que</text>
-  <text class="sTxt sDim" x="34" y="436" font-size="11">no haya mapeos rotos —un teorema citado que no existe— ni operaciones fantasma —un teorema sin código que lo use.</text>
+  <rect x="16" y="378" width="968" height="80" rx="9" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
+  <text class="sTxt" x="34" y="400" font-size="12" font-weight="600">LO ÚNICO SIN RESPALDO, Y VA DECLARADO</text>
+  <text class="sTxt sDim" x="34" y="420" font-size="11">`patterns.py :: campos_operativos_isomorfos` es una heurística estructural, NO la homología de Ehresmann.</text>
+  <text class="sTxt sDim" x="34" y="436" font-size="11">Se llama como se llama y no se le atribuye lo que no demuestra. El resto de la auditoría comprueba además que</text>
+  <text class="sTxt sDim" x="34" y="452" font-size="11">no haya mapeos rotos —un teorema citado que no existe— ni operaciones fantasma —un teorema sin código que lo use.</text>
 </svg>
       </div>
       <figcaption><b>Fig. 12 —</b> El corpus formal y su auditoría. El orden de
@@ -4178,7 +4291,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <section id="tests">
     <div class="head"><span class="num">18</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>1 469 tests en 78 suites</strong>, verdes en los dos intérpretes
+    <p><strong>1 508 tests en 81 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>

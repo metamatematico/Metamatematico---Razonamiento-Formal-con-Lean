@@ -188,10 +188,11 @@ el camino real.
 
 ### L4 — Ligadura
 
-**Por qué.** `record_activation` alimenta el paisaje de CR_org, de donde salen
-los patrones que se ligan en colímites. Pero se alimentaba de lo que el
-**emparejador léxico adivinó**: el grafo llevaba la cuenta de sus propias
-conjeturas, un lazo cerrado sin verdad dentro.
+**Por qué.** Para saber qué conceptos trabajan juntos de verdad, y no qué
+palabras coinciden en una consulta. Hasta el 22-10-2026 sembraba el paisaje
+del co-regulador organizativo; ese lector se quitó con los co-reguladores —sus
+ligaduras nunca fabrican un vértice, y medido no cambiaron el grafo ninguna
+vez— y hoy la medición no tiene consumidor en el runtime.
 
 **Qué hace.** Sustituye la fuente. Dos conceptos coocurren si un teorema que
 Lean aceptó habla de los dos. El material son los 40 025 teoremas de Mathlib

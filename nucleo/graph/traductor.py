@@ -239,6 +239,26 @@ def proteger(texto: str) -> tuple[str, list[str]]:
         piezas.append(m.group(0))
         return " " + (_MARCA % (len(piezas) - 1)) + " "
 
+    # LOS NOMBRES DE TEOREMAS, ANTES QUE NADA, Y VUELVEN EN INGLES. «Demuestra
+    # el teorema chino del resto» salia «Shows the Chinese theorem of the
+    # rest», y con eso ni el grafo ni los mapas de Mathlib reconocian nada
+    # (23-10-2026). Los nombres en español de los teoremas de `1000.yaml`
+    # vienen de Wikidata (`nucleo.lean.mapas`). Van primero para que el
+    # apellido de dentro —«de Banach»— no se proteja dos veces.
+    try:
+        from nucleo.lean.mapas import teoremas_en_espanol, titulo_en_ingles
+        patron = teoremas_en_espanol()[0]
+    except Exception:                                          # noqa: BLE001
+        patron = None
+    if patron is not None:
+        def nombra(m):
+            titulo = titulo_en_ingles(m.group(0))
+            if not titulo:
+                return m.group(0)
+            piezas.append(titulo)
+            return " " + (_MARCA % (len(piezas) - 1)) + " "
+        texto = patron.sub(nombra, texto or "")
+
     texto = NOTACION.sub(guarda, texto or "")
     trozos, desde, anterior = [], 0, ""
     for m in _PALABRA.finditer(texto):

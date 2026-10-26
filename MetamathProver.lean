@@ -21,9 +21,11 @@ import MetamathProver.CategoryFoundations.ColimitVerifier
 import MetamathProver.CategoryFoundations.JoinColimit
 -- Colimit hierarchy: complexity order and its well-foundedness
 import MetamathProver.CategoryFoundations.ComplexityOrder
--- Co-regulator network: priority order, global decision protocol, E-equivalence,
--- ASSIST/RESPOND routing, and tactic cascade specification
-import MetamathProver.CategoryFoundations.CoRegulatorNetwork
+-- La cascada de tacticas: correcta, monotona, y el orden de sus intentos no
+-- cambia el veredicto (cascade_perm_iff, sin axiomas propios). Era
+-- CoRegulatorNetwork.lean hasta el 22-10-2026, cuando se quito la red de
+-- co-reguladores que modelaba.
+import MetamathProver.CategoryFoundations.CascadaDeTacticas
 -- Formal bridge closing the IsColimit gap:
 --   IsJoin S j ↔ ∃ hub, Nonempty (CategoryTheory.Limits.IsColimit (joinCocone S j hub))
 -- Proved in any preorder (thin category). 0 sorry.
@@ -92,6 +94,12 @@ import MetamathProver.Verdad.Construcciones
 -- lee sus clases, el orden que decide la síntesis de instancias y si sus
 -- diamantes conmutan (scripts/jerarquia_de_mathlib.py).
 import MetamathProver.Verdad.Jerarquia
+-- La teoría de cada concepto del carcaj: los axiomas de cada clase o estructura
+-- que lo denota —sus proposiciones que Mathlib no cierra por reflexividad, con
+-- la clase de la que viene cada una— se vuelven a calcular aquí y la
+-- compilación falla si Mathlib los cambia (scripts/teorias_en_lean.py ->
+-- data/teorias.json).
+import MetamathProver.Verdad.AxiomasCertificados
 -- Las dos categorías, demostradas: un grafo con rango es un orden parcial
 -- (categoría delgada y esquelética) y las firmas de caminos forman una
 -- categoría; con los datos reales, nuestro grafo en sus dos órdenes y en K, y

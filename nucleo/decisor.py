@@ -325,6 +325,32 @@ CAPACIDADES: list[Capacidad] = [
             ruta_nulo=("resultados", "nulo", "precision"),
             contra="ofrecer los nombres más frecuentes de Mathlib"),
     ),
+    # LOS MAPAS CURADOS DE MATHLIB (`docs/*.yaml`), al lado del carcaj.
+    #
+    # La pregunta del usuario (23-10-2026): ¿somos redundantes haciendo el
+    # carcaj, si Mathlib ya tiene su mapa? Para NOMBRAR, si: con la misma vara
+    # que la capacidad de arriba, una busqueda lexica sobre los mapas empata
+    # con el carcaj a igual volumen (61 contra 64 sobre ProofNet, p = 0,86) y
+    # acierta en enunciados distintos, asi que juntos cubren mas —21,2 % frente
+    # a 16,6 %, sin quitar en ninguno—. Y traen teoremas, que el carcaj no.
+    #
+    # SE DECIDIO ANTES DE MEDIR EL EFECTO EN LEAN: la campaña
+    # `scripts/mapas_en_la_verificacion.py` (Haiku 5.5, pares con y sin los
+    # mapas) la QUITA si con mapas verifican significativamente menos; un
+    # empate no la apaga, igual que con el vocabulario del carcaj.
+    Capacidad(
+        nombre="mapas_de_mathlib_en_el_prompt",
+        que_hace="añade al prompt de formalización los nombres de los mapas"
+                 " curados de Mathlib cuyos temas nombra la pregunta",
+        coste=LOCAL,
+        donde="nucleo/core.py::_math_via_lean · nucleo/lean/mapas.py",
+        evidencia=Evidencia(
+            fichero="mapas_de_mathlib_contra_el_carcaj.json",
+            metrica="precisión de los nombres de los mapas (%)",
+            ruta_real=("resultados", "proofnet_en", "mapas", "precision"),
+            ruta_nulo=("resultados", "proofnet_en", "nulo", "precision"),
+            contra="ofrecer los nombres más frecuentes del grafo"),
+    ),
     Capacidad(
         nombre="contexto_estructural_en_el_prompt",
         que_hace="añade al prompt de formalización lo que el grafo sabe por sus"

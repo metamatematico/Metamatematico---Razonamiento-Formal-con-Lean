@@ -1,0 +1,1814 @@
+{
+ "que_mide": "cuanto codigo que usa ℂ ELABORA (SUCCESS o SORRY) tras los pasos 2a-2b de produccion cuando «ℂ» trae el modulo de los complejos",
+ "nulo": "la misma tabla _TOPIC_IMPORTS sin la clave «ℂ» (control)",
+ "regla": "se queda si, sumando los bancos, gana mas de lo que pierde; se quita si no",
+ "decision": "se queda",
+ "total": {
+  "gana": 53,
+  "pierde": 0,
+  "p_signos": 0.0
+ },
+ "fecha": "2026-10-23",
+ "resumen": {
+  "leanworkbook": {
+   "elegibles": 137,
+   "n": 50,
+   "elaboran_control": 0,
+   "elaboran_tratamiento": 45,
+   "gana": [
+    "lean_workbook_4826",
+    "lean_workbook_plus_59268",
+    "lean_workbook_plus_78332",
+    "lean_workbook_plus_72556",
+    "lean_workbook_40180",
+    "lean_workbook_13493",
+    "lean_workbook_plus_55180",
+    "lean_workbook_52789",
+    "lean_workbook_6733",
+    "lean_workbook_plus_74020",
+    "lean_workbook_35322",
+    "lean_workbook_plus_23175",
+    "lean_workbook_26263",
+    "lean_workbook_plus_60366",
+    "lean_workbook_47317",
+    "lean_workbook_56074",
+    "lean_workbook_1510",
+    "lean_workbook_plus_12543",
+    "lean_workbook_33782",
+    "lean_workbook_plus_43594",
+    "lean_workbook_plus_13413",
+    "lean_workbook_plus_77225",
+    "lean_workbook_plus_6727",
+    "lean_workbook_33363",
+    "lean_workbook_plus_81768",
+    "lean_workbook_plus_42638",
+    "lean_workbook_plus_35739",
+    "lean_workbook_plus_37716",
+    "lean_workbook_51444",
+    "lean_workbook_plus_30119",
+    "lean_workbook_14146",
+    "lean_workbook_28454",
+    "lean_workbook_13137",
+    "lean_workbook_plus_57210",
+    "lean_workbook_plus_50110",
+    "lean_workbook_plus_60633",
+    "lean_workbook_52147",
+    "lean_workbook_plus_67988",
+    "lean_workbook_3254",
+    "lean_workbook_plus_29319",
+    "lean_workbook_plus_9980",
+    "lean_workbook_14407",
+    "lean_workbook_plus_28511",
+    "lean_workbook_plus_60817",
+    "lean_workbook_4595"
+   ],
+   "pierde": [],
+   "p_signos": 0.0,
+   "segundos": {
+    "control": 11.8,
+    "tratamiento": 13.9
+   },
+   "primer_error_del_control": {
+    "failed to synthesize": 21,
+    "unknown tactic": 16,
+    "expected token": 12,
+    "linarith failed to find a contradiction ": 1
+   }
+  },
+  "herald": {
+   "elegibles": 81,
+   "n": 30,
+   "elaboran_control": 16,
+   "elaboran_tratamiento": 20,
+   "gana": [
+    "32907",
+    "32870",
+    "32872",
+    "32871"
+   ],
+   "pierde": [],
+   "p_signos": 0.125,
+   "segundos": {
+    "control": 29.8,
+    "tratamiento": 27.7
+   },
+   "primer_error_del_control": {
+    "failed to synthesize": 8,
+    "Function expected at 𝓕 but this term has": 2,
+    "unknown namespace `LSeries.notation`": 1,
+    "Application type mismatch: The argument ": 1,
+    "Invalid field `symm`: The environment do": 1,
+    "Unknown identifier `basisMatrix` Note: I": 1
+   }
+  },
+  "ejemplos": {
+   "elegibles": 4,
+   "n": 4,
+   "elaboran_control": 0,
+   "elaboran_tratamiento": 4,
+   "gana": [
+    "lean_workbook_plus_386",
+    "lean_workbook_plus_420",
+    "lean_workbook_plus_9866",
+    "lean_workbook_plus_12543"
+   ],
+   "pierde": [],
+   "p_signos": 0.125,
+   "segundos": {
+    "control": 11.0,
+    "tratamiento": 13.2
+   },
+   "primer_error_del_control": {
+    "failed to synthesize": 3,
+    "expected token": 1
+   }
+  }
+ },
+ "detalle": [
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_4826",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_59268",
+   "control": {
+    "estado": "ERROR",
+    "errores": 6,
+    "primer_error": "failed to synthesize instance of type class OfNat ℂ 1 numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is ℂ due to the absence of the instance above Hint: Type class instance resoluti",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_33541",
+   "control": {
+    "estado": "ERROR",
+    "errores": 13,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "'linear_combination' supports only linear operations",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_78332",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "failed to synthesize instance of type class OfNat ℂ 0 numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is ℂ due to the absence of the instance above Hint: Type class instance resoluti",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_72556",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class AddCommMonoid ℂ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.0
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_40180",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "failed to synthesize instance of type class HMul ℕ ℂ ℕ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_13493",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_55180",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class HAdd ℂ ℂ ?m.22 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_52789",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_6733",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_74020",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_35322",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.0
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_23175",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_26263",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_60366",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_47317",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class HSub ℂ ℂ ?m.34 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 17.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_56074",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "failed to synthesize instance of type class HPow ℂ ℕ ?m.26 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_1510",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_12543",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_33782",
+   "control": {
+    "estado": "ERROR",
+    "errores": 10,
+    "primer_error": "failed to synthesize instance of type class HAdd ℂ ℂ ?m.4 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.0
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_43594",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class HAdd ℂ ℂ ?m.20 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_53074",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "linarith failed to find a contradiction i : ℂ hi : i ^ 2 = -1 ⊢ False failed",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "linarith failed to find a contradiction i : ℂ hi : i ^ 2 = -1 ⊢ False failed",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_13413",
+   "control": {
+    "estado": "ERROR",
+    "errores": 10,
+    "primer_error": "failed to synthesize instance of type class HMul ℂ ℂ ?m.82 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_77225",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "failed to synthesize instance of type class OfNat ℂ 1 numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is ℂ due to the absence of the instance above Hint: Type class instance resoluti",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_6727",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class HSub ℂ ℂ ?m.6 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_33363",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_81768",
+   "control": {
+    "estado": "ERROR",
+    "errores": 6,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_42638",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class HAdd ℂ ℂ ?m.52 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_35739",
+   "control": {
+    "estado": "ERROR",
+    "errores": 11,
+    "primer_error": "failed to synthesize instance of type class HPow ℂ ℕ ℂ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_37716",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_51444",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_30119",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_50151",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "failed to synthesize instance of type class OfNat ℂ 1 numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is ℂ due to the absence of the instance above Hint: Type class instance resoluti",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class HPow ℂ ℂ ?m.11 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_14146",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class NormedField ℂ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve NormedAddCommGroup; Lean sigue leyendo y da 1 errores",
+    "compilados": 2,
+    "segundos": 27.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "segundos": 27.0
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_77100",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unsolved goals a b c : ℂ h : a + b + c = 0 ⊢ 12 = 12 ∨ a = 0 ∨ b = 0",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_28454",
+   "control": {
+    "estado": "ERROR",
+    "errores": 6,
+    "primer_error": "failed to synthesize instance of type class OfNat ℂ 1 numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is ℂ due to the absence of the instance above Hint: Type class instance resoluti",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 10.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_13137",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 10.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.0
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_57210",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class OfNat ℂ 0 numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is ℂ due to the absence of the instance above Hint: Type class instance resoluti",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_50110",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 10.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_60633",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_52147",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class HMul ℂ ℂ ?m.6 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_27767",
+   "control": {
+    "estado": "ERROR",
+    "errores": 14,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "'linear_combination' supports only linear operations",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.3
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_67988",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_3254",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_29319",
+   "control": {
+    "estado": "ERROR",
+    "errores": 6,
+    "primer_error": "failed to synthesize instance of type class HMul ℂ ℂ ?m.24 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_9980",
+   "control": {
+    "estado": "ERROR",
+    "errores": 10,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_14407",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_28511",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.3
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_60817",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_4595",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "failed to synthesize instance of type class HAdd ℂ ℂ ?m.26 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32907",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class NormedField ℂ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve NormedAddCommGroup; Lean sigue leyendo y da 3 errores",
+    "compilados": 2,
+    "segundos": 27.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28603",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 27.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28610",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37571",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 30.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32870",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class NormedField ℂ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve NormedAddCommGroup; Lean sigue leyendo y da 2 errores",
+    "compilados": 2,
+    "segundos": 26.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42622",
+   "control": {
+    "estado": "ERROR",
+    "errores": 8,
+    "primer_error": "failed to synthesize instance of type class SMul A E Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 22 -> 8 errores",
+    "compilados": 2,
+    "segundos": 31.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 8,
+    "primer_error": "failed to synthesize instance of type class SMul A E Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 10 -> 8 errores",
+    "compilados": 2,
+    "segundos": 34.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28646",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.0
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31613",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "1997",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `LSeries.notation`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "segundos": 27.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `LSeries.notation`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "segundos": 31.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33740",
+   "control": {
+    "estado": "ERROR",
+    "errores": 8,
+    "primer_error": "Application type mismatch: The argument p₁ has type Unitization 𝕜 A → Prop but is expected to have type Type ?u.34491 in the application ContinuousFunctionalCalculus 𝕜 p₁",
+    "reparado": "ERROR, pero 18 -> 8 errores",
+    "compilados": 2,
+    "segundos": 44.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 8,
+    "primer_error": "Application type mismatch: The argument p₁ has type Unitization 𝕜 A → Prop but is expected to have type Type ?u.34491 in the application ContinuousFunctionalCalculus 𝕜 p₁",
+    "reparado": "ERROR, pero 18 -> 8 errores",
+    "compilados": 2,
+    "segundos": 46.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32872",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class NormedField ℂ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve NormedAddCommGroup; Lean sigue leyendo y da 2 errores",
+    "compilados": 2,
+    "segundos": 26.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.9
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42619",
+   "control": {
+    "estado": "ERROR",
+    "errores": 8,
+    "primer_error": "failed to synthesize instance of type class SMul A E Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 10 -> 8 errores",
+    "compilados": 2,
+    "segundos": 35.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 8,
+    "primer_error": "failed to synthesize instance of type class SMul A E Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 10 -> 8 errores",
+    "compilados": 2,
+    "segundos": 35.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "44449",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Function expected at 𝓕 but this term has type ?m.5 Note: Expected a function because this term is being applied to the argument (r • Φ) Hint: The identifier `𝓕` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be",
+    "reparado": "ERROR, pero resuelve MeasureTheory; Lean sigue leyendo y da 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "segundos": 44.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Function expected at 𝓕 but this term has type ?m.5 Note: Expected a function because this term is being applied to the argument (r • Φ) Hint: The identifier `𝓕` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "segundos": 28.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28631",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42602",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "failed to synthesize instance of type class SMul A E Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 7 -> 5 errores",
+    "compilados": 2,
+    "segundos": 32.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "failed to synthesize instance of type class SMul A E Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 7 -> 5 errores",
+    "compilados": 2,
+    "segundos": 32.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "16081",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression fourierTransformCLE 𝕜 of type (E : Type ?u.4434) → {F : Type ?u.4433} → [inst : Semiring 𝕜] → [inst",
+    "reparado": "ERROR, pero 6 -> 1 errores",
+    "compilados": 2,
+    "segundos": 31.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression fourierTransformCLE 𝕜 of type (E : Type ?u.4434) → {F : Type ?u.4433} → [inst : Semiring 𝕜] → [inst",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "segundos": 30.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "22190",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.0
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "22535",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 23.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.9
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32871",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class NormedField ℂ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve NormedAddCommGroup; Lean sigue leyendo y da 2 errores",
+    "compilados": 2,
+    "segundos": 27.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.3
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "41878",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "41876",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42625",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "failed to synthesize instance of type class SMul A E Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 14 -> 5 errores",
+    "compilados": 2,
+    "segundos": 29.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "failed to synthesize instance of type class SMul A E Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 7 -> 5 errores",
+    "compilados": 2,
+    "segundos": 31.0
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "41888",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28614",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "8653",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `basisMatrix` Note: It is not possible to treat `basisMatrix` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "segundos": 30.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `basisMatrix` Note: It is not possible to treat `basisMatrix` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "segundos": 32.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28655",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 27.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.7
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "44445",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Function expected at 𝓕 but this term has type ?m.5 Note: Expected a function because this term is being applied to the argument Φ Hint: The identifier `𝓕` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treat",
+    "reparado": "ERROR, pero resuelve MeasureTheory; Lean sigue leyendo y da 5 errores; ERROR, pero 5 -> 1 errores",
+    "compilados": 3,
+    "segundos": 42.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Function expected at 𝓕 but this term has type ?m.5 Note: Expected a function because this term is being applied to the argument Φ Hint: The identifier `𝓕` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treat",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "segundos": 27.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28618",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.3
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28612",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 27.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28624",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 27.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.3
+   }
+  },
+  {
+   "banco": "ejemplos",
+   "id": "lean_workbook_plus_386",
+   "control": {
+    "estado": "ERROR",
+    "errores": 10,
+    "primer_error": "failed to synthesize instance of type class OfNat ℂ 0 numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is ℂ due to the absence of the instance above Hint: Type class instance resoluti",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 10.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.0
+   }
+  },
+  {
+   "banco": "ejemplos",
+   "id": "lean_workbook_plus_420",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class HAdd ℂ ℂ ?m.6 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "ejemplos",
+   "id": "lean_workbook_plus_9866",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "failed to synthesize instance of type class OfNat ℂ 0 numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is ℂ due to the absence of the instance above Hint: Type class instance resoluti",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.3
+   }
+  },
+  {
+   "banco": "ejemplos",
+   "id": "lean_workbook_plus_12543",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  }
+ ],
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ }
+}

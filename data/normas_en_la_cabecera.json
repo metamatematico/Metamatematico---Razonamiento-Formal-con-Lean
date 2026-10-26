@@ -1,0 +1,1726 @@
+{
+ "que_mide": "cuanto codigo que usa ‖ ELABORA (SUCCESS o SORRY) tras los pasos 2a-2b de produccion cuando «‖» trae Mathlib.Analysis.Normed.Field.Basic",
+ "nulo": "la misma tabla _TOPIC_IMPORTS sin la clave «‖» (control)",
+ "regla": "se queda si, sumando los bancos, gana mas de lo que pierde; se quita si no",
+ "decision": "se queda",
+ "total": {
+  "gana": 4,
+  "pierde": 1,
+  "p_signos": 0.375
+ },
+ "fecha": "2026-10-23",
+ "resumen": {
+  "leanworkbook": {
+   "elegibles": 94,
+   "n": 40,
+   "elaboran_control": 19,
+   "elaboran_tratamiento": 22,
+   "gana": [
+    "lean_workbook_plus_32327",
+    "lean_workbook_39066",
+    "lean_workbook_plus_81836"
+   ],
+   "pierde": [],
+   "p_signos": 0.25,
+   "segundos": {
+    "control": 16.8,
+    "tratamiento": 17.4
+   },
+   "primer_error_del_control": {
+    "unknown tactic": 7,
+    "expected token": 6,
+    "Unknown constant `Complex.norm_eq_abs`": 5,
+    "unexpected token 'in'; expected ','": 2,
+    "Unknown constant `Complex.abs`": 1
+   }
+  },
+  "herald": {
+   "elegibles": 761,
+   "n": 40,
+   "elaboran_control": 25,
+   "elaboran_tratamiento": 24,
+   "gana": [],
+   "pierde": [
+    "12155"
+   ],
+   "p_signos": 1.0,
+   "segundos": {
+    "control": 31.5,
+    "tratamiento": 27.2
+   },
+   "primer_error_del_control": {
+    "unknown universe level `wE`": 2,
+    "failed to synthesize instance of type cl": 2,
+    "unknown namespace `Lp`": 1,
+    "Ambiguous term verticalStrip Possible in": 1,
+    "unknown universe level `uD`": 1,
+    "Unknown identifier `NormedLinearOrderedF": 1
+   }
+  },
+  "ejemplos": {
+   "elegibles": 2,
+   "n": 2,
+   "elaboran_control": 1,
+   "elaboran_tratamiento": 2,
+   "gana": [
+    "lean_workbook_plus_2315"
+   ],
+   "pierde": [],
+   "p_signos": 1.0,
+   "segundos": {
+    "control": 12.2,
+    "tratamiento": 12.8
+   },
+   "primer_error_del_control": {
+    "expected token": 1
+   }
+  }
+ },
+ "detalle": [
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_24617",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 15.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_18201",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_12717",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 15.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 15.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_28817",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 31.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 31.5
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_37727",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_25660",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_51580",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_17582",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_41077",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_30821",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_60633",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_69849",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 32.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 33.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_29780",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Complex.abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 29.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Complex.abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 27.9
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_50038",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 28.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 28.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_11905",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 28.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_70664",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_43516",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_33970",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_16057",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 32.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 33.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_20870",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_24653",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unexpected token 'in'; expected ','",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unexpected token 'in'; expected ','",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_32327",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_69485",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_39066",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_6936",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_60817",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.3
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_76434",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "segundos": 30.7
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "segundos": 32.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_38899",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_9239",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 30.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 30.0
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_41089",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 15.2
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_37716",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_81836",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.4
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_53850",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 15.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 15.7
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_33371",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_727",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 15.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 15.0
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_56175",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "segundos": 31.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "segundos": 30.1
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_55488",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 10.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown tactic",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_18938",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_31130",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  },
+  {
+   "banco": "leanworkbook",
+   "id": "lean_workbook_plus_6109",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unexpected token 'in'; expected ','",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unexpected token 'in'; expected ','",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "23154",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 31.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 30.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "21184",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Lp`",
+    "reparado": "ERROR, pero 9 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "segundos": 43.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Lp`",
+    "reparado": "ERROR, pero 9 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "segundos": 44.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28406",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "3722",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 25.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "22761",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 30.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 30.3
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "13449",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Ambiguous term verticalStrip Possible interpretations: UpperHalfPlane.verticalStrip 0 1 : Set ℍ HadamardThreeLines.verticalStrip 0 1 : Set ℂ",
+    "reparado": "ERROR, pero resuelve DiffContOnCl; Lean sigue leyendo y da 8 errores; ERROR, pero 8 -> 1 errores",
+    "compilados": 3,
+    "segundos": 46.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Ambiguous term verticalStrip Possible interpretations: UpperHalfPlane.verticalStrip 0 1 : Set ℍ HadamardThreeLines.verticalStrip 0 1 : Set ℂ",
+    "reparado": "ERROR, pero resuelve DiffContOnCl; Lean sigue leyendo y da 8 errores; ERROR, pero 8 -> 1 errores",
+    "compilados": 3,
+    "segundos": 47.7
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "7816",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "18281",
+   "control": {
+    "estado": "ERROR",
+    "errores": 17,
+    "primer_error": "unknown universe level `wE`",
+    "reparado": "ERROR, pero resuelve Metric, MultilinearMap, NontriviallyNormedField, Uniformity; Lean sigue leyendo y da 17 errores",
+    "compilados": 2,
+    "segundos": 27.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 17,
+    "primer_error": "unknown universe level `wE`",
+    "reparado": "ERROR, pero resuelve E, MultilinearMap, to; Lean sigue leyendo y da 17 errores",
+    "compilados": 2,
+    "segundos": 26.9
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42825",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 3 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "segundos": 39.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 25.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "44475",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "3181",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown universe level `uD`",
+    "reparado": "ERROR, pero resuelve ContinuousLinearMap, NontriviallyNormedField; Lean sigue leyendo y da 6 errores; ERROR, pero 6 -> 4 errores",
+    "compilados": 3,
+    "segundos": 42.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown universe level `uD`",
+    "reparado": "ERROR, pero 14 -> 4 errores",
+    "compilados": 2,
+    "segundos": 29.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "39779",
+   "control": {
+    "estado": "ERROR",
+    "errores": 6,
+    "primer_error": "Unknown identifier `NormedLinearOrderedField` Note: It is not possible to treat `NormedLinearOrderedField` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero resuelve Convex, NormedSpace, StrictConvexSpace; Lean sigue leyendo y da 6 errores",
+    "compilados": 2,
+    "segundos": 28.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 6,
+    "primer_error": "Unknown identifier `NormedLinearOrderedField` Note: It is not possible to treat `NormedLinearOrderedField` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 7 -> 6 errores",
+    "compilados": 2,
+    "segundos": 28.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "30240",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown universe level `uE`",
+    "reparado": "ERROR, pero resuelve iteratedFDeriv; Lean sigue leyendo y da 7 errores",
+    "compilados": 2,
+    "segundos": 26.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown universe level `uE`",
+    "reparado": "ERROR, pero resuelve iteratedFDeriv; Lean sigue leyendo y da 7 errores",
+    "compilados": 2,
+    "segundos": 28.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "503",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.9
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "5284",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `approxOn` Note: It is not possible to treat `approxOn` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 6 -> 1 errores",
+    "compilados": 3,
+    "segundos": 42.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `approxOn` Note: It is not possible to treat `approxOn` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 3,
+    "segundos": 40.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32968",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero resuelve MeasureTheory, NeBot; Lean sigue leyendo y da 3 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "segundos": 44.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero resuelve MeasureTheory, NeBot; Lean sigue leyendo y da 3 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "segundos": 44.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "34516",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 27.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "40504",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 27.0
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33639",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 14.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33620",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `Memℒp`",
+    "reparado": "ERROR, pero 8 -> 5 errores; ERROR, pero 5 -> 4 errores",
+    "compilados": 3,
+    "segundos": 47.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `Memℒp`",
+    "reparado": "ERROR, pero 8 -> 5 errores; ERROR, pero 5 -> 4 errores",
+    "compilados": 3,
+    "segundos": 47.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "26171",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Application type mismatch: The argument ℝ has type Type of sort `Type 1` but is expected to have type ℝ of sort `Type` in the application rexp ℝ",
+    "reparado": "ERROR, pero 6 -> 2 errores",
+    "compilados": 2,
+    "segundos": 29.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Application type mismatch: The argument ℝ has type Type of sort `Type 1` but is expected to have type ℝ of sort `Type` in the application rexp ℝ",
+    "reparado": "ERROR, pero 6 -> 2 errores",
+    "compilados": 2,
+    "segundos": 31.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12047",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "23808",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Function expected at ENorm 𝕜 but this term has type Type u_1 Note: Expected a function because this term is being applied to the argument V",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "segundos": 29.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Function expected at ENorm 𝕜 but this term has type Type u_1 Note: Expected a function because this term is being applied to the argument V",
+    "reparado": "",
+    "compilados": 2,
+    "segundos": 26.3
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31610",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 31.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 31.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33319",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 28.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35537",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 7 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "segundos": 46.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 31.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "21988",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 31.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 30.7
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "19799",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class Star (E →L[𝕜] E) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 16.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class Star (E →L[𝕜] E) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 16.3
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "19574",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class Norm (M ⧸ S) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "segundos": 27.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class Norm (M ⧸ S) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35767",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "segundos": 26.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class Semiring C(X, ℝ) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.7
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12155",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "missing end of character literal",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35164",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `TendstoInMeasure` Note: It is not possible to treat `TendstoInMeasure` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "segundos": 45.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `TendstoInMeasure` Note: It is not possible to treat `TendstoInMeasure` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "segundos": 46.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "18287",
+   "control": {
+    "estado": "ERROR",
+    "errores": 8,
+    "primer_error": "unknown universe level `wE`",
+    "reparado": "ERROR, pero 11 -> 8 errores",
+    "compilados": 2,
+    "segundos": 27.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 8,
+    "primer_error": "unknown universe level `wE`",
+    "reparado": "ERROR, pero 9 -> 8 errores",
+    "compilados": 2,
+    "segundos": 26.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42881",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 5 -> 2 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "segundos": 40.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "3693",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.0
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "3721",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.0
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33334",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 31.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 31.0
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "40054",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "5688",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 29.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 30.3
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "3694",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "segundos": 26.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.0
+   }
+  },
+  {
+   "banco": "ejemplos",
+   "id": "lean_workbook_plus_2315",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 12.2
+   }
+  },
+  {
+   "banco": "ejemplos",
+   "id": "lean_workbook_plus_12543",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "segundos": 13.5
+   }
+  }
+ ],
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ }
+}

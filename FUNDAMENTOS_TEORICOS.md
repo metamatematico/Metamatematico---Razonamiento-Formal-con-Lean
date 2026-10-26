@@ -422,6 +422,11 @@ Las opciones deben satisfacer ciertas **reglas de coherencia**:
 
 ## Red de Co-Reguladores
 
+> **No implementado.** El sistema tuvo una analogía en Python de esta red hasta
+> el 22-10-2026, y se quitó: medida sobre 96 consultas, no cambiaba ninguna
+> decisión ni el grafo (`data/descartado.json`). Lo que sigue describe el
+> formalismo de Ehresmann, no el código.
+
 ### Definición Formal
 
 **Definición 5.1 (Co-Regulator)**: Un co-regulador CR_i es una tupla:
