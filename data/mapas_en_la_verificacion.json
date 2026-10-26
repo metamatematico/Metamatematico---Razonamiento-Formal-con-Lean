@@ -1,0 +1,51 @@
+{
+ "que_mide": "pares de la misma pregunta con y sin los mapas de Mathlib en el prompt; veredicto = verification_status 'verificado'",
+ "nulo": "el sistema sin los mapas (brazo sin_mapas)",
+ "modelo": "claude-haiku-5-5",
+ "fecha": "2026-10-23",
+ "resultados": {
+  "pares": 90,
+  "con_mapas": {
+   "verifican": 31,
+   "elaboran": 83
+  },
+  "sin_mapas": {
+   "verifican": 29,
+   "elaboran": 74
+  }
+ },
+ "rescata": 6,
+ "rompe": 4,
+ "p_signos": 0.7539,
+ "por_banco": {
+  "campana": {
+   "pares": 18,
+   "con_mapas": 16,
+   "sin_mapas": 14,
+   "rescata": 2,
+   "rompe": 0
+  },
+  "proofnet": {
+   "pares": 72,
+   "con_mapas": 15,
+   "sin_mapas": 15,
+   "rescata": 4,
+   "rompe": 4
+  }
+ },
+ "secundaria_elaboran": {
+  "con_mapas_y_no_sin": 12,
+  "sin_mapas_y_no_con": 3,
+  "p_signos": 0.0352
+ },
+ "dolares": 0.9412,
+ "segundos_medios": 52.9,
+ "errores": 0,
+ "regla": "se quita si con mapas verifican menos con p < 0,05; un empate no la apaga",
+ "decision": "se queda",
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ }
+}

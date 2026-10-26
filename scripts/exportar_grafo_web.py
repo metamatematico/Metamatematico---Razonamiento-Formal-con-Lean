@@ -124,6 +124,66 @@ def _triangulo(g):
     return {"tau": {s: [pe[s], pl[s]] for s in ids}, "meta": meta}
 
 
+TEORIAS = "E:/Metamatematico/data/teorias.json"
+
+#: Teoremas documentados de la teoría que se nombran en el panel; el resto se
+#: cuenta.
+DESTACADOS_EN_EL_PANEL = 12
+
+
+def _teorias(g):
+    """La teoría de cada concepto (`scripts/teorias_en_lean.py`), si se leyó
+    sobre ESTE grafo; `None` si no. Por nodo, compacta: axiomas como
+    [campo, enunciado, clase de la que viene, táctica con que Mathlib lo
+    intenta], la firma, los enunciados de las anclas que son teoremas y los
+    recuentos con la palabra de Mathlib."""
+    import os
+    from nucleo.graph.huella import desajuste, huella
+    if not os.path.exists(TEORIAS):
+        print("  sin %s: el explorador sale sin la teoría de cada concepto" % TEORIAS)
+        return None
+    t = json.load(io.open(TEORIAS, encoding="utf-8"))
+    d = desajuste(t.get("grafo"), huella(g))
+    if d:
+        print("  AVISO: teorias.json es de otro grafo (%s): sin la teoría" % d)
+        return None
+    out = {}
+    for cid, v in t["por_concepto"].items():
+        k = v["teoremas"]
+        lt = {"t": k["de_la_teoria"], "f": k["fibra"], "th": k["theorem"],
+              "le": k["lemma"], "al": k["alias"], "ge": k["generado"],
+              "sf": k["sin fuente"], "do": k["documentados"]}
+        # LA CLASE PRINCIPAL, entera; de las demás, solo lo que añaden. Con las
+        # anclas de la tanda 3, group-theory lo denotan 17 clases y sus 57
+        # axiomas repetían `mul_assoc` en cada una
+        conx = [a["ancla"] for a in v["axiomas"]] + [o["ancla"] for o in v["operaciones"]]
+        pr = v["teoria_de"] if v["teoria_de"] in conx else (conx[0] if conx else None)
+        if pr:
+            lt["pr"] = pr
+        if v["axiomas"]:
+            suyos = [a for a in v["axiomas"] if a["ancla"] == pr]
+            vistos = {a["campo"] for a in suyos}
+            otras = collections.OrderedDict()
+            for a in v["axiomas"]:
+                if a["ancla"] != pr and a["campo"] not in vistos:
+                    otras.setdefault(a["ancla"], []).append(a["campo"])
+            lt["ax"] = [[a["campo"], a["enunciado"], a["viene_de"],
+                         a.get("se_intenta_con", "")] for a in suyos]
+            if otras:
+                lt["ot"] = [[k, vs] for k, vs in otras.items()]
+        if v["operaciones"]:
+            lt["op"] = [o["campo"] for o in v["operaciones"] if o["ancla"] == pr]
+        if v["enunciados"]:
+            lt["en"] = [[e["ancla"], e["enunciado"]] for e in v["enunciados"]]
+        if v["corolarios"]:
+            lt["co"] = v["corolarios"]
+        if v["destacados"]:
+            lt["de"] = v["destacados"][:DESTACADOS_EN_EL_PANEL]
+            lt["dn"] = v["destacados_total"]
+        out[cid] = lt
+    return out
+
+
 def _verdad(g):
     """Lo que Lean decidió del grafo (`scripts/verdad_en_lean.py`), si lo
     decidió sobre ESTE grafo; `None` si no.
@@ -362,6 +422,7 @@ def main():
 
     ver = _verdad(g)
     tri = _triangulo(g)
+    teo = _teorias(g)
 
     # ── nodos ────────────────────────────────────────────────────────────
     ent = collections.Counter()
@@ -418,6 +479,9 @@ def main():
             if p:
                 nd["lp"] = [p["area_declarada"], p["areas_de_sus_anclas"],
                             bool(p["coincide"])]
+        if teo and teo.get(s.id):
+            # su teoría: axiomas, firma, enunciados y teoremas (Verdad/Teorias.lean)
+            nodos[-1]["lt"] = teo[s.id]
 
     aristas = []
     for m in g.morphisms:

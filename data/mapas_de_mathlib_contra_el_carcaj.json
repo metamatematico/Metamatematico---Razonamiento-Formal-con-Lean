@@ -1,0 +1,711 @@
+{
+ "que_mide": "los nombres de Mathlib que se ofrecen al formalizador: el carcaj contra los mapas curados de Mathlib (docs/*.yaml), con la vara de L1",
+ "nulo": "los nombres mas frecuentes del grafo (el de L1)",
+ "plazas": 2,
+ "plazas_de_los_mapas_a_igual_volumen": {
+  "proofnet_en": 4,
+  "proofnet_es": 4,
+  "grabaciones": 3
+ },
+ "temas": 1019,
+ "temas_por_mapa": {
+  "overview.yaml": 438,
+  "undergrad.yaml": 342,
+  "100.yaml": 59,
+  "1000.yaml": 180
+ },
+ "regla_de_los_mapas": "todas las palabras del titulo en la pregunta, o todas menos una si tiene tres o mas; por fraccion, aciertos y longitud; las primeras con declaracion",
+ "fecha": "2026-10-23",
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ },
+ "resultados": {
+  "proofnet_en": {
+   "carcaj": {
+    "precision": 23.91,
+    "cobertura": 16.55,
+    "ofrece_algo": 273,
+    "con_algun_acierto": 178,
+    "nombres_por_pregunta": 2.74,
+    "tp": 231,
+    "fp": 735,
+    "fn": 1165
+   },
+   "mapas": {
+    "precision": 28.87,
+    "cobertura": 12.97,
+    "ofrece_algo": 263,
+    "con_algun_acierto": 148,
+    "nombres_por_pregunta": 1.78,
+    "tp": 181,
+    "fp": 446,
+    "fn": 1215
+   },
+   "mapas_mismo_volumen": {
+    "precision": 24.33,
+    "cobertura": 16.19,
+    "ofrece_algo": 263,
+    "con_algun_acierto": 163,
+    "nombres_por_pregunta": 2.64,
+    "tp": 226,
+    "fp": 703,
+    "fn": 1170
+   },
+   "carcaj+mapas": {
+    "precision": 21.01,
+    "cobertura": 21.2,
+    "ofrece_algo": 308,
+    "con_algun_acierto": 204,
+    "nombres_por_pregunta": 4.0,
+    "tp": 296,
+    "fp": 1113,
+    "fn": 1100
+   },
+   "nulo": {
+    "precision": 1.45,
+    "cobertura": 3.3,
+    "ofrece_algo": 352,
+    "con_algun_acierto": 46,
+    "nombres_por_pregunta": 9.0,
+    "tp": 46,
+    "fp": 3122,
+    "fn": 1350
+   }
+  },
+  "proofnet_es": {
+   "carcaj": {
+    "precision": 24.6,
+    "cobertura": 16.32,
+    "ofrece_algo": 73,
+    "con_algun_acierto": 50,
+    "nombres_por_pregunta": 2.68,
+    "tp": 62,
+    "fp": 190,
+    "fn": 318
+   },
+   "mapas": {
+    "precision": 29.71,
+    "cobertura": 13.68,
+    "ofrece_algo": 68,
+    "con_algun_acierto": 39,
+    "nombres_por_pregunta": 1.86,
+    "tp": 52,
+    "fp": 123,
+    "fn": 328
+   },
+   "mapas_mismo_volumen": {
+    "precision": 24.9,
+    "cobertura": 16.58,
+    "ofrece_algo": 68,
+    "con_algun_acierto": 41,
+    "nombres_por_pregunta": 2.69,
+    "tp": 63,
+    "fp": 190,
+    "fn": 317
+   },
+   "carcaj+mapas": {
+    "precision": 21.09,
+    "cobertura": 21.32,
+    "ofrece_algo": 81,
+    "con_algun_acierto": 55,
+    "nombres_por_pregunta": 4.09,
+    "tp": 81,
+    "fp": 303,
+    "fn": 299
+   },
+   "nulo": {
+    "precision": 1.3,
+    "cobertura": 2.89,
+    "ofrece_algo": 94,
+    "con_algun_acierto": 11,
+    "nombres_por_pregunta": 9.0,
+    "tp": 11,
+    "fp": 835,
+    "fn": 369
+   }
+  },
+  "grabaciones": {
+   "carcaj": {
+    "precision": 47.83,
+    "cobertura": 31.43,
+    "ofrece_algo": 9,
+    "con_algun_acierto": 6,
+    "nombres_por_pregunta": 2.09,
+    "tp": 11,
+    "fp": 12,
+    "fn": 24
+   },
+   "mapas": {
+    "precision": 46.15,
+    "cobertura": 17.14,
+    "ofrece_algo": 7,
+    "con_algun_acierto": 5,
+    "nombres_por_pregunta": 1.18,
+    "tp": 6,
+    "fp": 7,
+    "fn": 29
+   },
+   "mapas_mismo_volumen": {
+    "precision": 33.33,
+    "cobertura": 17.14,
+    "ofrece_algo": 7,
+    "con_algun_acierto": 5,
+    "nombres_por_pregunta": 1.64,
+    "tp": 6,
+    "fp": 12,
+    "fn": 29
+   },
+   "carcaj+mapas": {
+    "precision": 43.75,
+    "cobertura": 40.0,
+    "ofrece_algo": 10,
+    "con_algun_acierto": 8,
+    "nombres_por_pregunta": 2.91,
+    "tp": 14,
+    "fp": 18,
+    "fn": 21
+   },
+   "nulo": {
+    "precision": 1.01,
+    "cobertura": 2.86,
+    "ofrece_algo": 11,
+    "con_algun_acierto": 1,
+    "nombres_por_pregunta": 9.0,
+    "tp": 1,
+    "fp": 98,
+    "fn": 34
+   }
+  }
+ },
+ "comparaciones": {
+  "proofnet_en": {
+   "mapas_contra_carcaj": {
+    "acierta_mas": 47,
+    "acierta_menos": 86,
+    "p_signos": 0.0009
+   },
+   "mapas_mismo_volumen_contra_carcaj": {
+    "acierta_mas": 61,
+    "acierta_menos": 64,
+    "p_signos": 0.8581
+   },
+   "carcaj+mapas_contra_carcaj": {
+    "acierta_mas": 63,
+    "acierta_menos": 0,
+    "p_signos": 0.0
+   }
+  },
+  "proofnet_es": {
+   "mapas_contra_carcaj": {
+    "acierta_mas": 14,
+    "acierta_menos": 22,
+    "p_signos": 0.243
+   },
+   "mapas_mismo_volumen_contra_carcaj": {
+    "acierta_mas": 20,
+    "acierta_menos": 19,
+    "p_signos": 1.0
+   },
+   "carcaj+mapas_contra_carcaj": {
+    "acierta_mas": 18,
+    "acierta_menos": 0,
+    "p_signos": 0.0
+   }
+  },
+  "grabaciones": {
+   "mapas_contra_carcaj": {
+    "acierta_mas": 3,
+    "acierta_menos": 4,
+    "p_signos": 1.0
+   },
+   "mapas_mismo_volumen_contra_carcaj": {
+    "acierta_mas": 3,
+    "acierta_menos": 4,
+    "p_signos": 1.0
+   },
+   "carcaj+mapas_contra_carcaj": {
+    "acierta_mas": 3,
+    "acierta_menos": 0,
+    "p_signos": 0.25
+   }
+  }
+ },
+ "muestras": {
+  "proofnet_en": [
+   {
+    "id": "Rudin|exercise_1_1b",
+    "texto": "If $r$ is rational $(r \\neq 0)$ and $x$ is irrational, prove that $rx$ is irrational.",
+    "carcaj": [
+     "irrational"
+    ],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Rudin|exercise_1_4",
+    "texto": "Let $E$ be a nonempty subset of an ordered set; suppose $\\alpha$ is a lower bound of $E$ and $\\beta$ is an upper bound of $E$. Prove that $\\alpha \\leq \\beta$.",
+    "carcaj": [],
+    "mapas": [
+     "set"
+    ],
+    "titulos": [
+     "ordered set",
+     "set"
+    ]
+   },
+   {
+    "id": "Rudin|exercise_1_8",
+    "texto": "Prove that no order can be defined in the complex field that turns it into an ordered field.",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "field",
+     "fields"
+    ]
+   },
+   {
+    "id": "Rudin|exercise_1_12",
+    "texto": "If $z_1, \\ldots, z_n$ are complex, prove that $|z_1 + z_2 + \\ldots + z_n| \\leq |z_1| + |z_2| + \\cdots + |z_n|$.",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Rudin|exercise_1_17",
+    "texto": "Prove that $|\\mathbf{x}+\\mathbf{y}|^{2}+|\\mathbf{x}-\\mathbf{y}|^{2}=2|\\mathbf{x}|^{2}+2|\\mathbf{y}|^{2}$ if $\\mathbf{x} \\in R^{k}$ and $\\mathbf{y} \\in R^{k}$.",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "$K[X]$ is Euclidean"
+    ]
+   },
+   {
+    "id": "Rudin|exercise_2_19a",
+    "texto": "If $A$ and $B$ are disjoint closed sets in some metric space $X$, prove that they are separated.",
+    "carcaj": [
+     "metricspace"
+    ],
+    "mapas": [
+     "metricspace"
+    ],
+    "titulos": [
+     "metric space",
+     "set"
+    ]
+   },
+   {
+    "id": "Rudin|exercise_2_25",
+    "texto": "Prove that every compact metric space $K$ has a countable base.",
+    "carcaj": [
+     "metricspace"
+    ],
+    "mapas": [
+     "metricspace"
+    ],
+    "titulos": [
+     "metric space",
+     "bases"
+    ]
+   },
+   {
+    "id": "Rudin|exercise_2_27b",
+    "texto": "Suppose $E\\subset\\mathbb{R}^k$ is uncountable, and let $P$ be the set of condensation points of $E$. Prove that at most countably many points of $E$ are not in ",
+    "carcaj": [],
+    "mapas": [
+     "set"
+    ],
+    "titulos": [
+     "set",
+     "The Number of Subsets of a Set"
+    ]
+   },
+   {
+    "id": "Rudin|exercise_2_29",
+    "texto": "Prove that every open set in $\\mathbb{R}$ is the union of an at most countable collection of disjoint segments.",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "set",
+     "disjoint union of manifolds"
+    ]
+   },
+   {
+    "id": "Rudin|exercise_3_2a",
+    "texto": "Prove that $\\lim_{n \\rightarrow \\infty}\\sqrt{n^2 + n} -n = 1/2$.",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Rudin|exercise_3_5",
+    "texto": "For any two real sequences $\\left\\{a_{n}\\right\\},\\left\\{b_{n}\\right\\}$, prove that $\\limsup _{n \\rightarrow \\infty}\\left(a_{n}+b_{n}\\right) \\leq \\limsup _{n \\ri",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "sequence",
+     "sum of two squares"
+    ]
+   },
+   {
+    "id": "Rudin|exercise_3_7",
+    "texto": "Prove that the convergence of $\\Sigma a_{n}$ implies the convergence of $\\sum \\frac{\\sqrt{a_{n}}}{n}$ if $a_n\\geq 0$.",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "convergence"
+    ]
+   }
+  ],
+  "proofnet_es": [
+   {
+    "id": "Pugh|exercise_3_63a",
+    "texto": "It shows that $\\sum 1/k(\\log(k))^p$ converges when $p > 1$ .",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "log"
+    ]
+   },
+   {
+    "id": "Dummit-Foote|exercise_4_5_17",
+    "texto": "It shows that if $|G|=105$ , then $G$ has a normal $5$ -subgroup of Sylow and a normal $7$ -subgroup of Sylow.",
+    "carcaj": [
+     "sylow"
+    ],
+    "mapas": [
+     "sylow"
+    ],
+    "titulos": [
+     "normal subgroup",
+     "Sylow theorems"
+    ]
+   },
+   {
+    "id": "Munkres|exercise_13_5b",
+    "texto": "It shows that if $\\mathcal{A}$ is a subbase for a topology on $X$, then the topology generated by $\\mathcal{A}$ is equal to the intersection of all topologies o",
+    "carcaj": [
+     "topologicalspace"
+    ],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Munkres|exercise_27_4",
+    "texto": "It shows that a related metric space that has more than one point is non-numerable.",
+    "carcaj": [
+     "metricspace"
+    ],
+    "mapas": [
+     "metricspace"
+    ],
+    "titulos": [
+     "metric space",
+     "complete metric spaces"
+    ]
+   },
+   {
+    "id": "Axler|exercise_7_10",
+    "texto": "Suppose that $V$ is a space with complex internal product and that $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$ . Proves that $T$ is auto",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "inner product space $L^2$",
+     "inner product space $l^2$"
+    ]
+   },
+   {
+    "id": "Axler|exercise_1_2",
+    "texto": "It shows that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cubic root of 1 (i.e. that its cube is equal to 1).",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Herstein|exercise_2_7_7",
+    "texto": "If $\\varphi$ is a homomorphism of $G$ over $G'$ and $N \\triangleleft G$, it shows that $\\varphi(N) \\triangleleft G'$.",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Rudin|exercise_5_17",
+    "texto": "Suppose that $f$ is a three-fold derivation function in $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Proves that $f^{(3)}(",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Artin|exercise_2_11_3",
+    "texto": "Proves that a pair-order group contains an $2 .$ command element",
+    "carcaj": [
+     "group"
+    ],
+    "mapas": [
+     "group",
+     "orderof"
+    ],
+    "titulos": [
+     "order of an element",
+     "group"
+    ]
+   },
+   {
+    "id": "Artin|exercise_11_4_6c",
+    "texto": "It shows that $x^3 - 9$ is irreducible in $\\mathbb{F}_{31}$.",
+    "carcaj": [
+     "polynomial"
+    ],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Artin|exercise_3_7_2",
+    "texto": "Be $V$ a vector space over an infinite body $F$ . Prove that $V$ is not the union of a finite amount of its own subspaces.",
+    "carcaj": [
+     "module"
+    ],
+    "mapas": [
+     "module"
+    ],
+    "titulos": [
+     "vector space",
+     "vector subspace"
+    ]
+   },
+   {
+    "id": "Herstein|exercise_2_3_17",
+    "texto": "If $G$ is a group and $a, x \\in G$, it shows that $C\\left(x^{-1} a x\\right)=x^{-1} C(a) x$",
+    "carcaj": [
+     "group"
+    ],
+    "mapas": [
+     "group"
+    ],
+    "titulos": [
+     "group"
+    ]
+   }
+  ],
+  "grabaciones": [
+   {
+    "id": "Demuestra que la intersección de subgrupos es un subgrupo",
+    "texto": "Proves that the intersection of subgroups is a subgroup",
+    "carcaj": [
+     "subgroup"
+    ],
+    "mapas": [
+     "subgroup"
+    ],
+    "titulos": [
+     "subgroup"
+    ]
+   },
+   {
+    "id": "Demuestra que el orden de un elemento divide al orden del grupo",
+    "texto": "Proves that the order of an element divides the order of the group",
+    "carcaj": [
+     "group"
+    ],
+    "mapas": [
+     "group",
+     "orderof"
+    ],
+    "titulos": [
+     "order of an element",
+     "group"
+    ]
+   },
+   {
+    "id": "Demuestra que la raíz de 2 es irracional",
+    "texto": "It shows that the root of 2 is irrational.",
+    "carcaj": [
+     "irrational",
+     "real"
+    ],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Demuestra que los números racionales son numerables",
+    "texto": "Proves that rational numbers are numerable",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "The Denumerability of the Rational Numbers"
+    ]
+   },
+   {
+    "id": "Demuestra que todo entero se factoriza en primos de forma única",
+    "texto": "It shows that all integers are factored into primes in a unique way.",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Demuestra que toda sucesión de Cauchy en R converge",
+    "texto": "Proves that every succession of Cauchy in R converges",
+    "carcaj": [
+     "cauchyseq",
+     "filter",
+     "filterattop",
+     "filtertendsto"
+    ],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Demuestra que la derivada de una constante es cero",
+    "texto": "It shows that the derivative of a constant is zero.",
+    "carcaj": [
+     "deriv"
+    ],
+    "mapas": [],
+    "titulos": []
+   },
+   {
+    "id": "Demuestra que toda función derivable es continua",
+    "texto": "Proves that every derivation function is continuous",
+    "carcaj": [],
+    "mapas": [
+     "continuous"
+    ],
+    "titulos": [
+     "continuous function",
+     "continuous functions"
+    ]
+   },
+   {
+    "id": "Demuestra que un espacio métrico compacto es completo",
+    "texto": "Proves that a compact metric space is complete",
+    "carcaj": [
+     "compactspace",
+     "metricspace"
+    ],
+    "mapas": [
+     "metricspace"
+    ],
+    "titulos": [
+     "complete metric spaces",
+     "metric space"
+    ]
+   },
+   {
+    "id": "Demuestra que la unión de dos conjuntos abierto es abierto",
+    "texto": "Proves that the union of two open sets is open",
+    "carcaj": [],
+    "mapas": [],
+    "titulos": [
+     "set"
+    ]
+   },
+   {
+    "id": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+    "texto": "Proves that every finite ring without zero dividers is a body",
+    "carcaj": [],
+    "mapas": [
+     "fintype"
+    ],
+    "titulos": [
+     "finite",
+     "ring"
+    ]
+   }
+  ]
+ },
+ "motivadoras_no_cuentan": [
+  {
+   "consulta": "Demuestra el teorema del punto fijo",
+   "traduccion": "Prove the fixed point theorem",
+   "carcaj_skills": [
+    "mathlib-geometry-euclidean",
+    "mathlib-algebraicgeometry-ellipticcurve",
+    "mathlib-grouptheory-groupaction"
+   ],
+   "carcaj_nombres": [],
+   "mapas_titulos": [
+    "fixed points",
+    "Banach fixed-point theorem"
+   ],
+   "mapas_nombres": [
+    "contractingwith",
+    "contractingwithexistsfixedpoint",
+    "function",
+    "functionfixedpoints"
+   ]
+  },
+  {
+   "consulta": "Demuestra el teorema de interpolación de Lagrange",
+   "traduccion": "Proves the interpolation theorem of Lagrange",
+   "carcaj_skills": [
+    "subgroups-cosets"
+   ],
+   "carcaj_nombres": [
+    "quotientgroup",
+    "subgroup"
+   ],
+   "mapas_titulos": [
+    "Lagrange interpolation"
+   ],
+   "mapas_nombres": [
+    "lagrange",
+    "lagrangeinterpolate"
+   ]
+  },
+  {
+   "consulta": "Demuestra el teorema espectral del álgebra lineal",
+   "traduccion": "Proves the spectral theorem of linear algebra",
+   "carcaj_skills": [
+    "linear-algebra",
+    "spectral-theory",
+    "commutative-algebra",
+    "tactic-ring"
+   ],
+   "carcaj_nombres": [
+    "continuousfunctionalcalculus",
+    "linearmap",
+    "matrix",
+    "module",
+    "spectrum"
+   ],
+   "mapas_titulos": [],
+   "mapas_nombres": []
+  },
+  {
+   "consulta": "Demuestra que todo espacio vectorial tiene una base",
+   "traduccion": "It shows that every vector space has a base.",
+   "carcaj_skills": [
+    "linear-algebra",
+    "bases-and-dimension",
+    "mathlib-geometry-ringedspace",
+    "mathlib-combinatorics-matroid"
+   ],
+   "carcaj_nombres": [
+    "linearindependent",
+    "linearmap",
+    "matrix",
+    "module",
+    "modulebasis",
+    "modulefinrank"
+   ],
+   "mapas_titulos": [
+    "vector space",
+    "bases"
+   ],
+   "mapas_nombres": [
+    "module",
+    "modulebasis"
+   ]
+  },
+  {
+   "consulta": "Demuestra el teorema chino del resto",
+   "traduccion": "Shows the Chinese theorem of the rest",
+   "carcaj_skills": [],
+   "carcaj_nombres": [],
+   "mapas_titulos": [],
+   "mapas_nombres": []
+  }
+ ],
+ "segundos": 83
+}

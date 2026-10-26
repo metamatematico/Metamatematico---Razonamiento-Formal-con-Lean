@@ -31,7 +31,16 @@ from dataclasses import dataclass, field
 
 #: Precio por millon de tokens, (entrada, salida). Los de pensamiento van en
 #: salida. Fuente: tarifas de la API de Anthropic.
+#:
+#: LOS DE LA GENERACION 5.5 VAN CON SU CLAVE EXACTA. Faltaban, y `precio_de`
+#: cae al prefijo: `claude-opus-5-5` se cobraba como `claude-opus-5` —$5/$25
+#: en vez de $4/$20— y `claude-haiku-5-5` no casaba con nada y contaba $0, con
+#: lo que un tope de gasto no habria parado nunca (23-10-2026).
 PRECIOS: dict[str, tuple[float, float]] = {
+    "claude-fable-5-1":  (10.0, 50.0),
+    "claude-opus-5-5":   (4.0,  20.0),
+    "claude-sonnet-5-5": (2.0,  10.0),
+    "claude-haiku-5-5":  (0.10, 0.50),
     "claude-fable-5":    (10.0, 50.0),
     "claude-opus-5":     (5.0,  25.0),
     "claude-opus-4-8":   (5.0,  25.0),

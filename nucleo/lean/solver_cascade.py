@@ -330,8 +330,8 @@ class TacticRanker:
     tres primeras que prueba la cascada.
 
     SOUNDNESS: devuelve una PERMUTACION de la lista recibida. Es la hipotesis
-    del axioma `gnnRankTactics_perm` y del teorema `cascade_gnn_iff_exists`
-    (CoRegulatorNetwork.lean): reordenar no puede hacer demostrable lo que no
+    del teorema `cascade_perm_iff` (CascadaDeTacticas.lean, sin axiomas
+    propios): reordenar no puede hacer demostrable lo que no
     lo es, asi que el orden es libre para optimizar.
     """
 

@@ -643,6 +643,16 @@ def reparar_codigo(codigo: str) -> tuple:
     #      arrastra 2 972 modulos el solo. Quien lo sabe es `alcance`, que lee
     #      el DAG oficial de imports. Sin ese DAG no se anade nada: adivinar
     #      es peor que no hacer nada.
+    #
+    # Y NO ACTUA SI EL MODELO ESCRIBIO `import Mathlib`: contra esa cabecera
+    # no falta nada, y `_normalize_code` la cambia despues por la estrecha. Se
+    # midio completarla antes de compilar con el modulo donde se DECLARA cada
+    # nombre, contra la cabecera que ve Lean, y pierde: ese modulo no trae las
+    # instancias (`Countable ℚ`), el error pasa a «failed to synthesize», que
+    # no nombra nada, y la reparacion de imports, que acertaba importando de
+    # mas, ya no actua — 28 de 66 grabaciones elaboran frente a 32
+    # (scripts/cabecera_de_los_nombres.py, 22-10-2026). Lo que si sirve es que
+    # Lean NOMBRE lo que falta: `set_option relaxedAutoImplicit false`.
     cabecera = [l.split(None, 1)[1].strip()
                 for l in nuevo.splitlines()
                 if l.strip().startswith("import ") and len(l.split()) > 1]

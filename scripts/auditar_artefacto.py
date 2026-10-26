@@ -462,8 +462,9 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "catorce mediciones sobre", "§18 de Metamatemático",
           "Las 567 flechas", "22 construcciones nombradas",
           "cinco traducciones llevan", "dieciséis mediciones sobre",
-          # antes del entorno del alumno (10-10-2026), que trajo su suite
-          "1407 tests", "1 407 tests", "77 suites",
+          # antes del entorno del alumno (10-10-2026), que trajo su suite;
+          # «77 suites» volvio a ser la cifra al quitar los co-reguladores
+          "1407 tests", "1 407 tests",
           # el mapa del entorno daba una cifra redonda que nada medía; el
           # índice tiene la suya, y la página la lee de los datos
           "200 000 declaraciones", "200 mil declaraciones", "nueve preguntas reales",
@@ -490,7 +491,30 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           # antes de los tests del teorema espectral con su nombre (18-10-2026)
           "1447 tests", "1 447 tests",
           # antes de los tests de los apellidos del traductor (18-10-2026)
-          "1452 tests", "1 452 tests"]
+          "1452 tests", "1 452 tests",
+          # antes de quitar los co-reguladores (22-10-2026); su nombre no
+          # entra: las paginas con parte historica cuentan que se quitaron
+          "1469 tests", "1 469 tests", "461 teoremas",
+          "19 ARCHIVOS · 253", "siembra al arrancar",
+          "Los co-reguladores deciden",
+          # antes del test de que a Lean llega el codigo del alumno (22-10-2026)
+          "1450 tests", "1 450 tests",
+          # antes de los tests de la cabecera y de la revision que repara
+          # imports (22-10-2026); «78 suites» vuelve a ser la cifra
+          "1451 tests", "1 451 tests", "77 suites",
+          # antes del control del criterio de la reparacion (22-10-2026)
+          "1461 tests", "1 461 tests",
+          # antes de los mapas curados de Mathlib (23-10-2026): catorce
+          # capacidades en el decisor, y la suite de los mapas
+          "1462 tests", "1 462 tests", "78 suites",
+          "con trece capacidades", "el decisor · 13 capacidades",
+          "13 capacidades en el decisor", "Un catálogo de trece capacidades",
+          "corren siete de las trece", "101 mediciones guardadas",
+          # antes de los campos, ℂ y la norma en la reparacion de imports
+          # (teorema espectral, 23-10-2026)
+          "1475 tests", "1 475 tests", "1 475 tests", "79 suites",
+          # antes de la teoría de cada concepto (23-10-2026)
+          "1494 tests", "1 494 tests", "1 494 tests", "80 suites", "en 35 archivos,"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

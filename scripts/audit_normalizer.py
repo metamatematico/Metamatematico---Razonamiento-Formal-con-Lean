@@ -79,6 +79,12 @@ NOTACION_RIESGO = [
     ("Real.log", "Analysis.SpecialFunctions"),
     ("Real.exp", "Analysis.SpecialFunctions"),
     ("Complex.", "Analysis.SpecialFunctions.Complex"),
+    # sin su modulo `ℂ` no es notacion sino un nombre de una letra, y el
+    # autoimplicit lo vuelve variable: «failed to synthesize Star ℂ»
+    # (teorema espectral, 23-10-2026). Con solo «Complex.» esta lista no lo veia.
+    ("ℂ", "Complex"),
+    # y la norma: sin su modulo `‖x‖` no se parsea («expected token»)
+    ("‖", "Normed"),
     ("Nat.choose", "Data.Nat.Choose"),
     ("Nat.factorial", "Data.Nat.Factorial"),
     ("Nat.Prime", "Data.Nat.Prime"),

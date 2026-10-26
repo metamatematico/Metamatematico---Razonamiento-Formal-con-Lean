@@ -11,7 +11,6 @@ Define las estructuras de datos fundamentales del sistema:
 Version 7.0 - Extension MES (Memory Evolutive Systems):
 - Pattern: Patron categorico (funtor P: I -> K)
 - Colimit: Colimite de un patron
-- CoRegulator: Co-reguladores del sistema
 - ExperienceRecord: Registros de memoria
 - EConcept: E-conceptos semanticos
 """
@@ -88,31 +87,16 @@ class SkillStatus(Enum):
 
 class CoRegulatorType(Enum):
     """
-    Tipos de co-reguladores del NLE (Def. 4.1 v7.0).
+    Tipos de co-reguladores (Def. 4.1 v7.0).
 
-    Red de co-reguladores {CR_k} que reemplaza el agente RL monolitico.
+    LA RED DE CO-REGULADORES SE QUITO el 22-10-2026 (data/descartado.json).
+    Este tipo queda solo como la etiqueta con que la memoria agrupa sus
+    E-conceptos (`nucleo/mes/memory.py`), que es otra pieza.
     """
-    TACTICAL = auto()      # CR_tac: Nivel 0-1, cada interaccion
-    ORGANIZATIONAL = auto()  # CR_org: Nivel 1-2, cada k interacciones
-    STRATEGIC = auto()     # CR_str: Nivel 2-3, cada K sesiones
-    INTEGRITY = auto()     # CR_int: Transversal, periodico
-
-
-class MESActionType(Enum):
-    """
-    Acciones extendidas del MES (Def. 6.1 v7.0).
-
-    A' = A_1 | A_2 | A_3 | A_4 (acciones MES)
-    """
-    # Acciones v6.0
-    RESPONSE = auto()       # A_1: Responder al usuario
-    REORGANIZE = auto()     # A_2: Reorganizar el grafo
-    ASSIST = auto()         # A_3: Asistir con prueba Lean
-    # Acciones MES v7.0
-    COMPLEXIFY = auto()     # Complejificar: crear colimite de patron
-    FORM_CONCEPT = auto()   # Formar E-concepto en memoria semantica
-    CREATE_LEVEL = auto()   # Crear nuevo nivel jerarquico
-    REPAIR_FRACTURE = auto()  # Reparar fractura detectada
+    TACTICAL = auto()
+    ORGANIZATIONAL = auto()
+    STRATEGIC = auto()
+    INTEGRITY = auto()
 
 
 class MemoryType(Enum):
@@ -123,15 +107,6 @@ class MemoryType(Enum):
     SEMANTIC = auto()      # E-conceptos y sus relaciones
     CONSOLIDATED = auto()  # Registros fortalecidos con el tiempo
     EMPIRICAL = auto()     # Registros de experiencias concretas
-
-
-class FractureType(Enum):
-    """
-    Tipos de fracturas en el sistema (Def. 7.4 v7.0).
-    """
-    TEMPORAL = auto()      # Discronia entre co-reguladores
-    STRUCTURAL = auto()    # Violacion de invariante estructural
-    LOGICAL = auto()       # Inconsistencia logica detectada
 
 
 class LinkComplexity(Enum):
@@ -561,33 +536,6 @@ class EConcept:
     co_regulator_type: CoRegulatorType = CoRegulatorType.TACTICAL
     colimit_id: Optional[str] = None
     created_at: datetime = field(default_factory=datetime.now)
-
-
-@dataclass
-class Fracture:
-    """
-    Fractura en el sistema (Def. 7.4 v7.0).
-
-    Ocurre cuando el paisaje real difiere del anticipado.
-
-    Attributes:
-        id: Identificador unico
-        fracture_type: Tipo de fractura
-        co_regulator: Co-regulador que la detecto
-        anticipated_state: Estado anticipado
-        actual_state: Estado real
-        timestamp: Cuando ocurrio
-        repaired: Si fue reparada
-        repair_action: Accion de reparacion tomada
-    """
-    id: str = field(default_factory=lambda: str(uuid.uuid4()))
-    fracture_type: FractureType = FractureType.STRUCTURAL
-    co_regulator: CoRegulatorType = CoRegulatorType.INTEGRITY
-    anticipated_state: dict[str, Any] = field(default_factory=dict)
-    actual_state: dict[str, Any] = field(default_factory=dict)
-    timestamp: datetime = field(default_factory=datetime.now)
-    repaired: bool = False
-    repair_action: Optional[str] = None
 
 
 @dataclass

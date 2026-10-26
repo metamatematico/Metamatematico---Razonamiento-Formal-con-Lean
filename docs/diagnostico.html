@@ -130,8 +130,8 @@ pre b{color:var(--tinta); font-weight:600}
 septiembre. Desde entonces, las diez capacidades que no batían a su nulo se
 quitaron del código (commit <code>49e9ab2</code>): lo que aquí figura como
 «apagado» ya no existe, y su cifra queda en <code>data/descartado.json</code>.
-El decisor tiene 13 capacidades y con Lean corren 7; el corpus Lean tiene
-459 teoremas en 34 archivos. El grafo pasó a 362 nodos con la tanda del
+Hoy el decisor tiene 14 capacidades y con Lean corren 8; el corpus Lean,
+429 teoremas en 37 archivos. Los nodos del grafo pasaron a 362 con la tanda del
 29-09, a 366 con la del 03-10, que asoció a conceptos las 70 clases de la
 jerarquía algebraica de Mathlib, y a 367 el 04-10, cuando las categorías coma
 tuvieron por fin su nodo generado, y desde el 30-09 Lean decide también la verdad de sus aristas, no solo
@@ -158,16 +158,16 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
 </p>
 
 <div class="ficha">
-  <div><div class="v">1469</div><div class="e">tests en verde, 78 suites</div></div>
+  <div><div class="v">1508</div><div class="e">tests en verde, 81 suites</div></div>
   <div><div class="v">62/63</div><div class="e">operaciones con respaldo formal en Lean</div></div>
-  <div><div class="v">461</div><div class="e">teoremas Lean en 35 archivos, 0 <code>sorry</code></div></div>
+  <div><div class="v">429</div><div class="e">teoremas Lean en 37 archivos, 0 <code>sorry</code></div></div>
   <div><div class="v">42 004</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
   <div><div class="v">217 419</div><div class="e">nombres de Mathlib indexados</div></div>
   <div><div class="v">79,8 %</div><div class="e">de los teoremas de Mathlib bajo algún concepto</div></div>
 </div>
 <p class="sub">
-367 nodos · 1 687 morfismos · 23 áreas en la base · 121 scripts ·
-101 mediciones guardadas en <code>data/</code> · 13 capacidades en el decisor
+367 nodos · 1 687 morfismos · 23 áreas en la base · 135 scripts ·
+116 ficheros JSON en <code>data/</code> · 14 capacidades en el decisor
 </p>
 
 
@@ -704,6 +704,22 @@ se lee como otra cosa.
   <div class="d"><code>check_code</code> normaliza antes de compilar y cambia <code>import Mathlib</code> por la cabecera estrecha. Se mostraba el original, así que se leía <code>import Mathlib</code> junto a «este lema no existe», cuando con ese import sí existe. <em>(Aquí se decía que cargar Mathlib entera tarda 742 s; la cifra no tenía procedencia, y medida son 24 s.)</em></div>
 </div>
 <div class="fallo">
+  <div class="t">Un nombre que faltaba se volvía una variable</div>
+  <div class="d">La cabecera estrecha no trae espacios métricos, y con <code>autoImplicit</code> relajado Lean convertía <code>MetricSpace</code> en una variable y contestaba «invalid binder annotation … ?m.2». Sin un nombre, la reparación de imports no tenía qué buscar, y al alumno le llegaba como fallo de la prueba un fallo del sistema: el Banach que escribió el modelo verifica (consulta del punto fijo, 22-10-2026; antes, con <code>Module.Basis</code>). Con <code>relaxedAutoImplicit</code> apagado Lean nombra lo que falta: elaboran 35 de las 66 formalizaciones grabadas, frente a 32.</div>
+</div>
+<div class="fallo">
+  <div class="t">La cabecera caía encima de los imports del modelo</div>
+  <div class="d">Al modelo se le pide abrir con <code>-- READING:</code>, y a veces pone sus <code>import</code> detrás. La cabecera se insertaba delante de la primera línea que no era un import, y Lean rechazaba el fichero entero —«invalid 'import' command»— en 4 de las 66 grabaciones. Ahora los <code>import</code> suben al principio.</div>
+</div>
+<div class="fallo">
+  <div class="t">Un campo arreglado que no contaba como arreglado</div>
+  <div class="d">Desde el 15-10 la reparación pone el módulo de un campo de notación de punto —<code>A.IsHermitian</code> pide <code>Mathlib.LinearAlgebra.Matrix.Hermitian</code>—, pero el criterio que juzga cada ronda solo sabía leer identificadores. Resuelto el campo, Lean seguía leyendo, daba tantos errores como antes y la ronda se tiraba sin dejar rastro en el log. Al alumno le llegaba «lo que falta es <code>import …Hermitian</code>», el import que el sistema acababa de poner dos veces (consulta del teorema espectral, 23-10-2026). Ahora un campo resuelto cuenta como un nombre resuelto. En los bancos no cambia nada —las 66 grabaciones y 200 enunciados de Herald, 17 de ellos con un campo de por medio—: el hueco solo muerde cuando una ronda resuelve campos y nada más.</div>
+</div>
+<div class="fallo">
+  <div class="t">ℂ era una variable</div>
+  <div class="d">La cabecera traía los complejos solo si el código decía «Complex». La notación <code>ℂ</code> vive con sus instancias en <code>Mathlib.Data.Complex.Basic</code>, y sin ella es un nombre de una letra, de los que <code>relaxedAutoImplicit false</code> todavía deja volverse variables: <code>Matrix (Fin n) (Fin n) ℂ</code> acababa en «failed to synthesize <code>Star ℂ</code>», que no nombra nada que reparar. Le pasaba a 137 de las 328 pruebas de LeanWorkbook que usan <code>ℂ</code> y a los 4 ejemplos few-shot que lo usan. Con «ℂ» entre las claves elaboran 45 de 50 de esas pruebas, frente a ninguna, 20 de 30 enunciados de Herald, frente a 16, y los 4 ejemplos, sin perder ninguno. La norma tenía el mismo hueco: sin su módulo <code>‖z‖</code> ni se parsea. Con su clave gana 4 y pierde 1, y el que pierde destapa el siguiente: <code>∑'</code>, que tampoco viene.</div>
+</div>
+<div class="fallo">
   <div class="t">Una conjunción inglesa como evidencia</div>
   <div class="d"><code>tokens(mínimo=3)</code> corta las palabras de una y dos letras, pero <code>and</code> tiene tres justas. Tres skills copaban la mitad del banco por la <code>and</code> de su propio nombre, sin que ninguna de sus keywords apareciera en la consulta.</div>
 </div>
@@ -736,7 +752,7 @@ autoridad de la que tiene.
 <li><strong>El efecto de los prompts en inglés.</strong> La instrucción se cumple y hay guardián; que mejore la calidad no está medido.</li>
 <li><strike>El GNN no tiene estudio ablativo.</strike> <strong>Ya lo tiene, y sale degenerado.</strong> La sonda le da cuatro entradas deliberadamente heterogéneas —un teorema, un saludo, un hecho no matemático y un fragmento de Lean— y responde <code>ASSIST</code> a las cuatro: <strong>1 acción distinta, que es exactamente lo que da la política constante</strong>. El 100 % del informe de entrenamiento no era un logro sino un modelo nulo con otro nombre, porque el objetivo «todo problema → ASSIST» se satisface con una constante. El runtime ya lo detectaba y lo ignoraba; el 21-09 se quitó el código y la cifra quedó en <code>data/descartado.json</code>.</li>
 <li><strong>Las palabras clave de los diez fundacionales.</strong> Riesgo cero medido, beneficio no medible: ningún banco disponible contiene consultas de fundamentos.</li>
-<li><strong>Los co-reguladores</strong> siguen siendo analogías en Python, no formalismo MES categórico — a diferencia de la E‑equivalencia, que ahora sí implementa una relación de equivalencia de verdad.</li>
+<li><strike>Los co-reguladores siguen siendo analogías en Python.</strike> <strong>Se quitaron el 22-10-2026.</strong> Medida sobre 96 consultas, la red no cambió ninguna decisión ni el grafo: la acción la decidía una lista de palabras —que se equivocaba en las dos direcciones— y lo demás proponía cosas que se tiraban. La acción la decide ahora la forma del texto (0 errores sobre 3 828 textos) y la cifra quedó en <code>data/descartado.json</code>. La E‑equivalencia de la memoria sigue, y es otra pieza.</li>
 </ul>
 
 <div class="nota ambar">
@@ -750,6 +766,7 @@ avisa al cargarlo con 1.7.2.
 
 <h2><span class="n">11</span>Lo siguiente, por orden de valor</h2>
 <ol>
+<li><strong>Decidir si se reintenta con Mathlib entera cuando falla la cabecera estrecha.</strong> Con la cabecera arreglada siguen fallando 31 de las 66 formalizaciones grabadas; compiladas con <code>import Mathlib</code> elaboran 4 —3 consultas distintas, sobre todo instancias que la estrecha no trae, como <code>IsPrincipalIdealRing K[X]</code>—, a unos 22&nbsp;s más por consulta que falla (<code>data/restos_con_mathlib_entera.json</code>). Las otras 27 fallan igual con Mathlib entera: son del modelo, y las arregla la revisión o nadie.</li>
 <li><strong>Correr la puerta del lazo por pasos con un modelo barato.</strong> Es lo único que falta para saber si el lazo entra en el camino servido: las 20 consultas grabadas, pareadas contra lo servido, con <code>claude-haiku-4-5</code> —unos 1,65 USD—. Y, gratis pero a mano, revisar los 38 estados de <code>data/phi_muestra_para_revisar.json</code>, sin los que la exactitud de φ no está medida.</li>
 <li><strong>Rehacer el banco de fidelidad, los 24 casos.</strong> Es la única afirmación que de verdad importa —que la respuesta responde a lo que se preguntó— y la única pendiente que necesita gastar. La muestra rápida ya reparte 4/2/2 entre los tres grupos, así que iterar es barato. La campaña de la §1 mide si Lean <em>verifica</em>; este banco mide si lo verificado es <em>lo que se preguntaba</em>, que no es lo mismo.</li>
 <li><strong>Pasar los rasgos del árbol a <code>premisas_para</code>.</strong> Miden 1,43× sobre su nulo prediciendo qué lemas harán falta, y hoy llegan al decisor como guarda en vez de al selector de premisas. Cambio de firma pequeño; la medición ya está escrita.</li>

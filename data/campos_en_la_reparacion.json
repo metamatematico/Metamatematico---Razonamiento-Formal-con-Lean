@@ -1,0 +1,6172 @@
+{
+ "que_mide": "cuantos codigos ELABORAN (SUCCESS o SORRY) tras los pasos 2a-2b de produccion cuando una ronda de reparacion que resuelve un campo de notacion de punto cuenta como avance",
+ "nulo": "el mismo sistema con Nucleo._CAMPOS_SON_NOMBRES apagado (control)",
+ "regla": "se queda si no pierde en ningun banco; se quita si pierde en alguno",
+ "decision": "se queda",
+ "fecha": "2026-10-23",
+ "resumen": {
+  "grabaciones": {
+   "n": 66,
+   "elaboran_control": 35,
+   "elaboran_tratamiento": 35,
+   "con_campo": 1,
+   "gana": [],
+   "pierde": [],
+   "p_signos": 1.0,
+   "compilados_con_campo": {
+    "control": 3.0,
+    "tratamiento": 3.0
+   },
+   "segundos_con_campo": {
+    "control": 33.6,
+    "tratamiento": 33.9
+   }
+  },
+  "herald": {
+   "n": 200,
+   "elaboran_control": 114,
+   "elaboran_tratamiento": 114,
+   "con_campo": 17,
+   "gana": [],
+   "pierde": [],
+   "p_signos": 1.0,
+   "compilados_con_campo": {
+    "control": 2.06,
+    "tratamiento": 2.06
+   },
+   "segundos_con_campo": {
+    "control": 26.5,
+    "tratamiento": 26.3
+   }
+  }
+ },
+ "motivo": {
+  "consulta": "Demuestra el teorema espectral",
+  "nota": "reconstruido del log de la app, que no graba el codigo; no se cuenta",
+  "control": {
+   "estado": "ERROR",
+   "errores": 1,
+   "primer_error": "Invalid field `IsHermitian`: The environment does not contain `Function.IsHermitian`, so it is not possible to project the field `IsHermitian` from an expression A of type `Fin n → Fin n → ℂ`",
+   "reparado": "",
+   "compilados": 2,
+   "vio_campo": true,
+   "segundos": 27.5
+  },
+  "tratamiento": {
+   "estado": "SUCCESS",
+   "errores": 0,
+   "primer_error": "",
+   "reparado": "ERROR, pero resuelve .IsHermitian; Lean sigue leyendo y da 4 errores; ERROR -> SUCCESS",
+   "compilados": 3,
+   "vio_campo": true,
+   "segundos": 41.9
+  }
+ },
+ "detalle": [
+  {
+   "banco": "herald",
+   "id": "25247",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "27562",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `IsAdjMatrix`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `IsAdjMatrix`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "2653",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33506",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31845",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "26537",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `NormedLatticeAddCommGroup` Note: It is not possible to treat `NormedLatticeAddCommGroup` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 4 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `NormedLatticeAddCommGroup` Note: It is not possible to treat `NormedLatticeAddCommGroup` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 4 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "19877",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown namespace `Angle`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown namespace `Angle`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31234",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "38232",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33075",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "9127",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 23.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 23.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "18470",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 32.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 32.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "9158",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 22.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 22.7
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "6214",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "16417",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Antiperiodic`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 24.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Antiperiodic`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 24.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "9631",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid binder annotation, type is not a class instance CancelMonoidWithZero M₀ Note: Use the command `set_option checkBinderAnnotations false` to disable the check",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "invalid binder annotation, type is not a class instance CancelMonoidWithZero M₀ Note: Use the command `set_option checkBinderAnnotations false` to disable the check",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4832",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "21639",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "36687",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero resuelve ContDiff; Lean sigue leyendo y da 4 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero resuelve ContDiff; Lean sigue leyendo y da 4 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "6599",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown namespace `MonoidalCategory`",
+    "reparado": "ERROR, pero 10 -> 7 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown namespace `MonoidalCategory`",
+    "reparado": "ERROR, pero 10 -> 7 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "23186",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `binEntropy` Note: It is not possible to treat `binEntropy` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `binEntropy` Note: It is not possible to treat `binEntropy` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "20722",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `modifyNth` Note: It is not possible to treat `modifyNth` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `modifyNth` Note: It is not possible to treat `modifyNth` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "40035",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `CompleteLattice.SetIndependent`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `CompleteLattice.SetIndependent`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "41970",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid field `rnDeriv`: The environment does not contain `MeasureTheory.Measure.rnDeriv`, so it is not possible to project the field `rnDeriv` from an expression μ of type `MeasureTheory.Measure α`",
+    "reparado": "ERROR, pero 9 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 44.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid field `rnDeriv`: The environment does not contain `MeasureTheory.Measure.rnDeriv`, so it is not possible to project the field `rnDeriv` from an expression μ of type `MeasureTheory.Measure α`",
+    "reparado": "ERROR, pero 9 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 42.4
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "13400",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31261",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `compYonedaIsoYonedaCompLan`",
+    "reparado": "ERROR, pero 16 -> 5 errores; ERROR, pero 5 -> 3 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 40.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `compYonedaIsoYonedaCompLan`",
+    "reparado": "ERROR, pero 16 -> 5 errores; ERROR, pero 5 -> 3 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 40.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "34167",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument r has type Rel α α but is expected to have type SetRel ?m.1 ?m.1 in the application RelSeries r",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument r has type Rel α α but is expected to have type SetRel ?m.1 ?m.1 in the application RelSeries r",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "17071",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4081",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown namespace `Subobject`",
+    "reparado": "ERROR, pero 14 -> 11 errores; ERROR, pero 11 -> 5 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 42.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown namespace `Subobject`",
+    "reparado": "ERROR, pero 14 -> 11 errores; ERROR, pero 11 -> 5 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 42.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35959",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 9 -> 5 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 40.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 9 -> 5 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 40.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "6112",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 23.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 23.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "26137",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid field `val`: The environment does not contain `AlgebraicGeometry.LocallyRingedSpace.Hom.val`, so it is not possible to project the field `val` from an expression e.inv of type `Y.Hom X`",
+    "reparado": "ERROR, pero 10 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 28.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid field `val`: The environment does not contain `AlgebraicGeometry.LocallyRingedSpace.Hom.val`, so it is not possible to project the field `val` from an expression e.inv of type `Y.Hom X`",
+    "reparado": "ERROR, pero 10 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 28.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "43788",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "40977",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "74",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "40101",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32347",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "15984",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "21312",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4127",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37192",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "Unknown identifier `LinearOrderedField` Note: It is not possible to treat `LinearOrderedField` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 6 -> 5 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "Unknown identifier `LinearOrderedField` Note: It is not possible to treat `LinearOrderedField` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 6 -> 5 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "14529",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "9338",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35585",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Mathlib.Vector`",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Mathlib.Vector`",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "29358",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "5977",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32065",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "7147",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `hitting` Note: It is not possible to treat `hitting` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 4 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `hitting` Note: It is not possible to treat `hitting` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 4 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "19755",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `OrderedRing` Note: It is not possible to treat `OrderedRing` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `OrderedRing` Note: It is not possible to treat `OrderedRing` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "36127",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35877",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "21807",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown namespace `TransCmp`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "unknown namespace `TransCmp`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35863",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "39078",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "25224",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "20777",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Application type mismatch: The argument s has type α → α → Bool but is expected to have type List ?m.7 in the application @merge ?m.7 s",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Application type mismatch: The argument s has type α → α → Bool but is expected to have type List ?m.7 in the application @merge ?m.7 s",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37725",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "15866",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `SurjectiveOnStalks`: The environment does not contain `RingHom.SurjectiveOnStalks`, so it is not possible to project the field `SurjectiveOnStalks` from an expression f of type `R →+* S`",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 25.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `SurjectiveOnStalks`: The environment does not contain `RingHom.SurjectiveOnStalks`, so it is not possible to project the field `SurjectiveOnStalks` from an expression f of type `R →+* S`",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 25.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12411",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "Unknown identifier `BoundedSMul` Note: It is not possible to treat `BoundedSMul` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 14 -> 4 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 32.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "Unknown identifier `BoundedSMul` Note: It is not possible to treat `BoundedSMul` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 14 -> 4 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 32.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12237",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `GlueData`",
+    "reparado": "ERROR, pero 8 -> 5 errores; ERROR, pero 5 -> 4 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `GlueData`",
+    "reparado": "ERROR, pero 8 -> 5 errores; ERROR, pero 5 -> 4 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "2160",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 22.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 22.7
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "40158",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid field `mod`: The environment does not contain `Int.mod`, so it is not possible to project the field `mod` from an expression a of type `ℤ`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": true,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid field `mod`: The environment does not contain `Int.mod`, so it is not possible to project the field `mod` from an expression a of type `ℤ`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": true,
+    "segundos": 11.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31229",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4527",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "8534",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `hausdorffMeasure` Note: It is not possible to treat `hausdorffMeasure` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 8 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 4,
+    "vio_campo": false,
+    "segundos": 61.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `hausdorffMeasure` Note: It is not possible to treat `hausdorffMeasure` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 8 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 4,
+    "vio_campo": false,
+    "segundos": 61.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "2532",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Angle`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Angle`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35428",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 8 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 46.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 8 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 46.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "18063",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Mathlib.Vector`",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 42.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Mathlib.Vector`",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 42.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "15433",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "14103",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "38653",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "27487",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `OrderedCommGroup` Note: It is not possible to treat `OrderedCommGroup` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `OrderedCommGroup` Note: It is not possible to treat `OrderedCommGroup` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37990",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `Subgroupoid`",
+    "reparado": "ERROR, pero 10 -> 3 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 31.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `Subgroupoid`",
+    "reparado": "ERROR, pero 10 -> 3 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 31.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "18036",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unknown namespace `FermatLastTheorem`",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unknown namespace `FermatLastTheorem`",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "29528",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32286",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "43269",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument f has type α → β but is expected to have type Box ?m.3 in the application Integrable f",
+    "reparado": "ERROR, pero 10 -> 4 errores; ERROR, pero 4 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 45.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument f has type α → β but is expected to have type Box ?m.3 in the application Integrable f",
+    "reparado": "ERROR, pero 10 -> 4 errores; ERROR, pero 4 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 45.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42021",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unexpected token 'π'; expected '_' or identifier",
+    "reparado": "ERROR, pero 19 -> 3 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unexpected token 'π'; expected '_' or identifier",
+    "reparado": "ERROR, pero 19 -> 3 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "5398",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "40159",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "7559",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 42.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 42.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31879",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "41297",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown namespace `IsStoppingTime`",
+    "reparado": "ERROR, pero 11 -> 7 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown namespace `IsStoppingTime`",
+    "reparado": "ERROR, pero 11 -> 7 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12476",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "15927",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument Ico a b has type Set ℕ but is expected to have type Finset ?m.3 in the application erase (Ico a b)",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument Ico a b has type Set ℕ but is expected to have type Finset ?m.3 in the application erase (Ico a b)",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "1062",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "7676",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "14448",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "11172",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `eLpNorm'` Note: It is not possible to treat `eLpNorm'` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 8 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 45.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `eLpNorm'` Note: It is not possible to treat `eLpNorm'` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 8 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 45.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "6593",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "9591",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `HasBiproduct`",
+    "reparado": "ERROR, pero 10 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `HasBiproduct`",
+    "reparado": "ERROR, pero 10 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "14337",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37608",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35009",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "39463",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero resuelve SimpleGraph; Lean sigue leyendo y da 5 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 38.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero resuelve SimpleGraph; Lean sigue leyendo y da 5 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 38.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4849",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "1749",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `UV`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `UV`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "8155",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12354",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "39736",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37745",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "25638",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown identifier `OrderedRing` Note: It is not possible to treat `OrderedRing` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown identifier `OrderedRing` Note: It is not possible to treat `OrderedRing` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "5998",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "24257",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "7605",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "2384",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "39682",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "1417",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12122",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "8119",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `LinearOrderedField` Note: It is not possible to treat `LinearOrderedField` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `LinearOrderedField` Note: It is not possible to treat `LinearOrderedField` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31407",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `maxPowDiv`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `maxPowDiv`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "13800",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4003",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 3 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 43.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 3 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 43.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "44521",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "35667",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "6651",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 43.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "expected token",
+    "reparado": "ERROR, pero 6 -> 2 errores; ERROR, pero 2 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 43.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "17034",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "14472",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "22956",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28578",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class HPow ℝ≥0∞ ℝ ?m.16 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class HPow ℝ≥0∞ ℝ ?m.16 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4000",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33006",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `Gamma` Note: It is not possible to treat `Gamma` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `Gamma` Note: It is not possible to treat `Gamma` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "2580",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Complex.abs_of_nonneg`",
+    "reparado": "ERROR, pero resuelve MeasureTheory; Lean sigue leyendo y da 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 48.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Complex.abs_of_nonneg`",
+    "reparado": "ERROR, pero resuelve MeasureTheory; Lean sigue leyendo y da 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 48.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "39091",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "6613",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `laurent` Note: It is not possible to treat `laurent` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `laurent` Note: It is not possible to treat `laurent` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "13064",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class Fintype ↑(Iic (Fintype.card α)) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve Iic; Lean sigue leyendo y da 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class Fintype ↑(Iic (Fintype.card α)) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve Iic; Lean sigue leyendo y da 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "23498",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 29.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "30816",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37340",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class HPow ℝ ℝ ?m.15 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class HPow ℝ ℝ ?m.15 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "11103",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `support` Note: It is not possible to treat `support` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `support` Note: It is not possible to treat `support` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "44082",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class OfNat (Fin w) 0 numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is Fin w due to the absence of the instance above Hint: Type class instanc",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class OfNat (Fin w) 0 numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is Fin w due to the absence of the instance above Hint: Type class instanc",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "13330",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "overloaded, errors 26:10 Unknown identifier `eigenspace` Note: It is not possible to treat `eigenspace` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`. 26:10 ",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 15.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "overloaded, errors 26:10 Unknown identifier `eigenspace` Note: It is not possible to treat `eigenspace` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`. 26:10 ",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 15.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "3804",
+   "control": {
+    "estado": "ERROR",
+    "errores": 6,
+    "primer_error": "unknown namespace `PreGaloisCategory`",
+    "reparado": "ERROR, pero 10 -> 6 errores; ERROR, pero resuelve FintypeCat; Lean sigue leyendo y da 6 errores",
+    "compilados": 4,
+    "vio_campo": false,
+    "segundos": 58.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 6,
+    "primer_error": "unknown namespace `PreGaloisCategory`",
+    "reparado": "ERROR, pero 10 -> 6 errores; ERROR, pero resuelve FintypeCat; Lean sigue leyendo y da 6 errores",
+    "compilados": 4,
+    "vio_campo": false,
+    "segundos": 58.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "10613",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "Invalid field `Iteration`: The environment does not contain `CategoryTheory.Functor.Iteration`, so it is not possible to project the field `Iteration` from an expression Φ of type `C ⥤ C`",
+    "reparado": "ERROR, pero 15 -> 8 errores; ERROR, pero 8 -> 4 errores",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 41.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "Invalid field `Iteration`: The environment does not contain `CategoryTheory.Functor.Iteration`, so it is not possible to project the field `Iteration` from an expression Φ of type `C ⥤ C`",
+    "reparado": "ERROR, pero 15 -> 8 errores; ERROR, pero 8 -> 4 errores",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 42.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "34699",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "16429",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "7681",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "28987",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "43621",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `subToSupQuotient` Note: It is not possible to treat `subToSupQuotient` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `subToSupQuotient` Note: It is not possible to treat `subToSupQuotient` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "11456",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37297",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `mulETransformLeft`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `mulETransformLeft`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "33331",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 31.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 31.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "20410",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42528",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "23406",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unexpected token 'π'; expected '}'",
+    "reparado": "ERROR, pero resuelve IsFiniteMeasure, MeasureTheory; Lean sigue leyendo y da 6 errores; ERROR, pero 6 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 48.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "unexpected token 'π'; expected '}'",
+    "reparado": "ERROR, pero resuelve IsFiniteMeasure, MeasureTheory; Lean sigue leyendo y da 6 errores; ERROR, pero 6 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 48.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "43097",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Inducing`",
+    "reparado": "ERROR, pero 4 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Inducing`",
+    "reparado": "ERROR, pero 4 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "16445",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Antiperiodic`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 26.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Antiperiodic`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 25.7
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "10054",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 5 -> 2 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 36.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 5 -> 2 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 37.2
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "36739",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `LocallyIntegrable` Note: It is not possible to treat `LocallyIntegrable` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 9 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 46.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `LocallyIntegrable` Note: It is not possible to treat `LocallyIntegrable` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 9 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 46.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "815",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class HMul (Equiv.Perm α) (Equiv.Perm α) ?m.8 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class HMul (Equiv.Perm α) (Equiv.Perm α) ?m.8 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "30012",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "Unknown identifier `SmoothManifoldWithCorners` Note: It is not possible to treat `SmoothManifoldWithCorners` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 5 -> 4 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "Unknown identifier `SmoothManifoldWithCorners` Note: It is not possible to treat `SmoothManifoldWithCorners` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 5 -> 4 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "22014",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown identifier `get?` Note: It is not possible to treat `get?` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown identifier `get?` Note: It is not possible to treat `get?` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "18407",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 7 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 7 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "8836",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Count`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "unknown namespace `Count`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31577",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Function expected at χ₄ but this term has type ?m.1 Note: Expected a function because this term is being applied to the argument n Hint: The identifier `χ₄` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be tre",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Function expected at χ₄ but this term has type ?m.1 Note: Expected a function because this term is being applied to the argument n Hint: The identifier `χ₄` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be tre",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "39985",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `invUnitsSub` Note: It is not possible to treat `invUnitsSub` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `invUnitsSub` Note: It is not possible to treat `invUnitsSub` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "18866",
+   "control": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "Unknown identifier `GradedObject` Note: It is not possible to treat `GradedObject` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 8 -> 6 errores; ERROR, pero 6 -> 5 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 5,
+    "primer_error": "Unknown identifier `GradedObject` Note: It is not possible to treat `GradedObject` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 8 -> 6 errores; ERROR, pero 6 -> 5 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "44132",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument i has type Fin m but is expected to have type Fin (m + n) in the application (x.shiftLeftZeroExtend n).getMsb i",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument i has type Fin m but is expected to have type Fin (m + n) in the application (x.shiftLeftZeroExtend n).getMsb i",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "23540",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `Matrix.L2OpNorm`",
+    "reparado": "ERROR, pero 6 -> 4 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `Matrix.L2OpNorm`",
+    "reparado": "ERROR, pero 6 -> 4 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "38684",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "41533",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid field `join`: The environment does not contain `Array.join`, so it is not possible to project the field `join` from an expression l of type `Array (Array α)`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": true,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid field `join`: The environment does not contain `Array.join`, so it is not possible to project the field `join` from an expression l of type `Array (Array α)`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": true,
+    "segundos": 11.1
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "8673",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "27159",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 33.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Complex.norm_eq_abs`",
+    "reparado": "ERROR, pero 5 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 33.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "42652",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 11 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 46.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR, pero 11 -> 1 errores; ERROR -> SORRY",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 46.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "5290",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "99",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.9
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12603",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.4
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "21915",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "24815",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `HashMap`",
+    "reparado": "",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `HashMap`",
+    "reparado": "",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "44156",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.7
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37234",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 29.0
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 28.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "2067",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown identifier `log` Note: It is not possible to treat `log` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero resuelve ConvexOn, MeasureTheory; Lean sigue leyendo y da 3 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 45.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown identifier `log` Note: It is not possible to treat `log` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero resuelve ConvexOn, MeasureTheory; Lean sigue leyendo y da 3 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 45.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "26362",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `openEmbedding`: The environment does not contain `TopologicalSpace.Opens.openEmbedding`, so it is not possible to project the field `openEmbedding` from an expression U of type `Opens ↑X`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": true,
+    "segundos": 12.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `openEmbedding`: The environment does not contain `TopologicalSpace.Opens.openEmbedding`, so it is not possible to project the field `openEmbedding` from an expression U of type `Opens ↑X`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": true,
+    "segundos": 11.5
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "37189",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `LinearOrderedField` Note: It is not possible to treat `LinearOrderedField` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 5 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown identifier `LinearOrderedField` Note: It is not possible to treat `LinearOrderedField` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero 5 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "43397",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "10857",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "29186",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Complex.abs_of_nonneg`",
+    "reparado": "ERROR, pero resuelve MeasureTheory; Lean sigue leyendo y da 3 errores; ERROR, pero 3 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 49.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Complex.abs_of_nonneg`",
+    "reparado": "ERROR, pero resuelve MeasureTheory; Lean sigue leyendo y da 3 errores; ERROR, pero 3 -> 1 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 49.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4186",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "16988",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "29252",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 10.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "34575",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown namespace `mappingCone`",
+    "reparado": "ERROR, pero resuelve snd; Lean sigue leyendo y da 7 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 34.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown namespace `mappingCone`",
+    "reparado": "ERROR, pero resuelve snd; Lean sigue leyendo y da 7 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 34.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "31933",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "39582",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `Germ`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unknown namespace `Germ`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "4",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "2550",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `Angle`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 15.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "unknown namespace `Angle`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 15.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "32412",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "30598",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 29.1
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 28.8
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "3267",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class Norm C(↑(Icc 0 1), E) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 5 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 45.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class Norm C(↑(Icc 0 1), E) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 5 -> 3 errores; ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 45.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "27206",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown identifier `multinomial` Note: It is not possible to treat `multinomial` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "Unknown identifier `multinomial` Note: It is not possible to treat `multinomial` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "12320",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "41490",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "965",
+   "control": {
+    "estado": "ERROR",
+    "errores": 49,
+    "primer_error": "Unknown identifier `TopologicalSemiring` Note: It is not possible to treat `TopologicalSemiring` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero resuelve Algebra, CompleteSpace, ContinuousFunctionalCalculus, ContinuousMapZero, NonUnitalContinuousFunctionalCalculus, QuasispectrumRestricts, StarRing; Lean sigue leyendo y da 49 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 34.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 49,
+    "primer_error": "Unknown identifier `TopologicalSemiring` Note: It is not possible to treat `TopologicalSemiring` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "ERROR, pero resuelve Algebra, CompleteSpace, ContinuousFunctionalCalculus, ContinuousMapZero, NonUnitalContinuousFunctionalCalculus, QuasispectrumRestricts, StarRing; Lean sigue leyendo y da 49 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 34.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "26333",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "27360",
+   "control": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown namespace `IsStronglyCocartesian`",
+    "reparado": "ERROR, pero 10 -> 7 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 7,
+    "primer_error": "unknown namespace `IsStronglyCocartesian`",
+    "reparado": "ERROR, pero 10 -> 7 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 41.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "20720",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `modifyNth` Note: It is not possible to treat `modifyNth` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `modifyNth` Note: It is not possible to treat `modifyNth` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "222",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 22.3
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": true,
+    "segundos": 22.6
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "13993",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "936",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `encard` Note: It is not possible to treat `encard` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `encard` Note: It is not possible to treat `encard` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "154",
+   "control": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.8
+   },
+   "tratamiento": {
+    "estado": "SORRY",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SORRY",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "herald",
+   "id": "44286",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `MinSqFacProp` Note: It is not possible to treat `MinSqFacProp` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `MinSqFacProp` Note: It is not possible to treat `MinSqFacProp` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "0 · ¿Cuánto es 127 + 458?",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "1 · Demuestra que (a+b)^2 = a^2 + 2ab + b^2",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "2 · Demuestra que la raíz de 2 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "3 · Demuestra que n^2 es par si y solo si n es par",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "4 · Demuestra que en un grupo el elemento neutro es único",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unexpected end of input; expected ':=' or '|'",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "unexpected end of input; expected ':=' or '|'",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "5 · Demuestra que P implica (Q implica P)",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "6 · Demuestra que la raíz de 4 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "7 · It shows that every vector space has a base.",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument s has type Set V of sort `Type u_2` but is expected to have type Type u_3 of sort `Type (u_3 + 1)` in the application Exists.intro s",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument s has type Set V of sort `Type u_2` but is expected to have type Type u_3 of sort `Type (u_3 + 1)` in the application Exists.intro s",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "8 · It shows that every vector space has a base.",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Application type mismatch: The argument b has type Nonempty (Basis (↑s) K V) of sort `Prop` but is expected to have type Basis (↑s) K V of sort `Type (max u v)` in the application Exists.intro b",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Application type mismatch: The argument b has type Nonempty (Basis (↑s) K V) of sort `Prop` but is expected to have type Basis (↑s) K V of sort `Type (max u v)` in the application Exists.intro b",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "9 · Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsCyclic ↥H Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsCyclic ↥H Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "10 · Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup_isCyclic`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup_isCyclic`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "11 · Demuestra que un grupo de orden primo es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "12 · Demuestra que la intersección de subgrupos es un subgrupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "13 · Demuestra que el orden de un elemento divide al orden del gr",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "14 · Demuestra que un grupo abeliano finito es producto de cíclic",
+   "control": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.343) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 4,
+    "primer_error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.343) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "15 · Demuestra que la raíz de 2 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "16 · Demuestra que los números racionales son numerables",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "17 · Demuestra que todo entero se factoriza en primos de forma ún",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "18 · Demuestra que el conjunto de partes de N no es numerable",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `not_le`: The environment does not contain `And.not_le`, so it is not possible to project the field `not_le` from an expression Cardinal.cantor (Cardinal.mk ℕ) of type Cardinal.mk ℕ ≤ 2 ^ Cardinal.mk ℕ ∧ ¬2 ^ Cardinal.mk ℕ ≤ C",
+    "reparado": "ERROR, pero 3 -> 1 errores; ERROR, pero resuelve Cardinal.cantor; Lean sigue leyendo y da 1 errores",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 33.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Invalid field `not_le`: The environment does not contain `And.not_le`, so it is not possible to project the field `not_le` from an expression Cardinal.cantor (Cardinal.mk ℕ) of type Cardinal.mk ℕ ≤ 2 ^ Cardinal.mk ℕ ∧ ¬2 ^ Cardinal.mk ℕ ≤ C",
+    "reparado": "ERROR, pero 3 -> 1 errores; ERROR, pero resuelve Cardinal.cantor; Lean sigue leyendo y da 1 errores",
+    "compilados": 3,
+    "vio_campo": true,
+    "segundos": 33.9
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "19 · Demuestra que toda sucesión de Cauchy en R converge",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "20 · Demuestra que la serie armónica diverge",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Real.not_summable_iff_tendsto_nat_atTop_of_nonneg`",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Real.not_summable_iff_tendsto_nat_atTop_of_nonneg`",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 26.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "21 · Demuestra que la derivada de una constante es cero",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "22 · Demuestra que toda función derivable es continua",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "23 · Demuestra que toda función continua en un compacto alcanza s",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "24 · Demuestra que un espacio métrico compacto es completo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "25 · Demuestra que la unión de dos conjuntos abierto es abierto",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "26 · Demuestra que todo espacio vectorial tiene una base",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid argument name `R` for function `Module.Basis.exists_basis` Hint: Perhaps you meant one of the following parameter names: • `K`: R̵K̲ • `V`: R̵V̲",
+    "reparado": "ERROR, pero resuelve Module; Lean sigue leyendo y da 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Invalid argument name `R` for function `Module.Basis.exists_basis` Hint: Perhaps you meant one of the following parameter names: • `K`: R̵K̲ • `V`: R̵V̲",
+    "reparado": "ERROR, pero resuelve Module; Lean sigue leyendo y da 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "27 · Demuestra que dos matrices semejantes tienen el mismo determ",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ↑hP.unit in the target expression Ring.inverse P.det * A.det * P.det = A.det n : Type u_1 inst✝² : Fintype n inst✝¹ : DecidableEq n R : Type u_2 inst✝ : CommRing R A P : Mat",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ↑hP.unit in the target expression Ring.inverse P.det * A.det * P.det = A.det n : Type u_1 inst✝² : Fintype n inst✝¹ : DecidableEq n R : Type u_2 inst✝ : CommRing R A P : Mat",
+    "reparado": "ERROR, pero 3 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "28 · Demuestra que los polinomios irreducibles generan ideales ma",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsPrincipalIdealRing K[X] Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve PrincipalIdealRing.isMaximal_of_irreducible; Lean sigue leyendo y da 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.9
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsPrincipalIdealRing K[X] Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve PrincipalIdealRing.isMaximal_of_irreducible; Lean sigue leyendo y da 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "29 · Demuestra que todo anillo finito sin divisores de cero es un",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class CommRing R Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class CommRing R Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "30 · Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "31 · Demuestra que un grupo de orden primo es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.2
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "32 · Demuestra que la intersección de subgrupos es un subgrupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "33 · Demuestra que el orden de un elemento divide al orden del gr",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "34 · Demuestra que un grupo abeliano finito es producto de cíclic",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `AddCommGroup.equiv_directSum_zmod_of_fintype`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 15.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `AddCommGroup.equiv_directSum_zmod_of_fintype`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 15.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "35 · Demuestra que la raíz de 2 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "36 · Demuestra que los números racionales son numerables",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.6
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "37 · Demuestra que todo entero se factoriza en primos de forma ún",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "38 · Demuestra que el conjunto de partes de N no es numerable",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Cardinal.not_countable_of_lt_cardinal_mk`",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Cardinal.not_countable_of_lt_cardinal_mk`",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "39 · Demuestra que toda sucesión de Cauchy en R converge",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "40 · Demuestra que la serie armónica diverge",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.0
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "41 · Demuestra que la derivada de una constante es cero",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "42 · Demuestra que toda función derivable es continua",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "43 · Demuestra que toda función continua en un compacto alcanza s",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "44 · Demuestra que un espacio métrico compacto es completo",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `CompactSpace.complete_of_metricSpace`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.6
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `CompactSpace.complete_of_metricSpace`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.6,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "45 · Demuestra que la unión de dos conjuntos abierto es abierto",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "46 · Demuestra que todo espacio vectorial tiene una base",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument b has type Nonempty (Module.Basis (↑s) K V) of sort `Prop` but is expected to have type Module.Basis (↑s) K V of sort `Type` in the application Nonempty.intro b",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Application type mismatch: The argument b has type Nonempty (Module.Basis (↑s) K V) of sort `Prop` but is expected to have type Module.Basis (↑s) K V of sort `Type` in the application Nonempty.intro b",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "47 · Demuestra que dos matrices semejantes tienen el mismo determ",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Function expected at Ring.inverse_eq_inv' but this term has type Ring.inverse = Inv.inv Note: Expected a function because this term is being applied to the argument hP",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 37.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "Function expected at Ring.inverse_eq_inv' but this term has type Ring.inverse = Inv.inv Note: Expected a function because this term is being applied to the argument hP",
+    "reparado": "ERROR, pero 3 -> 2 errores",
+    "compilados": 3,
+    "vio_campo": false,
+    "segundos": 37.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "48 · Demuestra que los polinomios irreducibles generan ideales ma",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsPrincipalIdealRing (Polynomial K) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve PrincipalIdealRing.isMaximal_of_irreducible; Lean sigue leyendo y da 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class IsPrincipalIdealRing (Polynomial K) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero resuelve PrincipalIdealRing.isMaximal_of_irreducible; Lean sigue leyendo y da 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "49 · Demuestra que todo anillo finito sin divisores de cero es un",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "50 · Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.8
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown identifier `isCyclic_of_subgroup`",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "51 · Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `IsCyclic.exists_generator`",
+    "reparado": "",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `IsCyclic.exists_generator`",
+    "reparado": "",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 23.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "52 · Demuestra que un grupo de orden primo es cíclico",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class Fact (Nat.Prime p) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.4
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "failed to synthesize instance of type class Fact (Nat.Prime p) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 24.4,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "53 · Demuestra que la intersección de subgrupos es un subgrupo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "54 · Demuestra que el orden de un elemento divide al orden del gr",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "55 · Demuestra que un grupo abeliano finito es producto de cíclic",
+   "control": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.343) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.5
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 2,
+    "primer_error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.343) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 14.5,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "56 · Demuestra que la raíz de 2 es irracional",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 28.9,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "57 · Demuestra que los números racionales son numerables",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.0
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 27.0,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "58 · Demuestra que todo entero se factoriza en primos de forma ún",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 11.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "59 · Demuestra que el conjunto de partes de N no es numerable",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal ⊢ ¬Set.univ.Countable",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 22.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal ⊢ ¬Set.univ.Countable",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 22.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "60 · Demuestra que toda sucesión de Cauchy en R converge",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.8
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.8,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "61 · Demuestra que la serie armónica diverge",
+   "control": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.1
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 1,
+    "primer_error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
+    "reparado": "ERROR, pero 2 -> 1 errores",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 30.1,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "62 · Demuestra que la derivada de una constante es cero",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.3
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.3,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "63 · Demuestra que toda función derivable es continua",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.2
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 13.2,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "64 · Demuestra que toda función continua en un compacto alcanza s",
+   "control": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.7
+   },
+   "tratamiento": {
+    "estado": "ERROR",
+    "errores": 3,
+    "primer_error": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "reparado": "",
+    "compilados": 1,
+    "vio_campo": false,
+    "segundos": 12.7,
+    "identico": true
+   }
+  },
+  {
+   "banco": "grabaciones",
+   "id": "65 · Demuestra que un espacio métrico compacto es completo",
+   "control": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.9
+   },
+   "tratamiento": {
+    "estado": "SUCCESS",
+    "errores": 0,
+    "primer_error": "",
+    "reparado": "ERROR -> SUCCESS",
+    "compilados": 2,
+    "vio_campo": false,
+    "segundos": 25.9,
+    "identico": true
+   }
+  }
+ ],
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ }
+}

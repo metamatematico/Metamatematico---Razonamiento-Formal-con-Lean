@@ -1065,8 +1065,8 @@ def fig_architecture():
         DESPUES, "#2dd4bf")
 
     box(10.75, 3.9, 2.55, 1.05, "L4  LIGADURA",
-        f"colímites sobre {_c.get('teoremas_l4', '—')}\nteoremas que Lean aceptó",
-        "#1a0d2e", "#c084fc")
+        f"coocurrencia en {_c.get('teoremas_l4', '—')}\nteoremas · sin lector desde el 22-10",
+        "#1a0d2e", "#6b6f8f")
 
     box(10.75, 5.55, 2.55, 1.15, "Veredicto",
         "verificado · parcial · refutado\nvacuo · sin_teorema · timeout…",
@@ -2513,11 +2513,10 @@ with tab4:
                 st.caption(f"Dominio predominante: **{_ci4['dominant_category']}** "
                            f"· deps: {_ci4.get('n_deps', '?')} "
                            f"· tácticas: {_ci4.get('n_tactics', '?')}")
-            _cr4 = _vd4.get("cr_info", {}) if _vd4_match else {}
-            if _cr4:
-                st.caption(f"CR: {_cr4.get('source_cr','?')} "
-                           f"→ {_cr4.get('action_type','?')} "
-                           f"conf={_cr4.get('confidence','?')}")
+            _acc4 = _vd4.get("accion", "") if _vd4_match else ""
+            if _acc4:
+                st.caption("Acción: " + ("verificar el código que trajiste"
+                                         if _acc4 == "ASSIST" else "responder"))
             st.markdown("**Patrón activado:**")
             for sid in matched_info:
                 if sid in G_tmp:
@@ -2606,7 +2605,7 @@ with tab6:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1469", "78 suites")
+    col3.metric("Tests", "1508", "81 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 

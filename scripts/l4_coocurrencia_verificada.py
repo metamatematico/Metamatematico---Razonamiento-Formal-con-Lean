@@ -1,9 +1,15 @@
 # -*- coding: utf-8 -*-
 """L4: qué conceptos trabajan juntos EN PRUEBAS QUE LEAN ACEPTÓ.
 
-EL PROBLEMA QUE RESUELVE
+NOTA DEL 22-10-2026: el consumidor de esta coocurrencia —el paisaje del
+co-regulador organizativo— se quito con la red de co-reguladores. Sus ligaduras
+nunca fabrican un vertice, y medido no cambiaron el grafo ninguna vez
+(data/descartado.json). La medicion del exceso sigue siendo valida; lo que no
+tiene es quien la lea en tiempo de ejecucion.
+
+EL PROBLEMA QUE RESOLVIA
 ------------------------
-`CoRegulatorNetwork.record_activation` existe para alimentar el paisaje de uso
+`CoRegulatorNetwork.record_activation` existia para alimentar el paisaje de uso
 de CR_org: cuando un grupo de competencias se repite, CR_org lo liga en un
 colímite (Def. 4.1). Es la maquinaria de ligadura del marco de Ehresmann —la
 que podría dar lugar a emergencia, no la emergencia—, y está implementada y

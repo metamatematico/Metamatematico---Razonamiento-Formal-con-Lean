@@ -71,7 +71,9 @@ def main():
              and sort_de.get(a["d"]) != "TACTICA"]
 
     nuevo, k = re.subn(
-        r"(reciben )\d+( flechas y sólo emiten )\d+(, todas hacia las )\d+( estrategias)",
+        # «solo» o «sólo»: la página perdió la tilde y la frase dejó de
+        # actualizarse (solo lo decía este aviso)
+        r"(reciben )\d+( flechas y s[oó]lo emiten )\d+(, todas hacia las )\d+( estrategias)",
         lambda m: "%s%d%s%d%s%d%s" % (m.group(1), entran, m.group(2), len(salen),
                                       m.group(3), len(set(salen)), m.group(4)),
         nuevo, count=1)
@@ -80,16 +82,20 @@ def main():
 
     parches = [
         (r"(<span><b>)\d+(</b> identidades</span>)", str(d["identidades"])),
-        (r"(<b>)[\d ]+ nodos, [\d ]+ morfismos(</b>)",
-         "%s nodos, %s morfismos" % (mil(len(d["nodos"])),
-                                     mil(len(d["aristas"])))),
-        (r'(font-weight:600">)\d+\s*\n?\s*(CONCEPTO</span>)', str(cuenta("CONCEPTO"))),
+        # el encabezado pasó a `<span id="i-…">`, que el script de la página
+        # rellena al cargar; esto es lo que se ve sin él (una miniatura)
+        (r'(<span id="i-nodos">)[\d ]+(</span>)', mil(len(d["nodos"]))),
+        (r'(<span id="i-flechas">)[\d ]+(</span>)', mil(len(d["aristas"]))),
+        (r'(<span id="i-morf">)[\d ]+(</span>)',
+         mil(len(d["aristas"]) + d["identidades"])),
+        # (la leyenda ya no da un número de CONCEPTO —«Solo los CONCEPTO…»—, y el
+        # parche que lo actualizaba avisaba en cada regeneración sin motivo)
         (r'(font-weight:600">)\d+ (MODULO</span>)', str(cuenta("MODULO"))),
         (r'(font-weight:600">)\d+ (TACTICA</span>)', str(cuenta("TACTICA"))),
     ]
     for patron, valor in parches:
         nuevo, k = re.subn(patron, lambda m, v=valor: m.group(1) + v + (
-            " " if not m.group(2).startswith(("CONCEPTO", "</b>")) else
+            " " if not m.group(2).startswith(("CONCEPTO", "</b>", "</span>")) else
             ("\n        " if m.group(2).startswith("CONCEPTO") else "")
         ) + m.group(2), nuevo, count=1)
         if not k:

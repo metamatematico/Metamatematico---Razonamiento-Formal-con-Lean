@@ -17,7 +17,7 @@ import pytest
 from nucleo.types import Skill, PillarType, MorphismType, ActionType
 from nucleo.graph.category import SkillCategory
 from nucleo.lean.solver_cascade import GoalAnalyzer, SOLVER_CASCADE, SolverCascade
-from nucleo.mes.co_regulators import TacticalCoRegulator
+from nucleo.lean.codigo import trae_codigo_lean
 
 
 # =========================================================================
@@ -241,62 +241,6 @@ class TestRelevantContext:
 
 
 # =========================================================================
-# CR_tac Graph-Aware Tests
-# =========================================================================
-
-
-class TestCRTacGraphAware:
-    """Tests for graph-informed tactical co-regulator."""
-
-    def setup_method(self):
-        self.cr_tac = TacticalCoRegulator()
-        self.graph = _build_test_graph()
-
-    def test_keyword_assist_still_works(self):
-        """ASSIST_KEYWORDS should still trigger ASSIST without graph."""
-        result = self.cr_tac.classify_query("prove this theorem")
-        assert result == ActionType.ASSIST
-
-    def test_keyword_response_without_graph(self):
-        """Non-keyword query without graph should be RESPONSE."""
-        result = self.cr_tac.classify_query("hello world")
-        assert result == ActionType.RESPONSE
-
-    def test_graph_skill_with_tactics_returns_assist(self):
-        """Query matching a skill connected to tactics should → ASSIST."""
-        # "ring theory" matches ring-theory, which connects to tactic-ring
-        result = self.cr_tac.classify_query("ring theory question", graph=self.graph)
-        assert result == ActionType.ASSIST
-
-    def test_graph_skill_without_tactics_returns_response(self):
-        """Query matching a skill NOT connected to tactics → RESPONSE."""
-        # "topology" matches point-set-topology, which has no tactic connections
-        result = self.cr_tac.classify_query(
-            "what is point set topology about", graph=self.graph
-        )
-        assert result == ActionType.RESPONSE
-
-    def test_relevant_skills_stored(self):
-        """After classify, _relevant_skills should contain matched skills."""
-        self.cr_tac.classify_query("group theory basics", graph=self.graph)
-        assert len(self.cr_tac._relevant_skills) > 0
-        assert "group-theory" in self.cr_tac._relevant_skills
-
-    def test_relevant_skills_empty_for_keywords(self):
-        """Keyword-based ASSIST should not populate _relevant_skills."""
-        self.cr_tac.classify_query("prove this")
-        # Keywords take the fast path, no graph matching
-        assert self.cr_tac._relevant_skills == []
-
-    def test_graph_none_falls_back(self):
-        """Passing graph=None should not crash, falls back to keywords."""
-        result = self.cr_tac.classify_query("ring theory", graph=None)
-        # "ring" is not in ASSIST_KEYWORDS (only specific Lean keywords are)
-        # so without graph, this should be RESPONSE
-        assert result == ActionType.RESPONSE
-
-
-# =========================================================================
 # Integration Tests
 # =========================================================================
 
@@ -317,18 +261,16 @@ class TestIntegration:
         ring_idx = solver_names.index("ring")
         assert ring_idx <= 1, f"ring at index {ring_idx}, expected <= 1"
 
-    def test_cr_tac_feeds_context_pipeline(self):
-        """CR_tac graph classification + context finding should work together."""
+    def test_una_pregunta_va_al_contexto_del_grafo(self):
+        """Una pregunta sin codigo se responde, y su contexto sale del grafo."""
         from nucleo.core import Nucleo
 
         graph = _build_test_graph()
-        cr_tac = TacticalCoRegulator()
 
-        # 1. CR_tac classifies with graph
-        action = cr_tac.classify_query("ring theory question", graph=graph)
-        assert action == ActionType.ASSIST
+        # 1. sin codigo Lean no hay nada que verificar tal cual: se responde
+        assert not trae_codigo_lean("ring theory question")
 
-        # 2. Context finder uses same graph
+        # 2. el buscador de contexto usa el grafo
         nucleo = Nucleo.__new__(Nucleo)
         ctx = nucleo._find_relevant_context("ring theory question", graph)
         assert "ring-theory" in ctx["relevant_skills"]

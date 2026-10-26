@@ -391,7 +391,7 @@
           <tr><td>2 · los hechos</td><td>Los 183&nbsp;433 hechos siguen en una lista plana. Lo que sí entró es L4: coocurrencia de conceptos sobre 40&nbsp;025 teoremas que Lean aceptó. Y desde el 30-09 Lean da la regla que el plan pedía para <code>sobre: L → C</code>: un teorema cae sobre un concepto si su enunciado menciona una constante que lo denota. De 312&nbsp;346 teoremas, los conceptos reciben una mediana de 559. Como un teorema cae sobre varios conceptos, es una relación y no todavía la proyección <code>loc_L</code></td><td><span class="v v-no">relación, no fibra</span></td></tr>
           <tr><td>3 · las tácticas</td><td>La categoría de estados existe: 24&nbsp;752 estados y 25&nbsp;206 tácticas de LeanWorkbook. Desde el 21 el lazo por pasos la construye en vivo, con una sesión de Lean. Los 9 nodos de táctica siguen en el grafo de conceptos</td><td><span class="v v-si">fuera del grafo</span></td></tr>
           <tr><td>4 · la sintaxis</td><td><code>nucleo/sintaxis/</code> existe. La revisión de sintaxis caza el 60,8&nbsp;% de las roturas frente al 3,6&nbsp;% de una moneda, y corre. El veredicto <code>mal_formada</code> no se añadió: siguen ocho</td><td><span class="v v-si">hecha en parte</span></td></tr>
-          <tr><td>5 · el decisor</td><td><code>nucleo/decisor.py</code>: 13 capacidades, cada una con su evidencia leída de <code>data/</code>; con Lean disponible corren 7. Su nulo, «correr todo», se compara en coste, no en calidad</td><td><span class="v v-si">hecho</span></td></tr>
+          <tr><td>5 · el decisor</td><td><code>nucleo/decisor.py</code>: 14 capacidades, cada una con su evidencia leída de <code>data/</code>; con Lean disponible corren 8. Su nulo, «correr todo», se compara en coste, no en calidad</td><td><span class="v v-si">hecho</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -662,7 +662,7 @@
       <h2>El decisor existe y decide lo que ya estaba decidido</h2>
     </div>
 
-    <p><code>CoRegulatorNetwork.decide()</code> está implementado y cableado en <code>core.py:776</code>. Elige entre <code>RESPONSE</code>, <code>ASSIST</code> y <code>REORGANIZE</code> — que es exactamente la decisión en la que el GNN ya da ~100 % porque la línea base mayoritaria da ~100 %. Decide una pregunta resuelta.</p>
+    <p><code>CoRegulatorNetwork.decide()</code> estaba implementado y cableado en <code>core.py:776</code> —la red se quitó el 22-10-2026: medida, no cambiaba ninguna decisión—. Elegía entre <code>RESPONSE</code>, <code>ASSIST</code> y <code>REORGANIZE</code> — que es exactamente la decisión en la que el GNN ya da ~100 % porque la línea base mayoritaria da ~100 %. Decidía una pregunta resuelta.</p>
 
     <p>Lo que hay que decidir es otra cosa: <strong>qué capacidad actúa en esta consulta, sola o acompañada</strong>. Y ahí está el error de método que arrastra el proyecto: cada capacidad se midió <em>sola</em>, contra su nulo, y se cableó dentro o fuera <em>globalmente</em>.</p>
 

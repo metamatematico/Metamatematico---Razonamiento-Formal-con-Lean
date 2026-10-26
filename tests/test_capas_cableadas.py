@@ -8,9 +8,11 @@ correr. Paso: `TacticRanker` estaba entrenado, guardado en disco y medido
 —1,57 posiciones frente a 2,44 de su nulo, 3,7x menos invocaciones de Lean que
 el orden fijo— y `set_tactic_ranker` NO LO LLAMABA NADIE. El `getattr` de
 `_orden_inteligente` devolvia None en todas las consultas y la cascada corria
-solo con la heuristica. Lo mismo con L4: `cargar_coocurrencia_verificada`
-existia en CR_org y en la fachada, y el paisaje se seguia sembrando con lo que
-el emparejador lexico adivinaba.
+solo con la heuristica. Lo mismo paso con L4: `cargar_coocurrencia_verificada`
+existia en CR_org y nadie la llamaba. Cuando se cableo, resulto que sus
+ligaduras no podian cambiar el grafo —una ligadura nunca fabrica un vertice—,
+y el 22-10-2026 se quito con los co-reguladores (data/descartado.json); queda
+aqui la guardia de los datos, que siguen siendo una medicion valida.
 
 Ninguna de las dos cosas da error. Los tests pasaban, las mediciones eran
 ciertas y la documentacion describia un sistema que no era el que corria. Es
@@ -116,24 +118,6 @@ def test_l3_el_rankeador_devuelve_una_permutacion():
 
 
 # --------------------------------------------------------------------- L4
-def test_l4_core_siembra_el_paisaje_con_teoremas_verificados():
-    """El paisaje no puede alimentarse de las conjeturas del propio grafo."""
-    import io
-    from pathlib import Path
-
-    src = io.open(Path(__file__).resolve().parent.parent / "nucleo" / "core.py",
-                  encoding="utf-8").read()
-
-    assert "cargar_coocurrencia_verificada()" in src, (
-        "core.py no siembra L4: los colimites se ligarian sobre lo que el "
-        "emparejador lexico adivino, no sobre teoremas que Lean acepto")
-
-
-def test_l4_la_fachada_delega_en_cr_org():
-    from nucleo.mes.co_regulators import CoRegulatorNetwork
-
-    assert hasattr(CoRegulatorNetwork, "cargar_coocurrencia_verificada")
-
 
 def test_l4_los_pares_traen_su_exceso_corregido():
     """La correccion por frecuencia es lo que hace fiable la coocurrencia.
