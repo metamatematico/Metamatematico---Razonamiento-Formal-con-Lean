@@ -1,0 +1,4313 @@
+{
+ "que_mide": "cada concepto del carcaj como el par (clase, categoria) que Lean certifica como comprension, y cada flecha DEPENDENCY como instancia sobre el mismo portador (1), funtor sobre Type (2), funtor sin mas (3) o nada encontrado (4)",
+ "nulo": "pares de conceptos sin ninguna flecha entre ellos, con la misma vara: una muestra de 400 (semilla 0) para las instancias y todos para los funtores",
+ "fecha": "2026-10-25",
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ },
+ "largo_max": 3,
+ "entorno": {
+  "constantes_recorridas": 720149,
+  "aristas": 149,
+  "por_tipo": {
+   "nombrado/rfl": 47,
+   "f2/f2": 72,
+   "nombrado/no": 30
+  }
+ },
+ "conceptos": {
+  "denotados": 173,
+  "con_clase_de_un_argumento": 19,
+  "con_categoria_concreta_cerrada": 15,
+  "con_comprension": 12
+ },
+ "flechas": {
+  "pares_dependency": 627,
+  "con_ambos_extremos_denotados": 109,
+  "por_clase": {
+   "1": 14,
+   "2": 2,
+   "fuera": 93
+  }
+ },
+ "contra_el_nulo": {
+  "instancias": {
+   "flechas": [
+    14,
+    14
+   ],
+   "nulo": [
+    52,
+    314
+   ],
+   "p_fisher": 5.3600658266735316e-11
+  },
+  "funtor": {
+   "flechas": [
+    10,
+    11
+   ],
+   "nulo": [
+    38,
+    186
+   ],
+   "p_fisher": 3.049691969853223e-06
+  },
+  "sobre_type": {
+   "flechas": [
+    10,
+    11
+   ],
+   "nulo": [
+    21,
+    186
+   ],
+   "p_fisher": 2.2776099315619918e-08
+  }
+ },
+ "testigo_de_F_no_es_funtor": {
+  "flechas": [
+   {
+    "a": "monoids",
+    "b": "monoids-with-zero",
+    "clase": "1"
+   },
+   {
+    "a": "monoids",
+    "b": "group-theory",
+    "clase": "1"
+   },
+   {
+    "a": "group-theory",
+    "b": "abelian-groups",
+    "clase": "1"
+   },
+   {
+    "a": "abelian-groups",
+    "b": "ring-theory",
+    "clase": "1"
+   }
+  ],
+  "una_clase_por_concepto": null,
+  "una_categoria_por_concepto": {
+   "abelian-groups": "AddCommGrpCat",
+   "group-theory": "GrpCat",
+   "monoids": "MonCat",
+   "monoids-with-zero": "GrpWithZero",
+   "ring-theory": "RingCat"
+  },
+  "con_categorias_se_realizan": 4
+ },
+ "traduccion": {
+  "eleccion": {
+   "abelian-groups": "AddCommGrpCat",
+   "algebraic-topology": "TopCat",
+   "commutative-algebra": "CommRingCat",
+   "compactness": "CompHaus",
+   "finite-sets": "FintypeCat",
+   "group-theory": "GrpCat",
+   "measure-theory": "MeasCat",
+   "monoids": "MonCat",
+   "monoids-with-zero": "GrpWithZero",
+   "partial-orders": "PartOrd",
+   "point-set-topology": "TopCat",
+   "ring-theory": "RingCat",
+   "semigroups": "Semigrp",
+   "semirings": "SemiRingCat"
+  },
+  "busqueda": "entera",
+  "elecciones": 4,
+  "flechas_entre_ellos": 14,
+  "flechas_realizadas": 13,
+  "sin_funtor": [
+   [
+    "monoids-with-zero",
+    "semirings"
+   ]
+  ]
+ },
+ "detalle_conceptos": {
+  "abelian-categories": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Abelian"
+   ]
+  },
+  "abelian-groups": {
+   "clases": [
+    "CommGroup",
+    "AddCommGroup"
+   ],
+   "categorias": [
+    "AddCommGrpCat"
+   ],
+   "comprension": [
+    [
+     "AddCommGrpCat",
+     "AddCommGroup"
+    ]
+   ],
+   "otras": []
+  },
+  "adjunctions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Adjunction"
+   ]
+  },
+  "affine-varieties": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "AlgebraicGeometry.AffineScheme"
+   ]
+  },
+  "algebraic-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "AlgebraicGeometry.Scheme"
+   ]
+  },
+  "algebraic-number-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "NumberField",
+    "FunctionField",
+    "NumberField.RingOfIntegers"
+   ]
+  },
+  "algebraic-topology": {
+   "clases": [],
+   "categorias": [
+    "TopCat"
+   ],
+   "comprension": [],
+   "otras": [
+    "FundamentalGroupoid",
+    "Path.Homotopy",
+    "RelCWComplex",
+    "TopCat.CWComplex",
+    "Topology.RelCWComplex",
+    "Topology.CWComplex"
+   ]
+  },
+  "arithmetic-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "AlgebraicGeometry.Scheme",
+    "AlgebraicGeometry.IsSeparated",
+    "AlgebraicGeometry.LocallyOfFiniteType"
+   ]
+  },
+  "banach-spaces": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "NormedSpace",
+    "CompleteSpace"
+   ]
+  },
+  "bases-and-dimension": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Module.Basis",
+    "LinearIndependent",
+    "Module.finrank"
+   ]
+  },
+  "bilinear-forms": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "LinearMap.BilinForm",
+    "QuadraticForm"
+   ]
+  },
+  "brownian-motion": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ProbabilityTheory.IsBrownianReal"
+   ]
+  },
+  "cardinals": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Cardinal"
+   ]
+  },
+  "cat-basics": {
+   "clases": [
+    "CategoryTheory.Category",
+    "CategoryTheory.CategoryStruct"
+   ],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Cat"
+   ]
+  },
+  "character-modules": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CharacterModule"
+   ]
+  },
+  "character-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "FDRep.character"
+   ]
+  },
+  "circle-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "EuclideanGeometry.Sphere",
+    "EuclideanGeometry.Cospherical",
+    "EuclideanGeometry.Concyclic"
+   ]
+  },
+  "collinearity-coplanarity": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Collinear",
+    "Coplanar"
+   ]
+  },
+  "commutative-algebra": {
+   "clases": [
+    "CommRing"
+   ],
+   "categorias": [
+    "CommRingCat"
+   ],
+   "comprension": [
+    [
+     "CommRingCat",
+     "CommRing"
+    ]
+   ],
+   "otras": [
+    "Ideal",
+    "Ideal.span"
+   ]
+  },
+  "compactness": {
+   "clases": [],
+   "categorias": [
+    "CompHaus"
+   ],
+   "comprension": [],
+   "otras": [
+    "CompactSpace",
+    "IsCompact"
+   ]
+  },
+  "compactness-theorem": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable"
+   ]
+  },
+  "complex-analysis": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "AnalyticOnNhd",
+    "DifferentiableOn"
+   ]
+  },
+  "complex-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsManifold"
+   ]
+  },
+  "conditional-expectation": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "MeasureTheory.condExp"
+   ]
+  },
+  "conformal-maps": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsConformalMap"
+   ]
+  },
+  "congruence-transformations": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Congruent"
+   ]
+  },
+  "connectedness": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ConnectedSpace"
+   ]
+  },
+  "contour-integration": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "circleIntegral"
+   ]
+  },
+  "convexity": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Convex",
+    "ConvexOn",
+    "ConcaveOn"
+   ]
+  },
+  "covering-spaces": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsCoveringMap"
+   ]
+  },
+  "derivations": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Derivation"
+   ]
+  },
+  "derived-category": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "DerivedCategory",
+    "DerivedCategory.Q"
+   ]
+  },
+  "descriptive-set-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "PolishSpace",
+    "StandardBorelSpace"
+   ]
+  },
+  "different-ideal": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "differentIdeal"
+   ]
+  },
+  "differential-forms": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ContinuousAlternatingMap"
+   ]
+  },
+  "differential-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsManifold",
+    "ContMDiff"
+   ]
+  },
+  "differential-topology": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsManifold"
+   ]
+  },
+  "differentiation": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "deriv",
+    "HasDerivAt",
+    "DifferentiableAt",
+    "mfderiv",
+    "TangentBundle"
+   ]
+  },
+  "divisibility-gcd": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "GCDMonoid",
+    "Associates"
+   ]
+  },
+  "division-rings": {
+   "clases": [
+    "DivisionRing",
+    "DivisionSemiring"
+   ],
+   "categorias": [],
+   "comprension": [],
+   "otras": []
+  },
+  "duality-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Module.Dual",
+    "Opposite"
+   ]
+  },
+  "eigen-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Module.End",
+    "Module.End.HasEigenvalue"
+   ]
+  },
+  "elementary-number-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Int",
+    "Nat",
+    "Nat.Prime"
+   ]
+  },
+  "ergodic-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "MeasureTheory.MeasurePreserving",
+    "Ergodic"
+   ]
+  },
+  "euclidean-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "EuclideanSpace",
+    "AffineIsometry"
+   ]
+  },
+  "exact-sequences": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.ShortComplex.Exact"
+   ]
+  },
+  "exponential-logarithm": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Real.exp",
+    "Real.log",
+    "Real.rpow"
+   ]
+  },
+  "extremal-graphs": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "SimpleGraph.IsExtremal",
+    "SimpleGraph.extremalNumber"
+   ]
+  },
+  "field-extensions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Algebra",
+    "IntermediateField"
+   ]
+  },
+  "field-theory": {
+   "clases": [
+    "Field",
+    "Semifield"
+   ],
+   "categorias": [],
+   "comprension": [],
+   "otras": []
+  },
+  "finite-automata": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "DFA",
+    "Language.IsRegular"
+   ]
+  },
+  "finite-fields": {
+   "clases": [
+    "Field",
+    "Fintype"
+   ],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "GaloisField"
+   ]
+  },
+  "finite-sets": {
+   "clases": [
+    "Fintype"
+   ],
+   "categorias": [
+    "FintypeCat"
+   ],
+   "comprension": [
+    [
+     "FintypeCat",
+     "Fintype"
+    ]
+   ],
+   "otras": [
+    "Finset",
+    "Finset.card"
+   ]
+  },
+  "finite-sums": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Finset.sum",
+    "Finset.prod"
+   ]
+  },
+  "flows": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Flow"
+   ]
+  },
+  "fol-metatheory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "FirstOrder.Language",
+    "FirstOrder.Language.Theory",
+    "FirstOrder.Language.LHom"
+   ]
+  },
+  "formal-languages": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Language"
+   ]
+  },
+  "free-groups": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "FreeGroup"
+   ]
+  },
+  "functional-analysis": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ContinuousLinearMap"
+   ]
+  },
+  "functors": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Functor",
+    "CategoryTheory.NatTrans"
+   ]
+  },
+  "fundamental-group": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "FundamentalGroup",
+    "FundamentalGroupoid"
+   ]
+  },
+  "galois-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsGalois",
+    "IntermediateField"
+   ]
+  },
+  "generating-functions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "PowerSeries"
+   ]
+  },
+  "graded-objects": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.GradedObject"
+   ]
+  },
+  "graph-coloring": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "SimpleGraph.Coloring"
+   ]
+  },
+  "graph-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "SimpleGraph"
+   ]
+  },
+  "group-actions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "MulAction",
+    "Action"
+   ]
+  },
+  "group-homomorphisms": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "MonoidHom"
+   ]
+  },
+  "group-theory": {
+   "clases": [
+    "Group",
+    "DivInvMonoid",
+    "SubNegMonoid",
+    "InvolutiveInv",
+    "InvolutiveNeg",
+    "InvOneClass",
+    "NegZeroClass",
+    "DivInvOneMonoid",
+    "SubNegZeroMonoid",
+    "DivisionMonoid",
+    "SubtractionMonoid",
+    "DivisionCommMonoid",
+    "SubtractionCommMonoid",
+    "AddGroup"
+   ],
+   "categorias": [
+    "GrpCat"
+   ],
+   "comprension": [
+    [
+     "GrpCat",
+     "Group"
+    ]
+   ],
+   "otras": [
+    "Subgroup",
+    "MonoidHom"
+   ]
+  },
+  "harmonic-analysis": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "PontryaginDual"
+   ]
+  },
+  "hereditarily-finite-sets": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Lists"
+   ]
+  },
+  "higher-category-theory": {
+   "clases": [
+    "CategoryTheory.Bicategory"
+   ],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "SSet.Quasicategory"
+   ]
+  },
+  "hilbert-spaces": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "InnerProductSpace",
+    "CompleteSpace",
+    "ContinuousLinearMap.adjoint"
+   ]
+  },
+  "holder-continuity": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "HolderWith",
+    "HolderOnWith"
+   ]
+  },
+  "holomorphic-functions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "AnalyticOnNhd"
+   ]
+  },
+  "homogeneous-ideals": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "HomogeneousIdeal",
+    "Ideal.IsHomogeneous"
+   ]
+  },
+  "homogeneous-localization": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "HomogeneousLocalization"
+   ]
+  },
+  "homological-algebra": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "HomologicalComplex",
+    "DerivedCategory"
+   ]
+  },
+  "homological-algebra-cat": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Abelian"
+   ]
+  },
+  "ideal-class-group": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ClassGroup"
+   ]
+  },
+  "ideals-quotient-rings": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Ideal",
+    "Ideal.Quotient",
+    "Ideal.Quotient.mk"
+   ]
+  },
+  "inclusion-exclusion": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Finset.inclusion_exclusion_card_biUnion",
+    "Finset.inclusion_exclusion_sum_biUnion",
+    "IncidenceAlgebra"
+   ]
+  },
+  "infinite-places": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "NumberField.InfinitePlace"
+   ]
+  },
+  "inner-product-spaces": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "InnerProductSpace"
+   ]
+  },
+  "intervals": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Set.Icc",
+    "Set.Ioo",
+    "Set.Ico",
+    "Set.Ioc"
+   ]
+  },
+  "kan-extensions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Functor.IsLeftKanExtension"
+   ]
+  },
+  "large-cardinals": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Cardinal.IsInaccessible"
+   ]
+  },
+  "lebesgue-integration": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "MeasureTheory.integral"
+   ]
+  },
+  "left-invariant-derivations": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "LeftInvariantDerivation"
+   ]
+  },
+  "lie-algebra-morphisms": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "LieHom",
+    "LieModuleHom"
+   ]
+  },
+  "lie-algebras": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "LieAlgebra"
+   ]
+  },
+  "lie-groups": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "LieGroup"
+   ]
+  },
+  "limit-theorems": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ProbabilityTheory.strong_law_ae"
+   ]
+  },
+  "limits": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Limits.Cone",
+    "CategoryTheory.Limits.HasLimits"
+   ]
+  },
+  "limits-continuity": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ContinuousAt"
+   ]
+  },
+  "linear-algebra": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Module",
+    "LinearMap",
+    "Matrix",
+    "ModuleCat",
+    "FGModuleCat"
+   ]
+  },
+  "localization": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsLocalization"
+   ]
+  },
+  "markov-chains": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ProbabilityTheory.Kernel",
+    "PMF"
+   ]
+  },
+  "martingale-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "MeasureTheory.Martingale",
+    "MeasureTheory.Filtration"
+   ]
+  },
+  "matchings": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "SimpleGraph.Subgraph.IsMatching"
+   ]
+  },
+  "measure-theory": {
+   "clases": [
+    "MeasurableSpace"
+   ],
+   "categorias": [
+    "MeasCat"
+   ],
+   "comprension": [
+    [
+     "MeasCat",
+     "MeasurableSpace"
+    ]
+   ],
+   "otras": [
+    "MeasureTheory.Measure",
+    "MeasureTheory.Integrable",
+    "MeasCat.Giry",
+    "CategoryTheory.Kleisli"
+   ]
+  },
+  "metric-spaces": {
+   "clases": [
+    "MetricSpace"
+   ],
+   "categorias": [],
+   "comprension": [],
+   "otras": []
+  },
+  "model-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "FirstOrder.Language.Structure",
+    "FirstOrder.Language.ElementaryEmbedding"
+   ]
+  },
+  "modular-arithmetic": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ZMod",
+    "ZMod.castHom"
+   ]
+  },
+  "modular-forms": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ModularForm"
+   ]
+  },
+  "module-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ModuleCat"
+   ]
+  },
+  "monads": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Monad",
+    "CategoryTheory.Kleisli"
+   ]
+  },
+  "monoidal-categories": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.MonoidalCategory",
+    "CategoryTheory.BraidedCategory",
+    "CategoryTheory.MonObj"
+   ]
+  },
+  "monoids": {
+   "clases": [
+    "Monoid",
+    "CommMonoid",
+    "AddMonoid",
+    "AddCommMonoid",
+    "LeftCancelMonoid",
+    "RightCancelMonoid",
+    "CancelMonoid",
+    "CancelCommMonoid",
+    "AddLeftCancelMonoid",
+    "AddRightCancelMonoid",
+    "AddCancelMonoid",
+    "AddCancelCommMonoid"
+   ],
+   "categorias": [
+    "MonCat"
+   ],
+   "comprension": [
+    [
+     "MonCat",
+     "Monoid"
+    ]
+   ],
+   "otras": []
+  },
+  "monoids-with-zero": {
+   "clases": [
+    "MonoidWithZero",
+    "GroupWithZero",
+    "MulZeroClass",
+    "SemigroupWithZero",
+    "MulZeroOneClass",
+    "CommMonoidWithZero",
+    "CommGroupWithZero"
+   ],
+   "categorias": [
+    "GrpWithZero"
+   ],
+   "comprension": [
+    [
+     "GrpWithZero",
+     "GroupWithZero"
+    ]
+   ],
+   "otras": [
+    "MonoidWithZeroHom"
+   ]
+  },
+  "nat-trans": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.NatTrans"
+   ]
+  },
+  "noetherian-rings": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsNoetherianRing"
+   ]
+  },
+  "number-fields": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "NumberField"
+   ]
+  },
+  "operator-theory": {
+   "clases": [
+    "CStarAlgebra"
+   ],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ContinuousLinearMap"
+   ]
+  },
+  "ordered-rings": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsStrictOrderedRing",
+    "IsOrderedRing"
+   ]
+  },
+  "ordinals": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Ordinal"
+   ]
+  },
+  "p-adic-valuations": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Valuation",
+    "Padic",
+    "PadicInt"
+   ]
+  },
+  "partial-functions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "PFun"
+   ]
+  },
+  "partial-orders": {
+   "clases": [
+    "PartialOrder",
+    "LinearOrder"
+   ],
+   "categorias": [
+    "PartOrd"
+   ],
+   "comprension": [
+    [
+     "PartOrd",
+     "PartialOrder"
+    ]
+   ],
+   "otras": []
+  },
+  "partial-recursive-functions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Partrec",
+    "Computable"
+   ]
+  },
+  "partitions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Nat.Partition",
+    "YoungDiagram"
+   ]
+  },
+  "point-set-topology": {
+   "clases": [
+    "TopologicalSpace"
+   ],
+   "categorias": [
+    "TopCat"
+   ],
+   "comprension": [
+    [
+     "TopCat",
+     "TopologicalSpace"
+    ]
+   ],
+   "otras": [
+    "IsOpen",
+    "Continuous"
+   ]
+  },
+  "polynomial-rings": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Polynomial",
+    "MvPolynomial"
+   ]
+  },
+  "prime-factorization": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Nat.factorization",
+    "Nat.primeFactors"
+   ]
+  },
+  "primitive-recursive-functions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Primrec"
+   ]
+  },
+  "probability-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ProbabilityTheory.Kernel",
+    "ProbabilityTheory.IsMarkovKernel"
+   ]
+  },
+  "projective-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Projectivization"
+   ]
+  },
+  "projective-injective-modules": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Module.Projective",
+    "Module.Injective",
+    "CategoryTheory.Injective"
+   ]
+  },
+  "projective-spectrum": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ProjectiveSpectrum"
+   ]
+  },
+  "projective-varieties": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "AlgebraicGeometry.Proj"
+   ]
+  },
+  "quadratic-residues": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "legendreSym",
+    "jacobiSym"
+   ]
+  },
+  "quotient-groups": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "QuotientGroup.mk'"
+   ]
+  },
+  "random-variables": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Measurable",
+    "MeasureTheory.AEEqFun",
+    "ProbabilityTheory.Kernel"
+   ]
+  },
+  "real-analysis": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Real",
+    "Irrational",
+    "Rat"
+   ]
+  },
+  "representation-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Rep",
+    "FDRep",
+    "Representation"
+   ]
+  },
+  "riemann-integration": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "BoxIntegral.integral",
+    "intervalIntegral"
+   ]
+  },
+  "riemann-zeta": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "riemannZeta",
+    "LSeries"
+   ]
+  },
+  "riemannian-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsRiemannianManifold",
+    "Bundle.RiemannianMetric"
+   ]
+  },
+  "ring-theory": {
+   "clases": [
+    "Ring",
+    "NonUnitalNonAssocRing",
+    "NonUnitalRing",
+    "NonAssocRing",
+    "NonUnitalCommRing",
+    "NonUnitalNonAssocCommRing",
+    "NonAssocCommRing"
+   ],
+   "categorias": [
+    "RingCat"
+   ],
+   "comprension": [
+    [
+     "RingCat",
+     "Ring"
+    ]
+   ],
+   "otras": [
+    "Ideal",
+    "RingHom"
+   ]
+  },
+  "rotation-number": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CircleDeg1Lift",
+    "CircleDeg1Lift.translationNumber"
+   ]
+  },
+  "schemes": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "AlgebraicGeometry.Scheme"
+   ]
+  },
+  "semigroups": {
+   "clases": [
+    "Semigroup",
+    "CommSemigroup",
+    "AddSemigroup",
+    "AddCommSemigroup",
+    "CommMagma",
+    "AddCommMagma",
+    "LeftCancelSemigroup",
+    "RightCancelSemigroup",
+    "AddLeftCancelSemigroup",
+    "AddRightCancelSemigroup",
+    "MulOne",
+    "AddZero",
+    "MulOneClass",
+    "AddZeroClass"
+   ],
+   "categorias": [
+    "Semigrp",
+    "MagmaCat"
+   ],
+   "comprension": [
+    [
+     "Semigrp",
+     "Semigroup"
+    ]
+   ],
+   "otras": [
+    "MulHom"
+   ]
+  },
+  "semilinear-sets": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsSemilinearSet",
+    "IsLinearSet"
+   ]
+  },
+  "semirings": {
+   "clases": [
+    "Semiring",
+    "CommSemiring",
+    "Distrib",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalSemiring",
+    "NonAssocSemiring",
+    "NonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring",
+    "NonAssocCommSemiring"
+   ],
+   "categorias": [
+    "SemiRingCat",
+    "CommSemiRingCat"
+   ],
+   "comprension": [
+    [
+     "SemiRingCat",
+     "Semiring"
+    ],
+    [
+     "CommSemiRingCat",
+     "CommSemiring"
+    ]
+   ],
+   "otras": []
+  },
+  "separation-axioms": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "T0Space",
+    "T2Space"
+   ]
+  },
+  "sequences-series": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Filter.Tendsto",
+    "Filter.atTop",
+    "CauchySeq",
+    "HasSum"
+   ]
+  },
+  "sets": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Set",
+    "Set.image",
+    "Set.preimage"
+   ]
+  },
+  "sheafed-space-complexes": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "AlgebraicGeometry.SheafedSpace"
+   ]
+  },
+  "similarity-transformations": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Similar"
+   ]
+  },
+  "simplex-category": {
+   "clases": [],
+   "categorias": [
+    "SimplexCategory"
+   ],
+   "comprension": [],
+   "otras": []
+  },
+  "slash-invariant-forms": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "SlashInvariantForm"
+   ]
+  },
+  "smooth-manifolds": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsManifold"
+   ]
+  },
+  "solvable-groups": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "IsSolvable"
+   ]
+  },
+  "spectral-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "spectrum",
+    "ContinuousFunctionalCalculus"
+   ]
+  },
+  "splitting-fields": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Polynomial.SplittingField",
+    "Polynomial.IsSplittingField"
+   ]
+  },
+  "stochastic-processes": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "MeasureTheory.Filtration",
+    "MeasureTheory.Adapted"
+   ]
+  },
+  "subgroups-cosets": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Subgroup",
+    "QuotientGroup",
+    "QuotientGroup.mk"
+   ]
+  },
+  "sylow-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Sylow",
+    "Sylow.mulAction"
+   ]
+  },
+  "tensor-products": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "TensorProduct"
+   ]
+  },
+  "topos-theory": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Classifier",
+    "CategoryTheory.Sheaf"
+   ]
+  },
+  "triangle-geometry": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Affine.Triangle",
+    "EuclideanGeometry",
+    "EuclideanGeometry.angle"
+   ]
+  },
+  "trigonometric-functions": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Real.sin",
+    "Real.cos",
+    "Real.tan"
+   ]
+  },
+  "turing-degrees": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "TuringDegree"
+   ]
+  },
+  "turing-machines": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Turing.TM0.Machine"
+   ]
+  },
+  "ultraproducts": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Filter.Germ"
+   ]
+  },
+  "unique-factorization": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "UniqueFactorizationMonoid"
+   ]
+  },
+  "unit-circle": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Circle"
+   ]
+  },
+  "universal-properties": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.Limits.IsInitial",
+    "CategoryTheory.Limits.IsTerminal",
+    "CategoryTheory.Limits.IsLimit",
+    "CategoryTheory.Limits.IsColimit",
+    "CategoryTheory.Functor.IsRepresentable"
+   ]
+  },
+  "upper-half-plane": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "UpperHalfPlane"
+   ]
+  },
+  "yoneda-lemma": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "CategoryTheory.yoneda",
+    "CategoryTheory.yonedaEquiv"
+   ]
+  },
+  "zfc-axioms": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ZFSet.ext",
+    "ZFSet.notMem_empty",
+    "ZFSet.mem_pair",
+    "ZFSet.mem_sUnion",
+    "ZFSet.mem_powerset",
+    "ZFSet.mem_sep",
+    "ZFSet.mem_image",
+    "ZFSet.omega_zero",
+    "ZFSet.omega_succ",
+    "ZFSet.regularity"
+   ]
+  },
+  "zfc-classes": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "Class"
+   ]
+  },
+  "zfc-sets": {
+   "clases": [],
+   "categorias": [],
+   "comprension": [],
+   "otras": [
+    "ZFSet"
+   ]
+  }
+ },
+ "detalle_flechas": [
+  {
+   "a": "abelian-groups",
+   "b": "ring-theory",
+   "clase": "1",
+   "instancias": [
+    [
+     "Ring",
+     "AddCommGroup"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "AddCommGroup"
+    ],
+    [
+     "NonUnitalRing",
+     "AddCommGroup"
+    ],
+    [
+     "NonAssocRing",
+     "AddCommGroup"
+    ],
+    [
+     "NonUnitalCommRing",
+     "AddCommGroup"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "AddCommGroup"
+    ],
+    [
+     "NonAssocCommRing",
+     "AddCommGroup"
+    ]
+   ],
+   "sobre_type": {
+    "desde": "RingCat",
+    "hasta": "AddCommGrpCat",
+    "cadena": [
+     "RingCat.hasForgetToAddCommGrp"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "RingCat",
+    "hasta": "AddCommGrpCat",
+    "cadena": [
+     "RingCat.hasForgetToAddCommGrp"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "algebraic-geometry",
+   "b": "affine-varieties",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "algebraic-geometry",
+   "b": "schemes",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "cardinals",
+   "b": "large-cardinals",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "cat-basics",
+   "b": "functors",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "cat-basics",
+   "b": "monoidal-categories",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "commutative-algebra",
+   "b": "algebraic-geometry",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "commutative-algebra",
+   "b": "different-ideal",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "commutative-algebra",
+   "b": "field-theory",
+   "clase": "1",
+   "instancias": [
+    [
+     "Field",
+     "CommRing"
+    ]
+   ],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": true,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "commutative-algebra",
+   "b": "homogeneous-ideals",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "commutative-algebra",
+   "b": "homogeneous-localization",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "complex-analysis",
+   "b": "holomorphic-functions",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "derivations",
+   "b": "left-invariant-derivations",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "differential-geometry",
+   "b": "lie-groups",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "division-rings",
+   "b": "field-theory",
+   "clase": "1",
+   "instancias": [
+    [
+     "Field",
+     "DivisionRing"
+    ],
+    [
+     "Field",
+     "DivisionSemiring"
+    ],
+    [
+     "Semifield",
+     "DivisionSemiring"
+    ]
+   ],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": true,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "exact-sequences",
+   "b": "abelian-categories",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "exact-sequences",
+   "b": "derived-category",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "exact-sequences",
+   "b": "homological-algebra",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "field-extensions",
+   "b": "finite-fields",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "field-extensions",
+   "b": "galois-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "field-extensions",
+   "b": "number-fields",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "field-extensions",
+   "b": "splitting-fields",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "field-theory",
+   "b": "algebraic-number-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "field-theory",
+   "b": "field-extensions",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "finite-sets",
+   "b": "finite-sums",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "finite-sums",
+   "b": "sequences-series",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "fol-metatheory",
+   "b": "model-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "functional-analysis",
+   "b": "banach-spaces",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "functional-analysis",
+   "b": "hilbert-spaces",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "functors",
+   "b": "adjunctions",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "functors",
+   "b": "limits",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "functors",
+   "b": "nat-trans",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "functors",
+   "b": "yoneda-lemma",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "graph-theory",
+   "b": "graph-coloring",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "group-actions",
+   "b": "representation-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "group-actions",
+   "b": "sylow-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "group-homomorphisms",
+   "b": "quotient-groups",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "group-theory",
+   "b": "abelian-groups",
+   "clase": "1",
+   "instancias": [
+    [
+     "CommGroup",
+     "Group"
+    ],
+    [
+     "CommGroup",
+     "DivInvMonoid"
+    ],
+    [
+     "CommGroup",
+     "InvolutiveInv"
+    ],
+    [
+     "CommGroup",
+     "InvOneClass"
+    ],
+    [
+     "CommGroup",
+     "DivInvOneMonoid"
+    ],
+    [
+     "CommGroup",
+     "DivisionMonoid"
+    ],
+    [
+     "CommGroup",
+     "DivisionCommMonoid"
+    ],
+    [
+     "AddCommGroup",
+     "SubNegMonoid"
+    ],
+    [
+     "AddCommGroup",
+     "InvolutiveNeg"
+    ],
+    [
+     "AddCommGroup",
+     "NegZeroClass"
+    ],
+    [
+     "AddCommGroup",
+     "SubNegZeroMonoid"
+    ],
+    [
+     "AddCommGroup",
+     "SubtractionMonoid"
+    ],
+    [
+     "AddCommGroup",
+     "SubtractionCommMonoid"
+    ],
+    [
+     "AddCommGroup",
+     "AddGroup"
+    ]
+   ],
+   "sobre_type": {
+    "desde": "AddCommGrpCat",
+    "hasta": "GrpCat",
+    "cadena": [
+     "AddCommGrpCat.hasForgetToAddGroup",
+     "AddGrpCat.toGrp"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "AddCommGrpCat",
+    "hasta": "GrpCat",
+    "cadena": [
+     "AddCommGrpCat.hasForgetToAddGroup",
+     "AddGrpCat.toGrp"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "group-theory",
+   "b": "group-actions",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "group-theory",
+   "b": "representation-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "group-theory",
+   "b": "ring-theory",
+   "clase": "1",
+   "instancias": [
+    [
+     "Ring",
+     "SubNegMonoid"
+    ],
+    [
+     "Ring",
+     "InvolutiveNeg"
+    ],
+    [
+     "Ring",
+     "NegZeroClass"
+    ],
+    [
+     "Ring",
+     "SubNegZeroMonoid"
+    ],
+    [
+     "Ring",
+     "SubtractionMonoid"
+    ],
+    [
+     "Ring",
+     "SubtractionCommMonoid"
+    ],
+    [
+     "Ring",
+     "AddGroup"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "SubNegMonoid"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "InvolutiveNeg"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "NegZeroClass"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "SubNegZeroMonoid"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "SubtractionMonoid"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "SubtractionCommMonoid"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "AddGroup"
+    ],
+    [
+     "NonUnitalRing",
+     "SubNegMonoid"
+    ],
+    [
+     "NonUnitalRing",
+     "InvolutiveNeg"
+    ],
+    [
+     "NonUnitalRing",
+     "NegZeroClass"
+    ],
+    [
+     "NonUnitalRing",
+     "SubNegZeroMonoid"
+    ],
+    [
+     "NonUnitalRing",
+     "SubtractionMonoid"
+    ],
+    [
+     "NonUnitalRing",
+     "SubtractionCommMonoid"
+    ],
+    [
+     "NonUnitalRing",
+     "AddGroup"
+    ],
+    [
+     "NonAssocRing",
+     "SubNegMonoid"
+    ],
+    [
+     "NonAssocRing",
+     "InvolutiveNeg"
+    ],
+    [
+     "NonAssocRing",
+     "NegZeroClass"
+    ],
+    [
+     "NonAssocRing",
+     "SubNegZeroMonoid"
+    ],
+    [
+     "NonAssocRing",
+     "SubtractionMonoid"
+    ],
+    [
+     "NonAssocRing",
+     "SubtractionCommMonoid"
+    ],
+    [
+     "NonAssocRing",
+     "AddGroup"
+    ],
+    [
+     "NonUnitalCommRing",
+     "SubNegMonoid"
+    ],
+    [
+     "NonUnitalCommRing",
+     "InvolutiveNeg"
+    ],
+    [
+     "NonUnitalCommRing",
+     "NegZeroClass"
+    ],
+    [
+     "NonUnitalCommRing",
+     "SubNegZeroMonoid"
+    ],
+    [
+     "NonUnitalCommRing",
+     "SubtractionMonoid"
+    ],
+    [
+     "NonUnitalCommRing",
+     "SubtractionCommMonoid"
+    ],
+    [
+     "NonUnitalCommRing",
+     "AddGroup"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "SubNegMonoid"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "InvolutiveNeg"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "NegZeroClass"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "SubNegZeroMonoid"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "SubtractionMonoid"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "SubtractionCommMonoid"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "AddGroup"
+    ],
+    [
+     "NonAssocCommRing",
+     "SubNegMonoid"
+    ],
+    [
+     "NonAssocCommRing",
+     "InvolutiveNeg"
+    ],
+    [
+     "NonAssocCommRing",
+     "NegZeroClass"
+    ],
+    [
+     "NonAssocCommRing",
+     "SubNegZeroMonoid"
+    ],
+    [
+     "NonAssocCommRing",
+     "SubtractionMonoid"
+    ],
+    [
+     "NonAssocCommRing",
+     "SubtractionCommMonoid"
+    ],
+    [
+     "NonAssocCommRing",
+     "AddGroup"
+    ]
+   ],
+   "sobre_type": {
+    "desde": "RingCat",
+    "hasta": "GrpCat",
+    "cadena": [
+     "RingCat.hasForgetToAddCommGrp",
+     "AddCommGrpCat.hasForgetToAddGroup",
+     "AddGrpCat.toGrp"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "RingCat",
+    "hasta": "GrpCat",
+    "cadena": [
+     "RingCat.hasForgetToAddCommGrp",
+     "AddCommGrpCat.hasForgetToAddGroup",
+     "AddGrpCat.toGrp"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 4
+  },
+  {
+   "a": "group-theory",
+   "b": "subgroups-cosets",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "homological-algebra-cat",
+   "b": "homological-algebra",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ideals-quotient-rings",
+   "b": "localization",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ideals-quotient-rings",
+   "b": "noetherian-rings",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ideals-quotient-rings",
+   "b": "unique-factorization",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "lie-algebras",
+   "b": "lie-algebra-morphisms",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "limits",
+   "b": "universal-properties",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "limits-continuity",
+   "b": "differentiation",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "limits-continuity",
+   "b": "riemann-integration",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "linear-algebra",
+   "b": "bases-and-dimension",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "linear-algebra",
+   "b": "bilinear-forms",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "linear-algebra",
+   "b": "convexity",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "linear-algebra",
+   "b": "eigen-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "linear-algebra",
+   "b": "inner-product-spaces",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "measure-theory",
+   "b": "conditional-expectation",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "measure-theory",
+   "b": "ergodic-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "measure-theory",
+   "b": "lebesgue-integration",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "modular-arithmetic",
+   "b": "quadratic-residues",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "module-theory",
+   "b": "exact-sequences",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "module-theory",
+   "b": "projective-injective-modules",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "module-theory",
+   "b": "representation-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "monoids",
+   "b": "finite-sums",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "monoids",
+   "b": "group-theory",
+   "clase": "1",
+   "instancias": [
+    [
+     "Group",
+     "Monoid"
+    ],
+    [
+     "Group",
+     "LeftCancelMonoid"
+    ],
+    [
+     "Group",
+     "RightCancelMonoid"
+    ],
+    [
+     "Group",
+     "CancelMonoid"
+    ],
+    [
+     "DivInvMonoid",
+     "Monoid"
+    ],
+    [
+     "SubNegMonoid",
+     "AddMonoid"
+    ],
+    [
+     "DivInvOneMonoid",
+     "Monoid"
+    ],
+    [
+     "SubNegZeroMonoid",
+     "AddMonoid"
+    ],
+    [
+     "DivisionMonoid",
+     "Monoid"
+    ],
+    [
+     "SubtractionMonoid",
+     "AddMonoid"
+    ],
+    [
+     "DivisionCommMonoid",
+     "Monoid"
+    ],
+    [
+     "DivisionCommMonoid",
+     "CommMonoid"
+    ],
+    [
+     "SubtractionCommMonoid",
+     "AddMonoid"
+    ],
+    [
+     "SubtractionCommMonoid",
+     "AddCommMonoid"
+    ],
+    [
+     "AddGroup",
+     "AddMonoid"
+    ],
+    [
+     "AddGroup",
+     "AddLeftCancelMonoid"
+    ],
+    [
+     "AddGroup",
+     "AddRightCancelMonoid"
+    ],
+    [
+     "AddGroup",
+     "AddCancelMonoid"
+    ]
+   ],
+   "sobre_type": {
+    "desde": "GrpCat",
+    "hasta": "MonCat",
+    "cadena": [
+     "GrpCat.hasForgetToMonCat"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "GrpCat",
+    "hasta": "MonCat",
+    "cadena": [
+     "GrpCat.hasForgetToMonCat"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "monoids",
+   "b": "monoids-with-zero",
+   "clase": "1",
+   "instancias": [
+    [
+     "MonoidWithZero",
+     "Monoid"
+    ],
+    [
+     "GroupWithZero",
+     "Monoid"
+    ],
+    [
+     "CommMonoidWithZero",
+     "Monoid"
+    ],
+    [
+     "CommMonoidWithZero",
+     "CommMonoid"
+    ],
+    [
+     "CommGroupWithZero",
+     "Monoid"
+    ],
+    [
+     "CommGroupWithZero",
+     "CommMonoid"
+    ]
+   ],
+   "sobre_type": {
+    "desde": "GrpWithZero",
+    "hasta": "MonCat",
+    "cadena": [
+     "GrpWithZero.hasForgetToMon"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "GrpWithZero",
+    "hasta": "MonCat",
+    "cadena": [
+     "GrpWithZero.hasForgetToMon"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "monoids-with-zero",
+   "b": "division-rings",
+   "clase": "1",
+   "instancias": [
+    [
+     "DivisionRing",
+     "MonoidWithZero"
+    ],
+    [
+     "DivisionRing",
+     "GroupWithZero"
+    ],
+    [
+     "DivisionRing",
+     "MulZeroClass"
+    ],
+    [
+     "DivisionRing",
+     "SemigroupWithZero"
+    ],
+    [
+     "DivisionRing",
+     "MulZeroOneClass"
+    ],
+    [
+     "DivisionSemiring",
+     "MonoidWithZero"
+    ],
+    [
+     "DivisionSemiring",
+     "GroupWithZero"
+    ],
+    [
+     "DivisionSemiring",
+     "MulZeroClass"
+    ],
+    [
+     "DivisionSemiring",
+     "SemigroupWithZero"
+    ],
+    [
+     "DivisionSemiring",
+     "MulZeroOneClass"
+    ]
+   ],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": true,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "monoids-with-zero",
+   "b": "semirings",
+   "clase": "1",
+   "instancias": [
+    [
+     "Semiring",
+     "MonoidWithZero"
+    ],
+    [
+     "Semiring",
+     "MulZeroClass"
+    ],
+    [
+     "Semiring",
+     "SemigroupWithZero"
+    ],
+    [
+     "Semiring",
+     "MulZeroOneClass"
+    ],
+    [
+     "CommSemiring",
+     "MonoidWithZero"
+    ],
+    [
+     "CommSemiring",
+     "MulZeroClass"
+    ],
+    [
+     "CommSemiring",
+     "SemigroupWithZero"
+    ],
+    [
+     "CommSemiring",
+     "MulZeroOneClass"
+    ],
+    [
+     "CommSemiring",
+     "CommMonoidWithZero"
+    ],
+    [
+     "NonUnitalNonAssocSemiring",
+     "MulZeroClass"
+    ],
+    [
+     "NonUnitalSemiring",
+     "MulZeroClass"
+    ],
+    [
+     "NonUnitalSemiring",
+     "SemigroupWithZero"
+    ],
+    [
+     "NonAssocSemiring",
+     "MulZeroClass"
+    ],
+    [
+     "NonAssocSemiring",
+     "MulZeroOneClass"
+    ],
+    [
+     "NonUnitalNonAssocCommSemiring",
+     "MulZeroClass"
+    ],
+    [
+     "NonUnitalCommSemiring",
+     "MulZeroClass"
+    ],
+    [
+     "NonUnitalCommSemiring",
+     "SemigroupWithZero"
+    ],
+    [
+     "NonAssocCommSemiring",
+     "MulZeroClass"
+    ],
+    [
+     "NonAssocCommSemiring",
+     "MulZeroOneClass"
+    ]
+   ],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ordered-rings",
+   "b": "real-analysis",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "partial-orders",
+   "b": "intervals",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "partial-orders",
+   "b": "ordered-rings",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "algebraic-topology",
+   "clase": "2",
+   "instancias": [],
+   "sobre_type": {
+    "desde": "TopCat",
+    "hasta": "TopCat",
+    "cadena": [],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "TopCat",
+    "hasta": "TopCat",
+    "cadena": [],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": false,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "compactness",
+   "clase": "2",
+   "instancias": [],
+   "sobre_type": {
+    "desde": "CompHaus",
+    "hasta": "TopCat",
+    "cadena": [
+     "compHausToTop"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "CompHaus",
+    "hasta": "TopCat",
+    "cadena": [
+     "compHausToTop"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": false,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "connectedness",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "descriptive-set-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "differential-geometry",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "differential-topology",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "ergodic-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "functional-analysis",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "holder-continuity",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "separation-axioms",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "point-set-topology",
+   "b": "sheafed-space-complexes",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "probability-theory",
+   "b": "martingale-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "complex-analysis",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "differential-geometry",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "exponential-logarithm",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "limits-continuity",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "measure-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "metric-spaces",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "probability-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "sequences-series",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "real-analysis",
+   "b": "trigonometric-functions",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "representation-theory",
+   "b": "character-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ring-theory",
+   "b": "commutative-algebra",
+   "clase": "1",
+   "instancias": [
+    [
+     "CommRing",
+     "Ring"
+    ],
+    [
+     "CommRing",
+     "NonUnitalNonAssocRing"
+    ],
+    [
+     "CommRing",
+     "NonUnitalRing"
+    ],
+    [
+     "CommRing",
+     "NonAssocRing"
+    ],
+    [
+     "CommRing",
+     "NonUnitalCommRing"
+    ],
+    [
+     "CommRing",
+     "NonUnitalNonAssocCommRing"
+    ],
+    [
+     "CommRing",
+     "NonAssocCommRing"
+    ]
+   ],
+   "sobre_type": {
+    "desde": "CommRingCat",
+    "hasta": "RingCat",
+    "cadena": [
+     "CommRingCat.hasForgetToRingCat"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "CommRingCat",
+    "hasta": "RingCat",
+    "cadena": [
+     "CommRingCat.hasForgetToRingCat"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ring-theory",
+   "b": "division-rings",
+   "clase": "1",
+   "instancias": [
+    [
+     "DivisionRing",
+     "Ring"
+    ],
+    [
+     "DivisionRing",
+     "NonUnitalNonAssocRing"
+    ],
+    [
+     "DivisionRing",
+     "NonUnitalRing"
+    ],
+    [
+     "DivisionRing",
+     "NonAssocRing"
+    ]
+   ],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": true,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ring-theory",
+   "b": "field-theory",
+   "clase": "1",
+   "instancias": [
+    [
+     "Field",
+     "Ring"
+    ],
+    [
+     "Field",
+     "NonUnitalNonAssocRing"
+    ],
+    [
+     "Field",
+     "NonUnitalRing"
+    ],
+    [
+     "Field",
+     "NonAssocRing"
+    ],
+    [
+     "Field",
+     "NonUnitalCommRing"
+    ],
+    [
+     "Field",
+     "NonUnitalNonAssocCommRing"
+    ],
+    [
+     "Field",
+     "NonAssocCommRing"
+    ]
+   ],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": true,
+    "categorias": false
+   },
+   "multiplicidad": 4
+  },
+  {
+   "a": "ring-theory",
+   "b": "ideals-quotient-rings",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ring-theory",
+   "b": "module-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ring-theory",
+   "b": "ordered-rings",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ring-theory",
+   "b": "p-adic-valuations",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "ring-theory",
+   "b": "polynomial-rings",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "schemes",
+   "b": "projective-varieties",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "semigroups",
+   "b": "monoids",
+   "clase": "1",
+   "instancias": [
+    [
+     "Monoid",
+     "Semigroup"
+    ],
+    [
+     "Monoid",
+     "MulOne"
+    ],
+    [
+     "Monoid",
+     "MulOneClass"
+    ],
+    [
+     "CommMonoid",
+     "Semigroup"
+    ],
+    [
+     "CommMonoid",
+     "CommSemigroup"
+    ],
+    [
+     "CommMonoid",
+     "CommMagma"
+    ],
+    [
+     "CommMonoid",
+     "MulOne"
+    ],
+    [
+     "CommMonoid",
+     "MulOneClass"
+    ],
+    [
+     "AddMonoid",
+     "AddSemigroup"
+    ],
+    [
+     "AddMonoid",
+     "AddZero"
+    ],
+    [
+     "AddMonoid",
+     "AddZeroClass"
+    ],
+    [
+     "AddCommMonoid",
+     "AddSemigroup"
+    ],
+    [
+     "AddCommMonoid",
+     "AddCommSemigroup"
+    ],
+    [
+     "AddCommMonoid",
+     "AddCommMagma"
+    ],
+    [
+     "AddCommMonoid",
+     "AddZero"
+    ],
+    [
+     "AddCommMonoid",
+     "AddZeroClass"
+    ],
+    [
+     "LeftCancelMonoid",
+     "Semigroup"
+    ],
+    [
+     "LeftCancelMonoid",
+     "LeftCancelSemigroup"
+    ],
+    [
+     "LeftCancelMonoid",
+     "MulOne"
+    ],
+    [
+     "LeftCancelMonoid",
+     "MulOneClass"
+    ],
+    [
+     "RightCancelMonoid",
+     "Semigroup"
+    ],
+    [
+     "RightCancelMonoid",
+     "RightCancelSemigroup"
+    ],
+    [
+     "RightCancelMonoid",
+     "MulOne"
+    ],
+    [
+     "RightCancelMonoid",
+     "MulOneClass"
+    ],
+    [
+     "CancelMonoid",
+     "Semigroup"
+    ],
+    [
+     "CancelMonoid",
+     "LeftCancelSemigroup"
+    ],
+    [
+     "CancelMonoid",
+     "RightCancelSemigroup"
+    ],
+    [
+     "CancelMonoid",
+     "MulOne"
+    ],
+    [
+     "CancelMonoid",
+     "MulOneClass"
+    ],
+    [
+     "CancelCommMonoid",
+     "Semigroup"
+    ],
+    [
+     "CancelCommMonoid",
+     "CommSemigroup"
+    ],
+    [
+     "CancelCommMonoid",
+     "CommMagma"
+    ],
+    [
+     "CancelCommMonoid",
+     "LeftCancelSemigroup"
+    ],
+    [
+     "CancelCommMonoid",
+     "RightCancelSemigroup"
+    ],
+    [
+     "CancelCommMonoid",
+     "MulOne"
+    ],
+    [
+     "CancelCommMonoid",
+     "MulOneClass"
+    ],
+    [
+     "AddLeftCancelMonoid",
+     "AddSemigroup"
+    ],
+    [
+     "AddLeftCancelMonoid",
+     "AddLeftCancelSemigroup"
+    ],
+    [
+     "AddLeftCancelMonoid",
+     "AddZero"
+    ],
+    [
+     "AddLeftCancelMonoid",
+     "AddZeroClass"
+    ],
+    [
+     "AddRightCancelMonoid",
+     "AddSemigroup"
+    ],
+    [
+     "AddRightCancelMonoid",
+     "AddRightCancelSemigroup"
+    ],
+    [
+     "AddRightCancelMonoid",
+     "AddZero"
+    ],
+    [
+     "AddRightCancelMonoid",
+     "AddZeroClass"
+    ],
+    [
+     "AddCancelMonoid",
+     "AddSemigroup"
+    ],
+    [
+     "AddCancelMonoid",
+     "AddLeftCancelSemigroup"
+    ],
+    [
+     "AddCancelMonoid",
+     "AddRightCancelSemigroup"
+    ],
+    [
+     "AddCancelMonoid",
+     "AddZero"
+    ],
+    [
+     "AddCancelMonoid",
+     "AddZeroClass"
+    ],
+    [
+     "AddCancelCommMonoid",
+     "AddSemigroup"
+    ],
+    [
+     "AddCancelCommMonoid",
+     "AddCommSemigroup"
+    ],
+    [
+     "AddCancelCommMonoid",
+     "AddCommMagma"
+    ],
+    [
+     "AddCancelCommMonoid",
+     "AddLeftCancelSemigroup"
+    ],
+    [
+     "AddCancelCommMonoid",
+     "AddRightCancelSemigroup"
+    ],
+    [
+     "AddCancelCommMonoid",
+     "AddZero"
+    ],
+    [
+     "AddCancelCommMonoid",
+     "AddZeroClass"
+    ]
+   ],
+   "sobre_type": {
+    "desde": "MonCat",
+    "hasta": "Semigrp",
+    "cadena": [
+     "MonCat.hasForgetToSemigroup"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "MonCat",
+    "hasta": "Semigrp",
+    "cadena": [
+     "MonCat.hasForgetToSemigroup"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "semirings",
+   "b": "ring-theory",
+   "clase": "1",
+   "instancias": [
+    [
+     "Ring",
+     "Semiring"
+    ],
+    [
+     "Ring",
+     "Distrib"
+    ],
+    [
+     "Ring",
+     "NonUnitalNonAssocSemiring"
+    ],
+    [
+     "Ring",
+     "NonUnitalSemiring"
+    ],
+    [
+     "Ring",
+     "NonAssocSemiring"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "Distrib"
+    ],
+    [
+     "NonUnitalNonAssocRing",
+     "NonUnitalNonAssocSemiring"
+    ],
+    [
+     "NonUnitalRing",
+     "Distrib"
+    ],
+    [
+     "NonUnitalRing",
+     "NonUnitalNonAssocSemiring"
+    ],
+    [
+     "NonUnitalRing",
+     "NonUnitalSemiring"
+    ],
+    [
+     "NonAssocRing",
+     "Distrib"
+    ],
+    [
+     "NonAssocRing",
+     "NonUnitalNonAssocSemiring"
+    ],
+    [
+     "NonAssocRing",
+     "NonAssocSemiring"
+    ],
+    [
+     "NonUnitalCommRing",
+     "Distrib"
+    ],
+    [
+     "NonUnitalCommRing",
+     "NonUnitalNonAssocSemiring"
+    ],
+    [
+     "NonUnitalCommRing",
+     "NonUnitalSemiring"
+    ],
+    [
+     "NonUnitalCommRing",
+     "NonUnitalNonAssocCommSemiring"
+    ],
+    [
+     "NonUnitalCommRing",
+     "NonUnitalCommSemiring"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "Distrib"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "NonUnitalNonAssocSemiring"
+    ],
+    [
+     "NonUnitalNonAssocCommRing",
+     "NonUnitalNonAssocCommSemiring"
+    ],
+    [
+     "NonAssocCommRing",
+     "Distrib"
+    ],
+    [
+     "NonAssocCommRing",
+     "NonUnitalNonAssocSemiring"
+    ],
+    [
+     "NonAssocCommRing",
+     "NonAssocSemiring"
+    ],
+    [
+     "NonAssocCommRing",
+     "NonUnitalNonAssocCommSemiring"
+    ],
+    [
+     "NonAssocCommRing",
+     "NonAssocCommSemiring"
+    ]
+   ],
+   "sobre_type": {
+    "desde": "RingCat",
+    "hasta": "SemiRingCat",
+    "cadena": [
+     "RingCat.hasForgetToSemiRingCat"
+    ],
+    "sobre_type": true
+   },
+   "funtor": {
+    "desde": "RingCat",
+    "hasta": "SemiRingCat",
+    "cadena": [
+     "RingCat.hasForgetToSemiRingCat"
+    ],
+    "sobre_type": true
+   },
+   "alcance": {
+    "clases": true,
+    "categorias": true
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "sheafed-space-complexes",
+   "b": "arithmetic-geometry",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "similarity-transformations",
+   "b": "congruence-transformations",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "slash-invariant-forms",
+   "b": "modular-forms",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "solvable-groups",
+   "b": "galois-theory",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "stochastic-processes",
+   "b": "brownian-motion",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  },
+  {
+   "a": "zfc-classes",
+   "b": "zfc-sets",
+   "clase": "fuera",
+   "instancias": [],
+   "sobre_type": null,
+   "funtor": null,
+   "alcance": {
+    "clases": false,
+    "categorias": false
+   },
+   "multiplicidad": 1
+  }
+ ]
+}

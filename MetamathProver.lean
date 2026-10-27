@@ -74,6 +74,13 @@ import MetamathProver.CategoryFoundations.ConstruccionesNombradas
 -- ambiente, no absoluta: las flechas de C son EXACTAMENTE los objetos de
 -- Arrow C, y los funtores son los objetos de C ⥤ D. Ambos casos son comas.
 import MetamathProver.CategoryFoundations.FlechasComoObjetos
+-- El carcaj dentro de Cat (25-10-2026): con UNA categoría por concepto la
+-- denotación es un funtor desde la categoría de caminos hasta Catᵒᵖ, donde
+-- hacia el orden de clases no lo era (`F_no_es_funtor`): el cambio de notación
+-- aditiva a multiplicativa es un funtor y no una instancia. Dos paralelas van
+-- a funtores distintos, así que no pasa por ningún orden; y lo que vive sobre
+-- Type compone.
+import MetamathProver.CategoryFoundations.CarcajEnCat
 
 -- La VERDAD del grafo de conceptos, no solo su forma: cada concepto denotado
 -- por constantes de Lean, cada dependencia decidida como «alguna constante de
@@ -112,6 +119,12 @@ import MetamathProver.Verdad.JerarquiaCategoria
 -- da lo mismo en objetos y en flechas; si deja de conmutar, la compilación
 -- falla con el nombre de la flecha (scripts/triangulo_en_lean.py).
 import MetamathProver.Verdad.Triangulo
+-- El carcaj en Cat, certificado: cada concepto con la categoría que es la
+-- comprensión de su clase, cada flecha como instancia sobre el mismo portador,
+-- funtor sobre Type o funtor sin más, y la traducción de la parte del carcaj
+-- que vive en Cat como funtor desde su categoría de caminos
+-- (scripts/carcaj_en_cat.py).
+import MetamathProver.Verdad.CarcajEnCatCertificado
 
 -- Ring isomorphism theorems (uses Mathlib)
 import MetamathProver.Ring.FirstIsomorphism
