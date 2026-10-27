@@ -4119,9 +4119,16 @@ class Nucleo:
                 "- Return ONLY the corrected Lean 4 block, complete and self-contained."
             )
 
+            # SIN HISTORIAL, COMO FORMALIZAR Y TRADUCIR. El arreglo del
+            # 31-08-2026 se salto esta llamada, y cada ronda mandaba el chat
+            # entero de la sesion: las formalizaciones de todas las consultas
+            # anteriores. En la tanda A del banco (26-10-2026) una consulta con
+            # reparacion costaba $0,007 en la decima y $0,077 en la 62, y su
+            # revisor leia el texto de las otras 61.
             try:
                 gen = await self._llm.generate(
-                    revise_prompt, system=lean_system, context=context
+                    revise_prompt, system=lean_system, context=context,
+                    sin_historial=True,
                 )
             except Exception as e:
                 logger.debug(f"_revisar_con_lean: fallo del LLM en ronda {ronda}: {e}")
@@ -4241,8 +4248,11 @@ class Nucleo:
         ]
         prompt = "\n".join(lineas)
 
+        # Sin historial: en la app esto corre cada cinco consultas, y se
+        # llevaba el chat entero, como la revision (ver `_revisar_con_lean`).
         try:
-            gen = await self._llm.generate(prompt, system=_LLMC.LEAN_SYSTEM_PROMPT)
+            gen = await self._llm.generate(prompt, system=_LLMC.LEAN_SYSTEM_PROMPT,
+                                           sin_historial=True)
         except Exception as e:
             res["motivo"] = f"fallo del LLM: {e}"
             return res

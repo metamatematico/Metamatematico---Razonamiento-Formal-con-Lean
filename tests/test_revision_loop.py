@@ -37,9 +37,11 @@ class _LLMFalso:
     def __init__(self, *respuestas: str):
         self.respuestas = list(respuestas)
         self.prompts: list[str] = []
+        self.sin_historial: list[bool] = []
 
-    async def generate(self, prompt, system=None, context=None):
+    async def generate(self, prompt, system=None, context=None, sin_historial=False):
         self.prompts.append(prompt)
+        self.sin_historial.append(sin_historial)
         code = self.respuestas.pop(0) if self.respuestas else "-- sin mas"
         return types.SimpleNamespace(content=f"```lean\n{code}\n```")
 
@@ -170,6 +172,62 @@ class TestRevisarConLean:
             assert rondas == 0
             assert res is r
             assert llm.prompts == []
+
+
+class TestRevisionSinHistorial:
+    """La revision se pedia con el chat entero de la sesion.
+
+    El arreglo del 31-08-2026 (formalizar, revisar y traducir sin historial)
+    se salto esta llamada. En la tanda A del banco (26-10-2026) una consulta
+    con reparacion costaba $0,007 en la decima y $0,077 en la 62, y el revisor
+    leia las formalizaciones de todas las anteriores.
+    """
+
+    def test_el_revisor_pide_ir_sin_historial(self):
+        llm = _LLMFalso("theorem t : True := trivial")
+        n = _nucleo(llm, _LeanFalso(_res_ok()))
+
+        _correr(n._revisar_con_lean(
+            "codigo roto", _res_error("type mismatch"), "P", "S", {},
+        ))
+
+        assert llm.sin_historial == [True]
+
+    def test_al_modelo_solo_le_llega_la_revision(self):
+        """Con el cliente de verdad: la consulta anterior no viaja."""
+        from nucleo.llm.client import (LLMClient, LLMConfig, LLMMessage,
+                                       LLMProvider, LLMRole)
+
+        enviados = []
+
+        class _Mensajes:
+            def create(self, **kw):
+                enviados.append(kw["messages"])
+                return types.SimpleNamespace(
+                    content=[types.SimpleNamespace(
+                        type="text",
+                        text="```lean\ntheorem t : True := trivial\n```")],
+                    # sin tokens: el contador no apunta nada en data/uso_llm.json
+                    usage=types.SimpleNamespace(input_tokens=0, output_tokens=0),
+                    model="claude-haiku-5-5")
+
+        llm = LLMClient(LLMConfig(provider=LLMProvider.ANTHROPIC,
+                                  model="claude-haiku-5-5",
+                                  api_key="sk-ant-prueba"))
+        llm._client = types.SimpleNamespace(messages=_Mensajes())
+        llm._conversation += [
+            LLMMessage(LLMRole.USER, "CONSULTA ANTERIOR: el teorema de Lagrange"),
+            LLMMessage(LLMRole.ASSISTANT, "theorem lagrange : True := trivial"),
+        ]
+        n = _nucleo(llm, _LeanFalso(_res_ok()))
+
+        _correr(n._revisar_con_lean(
+            "codigo roto", _res_error("type mismatch"), "P", "S", {},
+        ))
+
+        assert len(enviados) == 1
+        assert len(enviados[0]) == 1
+        assert "CONSULTA ANTERIOR" not in str(enviados[0])
 
 
 class TestTriajePorSeveridad:
