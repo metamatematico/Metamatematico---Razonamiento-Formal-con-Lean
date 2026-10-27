@@ -89,6 +89,27 @@ def test_la_mitad_b_corre_lo_que_a_no_corrio():
     assert solo[solo.index("--configs") + 1] == "completo"
 
 
+def test_b_se_traduce_barato_y_cada_consulta_dice_quien_la_tradujo():
+    """Con el presupuesto casi nulo (27-10-2026) B se traduce con el modelo de
+    la tanda, no con el Opus del 18-10: la mezcla de métodos queda anotada."""
+    from scripts import banco_de_la_transicion as B
+    from scripts import tanda_de_la_transicion as T
+    assert T.TRADUCIR_B[-2:] == ["--modelo", T.MODELO]
+    banco = [{"id": "caso-01", "fuente": "campaña"},
+             {"id": "Rudin|viejo", "fuente": "Rudin"},
+             {"id": "Artin|nuevo", "fuente": "Artin"}]
+    previo = {"traduccion": "claude-opus-5", "consultas": [{"id": "Rudin|viejo"}]}
+    cuenta = B.traductores(banco, previo, {"Artin|nuevo"}, T.MODELO, "claude-opus-5")
+    assert [c["traductor"] for c in banco] == ["", "claude-opus-5", T.MODELO]
+    assert cuenta == {"claude-opus-5": 1, T.MODELO: 1}
+    # y un banco ya anotado conserva lo que decía cada consulta
+    assert B.traductores([dict(banco[2])], {"traduccion": cuenta, "consultas": banco},
+                         set(), "otro", "claude-opus-5") == {T.MODELO: 1}
+    # lo que junta R con B sale con su nombre, y el de A no cambia
+    assert T.sufijo("RB") == "_rb_2026-10-27"
+    assert T.sufijo("A") == "_a_2026-10-26"
+
+
 def test_la_repeticion_de_a_no_pisa_a_ni_paga_otra_vez_su_suelo():
     """R repite completo con la reparación arreglada (27-10-2026): en sus
     ficheros, contra el suelo de A, que ya está pagado y no se vuelve a correr;

@@ -96,14 +96,15 @@ def _cliente(modelo: str):
                                max_tokens=4096))
 
 
-async def _banco_es(filas: list) -> dict:
-    """id -> enunciado en español. Se genera una vez y se guarda."""
+async def _banco_es(filas: list, modelo: str = MODELO_BANCO) -> dict:
+    """id -> enunciado en español. Se genera una vez y se guarda; lo que falta,
+    con `modelo` (el del 18-10 por defecto)."""
     hecho = {}
     if os.path.exists(BANCO_ES):
         hecho = json.load(io.open(BANCO_ES, encoding="utf-8"))
     faltan = [f for f in filas if f[0] not in hecho]
     if faltan:
-        cli = _cliente(MODELO_BANCO)
+        cli = _cliente(modelo)
         for i in range(0, len(faltan), 20):
             lote = faltan[i:i + 20]
             lista = "\n".join("%d. %s" % (j + 1, nl) for j, (_id, nl, _f) in enumerate(lote))
