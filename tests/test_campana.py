@@ -259,6 +259,25 @@ def test_el_analisis_del_banco_parea_y_mira_el_enunciado(tmp_path, monkeypatch):
     assert A.wilson(0, 10)[0] == 0.0 and A.wilson(10, 10)[1] == 1.0
 
 
+def test_un_verificado_sin_teorema_no_cuenta():
+    """El 27-10 el verificador dio SUCCESS a ficheros con solo imports: el
+    modelo había agotado sus tokens sin escribir nada. Sin teorema no hay éxito."""
+    from scripts import analisis_del_banco as A
+    vacio = "import Mathlib\nopen Real\nset_option relaxedAutoImplicit false\n"
+    assert not A.tiene_teorema(vacio)
+    assert not A.tiene_teorema("noncomputable def f : ℕ → ℕ := id")
+    assert not A.tiene_teorema("-- theorem en un comentario\nimport Mathlib")
+    assert A.tiene_teorema("theorem t : True := trivial")
+    assert A.tiene_teorema("@[simp] lemma l : 1 = 1 := rfl")
+    d = {"ids": ["x", "y"], "corridas": ("completo",),
+         "suelo": {i: {"veredicto": "", "veredicto_tal_cual": ""} for i in ("x", "y")},
+         "ramas": {"completo": {"x": {"veredicto": "LeanResultStatus.SUCCESS", "codigo": vacio},
+                                "y": {"veredicto": "LeanResultStatus.SUCCESS",
+                                      "codigo": "theorem t : True := trivial"}}}}
+    v = A.lecturas(d)
+    assert v["x"]["completo"] == "SIN TEOREMA" and A.exito(v["y"]["completo"])
+
+
 def test_sin_la_rama_sin_reparacion_se_analiza_lo_que_hay(tmp_path, monkeypatch):
     """Con el presupuesto casi nulo (27-10-2026) A se termina sin la rama sin
     reparación: la fila de error que dejó el saldo no cuenta como rama."""

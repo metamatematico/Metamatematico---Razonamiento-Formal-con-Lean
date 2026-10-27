@@ -240,6 +240,36 @@ def afinidad(a: str, b: str) -> int:
     return n
 
 
+#: LO QUE NO SE CURA (27-10-2026). Entre los huecos salían `DFunLike.coe` y
+#: `SetLike.coe`, que no son conceptos: son la coerción con la que una
+#: estructura empaquetada se usa como función o como conjunto (Mathematics in
+#: Lean, 8.2 y 8.3; el paper de mathlib, §4.1.2). El paper separa también las
+#: clases de notación y los mixins, que «existen solo» para que otras clases
+#: los usen (§4.1). Se listan aparte —no se borran: decidir es del usuario—.
+FONTANERIA_POR_NOMBRE = {
+    # la proyección de una clase de notación: ‖x‖, ⊥, ⊤, sInf, sSup, dist, {x | p x}
+    "Norm.norm": "notación", "Bot.bot": "notación", "Top.top": "notación",
+    "InfSet.sInf": "notación", "SupSet.sSup": "notación", "Dist.dist": "notación",
+    "setOf": "notación",
+    # el envoltorio de una hipótesis para la búsqueda de instancias: [Fact p.Prime]
+    "Fact": "mixin",
+    # lo que el elaborador mete con ↑: ℝ → ℂ, ℕ → R, un subtipo en su tipo
+    "Complex.ofReal": "coerción", "Nat.cast": "coerción", "Int.cast": "coerción",
+    "Rat.cast": "coerción", "Subtype.val": "coerción", "Set.Elem": "coerción",
+}
+
+
+def fontaneria(nombre: str) -> str:
+    """Qué clase de fontanería es `nombre`, o "" si es un candidato a concepto.
+    La coerción de lo empaquetado (`*.coe`) y meter un tipo en su categoría
+    (`*Cat.of`) se reconocen por el nombre; lo demás va en la lista."""
+    if nombre.endswith(".coe"):
+        return "coerción"
+    if re.search(r"Cat\.of$", nombre):
+        return "empaquetado"
+    return FONTANERIA_POR_NOMBRE.get(nombre, "")
+
+
 def afines(modulo: str, modulos_por_concepto: dict, minimo: int = 3, cuantos: int = 3) -> list:
     """Los conceptos que ya denotan algo de un módulo cercano a `modulo`."""
     mejores = []
@@ -591,6 +621,10 @@ def censar(reusar: bool = False, fuente: dict = None) -> dict:
                                                 if sort.get(e) == "CONCEPTO"}),
         })
     propuestas.sort(key=lambda p: (-p["n_consultas"], -len(p["ramas"]), p["constante"]))
+    # la fontanería sale de las propuestas, a su propia lista
+    fontaneria_vista = [dict(p, tipo=fontaneria(p["constante"])) for p in propuestas
+                        if fontaneria(p["constante"])]
+    propuestas = [p for p in propuestas if not fontaneria(p["constante"])]
 
     ruido = {}
     if "sin-reparacion" in estados:
@@ -630,6 +664,8 @@ def censar(reusar: bool = False, fuente: dict = None) -> dict:
                           "los enunciados de las que elaboran",
             "hueco": "constante del enunciado de una formalizacion que verifica que "
                      "ningun concepto denota",
+            "fontaneria": "coerciones (*.coe, ↑), proyecciones de clases de notacion, "
+                          "mixins y empaquetado (*Cat.of): aparte de las propuestas",
         },
         "formalizaciones": {
             "total": sum(len(v) for v in estados.values()),
@@ -658,10 +694,13 @@ def censar(reusar: bool = False, fuente: dict = None) -> dict:
         "vocabulario": dict(pareo_nombres, consultas_con_nombres=sum(
             1 for d in detalle if d["nombres_ofrecidos"])),
         "huecos": {"constantes": len(propuestas),
-                   "consultas_con_hueco": sum(1 for d in detalle if d["huecos"]),
+                   "consultas_con_hueco": sum(1 for d in detalle
+                                              if any(not fontaneria(k) for k in d["huecos"])),
                    "consultas_que_verifican": sum(1 for d in detalle
                                                   if d["referencia"].startswith("verifican")),
-                   "propuestas": propuestas},
+                   "propuestas": propuestas,
+                   "fontaneria": [{"constante": p["constante"], "tipo": p["tipo"],
+                                   "n_consultas": p["n_consultas"]} for p in fontaneria_vista]},
         "denotacion": {"nombres": len(denotadas), "no_existen_en_este_mathlib": faltan},
         "detalle": detalle,
     }
@@ -742,6 +781,9 @@ def informe(s: dict) -> None:
         print("  %2d  %-34s %-44s %s" % (
             x["n_consultas"], x["constante"], x["modulo"],
             ", ".join(a["concepto"] for a in x["conceptos_afines"]) or "—"))
+    if h.get("fontaneria"):
+        print("  aparte, fontanería (no se cura): %s" % ", ".join(
+            "%s (%s)" % (x["constante"], x["tipo"]) for x in h["fontaneria"]))
     if s["denotacion"]["no_existen_en_este_mathlib"]:
         print("\n  nombres denotados que no existen en este Mathlib:",
               ", ".join(s["denotacion"]["no_existen_en_este_mathlib"]))

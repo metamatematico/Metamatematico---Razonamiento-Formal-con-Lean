@@ -46,6 +46,16 @@
   "exito_con_el_enunciado_cambiado": {
    "completo": []
   },
+  "verificado_sin_teorema": {
+   "completo": [
+    "Rudin|exercise_4_1a",
+    "Ireland-Rosen|exercise_3_10",
+    "Munkres|exercise_28_5"
+   ]
+  },
+  "primera_formalizacion_vacia": {
+   "completo": []
+  },
   "filas_con_excepcion_fuera": {
    "completo": 0,
    "sin-reparacion": 1,
@@ -72,41 +82,38 @@
    ]
   },
   "completo": {
-   "verifica": 47,
+   "verifica": 44,
    "n": 123,
-   "tasa": 0.382,
+   "tasa": 0.358,
    "ic95": [
-    0.301,
-    0.47
+    0.279,
+    0.446
    ]
   }
  },
  "pares": {
   "completo_vs_suelo_tal_cual": {
-   "rescata": 19,
+   "rescata": 16,
    "rompe": 6,
-   "p_mcnemar": 0.01463329792022705,
-   "diferencia_en_puntos": 10.6,
+   "p_mcnemar": 0.052478790283203125,
+   "diferencia_en_puntos": 8.1,
    "ic95_en_puntos": [
-    2.8,
-    18.3
+    0.8,
+    15.5
    ],
    "ids_rescata": [
     "caso-11",
     "caso-13",
     "caso-17",
     "caso-20",
-    "Rudin|exercise_4_1a",
     "Rudin|exercise_1_14",
     "Herstein|exercise_2_1_18",
     "Rudin|exercise_5_3",
     "Pugh|exercise_3_1",
     "Munkres|exercise_23_2",
-    "Ireland-Rosen|exercise_3_10",
     "Rudin|exercise_3_21",
     "Munkres|exercise_25_9",
     "Dummit-Foote|exercise_3_2_8",
-    "Munkres|exercise_28_5",
     "Herstein|exercise_4_5_25",
     "Axler|exercise_6_3",
     "Artin|exercise_10_7_10",
@@ -229,36 +236,33 @@
      ]
     },
     "completo": {
-     "verifica": 30,
+     "verifica": 27,
      "n": 100,
-     "tasa": 0.3,
+     "tasa": 0.27,
      "ic95": [
-      0.219,
-      0.396
+      0.193,
+      0.364
      ]
     }
    },
    "completo_vs_suelo_tal_cual": {
-    "rescata": 15,
+    "rescata": 12,
     "rompe": 3,
-    "p_mcnemar": 0.007537841796875,
-    "diferencia_en_puntos": 12.0,
+    "p_mcnemar": 0.03515625,
+    "diferencia_en_puntos": 9.0,
     "ic95_en_puntos": [
-     4.0,
-     20.0
+     1.6,
+     16.4
     ],
     "ids_rescata": [
-     "Rudin|exercise_4_1a",
      "Rudin|exercise_1_14",
      "Herstein|exercise_2_1_18",
      "Rudin|exercise_5_3",
      "Pugh|exercise_3_1",
      "Munkres|exercise_23_2",
-     "Ireland-Rosen|exercise_3_10",
      "Rudin|exercise_3_21",
      "Munkres|exercise_25_9",
      "Dummit-Foote|exercise_3_2_8",
-     "Munkres|exercise_28_5",
      "Herstein|exercise_4_5_25",
      "Axler|exercise_6_3",
      "Artin|exercise_10_7_10",

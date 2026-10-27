@@ -178,9 +178,11 @@ async def _juzgar(llm, pregunta, codigo):
     """El juez ve la pregunta y el código. NO ve el veredicto de Lean."""
     if not codigo:
         return None, "sin código que juzgar"
+    # Sin historial: un juez que lee sus juicios anteriores ya no es ciego, y
+    # cada llamada costaria mas que la anterior (la reparacion, 27-10-2026).
     r = await llm.generate(
         f"PREGUNTA: {pregunta}\n\nCÓDIGO Lean 4:\n```lean\n{codigo}\n```",
-        system=JUEZ,
+        system=JUEZ, sin_historial=True,
     )
     m = re.search(r"\{.*\}", r.content, re.S)
     if not m:

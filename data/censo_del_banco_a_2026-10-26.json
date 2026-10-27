@@ -27,7 +27,8 @@
   "vocabulario": "constantes de Mathlib.* que no son instancias, mas las de fuera que denota algun concepto",
   "uso_de_un_nombre": "tal cual o como espacio de nombres de una constante usada",
   "referencia": "las ramas cuya primera formalizacion verifica; si ninguna, los enunciados de las que elaboran",
-  "hueco": "constante del enunciado de una formalizacion que verifica que ningun concepto denota"
+  "hueco": "constante del enunciado de una formalizacion que verifica que ningun concepto denota",
+  "fontaneria": "coerciones (*.coe, ↑), proyecciones de clases de notacion, mixins y empaquetado (*Cat.of): aparte de las propuestas"
  },
  "formalizaciones": {
   "total": 246,
@@ -808,8 +809,8 @@
   "consultas_con_nombres": 97
  },
  "huecos": {
-  "constantes": 69,
-  "consultas_con_hueco": 44,
+  "constantes": 61,
+  "consultas_con_hueco": 43,
   "consultas_que_verifican": 50,
   "propuestas": [
    {
@@ -868,27 +869,6 @@
     ],
     "elegidos_por_la_consulta": [
      "real-analysis"
-    ]
-   },
-   {
-    "constante": "SetLike.coe",
-    "modulo": "Mathlib.Data.SetLike.Basic",
-    "clase": "def",
-    "area": "",
-    "consultas": [
-     "Demuestra que la intersección de subgrupos es un subgrupo",
-     "Sea $G$ un grupo topológico; sea $C$ la componente de $G$ que contiene al elemento identidad $e$. Demuestra que $C$ es un subgrupo normal de $G$.",
-     "Demuestra que si $H$ es un subgrupo de $G$, entonces $H$ está generado por el conjunto $H-\\{1\\}$."
-    ],
-    "n_consultas": 3,
-    "ramas": [
-     "completo",
-     "modelo-solo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
-     "group-theory",
-     "subgroups-cosets"
     ]
    },
    {
@@ -982,27 +962,6 @@
     "elegidos_por_la_consulta": [
      "cardinals",
      "p-adic-valuations"
-    ]
-   },
-   {
-    "constante": "DFunLike.coe",
-    "modulo": "Mathlib.Data.FunLike.Basic",
-    "clase": "def",
-    "area": "",
-    "consultas": [
-     "Demuestra que toda aplicación lineal de un espacio vectorial de dimensión uno en sí mismo es la multiplicación por algún escalar. Más precisamente, demuestra que si $\\operatorname{dim} V=1$ y $T \\in \\mathcal{L}(V, V)$, entonces existe $a \\in \\mathbf{F}$ tal que $T v=a v$ para todo $v \\in V$.",
-     "Si $\\varphi$ es un homomorfismo de $G$ sobre $G'$ y $N \\triangleleft G$, demuestra que $\\varphi(N) \\triangleleft G'$."
-    ],
-    "n_consultas": 2,
-    "ramas": [
-     "completo",
-     "modelo-solo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
-     "bases-and-dimension",
-     "group-homomorphisms",
-     "linear-algebra"
     ]
    },
    {
@@ -1896,73 +1855,7 @@
     ]
    },
    {
-    "constante": "Bot.bot",
-    "modulo": "Mathlib.Order.Notation",
-    "clase": "def",
-    "area": "OrderTheory",
-    "consultas": [
-     "Demuestra que si $H$ y $K$ son subgrupos finitos de $G$ cuyos órdenes son primos relativos, entonces $H \\cap K=1$."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
-     "finite-sets",
-     "finite-sums",
-     "partial-orders",
-     "prime-factorization",
-     "subgroups-cosets"
-    ]
-   },
-   {
-    "constante": "CommRingCat.of",
-    "modulo": "Mathlib.Algebra.Category.Ring.Basic",
-    "clase": "otro",
-    "area": "Algebra",
-    "consultas": [
-     "Demuestra que toda variedad afín es un esquema"
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "modelo-solo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "commutative-algebra",
-      "afinidad": 5
-     },
-     {
-      "concepto": "ring-theory",
-      "afinidad": 5
-     },
-     {
-      "concepto": "semirings",
-      "afinidad": 5
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "schemes"
-    ]
-   },
-   {
     "constante": "Complex.I",
-    "modulo": "Mathlib.Data.Complex.Basic",
-    "clase": "def",
-    "area": "",
-    "consultas": [
-     "Demuestra que $\\frac{-1 + \\sqrt{3}i}{2}$ es una raíz cúbica de 1 (es decir, que su cubo es igual a 1)."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": []
-   },
-   {
-    "constante": "Complex.ofReal",
     "modulo": "Mathlib.Data.Complex.Basic",
     "clase": "def",
     "area": "",
@@ -2005,26 +1898,6 @@
     "elegidos_por_la_consulta": [
      "compactness",
      "limits-continuity"
-    ]
-   },
-   {
-    "constante": "Fact",
-    "modulo": "Mathlib.Logic.Basic",
-    "clase": "clase",
-    "area": "Logic",
-    "consultas": [
-     "Sea $F = \\mathbb{Z}_p$ el cuerpo de los enteros $\\mod p$, donde $p$ es primo, y sea $q(x) \\in F[x]$ irreducible de grado $n$. Demuestra que $F[x]/(q(x))$ es un cuerpo que tiene exactamente $p^n$ elementos."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
-     "field-extensions",
-     "polynomial-rings",
-     "prime-factorization",
-     "prime-number-theorem"
     ]
    },
    {
@@ -2337,37 +2210,6 @@
     ]
    },
    {
-    "constante": "Norm.norm",
-    "modulo": "Mathlib.Analysis.Normed.Group.Defs",
-    "clase": "def",
-    "area": "Analysis",
-    "consultas": [
-     "Si $z$ es un número complejo tal que $|z|=1$, es decir, tal que $z \\bar{z}=1$, calcula $|1+z|^{2}+|1-z|^{2}$."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "banach-spaces",
-      "afinidad": 3
-     },
-     {
-      "concepto": "conformal-maps",
-      "afinidad": 3
-     },
-     {
-      "concepto": "euclidean-geometry",
-      "afinidad": 3
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "complex-analysis",
-     "complex-geometry"
-    ]
-   },
-   {
     "constante": "Polynomial.X",
     "modulo": "Mathlib.Algebra.Polynomial.Basic",
     "clase": "def",
@@ -2596,29 +2438,48 @@
      "group-theory",
      "subgroups-cosets"
     ]
+   }
+  ],
+  "fontaneria": [
+   {
+    "constante": "SetLike.coe",
+    "tipo": "coerción",
+    "n_consultas": 3
+   },
+   {
+    "constante": "DFunLike.coe",
+    "tipo": "coerción",
+    "n_consultas": 2
+   },
+   {
+    "constante": "Bot.bot",
+    "tipo": "notación",
+    "n_consultas": 1
+   },
+   {
+    "constante": "CommRingCat.of",
+    "tipo": "empaquetado",
+    "n_consultas": 1
+   },
+   {
+    "constante": "Complex.ofReal",
+    "tipo": "coerción",
+    "n_consultas": 1
+   },
+   {
+    "constante": "Fact",
+    "tipo": "mixin",
+    "n_consultas": 1
+   },
+   {
+    "constante": "Norm.norm",
+    "tipo": "notación",
+    "n_consultas": 1
    },
    {
     "constante": "setOf",
-    "modulo": "Mathlib.Data.Set.Defs",
-    "clase": "def",
-    "area": "SetTheory",
-    "consultas": [
-     "Si $G$ es un grupo y $a, x \\in G$, demuestra que $C\\left(x^{-1} a x\\right)=x^{-1} C(a) x$"
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "modelo-solo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "sets",
-      "afinidad": 4
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "group-theory",
-     "left-invariant-derivations"
-    ]
+    "tipo": "notación",
+    "n_consultas": 1
    }
   ]
  },

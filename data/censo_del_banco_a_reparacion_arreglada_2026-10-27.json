@@ -27,7 +27,8 @@
   "vocabulario": "constantes de Mathlib.* que no son instancias, mas las de fuera que denota algun concepto",
   "uso_de_un_nombre": "tal cual o como espacio de nombres de una constante usada",
   "referencia": "las ramas cuya primera formalizacion verifica; si ninguna, los enunciados de las que elaboran",
-  "hueco": "constante del enunciado de una formalizacion que verifica que ningun concepto denota"
+  "hueco": "constante del enunciado de una formalizacion que verifica que ningun concepto denota",
+  "fontaneria": "coerciones (*.coe, ↑), proyecciones de clases de notacion, mixins y empaquetado (*Cat.of): aparte de las propuestas"
  },
  "formalizaciones": {
   "total": 246,
@@ -808,8 +809,8 @@
   "consultas_con_nombres": 98
  },
  "huecos": {
-  "constantes": 64,
-  "consultas_con_hueco": 42,
+  "constantes": 56,
+  "consultas_con_hueco": 41,
   "consultas_que_verifican": 49,
   "propuestas": [
    {
@@ -988,27 +989,6 @@
     ]
    },
    {
-    "constante": "DFunLike.coe",
-    "modulo": "Mathlib.Data.FunLike.Basic",
-    "clase": "def",
-    "area": "",
-    "consultas": [
-     "Supón que $T \\in \\mathcal{L}(V)$. Demuestra que si $U_{1}, \\ldots, U_{m}$ son subespacios de $V$ invariantes bajo $T$, entonces $U_{1}+\\cdots+U_{m}$ es invariante bajo $T$.",
-     "Si $\\varphi$ es un homomorfismo de $G$ sobre $G'$ y $N \\triangleleft G$, demuestra que $\\varphi(N) \\triangleleft G'$."
-    ],
-    "n_consultas": 2,
-    "ramas": [
-     "completo",
-     "modelo-solo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
-     "group-homomorphisms",
-     "left-invariant-derivations",
-     "slash-invariant-forms"
-    ]
-   },
-   {
     "constante": "Even",
     "modulo": "Mathlib.Algebra.Group.Even",
     "clase": "def",
@@ -1104,25 +1084,6 @@
      "compactness",
      "group-theory",
      "limits-continuity",
-     "subgroups-cosets"
-    ]
-   },
-   {
-    "constante": "SetLike.coe",
-    "modulo": "Mathlib.Data.SetLike.Basic",
-    "clase": "def",
-    "area": "",
-    "consultas": [
-     "Demuestra que la intersección de subgrupos es un subgrupo",
-     "Demuestra que si $H$ es un subgrupo de $G$, entonces $H$ está generado por el conjunto $H-\\{1\\}$."
-    ],
-    "n_consultas": 2,
-    "ramas": [
-     "completo",
-     "modelo-solo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
      "subgroups-cosets"
     ]
    },
@@ -1731,30 +1692,6 @@
     ]
    },
    {
-    "constante": "setOf",
-    "modulo": "Mathlib.Data.Set.Defs",
-    "clase": "def",
-    "area": "SetTheory",
-    "consultas": [
-     "Si $G$ es un grupo y $a, x \\in G$, demuestra que $C\\left(x^{-1} a x\\right)=x^{-1} C(a) x$"
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo",
-     "modelo-solo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "sets",
-      "afinidad": 4
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "group-theory",
-     "left-invariant-derivations"
-    ]
-   },
-   {
     "constante": "Algebra.FiniteType",
     "modulo": "Mathlib.RingTheory.FiniteType",
     "clase": "clase",
@@ -1812,52 +1749,7 @@
     ]
    },
    {
-    "constante": "CommRingCat.of",
-    "modulo": "Mathlib.Algebra.Category.Ring.Basic",
-    "clase": "otro",
-    "area": "Algebra",
-    "consultas": [
-     "Demuestra que toda variedad afín es un esquema"
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "modelo-solo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "commutative-algebra",
-      "afinidad": 5
-     },
-     {
-      "concepto": "ring-theory",
-      "afinidad": 5
-     },
-     {
-      "concepto": "semirings",
-      "afinidad": 5
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "schemes"
-    ]
-   },
-   {
     "constante": "Complex.I",
-    "modulo": "Mathlib.Data.Complex.Basic",
-    "clase": "def",
-    "area": "",
-    "consultas": [
-     "Demuestra que $\\frac{-1 + \\sqrt{3}i}{2}$ es una raíz cúbica de 1 (es decir, que su cubo es igual a 1)."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": []
-   },
-   {
-    "constante": "Complex.ofReal",
     "modulo": "Mathlib.Data.Complex.Basic",
     "clase": "def",
     "area": "",
@@ -1964,25 +1856,6 @@
     ]
    },
    {
-    "constante": "Fact",
-    "modulo": "Mathlib.Logic.Basic",
-    "clase": "clase",
-    "area": "Logic",
-    "consultas": [
-     "Demuestra que un grupo de orden primo es cíclico"
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
-     "group-theory",
-     "prime-factorization",
-     "prime-number-theorem"
-    ]
-   },
-   {
     "constante": "Finset.range",
     "modulo": "Mathlib.Data.Finset.Range",
     "clase": "def",
@@ -2003,25 +1876,6 @@
     "elegidos_por_la_consulta": [
      "harmonic-analysis",
      "sequences-series"
-    ]
-   },
-   {
-    "constante": "InfSet.sInf",
-    "modulo": "Mathlib.Order.SetNotation",
-    "clase": "def",
-    "area": "OrderTheory",
-    "consultas": [
-     "Demuestra que la intersección de una colección no vacía arbitraria de subgrupos normales de un grupo es un subgrupo normal (no supongas que la colección es numerable)."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
-     "cardinals",
-     "group-theory",
-     "subgroups-cosets"
     ]
    },
    {
@@ -2276,37 +2130,6 @@
     ]
    },
    {
-    "constante": "Norm.norm",
-    "modulo": "Mathlib.Analysis.Normed.Group.Defs",
-    "clase": "def",
-    "area": "Analysis",
-    "consultas": [
-     "Si $z$ es un número complejo tal que $|z|=1$, es decir, tal que $z \\bar{z}=1$, calcula $|1+z|^{2}+|1-z|^{2}$."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "banach-spaces",
-      "afinidad": 3
-     },
-     {
-      "concepto": "conformal-maps",
-      "afinidad": 3
-     },
-     {
-      "concepto": "euclidean-geometry",
-      "afinidad": 3
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "complex-analysis",
-     "complex-geometry"
-    ]
-   },
-   {
     "constante": "RegularSpace",
     "modulo": "Mathlib.Topology.Separation.Regular",
     "clase": "clase",
@@ -2507,6 +2330,48 @@
      "left-invariant-derivations",
      "slash-invariant-forms"
     ]
+   }
+  ],
+  "fontaneria": [
+   {
+    "constante": "DFunLike.coe",
+    "tipo": "coerción",
+    "n_consultas": 2
+   },
+   {
+    "constante": "SetLike.coe",
+    "tipo": "coerción",
+    "n_consultas": 2
+   },
+   {
+    "constante": "setOf",
+    "tipo": "notación",
+    "n_consultas": 1
+   },
+   {
+    "constante": "CommRingCat.of",
+    "tipo": "empaquetado",
+    "n_consultas": 1
+   },
+   {
+    "constante": "Complex.ofReal",
+    "tipo": "coerción",
+    "n_consultas": 1
+   },
+   {
+    "constante": "Fact",
+    "tipo": "mixin",
+    "n_consultas": 1
+   },
+   {
+    "constante": "InfSet.sInf",
+    "tipo": "notación",
+    "n_consultas": 1
+   },
+   {
+    "constante": "Norm.norm",
+    "tipo": "notación",
+    "n_consultas": 1
    }
   ]
  },
