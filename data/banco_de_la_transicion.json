@@ -1,0 +1,759 @@
+{
+ "que_es": "consultas en español para medir el paso consulta → Lean: los casos de la campaña y ProofNet",
+ "fecha": "2026-10-26",
+ "semilla": 20261026,
+ "traduccion": "claude-opus-5",
+ "por_fuente": {
+  "Artin": 8,
+  "Axler": 9,
+  "Dummit-Foote": 15,
+  "Herstein": 19,
+  "Ireland-Rosen": 6,
+  "Munkres": 17,
+  "Pugh": 5,
+  "Putnam": 4,
+  "Rudin": 14,
+  "Shakarchi": 3,
+  "campaña": 23
+ },
+ "consultas": [
+  {
+   "id": "caso-01",
+   "fuente": "campaña",
+   "es": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "en": ""
+  },
+  {
+   "id": "caso-02",
+   "fuente": "campaña",
+   "es": "Demuestra que un grupo de orden primo es cíclico",
+   "en": ""
+  },
+  {
+   "id": "caso-03",
+   "fuente": "campaña",
+   "es": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "en": ""
+  },
+  {
+   "id": "caso-04",
+   "fuente": "campaña",
+   "es": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "en": ""
+  },
+  {
+   "id": "caso-05",
+   "fuente": "campaña",
+   "es": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "en": ""
+  },
+  {
+   "id": "caso-06",
+   "fuente": "campaña",
+   "es": "Demuestra que la raíz de 2 es irracional",
+   "en": ""
+  },
+  {
+   "id": "caso-07",
+   "fuente": "campaña",
+   "es": "Demuestra que los números racionales son numerables",
+   "en": ""
+  },
+  {
+   "id": "caso-08",
+   "fuente": "campaña",
+   "es": "Demuestra que todo entero se factoriza en primos de forma única",
+   "en": ""
+  },
+  {
+   "id": "caso-09",
+   "fuente": "campaña",
+   "es": "Demuestra que el conjunto de partes de N no es numerable",
+   "en": ""
+  },
+  {
+   "id": "caso-10",
+   "fuente": "campaña",
+   "es": "Demuestra que toda sucesión de Cauchy en R converge",
+   "en": ""
+  },
+  {
+   "id": "caso-11",
+   "fuente": "campaña",
+   "es": "Demuestra que la serie armónica diverge",
+   "en": ""
+  },
+  {
+   "id": "caso-12",
+   "fuente": "campaña",
+   "es": "Demuestra que la derivada de una constante es cero",
+   "en": ""
+  },
+  {
+   "id": "caso-13",
+   "fuente": "campaña",
+   "es": "Demuestra que toda función derivable es continua",
+   "en": ""
+  },
+  {
+   "id": "caso-14",
+   "fuente": "campaña",
+   "es": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "en": ""
+  },
+  {
+   "id": "caso-15",
+   "fuente": "campaña",
+   "es": "Demuestra que un espacio métrico compacto es completo",
+   "en": ""
+  },
+  {
+   "id": "caso-16",
+   "fuente": "campaña",
+   "es": "Demuestra que la unión de dos conjuntos abierto es abierto",
+   "en": ""
+  },
+  {
+   "id": "caso-17",
+   "fuente": "campaña",
+   "es": "Demuestra que todo espacio vectorial tiene una base",
+   "en": ""
+  },
+  {
+   "id": "caso-18",
+   "fuente": "campaña",
+   "es": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "en": ""
+  },
+  {
+   "id": "caso-19",
+   "fuente": "campaña",
+   "es": "Demuestra que los polinomios irreducibles generan ideales maximales",
+   "en": ""
+  },
+  {
+   "id": "caso-20",
+   "fuente": "campaña",
+   "es": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "en": ""
+  },
+  {
+   "id": "caso-21",
+   "fuente": "campaña",
+   "es": "Demuestra que toda variedad afín es un esquema",
+   "en": ""
+  },
+  {
+   "id": "caso-22",
+   "fuente": "campaña",
+   "es": "Demuestra que la cohomología de un complejo es un objeto graduado",
+   "en": ""
+  },
+  {
+   "id": "caso-23",
+   "fuente": "campaña",
+   "es": "Demuestra que el anillo de enteros de un cuerpo de números es de Dedekind",
+   "en": ""
+  },
+  {
+   "id": "Artin|exercise_3_7_2",
+   "fuente": "Artin",
+   "es": "Sea $V$ un espacio vectorial sobre un cuerpo infinito $F$. Demuestra que $V$ no es la unión de una cantidad finita de subespacios propios.",
+   "en": "Let $V$ be a vector space over an infinite field $F$. Prove that $V$ is not the union of finitely many proper subspaces."
+  },
+  {
+   "id": "Munkres|exercise_22_2a",
+   "fuente": "Munkres",
+   "es": "Sea $p: X \\rightarrow Y$ una aplicación continua. Demuestra que si existe una aplicación continua $f: Y \\rightarrow X$ tal que $p \\circ f$ es igual a la aplicación identidad de $Y$, entonces $p$ es una aplicación cociente.",
+   "en": "Let $p: X \\rightarrow Y$ be a continuous map. Show that if there is a continuous map $f: Y \\rightarrow X$ such that $p \\circ f$ equals the identity map of $Y$, then $p$ is a quotient map."
+  },
+  {
+   "id": "Herstein|exercise_4_5_23",
+   "fuente": "Herstein",
+   "es": "Sea $F = \\mathbb{Z}_7$ y sean $p(x) = x^3 - 2$ y $q(x) = x^3 + 2$ en $F[x]$. Demuestra que $p(x)$ y $q(x)$ son irreducibles en $F[x]$ y que los cuerpos $F[x]/(p(x))$ y $F[x]/(q(x))$ son isomorfos.",
+   "en": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ be in $F[x]$. Show that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic."
+  },
+  {
+   "id": "Artin|exercise_6_4_3",
+   "fuente": "Artin",
+   "es": "Demuestra que ningún grupo de orden $p^2 q$, donde $p$ y $q$ son primos, es simple.",
+   "en": "Prove that no group of order $p^2 q$, where $p$ and $q$ are prime, is simple."
+  },
+  {
+   "id": "Shakarchi|exercise_5_1",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que si $f$ es holomorfa en el disco unidad, acotada y no idénticamente nula, y $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ son sus ceros $\\left(\\left|z_{k}\\right|<1\\right)$, entonces $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
+   "en": "Prove that if $f$ is holomorphic in the unit disc, bounded and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$."
+  },
+  {
+   "id": "Munkres|exercise_32_3",
+   "fuente": "Munkres",
+   "es": "Demuestra que todo espacio de Hausdorff localmente compacto es regular.",
+   "en": "Show that every locally compact Hausdorff space is regular."
+  },
+  {
+   "id": "Axler|exercise_5_1",
+   "fuente": "Axler",
+   "es": "Supón que $T \\in \\mathcal{L}(V)$. Demuestra que si $U_{1}, \\ldots, U_{m}$ son subespacios de $V$ invariantes bajo $T$, entonces $U_{1}+\\cdots+U_{m}$ es invariante bajo $T$.",
+   "en": "Suppose $T \\in \\mathcal{L}(V)$. Prove that if $U_{1}, \\ldots, U_{m}$ are subspaces of $V$ invariant under $T$, then $U_{1}+\\cdots+U_{m}$ is invariant under $T$."
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_1_22b",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que la intersección de una colección no vacía arbitraria de subgrupos normales de un grupo es un subgrupo normal (no supongas que la colección es numerable).",
+   "en": "Prove that the intersection of an arbitrary nonempty collection of normal subgroups of a group is a normal subgroup (do not assume the collection is countable)."
+  },
+  {
+   "id": "Rudin|exercise_4_1a",
+   "fuente": "Rudin",
+   "es": "Supón que $f$ es una función real definida en $\\mathbb{R}$ que satisface $\\lim_{h \\rightarrow 0} f(x + h) - f(x - h) = 0$ para todo $x \\in \\mathbb{R}$. Demuestra que $f$ no tiene por qué ser continua.",
+   "en": "Suppose $f$ is a real function defined on $\\mathbb{R}$ which satisfies $\\lim_{h \\rightarrow 0} f(x + h) - f(x - h) = 0$ for every $x \\in \\mathbb{R}$. Show that $f$ does not need to be continuous."
+  },
+  {
+   "id": "Dummit-Foote|exercise_8_3_4",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si un entero es suma de dos cuadrados racionales, entonces es suma de dos cuadrados enteros.",
+   "en": "Prove that if an integer is the sum of two rational squares, then it is the sum of two integer squares."
+  },
+  {
+   "id": "Artin|exercise_11_4_6c",
+   "fuente": "Artin",
+   "es": "Demuestra que $x^3 - 9$ es irreducible en $\\mathbb{F}_{31}$.",
+   "en": "Prove that $x^3 - 9$ is irreducible in $\\mathbb{F}_{31}$."
+  },
+  {
+   "id": "Munkres|exercise_27_4",
+   "fuente": "Munkres",
+   "es": "Demuestra que un espacio métrico conexo que tiene más de un punto es no numerable.",
+   "en": "Show that a connected metric space having more than one point is uncountable."
+  },
+  {
+   "id": "Rudin|exercise_2_24",
+   "fuente": "Rudin",
+   "es": "Sea $X$ un espacio métrico en el que todo subconjunto infinito tiene un punto límite. Demuestra que $X$ es separable.",
+   "en": "Let $X$ be a metric space in which every infinite subset has a limit point. Prove that $X$ is separable."
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_20",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $|G|=1365$ entonces $G$ no es simple.",
+   "en": "Prove that if $|G|=1365$ then $G$ is not simple."
+  },
+  {
+   "id": "Rudin|exercise_1_14",
+   "fuente": "Rudin",
+   "es": "Si $z$ es un número complejo tal que $|z|=1$, es decir, tal que $z \\bar{z}=1$, calcula $|1+z|^{2}+|1-z|^{2}$.",
+   "en": "If $z$ is a complex number such that $|z|=1$, that is, such that $z \\bar{z}=1$, compute $|1+z|^{2}+|1-z|^{2}$."
+  },
+  {
+   "id": "Putnam|exercise_1998_b6",
+   "fuente": "Putnam",
+   "es": "Demuestra que, para cualesquiera enteros $a, b, c$, existe un entero positivo $n$ tal que $\\sqrt{n^3+a n^2+b n+c}$ no es un entero.",
+   "en": "Prove that, for any integers $a, b, c$, there exists a positive integer $n$ such that $\\sqrt{n^3+a n^2+b n+c}$ is not an integer."
+  },
+  {
+   "id": "Axler|exercise_1_4",
+   "fuente": "Axler",
+   "es": "Demuestra que si $a \\in \\mathbf{F}$, $v \\in V$ y $av = 0$, entonces $a = 0$ o $v = 0$.",
+   "en": "Prove that if $a \\in \\mathbf{F}$, $v \\in V$, and $av = 0$, then $a = 0$ or $v = 0$."
+  },
+  {
+   "id": "Herstein|exercise_4_1_19",
+   "fuente": "Herstein",
+   "es": "Demuestra que hay una cantidad infinita de soluciones de $x^2 = -1$ en los cuaterniones.",
+   "en": "Show that there is an infinite number of solutions to $x^2 = -1$ in the quaternions."
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_4_2",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $G$ es un grupo abeliano de orden $p q$, donde $p$ y $q$ son primos distintos, entonces $G$ es cíclico.",
+   "en": "Prove that if $G$ is an abelian group of order $p q$, where $p$ and $q$ are distinct primes, then $G$ is cyclic."
+  },
+  {
+   "id": "Munkres|exercise_13_3b",
+   "fuente": "Munkres",
+   "es": "Demuestra que la colección $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ no tiene por qué ser una topología sobre el conjunto $X$.",
+   "en": "Show that the collection $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ does not need to be a topology on the set $X$."
+  },
+  {
+   "id": "Artin|exercise_2_11_3",
+   "fuente": "Artin",
+   "es": "Demuestra que un grupo de orden par contiene un elemento de orden $2 .$",
+   "en": "Prove that a group of even order contains an element of order $2 .$"
+  },
+  {
+   "id": "Herstein|exercise_2_3_17",
+   "fuente": "Herstein",
+   "es": "Si $G$ es un grupo y $a, x \\in G$, demuestra que $C\\left(x^{-1} a x\\right)=x^{-1} C(a) x$",
+   "en": "If $G$ is a group and $a, x \\in G$, prove that $C\\left(x^{-1} a x\\right)=x^{-1} C(a) x$"
+  },
+  {
+   "id": "Munkres|exercise_20_2",
+   "fuente": "Munkres",
+   "es": "Demuestra que $\\mathbb{R} \\times \\mathbb{R}$ con la topología del orden lexicográfico (orden del diccionario) es metrizable.",
+   "en": "Show that $\\mathbb{R} \\times \\mathbb{R}$ in the dictionary order topology is metrizable."
+  },
+  {
+   "id": "Rudin|exercise_1_1b",
+   "fuente": "Rudin",
+   "es": "Si $r$ es racional ($r \\neq 0$) y $x$ es irracional, demuestra que $rx$ es irracional.",
+   "en": "If $r$ is rational $(r \\neq 0)$ and $x$ is irrational, prove that $rx$ is irrational."
+  },
+  {
+   "id": "Herstein|exercise_2_1_18",
+   "fuente": "Herstein",
+   "es": "Si $G$ es un grupo finito de orden par, demuestra que debe existir un elemento $a \\neq e$ tal que $a=a^{-1}$.",
+   "en": "If $G$ is a finite group of even order, show that there must be an element $a \\neq e$ such that $a=a^{-1}$."
+  },
+  {
+   "id": "Axler|exercise_7_10",
+   "fuente": "Axler",
+   "es": "Supón que $V$ es un espacio con producto interno complejo y que $T \\in \\mathcal{L}(V)$ es un operador normal tal que $T^{9}=T^{8}$. Demuestra que $T$ es autoadjunto y que $T^{2}=T$.",
+   "en": "Suppose $V$ is a complex inner-product space and $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and $T^{2}=T$."
+  },
+  {
+   "id": "Herstein|exercise_2_5_44",
+   "fuente": "Herstein",
+   "es": "Demuestra que un grupo de orden $p^2$, con $p$ primo, tiene un subgrupo normal de orden $p$.",
+   "en": "Prove that a group of order $p^2$, $p$ a prime, has a normal subgroup of order $p$."
+  },
+  {
+   "id": "Artin|exercise_10_2_4",
+   "fuente": "Artin",
+   "es": "Demuestra que en el anillo $\\mathbb{Z}[x]$ se tiene $(2) \\cap(x)=(2 x)$.",
+   "en": "Prove that in the ring $\\mathbb{Z}[x],(2) \\cap(x)=(2 x)$."
+  },
+  {
+   "id": "Artin|exercise_13_4_10",
+   "fuente": "Artin",
+   "es": "Demuestra que si un entero primo $p$ tiene la forma $2^r+1$, entonces en realidad tiene la forma $2^{2^k}+1$.",
+   "en": "Prove that if a prime integer $p$ has the form $2^r+1$, then it actually has the form $2^{2^k}+1$."
+  },
+  {
+   "id": "Rudin|exercise_5_3",
+   "fuente": "Rudin",
+   "es": "Supón que $g$ es una función real sobre $R^{1}$, con derivada acotada (digamos $\\left|g^{\\prime}\\right| \\leq M$ ). Fija $\\varepsilon>0$ y define $f(x)=x+\\varepsilon g(x)$. Demuestra que $f$ es inyectiva si $\\varepsilon$ es suficientemente pequeño.",
+   "en": "Suppose $g$ is a real function on $R^{1}$, with bounded derivative (say $\\left|g^{\\prime}\\right| \\leq M$ ). Fix $\\varepsilon>0$, and define $f(x)=x+\\varepsilon g(x)$. Prove that $f$ is one-to-one if $\\varepsilon$ is small enough."
+  },
+  {
+   "id": "Rudin|exercise_1_16a",
+   "fuente": "Rudin",
+   "es": "Supón que $k \\geq 3$, $x, y \\in \\mathbb{R}^k$, $|x - y| = d > 0$ y $r > 0$. Demuestra que si $2r > d$, entonces hay infinitos $z \\in \\mathbb{R}^k$ tales que $|z-x|=|z-y|=r$.",
+   "en": "Suppose $k \\geq 3, x, y \\in \\mathbb{R}^k, |x - y| = d > 0$, and $r > 0$. Prove that if $2r > d$, there are infinitely many $z \\in \\mathbb{R}^k$ such that $|z-x|=|z-y|=r$."
+  },
+  {
+   "id": "Pugh|exercise_3_1",
+   "fuente": "Pugh",
+   "es": "Supón que $f \\colon \\mathbb{R} \\rightarrow \\mathbb{R}$ satisface $|f(t)-f(x)| \\leq|t-x|^{2}$ para todos $t, x$. Demuestra que $f$ es constante.",
+   "en": "Assume that $f \\colon \\mathbb{R} \\rightarrow \\mathbb{R}$ satisfies $|f(t)-f(x)| \\leq|t-x|^{2}$ for all $t, x$. Prove that $f$ is constant."
+  },
+  {
+   "id": "Dummit-Foote|exercise_8_1_12",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $N$ un entero positivo. Sea $M$ un entero primo relativo con $N$ y sea $d$ un entero primo relativo con $\\varphi(N)$, donde $\\varphi$ denota la función $\\varphi$ de Euler. Demuestra que si $M_{1} \\equiv M^{d} \\pmod N$ entonces $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$, donde $d^{\\prime}$ es el inverso de $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$.",
+   "en": "Let $N$ be a positive integer. Let $M$ be an integer relatively prime to $N$ and let $d$ be an integer relatively prime to $\\varphi(N)$, where $\\varphi$ denotes Euler's $\\varphi$-function. Prove that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$ where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$."
+  },
+  {
+   "id": "Munkres|exercise_33_7",
+   "fuente": "Munkres",
+   "es": "Demuestra que todo espacio de Hausdorff localmente compacto es completamente regular.",
+   "en": "Show that every locally compact Hausdorff space is completely regular."
+  },
+  {
+   "id": "Herstein|exercise_2_4_36",
+   "fuente": "Herstein",
+   "es": "Si $a > 1$ es un entero, demuestra que $n \\mid \\varphi(a^n - 1)$, donde $\\phi$ es la función $\\varphi$ de Euler.",
+   "en": "If $a > 1$ is an integer, show that $n \\mid \\varphi(a^n - 1)$, where $\\phi$ is the Euler $\\varphi$-function."
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_6_11",
+   "fuente": "Dummit-Foote",
+   "es": "Sean $A$ y $B$ grupos. Demuestra que $A \\times B \\cong B \\times A$.",
+   "en": "Let $A$ and $B$ be groups. Prove that $A \\times B \\cong B \\times A$."
+  },
+  {
+   "id": "Ireland-Rosen|exercise_1_27",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que para todo $n$ impar se cumple $8 \\mid n^{2}-1$.",
+   "en": "For all odd $n$ show that $8 \\mid n^{2}-1$."
+  },
+  {
+   "id": "Putnam|exercise_2017_b3",
+   "fuente": "Putnam",
+   "es": "Supón que $f(x)=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ es una serie de potencias en la que cada coeficiente $c_{i}$ es 0 o 1. Demuestra que si $f(2 / 3)=3 / 2$, entonces $f(1 / 2)$ debe ser irracional.",
+   "en": "Suppose that $f(x)=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ is a power series for which each coefficient $c_{i}$ is 0 or 1 . Show that if $f(2 / 3)=3 / 2$, then $f(1 / 2)$ must be irrational."
+  },
+  {
+   "id": "Rudin|exercise_3_2a",
+   "fuente": "Rudin",
+   "es": "Demuestra que $\\lim_{n \\rightarrow \\infty}\\sqrt{n^2 + n} -n = 1/2$.",
+   "en": "Prove that $\\lim_{n \\rightarrow \\infty}\\sqrt{n^2 + n} -n = 1/2$."
+  },
+  {
+   "id": "Munkres|exercise_23_2",
+   "fuente": "Munkres",
+   "es": "Sea $\\left\\{A_{n}\\right\\}$ una sucesión de subespacios conexos de $X$ tal que $A_{n} \\cap A_{n+1} \\neq \\varnothing$ para todo $n$. Demuestra que $\\bigcup A_{n}$ es conexo.",
+   "en": "Let $\\left\\{A_{n}\\right\\}$ be a sequence of connected subspaces of $X$, such that $A_{n} \\cap A_{n+1} \\neq \\varnothing$ for all $n$. Show that $\\bigcup A_{n}$ is connected."
+  },
+  {
+   "id": "Herstein|exercise_4_5_16",
+   "fuente": "Herstein",
+   "es": "Sea $F = \\mathbb{Z}_p$ el cuerpo de los enteros $\\mod p$, donde $p$ es primo, y sea $q(x) \\in F[x]$ irreducible de grado $n$. Demuestra que $F[x]/(q(x))$ es un cuerpo que tiene exactamente $p^n$ elementos.",
+   "en": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is a prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Show that $F[x]/(q(x))$ is a field having at exactly $p^n$ elements."
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_1_11",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $R$ es un dominio íntegro y $x^{2}=1$ para algún $x \\in R$, entonces $x=\\pm 1$.",
+   "en": "Prove that if $R$ is an integral domain and $x^{2}=1$ for some $x \\in R$ then $x=\\pm 1$."
+  },
+  {
+   "id": "Ireland-Rosen|exercise_3_10",
+   "fuente": "Ireland-Rosen",
+   "es": "Si $n$ no es primo, demuestra que $(n-1) ! \\equiv 0(n)$, excepto cuando $n=4$.",
+   "en": "If $n$ is not a prime, show that $(n-1) ! \\equiv 0(n)$, except when $n=4$."
+  },
+  {
+   "id": "Pugh|exercise_2_12a",
+   "fuente": "Pugh",
+   "es": "Sea $(p_n)$ una sucesión y sea $f:\\mathbb{N}\\to\\mathbb{N}$. La sucesión $(q_k)_{k\\in\\mathbb{N}}$ con $q_k=p_{f(k)}$ se llama un reordenamiento de $(p_n)$. Demuestra que si $f$ es inyectiva, el límite de una sucesión no se ve afectado por el reordenamiento.",
+   "en": "Let $(p_n)$ be a sequence and $f:\\mathbb{N}\\to\\mathbb{N}$. The sequence $(q_k)_{k\\in\\mathbb{N}}$ with $q_k=p_{f(k)}$ is called a rearrangement of $(p_n)$. Show that if $f$ is an injection, the limit of a sequence is unaffected by rearrangement."
+  },
+  {
+   "id": "Shakarchi|exercise_2_13",
+   "fuente": "Shakarchi",
+   "es": "Supón que $f$ es una función analítica definida en todo $\\mathbb{C}$ y tal que para cada $z_0 \\in \\mathbb{C}$ al menos un coeficiente del desarrollo $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ es igual a 0. Demuestra que $f$ es un polinomio.",
+   "en": "Suppose $f$ is an analytic function defined everywhere in $\\mathbb{C}$ and such that for each $z_0 \\in \\mathbb{C}$ at least one coefficient in the expansion $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ is equal to 0. Prove that $f$ is a polynomial."
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_4_2b",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $x^6+30x^5-15x^3 + 6x-120$ es irreducible en $\\mathbb{Z}[x]$.",
+   "en": "Prove that $x^6+30x^5-15x^3 + 6x-120$ is irreducible in $\\mathbb{Z}[x]$."
+  },
+  {
+   "id": "Putnam|exercise_2018_b2",
+   "fuente": "Putnam",
+   "es": "Sea $n$ un entero positivo y sea $f_{n}(z)=n+(n-1) z+ (n-2) z^{2}+\\cdots+z^{n-1}$. Demuestra que $f_{n}$ no tiene raíces en el disco unitario cerrado $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$.",
+   "en": "Let $n$ be a positive integer, and let $f_{n}(z)=n+(n-1) z+$ $(n-2) z^{2}+\\cdots+z^{n-1}$. Prove that $f_{n}$ has no roots in the closed unit disk $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$."
+  },
+  {
+   "id": "Putnam|exercise_1999_b4",
+   "fuente": "Putnam",
+   "es": "Sea $f$ una función real con tercera derivada continua tal que $f(x), f^{\\prime}(x), f^{\\prime \\prime}(x), f^{\\prime \\prime \\prime}(x)$ son positivas para todo $x$. Supón que $f^{\\prime \\prime \\prime}(x) \\leq f(x)$ para todo $x$. Demuestra que $f^{\\prime}(x)<2 f(x)$ para todo $x$.",
+   "en": "Let $f$ be a real function with a continuous third derivative such that $f(x), f^{\\prime}(x), f^{\\prime \\prime}(x), f^{\\prime \\prime \\prime}(x)$ are positive for all $x$. Suppose that $f^{\\prime \\prime \\prime}(x) \\leq f(x)$ for all $x$. Show that $f^{\\prime}(x)<2 f(x)$ for all $x$."
+  },
+  {
+   "id": "Ireland-Rosen|exercise_5_37",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que si $a$ es negativo, entonces $p \\equiv q(4 a) together with p\\not | a$ implican $(a / p)=(a / q)$.",
+   "en": "Show that if $a$ is negative then $p \\equiv q(4 a) together with p\\not | a$ imply $(a / p)=(a / q)$."
+  },
+  {
+   "id": "Herstein|exercise_2_9_2",
+   "fuente": "Herstein",
+   "es": "Si $G_1$ y $G_2$ son grupos cíclicos de órdenes $m$ y $n$, respectivamente, demuestra que $G_1 \\times G_2$ es cíclico si y sólo si $m$ y $n$ son primos relativos.",
+   "en": "If $G_1$ and $G_2$ are cyclic groups of orders $m$ and $n$, respectively, prove that $G_1 \\times G_2$ is cyclic if and only if $m$ and $n$ are relatively prime."
+  },
+  {
+   "id": "Munkres|exercise_21_6b",
+   "fuente": "Munkres",
+   "es": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ mediante la ecuación $f_{n}(x)=x^{n}$. Demuestra que la sucesión $\\left(f_{n}\\right)$ no converge uniformemente.",
+   "en": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the equation $f_{n}(x)=x^{n}$. Show that the sequence $\\left(f_{n}\\right)$ does not converge uniformly."
+  },
+  {
+   "id": "Rudin|exercise_4_19",
+   "fuente": "Rudin",
+   "es": "Supón que $f$ es una función real con dominio $R^{1}$ que tiene la propiedad del valor intermedio: si $f(a)<c<f(b)$, entonces $f(x)=c$ para algún $x$ entre $a$ y $b$. Supón también que, para todo racional $r$, el conjunto de todos los $x$ con $f(x)=r$ es cerrado. Demuestra que $f$ es continua.",
+   "en": "Suppose $f$ is a real function with domain $R^{1}$ which has the intermediate value property: if $f(a)<c<f(b)$, then $f(x)=c$ for some $x$ between $a$ and $b$. Suppose also, for every rational $r$, that the set of all $x$ with $f(x)=r$ is closed. Prove that $f$ is continuous."
+  },
+  {
+   "id": "Rudin|exercise_4_5b",
+   "fuente": "Rudin",
+   "es": "Demuestra que existen un conjunto $E \\subset \\mathbb{R}$ y una función real continua $f$ definida en $E$ tales que no existe ninguna función real continua $g$ en $\\mathbb{R}$ con $g(x)=f(x)$ para todo $x \\in E$.",
+   "en": "Show that there exist a set $E \\subset \\mathbb{R}$ and a real continuous function $f$ defined on $E$, such that there does not exist a continuous real function $g$ on $\\mathbb{R}$ such that $g(x)=f(x)$ for all $x \\in E$."
+  },
+  {
+   "id": "Shakarchi|exercise_3_9",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que $\\int_0^1 \\log(\\sin \\pi x) dx = - \\log 2$.",
+   "en": "Show that $\\int_0^1 \\log(\\sin \\pi x) dx = - \\log 2$."
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_4_11",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $x^2+y^2-1$ es irreducible en $\\mathbb{Q}[x,y]$.",
+   "en": "Prove that $x^2+y^2-1$ is irreducible in $\\mathbb{Q}[x,y]$."
+  },
+  {
+   "id": "Pugh|exercise_3_63a",
+   "fuente": "Pugh",
+   "es": "Demuestra que $\\sum 1/k(\\log(k))^p$ converge cuando $p > 1$.",
+   "en": "Prove that $\\sum 1/k(\\log(k))^p$ converges when $p > 1$."
+  },
+  {
+   "id": "Axler|exercise_7_6",
+   "fuente": "Axler",
+   "es": "Demuestra que si $T \\in \\mathcal{L}(V)$ es normal, entonces $\\operatorname{range} T=\\operatorname{range} T^{*}.$",
+   "en": "Prove that if $T \\in \\mathcal{L}(V)$ is normal, then $\\operatorname{range} T=\\operatorname{range} T^{*}.$"
+  },
+  {
+   "id": "Munkres|exercise_13_5b",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $\\mathcal{A}$ es una subbase para una topología sobre $X$, entonces la topología generada por $\\mathcal{A}$ es igual a la intersección de todas las topologías sobre $X$ que contienen a $\\mathcal{A}$.",
+   "en": "Show that if $\\mathcal{A}$ is a subbasis for a topology on $X$, then the topology generated by $\\mathcal{A}$ equals the intersection of all topologies on $X$ that contain $\\mathcal{A}$."
+  },
+  {
+   "id": "Rudin|exercise_3_21",
+   "fuente": "Rudin",
+   "es": "Si $\\left\\{E_{n}\\right\\}$ es una sucesión de conjuntos cerrados, no vacíos y acotados en un espacio métrico completo $X$, si $E_{n} \\supset E_{n+1}$, y si $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ entonces $\\bigcap_{1}^{\\infty} E_{n}$ consta exactamente de un punto.",
+   "en": "If $\\left\\{E_{n}\\right\\}$ is a sequence of closed nonempty and bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}^{\\infty} E_{n}$ consists of exactly one point."
+  },
+  {
+   "id": "Herstein|exercise_4_1_34",
+   "fuente": "Herstein",
+   "es": "Sea $T$ el grupo de las matrices $2\\times 2$ $A$ con entradas en el cuerpo $\\mathbb{Z}_2$ tales que $\\det A$ no es igual a 0. Demuestra que $T$ es isomorfo a $S_3$, el grupo simétrico de grado 3.",
+   "en": "Let $T$ be the group of $2\\times 2$ matrices $A$ with entries in the field $\\mathbb{Z}_2$ such that $\\det A$ is not equal to 0. Prove that $T$ is isomorphic to $S_3$, the symmetric group of degree 3."
+  },
+  {
+   "id": "Munkres|exercise_26_11",
+   "fuente": "Munkres",
+   "es": "Sea $X$ un espacio compacto de Hausdorff. Sea $\\mathcal{A}$ una colección de subconjuntos cerrados y conexos de $X$ que está simplemente ordenada por inclusión propia. Demuestra que $Y=\\bigcap_{A \\in \\mathcal{A}} A$ es conexo.",
+   "en": "Let $X$ be a compact Hausdorff space. Let $\\mathcal{A}$ be a collection of closed connected subsets of $X$ that is simply ordered by proper inclusion. Then $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is connected."
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_33",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $P$ un $p$-subgrupo de Sylow normal de $G$ y sea $H$ un subgrupo cualquiera de $G$. Demuestra que $P \\cap H$ es el único $p$-subgrupo de Sylow de $H$.",
+   "en": "Let $P$ be a normal Sylow $p$-subgroup of $G$ and let $H$ be any subgroup of $G$. Prove that $P \\cap H$ is the unique Sylow $p$-subgroup of $H$."
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_4_1",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $G$ es un grupo simple abeliano, entonces $G \\cong Z_{p}$ para algún primo $p$ (no supongas que $G$ es un grupo finito).",
+   "en": "Prove that if $G$ is an abelian simple group then $G \\cong Z_{p}$ for some prime $p$ (do not assume $G$ is a finite group)."
+  },
+  {
+   "id": "Pugh|exercise_3_63b",
+   "fuente": "Pugh",
+   "es": "Demuestra que $\\sum 1/k(\\log(k))^p$ diverge cuando $p \\leq 1$.",
+   "en": "Prove that $\\sum 1/k(\\log(k))^p$ diverges when $p \\leq 1$."
+  },
+  {
+   "id": "Ireland-Rosen|exercise_1_31",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que 2 es divisible por $(1+i)^{2}$ en $\\mathbb{Z}[i]$.",
+   "en": "Show that 2 is divisible by $(1+i)^{2}$ in $\\mathbb{Z}[i]$."
+  },
+  {
+   "id": "Munkres|exercise_25_9",
+   "fuente": "Munkres",
+   "es": "Sea $G$ un grupo topológico; sea $C$ la componente de $G$ que contiene al elemento identidad $e$. Demuestra que $C$ es un subgrupo normal de $G$.",
+   "en": "Let $G$ be a topological group; let $C$ be the component of $G$ containing the identity element $e$. Show that $C$ is a normal subgroup of $G$."
+  },
+  {
+   "id": "Axler|exercise_6_7",
+   "fuente": "Axler",
+   "es": "Demuestra que si $V$ es un espacio con producto interno complejo, entonces $\\langle u, v\\rangle=\\frac{\\|u+v\\|^{2}-\\|u-v\\|^{2}+\\|u+i v\\|^{2} i-\\|u-i v\\|^{2} i}{4}$ para todos $u, v \\in V$.",
+   "en": "Prove that if $V$ is a complex inner-product space, then $\\langle u, v\\rangle=\\frac{\\|u+v\\|^{2}-\\|u-v\\|^{2}+\\|u+i v\\|^{2} i-\\|u-i v\\|^{2} i}{4}$ for all $u, v \\in V$."
+  },
+  {
+   "id": "Rudin|exercise_4_4a",
+   "fuente": "Rudin",
+   "es": "Sean $f$ y $g$ aplicaciones continuas de un espacio métrico $X$ en un espacio métrico $Y$, y sea $E$ un subconjunto denso de $X$. Demuestra que $f(E)$ es denso en $f(X)$.",
+   "en": "Let $f$ and $g$ be continuous mappings of a metric space $X$ into a metric space $Y$, and let $E$ be a dense subset of $X$. Prove that $f(E)$ is dense in $f(X)$."
+  },
+  {
+   "id": "Dummit-Foote|exercise_2_4_4",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $H$ es un subgrupo de $G$, entonces $H$ está generado por el conjunto $H-\\{1\\}$.",
+   "en": "Prove that if $H$ is a subgroup of $G$ then $H$ is generated by the set $H-\\{1\\}$."
+  },
+  {
+   "id": "Munkres|exercise_31_1",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $X$ es regular, todo par de puntos de $X$ tiene vecindades cuyas clausuras son disjuntas.",
+   "en": "Show that if $X$ is regular, every pair of points of $X$ have neighborhoods whose closures are disjoint."
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_17",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $|G|=105$, entonces $G$ tiene un $5$-subgrupo de Sylow normal y un $7$-subgrupo de Sylow normal.",
+   "en": "Prove that if $|G|=105$ then $G$ has a normal Sylow 5 -subgroup and a normal Sylow 7-subgroup."
+  },
+  {
+   "id": "Munkres|exercise_32_1",
+   "fuente": "Munkres",
+   "es": "Demuestra que un subespacio cerrado de un espacio normal es normal.",
+   "en": "Show that a closed subspace of a normal space is normal."
+  },
+  {
+   "id": "Herstein|exercise_5_3_10",
+   "fuente": "Herstein",
+   "es": "Demuestra que $\\cos 1^{\\circ}$ es algebraico sobre $\\mathbb{Q}$.",
+   "en": "Prove that $\\cos 1^{\\circ}$  is algebraic over $\\mathbb{Q}$."
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_2_8",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $H$ y $K$ son subgrupos finitos de $G$ cuyos órdenes son primos relativos, entonces $H \\cap K=1$.",
+   "en": "Prove that if $H$ and $K$ are finite subgroups of $G$ whose orders are relatively prime then $H \\cap K=1$."
+  },
+  {
+   "id": "Munkres|exercise_28_5",
+   "fuente": "Munkres",
+   "es": "Demuestra que X es numerablemente compacto si y sólo si toda sucesión encajada $C_1 \\supset C_2 \\supset \\cdots$ de conjuntos cerrados no vacíos de X tiene intersección no vacía.",
+   "en": "Show that X is countably compact if and only if every nested sequence $C_1 \\supset C_2 \\supset \\cdots$ of closed nonempty sets of X has a nonempty intersection."
+  },
+  {
+   "id": "Herstein|exercise_2_5_43",
+   "fuente": "Herstein",
+   "es": "Demuestra que todo grupo de orden 9 debe ser abeliano.",
+   "en": "Prove that a group of order 9 must be abelian."
+  },
+  {
+   "id": "Herstein|exercise_2_11_7",
+   "fuente": "Herstein",
+   "es": "Si $P \\triangleleft G$, con $P$ un $p$-subgrupo de Sylow de $G$, demuestra que $\\varphi(P) = P$ para todo automorfismo $\\varphi$ de $G$.",
+   "en": "If $P \\triangleleft G$, $P$ a $p$-Sylow subgroup of $G$, prove that $\\varphi(P) = P$ for every automorphism $\\varphi$ of $G$."
+  },
+  {
+   "id": "Munkres|exercise_28_6",
+   "fuente": "Munkres",
+   "es": "Sea $(X, d)$ un espacio métrico. Si $f: X \\rightarrow X$ satisface la condición $d(f(x), f(y))=d(x, y)$ para todos $x, y \\in X$, entonces se dice que $f$ es una isometría de $X$. Demuestra que si $f$ es una isometría y $X$ es compacto, entonces $f$ es biyectiva y, por lo tanto, un homeomorfismo.",
+   "en": "Let $(X, d)$ be a metric space. If $f: X \\rightarrow X$ satisfies the condition $d(f(x), f(y))=d(x, y)$ for all $x, y \\in X$, then $f$ is called an isometry of $X$. Show that if $f$ is an isometry and $X$ is compact, then $f$ is bijective and hence a homeomorphism."
+  },
+  {
+   "id": "Munkres|exercise_43_2",
+   "fuente": "Munkres",
+   "es": "Sean $(X, d_X)$ y $(Y, d_Y)$ espacios métricos; sea $Y$ completo. Sea $A \\subset X$. Demuestra que si $f \\colon A \\rightarrow Y$ es uniformemente continua, entonces $f$ se puede extender de manera única a una función continua $g \\colon \\bar{A} \\rightarrow Y$, y $g$ es uniformemente continua.",
+   "en": "Let $(X, d_X)$ and $(Y, d_Y)$ be metric spaces; let $Y$ be complete. Let $A \\subset X$. Show that if $f \\colon A \\rightarrow Y$ is uniformly continuous, then $f$ can be uniquely extended to a continuous function $g \\colon \\bar{A} \\rightarrow Y$, and $g$ is uniformly continuous."
+  },
+  {
+   "id": "Herstein|exercise_4_5_25",
+   "fuente": "Herstein",
+   "es": "Si $p$ es primo, demuestra que $q(x) = 1 + x + x^2 + \\cdots x^{p - 1}$ es irreducible en $Q[x]$.",
+   "en": "If $p$ is a prime, show that $q(x) = 1 + x + x^2 + \\cdots x^{p - 1}$ is irreducible in $Q[x]$."
+  },
+  {
+   "id": "Herstein|exercise_2_5_37",
+   "fuente": "Herstein",
+   "es": "Si $G$ es un grupo no abeliano de orden 6, demuestra que $G \\simeq S_3$.",
+   "en": "If $G$ is a nonabelian group of order 6, prove that $G \\simeq S_3$."
+  },
+  {
+   "id": "Herstein|exercise_2_3_16",
+   "fuente": "Herstein",
+   "es": "Si un grupo $G$ no tiene subgrupos propios, demuestra que $G$ es cíclico de orden $p$, donde $p$ es un número primo.",
+   "en": "If a group $G$ has no proper subgroups, prove that $G$ is cyclic of order $p$, where $p$ is a prime number."
+  },
+  {
+   "id": "Axler|exercise_5_12",
+   "fuente": "Axler",
+   "es": "Supón que $T \\in \\mathcal{L}(V)$ es tal que todo vector de $V$ es un vector propio de $T$. Demuestra que $T$ es un múltiplo escalar del operador identidad.",
+   "en": "Suppose $T \\in \\mathcal{L}(V)$ is such that every vector in $V$ is an eigenvector of $T$. Prove that $T$ is a scalar multiple of the identity operator."
+  },
+  {
+   "id": "Herstein|exercise_2_1_27",
+   "fuente": "Herstein",
+   "es": "Si $G$ es un grupo finito, demuestra que existe un entero $m > 0$ tal que $a^m = e$ para todo $a \\in G$.",
+   "en": "If $G$ is a finite group, prove that there is an integer $m > 0$ such that $a^m = e$ for all $a \\in G$."
+  },
+  {
+   "id": "Axler|exercise_6_3",
+   "fuente": "Axler",
+   "es": "Demuestra que $\\left(\\sum_{j=1}^{n} a_{j} b_{j}\\right)^{2} \\leq\\left(\\sum_{j=1}^{n} j a_{j}{ }^{2}\\right)\\left(\\sum_{j=1}^{n} \\frac{b_{j}{ }^{2}}{j}\\right)$ para todos los números reales $a_{1}, \\ldots, a_{n}$ y $b_{1}, \\ldots, b_{n}$.",
+   "en": "Prove that $\\left(\\sum_{j=1}^{n} a_{j} b_{j}\\right)^{2} \\leq\\left(\\sum_{j=1}^{n} j a_{j}{ }^{2}\\right)\\left(\\sum_{j=1}^{n} \\frac{b_{j}{ }^{2}}{j}\\right)$ for all real numbers $a_{1}, \\ldots, a_{n}$ and $b_{1}, \\ldots, b_{n}$."
+  },
+  {
+   "id": "Herstein|exercise_4_6_3",
+   "fuente": "Herstein",
+   "es": "Demuestra que existe una cantidad infinita de enteros $a$ tales que $f(x) = x^7 + 15x^2 - 30x + a$ es irreducible en $Q[x]$.",
+   "en": "Show that there is an infinite number of integers a such that $f(x) = x^7 + 15x^2 - 30x + a$ is irreducible in $Q[x]$."
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_4_2c",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $x^4+4x^3+6x^2+2x+1$ es irreducible en $\\mathbb{Z}[x]$.",
+   "en": "Prove that $x^4+4x^3+6x^2+2x+1$ is irreducible in $\\mathbb{Z}[x]$."
+  },
+  {
+   "id": "Artin|exercise_10_7_10",
+   "fuente": "Artin",
+   "es": "Sea $R$ un anillo y sea $M$ un ideal de $R$. Supón que todo elemento de $R$ que no está en $M$ es una unidad de $R$. Demuestra que $M$ es un ideal maximal y que, además, es el único ideal maximal de $R$.",
+   "en": "Let $R$ be a ring, with $M$ an ideal of $R$. Suppose that every element of $R$ which is not in $M$ is a unit of $R$. Prove that $M$ is a maximal ideal and that moreover it is the only maximal ideal of $R$."
+  },
+  {
+   "id": "Pugh|exercise_3_4",
+   "fuente": "Pugh",
+   "es": "Demuestra que $\\sqrt{n+1}-\\sqrt{n} \\rightarrow 0$ cuando $n \\rightarrow \\infty$.",
+   "en": "Prove that $\\sqrt{n+1}-\\sqrt{n} \\rightarrow 0$ as $n \\rightarrow \\infty$."
+  },
+  {
+   "id": "Axler|exercise_1_2",
+   "fuente": "Axler",
+   "es": "Demuestra que $\\frac{-1 + \\sqrt{3}i}{2}$ es una raíz cúbica de 1 (es decir, que su cubo es igual a 1).",
+   "en": "Show that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cube root of 1 (meaning that its cube equals 1)."
+  },
+  {
+   "id": "Rudin|exercise_4_11a",
+   "fuente": "Rudin",
+   "es": "Supón que $f$ es una aplicación uniformemente continua de un espacio métrico $X$ en un espacio métrico $Y$ y demuestra que $\\left\\{f\\left(x_{n}\\right)\\right\\}$ es una sucesión de Cauchy en $Y$ para toda sucesión de Cauchy $\\{x_n\\}$ en $X$.",
+   "en": "Suppose $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$."
+  },
+  {
+   "id": "Axler|exercise_3_1",
+   "fuente": "Axler",
+   "es": "Demuestra que toda aplicación lineal de un espacio vectorial de dimensión uno en sí mismo es la multiplicación por algún escalar. Más precisamente, demuestra que si $\\operatorname{dim} V=1$ y $T \\in \\mathcal{L}(V, V)$, entonces existe $a \\in \\mathbf{F}$ tal que $T v=a v$ para todo $v \\in V$.",
+   "en": "Show that every linear map from a one-dimensional vector space to itself is multiplication by some scalar. More precisely, prove that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$, then there exists $a \\in \\mathbf{F}$ such that $T v=a v$ for all $v \\in V$."
+  },
+  {
+   "id": "Herstein|exercise_2_7_7",
+   "fuente": "Herstein",
+   "es": "Si $\\varphi$ es un homomorfismo de $G$ sobre $G'$ y $N \\triangleleft G$, demuestra que $\\varphi(N) \\triangleleft G'$.",
+   "en": "If $\\varphi$ is a homomorphism of $G$ onto $G'$ and $N \\triangleleft G$, show that $\\varphi(N) \\triangleleft G'$."
+  },
+  {
+   "id": "Munkres|exercise_13_8b",
+   "fuente": "Munkres",
+   "es": "Demuestra que la colección $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ es una base que genera una topología distinta de la topología del límite inferior en $\\mathbb{R}$.",
+   "en": "Show that the collection $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ is a basis that generates a topology different from the lower limit topology on $\\mathbb{R}$."
+  },
+  {
+   "id": "Ireland-Rosen|exercise_3_1",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que hay infinitos primos congruentes con $-1$ módulo 6.",
+   "en": "Show that there are infinitely many primes congruent to $-1$ modulo 6 ."
+  },
+  {
+   "id": "Rudin|exercise_4_8b",
+   "fuente": "Rudin",
+   "es": "Sea $E$ un conjunto acotado en $R^{1}$. Demuestra que existe una función real $f$ tal que $f$ es uniformemente continua y no es acotada en $E$.",
+   "en": "Let $E$ be a bounded set in $R^{1}$. Prove that there exists a real function $f$ such that $f$ is uniformly continuous and is not bounded on $E$."
+  },
+  {
+   "id": "Artin|exercise_6_8_1",
+   "fuente": "Artin",
+   "es": "Demuestra que dos elementos $a, b$ de un grupo generan el mismo subgrupo que $b a b^2, b a b^3$.",
+   "en": "Prove that two elements $a, b$ of a group generate the same subgroup as $b a b^2, b a b^3$."
+  },
+  {
+   "id": "Rudin|exercise_5_17",
+   "fuente": "Rudin",
+   "es": "Supón que $f$ es una función real tres veces derivable en $[-1,1]$, tal que $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Demuestra que $f^{(3)}(x) \\geq 3$ para algún $x \\in(-1,1)$.",
+   "en": "Suppose $f$ is a real, three times differentiable function on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$."
+  },
+  {
+   "id": "Herstein|exercise_4_2_9",
+   "fuente": "Herstein",
+   "es": "Sea $p$ un primo impar y sea $1 + \\frac{1}{2} + ... + \\frac{1}{p - 1} = \\frac{a}{b}$, donde $a, b$ son enteros. Demuestra que $p \\mid a$.",
+   "en": "Let $p$ be an odd prime and let $1 + \\frac{1}{2} + ... + \\frac{1}{p - 1} = \\frac{a}{b}$, where $a, b$ are integers. Show that $p \\mid a$."
+  },
+  {
+   "id": "Ireland-Rosen|exercise_4_5",
+   "fuente": "Ireland-Rosen",
+   "es": "Considera un primo $p$ de la forma $4 t+3$. Demuestra que $a$ es una raíz primitiva módulo $p$ si y sólo si $-a$ tiene orden $(p-1) / 2$.",
+   "en": "Consider a prime $p$ of the form $4 t+3$. Show that $a$ is a primitive root modulo $p$ iff $-a$ has order $(p-1) / 2$."
+  }
+ ]
+}

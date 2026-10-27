@@ -1,0 +1,958 @@
+{
+ "que_mide": "la primera formalizacion de cada rama compilada igual para todas: import Mathlib, relaxedAutoImplicit false, sin reparacion, cascada ni revision",
+ "nulo": "el veredicto que dio el sistema a esa rama, con su cabecera estrecha y su reparacion",
+ "fecha": "2026-10-25",
+ "fuentes": {
+  "campana": "E:\\Metamatematico\\data\\campana_haiku_2026-10-25.json",
+  "linea_base": "E:\\Metamatematico\\data\\linea_base_haiku_2026-10-25.json",
+  "grabaciones": "E:\\Metamatematico\\data\\grabaciones\\formalizaciones_haiku_2026-10-25.jsonl",
+  "modelo": "claude-haiku-5-5"
+ },
+ "ramas": {
+  "modelo-solo": {
+   "verifica_con_mathlib_entera": 12,
+   "verifica_el_sistema": 5,
+   "el_sistema_frente_a_mathlib_entera": {
+    "rescata": 1,
+    "rompe": 8,
+    "p_mcnemar": 0.0390625
+   },
+   "detalle": [
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression Nat.Prime (Fintype.card G) has type `Prop` which does not have the necessary form.",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que un grupo de orden primo es cíclico",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la raíz de 2 es irracional",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que los números racionales son numerables",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "expected token",
+     "axiomas": [
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "Unknown identifier `not_summable_one_div_natCast_add_one`",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que la serie armónica diverge",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la derivada de una constante es cero",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "unknown tactic",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que toda función derivable es continua",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que un espacio métrico compacto es completo",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "Invalid field `some`: The environment does not contain `Exists.some`, so it is not possible to project the field `some` from an expression Module.Basis.exists_basis K V of type ∃ s, Nonempty (Module.B",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo espacio vectorial tiene una base",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "invalid 'calc' step, left-hand side is P⁻¹.det * (A.det * P.det) : K but is expected to be P⁻¹.det * A.det * P.det : K",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SORRY",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "Unknown constant `IsDomain.of_noZeroDivisors`",
+     "axiomas": [
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+     "sistema": "ERROR"
+    }
+   ]
+  },
+  "sin-reparacion": {
+   "verifica_con_mathlib_entera": 14,
+   "verifica_el_sistema": 12,
+   "el_sistema_frente_a_mathlib_entera": {
+    "rescata": 0,
+    "rompe": 2,
+    "p_mcnemar": 0.5
+   },
+   "detalle": [
+    {
+     "estado": "ERROR",
+     "primer_error": "unknown tactic",
+     "axiomas": [
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que un grupo de orden primo es cíclico",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.2298) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthIn",
+     "axiomas": [],
+     "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la raíz de 2 es irracional",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que los números racionales son numerables",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "Application type mismatch: The argument hp has type p ∈ n.primeFactorsList but is expected to have type Nat.Prime ?m.29 in the application Nat.primeFactorsList_prime hp",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SORRY",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que la serie armónica diverge",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la derivada de una constante es cero",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda función derivable es continua",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "Unknown constant `isCompact_univ.exists_forall_ge`",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que un espacio métrico compacto es completo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "Application type mismatch: The argument hs has type Module.Basis s K V of sort `Type (max v u)` but is expected to have type Nonempty (Module.Basis s K V) of sort `Prop` in the application Exists.intr",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo espacio vectorial tiene una base",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+     "sistema": "SUCCESS"
+    }
+   ],
+   "primera_frente_al_suelo": {
+    "rescata": 5,
+    "rompe": 3,
+    "p_mcnemar": 0.7265625
+   }
+  },
+  "sin-vocabulario": {
+   "verifica_con_mathlib_entera": 17,
+   "verifica_el_sistema": 17,
+   "el_sistema_frente_a_mathlib_entera": {
+    "rescata": 1,
+    "rompe": 1,
+    "p_mcnemar": 1.0
+   },
+   "detalle": [
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que un grupo de orden primo es cíclico",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "propext"
+     ],
+     "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SORRY",
+     "primer_error": "",
+     "axiomas": [
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la raíz de 2 es irracional",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que los números racionales son numerables",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la serie armónica diverge",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la derivada de una constante es cero",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda función derivable es continua",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que un espacio métrico compacto es completo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que todo espacio vectorial tiene una base",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SORRY",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "failed to synthesize instance of type class DecidableEq R Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+     "axiomas": [
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+     "sistema": "SUCCESS"
+    }
+   ],
+   "primera_frente_al_suelo": {
+    "rescata": 6,
+    "rompe": 1,
+    "p_mcnemar": 0.125
+   }
+  },
+  "completo": {
+   "verifica_con_mathlib_entera": 15,
+   "verifica_el_sistema": 13,
+   "el_sistema_frente_a_mathlib_entera": {
+    "rescata": 0,
+    "rompe": 2,
+    "p_mcnemar": 0.5
+   },
+   "detalle": [
+    {
+     "estado": "ERROR",
+     "primer_error": "unknown tactic",
+     "axiomas": [
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que un grupo de orden primo es cíclico",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SORRY",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la raíz de 2 es irracional",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que los números racionales son numerables",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+     "sistema": "ERROR"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la serie armónica diverge",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la derivada de una constante es cero",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda función derivable es continua",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "ERROR",
+     "primer_error": "Unknown identifier `cauchySeq_tendsto_of_compact`",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que un espacio métrico compacto es completo",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que todo espacio vectorial tiene una base",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "SUCCESS",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+     "sistema": "SUCCESS"
+    },
+    {
+     "estado": "SORRY",
+     "primer_error": "",
+     "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+     "sistema": "SORRY"
+    },
+    {
+     "estado": "SORRY",
+     "primer_error": "",
+     "axiomas": [
+      "sorryAx"
+     ],
+     "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+     "sistema": "SORRY"
+    }
+   ],
+   "primera_frente_al_suelo": {
+    "rescata": 6,
+    "rompe": 3,
+    "p_mcnemar": 0.5078125
+   }
+  }
+ },
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ }
+}

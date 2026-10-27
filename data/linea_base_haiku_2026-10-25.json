@@ -1,0 +1,209 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "n": 20,
+ "verifica": 5,
+ "verifica_tal_cual": 12,
+ "gastado": 0.0048,
+ "filas": [
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 218.6,
+   "nchars": 155,
+   "codigo": "import Mathlib\n\ntheorem subgroup_of_cyclic_is_cyclic {G : Type*} [Group G] [IsCyclic G]\n    (H : Subgroup G) : IsCyclic H := by\n  exact Subgroup.isCyclic H",
+   "error": null,
+   "gastado": 0.0001
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 134.7,
+   "nchars": 407,
+   "codigo": "import Mathlib\n\ntheorem group_prime_order_cyclic (G : Type*) [Group G] [Finite G]\n    (hp : (Nat.card G).Prime) : IsCyclic G := by\n  haveI : Fact (Nat.card G).Prime := ⟨hp⟩\n  haveI : Fintype G := Fintype.ofFinite G\n  have h : Fintype.card G = Nat.card G := (Nat.card_eq_fintype_card).symm\n  haveI : Fact (Fintype.card G).Prime := ⟨h ▸ hp⟩\n  exact isCyclic_of_prime_card (Fintype.card G).Prime.two_le |>.elim",
+   "error": null,
+   "gastado": 0.0004
+  },
+  {
+   "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 64.4,
+   "nchars": 320,
+   "codigo": "import Mathlib\n\n/-- The intersection of an arbitrary family of subgroups of a group is a subgroup. -/\ntheorem intersection_of_subgroups_is_subgroup\n    {G : Type*} [Group G] {ι : Type*} (H : ι → Subgroup G) :\n    ∃ K : Subgroup G, (K : Set G) = ⋂ i, (H i : Set G) := by\n  refine ⟨⨅ i, H i, ?_⟩\n  simp [Subgroup.coe_iInf]",
+   "error": null,
+   "gastado": 0.0006
+  },
+  {
+   "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 56.6,
+   "nchars": 233,
+   "codigo": "import Mathlib\n\n/-- The order of an element of a finite group divides the order of the group. -/\ntheorem orderOf_dvd_card_group {G : Type*} [Group G] [Fintype G] (g : G) :\n    orderOf g ∣ Fintype.card G := by\n  exact orderOf_dvd_card",
+   "error": null,
+   "gastado": 0.0007
+  },
+  {
+   "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 73.2,
+   "nchars": 371,
+   "codigo": "import Mathlib\n\n/-- Todo grupo abeliano finito es isomorfo a un producto finito de grupos cíclicos. -/\ntheorem finite_abelian_product_cyclic (G : Type*) [CommGroup G] [Finite G] :\n    ∃ (ι : Type) (_ : Fintype ι) (n : ι → ℕ), (∀ i, 1 < n i) ∧\n      Nonempty (G ≃* ((i : ι) → Multiplicative (ZMod (n i)))) := by\n  exact CommGroup.equiv_prod_multiplicative_zmod_of_finite G",
+   "error": null,
+   "gastado": 0.0014
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 100.8,
+   "nchars": 153,
+   "codigo": "import Mathlib\n\n/-- Demuestra que la raíz de 2 es irracional. -/\ntheorem sqrt_two_irrational : Irrational (Real.sqrt 2) := by\n  exact irrational_sqrt_two",
+   "error": null,
+   "gastado": 0.0014
+  },
+  {
+   "consulta": "Demuestra que los números racionales son numerables",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 55.4,
+   "nchars": 126,
+   "codigo": "import Mathlib\n\n/-- Los números racionales son numerables. -/\ntheorem rationals_countable : Countable ℚ := by\n  infer_instance",
+   "error": null,
+   "gastado": 0.0015
+  },
+  {
+   "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 67.9,
+   "nchars": 598,
+   "codigo": "import Mathlib\n\n/-- Teorema fundamental de la aritmética (versión para naturales no nulos):\ntodo n ≠ 0 se escribe como producto de primos, y dos factorizaciones\nen primos cualesquiera difieren solo en el orden de los factores. -/\ntheorem fundamental_theorem_arithmetic (n : ℕ) (hn : n ≠ 0) :\n    ∃ l : List ℕ, (∀ p ∈ l, p.Prime) ∧ l.prod = n ∧\n      ∀ l' : List ℕ, (∀ p ∈ l', p.Prime) → l'.prod = n → l' ~ l := by\n  refine ⟨n.primeFactorsList, fun p hp => Nat.prime_of_mem_primeFactorsList hp,\n    Nat.prod_primeFactorsList hn, ?_⟩\n  intro l' hl' hprod\n  exact Nat.primeFactorsList_unique hprod hl'",
+   "error": null,
+   "gastado": 0.0021
+  },
+  {
+   "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 67.6,
+   "nchars": 263,
+   "codigo": "import Mathlib\n\n/-- El conjunto de partes de ℕ no es numerable. -/\ntheorem powerset_nat_not_countable : ¬ Countable (Set ℕ) := by\n  intro h\n  haveI : Nonempty (Set ℕ) := ⟨∅⟩\n  obtain ⟨f, hf⟩ := exists_surjective_nat (Set ℕ)\n  exact Function.cantor_surjective f hf",
+   "error": null,
+   "gastado": 0.0024
+  },
+  {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 89.6,
+   "nchars": 227,
+   "codigo": "import Mathlib\n\n/-- Toda sucesión de Cauchy en ℝ converge. -/\ntheorem cauchy_seq_real_converges (u : ℕ → ℝ) (hu : CauchySeq u) :\n    ∃ L : ℝ, Filter.Tendsto u Filter.atTop (nhds L) := by\n  exact cauchySeq_tendsto_of_complete hu",
+   "error": null,
+   "gastado": 0.0025
+  },
+  {
+   "consulta": "Demuestra que la serie armónica diverge",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 66.3,
+   "nchars": 306,
+   "codigo": "import Mathlib\n\n/-- The harmonic series diverges: the sequence of partial sums\n∑_{k=1}^{n} 1/k is unbounded (equivalently, the series is not summable). -/\ntheorem harmonic_series_diverges :\n    ¬ Summable (fun k : ℕ => (1 : ℝ) / ((k : ℝ) + 1)) := by\n  intro h\n  exact not_summable_one_div_natCast_add_one h",
+   "error": null,
+   "gastado": 0.0026
+  },
+  {
+   "consulta": "Demuestra que la derivada de una constante es cero",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 53.0,
+   "nchars": 188,
+   "codigo": "import Mathlib\n\n/-- The derivative of a constant function is zero. -/\ntheorem deriv_const_is_zero (c : ℝ) :\n    deriv (fun _ : ℝ => c) = fun _ => 0 := by\n  funext x\n  exact deriv_const x c",
+   "error": null,
+   "gastado": 0.0026
+  },
+  {
+   "consulta": "Demuestra que toda función derivable es continua",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 187.1,
+   "nchars": 248,
+   "codigo": "import Mathlib\n\n/-- Toda función derivable (en todo punto) es continua. -/\ntheorem derivable_implies_continuous (f : ℝ → ℝ) (hf : ∀ x : ℝ, DifferentiableAt ℝ f x) :\n    Continuous f := by\n  continuous_iff_continuousAt.2 fun x => (hf x).continuousAt",
+   "error": null,
+   "gastado": 0.0028
+  },
+  {
+   "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 59.2,
+   "nchars": 485,
+   "codigo": "import Mathlib\n\n/-- Toda función continua en un compacto alcanza su máximo:\nsi K es un subconjunto compacto no vacío de ℝ (o de un espacio topológico)\ny f : X → ℝ es continua, existe x₀ ∈ K tal que f x ≤ f x₀ para todo x ∈ K. -/\ntheorem continuous_on_compact_attains_max\n    {X : Type*} [TopologicalSpace X]\n    (K : Set X) (hK : IsCompact K) (hne : K.Nonempty)\n    (f : X → ℝ) (hf : Continuous f) :\n    ∃ x₀ ∈ K, ∀ x ∈ K, f x ≤ f x₀ := by\n  exact hK.exists_isMaxOn hne hf.continuousOn",
+   "error": null,
+   "gastado": 0.003
+  },
+  {
+   "consulta": "Demuestra que un espacio métrico compacto es completo",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 73.1,
+   "nchars": 199,
+   "codigo": "import Mathlib\n\n/-- Un espacio métrico compacto es completo. -/\ntheorem compact_metric_is_complete {X : Type*} [MetricSpace X] [CompactSpace X] :\n    CompleteSpace X := by\n  exact complete_of_compact",
+   "error": null,
+   "gastado": 0.003
+  },
+  {
+   "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
+   "seg": 168.7,
+   "nchars": 179,
+   "codigo": "import Mathlib\n\ntheorem union_of_two_open_is_open {X : Type*} [TopologicalSpace X]\n    (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) :\n    IsOpen (U ∪ V) := by\n  exact hU.union hV",
+   "error": null,
+   "gastado": 0.0031
+  },
+  {
+   "consulta": "Demuestra que todo espacio vectorial tiene una base",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 73.7,
+   "nchars": 326,
+   "codigo": "import Mathlib\n\n/-- Todo espacio vectorial tiene una base (existencia de bases, vía el lema de Zorn). -/\ntheorem every_vector_space_has_basis\n    (K : Type*) [Field K] (V : Type*) [AddCommGroup V] [Module K V] :\n    ∃ (ι : Type _) (b : Module.Basis ι K V), True := by\n  exact ⟨_, (Module.Basis.exists_basis K V).some, trivial⟩",
+   "error": null,
+   "gastado": 0.0033
+  },
+  {
+   "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 69.6,
+   "nchars": 525,
+   "codigo": "import Mathlib\n\ntheorem similar_matrices_same_det {n : Type*} [Fintype n] [DecidableEq n]\n    {K : Type*} [Field K]\n    (A B P : Matrix n n K) (hP : IsUnit P.det) (hB : B = P⁻¹ * A * P) :\n    B.det = A.det := by\n  have hPinv : P⁻¹ * P = 1 := Matrix.nonsing_inv_mul P hP\n  have hdetPinv : P⁻¹.det * P.det = 1 := by\n    rw [← Matrix.det_mul, hPinv, Matrix.det_one]\n  rw [hB, Matrix.det_mul, Matrix.det_mul]\n  calc P⁻¹.det * (A.det * P.det)\n      = (P⁻¹.det * P.det) * A.det := by ring\n    _ = A.det := by rw [hdetPinv, one_mul]",
+   "error": null,
+   "gastado": 0.0036
+  },
+  {
+   "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+   "veredicto": "LeanResultStatus.SORRY",
+   "veredicto_tal_cual": "LeanResultStatus.SORRY",
+   "seg": 89.9,
+   "nchars": 250,
+   "codigo": "import Mathlib\n\n/-- Over a field `K`, if `p ∈ K[X]` is irreducible, then the ideal `(p)` is maximal. -/\ntheorem irreducible_poly_span_maximal (K : Type*) [Field K] (p : Polynomial K)\n    (hp : Irreducible p) : (Ideal.span {p}).IsMaximal := by\n  sorry",
+   "error": null,
+   "gastado": 0.0045
+  },
+  {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 58.6,
+   "nchars": 253,
+   "codigo": "import Mathlib\n\ntheorem finite_noZeroDivisors_is_field (R : Type*) [Ring R] [Finite R]\n    [NoZeroDivisors R] [Nontrivial R] [CommRing R] :\n    Nonempty (Field R) := by\n  haveI : IsDomain R := IsDomain.of_noZeroDivisors\n  exact ⟨Fintype.fieldOfDomain R⟩",
+   "error": null,
+   "gastado": 0.0048
+  }
+ ]
+}

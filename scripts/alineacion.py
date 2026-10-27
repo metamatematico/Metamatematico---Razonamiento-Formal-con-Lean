@@ -399,6 +399,37 @@ MEDICIONES = (
     # cada clase que denota un concepto; se rehace con
     # `python -m scripts.teorias_en_lean`
     "teorias.json",
+    # la campaña central repetida con Haiku 5.5 sobre el sistema de octubre
+    # (25-10-2026), con el suelo tal cual —el código del modelo con Mathlib
+    # entera— y la primera formalización de cada rama compilada igual; la
+    # campaña cuesta API, y el análisis y las ramas se rehacen sin ella con
+    # `python -m scripts.analisis_campana --campana
+    # data/campana_haiku_2026-10-25.json` (más el suelo y las grabaciones de
+    # ese día) y `python -m scripts.ramas_con_mathlib_entera`
+    "analisis_campana_haiku_2026-10-25.json",
+    "ramas_con_mathlib_entera_haiku_2026-10-25.json",
+    # el carcaj dentro de Cat (25-10-2026): cada concepto con la categoría que
+    # es la comprensión de su clase y cada flecha como instancia, funtor sobre
+    # Type o funtor sin más; el certificado (Verdad/CarcajEnCatCertificado.lean)
+    # es del mismo grafo. Se rehace con `python -m scripts.carcaj_en_cat`
+    "carcaj_en_cat.json",
+    # el censo del paso consulta → Lean (26-10-2026): lo que usan las 80
+    # primeras formalizaciones del 25-10 frente a lo que el grafo denota,
+    # elige y ofrece; las propuestas de curación salen de aquí. Se rehace con
+    # `python -m scripts.censo_de_la_transicion`
+    "censo_de_la_transicion_haiku_2026-10-25.json",
+    # la tanda del banco (26-10-2026): primero A —las 123 consultas que había
+    # en español— y después B, el resto de ProofNet. La tanda cuesta API
+    # (`python -m scripts.tanda_de_la_transicion --ejecutar`); el análisis y el
+    # censo se rehacen sin ella con `python -m scripts.analisis_del_banco` y
+    # `python -m scripts.censo_de_la_transicion --banco` (`--mitades A` para A)
+    "analisis_del_banco_a_2026-10-26.json",
+    "censo_del_banco_a_2026-10-26.json",
+    "analisis_del_banco_2026-10-26.json",
+    "censo_del_banco_2026-10-26.json",
+    # y A otra vez con la reparación arreglada (27-10-2026), `--mitades R`
+    "analisis_del_banco_a_reparacion_arreglada_2026-10-27.json",
+    "censo_del_banco_a_reparacion_arreglada_2026-10-27.json",
 )
 
 
