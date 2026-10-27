@@ -1,0 +1,55 @@
+{
+ "que_mide": "los axiomas de las pruebas finales que el sistema dio por verificadas, compiladas con Mathlib entera",
+ "estandar": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "fecha": "2026-10-27",
+ "tandas": {
+  "campana_banco_a_2026-10-26.json": {
+   "verificadas": 47,
+   "solo_los_tres": 44,
+   "con_otros_axiomas": [],
+   "sin_auditar": [
+    {
+     "id": "Rudin|exercise_4_1a",
+     "estado": "SIN ELABORAR",
+     "error": ""
+    },
+    {
+     "id": "Ireland-Rosen|exercise_3_10",
+     "estado": "SIN ELABORAR",
+     "error": ""
+    },
+    {
+     "id": "Munkres|exercise_28_5",
+     "estado": "SIN ELABORAR",
+     "error": ""
+    }
+   ]
+  },
+  "campana_banco_a_2026-10-27.json": {
+   "verificadas": 50,
+   "solo_los_tres": 47,
+   "con_otros_axiomas": [],
+   "sin_auditar": [
+    {
+     "id": "Rudin|exercise_3_2a",
+     "estado": "SIN ELABORAR",
+     "error": ""
+    },
+    {
+     "id": "Munkres|exercise_21_6b",
+     "estado": "SIN ELABORAR",
+     "error": ""
+    },
+    {
+     "id": "Axler|exercise_5_12",
+     "estado": "SIN ELABORAR",
+     "error": ""
+    }
+   ]
+  }
+ }
+}

@@ -55,6 +55,19 @@ def test_el_enunciado_es_el_tipo_y_la_prueba_el_valor_de_los_teoremas():
     assert C.partir("Caso0", decls, usos)[0] == {"CauchySeq", "Set"}
 
 
+def test_la_fontaneria_no_es_una_propuesta_de_curacion():
+    """La coerción de lo empaquetado, las clases de notación, los mixins y el
+    empaquetado en una categoría salen aparte; los conceptos se quedan."""
+    assert C.fontaneria("DFunLike.coe") == "coerción"
+    assert C.fontaneria("SetLike.coe") == "coerción"
+    assert C.fontaneria("Norm.norm") == "notación"
+    assert C.fontaneria("Fact") == "mixin"
+    assert C.fontaneria("CommRingCat.of") == "empaquetado"
+    for concepto in ("Subgroup.Normal", "nhds", "Fintype.card", "Real.sqrt",
+                     "CategoryTheory.Iso", "abs"):
+        assert C.fontaneria(concepto) == ""
+
+
 def test_el_vocabulario_aparta_instancias_y_lo_de_fuera_de_mathlib():
     ks = {"CauchySeq", "Real.pseudoMetricSpace", "Exists", "Nat"}
     assert C.vocabulario(ks, INFO, set()) == {"CauchySeq"}

@@ -48,6 +48,16 @@
     "caso-22"
    ]
   },
+  "verificado_sin_teorema": {
+   "completo": [
+    "Rudin|exercise_3_2a",
+    "Munkres|exercise_21_6b",
+    "Axler|exercise_5_12"
+   ]
+  },
+  "primera_formalizacion_vacia": {
+   "completo": []
+  },
   "filas_con_excepcion_fuera": {
    "completo": 0,
    "sin-reparacion": 0,
@@ -74,24 +84,24 @@
    ]
   },
   "completo": {
-   "verifica": 50,
+   "verifica": 47,
    "n": 123,
-   "tasa": 0.407,
+   "tasa": 0.382,
    "ic95": [
-    0.324,
-    0.495
+    0.301,
+    0.47
    ]
   }
  },
  "pares": {
   "completo_vs_suelo_tal_cual": {
-   "rescata": 23,
+   "rescata": 20,
    "rompe": 7,
-   "p_mcnemar": 0.005222879350185394,
-   "diferencia_en_puntos": 13.0,
+   "p_mcnemar": 0.0191572904586792,
+   "diferencia_en_puntos": 10.6,
    "ic95_en_puntos": [
-    4.6,
-    21.4
+    2.5,
+    18.6
    ],
    "ids_rescata": [
     "caso-02",
@@ -106,14 +116,11 @@
     "Artin|exercise_13_4_10",
     "Rudin|exercise_5_3",
     "Pugh|exercise_3_1",
-    "Rudin|exercise_3_2a",
-    "Munkres|exercise_21_6b",
     "Rudin|exercise_4_5b",
     "Rudin|exercise_3_21",
     "Dummit-Foote|exercise_3_2_8",
     "Munkres|exercise_28_5",
     "Herstein|exercise_4_5_25",
-    "Axler|exercise_5_12",
     "Axler|exercise_6_3",
     "Artin|exercise_10_7_10",
     "Axler|exercise_1_2"
@@ -237,23 +244,23 @@
      ]
     },
     "completo": {
-     "verifica": 32,
+     "verifica": 29,
      "n": 100,
-     "tasa": 0.32,
+     "tasa": 0.29,
      "ic95": [
-      0.237,
-      0.417
+      0.21,
+      0.385
      ]
     }
    },
    "completo_vs_suelo_tal_cual": {
-    "rescata": 18,
+    "rescata": 15,
     "rompe": 4,
-    "p_mcnemar": 0.004343509674072266,
-    "diferencia_en_puntos": 14.0,
+    "p_mcnemar": 0.0192108154296875,
+    "diferencia_en_puntos": 11.0,
     "ic95_en_puntos": [
-     5.2,
-     22.8
+     2.7,
+     19.3
     ],
     "ids_rescata": [
      "Axler|exercise_5_1",
@@ -263,14 +270,11 @@
      "Artin|exercise_13_4_10",
      "Rudin|exercise_5_3",
      "Pugh|exercise_3_1",
-     "Rudin|exercise_3_2a",
-     "Munkres|exercise_21_6b",
      "Rudin|exercise_4_5b",
      "Rudin|exercise_3_21",
      "Dummit-Foote|exercise_3_2_8",
      "Munkres|exercise_28_5",
      "Herstein|exercise_4_5_25",
-     "Axler|exercise_5_12",
      "Axler|exercise_6_3",
      "Artin|exercise_10_7_10",
      "Axler|exercise_1_2"

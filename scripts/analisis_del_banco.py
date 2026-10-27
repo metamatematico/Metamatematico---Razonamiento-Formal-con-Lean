@@ -85,15 +85,34 @@ def exito(veredicto: str) -> bool:
     return (veredicto or "").endswith("SUCCESS")
 
 
+_DECLARA = re.compile(r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?"
+                      r"(?:theorem|lemma|example)\b")
+
+
+def tiene_teorema(codigo: str) -> bool:
+    """Si el código enuncia algo que demostrar.
+
+    UN FICHERO SIN TEOREMAS COMPILA SIN ERRORES (27-10-2026). Cuando el modelo
+    agotaba sus tokens pensando y no escribía nada, el sistema le ponía su
+    cabecera de imports, Lean lo aceptaba y el verificador decía SUCCESS: 3 de
+    los 50 «verificados» de R, y 3 de los 47 de A, no enunciaban nada. El suelo
+    tal cual ya lo exigía (`compilar_casos` pide teoremas con nombre)."""
+    return bool(_DECLARA.search(C.sin_comentarios(codigo or "")))
+
+
 def lecturas(d: dict) -> dict:
-    """id -> lectura -> veredicto, de lo que `tanda_de_la_transicion.cargar` casó."""
+    """id -> lectura -> veredicto, de lo que `tanda_de_la_transicion.cargar` casó.
+    Un SUCCESS sin teorema no es un éxito: se lee como «SIN TEOREMA»."""
+    def leer(veredicto, codigo):
+        return "SIN TEOREMA" if exito(veredicto) and not tiene_teorema(codigo) else veredicto
     out = {}
     for i in d["ids"]:
         s = d["suelo"][i]
-        out[i] = {"modelo-solo": s.get("veredicto") or "",
+        out[i] = {"modelo-solo": leer(s.get("veredicto") or "", s.get("codigo")),
                   "modelo-solo-tal-cual": s.get("veredicto_tal_cual") or ""}
         for r in d["corridas"]:
-            out[i][r] = d["ramas"][r][i].get("veredicto") or ""
+            f = d["ramas"][r][i]
+            out[i][r] = leer(f.get("veredicto") or "", f.get("codigo"))
     return out
 
 
@@ -136,7 +155,7 @@ def integridad(d: dict, v: dict) -> dict:
     from nucleo.graph.huella import desajuste, huella_viva
     viva = huella_viva()
     grafos = {m: g for m, g in d["grafos"].items()}
-    cambiados = {}
+    cambiados, sin_teorema, vacias = {}, {}, {}
     for r in d["corridas"]:
         ids = []
         for i in d["ids"]:
@@ -147,6 +166,11 @@ def integridad(d: dict, v: dict) -> dict:
             if primera and enunciado(primera) != enunciado(final):
                 ids.append(i)
         cambiados[r] = ids
+        # lo que el verificador dio por bueno sin que hubiera teorema: ya no
+        # cuenta como éxito (`lecturas`), pero se dice cuántos fueron
+        sin_teorema[r] = [i for i in d["ids"] if v[i][r] == "SIN TEOREMA"]
+        vacias[r] = [i for i in d["ids"] if i in d["grabadas"][r]
+                     and not (d["grabadas"][r][i].get("codigo") or "").strip()]
     sin_grabar = {r: [i for i in d["ids"] if i not in d["grabadas"][r]] for r in d["corridas"]}
     return {
         "consultas_con_todas_las_ramas": len(d["ids"]),
@@ -156,6 +180,8 @@ def integridad(d: dict, v: dict) -> dict:
         "grafo_de_hoy": {m: desajuste(g, viva) or "el mismo" for m, g in grafos.items()},
         "sin_primera_formalizacion_grabada": sin_grabar,
         "exito_con_el_enunciado_cambiado": cambiados,
+        "verificado_sin_teorema": sin_teorema,
+        "primera_formalizacion_vacia": vacias,
         # las filas con excepción no entran: el saldo, la API
         "filas_con_excepcion_fuera": d["descartadas"],
     }
@@ -258,6 +284,12 @@ def informe(s: dict) -> None:
     for r, xs in ig["exito_con_el_enunciado_cambiado"].items():
         print("  %s: verifica con el enunciado cambiado en %d%s" % (
             r, len(xs), (": " + ", ".join(xs[:8])) if xs else ""))
+    for r, xs in ig.get("verificado_sin_teorema", {}).items():
+        print("  %s: el sistema dio por verificado un código SIN TEOREMA en %d%s (no cuentan)" % (
+            r, len(xs), (": " + ", ".join(xs[:8])) if xs else ""))
+    for r, xs in ig.get("primera_formalizacion_vacia", {}).items():
+        if xs:
+            print("  %s: primera formalización vacía (el modelo no escribió nada) en %d" % (r, len(xs)))
     print("\nVERIFICAN, POR RAMA")
     for r, x in s["por_rama"].items():
         print("  %-22s %3d de %3d  (%4.1f %%)  IC95 [%4.1f, %4.1f]" % (
