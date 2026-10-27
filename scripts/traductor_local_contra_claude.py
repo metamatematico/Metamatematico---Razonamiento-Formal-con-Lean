@@ -107,19 +107,28 @@ async def _banco_es(filas: list) -> dict:
         for i in range(0, len(faltan), 20):
             lote = faltan[i:i + 20]
             lista = "\n".join("%d. %s" % (j + 1, nl) for j, (_id, nl, _f) in enumerate(lote))
-            r = await cli.generate(PEDIR_BANCO.format(lista=lista),
-                                   system="You are a careful mathematical translator.",
-                                   sin_historial=True)
-            m = re.search(r"\[[\s\S]*\]", r.content or "")
-            textos = json.loads(m.group(0)) if m else []
+            # UN REINTENTO si el lote vuelve mal formado: es la misma petición,
+            # no otro método (26-10-2026).
+            for _intento in range(2):
+                r = await cli.generate(PEDIR_BANCO.format(lista=lista),
+                                       system="You are a careful mathematical translator.",
+                                       sin_historial=True)
+                m = re.search(r"\[[\s\S]*\]", r.content or "")
+                try:
+                    textos = json.loads(m.group(0)) if m else []
+                except ValueError:
+                    textos = []
+                if len(textos) == len(lote):
+                    break
             if len(textos) != len(lote):
                 raise SystemExit("el lote %d volvio con %d textos para %d enunciados"
                                  % (i // 20, len(textos), len(lote)))
             for (_id, _nl, _f), es in zip(lote, textos):
                 hecho[_id] = es
+            # Y SE GUARDA CADA LOTE: uno malo ya no se lleva los buenos.
+            io.open(BANCO_ES, "w", encoding="utf-8").write(
+                json.dumps(hecho, ensure_ascii=False, indent=1))
             print("  banco en español: %d de %d" % (len(hecho), len(filas)))
-        io.open(BANCO_ES, "w", encoding="utf-8").write(
-            json.dumps(hecho, ensure_ascii=False, indent=1))
     return hecho
 
 

@@ -514,7 +514,20 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           # (teorema espectral, 23-10-2026)
           "1475 tests", "1 475 tests", "1 475 tests", "79 suites",
           # antes de la teoría de cada concepto (23-10-2026)
-          "1494 tests", "1 494 tests", "1 494 tests", "80 suites", "en 35 archivos,"]
+          "1494 tests", "1 494 tests", "1 494 tests", "80 suites", "en 35 archivos,",
+          # antes de la campaña con Haiku y del carcaj en Cat (25-10-2026). La
+          # forma con espacio de 1508 NO va: la nota fechada del diagnóstico
+          # describe fa99273 con «1 508 tests», y es verdad de ese commit
+          "1508 tests", "81 suites", "1515 tests", "1 515 tests", "82 suites",
+          "429 teoremas Lean", "19 ARCHIVOS · 221",
+          # antes del censo de la transición (26-10-2026)
+          "1530 tests", "1 530 tests", "83 suites",
+          # antes del banco de la transición (26-10-2026)
+          "1545 tests", "1 545 tests",
+          # antes de la tanda del banco (26-10-2026)
+          "1548 tests", "1 548 tests", "1555 tests", "1 555 tests", "1556 tests", "1 556 tests",
+          "1557 tests", "1 557 tests",
+          "1559 tests", "1 559 tests"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

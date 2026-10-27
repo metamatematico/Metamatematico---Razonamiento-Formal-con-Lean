@@ -1,0 +1,3906 @@
+{
+ "que_mide": "lo que usan las primeras formalizaciones grabadas el 25-10 (compiladas con import Mathlib) frente a lo que el grafo denota, elige y ofrece",
+ "nulo": {
+  "primer_tramo": "el mismo juicio sobre nodos al azar de la misma clase (200 sorteos por nodo, semilla 0)",
+  "vocabulario": "los mismos nombres en la rama sin vocabulario, donde no se ofrecieron",
+  "ruido": "completo y sin-reparacion reciben el mismo prompt en la primera formalizacion"
+ },
+ "fecha": "2026-10-26",
+ "fuentes": {
+  "campana": "E:\\Metamatematico\\data\\campana_haiku_2026-10-25.json",
+  "linea_base": "E:\\Metamatematico\\data\\linea_base_haiku_2026-10-25.json",
+  "grabaciones": "E:\\Metamatematico\\data\\grabaciones\\formalizaciones_haiku_2026-10-25.jsonl",
+  "modelo": "claude-haiku-5-5"
+ },
+ "reglas": {
+  "vocabulario": "constantes de Mathlib.* que no son instancias, mas las de fuera que denota algun concepto",
+  "uso_de_un_nombre": "tal cual o como espacio de nombres de una constante usada",
+  "referencia": "las ramas cuya primera formalizacion verifica; si ninguna, los enunciados de las que elaboran",
+  "hueco": "constante del enunciado de una formalizacion que verifica que ningun concepto denota"
+ },
+ "formalizaciones": {
+  "total": 80,
+  "por_rama": {
+   "modelo-solo": {
+    "SUCCESS": 12,
+    "ERROR": 7,
+    "SORRY": 1
+   },
+   "completo": {
+    "ERROR": 2,
+    "SUCCESS": 15,
+    "SORRY": 3
+   },
+   "sin-reparacion": {
+    "ERROR": 5,
+    "SUCCESS": 14,
+    "SORRY": 1
+   },
+   "sin-vocabulario": {
+    "SUCCESS": 17,
+    "SORRY": 2,
+    "ERROR": 1
+   }
+  },
+  "como_ramas_con_mathlib_entera": true,
+  "discrepancias": [],
+  "fallos": {
+   "sorry": 7,
+   "tipos o uso de la API": 5,
+   "nombre que no existe": 4,
+   "táctica que no existe": 3,
+   "instancia que no se sintetiza": 2,
+   "sintaxis": 1
+  },
+  "nombres_que_no_existen": [
+   {
+    "rama": "modelo-solo",
+    "consulta": "Demuestra que la serie armónica diverge",
+    "nombre": "not_summable_one_div_natCast_add_one"
+   },
+   {
+    "rama": "modelo-solo",
+    "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+    "nombre": "IsDomain.of_noZeroDivisors"
+   },
+   {
+    "rama": "completo",
+    "consulta": "Demuestra que un espacio métrico compacto es completo",
+    "nombre": "cauchySeq_tendsto_of_compact"
+   },
+   {
+    "rama": "sin-reparacion",
+    "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+    "nombre": "isCompact_univ.exists_forall_ge"
+   }
+  ]
+ },
+ "ruido_de_muestreo": {
+  "completo_vs_sin_reparacion": {
+   "rescata": 4,
+   "rompe": 3,
+   "p_mcnemar": 1.0
+  },
+  "completo_vs_sin_vocabulario": {
+   "rescata": 0,
+   "rompe": 2,
+   "p_mcnemar": 0.5
+  },
+  "sin_reparacion_vs_sin_vocabulario": {
+   "rescata": 2,
+   "rompe": 5,
+   "p_mcnemar": 0.453125
+  },
+  "codigo_identico_completo_y_sin_reparacion": 0
+ },
+ "primer_tramo": {
+  "emparejamiento_reproducido": 20,
+  "consultas": 20,
+  "elegidos": 100,
+  "juzgados": 86,
+  "pertinentes": 28,
+  "tasa": 0.326,
+  "nulo": 0.021,
+  "mismo_modulo": 31,
+  "tasa_mismo_modulo": 0.36,
+  "nulo_mismo_modulo": 0.026,
+  "por_clase": {
+   "AREA": {
+    "juzgados": 4,
+    "pertinentes": 3,
+    "tasa": 0.75,
+    "nulo": 0.109,
+    "mismo_modulo": 3,
+    "tasa_mismo_modulo": 0.75,
+    "nulo_mismo_modulo": 0.109
+   },
+   "CONCEPTO": {
+    "juzgados": 43,
+    "pertinentes": 22,
+    "tasa": 0.512,
+    "nulo": 0.014,
+    "mismo_modulo": 25,
+    "tasa_mismo_modulo": 0.581,
+    "nulo_mismo_modulo": 0.023
+   },
+   "MODULO": {
+    "juzgados": 38,
+    "pertinentes": 3,
+    "tasa": 0.079,
+    "nulo": 0.014,
+    "mismo_modulo": 3,
+    "tasa_mismo_modulo": 0.079,
+    "nulo_mismo_modulo": 0.014
+   },
+   "TACTICA": {
+    "juzgados": 1,
+    "pertinentes": 0,
+    "tasa": 0.0,
+    "nulo": 0.26,
+    "mismo_modulo": 0,
+    "tasa_mismo_modulo": 0.0,
+    "nulo_mismo_modulo": 0.26
+   }
+  },
+  "ajenos": [
+   {
+    "id": "mathlib-topology-order",
+    "veces": 3,
+    "clase": "MODULO"
+   },
+   {
+    "id": "finite-sets",
+    "veces": 2,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "finite-sums",
+    "veces": 2,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "mathlib-combinatorics-additive",
+    "veces": 2,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-grouptheory-groupaction",
+    "veces": 2,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-grouptheory-specificgroups",
+    "veces": 2,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-order-interval",
+    "veces": 2,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-ringtheory-powerseries",
+    "veces": 2,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-topology-compactness",
+    "veces": 2,
+    "clase": "MODULO"
+   },
+   {
+    "id": "prime-factorization",
+    "veces": 2,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "area-grouptheory",
+    "veces": 1,
+    "clase": "AREA"
+   },
+   {
+    "id": "cardinals",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "contour-integration",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "derivations",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "finite-fields",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "group-theory",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "harmonic-analysis",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "hereditarily-finite-sets",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "homogeneous-ideals",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "inner-product-spaces",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "limits-continuity",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "mathlib-algebraicgeometry-ellipticcurve",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-algebraicgeometry-morphisms",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-analysis-distribution",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-analysis-specialfunctions",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-combinatorics-matroid",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-geometry-ringedspace",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-linearalgebra-rootsystem",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-logic-equiv",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-logic-function",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-measuretheory-integral",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-numbertheory-modularforms",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-order-filter",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-order-hom",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-probability-distributions",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-ringtheory-dedekinddomain",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-ringtheory-hahnseries",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-ringtheory-mvpowerseries",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-ringtheory-polynomial",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-ringtheory-wittvector",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-topology-continuousmap",
+    "veces": 1,
+    "clase": "MODULO"
+   },
+   {
+    "id": "p-adic-valuations",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "ring-theory",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "semilinear-sets",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "tactic-ring",
+    "veces": 1,
+    "clase": "TACTICA"
+   },
+   {
+    "id": "unique-factorization",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
+    "id": "zfc-sets",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   }
+  ]
+ },
+ "vocabulario": {
+  "ofrecidos": 51,
+  "usado_en_completo": 23,
+  "usado_en_sin_reparacion": 21,
+  "usado_sin_ofrecer": 22,
+  "usado_por_el_modelo_solo": 21,
+  "completo_si_sin_vocabulario_no": 2,
+  "sin_vocabulario_si_completo_no": 1,
+  "mismo_prompt_discrepan": 6,
+  "consultas_con_nombres": 18
+ },
+ "huecos": {
+  "constantes": 25,
+  "consultas_con_hueco": 16,
+  "consultas_que_verifican": 20,
+  "propuestas": [
+   {
+    "constante": "Finite",
+    "modulo": "Mathlib.Data.Finite.Defs",
+    "clase": "clase",
+    "area": "",
+    "consultas": [
+     "Demuestra que un grupo de orden primo es cíclico",
+     "Demuestra que un grupo abeliano finito es producto de cíclicos",
+     "Demuestra que todo anillo finito sin divisores de cero es un cuerpo"
+    ],
+    "n_consultas": 3,
+    "ramas": [
+     "modelo-solo",
+     "sin-reparacion"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "abelian-groups",
+     "finite-fields",
+     "finite-sets",
+     "finite-sums",
+     "group-theory",
+     "inner-product-spaces",
+     "prime-factorization",
+     "prime-number-theorem",
+     "ring-theory"
+    ]
+   },
+   {
+    "constante": "Countable",
+    "modulo": "Mathlib.Data.Countable.Defs",
+    "clase": "clase",
+    "area": "",
+    "consultas": [
+     "Demuestra que los números racionales son numerables",
+     "Demuestra que el conjunto de partes de N no es numerable"
+    ],
+    "n_consultas": 2,
+    "ramas": [
+     "completo",
+     "modelo-solo",
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "cardinals",
+     "p-adic-valuations"
+    ]
+   },
+   {
+    "constante": "Fintype.card",
+    "modulo": "Mathlib.Data.Fintype.Card",
+    "clase": "def",
+    "area": "",
+    "consultas": [
+     "Demuestra que un grupo de orden primo es cíclico",
+     "Demuestra que el orden de un elemento divide al orden del grupo"
+    ],
+    "n_consultas": 2,
+    "ramas": [
+     "completo",
+     "modelo-solo",
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "finite-fields",
+      "afinidad": 3
+     },
+     {
+      "concepto": "finite-sets",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "group-theory",
+     "prime-factorization",
+     "prime-number-theorem"
+    ]
+   },
+   {
+    "constante": "IsCyclic",
+    "modulo": "Mathlib.Algebra.Group.Defs",
+    "clase": "clase",
+    "area": "Algebra",
+    "consultas": [
+     "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+     "Demuestra que un grupo de orden primo es cíclico"
+    ],
+    "n_consultas": 2,
+    "ramas": [
+     "completo",
+     "modelo-solo",
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "abelian-groups",
+      "afinidad": 4
+     },
+     {
+      "concepto": "group-theory",
+      "afinidad": 4
+     },
+     {
+      "concepto": "monoids",
+      "afinidad": 4
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "group-theory",
+     "prime-factorization",
+     "prime-number-theorem",
+     "subgroups-cosets"
+    ]
+   },
+   {
+    "constante": "Real.sqrt",
+    "modulo": "Mathlib.Data.Real.Sqrt",
+    "clase": "def",
+    "area": "Analysis",
+    "consultas": [
+     "Demuestra que la raíz de 2 es irracional"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "modelo-solo",
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "real-analysis",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "real-analysis"
+    ]
+   },
+   {
+    "constante": "nhds",
+    "modulo": "Mathlib.Topology.Defs.Filter",
+    "clase": "def",
+    "area": "Topology",
+    "consultas": [
+     "Demuestra que toda sucesión de Cauchy en R converge"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "modelo-solo",
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "compactness",
+      "afinidad": 4
+     },
+     {
+      "concepto": "limits-continuity",
+      "afinidad": 4
+     },
+     {
+      "concepto": "point-set-topology",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "contour-integration",
+     "sequences-series"
+    ]
+   },
+   {
+    "constante": "orderOf",
+    "modulo": "Mathlib.GroupTheory.OrderOfElement",
+    "clase": "def",
+    "area": "GroupTheory",
+    "consultas": [
+     "Demuestra que el orden de un elemento divide al orden del grupo"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "modelo-solo",
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "group-theory"
+    ]
+   },
+   {
+    "constante": "Matrix.det",
+    "modulo": "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "clase": "def",
+    "area": "LinearAlgebra",
+    "consultas": [
+     "Demuestra que dos matrices semejantes tienen el mismo determinante"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "linear-algebra",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "linear-algebra"
+    ]
+   },
+   {
+    "constante": "Set.Nonempty",
+    "modulo": "Mathlib.Data.Set.Defs",
+    "clase": "def",
+    "area": "SetTheory",
+    "consultas": [
+     "Demuestra que toda función continua en un compacto alcanza su máximo"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "modelo-solo",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "sets",
+      "afinidad": 4
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "compactness",
+     "limits-continuity"
+    ]
+   },
+   {
+    "constante": "SetLike.coe",
+    "modulo": "Mathlib.Data.SetLike.Basic",
+    "clase": "def",
+    "area": "",
+    "consultas": [
+     "Demuestra que la intersección de subgrupos es un subgrupo"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "modelo-solo",
+     "sin-reparacion"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "subgroups-cosets"
+    ]
+   },
+   {
+    "constante": "ContinuousOn",
+    "modulo": "Mathlib.Topology.Defs.Filter",
+    "clase": "def",
+    "area": "Topology",
+    "consultas": [
+     "Demuestra que toda función continua en un compacto alcanza su máximo"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "compactness",
+      "afinidad": 4
+     },
+     {
+      "concepto": "limits-continuity",
+      "afinidad": 4
+     },
+     {
+      "concepto": "point-set-topology",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "compactness",
+     "limits-continuity"
+    ]
+   },
+   {
+    "constante": "Differentiable",
+    "modulo": "Mathlib.Analysis.Calculus.FDeriv.Defs",
+    "clase": "def",
+    "area": "Analysis",
+    "consultas": [
+     "Demuestra que toda función derivable es continua"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "complex-analysis",
+      "afinidad": 5
+     },
+     {
+      "concepto": "differentiation",
+      "afinidad": 5
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "derivations",
+     "limits-continuity"
+    ]
+   },
+   {
+    "constante": "Finset.range",
+    "modulo": "Mathlib.Data.Finset.Range",
+    "clase": "def",
+    "area": "Combinatorics",
+    "consultas": [
+     "Demuestra que la serie armónica diverge"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "finite-sets",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "harmonic-analysis",
+     "sequences-series"
+    ]
+   },
+   {
+    "constante": "Nat.card",
+    "modulo": "Mathlib.SetTheory.Cardinal.Finite",
+    "clase": "def",
+    "area": "SetTheory",
+    "consultas": [
+     "Demuestra que un grupo de orden primo es cíclico"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-reparacion",
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "cardinals",
+      "afinidad": 3
+     },
+     {
+      "concepto": "large-cardinals",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "group-theory",
+     "prime-factorization",
+     "prime-number-theorem"
+    ]
+   },
+   {
+    "constante": "Denumerable",
+    "modulo": "Mathlib.Logic.Denumerable",
+    "clase": "clase",
+    "area": "Logic",
+    "consultas": [
+     "Demuestra que los números racionales son numerables"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "cardinals",
+     "p-adic-valuations"
+    ]
+   },
+   {
+    "constante": "Fact",
+    "modulo": "Mathlib.Logic.Basic",
+    "clase": "clase",
+    "area": "Logic",
+    "consultas": [
+     "Demuestra que un grupo de orden primo es cíclico"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "group-theory",
+     "prime-factorization",
+     "prime-number-theorem"
+    ]
+   },
+   {
+    "constante": "Ideal.IsMaximal",
+    "modulo": "Mathlib.RingTheory.Ideal.Maximal",
+    "clase": "clase",
+    "area": "RingTheory",
+    "consultas": [
+     "Demuestra que los polinomios irreducibles generan ideales maximales"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-reparacion"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "commutative-algebra",
+      "afinidad": 3
+     },
+     {
+      "concepto": "ideals-quotient-rings",
+      "afinidad": 3
+     },
+     {
+      "concepto": "ring-theory",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "homogeneous-ideals",
+     "ideals-quotient-rings",
+     "polynomial-rings"
+    ]
+   },
+   {
+    "constante": "Infinite",
+    "modulo": "Mathlib.Data.Finite.Defs",
+    "clase": "clase",
+    "area": "",
+    "consultas": [
+     "Demuestra que los números racionales son numerables"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-reparacion"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "cardinals",
+     "p-adic-valuations"
+    ]
+   },
+   {
+    "constante": "Irreducible",
+    "modulo": "Mathlib.Algebra.Group.Irreducible.Defs",
+    "clase": "estructura",
+    "area": "Algebra",
+    "consultas": [
+     "Demuestra que los polinomios irreducibles generan ideales maximales"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-reparacion"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "abelian-groups",
+      "afinidad": 3
+     },
+     {
+      "concepto": "group-actions",
+      "afinidad": 3
+     },
+     {
+      "concepto": "group-homomorphisms",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "homogeneous-ideals",
+     "ideals-quotient-rings",
+     "polynomial-rings"
+    ]
+   },
+   {
+    "constante": "MulEquiv",
+    "modulo": "Mathlib.Algebra.Group.Equiv.Defs",
+    "clase": "estructura",
+    "area": "Algebra",
+    "consultas": [
+     "Demuestra que un grupo abeliano finito es producto de cíclicos"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "modelo-solo"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "abelian-groups",
+      "afinidad": 3
+     },
+     {
+      "concepto": "group-actions",
+      "afinidad": 3
+     },
+     {
+      "concepto": "group-homomorphisms",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "abelian-groups",
+     "finite-sets",
+     "finite-sums",
+     "group-theory",
+     "inner-product-spaces"
+    ]
+   },
+   {
+    "constante": "Multiplicative",
+    "modulo": "Mathlib.Algebra.Group.TypeTags.Basic",
+    "clase": "def",
+    "area": "Algebra",
+    "consultas": [
+     "Demuestra que un grupo abeliano finito es producto de cíclicos"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "modelo-solo"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "abelian-groups",
+      "afinidad": 3
+     },
+     {
+      "concepto": "group-actions",
+      "afinidad": 3
+     },
+     {
+      "concepto": "group-homomorphisms",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "abelian-groups",
+     "finite-sets",
+     "finite-sums",
+     "group-theory",
+     "inner-product-spaces"
+    ]
+   },
+   {
+    "constante": "Nat.primeFactorsList",
+    "modulo": "Mathlib.Data.Nat.Factors",
+    "clase": "def",
+    "area": "NumberTheory",
+    "consultas": [
+     "Demuestra que todo entero se factoriza en primos de forma única"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-vocabulario"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "elementary-number-theory",
+      "afinidad": 3
+     },
+     {
+      "concepto": "prime-factorization",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "prime-factorization",
+     "unique-factorization"
+    ]
+   },
+   {
+    "constante": "NoZeroDivisors",
+    "modulo": "Mathlib.Algebra.GroupWithZero.Defs",
+    "clase": "clase",
+    "area": "Algebra",
+    "consultas": [
+     "Demuestra que todo anillo finito sin divisores de cero es un cuerpo"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-reparacion"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "monoids-with-zero",
+      "afinidad": 4
+     },
+     {
+      "concepto": "divisibility-gcd",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "finite-fields",
+     "finite-sets",
+     "finite-sums",
+     "ring-theory"
+    ]
+   },
+   {
+    "constante": "Nontrivial",
+    "modulo": "Mathlib.Logic.Nontrivial.Defs",
+    "clase": "clase",
+    "area": "Logic",
+    "consultas": [
+     "Demuestra que todo anillo finito sin divisores de cero es un cuerpo"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "sin-reparacion"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "finite-fields",
+     "finite-sets",
+     "finite-sums",
+     "ring-theory"
+    ]
+   },
+   {
+    "constante": "Set.iInter",
+    "modulo": "Mathlib.Order.SetNotation",
+    "clase": "def",
+    "area": "OrderTheory",
+    "consultas": [
+     "Demuestra que la intersección de subgrupos es un subgrupo"
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "modelo-solo"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "subgroups-cosets"
+    ]
+   }
+  ]
+ },
+ "denotacion": {
+  "nombres": 369,
+  "no_existen_en_este_mathlib": [
+   "EuclideanGeometry",
+   "Ideal.Quotient",
+   "ProbabilityTheory.IsBrownianReal",
+   "QuotientGroup",
+   "RelCWComplex"
+  ]
+ },
+ "detalle": [
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "consulta_en": "Proves that any subgroup of a cyclic group is cyclic",
+   "emparejamiento": {
+    "elegidos": [
+     "group-theory",
+     "subgroups-cosets",
+     "mathlib-grouptheory-specificgroups",
+     "mathlib-grouptheory-groupaction",
+     "mathlib-combinatorics-additive"
+    ],
+    "todos": [
+     "group-theory",
+     "subgroups-cosets",
+     "mathlib-grouptheory-specificgroups",
+     "mathlib-grouptheory-groupaction",
+     "mathlib-combinatorics-additive",
+     "mathlib-representationtheory-homological",
+     "area-grouptheory"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "group-theory": [
+     "Group",
+     "Subgroup",
+     "MonoidHom"
+    ],
+    "subgroups-cosets": [
+     "Subgroup"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "group-theory",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Group, Subgroup",
+     "mismo_modulo": true
+    },
+    {
+     "id": "subgroups-cosets",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Subgroup",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-grouptheory-specificgroups",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.GroupTheory.SpecificGroups",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-grouptheory-groupaction",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.GroupTheory.GroupAction",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-combinatorics-additive",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Combinatorics.Additive",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Group",
+      "IsCyclic",
+      "Subgroup"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [
+      "Group",
+      "Subgroup"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "Group",
+      "IsCyclic",
+      "Subgroup"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group",
+      "Subgroup"
+     ],
+     "fallo": "táctica que no existe"
+    },
+    "sin-reparacion": {
+     "estado": "ERROR",
+     "enunciado": [
+      "Group",
+      "IsCyclic",
+      "Subgroup"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group",
+      "Subgroup"
+     ],
+     "fallo": "táctica que no existe"
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Group",
+      "IsCyclic",
+      "Subgroup"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [
+      "Group",
+      "Subgroup"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "IsCyclic"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "consulta_en": "Proves that a prime order group is cyclic",
+   "emparejamiento": {
+    "elegidos": [
+     "prime-factorization",
+     "group-theory",
+     "prime-number-theorem",
+     "mathlib-grouptheory-specificgroups",
+     "mathlib-order-interval"
+    ],
+    "todos": [
+     "prime-factorization",
+     "group-theory",
+     "prime-number-theorem",
+     "mathlib-grouptheory-specificgroups",
+     "mathlib-order-interval",
+     "mathlib-topology-order",
+     "mathlib-order-hom",
+     "mathlib-order-succpred",
+     "mathlib-order-conditionallycompletelattice",
+     "mathlib-data-nat"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "group-theory": [
+     "Group",
+     "Subgroup",
+     "MonoidHom"
+    ]
+   },
+   "referencia": "verifican: completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "prime-factorization",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Nat.factorization, Nat.primeFactors",
+     "mismo_modulo": false
+    },
+    {
+     "id": "group-theory",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Group",
+     "mismo_modulo": true
+    },
+    {
+     "id": "prime-number-theorem",
+     "clase": "CONCEPTO",
+     "pertinente": null,
+     "por": "sin denotación",
+     "mismo_modulo": null
+    },
+    {
+     "id": "mathlib-grouptheory-specificgroups",
+     "clase": "MODULO",
+     "pertinente": true,
+     "por": "Mathlib.GroupTheory.SpecificGroups.Cyclic",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-order-interval",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Order.Interval",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "Finite",
+      "Group",
+      "IsCyclic",
+      "Nat.Prime",
+      "Nat.card"
+     ],
+     "prueba": [
+      "Fintype.card",
+      "Fintype.ofFinite",
+      "Nat",
+      "Nat.card_eq_fintype_card"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group"
+     ],
+     "fallo": "tipos o uso de la API"
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Fact",
+      "Fintype",
+      "Fintype.card",
+      "Group",
+      "IsCyclic",
+      "Nat",
+      "Nat.Prime"
+     ],
+     "prueba": [
+      "Nat.card",
+      "Nat.card_eq_fintype_card",
+      "isCyclic_of_prime_card"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Finite",
+      "Group",
+      "IsCyclic",
+      "Nat",
+      "Nat.Prime",
+      "Nat.card"
+     ],
+     "prueba": [
+      "Fact.mk",
+      "isCyclic_of_prime_card"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Group",
+      "IsCyclic",
+      "Nat",
+      "Nat.Prime",
+      "Nat.card"
+     ],
+     "prueba": [
+      "Fact.mk",
+      "isCyclic_of_prime_card"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Fact",
+    "Finite",
+    "Fintype.card",
+    "IsCyclic",
+    "Nat.card"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "consulta_en": "Proves that the intersection of subgroups is a subgroup",
+   "emparejamiento": {
+    "elegidos": [
+     "subgroups-cosets",
+     "mathlib-grouptheory-groupaction",
+     "mathlib-combinatorics-additive",
+     "area-grouptheory",
+     "area-settheory"
+    ],
+    "todos": [
+     "subgroups-cosets",
+     "mathlib-grouptheory-groupaction",
+     "mathlib-combinatorics-additive",
+     "area-grouptheory",
+     "area-settheory"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "subgroups-cosets": [
+     "Subgroup"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "subgroups-cosets",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Subgroup",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-grouptheory-groupaction",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.GroupTheory.GroupAction",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-combinatorics-additive",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Combinatorics.Additive",
+     "mismo_modulo": false
+    },
+    {
+     "id": "area-grouptheory",
+     "clase": "AREA",
+     "pertinente": false,
+     "por": "nada bajo Mathlib.GroupTheory",
+     "mismo_modulo": false
+    },
+    {
+     "id": "area-settheory",
+     "clase": "AREA",
+     "pertinente": true,
+     "por": "Mathlib.Data.Set.Basic",
+     "mismo_modulo": true
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Group",
+      "Set",
+      "Set.iInter",
+      "SetLike.coe",
+      "Subgroup"
+     ],
+     "prueba": [
+      "Subgroup.coe_iInf",
+      "iInf"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Subgroup"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Group",
+      "Set",
+      "SetLike.coe",
+      "Subgroup"
+     ],
+     "prueba": [
+      "Set.ext",
+      "Set.mem_inter_iff._simp_1",
+      "SetLike.mem_coe._simp_1"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Subgroup"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Group",
+      "Set",
+      "SetLike.coe",
+      "Subgroup"
+     ],
+     "prueba": [
+      "Set.ext",
+      "Set.mem_inter_iff._simp_1",
+      "SetLike.mem_coe._simp_1"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Subgroup"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Group",
+      "Subgroup"
+     ],
+     "prueba": [
+      "Subgroup.mem_inf._simp_2"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Subgroup"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Set.iInter",
+    "SetLike.coe"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "consulta_en": "Proves that the order of an element divides the order of the group",
+   "emparejamiento": {
+    "elegidos": [
+     "group-theory",
+     "mathlib-grouptheory-specificgroups",
+     "mathlib-order-interval",
+     "mathlib-topology-order",
+     "mathlib-order-hom"
+    ],
+    "todos": [
+     "group-theory",
+     "mathlib-grouptheory-specificgroups",
+     "mathlib-order-interval",
+     "mathlib-topology-order",
+     "mathlib-order-hom",
+     "mathlib-order-succpred",
+     "mathlib-order-conditionallycompletelattice",
+     "mathlib-data-fin",
+     "mathlib-data-ennreal",
+     "mathlib-ringtheory-powerseries"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "group-theory": [
+     "Group",
+     "Subgroup",
+     "MonoidHom"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "group-theory",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Group",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-grouptheory-specificgroups",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.GroupTheory.SpecificGroups",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-order-interval",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Order.Interval",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-topology-order",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Topology.Order",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-order-hom",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Order.Hom",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Fintype",
+      "Fintype.card",
+      "Group",
+      "Nat",
+      "orderOf"
+     ],
+     "prueba": [
+      "orderOf_dvd_card"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Fintype",
+      "Fintype.card",
+      "Group",
+      "Nat",
+      "orderOf"
+     ],
+     "prueba": [
+      "orderOf_dvd_card"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Fintype",
+      "Fintype.card",
+      "Group",
+      "Nat",
+      "orderOf"
+     ],
+     "prueba": [
+      "orderOf_dvd_card"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Fintype",
+      "Fintype.card",
+      "Group",
+      "Nat",
+      "orderOf"
+     ],
+     "prueba": [
+      "orderOf_dvd_card"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Group"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Fintype.card",
+    "orderOf"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "consulta_en": "Proves that a finite abelian group is a product of cyclics",
+   "emparejamiento": {
+    "elegidos": [
+     "abelian-groups",
+     "group-theory",
+     "finite-sets",
+     "finite-sums",
+     "inner-product-spaces"
+    ],
+    "todos": [
+     "abelian-groups",
+     "group-theory",
+     "finite-sets",
+     "finite-sums",
+     "inner-product-spaces",
+     "finite-fields",
+     "abelian-categories",
+     "hereditarily-finite-sets",
+     "finite-automata",
+     "mathlib-data-set"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "abelian-groups": [
+     "CommGroup",
+     "AddCommGroup"
+    ],
+    "group-theory": [
+     "Group",
+     "Subgroup",
+     "MonoidHom"
+    ]
+   },
+   "referencia": "verifican: modelo-solo",
+   "nodos": [
+    {
+     "id": "abelian-groups",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "CommGroup",
+     "mismo_modulo": true
+    },
+    {
+     "id": "group-theory",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Group, Subgroup, MonoidHom",
+     "mismo_modulo": true
+    },
+    {
+     "id": "finite-sets",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Fintype",
+     "mismo_modulo": true
+    },
+    {
+     "id": "finite-sums",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Finset.sum, Finset.prod",
+     "mismo_modulo": false
+    },
+    {
+     "id": "inner-product-spaces",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa InnerProductSpace",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CommGroup",
+      "Finite",
+      "Fintype",
+      "MulEquiv",
+      "Multiplicative",
+      "Nat",
+      "ZMod"
+     ],
+     "prueba": [
+      "CommGroup.equiv_prod_multiplicative_zmod_of_finite"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "CommGroup"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SORRY",
+     "enunciado": [
+      "AddCommGroup",
+      "AddSubgroup",
+      "DirectSum.IsInternal",
+      "Finite",
+      "IsAddCyclic",
+      "Nat"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [
+      "AddCommGroup"
+     ],
+     "fallo": "sorry"
+    },
+    "sin-reparacion": {
+     "estado": "ERROR",
+     "enunciado": [],
+     "prueba": [],
+     "elabora": false,
+     "nombres_usados": [],
+     "fallo": "instancia que no se sintetiza"
+    },
+    "sin-vocabulario": {
+     "estado": "SORRY",
+     "enunciado": [
+      "CommGroup",
+      "Finite",
+      "MulEquiv",
+      "Multiplicative",
+      "Nat",
+      "ZMod"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [
+      "CommGroup"
+     ],
+     "fallo": "sorry"
+    }
+   },
+   "huecos": [
+    "Finite",
+    "MulEquiv",
+    "Multiplicative"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "consulta_en": "It shows that the root of 2 is irrational.",
+   "emparejamiento": {
+    "elegidos": [
+     "real-analysis",
+     "mathlib-linearalgebra-rootsystem"
+    ],
+    "todos": [
+     "real-analysis",
+     "mathlib-linearalgebra-rootsystem"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "real-analysis": [
+     "Real",
+     "Irrational",
+     "Rat"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "real-analysis",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Real, Irrational",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-linearalgebra-rootsystem",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.LinearAlgebra.RootSystem",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Irrational",
+      "Nat",
+      "Real",
+      "Real.sqrt"
+     ],
+     "prueba": [
+      "irrational_sqrt_two"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Real",
+      "Irrational"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Irrational",
+      "Nat",
+      "Real",
+      "Real.sqrt"
+     ],
+     "prueba": [
+      "irrational_sqrt_two"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Real",
+      "Irrational"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Irrational",
+      "Nat",
+      "Real",
+      "Real.sqrt"
+     ],
+     "prueba": [
+      "irrational_sqrt_two"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Real",
+      "Irrational"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Irrational",
+      "Nat",
+      "Real",
+      "Real.sqrt"
+     ],
+     "prueba": [
+      "irrational_sqrt_two"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Real",
+      "Irrational"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Real.sqrt"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que los números racionales son numerables",
+   "consulta_en": "Proves that rational numbers are numerable",
+   "emparejamiento": {
+    "elegidos": [
+     "cardinals",
+     "p-adic-valuations"
+    ],
+    "todos": [
+     "cardinals",
+     "p-adic-valuations"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "cardinals": [
+     "Cardinal"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "cardinals",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Cardinal",
+     "mismo_modulo": false
+    },
+    {
+     "id": "p-adic-valuations",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Valuation, Padic, PadicInt",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Countable",
+      "Rat"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Countable",
+      "Rat"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Countable",
+      "Infinite",
+      "Rat"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Countable",
+      "Denumerable",
+      "Rat"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Countable",
+    "Denumerable",
+    "Infinite"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+   "consulta_en": "It shows that all integers are factored into primes in a unique way.",
+   "emparejamiento": {
+    "elegidos": [
+     "prime-factorization",
+     "unique-factorization",
+     "mathlib-logic-equiv",
+     "mathlib-ringtheory-dedekinddomain",
+     "mathlib-logic-function"
+    ],
+    "todos": [
+     "prime-factorization",
+     "unique-factorization",
+     "mathlib-logic-equiv",
+     "mathlib-ringtheory-dedekinddomain",
+     "mathlib-logic-function",
+     "mathlib-order-booleanalgebra",
+     "area-numbertheory"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {},
+   "referencia": "verifican: completo, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "prime-factorization",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Nat.factorization, Nat.primeFactors",
+     "mismo_modulo": false
+    },
+    {
+     "id": "unique-factorization",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa UniqueFactorizationMonoid",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-logic-equiv",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Logic.Equiv",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-ringtheory-dedekinddomain",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.RingTheory.DedekindDomain",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-logic-function",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Logic.Function",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "Nat",
+      "Nat.Prime"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": "sintaxis"
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Nat",
+      "Nat.Prime"
+     ],
+     "prueba": [
+      "LT.lt.ne'",
+      "Nat.primeFactorsList",
+      "Nat.primeFactorsList_unique",
+      "Nat.prime_of_mem_primeFactorsList",
+      "Nat.prod_primeFactorsList"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "ERROR",
+     "enunciado": [
+      "Nat",
+      "Nat.Prime"
+     ],
+     "prueba": [
+      "Nat.primeFactorsList",
+      "Nat.prod_primeFactorsList"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": "tipos o uso de la API"
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Nat",
+      "Nat.Prime",
+      "Nat.primeFactorsList"
+     ],
+     "prueba": [
+      "Nat.primeFactorsList_unique",
+      "Nat.prime_of_mem_primeFactorsList",
+      "Nat.prod_primeFactorsList"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Nat.primeFactorsList"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+   "consulta_en": "Proves that the set of parts of N is not numerable",
+   "emparejamiento": {
+    "elegidos": [
+     "cardinals",
+     "area-settheory"
+    ],
+    "todos": [
+     "cardinals",
+     "area-settheory"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "cardinals": [
+     "Cardinal"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "cardinals",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Cardinal",
+     "mismo_modulo": true
+    },
+    {
+     "id": "area-settheory",
+     "clase": "AREA",
+     "pertinente": true,
+     "por": "Mathlib.Data.Set.Defs",
+     "mismo_modulo": true
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Countable",
+      "Nat",
+      "Set"
+     ],
+     "prueba": [
+      "Function.cantor_surjective",
+      "exists_surjective_nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Countable",
+      "Nat",
+      "Set"
+     ],
+     "prueba": [
+      "Cardinal",
+      "Cardinal.aleph0",
+      "Cardinal.cantor",
+      "Cardinal.mk",
+      "Cardinal.mk_le_aleph0_iff",
+      "Cardinal.mk_nat",
+      "Cardinal.mk_set",
+      "not_le"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Cardinal"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Countable",
+      "Nat",
+      "Set"
+     ],
+     "prueba": [
+      "Cardinal",
+      "Cardinal.aleph0",
+      "Cardinal.cantor",
+      "Cardinal.mk",
+      "Cardinal.mk_le_aleph0_iff",
+      "Cardinal.mk_nat",
+      "Cardinal.mk_set",
+      "not_le"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Cardinal"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Countable",
+      "Nat",
+      "Set"
+     ],
+     "prueba": [
+      "Function.cantor_surjective",
+      "exists_surjective_nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Countable"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "consulta_en": "Proves that every succession of Cauchy in R converges",
+   "emparejamiento": {
+    "elegidos": [
+     "sequences-series",
+     "contour-integration",
+     "mathlib-data-real",
+     "mathlib-probability-distributions"
+    ],
+    "todos": [
+     "sequences-series",
+     "contour-integration",
+     "mathlib-data-real",
+     "mathlib-probability-distributions"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "sequences-series": [
+     "Filter.Tendsto",
+     "Filter.atTop",
+     "CauchySeq"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "sequences-series",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Filter.Tendsto, Filter.atTop, CauchySeq",
+     "mismo_modulo": true
+    },
+    {
+     "id": "contour-integration",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa circleIntegral",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-data-real",
+     "clase": "MODULO",
+     "pertinente": true,
+     "por": "Mathlib.Data.Real.Basic",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-probability-distributions",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Probability.Distributions",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CauchySeq",
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "Nat",
+      "Real",
+      "nhds"
+     ],
+     "prueba": [
+      "cauchySeq_tendsto_of_complete"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "CauchySeq"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CauchySeq",
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "Nat",
+      "Real",
+      "nhds"
+     ],
+     "prueba": [
+      "cauchySeq_tendsto_of_complete"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "CauchySeq"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CauchySeq",
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "Nat",
+      "Real",
+      "nhds"
+     ],
+     "prueba": [
+      "cauchySeq_tendsto_of_complete"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "CauchySeq"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CauchySeq",
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "Nat",
+      "Real",
+      "nhds"
+     ],
+     "prueba": [
+      "cauchySeq_tendsto_of_complete"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "CauchySeq"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "nhds"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que la serie armónica diverge",
+   "consulta_en": "Proves that the harmonic series diverges",
+   "emparejamiento": {
+    "elegidos": [
+     "harmonic-analysis",
+     "sequences-series",
+     "mathlib-ringtheory-powerseries",
+     "mathlib-numbertheory-modularforms",
+     "mathlib-ringtheory-hahnseries"
+    ],
+    "todos": [
+     "harmonic-analysis",
+     "sequences-series",
+     "mathlib-ringtheory-powerseries",
+     "mathlib-numbertheory-modularforms",
+     "mathlib-ringtheory-hahnseries",
+     "mathlib-analysis-real",
+     "mathlib-analysis-fourier",
+     "area-analysis"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "harmonic-analysis": [
+     "PontryaginDual"
+    ],
+    "sequences-series": [
+     "Filter.Tendsto",
+     "Filter.atTop",
+     "CauchySeq"
+    ]
+   },
+   "referencia": "verifican: completo, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "harmonic-analysis",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa PontryaginDual",
+     "mismo_modulo": false
+    },
+    {
+     "id": "sequences-series",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Filter.Tendsto, Filter.atTop",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-ringtheory-powerseries",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.RingTheory.PowerSeries",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-numbertheory-modularforms",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.NumberTheory.ModularForms",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-ringtheory-hahnseries",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.RingTheory.HahnSeries",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "Nat",
+      "Real",
+      "Summable",
+      "SummationFilter.unconditional"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": "nombre que no existe"
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "Finset.range",
+      "Finset.sum",
+      "Nat",
+      "Real"
+     ],
+     "prueba": [
+      "Real.tendsto_sum_range_one_div_nat_succ_atTop"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Filter.Tendsto",
+      "Filter.atTop"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SORRY",
+     "enunciado": [
+      "CauchySeq",
+      "Finset.range",
+      "Finset.sum",
+      "Nat",
+      "Real"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [
+      "CauchySeq"
+     ],
+     "fallo": "sorry"
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "Finset.range",
+      "Finset.sum",
+      "Nat",
+      "Real"
+     ],
+     "prueba": [
+      "Real.tendsto_sum_range_one_div_nat_succ_atTop"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Filter.Tendsto",
+      "Filter.atTop"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Finset.range"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que la derivada de una constante es cero",
+   "consulta_en": "It shows that the derivative of a constant is zero.",
+   "emparejamiento": {
+    "elegidos": [
+     "differentiation",
+     "mathlib-ringtheory-powerseries",
+     "mathlib-ringtheory-polynomial",
+     "mathlib-ringtheory-mvpowerseries",
+     "mathlib-ringtheory-wittvector"
+    ],
+    "todos": [
+     "differentiation",
+     "mathlib-ringtheory-powerseries",
+     "mathlib-ringtheory-polynomial",
+     "mathlib-ringtheory-mvpowerseries",
+     "mathlib-ringtheory-wittvector",
+     "mathlib-algebra-order",
+     "mathlib-analysis-specialfunctions",
+     "mathlib-data-set",
+     "mathlib-algebra-polynomial",
+     "mathlib-data-nat"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "differentiation": [
+     "deriv",
+     "HasDerivAt",
+     "DifferentiableAt"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "differentiation",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "deriv",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-ringtheory-powerseries",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.RingTheory.PowerSeries",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-ringtheory-polynomial",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.RingTheory.Polynomial",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-ringtheory-mvpowerseries",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.RingTheory.MvPowerSeries",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-ringtheory-wittvector",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.RingTheory.WittVector",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Real",
+      "deriv"
+     ],
+     "prueba": [
+      "deriv_const"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "deriv"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Real",
+      "deriv"
+     ],
+     "prueba": [
+      "deriv_const"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "deriv"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Real",
+      "deriv"
+     ],
+     "prueba": [
+      "deriv_const'"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "deriv"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Real",
+      "deriv"
+     ],
+     "prueba": [
+      "deriv_const"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "deriv"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que toda función derivable es continua",
+   "consulta_en": "Proves that every derivation function is continuous",
+   "emparejamiento": {
+    "elegidos": [
+     "derivations",
+     "limits-continuity",
+     "mathlib-analysis-distribution",
+     "mathlib-analysis-specialfunctions",
+     "mathlib-measuretheory-integral"
+    ],
+    "todos": [
+     "derivations",
+     "limits-continuity",
+     "mathlib-analysis-distribution",
+     "mathlib-analysis-specialfunctions",
+     "mathlib-measuretheory-integral",
+     "mathlib-topology-order",
+     "mathlib-analysis-complex",
+     "mathlib-algebra-mvpolynomial",
+     "mathlib-ringtheory-powerseries",
+     "mathlib-topology-instances"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "derivations": [
+     "Derivation"
+    ]
+   },
+   "referencia": "verifican: completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "derivations",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Derivation",
+     "mismo_modulo": false
+    },
+    {
+     "id": "limits-continuity",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "ContinuousAt",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-analysis-distribution",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Analysis.Distribution",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-analysis-specialfunctions",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Analysis.SpecialFunctions",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-measuretheory-integral",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.MeasureTheory.Integral",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "Continuous",
+      "DifferentiableAt",
+      "Real"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": "táctica que no existe"
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "ContinuousAt",
+      "DifferentiableAt",
+      "Real"
+     ],
+     "prueba": [
+      "DifferentiableAt.continuousAt"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Continuous",
+      "Differentiable",
+      "Real"
+     ],
+     "prueba": [
+      "Differentiable.continuous"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Continuous",
+      "Differentiable",
+      "Real"
+     ],
+     "prueba": [
+      "Differentiable.continuous"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Differentiable"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "consulta_en": "Proves that every continuous function in a compact reaches its maximum",
+   "emparejamiento": {
+    "elegidos": [
+     "limits-continuity",
+     "compactness",
+     "mathlib-topology-order",
+     "mathlib-topology-continuousmap",
+     "mathlib-topology-compactness"
+    ],
+    "todos": [
+     "limits-continuity",
+     "compactness",
+     "mathlib-topology-order",
+     "mathlib-topology-continuousmap",
+     "mathlib-topology-compactness",
+     "mathlib-analysis-distribution",
+     "mathlib-analysis-specialfunctions",
+     "mathlib-measuretheory-integral",
+     "mathlib-analysis-complex",
+     "mathlib-ringtheory-powerseries"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "compactness": [
+     "CompactSpace",
+     "IsCompact"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, completo, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "limits-continuity",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa ContinuousAt",
+     "mismo_modulo": true
+    },
+    {
+     "id": "compactness",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "IsCompact",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-topology-order",
+     "clase": "MODULO",
+     "pertinente": true,
+     "por": "Mathlib.Topology.Order.Compact",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-topology-continuousmap",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Topology.ContinuousMap",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-topology-compactness",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Topology.Compactness",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Continuous",
+      "IsCompact",
+      "Real",
+      "Set",
+      "Set.Nonempty",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "Continuous.continuousOn",
+      "IsCompact.exists_isMaxOn"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "IsCompact"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "ContinuousOn",
+      "IsCompact",
+      "Real",
+      "Set",
+      "Set.Nonempty",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "IsCompact.exists_isMaxOn",
+      "IsMaxOn",
+      "isMaxOn_iff"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "IsCompact"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "ERROR",
+     "enunciado": [
+      "CompactSpace",
+      "Continuous",
+      "Real",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "CompactSpace"
+     ],
+     "fallo": "nombre que no existe"
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "ContinuousOn",
+      "IsCompact",
+      "Real",
+      "Set",
+      "Set.Nonempty",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "IsCompact.exists_isMaxOn",
+      "IsMaxOn",
+      "isMaxOn_iff"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "IsCompact"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "ContinuousOn",
+    "Set.Nonempty"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que un espacio métrico compacto es completo",
+   "consulta_en": "Proves that a compact metric space is complete",
+   "emparejamiento": {
+    "elegidos": [
+     "metric-spaces",
+     "compactness",
+     "mathlib-algebraicgeometry-morphisms",
+     "mathlib-topology-compactness",
+     "mathlib-topology-order"
+    ],
+    "todos": [
+     "metric-spaces",
+     "compactness",
+     "mathlib-algebraicgeometry-morphisms",
+     "mathlib-topology-compactness",
+     "mathlib-topology-order",
+     "mathlib-topology-continuousmap",
+     "mathlib-order-completelattice",
+     "mathlib-analysis-locallyconvex",
+     "mathlib-topology-semicontinuity",
+     "mathlib-topology-sets"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "metric-spaces": [
+     "MetricSpace"
+    ],
+    "compactness": [
+     "CompactSpace",
+     "IsCompact"
+    ]
+   },
+   "referencia": "verifican: modelo-solo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "metric-spaces",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "MetricSpace",
+     "mismo_modulo": true
+    },
+    {
+     "id": "compactness",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "CompactSpace",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-algebraicgeometry-morphisms",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.AlgebraicGeometry.Morphisms",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-topology-compactness",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Topology.Compactness",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-topology-order",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Topology.Order",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CompactSpace",
+      "CompleteSpace",
+      "MetricSpace"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [
+      "MetricSpace",
+      "CompactSpace"
+     ],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "CompactSpace",
+      "CompleteSpace",
+      "MetricSpace"
+     ],
+     "prueba": [
+      "CauchySeq",
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "Metric.complete_of_cauchySeq_tendsto",
+      "Nat",
+      "nhds"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "MetricSpace",
+      "CompactSpace"
+     ],
+     "fallo": "nombre que no existe"
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CompactSpace",
+      "CompleteSpace",
+      "MetricSpace"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [
+      "MetricSpace",
+      "CompactSpace"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CompactSpace",
+      "CompleteSpace",
+      "MetricSpace"
+     ],
+     "prueba": [],
+     "elabora": true,
+     "nombres_usados": [
+      "MetricSpace",
+      "CompactSpace"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+   "consulta_en": "Proves that the union of two open sets is open",
+   "emparejamiento": {
+    "elegidos": [
+     "sets",
+     "finite-sets",
+     "semilinear-sets",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "todos": [
+     "sets",
+     "finite-sets",
+     "semilinear-sets",
+     "zfc-sets",
+     "hereditarily-finite-sets",
+     "mathlib-topology-sets",
+     "mathlib-order-filter",
+     "mathlib-probability-independence",
+     "mathlib-topology-compactness",
+     "mathlib-analysis-locallyconvex"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {},
+   "referencia": "verifican: modelo-solo, completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "sets",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Set",
+     "mismo_modulo": true
+    },
+    {
+     "id": "finite-sets",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Finset, Fintype, Finset.card",
+     "mismo_modulo": false
+    },
+    {
+     "id": "semilinear-sets",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa IsSemilinearSet, IsLinearSet",
+     "mismo_modulo": false
+    },
+    {
+     "id": "zfc-sets",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa ZFSet",
+     "mismo_modulo": false
+    },
+    {
+     "id": "hereditarily-finite-sets",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Lists",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "IsOpen",
+      "Set",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "IsOpen.union"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "IsOpen",
+      "Set",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "IsOpen.union"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "IsOpen",
+      "Set",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "IsOpen.union"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "IsOpen",
+      "Set",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "IsOpen.union"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    }
+   },
+   "huecos": [],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que todo espacio vectorial tiene una base",
+   "consulta_en": "It shows that every vector space has a base.",
+   "emparejamiento": {
+    "elegidos": [
+     "linear-algebra",
+     "bases-and-dimension",
+     "mathlib-geometry-ringedspace",
+     "mathlib-combinatorics-matroid",
+     "mathlib-algebraicgeometry-ellipticcurve"
+    ],
+    "todos": [
+     "linear-algebra",
+     "bases-and-dimension",
+     "mathlib-geometry-ringedspace",
+     "mathlib-combinatorics-matroid",
+     "mathlib-algebraicgeometry-ellipticcurve",
+     "mathlib-linearalgebra-rootsystem",
+     "mathlib-analysis-boxintegral",
+     "mathlib-algebraicgeometry-morphisms",
+     "mathlib-topology-compactness",
+     "mathlib-analysis-locallyconvex"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "linear-algebra": [
+     "Module",
+     "LinearMap",
+     "Matrix"
+    ],
+    "bases-and-dimension": [
+     "Module.Basis",
+     "LinearIndependent",
+     "Module.finrank"
+    ]
+   },
+   "referencia": "verifican: completo, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "linear-algebra",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Module",
+     "mismo_modulo": true
+    },
+    {
+     "id": "bases-and-dimension",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Module.Basis",
+     "mismo_modulo": true
+    },
+    {
+     "id": "mathlib-geometry-ringedspace",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Geometry.RingedSpace",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-combinatorics-matroid",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Combinatorics.Matroid",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-algebraicgeometry-ellipticcurve",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.AlgebraicGeometry.EllipticCurve",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "AddCommGroup",
+      "Field",
+      "Module",
+      "Module.Basis"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Module",
+      "Module.Basis"
+     ],
+     "fallo": "tipos o uso de la API"
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "AddCommGroup",
+      "DivisionRing",
+      "Module",
+      "Module.Basis"
+     ],
+     "prueba": [
+      "Module.Free.ChooseBasisIndex",
+      "Module.Free.chooseBasis"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Module",
+      "Module.Basis"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "ERROR",
+     "enunciado": [
+      "AddCommGroup",
+      "Field",
+      "Module",
+      "Module.Basis"
+     ],
+     "prueba": [
+      "Module.Free.exists_basis",
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Module",
+      "Module.Basis"
+     ],
+     "fallo": "tipos o uso de la API"
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "AddCommGroup",
+      "DivisionRing",
+      "Module",
+      "Module.Basis"
+     ],
+     "prueba": [
+      "Module.Basis.ofVectorSpace",
+      "Module.Basis.ofVectorSpaceIndex",
+      "Set.Elem"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Module",
+      "Module.Basis"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "consulta_en": "It shows that two similar matrices have the same determinant",
+   "emparejamiento": {
+    "elegidos": [
+     "linear-algebra",
+     "area-linearalgebra"
+    ],
+    "todos": [
+     "linear-algebra",
+     "area-linearalgebra"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "linear-algebra": [
+     "Module",
+     "LinearMap",
+     "Matrix"
+    ]
+   },
+   "referencia": "verifican: completo, sin-reparacion, sin-vocabulario",
+   "nodos": [
+    {
+     "id": "linear-algebra",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Matrix",
+     "mismo_modulo": true
+    },
+    {
+     "id": "area-linearalgebra",
+     "clase": "AREA",
+     "pertinente": true,
+     "por": "Mathlib.LinearAlgebra.Matrix.Defs",
+     "mismo_modulo": true
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "Field",
+      "Fintype",
+      "IsUnit",
+      "Matrix",
+      "Matrix.det"
+     ],
+     "prueba": [
+      "Matrix.nonsing_inv_mul",
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Matrix"
+     ],
+     "fallo": "tipos o uso de la API"
+    },
+    "completo": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CommRing",
+      "Fintype",
+      "Matrix",
+      "Matrix.det"
+     ],
+     "prueba": [
+      "Int",
+      "Int.rawCast",
+      "Mathlib.Meta.NormNum.IsInt.of_raw",
+      "Mathlib.Meta.NormNum.IsInt.to_isNat",
+      "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+      "Mathlib.Meta.NormNum.IsNat.of_raw",
+      "Mathlib.Meta.NormNum.IsNat.to_isInt",
+      "Mathlib.Meta.NormNum.isInt_add",
+      "Mathlib.Meta.NormNum.isInt_mul",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Tactic.LinearCombination.eq_of_eq",
+      "Mathlib.Tactic.LinearCombination.eq_rearrange",
+      "Mathlib.Tactic.LinearCombination.mul_const_eq",
+      "Mathlib.Tactic.Ring.add_congr",
+      "Mathlib.Tactic.Ring.add_mul",
+      "Mathlib.Tactic.Ring.add_overlap_pf_zero",
+      "Mathlib.Tactic.Ring.add_pf_add_gt",
+      "Mathlib.Tactic.Ring.add_pf_add_lt",
+      "Mathlib.Tactic.Ring.add_pf_add_overlap_zero",
+      "Mathlib.Tactic.Ring.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.add_pf_zero_add",
+      "Mathlib.Tactic.Ring.atom_pf",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.cast_zero",
+      "Mathlib.Tactic.Ring.mul_add",
+      "Mathlib.Tactic.Ring.mul_congr",
+      "Mathlib.Tactic.Ring.mul_pf_left",
+      "Mathlib.Tactic.Ring.mul_pf_right",
+      "Mathlib.Tactic.Ring.mul_zero",
+      "Mathlib.Tactic.Ring.neg_add",
+      "Mathlib.Tactic.Ring.neg_mul",
+      "Mathlib.Tactic.Ring.neg_one_mul",
+      "Mathlib.Tactic.Ring.neg_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Mathlib.Tactic.Ring.one_mul",
+      "Mathlib.Tactic.Ring.sub_congr",
+      "Mathlib.Tactic.Ring.sub_pf",
+      "Mathlib.Tactic.Ring.zero_mul",
+      "Matrix.det_mul",
+      "Matrix.det_one",
+      "Nat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Nat.rawCast"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Matrix"
+     ],
+     "fallo": ""
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Field",
+      "Fintype",
+      "Matrix",
+      "Matrix.det"
+     ],
+     "prueba": [
+      "Mathlib.Tactic.Ring.add_mul",
+      "Mathlib.Tactic.Ring.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.atom_pf",
+      "Mathlib.Tactic.Ring.mul_add",
+      "Mathlib.Tactic.Ring.mul_congr",
+      "Mathlib.Tactic.Ring.mul_pf_left",
+      "Mathlib.Tactic.Ring.mul_pf_right",
+      "Mathlib.Tactic.Ring.mul_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Mathlib.Tactic.Ring.one_mul",
+      "Mathlib.Tactic.Ring.zero_mul",
+      "Matrix.det_mul",
+      "Matrix.det_one",
+      "Nat",
+      "Nat.rawCast",
+      "mul_one"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Matrix"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Field",
+      "Fintype",
+      "Matrix",
+      "Matrix.det"
+     ],
+     "prueba": [
+      "Mathlib.Tactic.Ring.add_mul",
+      "Mathlib.Tactic.Ring.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.atom_pf",
+      "Mathlib.Tactic.Ring.mul_add",
+      "Mathlib.Tactic.Ring.mul_congr",
+      "Mathlib.Tactic.Ring.mul_pf_left",
+      "Mathlib.Tactic.Ring.mul_pf_right",
+      "Mathlib.Tactic.Ring.mul_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Mathlib.Tactic.Ring.one_mul",
+      "Mathlib.Tactic.Ring.zero_mul",
+      "Matrix.det_mul",
+      "Matrix.det_one",
+      "Nat",
+      "Nat.rawCast",
+      "mul_one"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Matrix"
+     ],
+     "fallo": ""
+    }
+   },
+   "huecos": [
+    "Matrix.det"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+   "consulta_en": "Proves that irreducible polynomials generate maximal ideals",
+   "emparejamiento": {
+    "elegidos": [
+     "polynomial-rings",
+     "ideals-quotient-rings",
+     "homogeneous-ideals",
+     "mathlib-order-filter",
+     "mathlib-topology-order"
+    ],
+    "todos": [
+     "polynomial-rings",
+     "ideals-quotient-rings",
+     "homogeneous-ideals",
+     "mathlib-order-filter",
+     "mathlib-topology-order",
+     "mathlib-probability-independence",
+     "mathlib-ringtheory-spectrum",
+     "area-ringtheory"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "polynomial-rings": [
+     "Polynomial",
+     "MvPolynomial"
+    ],
+    "ideals-quotient-rings": [
+     "Ideal"
+    ]
+   },
+   "referencia": "verifican: sin-reparacion",
+   "nodos": [
+    {
+     "id": "polynomial-rings",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Polynomial",
+     "mismo_modulo": true
+    },
+    {
+     "id": "ideals-quotient-rings",
+     "clase": "CONCEPTO",
+     "pertinente": true,
+     "por": "Ideal",
+     "mismo_modulo": true
+    },
+    {
+     "id": "homogeneous-ideals",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa HomogeneousIdeal, Ideal.IsHomogeneous",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-order-filter",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Order.Filter",
+     "mismo_modulo": false
+    },
+    {
+     "id": "mathlib-topology-order",
+     "clase": "MODULO",
+     "pertinente": false,
+     "por": "nada usado en Mathlib.Topology.Order",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "SORRY",
+     "enunciado": [
+      "Field",
+      "Ideal.IsMaximal",
+      "Ideal.span",
+      "Irreducible",
+      "Polynomial",
+      "Set"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Polynomial",
+      "Ideal"
+     ],
+     "fallo": "sorry"
+    },
+    "completo": {
+     "estado": "SORRY",
+     "enunciado": [
+      "Field",
+      "Ideal.IsMaximal",
+      "Ideal.span",
+      "Irreducible",
+      "Polynomial",
+      "Set"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Polynomial",
+      "Ideal"
+     ],
+     "fallo": "sorry"
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Field",
+      "Ideal.IsMaximal",
+      "Ideal.span",
+      "Irreducible",
+      "Polynomial",
+      "Set"
+     ],
+     "prueba": [
+      "PrincipalIdealRing.isMaximal_of_irreducible"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Polynomial",
+      "Ideal"
+     ],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "SORRY",
+     "enunciado": [
+      "Field",
+      "Ideal.IsMaximal",
+      "Ideal.span",
+      "Irreducible",
+      "Polynomial",
+      "Set"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Polynomial",
+      "Ideal"
+     ],
+     "fallo": "sorry"
+    }
+   },
+   "huecos": [
+    "Ideal.IsMaximal",
+    "Irreducible"
+   ],
+   "sin_verificar_pide": []
+  },
+  {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "consulta_en": "Proves that every finite ring without zero dividers is a body",
+   "emparejamiento": {
+    "elegidos": [
+     "ring-theory",
+     "tactic-ring",
+     "finite-sets",
+     "finite-sums",
+     "finite-fields"
+    ],
+    "todos": [
+     "ring-theory",
+     "tactic-ring",
+     "finite-sets",
+     "finite-sums",
+     "finite-fields",
+     "hereditarily-finite-sets",
+     "finite-automata",
+     "mathlib-data-set",
+     "mathlib-algebra-polynomial",
+     "mathlib-order-interval"
+    ],
+    "como_se_grabo": true
+   },
+   "nombres_ofrecidos": {
+    "ring-theory": [
+     "Ring",
+     "Ideal",
+     "RingHom"
+    ]
+   },
+   "referencia": "verifican: sin-reparacion",
+   "nodos": [
+    {
+     "id": "ring-theory",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Ring, Ideal, RingHom",
+     "mismo_modulo": true
+    },
+    {
+     "id": "tactic-ring",
+     "clase": "TACTICA",
+     "pertinente": false,
+     "por": "táctica ring",
+     "mismo_modulo": false
+    },
+    {
+     "id": "finite-sets",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Finset, Fintype, Finset.card",
+     "mismo_modulo": false
+    },
+    {
+     "id": "finite-sums",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa Finset.sum, Finset.prod",
+     "mismo_modulo": false
+    },
+    {
+     "id": "finite-fields",
+     "clase": "CONCEPTO",
+     "pertinente": false,
+     "por": "no usa GaloisField, Field, Fintype",
+     "mismo_modulo": false
+    }
+   ],
+   "ramas": {
+    "modelo-solo": {
+     "estado": "ERROR",
+     "enunciado": [
+      "CommRing",
+      "Field",
+      "Finite",
+      "NoZeroDivisors",
+      "Nontrivial",
+      "Ring"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Ring"
+     ],
+     "fallo": "nombre que no existe"
+    },
+    "completo": {
+     "estado": "SORRY",
+     "enunciado": [
+      "CommRing",
+      "Finite",
+      "IsField",
+      "NoZeroDivisors",
+      "Nontrivial"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": "sorry"
+    },
+    "sin-reparacion": {
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CommRing",
+      "Finite",
+      "NoZeroDivisors",
+      "Nontrivial"
+     ],
+     "prueba": [
+      "Finite.surjective_of_injective",
+      "mul_eq_zero",
+      "mul_sub",
+      "sub_eq_zero"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": ""
+    },
+    "sin-vocabulario": {
+     "estado": "ERROR",
+     "enunciado": [
+      "CommRing",
+      "Field",
+      "Finite",
+      "IsDomain"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
+     "nombres_usados": [],
+     "fallo": "instancia que no se sintetiza"
+    }
+   },
+   "huecos": [
+    "Finite",
+    "NoZeroDivisors",
+    "Nontrivial"
+   ],
+   "sin_verificar_pide": []
+  }
+ ],
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ }
+}

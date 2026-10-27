@@ -1,0 +1,548 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "tope": 1.0,
+ "gastado": 0.1455,
+ "gastado_esta_tanda": 0.1455,
+ "filas": [
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 384.7,
+   "error": null,
+   "gastado": 0.0028,
+   "nchars": 567
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 56.7,
+   "error": null,
+   "gastado": 0.0046,
+   "nchars": 864
+  },
+  {
+   "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 35.8,
+   "error": null,
+   "gastado": 0.0064,
+   "nchars": 770
+  },
+  {
+   "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 41.7,
+   "error": null,
+   "gastado": 0.0083,
+   "nchars": 839
+  },
+  {
+   "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 80.6,
+   "error": null,
+   "gastado": 0.0113,
+   "nchars": 899
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 40.3,
+   "error": null,
+   "gastado": 0.0129,
+   "nchars": 614
+  },
+  {
+   "consulta": "Demuestra que los números racionales son numerables",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 36.0,
+   "error": null,
+   "gastado": 0.0151,
+   "nchars": 571
+  },
+  {
+   "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 39.0,
+   "error": null,
+   "gastado": 0.0174,
+   "nchars": 1187
+  },
+  {
+   "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 74.1,
+   "error": null,
+   "gastado": 0.0201,
+   "nchars": 1136
+  },
+  {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.ERROR",
+   "seg": 43.2,
+   "error": null,
+   "gastado": 0.0274,
+   "nchars": 782
+  },
+  {
+   "consulta": "Demuestra que la serie armónica diverge",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 45.0,
+   "error": null,
+   "gastado": 0.0294,
+   "nchars": 904
+  },
+  {
+   "consulta": "Demuestra que la derivada de una constante es cero",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 50.2,
+   "error": null,
+   "gastado": 0.0304,
+   "nchars": 638
+  },
+  {
+   "consulta": "Demuestra que toda función derivable es continua",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 41.0,
+   "error": null,
+   "gastado": 0.0324,
+   "nchars": 701
+  },
+  {
+   "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 40.0,
+   "error": null,
+   "gastado": 0.0344,
+   "nchars": 980
+  },
+  {
+   "consulta": "Demuestra que un espacio métrico compacto es completo",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 65.4,
+   "error": null,
+   "gastado": 0.0435,
+   "nchars": 705
+  },
+  {
+   "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 28.9,
+   "error": null,
+   "gastado": 0.0446,
+   "nchars": 478
+  },
+  {
+   "consulta": "Demuestra que todo espacio vectorial tiene una base",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 145.2,
+   "error": null,
+   "gastado": 0.0557,
+   "nchars": 1071
+  },
+  {
+   "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 42.6,
+   "error": null,
+   "gastado": 0.058,
+   "nchars": 1080
+  },
+  {
+   "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 71.3,
+   "error": null,
+   "gastado": 0.0599,
+   "nchars": 1125
+  },
+  {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "config": "completo",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 87.7,
+   "error": null,
+   "gastado": 0.0621,
+   "nchars": 779
+  },
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 92.1,
+   "error": null,
+   "gastado": 0.0645,
+   "nchars": 611
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 70.6,
+   "error": null,
+   "gastado": 0.0659,
+   "nchars": 789
+  },
+  {
+   "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 38.3,
+   "error": null,
+   "gastado": 0.0679,
+   "nchars": 809
+  },
+  {
+   "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 33.9,
+   "error": null,
+   "gastado": 0.0692,
+   "nchars": 829
+  },
+  {
+   "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 80.8,
+   "error": null,
+   "gastado": 0.0716,
+   "nchars": 838
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 57.8,
+   "error": null,
+   "gastado": 0.0731,
+   "nchars": 829
+  },
+  {
+   "consulta": "Demuestra que los números racionales son numerables",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 27.2,
+   "error": null,
+   "gastado": 0.0748,
+   "nchars": 538
+  },
+  {
+   "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 35.3,
+   "error": null,
+   "gastado": 0.0772,
+   "nchars": 1008
+  },
+  {
+   "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 39.3,
+   "error": null,
+   "gastado": 0.0796,
+   "nchars": 676
+  },
+  {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 54.1,
+   "error": null,
+   "gastado": 0.0818,
+   "nchars": 869
+  },
+  {
+   "consulta": "Demuestra que la serie armónica diverge",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 29.7,
+   "error": null,
+   "gastado": 0.0832,
+   "nchars": 703
+  },
+  {
+   "consulta": "Demuestra que la derivada de una constante es cero",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 32.1,
+   "error": null,
+   "gastado": 0.0844,
+   "nchars": 663
+  },
+  {
+   "consulta": "Demuestra que toda función derivable es continua",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 30.6,
+   "error": null,
+   "gastado": 0.086,
+   "nchars": 652
+  },
+  {
+   "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 30.0,
+   "error": null,
+   "gastado": 0.0875,
+   "nchars": 964
+  },
+  {
+   "consulta": "Demuestra que un espacio métrico compacto es completo",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 31.3,
+   "error": null,
+   "gastado": 0.0893,
+   "nchars": 719
+  },
+  {
+   "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 26.5,
+   "error": null,
+   "gastado": 0.0902,
+   "nchars": 631
+  },
+  {
+   "consulta": "Demuestra que todo espacio vectorial tiene una base",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 59.8,
+   "error": null,
+   "gastado": 0.0927,
+   "nchars": 947
+  },
+  {
+   "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 33.4,
+   "error": null,
+   "gastado": 0.0947,
+   "nchars": 870
+  },
+  {
+   "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 55.3,
+   "error": null,
+   "gastado": 0.0962,
+   "nchars": 607
+  },
+  {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "config": "sin-vocabulario",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 111.3,
+   "error": null,
+   "gastado": 0.1072,
+   "nchars": 734
+  },
+  {
+   "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.ERROR",
+   "seg": 39.4,
+   "error": null,
+   "gastado": 0.1091,
+   "nchars": 665
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 62.6,
+   "error": null,
+   "gastado": 0.111,
+   "nchars": 752
+  },
+  {
+   "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 33.9,
+   "error": null,
+   "gastado": 0.1128,
+   "nchars": 750
+  },
+  {
+   "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 32.0,
+   "error": null,
+   "gastado": 0.1146,
+   "nchars": 786
+  },
+  {
+   "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.ERROR",
+   "seg": 43.0,
+   "error": null,
+   "gastado": 0.1174,
+   "nchars": 1029
+  },
+  {
+   "consulta": "Demuestra que la raíz de 2 es irracional",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 36.2,
+   "error": null,
+   "gastado": 0.1186,
+   "nchars": 634
+  },
+  {
+   "consulta": "Demuestra que los números racionales son numerables",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 32.1,
+   "error": null,
+   "gastado": 0.1204,
+   "nchars": 585
+  },
+  {
+   "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.ERROR",
+   "seg": 35.4,
+   "error": null,
+   "gastado": 0.1224,
+   "nchars": 1033
+  },
+  {
+   "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 73.5,
+   "error": null,
+   "gastado": 0.1247,
+   "nchars": 907
+  },
+  {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.ERROR",
+   "seg": 51.6,
+   "error": null,
+   "gastado": 0.1269,
+   "nchars": 779
+  },
+  {
+   "consulta": "Demuestra que la serie armónica diverge",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SORRY",
+   "seg": 133.5,
+   "error": null,
+   "gastado": 0.1285,
+   "nchars": 858
+  },
+  {
+   "consulta": "Demuestra que la derivada de una constante es cero",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 59.5,
+   "error": null,
+   "gastado": 0.1299,
+   "nchars": 621
+  },
+  {
+   "consulta": "Demuestra que toda función derivable es continua",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 53.3,
+   "error": null,
+   "gastado": 0.1315,
+   "nchars": 785
+  },
+  {
+   "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.ERROR",
+   "seg": 42.1,
+   "error": null,
+   "gastado": 0.1337,
+   "nchars": 881
+  },
+  {
+   "consulta": "Demuestra que un espacio métrico compacto es completo",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 32.2,
+   "error": null,
+   "gastado": 0.1357,
+   "nchars": 703
+  },
+  {
+   "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 29.7,
+   "error": null,
+   "gastado": 0.1369,
+   "nchars": 638
+  },
+  {
+   "consulta": "Demuestra que todo espacio vectorial tiene una base",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.ERROR",
+   "seg": 36.1,
+   "error": null,
+   "gastado": 0.1388,
+   "nchars": 1321
+  },
+  {
+   "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 34.9,
+   "error": null,
+   "gastado": 0.141,
+   "nchars": 1003
+  },
+  {
+   "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.ERROR",
+   "seg": 64.1,
+   "error": null,
+   "gastado": 0.1431,
+   "nchars": 1103
+  },
+  {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "config": "sin-reparacion",
+   "veredicto": "LeanResultStatus.SUCCESS",
+   "seg": 34.6,
+   "error": null,
+   "gastado": 0.1455,
+   "nchars": 1121
+  }
+ ]
+}

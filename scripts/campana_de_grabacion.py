@@ -243,6 +243,12 @@ PEOR_CASO_POR_RAMA = {
     "sin-reparacion": 0.08,
 }
 
+#: Y CON HAIKU 5.5 LA COLA ES OTRA. Los $0,32 son de Sonnet; con Haiku el peor
+#: caso medido en 53 ejercicios de ProofNet fue $0,077 en `completo`
+#: (26-10-2026). Reservar lo de Sonnet con un presupuesto casi nulo paraba la
+#: tanda mucho antes de llegar al tope.
+PEOR_CASO_POR_MODELO = {"claude-haiku-5-5": 0.10}
+
 #: Y EL MODELO NO SE DEDUCE DEL YAML.
 #:
 #: `nucleo_config.yaml` dice `claude-sonnet-5`, pero ese fichero sólo lo lee
@@ -253,8 +259,30 @@ PEOR_CASO_POR_RAMA = {
 MODELO_POR_DEFECTO = "claude-sonnet-5"
 
 
-def presupuesto(n_casos: int, configs, modelo: str) -> tuple:
-    """Lo que va a costar, con el precio real. Ninguna llamada."""
+#: Segundos por caso, medidos con Haiku 5.5 el 25-10-2026 (media de 20 casos;
+#: la mediana es menor, la cola de `completo` llega a 385 s). El tiempo lo pone
+#: Lean en el USB, no el modelo.
+SEGUNDOS_POR_CASO = {"completo": 72, "sin-vocabulario": 48, "sin-reparacion": 48}
+
+
+#: CUARTA CIFRA, Y OTRA VEZ POR LA MISMA RAZÓN. Las de arriba son de los casos
+#: de la campaña, y ProofNet es más difícil: medido el 26-10-2026 con Haiku 5.5
+#: sobre 53 ejercicios, `completo` costó $0,0146 de media por consulta
+#: (mediana $0,0030, máximo $0,077), 3,9 veces lo que dan TOKENS_POR_CASO y el
+#: precio. La cola es la de siempre, las rondas de reparación. Presupuestada
+#: con los casos, la tanda A se quedó sin saldo en la consulta 77 de 123.
+#:
+#: Y NO ERA PROOFNET: ERA EL HISTORIAL (27-10-2026). Cada ronda de reparación
+#: llevaba el chat entero de la sesión, así que una consulta costaba más cuanto
+#: más tarde llegaba ($0,007 en la décima, $0,077 en la 62). Con el proceso
+#: recién empezado, las 20 primeras de la parte reanudada costaron $0,0028 de
+#: media, menos que los casos. Arreglada la reparación, sin factor.
+FACTOR_PROOFNET = {"completo": 1.0}
+
+
+def presupuesto(n_casos: int, configs, modelo: str, n_proofnet: int = 0) -> tuple:
+    """Lo que va a costar, con el precio real. Ninguna llamada. De los casos,
+    `n_proofnet` son ejercicios de ProofNet."""
     from nucleo.llm.contador import precio_de
     pe, ps = precio_de(modelo)
     entrada, salida = TOKENS_POR_CASO
@@ -263,24 +291,75 @@ def presupuesto(n_casos: int, configs, modelo: str) -> tuple:
             configs[0], TOKENS_POR_CASO)
     por_caso = entrada / 1e6 * pe + salida / 1e6 * ps
     n = n_casos * len(configs)
-    return modelo, n, n * por_caso, por_caso
+    extra = sum(FACTOR_PROOFNET.get(c, 1.0) - 1.0 for c in configs) * n_proofnet * por_caso
+    return modelo, n, n * por_caso + extra, por_caso
 
 
-async def main(n_casos: int, configs, ejecutar: bool, tope: float,
-               modelo: str) -> int:
-    casos = CASOS[:n_casos]
-    modelo, ejecuciones, coste, por_caso = presupuesto(
-        len(casos), configs, modelo)
+async def main(n_casos, configs, ejecutar: bool, tope: float,
+               modelo: str, salida: str = SALIDA, grabaciones: str = "",
+               banco: str = "", desde: int = 0, reanudar: bool = False) -> int:
+    # EL BANCO, SI LO HAY (26-10-2026): con 20 casos la potencia de McNemar
+    # no llega a 0,20 ni para 20 puntos (`banco_de_la_transicion.py`). Y
+    # `desde` salta las que ya se corrieron: el banco solo crece por el final,
+    # así que ampliar una tanda es correr lo que falta.
+    if banco:
+        from scripts.banco_de_la_transicion import leer
+        consultas = leer(banco)[desde:][:n_casos]
+        casos, ids = [c["es"] for c in consultas], [c["id"] for c in consultas]
+    else:
+        casos = CASOS[desde:][:n_casos]
+        ids = ["caso-%02d" % i for i in range(desde + 1, desde + len(casos) + 1)]
+
+    # SE ACUMULA, NO SE SOBRESCRIBE.
+    #
+    # Esto hacía `json.dump` a pelo, y como las ramas se corren en tandas
+    # separadas —la de control se lanzó después, en su propia ejecución— la
+    # segunda tanda BORRABA la primera. O sea que el fichero habría perdido
+    # los 20 casos de `completo` que ya estaban pagados, y con ellos la mitad
+    # de la comparación. Se conservan las filas de las configuraciones que
+    # esta tanda NO ha tocado.
+    previo = {}
+    try:
+        previo = json.load(io.open(salida, encoding="utf-8"))
+    except Exception:                                          # noqa: BLE001
+        previo = {}
+    # Y SE REANUDA (26-10-2026: la tanda A se quedó sin saldo en la consulta 77
+    # de 123). Con `reanudar`, las filas sin error de esta salida se quedan y
+    # sus consultas no se repiten. Solo con el mismo modelo y el mismo banco y,
+    # más abajo, sobre el mismo grafo: si no, las filas no se pueden sumar.
+    hechas = set()
+    if reanudar and previo:
+        if previo.get("modelo") != modelo or (previo.get("banco") or "") != banco:
+            print("  NO SE REANUDA: %s es de otro modelo o de otro banco." % salida)
+            return 1
+        hechas = {(f.get("config"), f.get("id")) for f in previo.get("filas") or []
+                  if f.get("config") in configs and f.get("id") and not f.get("error")}
+    viejas = [f for f in (previo.get("filas") or [])
+              if f.get("config") not in configs or (f.get("config"), f.get("id")) in hechas]
+    gasto_previo = float(previo.get("gastado") or 0.0)
+    pendientes = {c: [i for i in ids if (c, i) not in hechas] for c in configs}
+
+    coste = ejecuciones = 0
+    for c in configs:
+        n_pn = sum(1 for i in pendientes[c] if not i.startswith("caso-"))
+        modelo, e, k, _ = presupuesto(len(pendientes[c]), (c,), modelo, n_pn)
+        ejecuciones, coste = ejecuciones + e, coste + k
+    horas = sum(SEGUNDOS_POR_CASO.get(c, 72) * len(pendientes[c]) for c in configs) / 3600
 
     print("=== CAMPAÑA DE GRABACIÓN ===")
-    print("  casos          : %d" % len(casos))
+    print("  casos          : %d%s%s" % (len(casos), "  (banco %s)" % banco if banco else "",
+                                         ", desde la %d" % (desde + 1) if desde else ""))
     print("  configuraciones: %s" % ", ".join(configs))
     print("  modelo         : %s" % modelo)
-    print("  ejecuciones    : %d  ($%.3f cada una, medido)"
-          % (ejecuciones, por_caso))
-    print("  COSTE ESTIMADO : $%.2f" % coste)
+    print("  ejecuciones    : %d  (%s)" % (ejecuciones, ", ".join(
+        "%s %d" % (c, len(pendientes[c])) for c in configs)))
+    if hechas:
+        print("  se reanuda     : %d filas sin error se quedan" % len(hechas))
+    print("  COSTE ESTIMADO : $%.2f  (ProofNet en completo, x%.1f: medido el 27-10)"
+          % (coste, FACTOR_PROOFNET["completo"]))
     print("  TOPE DURO      : $%.2f  (se para al pasarlo)" % tope)
-    print("  + tiempo de Lean: ~%d verificaciones" % ejecuciones)
+    print("  + tiempo de Lean: ~%d verificaciones, ~%.1f h con lo medido el 25-10"
+          % (ejecuciones, horas))
     if coste > tope:
         print("\n  AVISO: el estimado PASA del tope. El tope manda: la tanda")
         print("  se cortará a medias y quedará desequilibrada entre ramas.")
@@ -300,7 +379,30 @@ async def main(n_casos: int, configs, ejecutar: bool, tope: float,
     os.environ["METAMAT_GRABAR"] = "1"
     from nucleo.core import Nucleo
     from nucleo import grabacion
+    from nucleo.graph.huella import huella
     from nucleo.llm.contador import Contador
+
+    # OTRA TANDA, OTRO CORPUS. Las 66 formalizaciones grabadas son el banco de
+    # otras mediciones (`cabecera_de_los_nombres`, `campos_en_la_reparacion`);
+    # una tanda nueva —otro modelo, otro día— se graba aparte para no cambiarlo.
+    if grabaciones:
+        import pathlib
+        destino = pathlib.Path(grabaciones)
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        grabacion._ruta = lambda: destino
+
+    # CADA GRABACIÓN, CON EL ID DE SU CONSULTA. La grabación guarda la consulta
+    # ya traducida y el análisis casaba por orden dentro de cada rama, así que
+    # una consulta que fallara antes de grabarse desalineaba todas las de
+    # detrás (26-10-2026). El Núcleo importa `grabar` al llamarla: basta con
+    # cambiarla en el módulo.
+    actual = {"id": ""}
+    grabar = grabacion.grabar
+
+    def grabar_con_id(*a, extra=None, **k):
+        return grabar(*a, extra=dict(extra or {}, id=actual["id"]), **k)
+
+    grabacion.grabar = grabar_con_id
 
     # EL TOPE NO SE FIA DE LA ESTIMACION.
     #
@@ -315,11 +417,40 @@ async def main(n_casos: int, configs, ejecutar: bool, tope: float,
     def gastado() -> float:
         return Contador.total() - gasto_inicial
 
-    filas = []
+    # lo que se reanuda se midió sobre su grafo, y lo nuevo tiene que ser el mismo
+    filas, grafo = [], (previo.get("grafo") or {}) if hechas else {}
+
+    # Y SE GUARDA FILA A FILA. Una tanda del banco son horas de Lean, y con un
+    # solo volcado al final un corte a mitad perdía todo lo pagado
+    # (26-10-2026). Se escribe aparte y se renombra: un corte en plena
+    # escritura no deja el fichero a medias.
+    def guardar():
+        tmp = salida + ".tmp"
+        with io.open(tmp, "w", encoding="utf-8") as fh:
+            json.dump({"modelo": modelo, "tope": tope,
+                       "gastado": round(gasto_previo + gastado(), 4),
+                       "gastado_esta_tanda": round(gastado(), 4),
+                       "banco": banco, "desde": desde, "grafo": grafo,
+                       "filas": viejas + filas},
+                      fh, indent=1, ensure_ascii=False)
+        os.replace(tmp, salida)
+
+    agotado = False
     for config in configs:
+        if agotado or not pendientes[config]:
+            continue
         print("\n--- %s ---" % config)
         n = Nucleo()
         await n.initialize()
+        # Y LAS RAMAS, SOBRE EL MISMO GRAFO EN DISCO. Si cambia a mitad de la
+        # tanda —un nodo nuevo desde la interfaz—, no se pueden parear: se
+        # aborta con lo que ya está guardado.
+        h = huella(n._graph)
+        if grafo and h != grafo:
+            print("  EL GRAFO CAMBIÓ ENTRE RAMAS (%s -> %s). Se aborta."
+                  % (grafo.get("hash"), h.get("hash")))
+            return 1
+        grafo = h
         # EL MODELO, EXPLÍCITO. Ver la nota de `MODELO_POR_DEFECTO`: sin esto
         # el Núcleo arranca en Opus por el defecto del dataclass y la tanda
         # cuesta 2,5 veces lo presupuestado.
@@ -329,14 +460,25 @@ async def main(n_casos: int, configs, ejecutar: bool, tope: float,
             print("  NO SE PUDO FIJAR EL MODELO (%s). Se aborta."
                   % getattr(n._llm.config, "model", "?"))
             return 1
+
+        # EL GRAFO NO PUEDE CAMBIAR ENTRE RAMAS. Cada cinco consultas el Núcleo
+        # intenta llenar un hueco conceptual —una llamada más y, si Lean lo
+        # verifica, un nodo nuevo—, así que dos ramas podían medirse sobre
+        # grafos distintos. La campaña de los mapas ya lo apagaba (23-10-2026).
+        async def _nada():
+            return None
+        n._intentar_llenar_hueco = _nada
         restaurar = _apagar(n, config)
         try:
             grabacion.activar(config)
-            for i, q in enumerate(casos, 1):
+            for i, (q, qid) in enumerate(zip(casos, ids), 1):
+                if (config, qid) in hechas:
+                    continue
                 # SE RESERVA EL PEOR CASO. Comprobar `gastado() >= tope`
                 # deja pasar un caso que puede costar $0,31, y así la tanda
                 # anterior acabó $0,054 por encima del tope.
-                reserva = PEOR_CASO_POR_RAMA.get(config, PEOR_CASO)
+                reserva = min(PEOR_CASO_POR_MODELO.get(modelo, PEOR_CASO),
+                              PEOR_CASO_POR_RAMA.get(config, PEOR_CASO))
                 if gastado() + reserva > tope:
                     print("\n  TOPE DE $%.2f: quedan $%.3f y el peor caso "
                           "cuesta $%.2f. Se para ($%.3f gastados)."
@@ -344,6 +486,7 @@ async def main(n_casos: int, configs, ejecutar: bool, tope: float,
                     break
                 t0 = time.time()
                 codigo = ""
+                actual["id"] = qid
                 try:
                     r = await n.process(q)
                     # EL VEREDICTO VIVE EN `lean_result.status`.
@@ -363,52 +506,49 @@ async def main(n_casos: int, configs, ejecutar: bool, tope: float,
                 except Exception as exc:                        # noqa: BLE001
                     veredicto, err = "", "%s: %s" % (type(exc).__name__, exc)
                 seg = time.time() - t0
-                filas.append({"consulta": q, "config": config,
+                # Y EL CÓDIGO MISMO. La grabación guarda la PRIMERA
+                # formalización; sin este, de un «verifica» no se podía
+                # comprobar si la revisión había debilitado el enunciado
+                # (25-10-2026).
+                filas.append({"id": qid, "consulta": q, "config": config,
                               "veredicto": str(veredicto), "seg": round(seg, 1),
                               "error": err, "gastado": round(gastado(), 4),
-                              "nchars": len(codigo)})
+                              "nchars": len(codigo), "codigo": codigo})
+                guardar()
                 print("  [%2d/%2d] %-42s %-10s %5.1fs  $%.3f%s"
                       % (i, len(casos), q[:42], veredicto, seg, gastado(),
                          "  ERROR" if err else ""))
                 if err and "credit balance" in err.lower():
+                    # y no se sigue con la rama siguiente, que fallaría igual
                     print("\n  SALDO AGOTADO. Se para y se guarda lo que hay.")
+                    agotado = True
                     break
         finally:
             restaurar()
 
-    # SE ACUMULA, NO SE SOBRESCRIBE.
-    #
-    # Esto hacía `json.dump` a pelo, y como las ramas se corren en tandas
-    # separadas —la de control se lanzó después, en su propia ejecución— la
-    # segunda tanda BORRABA la primera. O sea que el fichero habría perdido
-    # los 20 casos de `completo` que ya estaban pagados, y con ellos la mitad
-    # de la comparación. Se conservan las filas de las configuraciones que
-    # esta tanda NO ha tocado.
-    previo = {}
-    try:
-        previo = json.load(io.open(SALIDA, encoding="utf-8"))
-    except Exception:                                          # noqa: BLE001
-        previo = {}
-    viejas = [f for f in (previo.get("filas") or [])
-              if f.get("config") not in configs]
-    gasto_previo = float(previo.get("gastado") or 0.0)
-    json.dump({"modelo": modelo, "tope": tope,
-               "gastado": round(gasto_previo + gastado(), 4),
-               "gastado_esta_tanda": round(gastado(), 4),
-               "filas": viejas + filas},
-              io.open(SALIDA, "w", encoding="utf-8"),
-              indent=1, ensure_ascii=False)
+    guardar()
     print("\n  GASTO REAL DE ESTA TANDA: $%.3f  (estimado $%.2f, tope $%.2f)"
           % (gastado(), coste, tope))
-    print("\n-> %s" % SALIDA)
-    print("   y las formalizaciones en data/grabaciones/formalizaciones.jsonl,")
+    print("\n-> %s" % salida)
+    print("   y las formalizaciones en %s," % (grabaciones or
+                                               "data/grabaciones/formalizaciones.jsonl"))
     print("   desde donde `python -m scripts.replay` las repite gratis.")
+    if agotado:
+        # otra salida, para que quien encadena tandas no siga como si nada
+        print("\n  SIN SALDO: recargar y volver a lanzar con --reanudar.")
+        return 2
     return 0
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--casos", type=int, default=len(CASOS))
+    ap.add_argument("--casos", type=int, default=None,
+                    help="cuántos casos, desde el principio (def. todos)")
+    ap.add_argument("--desde", type=int, default=0,
+                    help="saltar las primeras N, ya corridas (def. 0)")
+    ap.add_argument("--banco", default="",
+                    help="banco de consultas (data/banco_de_la_transicion.json); "
+                         "sin él, los casos de siempre")
     ap.add_argument("--configs", default=",".join(CONFIGS))
     ap.add_argument("--ejecutar", action="store_true",
                     help="gastar de verdad; sin esto sólo dice cuánto costaría")
@@ -417,7 +557,14 @@ if __name__ == "__main__":
     ap.add_argument("--modelo", default=MODELO_POR_DEFECTO,
                     help="se FIJA en el Núcleo; el defecto del dataclass es "
                          "opus-5 y cuesta 2,5x (def. %s)" % MODELO_POR_DEFECTO)
+    ap.add_argument("--salida", default=SALIDA,
+                    help="donde se acumulan las filas (def. %s)" % SALIDA)
+    ap.add_argument("--grabaciones", default="",
+                    help="grabar las formalizaciones aquí y no en el corpus de "
+                         "las 66 (def. el corpus)")
+    ap.add_argument("--reanudar", action="store_true",
+                    help="dejar las filas sin error de --salida y correr lo que falta")
     a = ap.parse_args()
     raise SystemExit(asyncio.run(
         main(a.casos, tuple(a.configs.split(",")), a.ejecutar, a.tope,
-             a.modelo)))
+             a.modelo, a.salida, a.grabaciones, a.banco, a.desde, a.reanudar)))

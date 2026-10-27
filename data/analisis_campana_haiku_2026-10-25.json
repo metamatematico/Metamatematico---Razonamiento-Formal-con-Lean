@@ -1,0 +1,642 @@
+{
+ "por_rama": {
+  "modelo-solo": {
+   "verifica": 5,
+   "n": 20
+  },
+  "modelo-solo-tal-cual": {
+   "verifica": 12,
+   "n": 20
+  },
+  "sin-reparacion": {
+   "verifica": 12,
+   "n": 20
+  },
+  "sin-vocabulario": {
+   "verifica": 17,
+   "n": 20
+  },
+  "completo": {
+   "verifica": 13,
+   "n": 20
+  }
+ },
+ "completo_vs_modelo_solo": {
+  "pares": 20,
+  "rescata": 8,
+  "rompe": 0,
+  "empata_verificando": 5,
+  "empata_fallando": 7,
+  "codigo_identico": 0,
+  "p_mcnemar": 0.0078125,
+  "detalle": [
+   {
+    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un grupo de orden primo es cíclico",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la raíz de 2 es irracional",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que los números racionales son numerables",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+    "completo": "LeanResultStatus.ERROR",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la serie armónica diverge",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la derivada de una constante es cero",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda función derivable es continua",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un espacio métrico compacto es completo",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo espacio vectorial tiene una base",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo": "LeanResultStatus.SORRY",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   }
+  ]
+ },
+ "completo_vs_modelo_solo_tal_cual": {
+  "pares": 20,
+  "rescata": 5,
+  "rompe": 4,
+  "empata_verificando": 8,
+  "empata_fallando": 3,
+  "codigo_identico": 0,
+  "p_mcnemar": 1.0,
+  "detalle": [
+   {
+    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "el SISTEMA rompe",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un grupo de orden primo es cíclico",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "el SISTEMA rompe",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la raíz de 2 es irracional",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que los números racionales son numerables",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+    "completo": "LeanResultStatus.ERROR",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "el SISTEMA rompe",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la serie armónica diverge",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la derivada de una constante es cero",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda función derivable es continua",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un espacio métrico compacto es completo",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "el SISTEMA rompe",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo espacio vectorial tiene una base",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo-tal-cual": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+    "completo": "LeanResultStatus.SUCCESS",
+    "modelo-solo-tal-cual": "LeanResultStatus.ERROR",
+    "marca": "el SISTEMA rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo-tal-cual": "LeanResultStatus.SORRY",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+    "completo": "LeanResultStatus.SORRY",
+    "modelo-solo-tal-cual": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   }
+  ]
+ },
+ "completo_vs_sin_vocabulario": {
+  "pares": 20,
+  "rescata": 0,
+  "rompe": 4,
+  "empata_verificando": 13,
+  "empata_fallando": 3,
+  "codigo_identico": 0,
+  "p_mcnemar": 0.125,
+  "detalle": [
+   {
+    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-vocabulario": "LeanResultStatus.SORRY",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un grupo de orden primo es cíclico",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-vocabulario": "LeanResultStatus.SORRY",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la raíz de 2 es irracional",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que los números racionales son numerables",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+    "completo": "LeanResultStatus.ERROR",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "PIERDE con vocabulario",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la serie armónica diverge",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la derivada de una constante es cero",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda función derivable es continua",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un espacio métrico compacto es completo",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "PIERDE con vocabulario",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo espacio vectorial tiene una base",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "PIERDE con vocabulario",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-vocabulario": "LeanResultStatus.SORRY",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-vocabulario": "LeanResultStatus.SUCCESS",
+    "marca": "PIERDE con vocabulario",
+    "codigo_identico": false
+   }
+  ]
+ },
+ "completo_vs_sin_reparacion": {
+  "pares": 20,
+  "rescata": 3,
+  "rompe": 2,
+  "empata_verificando": 10,
+  "empata_fallando": 5,
+  "codigo_identico": 0,
+  "p_mcnemar": 1.0,
+  "detalle": [
+   {
+    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-reparacion": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un grupo de orden primo es cíclico",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la intersección de subgrupos es un subgrupo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que el orden de un elemento divide al orden del grupo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-reparacion": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la raíz de 2 es irracional",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que los números racionales son numerables",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo entero se factoriza en primos de forma única",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.ERROR",
+    "marca": "la REPARACION rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que el conjunto de partes de N no es numerable",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+    "completo": "LeanResultStatus.ERROR",
+    "sin-reparacion": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la serie armónica diverge",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SORRY",
+    "marca": "la REPARACION rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la derivada de una constante es cero",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda función derivable es continua",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.ERROR",
+    "marca": "la REPARACION rescata",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que un espacio métrico compacto es completo",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "la REPARACION rompe",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que la unión de dos conjuntos abierto es abierto",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo espacio vectorial tiene una base",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-reparacion": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+    "completo": "LeanResultStatus.SUCCESS",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "empatan verificando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-reparacion": "LeanResultStatus.ERROR",
+    "marca": "empatan fallando",
+    "codigo_identico": false
+   },
+   {
+    "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+    "completo": "LeanResultStatus.SORRY",
+    "sin-reparacion": "LeanResultStatus.SUCCESS",
+    "marca": "la REPARACION rompe",
+    "codigo_identico": false
+   }
+  ]
+ },
+ "fuentes": {
+  "campana": "data/campana_haiku_2026-10-25.json",
+  "linea_base": "data/linea_base_haiku_2026-10-25.json",
+  "grabaciones": "data/grabaciones/formalizaciones_haiku_2026-10-25.jsonl",
+  "modelos": {
+   "campana_haiku_2026-10-25.json": "claude-haiku-5-5",
+   "linea_base_haiku_2026-10-25.json": "claude-haiku-5-5"
+  }
+ },
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ }
+}
