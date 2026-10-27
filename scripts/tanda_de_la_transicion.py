@@ -79,11 +79,14 @@ MITADES = {
           "grabaciones": dato("grabaciones") / "formalizaciones_banco_a_2026-10-26.jsonl",
           "suelo": dato("linea_base_banco_a_2026-10-26.json"),
           "tope_campana": 0.90, "tope_suelo": 0.10},
+    # B, CON LA REPARACIÓN ARREGLADA (27-10-2026): sin el historial, completo
+    # costó en R $0,0028 la consulta; las 271 de B son ~$0,75. El tope, con
+    # holgura y lejos de los $7 de cuando la reparación arrastraba el chat.
     "B": {"desde": EN_A, "casos": None,
           "campana": dato("campana_banco_b_2026-10-26.json"),
           "grabaciones": dato("grabaciones") / "formalizaciones_banco_b_2026-10-26.jsonl",
           "suelo": dato("linea_base_banco_b_2026-10-26.json"),
-          "tope_campana": 7.00, "tope_suelo": 0.30},
+          "tope_campana": 1.20, "tope_suelo": 0.30},
     # A OTRA VEZ, CON LA REPARACIÓN ARREGLADA (27-10-2026). La revisión de A
     # llevaba en cada ronda el historial de la sesión (`_revisar_con_lean`): se
     # repite completo entero, en sus ficheros, contra el suelo de A, que ya está
@@ -102,7 +105,15 @@ def sufijo(mitades: str) -> str:
     """Con qué nombre salen el censo y el análisis de estas mitades."""
     if "sufijo" in MITADES.get(mitades, {}):
         return MITADES[mitades]["sufijo"]
-    return ("" if mitades == "AB" else "_" + mitades.lower()) + "_2026-10-26"
+    # R lleva la fecha de la repetición, y con ella lo que la junta con B
+    fecha = "2026-10-27" if "R" in mitades else "2026-10-26"
+    return ("" if mitades == "AB" else "_" + mitades.lower()) + "_" + fecha
+
+
+#: La traducción de lo que falta para B. Con el presupuesto casi nulo, con el
+#: modelo de la tanda y no con el Opus del 18-10: ~$0,02 en vez de $0,69. Cada
+#: consulta del banco apunta quién la tradujo.
+TRADUCIR_B = ["scripts.banco_de_la_transicion", "--traducir", "--modelo", MODELO]
 
 #: La salida de un paso que se quedó sin saldo de API.
 SIN_SALDO = 2
@@ -271,8 +282,8 @@ def main(ejecutar: bool, mitades: str = "AB", ramas=RAMAS) -> int:
     if m.get("suelo_corrido"):
         print("  el suelo ya está corrido: %s" % m["suelo"])
     if "B" in mitades:
-        print("  B: traducir lo que falta (~$0,69) y correr lo nuevo · topes $%.2f + $%.2f"
-              % (MITADES["B"]["tope_campana"], MITADES["B"]["tope_suelo"]))
+        print("  B: traducir lo que falta con %s (~$0,02) y correr lo nuevo · topes $%.2f + $%.2f"
+              % (MODELO, MITADES["B"]["tope_campana"], MITADES["B"]["tope_suelo"]))
     if not ejecutar:
         for nombre, args in comandos(primera, ramas):
             print("\n--- %s, en seco ---" % nombre, flush=True)
@@ -327,7 +338,7 @@ def main(ejecutar: bool, mitades: str = "AB", ramas=RAMAS) -> int:
         anotar(en_curso="", acabo=time.strftime("%Y-%m-%d %H:%M:%S"))
         return 0
 
-    if not paso("B-traduccion", ["scripts.banco_de_la_transicion", "--traducir"]):
+    if not paso("B-traduccion", TRADUCIR_B):
         return 1
     if not puerta("del banco", puerta_del_banco(ids_a, leer(BANCO))):
         return 1

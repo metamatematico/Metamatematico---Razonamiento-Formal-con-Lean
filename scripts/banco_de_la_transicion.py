@@ -21,8 +21,15 @@ NO GASTA SIN QUE SE LO PIDAN. Por defecto dice cuántos faltan por traducir y
 escribe el banco con los que hay; `--traducir` llama a Opus para los que faltan
 (lotes de 20).
 
+CON EL PRESUPUESTO CASI NULO (27-10-2026), B se traduce con Haiku 5.5: unos
+$0,02 en vez de $0,69. Es otro método, así que cada consulta lleva quién la
+tradujo (`traductor`): la mezcla queda a la vista y el análisis puede partir
+por ella. Como todo se mide pareado —el sistema y el suelo sobre el mismo
+texto—, la traducción no favorece a ninguna rama.
+
     python -m scripts.banco_de_la_transicion              # en seco
     python -m scripts.banco_de_la_transicion --traducir   # gasta API
+    python -m scripts.banco_de_la_transicion --traducir --modelo claude-haiku-5-5
 """
 from __future__ import annotations
 
@@ -64,14 +71,39 @@ def armar(casos: list, proofnet: list, es: dict, previo=(), semilla: int = SEMIL
     return viejos + [c for c in nuevos if c["id"] not in ya]
 
 
-def main(traducir: bool) -> int:
+def traductores(banco: list, previo: dict, nuevas: set, modelo: str, de_antes: str) -> dict:
+    """Anota en cada consulta quién la tradujo y devuelve cuántas cada uno.
+
+    Los casos de la campaña se escribieron en español (`""`); lo traducido en
+    esta pasada, con `modelo`; lo de antes conserva lo que el banco anterior
+    decía, que hasta el 27-10 era un solo modelo para todo (`de_antes`)."""
+    general = previo.get("traduccion")
+    general = general if isinstance(general, str) else de_antes
+    antes = {c["id"]: c.get("traductor", general) for c in previo.get("consultas") or []}
+    for c in banco:
+        if c["fuente"] == "campaña":
+            c["traductor"] = ""
+        elif c["id"] in nuevas:
+            c["traductor"] = modelo
+        else:
+            c["traductor"] = antes.get(c["id"], de_antes)
+    cuenta = {}
+    for c in banco:
+        if c["traductor"]:
+            cuenta[c["traductor"]] = cuenta.get(c["traductor"], 0) + 1
+    return cuenta
+
+
+def main(traducir: bool, modelo: str = "") -> int:
     from scripts.campana_de_grabacion import CASOS
     from scripts.recuperacion_contra_proofnet import cargar
     from scripts import traductor_local_contra_claude as T
 
+    modelo = modelo or T.MODELO_BANCO
     proofnet = cargar()
     es = json.load(io.open(T.BANCO_ES, encoding="utf-8")) if os.path.exists(T.BANCO_ES) else {}
     faltan = [f for f in proofnet if f[0] not in es]
+    nuevas = set()
     print("=== EL BANCO DE LA TRANSICIÓN ===")
     print("  casos de la campaña   : %d" % len(CASOS))
     print("  ProofNet              : %d  (en español ya: %d · faltan: %d)"
@@ -82,24 +114,26 @@ def main(traducir: bool) -> int:
             return 1
         from nucleo.llm.contador import Contador
         antes = Contador.total()
-        es = asyncio.run(T._banco_es(proofnet))
-        print("  traducidos con %s · gasto $%.3f" % (T.MODELO_BANCO, Contador.total() - antes))
+        es = asyncio.run(T._banco_es(proofnet, modelo))
+        nuevas = {f[0] for f in faltan if f[0] in es}
+        print("  traducidos con %s · gasto $%.3f" % (modelo, Contador.total() - antes))
     elif faltan:
         from nucleo.llm.contador import precio_de
-        pe, ps = precio_de(T.MODELO_BANCO)
+        pe, ps = precio_de(modelo)
         lotes = -(-len(faltan) // 20)
         # un lote: el prompt y veinte enunciados (~1 300 tokens de entrada) y
         # veinte traducciones (~1 700 de salida)
         coste = lotes * (1300 / 1e6 * pe + 1700 / 1e6 * ps)
-        print("\n  EN SECO: los %d que faltan quedan fuera. Traducirlos con %s,"
-              " el mismo método del 18-10, son %d lotes de 20: ~$%.2f. Para"
-              " hacerlo: --traducir" % (len(faltan), T.MODELO_BANCO, lotes, coste))
-    previo = [c["id"] for c in leer()] if os.path.exists(SALIDA) else []
-    banco = armar(CASOS, proofnet, es, previo)
+        print("\n  EN SECO: los %d que faltan quedan fuera. Traducirlos con %s"
+              " son %d lotes de 20: ~$%.2f. Para hacerlo: --traducir"
+              % (len(faltan), modelo, lotes, coste))
+    previo = json.load(io.open(SALIDA, encoding="utf-8")) if os.path.exists(SALIDA) else {}
+    banco = armar(CASOS, proofnet, es, [c["id"] for c in previo.get("consultas") or []])
+    quien = traductores(banco, previo, nuevas, modelo, T.MODELO_BANCO)
     json.dump({"que_es": "consultas en español para medir el paso consulta → Lean: "
                          "los casos de la campaña y ProofNet",
                "fecha": time.strftime("%Y-%m-%d"), "semilla": SEMILLA,
-               "traduccion": T.MODELO_BANCO,
+               "traduccion": quien,
                "por_fuente": {f: sum(1 for c in banco if c["fuente"] == f)
                               for f in sorted({c["fuente"] for c in banco})},
                "consultas": banco},
@@ -121,5 +155,8 @@ def leer(ruta=SALIDA) -> list:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--traducir", action="store_true",
-                    help="traducir con Opus los ejercicios que faltan (gasta API)")
-    raise SystemExit(main(ap.parse_args().traducir))
+                    help="traducir los ejercicios que faltan (gasta API)")
+    ap.add_argument("--modelo", default="",
+                    help="con qué modelo se traduce lo que falta (def. el del 18-10, Opus)")
+    a = ap.parse_args()
+    raise SystemExit(main(a.traducir, a.modelo))
