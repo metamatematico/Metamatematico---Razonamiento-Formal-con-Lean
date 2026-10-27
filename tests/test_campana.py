@@ -158,6 +158,121 @@ def test_reanudar_deja_lo_pagado_y_corre_lo_que_falta(tmp_path, capsys):
     assert "1 filas sin error se quedan" in capsys.readouterr().out
 
 
+def test_el_suelo_piensa_con_los_tokens_del_sistema():
+    """El suelo pedía 2048 y el sistema 4096, y con el pensamiento adaptativo
+    lo pensado cuenta contra el tope: en A cortó 34 de 123 respuestas del suelo,
+    que contaron como fallos del modelo (27-10-2026)."""
+    from scripts import campana_de_grabacion as C
+    from scripts import linea_base_llm as L
+    assert "max_tokens=%d" % L.MAX_TOKENS in inspect.getsource(C)
+    assert inspect.signature(L.main).parameters["max_tokens"].default == L.MAX_TOKENS
+
+
+def test_lo_que_corto_el_tope_se_reconoce():
+    from scripts import linea_base_llm as L
+    # las de antes del 27-10, por lo que deja el corte
+    assert L.cortada({"codigo": "", "error": None})                  # pensaba
+    assert L.cortada({"codigo": "```lean\ntheorem t : 1 = 1 := b"})  # escribía
+    assert not L.cortada({"codigo": "theorem t : 1 = 1 := rfl"})
+    assert not L.cortada({"codigo": "```lean\ntheorem t : 1 = 1 := rfl\n```"})
+    assert not L.cortada({"codigo": "", "error": "APIError: 529"})   # eso es otra cosa
+    # las nuevas, por sus tokens
+    assert L.cortada({"codigo": "theorem t", "tokens_salida": 4096, "max_tokens": 4096})
+    assert not L.cortada({"codigo": "", "tokens_salida": 3000, "max_tokens": 4096})
+
+
+def test_repetir_las_cortadas_no_pisa_el_suelo(tmp_path, capsys):
+    import asyncio
+    from scripts import linea_base_llm as L
+    m = "claude-haiku-5-5"
+    suelo, nuevo = tmp_path / "s.json", tmp_path / "n.json"
+    suelo.write_text(json.dumps({"modelo": m, "banco": "", "gastado": 0.08, "filas": [
+        {"id": "caso-01", "codigo": "theorem t : 1 = 1 := rfl", "error": None},
+        {"id": "caso-02", "codigo": "", "error": None},
+        {"id": "caso-03", "codigo": "```lean\ntheorem", "error": None}]}), encoding="utf-8")
+    assert asyncio.run(L.main(False, m, 1.0, str(suelo), "", 3, repetir=str(suelo))) == 1
+    assert asyncio.run(L.main(False, m, 1.0, str(nuevo), "", 3, repetir=str(suelo))) == 0
+    out = capsys.readouterr().out
+    assert "2 que cortó el tope · corren 2 · se quedan 1" in out
+    assert "4096 tokens de salida" in out and not nuevo.exists()
+    # y al reanudar la repetición, lo ya repetido no se paga otra vez, salvo lo
+    # que salió más corto que el tope viejo
+    nuevo.write_text(json.dumps({"modelo": m, "banco": "", "filas": [
+        {"id": "caso-02", "codigo": "theorem t", "max_tokens": 4096, "tokens_salida": 3000,
+         "error": None},
+        {"id": "caso-03", "codigo": "theorem t", "max_tokens": 4096, "tokens_salida": 1200,
+         "error": None}]}),
+        encoding="utf-8")
+    assert asyncio.run(L.main(False, m, 1.0, str(nuevo), "", 3, reanudar=True,
+                              repetir=str(suelo))) == 0
+    assert "corren 1 · se quedan 2" in capsys.readouterr().out
+
+
+def test_una_repeticion_corta_no_es_la_respuesta_cortada(tmp_path, monkeypatch):
+    """Una respuesta que cortó el tope de 2048 era larga; si al repetirla sale
+    más corta, es otro intento, que las demás consultas no tuvieron: se pide
+    otra vez, hasta INTENTOS (27-10-2026; en A, 9 de 34, y verificaron dos)."""
+    import asyncio
+    from types import SimpleNamespace
+    from nucleo.lean import client as lean_client
+    from nucleo.llm import client as llm_client
+    from scripts import campana_de_grabacion as C
+    from scripts import linea_base_llm as L
+    from scripts import restos_con_mathlib_entera as RM
+    assert L.corta({"tokens_salida": 1066}) and not L.corta({"tokens_salida": 2500})
+    assert not L.corta({"tokens_salida": 900, "descartadas": [900] * (L.INTENTOS - 1)})
+    tokens = {C.CASOS[1]: [1000, 1500, 3000], C.CASOS[2]: [900] * L.INTENTOS}
+
+    class LLMFalso:
+        def __init__(self, config):
+            self.config = config
+
+        async def generate(self, prompt, system=None, context=None, stream=False,
+                           sin_historial=False):
+            q = next(c for c in tokens if c in prompt)
+            return SimpleNamespace(content="```lean\ntheorem t : 1 = 1 := rfl\n```",
+                                   usage={"output_tokens": tokens[q].pop(0)})
+
+    class LeanFalso:
+        async def check_code(self, codigo):
+            return SimpleNamespace(status="LeanResultStatus.ERROR")
+
+    monkeypatch.setattr(llm_client, "LLMClient", LLMFalso)
+    monkeypatch.setattr(lean_client, "LeanClient", LeanFalso)
+    monkeypatch.setattr(RM, "compilar", lambda codigo: ("ERROR", [], 0.0))
+    monkeypatch.setattr(L, "_cargar_clave", lambda: True)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "falsa")
+    m = "claude-haiku-5-5"
+    suelo, nuevo = tmp_path / "s.json", tmp_path / "n.json"
+    suelo.write_text(json.dumps({"modelo": m, "banco": "", "gastado": 0.0, "filas": [
+        {"id": "caso-01", "codigo": "theorem t : 1 = 1 := rfl", "veredicto": "",
+         "veredicto_tal_cual": "", "error": None},
+        {"id": "caso-02", "codigo": "", "error": None},
+        {"id": "caso-03", "codigo": "```lean\ntheorem", "error": None}]}), encoding="utf-8")
+    assert asyncio.run(L.main(True, m, 1.0, str(nuevo), "", 3, repetir=str(suelo),
+                              libro=str(tmp_path / "libro.json"))) == 0
+    filas = {f["id"]: f for f in json.load(io.open(nuevo, encoding="utf-8"))["filas"]}
+    assert "descartadas" not in filas["caso-01"]                      # acabó sola
+    assert (filas["caso-02"]["descartadas"], filas["caso-02"]["tokens_salida"]) == ([1000, 1500], 3000)
+    assert filas["caso-02"]["larga"]
+    # sin intentos por gastar se queda la última, y dice que es corta
+    assert len(filas["caso-03"]["descartadas"]) == L.INTENTOS - 1 and not filas["caso-03"]["larga"]
+
+
+def test_a_y_r_se_comparan_con_el_suelo_sin_cortar():
+    """El suelo de A y de R es el de 4096 tokens, como el sistema: ninguna de
+    sus respuestas se quedó cortada por un tope menor (27-10-2026)."""
+    from scripts import linea_base_llm as L
+    from scripts import tanda_de_la_transicion as T
+    assert T.MITADES["A"]["suelo"] == T.MITADES["R"]["suelo"] == T.SUELO_A
+    if not T.SUELO_A.exists():
+        pytest.skip("falta el suelo de A sin cortar")
+    d = json.load(io.open(T.SUELO_A, encoding="utf-8"))
+    assert d["max_tokens"] == L.MAX_TOKENS and len(d["filas"]) == T.EN_A
+    assert not [f["id"] for f in d["filas"]
+                if L.cortada(f) and f.get("max_tokens") != L.MAX_TOKENS]
+
+
 def test_la_puerta_entre_a_y_b():
     """B solo vale si se puede sumar a A."""
     from scripts import tanda_de_la_transicion as T
@@ -276,6 +391,49 @@ def test_un_verificado_sin_teorema_no_cuenta():
                                       "codigo": "theorem t : True := trivial"}}}}
     v = A.lecturas(d)
     assert v["x"]["completo"] == "SIN TEOREMA" and A.exito(v["y"]["completo"])
+
+
+def test_la_comparacion_simetrica_mide_igual_las_dos_ramas(tmp_path, monkeypatch):
+    """27-10-2026: las dos ramas compiladas tal cual con Mathlib entera, con un
+    teorema, los tres axiomas de Lean y fieles; lo ya compilado y lo ya
+    juzgado no se repite."""
+    from scripts import comparacion_simetrica as S
+    tres = ["Classical.choice", "Quot.sound", "propext"]
+    ok = {"estado": "SUCCESS", "axiomas": tres}
+    assert S.verificada(ok) and not S.verificada(dict(ok, axiomas=tres + ["Mio.trampa"]))
+    assert S.lectura(None, None) == "SIN CÓDIGO"
+    assert S.lectura({"estado": "SIN ELABORAR", "axiomas": []}, None) == "SIN ELABORAR"
+    assert S.lectura(dict(ok, axiomas=["Mio.trampa"]), {"fiel": True}) == "OTROS AXIOMAS"
+    assert S.lectura(ok, None) == "SIN JUZGAR"
+    assert S.lectura(ok, {"fiel": False}) == "INFIEL" and S.lectura(ok, {"fiel": True}) == "SUCCESS"
+    # se compila cada rama una vez, y nada de lo que ya está
+    llamadas = []
+    monkeypatch.setattr(S.R, "con_mathlib_entera",
+                        lambda cods: llamadas.append(list(cods)) or [ok for _ in cods])
+    cache = tmp_path / "compilados.json"
+    cods = {("completo", "x"): "A", ("modelo-solo", "x"): "B", ("modelo-solo", "y"): ""}
+    assert set(S.compilar(cods, cache)) == {S.huella("A"), S.huella("B")}
+    S.compilar(cods, cache)
+    assert llamadas == [["A"], ["B"]]
+    # lo juzgado se reconoce por la consulta y el código que vio el juez
+    campana, suelo, semilla = (tmp_path / n for n in ("c.json", "s.json", "f.json"))
+    campana.write_text(json.dumps({"filas": [{"id": "x", "config": "completo", "codigo": "A"}]}),
+                       encoding="utf-8")
+    suelo.write_text(json.dumps({"filas": [{"id": "x", "codigo": "B"}]}), encoding="utf-8")
+    semilla.write_text(json.dumps({"campana": str(campana), "suelo": str(suelo), "juicios": [
+        {"rama": "modelo-solo", "id": "x", "fiel": False, "motivo": "otra cosa"},
+        {"rama": "completo", "id": "x", "fiel": None, "motivo": "sin dictamen"}]}),
+        encoding="utf-8")
+    j = S.sembrar({"x": "la consulta"}, (str(semilla), str(tmp_path / "no_hay.json")))
+    assert list(j) == [S.huella("la consulta", "B")] and not j[S.huella("la consulta", "B")]["fiel"]
+    # y se parea por consulta, en todo el banco y por grupos
+    v = {"caso-01": {"completo": "SUCCESS", "modelo-solo": "INFIEL"},
+         "Rudin|1": {"completo": "SUCCESS", "modelo-solo": "SUCCESS"},
+         "Rudin|2": {"completo": "SIN JUZGAR", "modelo-solo": "ERROR"}}
+    c = S.comparar(list(v), v)
+    assert (c["todas"]["completo"]["verifica"], c["todas"]["modelo-solo"]["verifica"]) == (2, 1)
+    assert (c["todas"]["rescata"], c["todas"]["rompe"]) == (1, 0)
+    assert c["ProofNet"]["n"] == 2 and c["campana"]["ids_rescata"] == ["caso-01"]
 
 
 def test_sin_la_rama_sin_reparacion_se_analiza_lo_que_hay(tmp_path, monkeypatch):

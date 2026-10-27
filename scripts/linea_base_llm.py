@@ -51,6 +51,22 @@ SALIDA = "E:/Metamatematico/data/linea_base_llm.json"
 #: ejemplos. Medido sobre las tandas: ~300 de entrada y ~600 de salida.
 TOKENS_POR_CASO = (300, 600)
 
+#: LOS MISMOS TOKENS QUE EL SISTEMA (27-10-2026). El suelo pedía 2048 y el
+#: sistema 4096 (`LLMConfig.max_tokens`), y con el pensamiento adaptativo lo
+#: pensado cuenta contra el tope: en A el tope cortó 34 de 123 respuestas —22
+#: sin una línea de código y 12 con el bloque a medias—, y las 34 contaron
+#: como fallos del modelo. Eran del tope.
+MAX_TOKENS = 4096
+
+#: EL TOPE QUE CORTÓ LAS VIEJAS, Y LA REPETICIÓN QUE NO ES UN SEGUNDO INTENTO
+#: (27-10-2026). Una respuesta cortada a 2048 era larga, y con 4096 habría
+#: seguido. Si la repetición acaba antes de 2048, no es esa respuesta: es otro
+#: intento, que las demás consultas no tuvieron. En A pasó en 9 de 34, y dos
+#: de ellas verificaron. Se pide otra vez, hasta `INTENTOS` en total, y la que
+#: se queda dice si salió larga.
+TOPE_VIEJO = 2048
+INTENTOS = 3
+
 SISTEMA = (
     "You are a Lean 4 expert working with Mathlib. "
     "You formalize mathematical statements and prove them."
@@ -64,6 +80,26 @@ PLANTILLA = (
     "Write the claim as a `theorem` or `lemma`.\n"
     "If you do not know the full proof, use `sorry` as a placeholder."
 )
+
+
+def cortada(fila: dict) -> bool:
+    """¿Cortó el tope esta respuesta? Las filas desde el 27-10 guardan sus
+    tokens de salida. Las de antes no, y se reconocen por lo que deja el corte:
+    nada de texto (pensaba cuando llegó al tope) o un bloque de código abierto
+    y sin cerrar (lo estaba escribiendo)."""
+    if fila.get("error"):
+        return False
+    if fila.get("tokens_salida") is not None:
+        return fila["tokens_salida"] >= fila.get("max_tokens", MAX_TOKENS)
+    codigo = fila.get("codigo") or ""
+    return not codigo or codigo.count("```") % 2 == 1
+
+
+def corta(fila: dict, tope_viejo: int = TOPE_VIEJO) -> bool:
+    """¿Es esta repetición más corta que el tope que cortó la primera, con
+    intentos por gastar? Entonces se vuelve a pedir (ver `TOPE_VIEJO`)."""
+    t = fila.get("tokens_salida")
+    return t is not None and t <= tope_viejo and len(fila.get("descartadas") or []) + 1 < INTENTOS
 
 
 def _cargar_clave() -> bool:
@@ -81,7 +117,8 @@ def _cargar_clave() -> bool:
 
 
 async def main(ejecutar: bool, modelo: str, tope: float, salida: str = SALIDA,
-               banco: str = "", n_casos=20, desde: int = 0, reanudar: bool = False) -> int:
+               banco: str = "", n_casos=20, desde: int = 0, reanudar: bool = False,
+               max_tokens: int = MAX_TOKENS, repetir: str = "", libro: str = "") -> int:
     from scripts.campana_de_grabacion import CASOS
     from scripts.restos_con_mathlib_entera import compilar
     from nucleo.llm.contador import precio_de
@@ -107,6 +144,29 @@ async def main(ejecutar: bool, modelo: str, tope: float, salida: str = SALIDA,
             return 1
         hechas = {f["id"]: f for f in previo.get("filas") or []
                   if f.get("id") in ids and not f.get("error")}
+    # LO QUE CORTÓ EL TOPE, OTRA VEZ (27-10-2026): de un suelo ya corrido se
+    # quedan las respuestas que acabaron solas y se repiten las cortadas, en
+    # otro fichero; el corrido se queda como estaba.
+    antes, previas_cortas, tope_viejo = {}, {}, TOPE_VIEJO
+    if repetir:
+        if os.path.abspath(repetir) == os.path.abspath(salida):
+            print("  --salida tiene que ser otro fichero: %s se queda como está." % repetir)
+            return 1
+        corrido = json.load(io.open(repetir, encoding="utf-8"))
+        if corrido.get("modelo") != modelo or (corrido.get("banco") or "") != banco:
+            print("  NO SE REPITE: %s es de otro modelo o de otro banco." % repetir)
+            return 1
+        tope_viejo = int(corrido.get("max_tokens") or TOPE_VIEJO)
+        filas_previas = [f for f in corrido.get("filas") or [] if f.get("id") in ids]
+        antes = {f["id"]: f for f in filas_previas if cortada(f)}
+        # y al reanudar una repetición, las ya repetidas no se pagan otra vez,
+        # salvo las que salieron cortas con intentos por gastar
+        ya = {i: f for i, f in hechas.items() if i in antes and f.get("max_tokens") == max_tokens}
+        previas_cortas = {i: f for i, f in ya.items() if corta(f, tope_viejo)}
+        hechas = {f["id"]: f for f in filas_previas if f["id"] not in antes and not f.get("error")}
+        hechas.update({i: f for i, f in ya.items() if i not in previas_cortas})
+        if not ya:
+            previo = corrido
     pendientes = len([i for i in ids if i not in hechas])
     pe, ps = precio_de(modelo)
     ent, sal = TOKENS_POR_CASO
@@ -114,11 +174,23 @@ async def main(ejecutar: bool, modelo: str, tope: float, salida: str = SALIDA,
     print("=== LÍNEA BASE: EL MODELO SOLO ===")
     print("  casos          : %d  (%s)" % (len(casos), "banco %s" % banco if banco
                                            else "los mismos de la campaña"))
-    if hechas:
+    if repetir:
+        print("  se repiten     : %d que cortó el tope · corren %d · se quedan %d"
+              % (len(antes), pendientes, len(hechas)))
+    elif hechas:
         print("  se reanuda     : %d filas sin error se quedan" % len(hechas))
     print("  + tiempo de Lean: ~%.1f h (91 s por caso el 25-10: dos compilaciones)"
           % (pendientes * 91 / 3600))
-    print("  modelo         : %s" % modelo)
+    print("  modelo         : %s · %d tokens de salida" % (modelo, max_tokens))
+    # lo más que puede costar una llamada: la salida entera hasta el tope
+    peor = ent / 1e6 * pe + max_tokens / 1e6 * ps
+    if repetir:
+        # lo que se repite pasó del tope viejo: entre él y el nuevo, y en el
+        # peor caso, los intentos cortos antes de la larga
+        por_caso = ent / 1e6 * pe + (tope_viejo + max_tokens) / 2e6 * ps
+        print("  PEOR CASO      : $%.3f  (%d intentos por consulta)"
+              % (pendientes * (peor + (INTENTOS - 1) * (ent / 1e6 * pe + tope_viejo / 1e6 * ps)),
+                 INTENTOS))
     print("  COSTE ESTIMADO : $%.3f  ($%.4f por caso)"
           % (pendientes * por_caso, por_caso))
     print("  TOPE DURO      : $%.2f" % tope)
@@ -135,48 +207,80 @@ async def main(ejecutar: bool, modelo: str, tope: float, salida: str = SALIDA,
     from nucleo.lean.client import LeanClient
     from nucleo.llm.contador import Contador
 
+    # UN LIBRO DE GASTO APARTE para correr junto a otra tanda (27-10-2026):
+    # cada proceso carga `uso_llm.json` una vez y lo reescribe entero en cada
+    # llamada, así que dos a la vez se borran las llamadas el uno al otro.
+    if libro:
+        from nucleo.llm import contador
+        contador.RUTA = libro
+
     llm = LLMClient(LLMConfig(model=modelo, provider=LLMProvider.ANTHROPIC,
                               api_key=os.environ["ANTHROPIC_API_KEY"],
-                              max_tokens=2048))
+                              max_tokens=max_tokens))
     lean = LeanClient()
     bloque = re.compile(r"```(?:lean4?|Lean4?)?\s*\n(.*?)```", re.S)
 
     inicial = Contador.total()
     gasto_previo = float(previo.get("gastado") or 0.0) if hechas else 0.0
     filas = list(hechas.values())
+    orden = {qid: k for k, qid in enumerate(ids)}
 
     # SE GUARDA FILA A FILA, como la campaña: con el banco son horas, y un
     # corte a mitad no puede llevarse lo pagado (26-10-2026).
     def guardar():
         ok = sum(1 for f in filas if f["veredicto"].endswith("SUCCESS"))
         ok_tc = sum(1 for f in filas if f["veredicto_tal_cual"].endswith("SUCCESS"))
+        filas.sort(key=lambda f: orden.get(f["id"], len(orden)))
+        extra = {"max_tokens": max_tokens,
+                 "repite_las_cortadas_de": repetir, "repetidas": len(antes)} if repetir else {}
         tmp = salida + ".tmp"
         with io.open(tmp, "w", encoding="utf-8") as fh:
             json.dump({"modelo": modelo, "n": len(filas), "verifica": ok,
                        "verifica_tal_cual": ok_tc,
                        "gastado": round(gasto_previo + Contador.total() - inicial, 4),
-                       "banco": banco, "desde": desde,
+                       "banco": banco, "desde": desde, **extra,
                        "filas": filas},
                       fh, indent=1, ensure_ascii=False)
         os.replace(tmp, salida)
+
+    async def pedir(q: str, otra_vez):
+        """(texto, tokens, descartadas), o None si ya no cabe en el tope. Una
+        repetición (`otra_vez`, los tokens de sus intentos cortos) que sale
+        corta se pide otra vez (ver `TOPE_VIEJO`)."""
+        descartadas = list(otra_vez or [])
+        while True:
+            # el margen es la llamada más cara posible: con un 0,02 fijo, un
+            # tope de $0,075 con Haiku paraba con la cuarta parte sin gastar
+            if Contador.total() - inicial + peor > tope:
+                return None
+            # `sin_historial`: cada caso es independiente. Sin esto el
+            # segundo prompt arrastra la respuesta del primero y la línea
+            # base deja de ser una línea base.
+            r = await llm.generate(PLANTILLA % q, system=SISTEMA,
+                                   sin_historial=True)
+            tokens = (getattr(r, "usage", None) or {}).get("output_tokens")
+            if (otra_vez is None or tokens is None or tokens > tope_viejo
+                    or len(descartadas) + 1 >= INTENTOS):
+                return getattr(r, "content", "") or "", tokens, descartadas
+            descartadas.append(tokens)
 
     print()
     agotado = False
     for i, (q, qid) in enumerate(zip(casos, ids), 1):
         if qid in hechas:
             continue
-        if Contador.total() - inicial + 0.02 > tope:
-            print("\n  TOPE alcanzado. Se para.")
-            break
+        otra_vez = None
+        if qid in antes:
+            p = previas_cortas.get(qid)
+            otra_vez = list(p.get("descartadas") or []) + [p["tokens_salida"]] if p else []
         t0 = time.time()
-        veredicto, err, codigo = "", None, ""
+        veredicto, err, codigo, tokens, descartadas = "", None, "", None, list(otra_vez or [])
         try:
-            # `sin_historial`: cada caso es independiente. Sin esto el
-            # segundo prompt arrastra la respuesta del primero y la línea
-            # base deja de ser una línea base.
-            r = await llm.generate(PLANTILLA % q, system=SISTEMA,
-                                   sin_historial=True)
-            texto = getattr(r, "content", "") or ""
+            pedido = await pedir(q, otra_vez)
+            if pedido is None:
+                print("\n  TOPE alcanzado. Se para.")
+                break
+            texto, tokens, descartadas = pedido
             m = bloque.search(texto)
             codigo = (m.group(1) if m else texto).strip()
             if codigo:
@@ -198,11 +302,19 @@ async def main(ejecutar: bool, modelo: str, tope: float, salida: str = SALIDA,
                 tal_cual = "ERROR al compilar: %s" % type(exc).__name__
         seg = time.time() - t0
         gastado = Contador.total() - inicial
-        filas.append({"id": qid, "consulta": q, "veredicto": veredicto,
-                      "veredicto_tal_cual": tal_cual,
-                      "seg": round(seg, 1), "nchars": len(codigo),
-                      "codigo": codigo,
-                      "error": err, "gastado": round(gastado, 4)})
+        fila = {"id": qid, "consulta": q, "veredicto": veredicto,
+                "veredicto_tal_cual": tal_cual,
+                "seg": round(seg, 1), "nchars": len(codigo),
+                "codigo": codigo, "tokens_salida": tokens, "max_tokens": max_tokens,
+                "error": err, "gastado": round(gastado, 4)}
+        if qid in antes:
+            fila["antes"] = {k: antes[qid].get(k) for k in
+                             ("veredicto", "veredicto_tal_cual", "nchars")}
+            # los tokens de los intentos cortos, y si la que se queda es una
+            # respuesta de las que el tope viejo habría cortado
+            fila["descartadas"] = descartadas
+            fila["larga"] = tokens is not None and tokens > tope_viejo
+        filas.append(fila)
         guardar()
         print("  [%2d/%2d] %-42s %-26s %5.1fs  $%.3f"
               % (i, len(casos), q[:42], veredicto.split(".")[-1] or "SIN CODIGO",
@@ -246,7 +358,15 @@ if __name__ == "__main__":
                     help="saltar las primeras N, ya corridas (def. 0)")
     ap.add_argument("--reanudar", action="store_true",
                     help="dejar las filas sin error de --salida y correr lo que falta")
+    ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS,
+                    help="tope de salida, pensamiento incluido (def. %d, el del sistema)"
+                         % MAX_TOKENS)
+    ap.add_argument("--repetir-cortadas", default="", metavar="SUELO",
+                    help="repetir en --salida las respuestas de SUELO que cortó el tope")
+    ap.add_argument("--libro", default="",
+                    help="libro de gasto aparte, para correr junto a otra tanda")
     a = ap.parse_args()
     n = a.casos if a.casos is not None else (None if a.banco else 20)
     raise SystemExit(asyncio.run(main(a.ejecutar, a.modelo, a.tope, a.salida,
-                                      a.banco, n, a.desde, a.reanudar)))
+                                      a.banco, n, a.desde, a.reanudar,
+                                      a.max_tokens, a.repetir_cortadas, a.libro)))

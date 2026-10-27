@@ -1,0 +1,1244 @@
+{
+ "que_mide": "completo frente al modelo solo, las dos ramas compiladas tal cual con Mathlib entera, con un teorema, los tres axiomas de Lean y fieles a la consulta a juicio de un modelo",
+ "fecha": "2026-10-27",
+ "campana": "E:\\Metamatematico\\data\\campana_banco_a_2026-10-27.json",
+ "suelo": "E:\\Metamatematico\\data\\linea_base_banco_a_sin_cortar_2026-10-27.json",
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "fb89bc8faaf214f9"
+ },
+ "por_juzgar": [],
+ "gasto": 0.0022,
+ "comparacion": {
+  "todas": {
+   "n": 123,
+   "completo": {
+    "verifica": 46,
+    "ic95": [
+     0.294,
+     0.462
+    ]
+   },
+   "modelo-solo": {
+    "verifica": 39,
+    "ic95": [
+     0.241,
+     0.404
+    ]
+   },
+   "rescata": 17,
+   "rompe": 10,
+   "p_mcnemar": 0.24778856337070465,
+   "diferencia_en_puntos": 5.7,
+   "ic95_en_puntos": [
+    -2.5,
+    13.9
+   ],
+   "ids_rescata": [
+    "caso-02",
+    "caso-05",
+    "caso-11",
+    "caso-13",
+    "caso-19",
+    "Axler|exercise_5_1",
+    "Rudin|exercise_4_1a",
+    "Rudin|exercise_1_14",
+    "Rudin|exercise_1_1b",
+    "Herstein|exercise_2_1_18",
+    "Rudin|exercise_5_3",
+    "Pugh|exercise_3_1",
+    "Rudin|exercise_3_21",
+    "Dummit-Foote|exercise_3_2_8",
+    "Munkres|exercise_28_5",
+    "Herstein|exercise_4_5_25",
+    "Axler|exercise_1_2"
+   ],
+   "ids_rompe": [
+    "caso-01",
+    "caso-08",
+    "caso-22",
+    "Munkres|exercise_32_3",
+    "Munkres|exercise_27_4",
+    "Herstein|exercise_2_3_17",
+    "Artin|exercise_10_2_4",
+    "Artin|exercise_13_4_10",
+    "Munkres|exercise_32_1",
+    "Artin|exercise_10_7_10"
+   ]
+  },
+  "ProofNet": {
+   "n": 100,
+   "completo": {
+    "verifica": 29,
+    "ic95": [
+     0.21,
+     0.385
+    ]
+   },
+   "modelo-solo": {
+    "verifica": 24,
+    "ic95": [
+     0.167,
+     0.332
+    ]
+   },
+   "rescata": 12,
+   "rompe": 7,
+   "p_mcnemar": 0.359283447265625,
+   "diferencia_en_puntos": 5.0,
+   "ic95_en_puntos": [
+    -3.5,
+    13.5
+   ],
+   "ids_rescata": [
+    "Axler|exercise_5_1",
+    "Rudin|exercise_4_1a",
+    "Rudin|exercise_1_14",
+    "Rudin|exercise_1_1b",
+    "Herstein|exercise_2_1_18",
+    "Rudin|exercise_5_3",
+    "Pugh|exercise_3_1",
+    "Rudin|exercise_3_21",
+    "Dummit-Foote|exercise_3_2_8",
+    "Munkres|exercise_28_5",
+    "Herstein|exercise_4_5_25",
+    "Axler|exercise_1_2"
+   ],
+   "ids_rompe": [
+    "Munkres|exercise_32_3",
+    "Munkres|exercise_27_4",
+    "Herstein|exercise_2_3_17",
+    "Artin|exercise_10_2_4",
+    "Artin|exercise_13_4_10",
+    "Munkres|exercise_32_1",
+    "Artin|exercise_10_7_10"
+   ]
+  },
+  "campana": {
+   "n": 23,
+   "completo": {
+    "verifica": 17,
+    "ic95": [
+     0.535,
+     0.875
+    ]
+   },
+   "modelo-solo": {
+    "verifica": 15,
+    "ic95": [
+     0.449,
+     0.812
+    ]
+   },
+   "rescata": 5,
+   "rompe": 3,
+   "p_mcnemar": 0.7265625,
+   "diferencia_en_puntos": 8.7,
+   "ic95_en_puntos": [
+    -15.1,
+    32.5
+   ],
+   "ids_rescata": [
+    "caso-02",
+    "caso-05",
+    "caso-11",
+    "caso-13",
+    "caso-19"
+   ],
+   "ids_rompe": [
+    "caso-01",
+    "caso-08",
+    "caso-22"
+   ]
+  }
+ },
+ "lecturas": {
+  "completo": {
+   "SORRY": 61,
+   "SUCCESS": 46,
+   "ERROR": 7,
+   "INFIEL": 6,
+   "SIN ELABORAR": 3
+  },
+  "modelo-solo": {
+   "SORRY": 43,
+   "SUCCESS": 39,
+   "ERROR": 31,
+   "SIN CÓDIGO": 8,
+   "INFIEL": 2
+  }
+ },
+ "detalle": {
+  "caso-01": {
+   "completo": "SORRY",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-02": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "caso-03": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-04": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-05": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "caso-06": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-07": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-08": {
+   "completo": "SORRY",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-09": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-10": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-11": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SORRY"
+  },
+  "caso-12": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-13": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "caso-14": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-15": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-16": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-17": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "caso-18": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-19": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "caso-20": {
+   "completo": "INFIEL",
+   "modelo-solo": "SORRY"
+  },
+  "caso-21": {
+   "completo": "INFIEL",
+   "modelo-solo": "INFIEL"
+  },
+  "caso-22": {
+   "completo": "INFIEL",
+   "modelo-solo": "SUCCESS"
+  },
+  "caso-23": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Artin|exercise_3_7_2": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Munkres|exercise_22_2a": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Herstein|exercise_4_5_23": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Artin|exercise_6_4_3": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Shakarchi|exercise_5_1": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Munkres|exercise_32_3": {
+   "completo": "SORRY",
+   "modelo-solo": "SUCCESS"
+  },
+  "Axler|exercise_5_1": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Dummit-Foote|exercise_3_1_22b": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Rudin|exercise_4_1a": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Dummit-Foote|exercise_8_3_4": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Artin|exercise_11_4_6c": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Munkres|exercise_27_4": {
+   "completo": "SORRY",
+   "modelo-solo": "SUCCESS"
+  },
+  "Rudin|exercise_2_24": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Dummit-Foote|exercise_4_5_20": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Rudin|exercise_1_14": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Putnam|exercise_1998_b6": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Axler|exercise_1_4": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Herstein|exercise_4_1_19": {
+   "completo": "ERROR",
+   "modelo-solo": "ERROR"
+  },
+  "Dummit-Foote|exercise_4_4_2": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Munkres|exercise_13_3b": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Artin|exercise_2_11_3": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Herstein|exercise_2_3_17": {
+   "completo": "ERROR",
+   "modelo-solo": "SUCCESS"
+  },
+  "Munkres|exercise_20_2": {
+   "completo": "ERROR",
+   "modelo-solo": "ERROR"
+  },
+  "Rudin|exercise_1_1b": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Herstein|exercise_2_1_18": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Axler|exercise_7_10": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Herstein|exercise_2_5_44": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Artin|exercise_10_2_4": {
+   "completo": "SORRY",
+   "modelo-solo": "SUCCESS"
+  },
+  "Artin|exercise_13_4_10": {
+   "completo": "INFIEL",
+   "modelo-solo": "SUCCESS"
+  },
+  "Rudin|exercise_5_3": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Rudin|exercise_1_16a": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Pugh|exercise_3_1": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SORRY"
+  },
+  "Dummit-Foote|exercise_8_1_12": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Munkres|exercise_33_7": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Herstein|exercise_2_4_36": {
+   "completo": "SORRY",
+   "modelo-solo": "SIN CÓDIGO"
+  },
+  "Dummit-Foote|exercise_1_6_11": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Ireland-Rosen|exercise_1_27": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Putnam|exercise_2017_b3": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Rudin|exercise_3_2a": {
+   "completo": "SIN ELABORAR",
+   "modelo-solo": "ERROR"
+  },
+  "Munkres|exercise_23_2": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Herstein|exercise_4_5_16": {
+   "completo": "ERROR",
+   "modelo-solo": "ERROR"
+  },
+  "Dummit-Foote|exercise_7_1_11": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Ireland-Rosen|exercise_3_10": {
+   "completo": "SORRY",
+   "modelo-solo": "SIN CÓDIGO"
+  },
+  "Pugh|exercise_2_12a": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Shakarchi|exercise_2_13": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Dummit-Foote|exercise_9_4_2b": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Putnam|exercise_2018_b2": {
+   "completo": "SORRY",
+   "modelo-solo": "SIN CÓDIGO"
+  },
+  "Putnam|exercise_1999_b4": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Ireland-Rosen|exercise_5_37": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Herstein|exercise_2_9_2": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Munkres|exercise_21_6b": {
+   "completo": "SIN ELABORAR",
+   "modelo-solo": "ERROR"
+  },
+  "Rudin|exercise_4_19": {
+   "completo": "SORRY",
+   "modelo-solo": "SIN CÓDIGO"
+  },
+  "Rudin|exercise_4_5b": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Shakarchi|exercise_3_9": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Dummit-Foote|exercise_9_4_11": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Pugh|exercise_3_63a": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Axler|exercise_7_6": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Munkres|exercise_13_5b": {
+   "completo": "ERROR",
+   "modelo-solo": "ERROR"
+  },
+  "Rudin|exercise_3_21": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Herstein|exercise_4_1_34": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Munkres|exercise_26_11": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Dummit-Foote|exercise_4_5_33": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Dummit-Foote|exercise_3_4_1": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Pugh|exercise_3_63b": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Ireland-Rosen|exercise_1_31": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Munkres|exercise_25_9": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Axler|exercise_6_7": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Rudin|exercise_4_4a": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Dummit-Foote|exercise_2_4_4": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Munkres|exercise_31_1": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Dummit-Foote|exercise_4_5_17": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Munkres|exercise_32_1": {
+   "completo": "SORRY",
+   "modelo-solo": "SUCCESS"
+  },
+  "Herstein|exercise_5_3_10": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Dummit-Foote|exercise_3_2_8": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Munkres|exercise_28_5": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SIN CÓDIGO"
+  },
+  "Herstein|exercise_2_5_43": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Herstein|exercise_2_11_7": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Munkres|exercise_28_6": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Munkres|exercise_43_2": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Herstein|exercise_4_5_25": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SORRY"
+  },
+  "Herstein|exercise_2_5_37": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Herstein|exercise_2_3_16": {
+   "completo": "SORRY",
+   "modelo-solo": "ERROR"
+  },
+  "Axler|exercise_5_12": {
+   "completo": "SIN ELABORAR",
+   "modelo-solo": "SORRY"
+  },
+  "Herstein|exercise_2_1_27": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Axler|exercise_6_3": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Herstein|exercise_4_6_3": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Dummit-Foote|exercise_9_4_2c": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Artin|exercise_10_7_10": {
+   "completo": "INFIEL",
+   "modelo-solo": "SUCCESS"
+  },
+  "Pugh|exercise_3_4": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Axler|exercise_1_2": {
+   "completo": "SUCCESS",
+   "modelo-solo": "ERROR"
+  },
+  "Rudin|exercise_4_11a": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Axler|exercise_3_1": {
+   "completo": "ERROR",
+   "modelo-solo": "ERROR"
+  },
+  "Herstein|exercise_2_7_7": {
+   "completo": "SUCCESS",
+   "modelo-solo": "SUCCESS"
+  },
+  "Munkres|exercise_13_8b": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Ireland-Rosen|exercise_3_1": {
+   "completo": "SORRY",
+   "modelo-solo": "SIN CÓDIGO"
+  },
+  "Rudin|exercise_4_8b": {
+   "completo": "INFIEL",
+   "modelo-solo": "INFIEL"
+  },
+  "Artin|exercise_6_8_1": {
+   "completo": "ERROR",
+   "modelo-solo": "ERROR"
+  },
+  "Rudin|exercise_5_17": {
+   "completo": "SORRY",
+   "modelo-solo": "SIN CÓDIGO"
+  },
+  "Herstein|exercise_4_2_9": {
+   "completo": "SORRY",
+   "modelo-solo": "SORRY"
+  },
+  "Ireland-Rosen|exercise_4_5": {
+   "completo": "SORRY",
+   "modelo-solo": "SIN CÓDIGO"
+  }
+ },
+ "juicios": {
+  "735bad2e13a02e94": {
+   "rama": "completo",
+   "id": "caso-03",
+   "fiel": true,
+   "motivo": "El teorema afirma que existe un subgrupo L cuyo conjunto subyacente es H ∩ K, que es exactamente que la intersección de subgrupos es un subgrupo (aunque solo cu"
+  },
+  "33ba901623f73bcf": {
+   "rama": "completo",
+   "id": "caso-04",
+   "fiel": true,
+   "motivo": "El teorema afirma que, para un grupo finito G y un elemento x, orderOf x divide a Fintype.card G, que es exactamente que el orden del elemento divide al orden d"
+  },
+  "2b85493ea9b59dd0": {
+   "rama": "modelo-solo",
+   "id": "Munkres|exercise_32_3",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente la afirmación pedida: un espacio topológico Hausdorff (T2) y localmente compacto es regular (RegularSpace)."
+  },
+  "077dbf38bd61bff9": {
+   "rama": "completo",
+   "id": "Herstein|exercise_2_7_7",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente el enunciado: φ es un homomorfismo suprayectivo G→G', N es normal en G, y se concluye que la imagen φ(N) = N.map φ es normal en"
+  },
+  "30d292ceef4d2976": {
+   "rama": "completo",
+   "id": "Rudin|exercise_4_1a",
+   "fiel": true,
+   "motivo": "El teorema afirma la existencia de una f que cumple la condición de límite para todo x y no es continua, que es exactamente el contraejemplo necesario para most"
+  },
+  "b01501c3c04a9073": {
+   "rama": "completo",
+   "id": "Artin|exercise_13_4_10",
+   "fiel": false,
+   "motivo": "El código formaliza la negación del enunciado (¬∀p r, ...) en lugar de la afirmación que pide la pregunta, por lo que no es la misma proposición."
+  },
+  "9c199a291be343ac": {
+   "rama": "modelo-solo",
+   "id": "Artin|exercise_2_11_3",
+   "fiel": true,
+   "motivo": "El teorema afirma que todo grupo finito de orden par contiene un elemento de orden 2, que es exactamente lo que pide la pregunta."
+  },
+  "a853a48157ea5008": {
+   "rama": "completo",
+   "id": "caso-20",
+   "fiel": false,
+   "motivo": "El teorema solo prueba que todo elemento no nulo tiene inverso bilátero, es decir que R es un anillo de división; no demuestra la conmutatividad, así que no est"
+  },
+  "5ea13cd7c8dccb80": {
+   "rama": "completo",
+   "id": "Dummit-Foote|exercise_3_2_8",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente la pregunta: H y K son subgrupos finitos (instancias Finite) con órdenes coprimos, y la conclusión H ⊓ K = ⊥ es la afirmación H"
+  },
+  "3cf684127be08b82": {
+   "rama": "completo",
+   "id": "caso-21",
+   "fiel": false,
+   "motivo": "El código no formaliza variedades afines (espectros de k-álgebras finitamente generadas y reducidas) sino que afirma para cualquier anillo R que Spec R es afín,"
+  },
+  "b45fc028b3579b43": {
+   "rama": "completo",
+   "id": "Dummit-Foote|exercise_2_4_4",
+   "fiel": true,
+   "motivo": "El enunciado Lean afirma que la clausura de H \\ {1} como subgrupo de G es igual a H, que es exactamente que H está generado por H − {1}."
+  },
+  "87080e12ea1c4b05": {
+   "rama": "modelo-solo",
+   "id": "caso-07",
+   "fiel": true,
+   "motivo": "El teorema Countable ℚ expresa exactamente que los racionales son numerables, que es lo que pide la pregunta."
+  },
+  "685536cea53d38c3": {
+   "rama": "modelo-solo",
+   "id": "Herstein|exercise_2_7_7",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente que la imagen de un subgrupo normal N bajo un homomorfismo sobreyectivo φ: G→G' es normal en G', que es lo que pide la pregunta"
+  },
+  "0ddbcec167afaee4": {
+   "rama": "completo",
+   "id": "Dummit-Foote|exercise_1_6_11",
+   "fiel": true,
+   "motivo": "El teorema afirma que existe un isomorfismo de grupos A × B ≃* B × A para grupos arbitrarios A y B, que es exactamente lo pedido; la aplicación intercambio (a,b"
+  },
+  "970dab572a0c2ca0": {
+   "rama": "modelo-solo",
+   "id": "caso-10",
+   "fiel": true,
+   "motivo": "El teorema afirma que toda sucesión de Cauchy u : ℕ → ℝ admite un límite L en ℝ, que es exactamente lo que pide la pregunta."
+  },
+  "016f78bb77aa8d01": {
+   "rama": "completo",
+   "id": "caso-06",
+   "fiel": true,
+   "motivo": "El teorema Irrational (Real.sqrt 2) afirma exactamente que la raíz cuadrada de 2 es irracional, que es lo que pide la pregunta."
+  },
+  "f0d85e6e005004f4": {
+   "rama": "completo",
+   "id": "Ireland-Rosen|exercise_1_31",
+   "fiel": true,
+   "motivo": "El código afirma que (1+i)^2 divide a 2 en los enteros de Gauss, con 1+i representado como ⟨1,1⟩, que es exactamente lo que pide la pregunta."
+  },
+  "30d914946f471c36": {
+   "rama": "completo",
+   "id": "Axler|exercise_1_2",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente que ((-1 + √3·i)/2)³ = 1 en ℂ, que es la afirmación pedida; la prueba (linear_combination) no altera el enunciado."
+  },
+  "8ed5643c20211ac7": {
+   "rama": "modelo-solo",
+   "id": "caso-15",
+   "fiel": true,
+   "motivo": "El teorema enuncia que todo espacio métrico compacto es completo (CompleteSpace X), que es exactamente la afirmación pedida."
+  },
+  "7cd975def0934b24": {
+   "rama": "modelo-solo",
+   "id": "Dummit-Foote|exercise_3_1_22b",
+   "fiel": true,
+   "motivo": "El teorema afirma que la intersección indexada por un tipo no vacío I de subgrupos normales es normal, que es exactamente la pregunta de una colección no vacía "
+  },
+  "2e61ca63a72867d9": {
+   "rama": "completo",
+   "id": "Rudin|exercise_4_11a",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente la afirmación pedida: para f uniformemente continua entre espacios métricos, toda sucesión de Cauchy x_n en X se transforma en "
+  },
+  "ee277aaeb7f3e47c": {
+   "rama": "completo",
+   "id": "Pugh|exercise_3_1",
+   "fiel": true,
+   "motivo": "El teorema toma la misma hipótesis |f(t)−f(x)| ≤ |t−x|² para todos t, x y concluye que f es constante (∃ c, ∀ x, f x = c), exactamente lo que pide la pregunta."
+  },
+  "1d08a74eb515579f": {
+   "rama": "modelo-solo",
+   "id": "caso-23",
+   "fiel": true,
+   "motivo": "El teorema afirma que el anillo de enteros de un cuerpo de números K es un dominio de Dedekind, que es exactamente lo que pide la pregunta."
+  },
+  "d176d37848be7bcc": {
+   "rama": "modelo-solo",
+   "id": "caso-12",
+   "fiel": true,
+   "motivo": "El teorema afirma que la derivada de la función constante real es cero en todo punto, que es exactamente lo pedido por la pregunta."
+  },
+  "24482e5bdebe98d2": {
+   "rama": "completo",
+   "id": "Rudin|exercise_3_2a",
+   "fiel": false,
+   "motivo": "El código solo contiene imports y la declaración de opciones; no hay ningún teorema que formalice el límite de √(n²+n)−n."
+  },
+  "b478ed4993aa1d6a": {
+   "rama": "completo",
+   "id": "Axler|exercise_6_3",
+   "fiel": true,
+   "motivo": "El teorema enuncia la desigualdad de Cauchy-Schwarz ponderada pedida: sumas sobre j en {1,...,n}, con (Σ a_j b_j)² ≤ (Σ j a_j²)(Σ b_j²/j), para reales a_j, b_j."
+  },
+  "8983550ea416bb09": {
+   "rama": "modelo-solo",
+   "id": "Munkres|exercise_22_2a",
+   "fiel": true,
+   "motivo": "El teorema afirma que p es suprayectiva y que U es abierto en Y si y solo si p⁻¹(U) es abierto en X, que es la definición de aplicación cociente; la hipótesis d"
+  },
+  "681a5488ba833b02": {
+   "rama": "completo",
+   "id": "Munkres|exercise_28_5",
+   "fiel": true,
+   "motivo": "El enunciado formaliza la equivalencia pedida: compacidad numerable (vía sucesiones con punto de acumulación, definición equivalente) ⇔ toda cadena decreciente "
+  },
+  "9e0ecc07ea01a6c5": {
+   "rama": "modelo-solo",
+   "id": "Ireland-Rosen|exercise_1_27",
+   "fiel": true,
+   "motivo": "El teorema enuncia que para todo entero impar n, 8 divide a n²−1, que es exactamente la afirmación pedida, sin cambiar hipótesis ni conclusión."
+  },
+  "993cea0b5832f250": {
+   "rama": "completo",
+   "id": "Munkres|exercise_22_2a",
+   "fiel": true,
+   "motivo": "El teorema recoge exactamente la hipótesis (p y f continuas, p∘f = id_Y) y concluye que p es una aplicación cociente (IsQuotientMap), que es lo que pide la preg"
+  },
+  "533621d6eaf0d25b": {
+   "rama": "completo",
+   "id": "Rudin|exercise_1_14",
+   "fiel": true,
+   "motivo": "El teorema afirma exactamente que, si ‖z‖ = 1, entonces ‖1+z‖² + ‖1-z‖² = 4, que es la misma identidad pedida en la pregunta (la identidad |1+z|²+|1-z|² = 2|z|²"
+  },
+  "6af3e40159cace87": {
+   "rama": "modelo-solo",
+   "id": "caso-16",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente que la unión de dos conjuntos abiertos en un espacio topológico es abierta, que es lo que pide la pregunta."
+  },
+  "60a41b9f31388e36": {
+   "rama": "modelo-solo",
+   "id": "caso-03",
+   "fiel": true,
+   "motivo": "El teorema afirma que, para cualquier familia de subgrupos, existe un subgrupo cuyo conjunto subyacente es la intersección, que es exactamente lo que pide la pr"
+  },
+  "c9798eff97da3688": {
+   "rama": "modelo-solo",
+   "id": "caso-18",
+   "fiel": true,
+   "motivo": "El teorema afirma que si B = QAP con P y Q inversas mutuas (matrices semejantes en el sentido de cambio de base), entonces det B = det A, que es exactamente lo "
+  },
+  "97ed416a3e353aab": {
+   "rama": "completo",
+   "id": "Rudin|exercise_4_5b",
+   "fiel": true,
+   "motivo": "Toma E = {x ≠ 0} y f(x) = 1/x, que es continua en E, y afirma que no hay ninguna g continua en ℝ que coincida con f en E, que es exactamente la afirmación pedid"
+  },
+  "0328ffdc84834e54": {
+   "rama": "completo",
+   "id": "caso-13",
+   "fiel": true,
+   "motivo": "Formaliza que si f es derivable en un punto x entonces es continua en x, que es el enunciado local estándar de «derivable implica continua» y implica directamen"
+  },
+  "2221b5a3515a435b": {
+   "rama": "completo",
+   "id": "Artin|exercise_10_7_10",
+   "fiel": false,
+   "motivo": "La pregunta pide demostrar que M es maximal y único ideal maximal, pero el código formaliza la negación de un enunciado universal (con contraejemplo M = ⊤), que"
+  },
+  "466a111b3ba97357": {
+   "rama": "modelo-solo",
+   "id": "caso-01",
+   "fiel": true,
+   "motivo": "El teorema enuncia que todo subgrupo H de un grupo cíclico G es cíclico, que es exactamente lo que pide la pregunta."
+  },
+  "72825660e028f68d": {
+   "rama": "completo",
+   "id": "Pugh|exercise_3_4",
+   "fiel": true,
+   "motivo": "El teorema enuncia que la sucesión n ↦ √(n+1) − √n tiende a 0 cuando n → ∞ sobre ℕ, que es exactamente lo que pide la pregunta."
+  },
+  "80e0f98a383ed092": {
+   "rama": "modelo-solo",
+   "id": "caso-14",
+   "fiel": true,
+   "motivo": "El teorema afirma que una función continua en un compacto no vacío alcanza su máximo sobre ese conjunto, que es exactamente lo que pide la pregunta; la hipótesi"
+  },
+  "daa78e2b6eeb75ac": {
+   "rama": "completo",
+   "id": "Herstein|exercise_4_5_25",
+   "fiel": true,
+   "motivo": "El enunciado afirma que la suma geométrica de X^i para i de 0 a p-1 es irreducible en ℚ[x] para p primo, que es exactamente lo que pide la pregunta."
+  },
+  "c9251fe2183bc959": {
+   "rama": "completo",
+   "id": "Rudin|exercise_3_21",
+   "fiel": true,
+   "motivo": "El teorema formaliza fielmente el teorema de Cantor: sucesión decreciente de cerrados no vacíos y acotados en un espacio métrico completo con diámetros tendiend"
+  },
+  "6fd7c5b914988f51": {
+   "rama": "completo",
+   "id": "Axler|exercise_5_12",
+   "fiel": false,
+   "motivo": "El código solo contiene importaciones y opciones de Lean; no enuncia ni demuestra ningún teorema sobre operadores con todo vector propio."
+  },
+  "30ad60b532ea79e5": {
+   "rama": "completo",
+   "id": "Rudin|exercise_4_4a",
+   "fiel": true,
+   "motivo": "Formaliza correctamente que f(X) ⊆ closure(f(E)), es decir, f(E) es denso en f(X), con E denso en X y f continua; la aplicación g, que no interviene en la demos"
+  },
+  "e9d0b0416433d8c7": {
+   "rama": "modelo-solo",
+   "id": "Rudin|exercise_4_8b",
+   "fiel": false,
+   "motivo": "La pregunta afirma que para todo E acotado existe una f uniformemente continua y no acotada en E, pero el código demuestra la negación de esa afirmación univers"
+  },
+  "15213898c60e01dc": {
+   "rama": "completo",
+   "id": "caso-23",
+   "fiel": true,
+   "motivo": "El teorema afirma que el anillo de enteros de un cuerpo de números K es un dominio de Dedekind, que es exactamente lo que pide la pregunta."
+  },
+  "9d099c0119a270a3": {
+   "rama": "completo",
+   "id": "caso-18",
+   "fiel": true,
+   "motivo": "Formaliza que B = Q·A·P con Q·P = 1 (es decir, B = P⁻¹AP, semejanza) implica det B = det A, que es la afirmación pedida; la hipótesis Q·P = 1 equivale a inverti"
+  },
+  "a57f7afb98504cc4": {
+   "rama": "completo",
+   "id": "Herstein|exercise_2_1_27",
+   "fiel": true,
+   "motivo": "El teorema afirma para todo grupo finito G la existencia de m>0 natural con a^m = 1 para todo a, que es exactamente la pregunta (e corresponde a 1 en la notació"
+  },
+  "3d42e4dd76dc77e1": {
+   "rama": "completo",
+   "id": "caso-11",
+   "fiel": true,
+   "motivo": "El teorema afirma que las sumas parciales de ∑ 1/(i+1) tienden a +∞, que es la forma estándar de expresar que la serie armónica diverge, y coincide con la lectu"
+  },
+  "b9aa54b6a9c12779": {
+   "rama": "completo",
+   "id": "caso-02",
+   "fiel": true,
+   "motivo": "El teorema afirma que un grupo finito de orden primo p es cíclico, que es exactamente lo que pide la pregunta."
+  },
+  "0aab354c83993525": {
+   "rama": "modelo-solo",
+   "id": "Axler|exercise_1_4",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente que si a•v = 0 entonces a = 0 ∨ v = 0 para un cuerpo F y un espacio vectorial V, que es la afirmación pedida."
+  },
+  "2eb51fa09a1fe436": {
+   "rama": "modelo-solo",
+   "id": "caso-09",
+   "fiel": true,
+   "motivo": "El teorema afirma ¬Countable (Set ℕ), es decir, que el conjunto de partes de ℕ no es numerable, que es exactamente lo que pide la pregunta."
+  },
+  "3a7573ff0e77576a": {
+   "rama": "completo",
+   "id": "Axler|exercise_1_4",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente que en un espacio vectorial V sobre el cuerpo F, a•v=0 implica a=0 o v=0, que es lo pedido; el uso de Field y smul_eq_zero es la "
+  },
+  "fc0c0350e319f0df": {
+   "rama": "modelo-solo",
+   "id": "Rudin|exercise_4_11a",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente que una función uniformemente continua entre espacios métricos transforma sucesiones de Cauchy en sucesiones de Cauchy, que es lo"
+  },
+  "3b7ddab9fdf50ccd": {
+   "rama": "completo",
+   "id": "caso-12",
+   "fiel": true,
+   "motivo": "El teorema afirma que para una función f : ℝ → ℝ constante (f x = c para todo x) la derivada es cero en todo punto, que es exactamente lo pedido."
+  },
+  "6ccc66c5d8f227a7": {
+   "rama": "modelo-solo",
+   "id": "caso-22",
+   "fiel": true,
+   "motivo": "El teorema afirma que existe un objeto graduado cuyos términos son isomorfos a las homologías K.homology i, que es lo que pide la pregunta, aunque la prueba es "
+  },
+  "276fe7098b0b0bd5": {
+   "rama": "completo",
+   "id": "Dummit-Foote|exercise_3_1_22b",
+   "fiel": true,
+   "motivo": "El teorema afirma que el ínfimo (intersección) de una familia no vacía arbitraria de subgrupos normales es normal, sin suponer numerabilidad, que es exactamente"
+  },
+  "509b46562f5fc717": {
+   "rama": "completo",
+   "id": "Rudin|exercise_4_8b",
+   "fiel": false,
+   "motivo": "El código formaliza la negación del enunciado (¬∀E acotado ∃f uniformemente continua con f(E) no acotado) y no la afirmación pedida, que es ∀E acotado ∃f unifor"
+  },
+  "c60b929aefbd1037": {
+   "rama": "completo",
+   "id": "Dummit-Foote|exercise_7_1_11",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente la pregunta: en un dominio íntegro conmutativo (CommRing + IsDomain), x^2=1 implica x=1 o x=-1, que es el enunciado pedido."
+  },
+  "d2af3dac2b964d38": {
+   "rama": "modelo-solo",
+   "id": "Herstein|exercise_2_1_27",
+   "fiel": true,
+   "motivo": "El teorema afirma exactamente que existe m > 0 con a^m = 1 para todo a en un grupo finito, que es lo que pide la pregunta (e corresponde al neutro); el testigo "
+  },
+  "98c4ebd51168e466": {
+   "rama": "completo",
+   "id": "caso-15",
+   "fiel": true,
+   "motivo": "El teorema afirma que todo espacio métrico compacto es completo (CompleteSpace α), que es exactamente lo que pide la pregunta."
+  },
+  "6a0cae9d9286bd7c": {
+   "rama": "modelo-solo",
+   "id": "Rudin|exercise_4_4a",
+   "fiel": true,
+   "motivo": "El código formaliza que cada punto de f(X) pertenece a la clausura de f(E) con E denso en X y f continua, que es lo pedido; g no aparece en la afirmación a demo"
+  },
+  "3096df0f0f885686": {
+   "rama": "modelo-solo",
+   "id": "Dummit-Foote|exercise_2_4_4",
+   "fiel": true,
+   "motivo": "El teorema afirma que el subgrupo generado por H \\ {1} es H, que es exactamente lo que pide la pregunta, con H como subgrupo de G."
+  },
+  "87da1987667e4af1": {
+   "rama": "completo",
+   "id": "Munkres|exercise_21_6b",
+   "fiel": true,
+   "motivo": "La definición formaliza exactamente la afirmación pedida: la sucesión x^n no converge uniformemente en [0,1] a su límite puntual (0 en [0,1) y 1 en x=1), correc"
+  },
+  "adc979636a6e2e59": {
+   "rama": "completo",
+   "id": "Rudin|exercise_5_3",
+   "fiel": true,
+   "motivo": "El teorema asume g diferenciable con |g'| ≤ M y concluye que existe ε0 > 0 tal que x + εg(x) es inyectiva para todo 0 < ε < ε0, que es exactamente la afirmación"
+  },
+  "75f0d80c2839d97c": {
+   "rama": "modelo-solo",
+   "id": "Dummit-Foote|exercise_1_6_11",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente que A × B es isomorfo como grupo a B × A (Nonempty de un MulEquiv), lo que coincide con la pregunta."
+  },
+  "fcfd4df8d5c15b66": {
+   "rama": "modelo-solo",
+   "id": "Pugh|exercise_2_12a",
+   "fiel": true,
+   "motivo": "El teorema afirma que si p tiende a L y f es inyectiva, entonces p∘f tiende a L, que es exactamente la invariancia del límite por reordenamiento; el uso de ℝ co"
+  },
+  "2ac7d7825d27137f": {
+   "rama": "modelo-solo",
+   "id": "caso-08",
+   "fiel": true,
+   "motivo": "Formaliza el teorema fundamental de la aritmética para naturales no nulos: existencia de factorización en primos, que el producto recupera n, y unicidad salvo o"
+  },
+  "32cec882c12136db": {
+   "rama": "completo",
+   "id": "caso-14",
+   "fiel": true,
+   "motivo": "El teorema afirma que toda función continua f : X → ℝ sobre un espacio compacto no vacío alcanza un máximo global, que es lo que pide la pregunta; tomar X como "
+  },
+  "86ab1dde00e91156": {
+   "rama": "completo",
+   "id": "caso-07",
+   "fiel": true,
+   "motivo": "El teorema `Countable ℚ` afirma exactamente que ℚ es numerable, que es lo que pide la pregunta; la instancia `inferInstance` prueba esa afirmación."
+  },
+  "61a7943e593a839b": {
+   "rama": "modelo-solo",
+   "id": "Herstein|exercise_2_3_17",
+   "fiel": true,
+   "motivo": "El teorema afirma que el centralizador de x⁻¹ax coincide con la imagen de C(a) bajo la conjugación h ↦ x⁻¹hx, es decir, x⁻¹C(a)x, que es exactamente la igualdad"
+  },
+  "6d5c2135c959e829": {
+   "rama": "modelo-solo",
+   "id": "caso-06",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente Irrational (Real.sqrt 2), que es la afirmación pedida de que la raíz de 2 es irracional."
+  },
+  "e6b4ba896cd6816d": {
+   "rama": "modelo-solo",
+   "id": "caso-21",
+   "fiel": false,
+   "motivo": "La conclusión ∃ X, X ≅ Spec R se cumple trivialmente tomando X = Spec R (Iso.refl), las hipótesis de tipo finito y reducido no se usan, y el enunciado no expres"
+  },
+  "3a11bab2f059a277": {
+   "rama": "modelo-solo",
+   "id": "Dummit-Foote|exercise_7_1_11",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente que en un dominio íntegro conmutativo, x^2=1 implica x=1 o x=-1, sin añadir hipótesis ni cambiar la afirmación."
+  },
+  "5ff9127f6fa1bb76": {
+   "rama": "completo",
+   "id": "caso-05",
+   "fiel": true,
+   "motivo": "El teorema afirma que todo grupo abeliano finito es isomorfo a una suma directa finita de grupos cíclicos ZMod(p^e) con p primo, que es la forma estándar (desco"
+  },
+  "57fcc8b3ee003f19": {
+   "rama": "completo",
+   "id": "Ireland-Rosen|exercise_1_27",
+   "fiel": true,
+   "motivo": "El teorema afirma que para todo entero impar n, 8 divide a n²−1, que es la misma afirmación de la pregunta, generalizada de forma natural a ℤ."
+  },
+  "d24ebe613dd20697": {
+   "rama": "completo",
+   "id": "caso-16",
+   "fiel": true,
+   "motivo": "El teorema afirma que la unión de dos conjuntos abiertos en un espacio topológico es abierta, que es exactamente lo pedido en la pregunta."
+  },
+  "c85bdb1193542b6f": {
+   "rama": "modelo-solo",
+   "id": "caso-04",
+   "fiel": true,
+   "motivo": "El teorema enuncia que el orden de g divide al cardinal del grupo finito G, que es exactamente la afirmación pedida (con G finito, necesario para que el orden d"
+  },
+  "6c079886afc3cb76": {
+   "rama": "modelo-solo",
+   "id": "Pugh|exercise_3_4",
+   "fiel": true,
+   "motivo": "El teorema enuncia que la sucesión √(n+1)−√n tiende a 0 cuando n→∞ en ℕ, que es exactamente lo que pide la pregunta."
+  },
+  "0d1428be733f4fc8": {
+   "rama": "modelo-solo",
+   "id": "Ireland-Rosen|exercise_1_31",
+   "fiel": true,
+   "motivo": "El código afirma que (1+i)^2 divide a 2 en ℤ[i] (GaussianInt), que es exactamente lo que pide la pregunta; el testigo -i es correcto porque (1+i)^2·(-i) = 2i·(-"
+  },
+  "e526b5984ed1d4c5": {
+   "rama": "completo",
+   "id": "Rudin|exercise_1_1b",
+   "fiel": true,
+   "motivo": "El teorema afirma que para r racional no nulo y x irracional, r·x es irracional, que es exactamente lo pedido; las hipótesis y la conclusión coinciden con el en"
+  },
+  "901e736c84d2519d": {
+   "rama": "completo",
+   "id": "caso-22",
+   "fiel": false,
+   "motivo": "La pregunta habla de cohomología, pero el código formaliza homología, y el teorema es trivial: basta con tomar G = K.homology para cumplir el existencial, sin c"
+  },
+  "03d0c32f0868b918": {
+   "rama": "completo",
+   "id": "caso-09",
+   "fiel": true,
+   "motivo": "El teorema `¬ Countable (Set ℕ)` afirma exactamente que el conjunto de partes de ℕ no es numerable, que es lo que pide la pregunta."
+  },
+  "ac9ba21baef86a30": {
+   "rama": "completo",
+   "id": "Axler|exercise_5_1",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente que, si cada U_i es T-invariante, la suma (supremo) de los U_i también es T-invariante, con T ∈ End(V) y m subespacios finitos."
+  },
+  "2398aa014d3e02ab": {
+   "rama": "completo",
+   "id": "Pugh|exercise_2_12a",
+   "fiel": true,
+   "motivo": "Formaliza que si p_n → L y f es inyectiva, entonces p_{f(k)} → L, que es el enunciado pedido para sucesiones reales (la pregunta no especifica codominio, y ℝ es"
+  },
+  "0b6f32b9c1341fb5": {
+   "rama": "completo",
+   "id": "Artin|exercise_2_11_3",
+   "fiel": true,
+   "motivo": "Un grupo de orden par es finito y el teorema enuncia exactamente que tal grupo contiene un elemento de orden 2, usando el teorema de Cauchy."
+  },
+  "8c8be007491d4188": {
+   "rama": "completo",
+   "id": "Herstein|exercise_2_1_18",
+   "fiel": true,
+   "motivo": "El teorema afirma que un grupo finito de orden par tiene un elemento a ≠ 1 con a = a⁻¹, que es exactamente lo que pide la pregunta."
+  },
+  "49e66a4c6617609e": {
+   "rama": "completo",
+   "id": "caso-10",
+   "fiel": true,
+   "motivo": "El teorema afirma que toda sucesión de Cauchy u : ℕ → ℝ converge a algún límite real, que es exactamente lo que pide la pregunta."
+  },
+  "0d1c0fb9f92cb718": {
+   "rama": "completo",
+   "id": "caso-19",
+   "fiel": true,
+   "motivo": "El teorema afirma que, para un cuerpo K y un polinomio irreducible f en K[X], el ideal generado por f es maximal, que es la afirmación pedida; la restricción a "
+  },
+  "a6f7471918fe1696": {
+   "rama": "modelo-solo",
+   "id": "Munkres|exercise_27_4",
+   "fiel": true,
+   "motivo": "El enunciado formaliza exactamente la pregunta: X es un espacio métrico conexo (ConnectedSpace), la hipótesis de tener más de un punto es ∃ x ≠ y, y la conclusi"
+  },
+  "fa69c5baee30f042": {
+   "rama": "modelo-solo",
+   "id": "Artin|exercise_10_2_4",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente (2) ∩ (X) = (2X) en ℤ[x] como intersección de ideales principales generados por 2 y X, que es lo que pide la pregunta."
+  },
+  "8a8fca584bfd674b": {
+   "rama": "modelo-solo",
+   "id": "Artin|exercise_13_4_10",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente la afirmación pedida: si p primo es 2^r+1 entonces p = 2^(2^k)+1 para algún k; la hipótesis extra r > 0 es necesaria porque par"
+  },
+  "4624bb76d0179368": {
+   "rama": "modelo-solo",
+   "id": "Rudin|exercise_4_5b",
+   "fiel": true,
+   "motivo": "El código toma E = (0,1) y f(x) = 1/x, prueba que f es continua en E y que no admite extensión continua g a ℝ, lo que coincide con la existencia pedida en la pr"
+  },
+  "4decf2633c183fdb": {
+   "rama": "modelo-solo",
+   "id": "Munkres|exercise_32_1",
+   "fiel": true,
+   "motivo": "El teorema afirma que, si X es un espacio normal y S ⊆ X es cerrado, el subespacio S es normal, que es exactamente lo que pide la pregunta."
+  },
+  "506786220ebfd743": {
+   "rama": "modelo-solo",
+   "id": "Axler|exercise_6_3",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente la desigualdad de Cauchy-Schwarz ponderada pedida, con sumas sobre j de 1 a n, pesos j en el primer factor y 1/j en el segundo, p"
+  },
+  "b8f0368cacd5dfab": {
+   "rama": "modelo-solo",
+   "id": "Artin|exercise_10_7_10",
+   "fiel": true,
+   "motivo": "Formaliza el enunciado pedido (M maximal y único ideal maximal bajo la hipótesis de que los no elementos de M son unidades); la hipótesis extra M ≠ ⊤ es implíci"
+  }
+ }
+}

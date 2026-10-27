@@ -3,19 +3,20 @@
  "fecha": "2026-10-27",
  "semilla": 20261026,
  "traduccion": {
-  "claude-opus-5": 100
+  "claude-opus-5": 100,
+  "claude-haiku-5-5": 271
  },
  "por_fuente": {
-  "Artin": 8,
-  "Axler": 9,
-  "Dummit-Foote": 15,
-  "Herstein": 19,
-  "Ireland-Rosen": 6,
-  "Munkres": 17,
-  "Pugh": 5,
-  "Putnam": 4,
-  "Rudin": 14,
-  "Shakarchi": 3,
+  "Artin": 28,
+  "Axler": 28,
+  "Dummit-Foote": 87,
+  "Herstein": 47,
+  "Ireland-Rosen": 21,
+  "Munkres": 60,
+  "Pugh": 14,
+  "Putnam": 12,
+  "Rudin": 58,
+  "Shakarchi": 16,
   "campaña": 23
  },
  "consultas": [
@@ -879,6 +880,1903 @@
    "es": "Considera un primo $p$ de la forma $4 t+3$. Demuestra que $a$ es una raíz primitiva módulo $p$ si y sólo si $-a$ tiene orden $(p-1) / 2$.",
    "en": "Consider a prime $p$ of the form $4 t+3$. Show that $a$ is a primitive root modulo $p$ iff $-a$ has order $(p-1) / 2$.",
    "traductor": "claude-opus-5"
+  },
+  {
+   "id": "Herstein|exercise_5_4_3",
+   "fuente": "Herstein",
+   "es": "Si $a \\in C$ es tal que $p(a) = 0$, donde $p(x) = x^5 + \\sqrt{2}x^3 + \\sqrt{5}x^2 + \\sqrt{7}x + \\sqrt{11}$, muestra que $a$ es algebraico sobre $\\mathbb{Q}$ de grado a lo sumo $80$.",
+   "en": "If $a \\in C$ is such that $p(a) = 0$, where $p(x) = x^5 + \\sqrt{2}x^3 + \\sqrt{5}x^2 + \\sqrt{7}x + \\sqrt{11}$, show that $a$ is algebraic over $\\mathbb{Q}$ of degree at most 80.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_17",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $x$ un elemento de $G$. Demuestra que si $|x|=n$ para algún entero positivo $n$, entonces $x^{-1}=x^{n-1}$.",
+   "en": "Let $x$ be an element of $G$. Prove that if $|x|=n$ for some positive integer $n$ then $x^{-1}=x^{n-1}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_6_16",
+   "fuente": "Axler",
+   "es": "Sea $U$ un subespacio de $V$. Demuestra que $U^{\\perp}=\\{0\\}$ si y sólo si $U=V$.",
+   "en": "Suppose $U$ is a subspace of $V$. Prove that $U^{\\perp}=\\{0\\}$ if and only if $U=V$",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_6_2",
+   "fuente": "Axler",
+   "es": "Sean $u, v \\in V$. Demuestra que $\\langle u, v\\rangle=0$ si y sólo si $\\|u\\| \\leq\\|u+a v\\|$ para todo $a \\in \\mathbf{F}$.",
+   "en": "Suppose $u, v \\in V$. Prove that $\\langle u, v\\rangle=0$ if and only if $\\|u\\| \\leq\\|u+a v\\|$ for all $a \\in \\mathbf{F}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_16_6",
+   "fuente": "Munkres",
+   "es": "Demuestra que la colección numerable \\[\\{(a, b) \\times (c, d) \\mid a < b \\text{ y } c < d, \\text{ con } a, b, c, d \\text{ racionales}\\}\\] es una base para $\\mathbb{R}^2$.",
+   "en": "Show that the countable collection \\[\\{(a, b) \\times (c, d) \\mid a < b \\text{ and } c < d, \\text{ and } a, b, c, d \\text{ are rational}\\}\\] is a basis for $\\mathbb{R}^2$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_1_19c",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que la serie de potencias $\\sum zn/n$ converge en todos los puntos de la circunferencia unitaria excepto en $z = 1$.",
+   "en": "Prove that the power series $\\sum zn/n$ converges at every point of the unit circle except $z = 1$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_8_3_5a",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $R=\\mathbb{Z}[\\sqrt{-n}]$ donde $n$ es un entero libre de cuadrados mayor que 3. Demuestra que $2$, $\\sqrt{-n}$ y $1+\\sqrt{-n}$ son irreducibles en $R$.",
+   "en": "Let $R=\\mathbb{Z}[\\sqrt{-n}]$ where $n$ is a squarefree integer greater than 3. Prove that $2, \\sqrt{-n}$ and $1+\\sqrt{-n}$ are irreducibles in $R$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_7_14",
+   "fuente": "Axler",
+   "es": "Sea $T \\in \\mathcal{L}(V)$ autoadjunto, $\\lambda \\in \\mathbf{F}$ y $\\epsilon>0$. Demuestra que si existe $v \\in V$ tal que $\\|v\\|=1$ y $\\|T v-\\lambda v\\|<\\epsilon,$ entonces $T$ tiene un valor propio $\\lambda^{\\prime}$ tal que $\\left|\\lambda-\\lambda^{\\prime}\\right|<\\epsilon$.",
+   "en": "Suppose $T \\in \\mathcal{L}(V)$ is self-adjoint, $\\lambda \\in \\mathbf{F}$, and $\\epsilon>0$. Prove that if there exists $v \\in V$ such that $\\|v\\|=1$ and $\\|T v-\\lambda v\\|<\\epsilon,$ then $T$ has an eigenvalue $\\lambda^{\\prime}$ such that $\\left|\\lambda-\\lambda^{\\prime}\\right|<\\epsilon$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_3",
+   "fuente": "Rudin",
+   "es": "Si $s_{1}=\\sqrt{2}$ y $s_{n+1}=\\sqrt{2+\\sqrt{s_{n}}} \\quad(n=1,2,3, \\ldots)$, demuestra que $\\left\\{s_{n}\\right\\}$ converge y que $s_{n}<2$ para $n=1,2,3, \\ldots$.",
+   "en": "If $s_{1}=\\sqrt{2}$, and $s_{n+1}=\\sqrt{2+\\sqrt{s_{n}}} \\quad(n=1,2,3, \\ldots),$ prove that $\\left\\{s_{n}\\right\\}$ converges, and that $s_{n}<2$ for $n=1,2,3, \\ldots$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_17_4",
+   "fuente": "Munkres",
+   "es": "Muestra que si $U$ es abierto en $X$ y $A$ es cerrado en $X$, entonces $U-A$ es abierto en $X$, y $A-U$ es cerrado en $X$.",
+   "en": "Show that if $U$ is open in $X$ and $A$ is closed in $X$, then $U-A$ is open in $X$, and $A-U$ is closed in $X$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_4_8a",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $G$ un grupo con subgrupos $H$ y $K$ tales que $H \\leq K$. Demuestra que si $H$ es característico en $K$ y $K$ es normal en $G$, entonces $H$ es normal en $G$.",
+   "en": "Let $G$ be a group with subgroups $H$ and $K$ with $H \\leq K$. Prove that if $H$ is characteristic in $K$ and $K$ is normal in $G$ then $H$ is normal in $G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_10_4_6",
+   "fuente": "Artin",
+   "es": "Sean $I, J$ ideales en un anillo $R$. Demuestra que la clase residual de cualquier elemento de $I \\cap J$ en $R / IJ$ es nilpotente.",
+   "en": "Let $I, J$ be ideals in a ring $R$. Prove that the residue of any element of $I \\cap J$ in $R / I J$ is nilpotent.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_31_3",
+   "fuente": "Munkres",
+   "es": "Demuestra que toda topología del orden es regular.",
+   "en": "Show that every order topology is regular.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_2_25",
+   "fuente": "Rudin",
+   "es": "Demuestra que todo espacio métrico compacto $K$ tiene una base numerable.",
+   "en": "Prove that every compact metric space $K$ has a countable base.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Putnam|exercise_2014_a5",
+   "fuente": "Putnam",
+   "es": "Sea",
+   "en": "Let",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_2_4_16c",
+   "fuente": "Dummit-Foote",
+   "es": "Muestra que si $G=\\langle x\\rangle$ es un grupo cíclico de orden $n \\geq 1$, entonces un subgrupo $H$ es maximal si y solo si $H=\\left\\langle x^{p}\\right\\rangle$ para algún primo $p$ que divide a $n$.",
+   "en": "Show that if $G=\\langle x\\rangle$ is a cyclic group of order $n \\geq 1$ then a subgroup $H$ is maximal if and only $H=\\left\\langle x^{p}\\right\\rangle$ for some prime $p$ dividing $n$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_12",
+   "fuente": "Rudin",
+   "es": "Si $z_1, \\ldots, z_n$ son complejos, demuestra que $|z_1 + z_2 + \\ldots + z_n| \\leq |z_1| + |z_2| + \\cdots + |z_n|$.",
+   "en": "If $z_1, \\ldots, z_n$ are complex, prove that $|z_1 + z_2 + \\ldots + z_n| \\leq |z_1| + |z_2| + \\cdots + |z_n|$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_5_24",
+   "fuente": "Axler",
+   "es": "Supón que $V$ es un espacio vectorial real y que $T \\in \\mathcal{L}(V)$ no tiene autovalores. Demuestra que todo subespacio de $V$ invariante bajo $T$ tiene dimensión par.",
+   "en": "Suppose $V$ is a real vector space and $T \\in \\mathcal{L}(V)$ has no eigenvalues. Prove that every subspace of $V$ invariant under $T$ has even dimension.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_6a",
+   "fuente": "Rudin",
+   "es": "Demuestra que $\\lim_{n \\rightarrow \\infty} \\sum_{i<n} a_i = \\infty$, donde $a_i = \\sqrt{i + 1} -\\sqrt{i}$.",
+   "en": "Prove that $\\lim_{n \\rightarrow \\infty} \\sum_{i<n} a_i = \\infty$, where $a_i = \\sqrt{i + 1} -\\sqrt{i}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_3_3",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que $ \\int_{-\\infty}^{\\infty} \\frac{\\cos x}{x^2 + a^2} dx = \\pi \\frac{e^{-a}}{a}$ para $a > 0$.",
+   "en": "Show that $ \\int_{-\\infty}^{\\infty} \\frac{\\cos x}{x^2 + a^2} dx = \\pi \\frac{e^{-a}}{a}$ for $a > 0$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_4_11",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que $1^{k}+2^{k}+\\cdots+(p-1)^{k} \\equiv 0(p)$ si $p-1 \\nmid k$, y que $\\equiv -1(p)$ si $p-1 \\mid k$.",
+   "en": "Prove that $1^{k}+2^{k}+\\cdots+(p-1)^{k} \\equiv 0(p)$ if $p-1 \\nmid k$ and $-1(p)$ if $p-1 \\mid k$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_3_16",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $\\varphi: R \\rightarrow S$ un homomorfismo sobreyectivo de anillos. Demuestra que la imagen del centro de $R$ está contenida en el centro de $S$.",
+   "en": "Let $\\varphi: R \\rightarrow S$ be a surjective homomorphism of rings. Prove that the image of the center of $R$ is contained in the center of $S$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_2_14",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $G$ un grupo finito de orden compuesto $n$ con la propiedad de que $G$ tiene un subgrupo de orden $k$ para cada entero positivo $k$ que divide a $n$. Demuestra que $G$ no es simple.",
+   "en": "Let $G$ be a finite group of composite order $n$ with the property that $G$ has a subgroup of order $k$ for each positive integer $k$ dividing $n$. Prove that $G$ is not simple.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_4_2d",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $\\frac{(x+2)^p-2^p}{x}$, donde $p$ es un primo impar, es irreducible en $\\mathbb{Z}[x]$.",
+   "en": "Prove that $\\frac{(x+2)^p-2^p}{x}$, where $p$ is an odd prime, is irreducible in $\\mathbb{Z}[x]$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_1_15",
+   "fuente": "Dummit-Foote",
+   "es": "Un anillo $R$ se llama anillo de Boole si $a^{2}=a$ para todo $a \\in R$. Demuestra que todo anillo de Boole es conmutativo.",
+   "en": "A ring $R$ is called a Boolean ring if $a^{2}=a$ for all $a \\in R$. Prove that every Boolean ring is commutative.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_13_4a2",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $\\mathcal{T}_\\alpha$ es una familia de topologías sobre $X$, entonces $\\bigcup \\mathcal{T}_\\alpha$ no necesariamente es una topología sobre $X$.",
+   "en": "If $\\mathcal{T}_\\alpha$ is a family of topologies on $X$, show that $\\bigcup \\mathcal{T}_\\alpha$ does not need to be a topology on $X$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_23_9",
+   "fuente": "Munkres",
+   "es": "Sea $A$ un subconjunto propio de $X$, y sea $B$ un subconjunto propio de $Y$. Si $X$ e $Y$ son conexos, muestra que $(X \\times Y)-(A \\times B)$ es conexo.",
+   "en": "Let $A$ be a proper subset of $X$, and let $B$ be a proper subset of $Y$. If $X$ and $Y$ are connected, show that $(X \\times Y)-(A \\times B)$ is connected.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_3_37",
+   "fuente": "Dummit-Foote",
+   "es": "Un ideal $N$ se llama nilpotente si $N^{n}$ es el ideal cero para algún $n \\geq 1$. Demuestra que el ideal $p \\mathbb{Z} / p^{m} \\mathbb{Z}$ es un ideal nilpotente del anillo $\\mathbb{Z} / p^{m} \\mathbb{Z}$.",
+   "en": "An ideal $N$ is called nilpotent if $N^{n}$ is the zero ideal for some $n \\geq 1$. Prove that the ideal $p \\mathbb{Z} / p^{m} \\mathbb{Z}$ is a nilpotent ideal in the ring $\\mathbb{Z} / p^{m} \\mathbb{Z}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_2_2_9",
+   "fuente": "Artin",
+   "es": "Sea $H$ el subgrupo generado por dos elementos $a, b$ de un grupo $G$. Demuestra que si $ab = ba$, entonces $H$ es un grupo abeliano.",
+   "en": "Let $H$ be the subgroup generated by two elements $a, b$ of a group $G$. Prove that if $a b=b a$, then $H$ is an abelian group.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_4_7",
+   "fuente": "Dummit-Foote",
+   "es": "Si $H$ es el único subgrupo de un orden dado en un grupo $G$, demuestra que $H$ es característico en $G$.",
+   "en": "If $H$ is the unique subgroup of a given order in a group $G$ prove $H$ is characteristic in $G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_8_15",
+   "fuente": "Herstein",
+   "es": "Demuestra que si $p > q$ son dos primos tales que $q \\mid p - 1$, entonces dos grupos no abelianos cualesquiera de orden $pq$ son isomorfos.",
+   "en": "Prove that if $p > q$ are two primes such that $q \\mid p - 1$, then any two nonabelian groups of order $pq$ are isomorphic.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_11_4_8",
+   "fuente": "Artin",
+   "es": "Sea $p$ un número primo. Demuestra que el polinomio $x^n-p$ es irreducible en $\\mathbb{Q}[x]$.",
+   "en": "Let $p$ be a prime integer. Prove that the polynomial $x^n-p$ is irreducible in $\\mathbb{Q}[x]$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_5_11",
+   "fuente": "Axler",
+   "es": "Sean $S, T \\in \\mathcal{L}(V)$. Demuestra que $S T$ y $T S$ tienen los mismos autovalores.",
+   "en": "Suppose $S, T \\in \\mathcal{L}(V)$. Prove that $S T$ and $T S$ have the same eigenvalues.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_32_2b",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $\\prod X_\\alpha$ es regular, entonces también lo es cada $X_\\alpha$. Supón que cada $X_\\alpha$ es no vacío.",
+   "en": "Show that if $\\prod X_\\alpha$ is regular, then so is $X_\\alpha$. Assume that each $X_\\alpha$ is nonempty.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_13",
+   "fuente": "Rudin",
+   "es": "Demuestra que el producto de Cauchy de dos series absolutamente convergentes converge absolutamente.",
+   "en": "Prove that the Cauchy product of two absolutely convergent series converges absolutely.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_13_6",
+   "fuente": "Munkres",
+   "es": "Muestra que la topología del límite inferior $\\mathbb{R}_l$ y la $K$-topología $\\mathbb{R}_K$ no son comparables.",
+   "en": "Show that the lower limit topology $\\mathbb{R}_l$ and $K$-topology $\\mathbb{R}_K$ are not comparable.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_2_32a",
+   "fuente": "Pugh",
+   "es": "Demuestra que todo subconjunto de $\\mathbb{N}$ es cerrado y abierto.",
+   "en": "Show that every subset of $\\mathbb{N}$ is clopen.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_4_2_5",
+   "fuente": "Herstein",
+   "es": "Sea $R$ un anillo en el que $x^3 = x$ para todo $x \\in R$. Demuestra que $R$ es conmutativo.",
+   "en": "Let $R$ be a ring in which $x^3 = x$ for every $x \\in R$. Prove that $R$ is commutative.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_5",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que para todo $n>1$, $\\mathbb{Z}/n\\mathbb{Z}$ no es un grupo bajo la multiplicación de clases residuales.",
+   "en": "Prove that for all $n>1$ that $\\mathbb{Z}/n\\mathbb{Z}$ is not a group under multiplication of residue classes.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_2_29",
+   "fuente": "Pugh",
+   "es": "Sea $\\mathcal{T}$ la colección de subconjuntos abiertos de un espacio métrico $\\mathrm{M}$, y sea $\\mathcal{K}$ la colección de subconjuntos cerrados. Demuestra que existe una biyección de $\\mathcal{T}$ sobre $\\mathcal{K}$.",
+   "en": "Let $\\mathcal{T}$ be the collection of open subsets of a metric space $\\mathrm{M}$, and $\\mathcal{K}$ the collection of closed subsets. Show that there is a bijection from $\\mathcal{T}$ onto $\\mathcal{K}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_2_3_2",
+   "fuente": "Artin",
+   "es": "Demuestra que los productos $a b$ y $b a$ son elementos conjugados en un grupo.",
+   "en": "Prove that the products $a b$ and $b a$ are conjugate elements in a group.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_5_52",
+   "fuente": "Herstein",
+   "es": "Sea $G$ un grupo finito y $\\varphi$ un automorfismo de $G$ tal que $\\varphi(x) = x^{-1}$ para más de tres cuartos de los elementos de $G$. Demuestra que $\\varphi(y) = y^{-1}$ para todo $y \\in G$, y por tanto $G$ es abeliano.",
+   "en": "Let $G$ be a finite group and $\\varphi$ an automorphism of $G$ such that $\\varphi(x) = x^{-1}$ for more than three-fourths of the elements of $G$. Prove that $\\varphi(y) = y^{-1}$ for all $y \\in G$, and so $G$ is abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_18",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $xy=yx$ si y solo si $y^{-1}xy=x$ si y solo si $x^{-1}y^{-1}xy=1$, donde $x$ e $y$ son elementos de $G$.",
+   "en": "Let $x$ and $y$ be elements of $G$. Prove that $xy=yx$ if and only if $y^{-1}xy=x$ if and only if $x^{-1}y^{-1}xy=1$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_5a",
+   "fuente": "Rudin",
+   "es": "Si $f$ es una función real continua definida en un conjunto cerrado $E \\subset \\mathbb{R}$, demuestra que existen funciones reales continuas $g$ en $\\mathbb{R}$ tales que $g(x)=f(x)$ para todo $x \\in E$.",
+   "en": "If $f$ is a real continuous function defined on a closed set $E \\subset \\mathbb{R}$, prove that there exist continuous real functions $g$ on $\\mathbb{R}$ such that $g(x)=f(x)$ for all $x \\in E$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_2_4",
+   "fuente": "Ireland-Rosen",
+   "es": "Si $a$ es un entero no nulo, entonces para $n>m$ demuestra que $\\left(a^{2^{n}}+1, a^{2^{m}}+1\\right)=1$ o $2$, según $a$ sea impar o par.",
+   "en": "If $a$ is a nonzero integer, then for $n>m$ show that $\\left(a^{2^{n}}+1, a^{2^{m}}+1\\right)=1$ or 2 depending on whether $a$ is odd or even.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_4",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que la multiplicación de clases residuales $\\mathbb{Z}/n\\mathbb{Z}$ es asociativa.",
+   "en": "Prove that the multiplication of residue class $\\mathbb{Z}/n\\mathbb{Z}$ is associative.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_4_4",
+   "fuente": "Ireland-Rosen",
+   "es": "Considera un primo $p$ de la forma $4 t+1$. Demuestra que $a$ es una raíz primitiva módulo $p$ si y solo si $-a$ es una raíz primitiva módulo $p$.",
+   "en": "Consider a prime $p$ of the form $4 t+1$. Show that $a$ is a primitive root modulo $p$ iff $-a$ is a primitive root modulo $p$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Putnam|exercise_2018_b4",
+   "fuente": "Putnam",
+   "es": "Dado un número real $a$, definimos una sucesión mediante $x_{0}=1$, $x_{1}=x_{2}=a$, y $x_{n+1}=2 x_{n} x_{n-1}-x_{n-2}$ para $n \\geq 2$. Demuestra que si $x_{n}=0$ para algún $n$, entonces la sucesión es periódica.",
+   "en": "Given a real number $a$, we define a sequence by $x_{0}=1$, $x_{1}=x_{2}=a$, and $x_{n+1}=2 x_{n} x_{n-1}-x_{n-2}$ for $n \\geq 2$. Prove that if $x_{n}=0$ for some $n$, then the sequence is periodic.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_4_15a",
+   "fuente": "Pugh",
+   "es": "Una función continua y estrictamente creciente $\\mu \\colon (0, \\infty) \\rightarrow (0, \\infty)$ es un módulo de continuidad si $\\mu(s) \\rightarrow 0$ cuando $s \\rightarrow 0$. Una función $f \\colon [a, b] \\rightarrow \\mathbb{R}$ tiene módulo de continuidad $\\mu$ si $|f(s) - f(t)| \\leq \\mu(|s - t|)$ para todos $s, t \\in [a, b]$. Demuestra que una función es uniformemente continua si y solo si tiene un módulo de continuidad.",
+   "en": "A continuous, strictly increasing function $\\mu \\colon (0, \\infty) \\rightarrow (0, \\infty)$ is a modulus of continuity if $\\mu(s) \\rightarrow 0$ as $s \\rightarrow 0$. A function $f \\colon [a, b] \\rightarrow \\mathbb{R}$ has modulus of continuity $\\mu$ if $|f(s) - f(t)| \\leq \\mu(|s - t|)$ for all $s, t \\in [a, b]$. Prove that a function is uniformly continuous if and only if it has a modulus of continuity.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_4_27",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $R$ un anillo conmutativo con $1 \\neq 0$. Demuestra que si $a$ es un elemento nilpotente de $R$, entonces $1-a b$ es una unidad para todo $b \\in R$.",
+   "en": "Let $R$ be a commutative ring with $1 \\neq 0$. Prove that if $a$ is a nilpotent element of $R$ then $1-a b$ is a unit for all $b \\in R$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_5_4_2",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que un subgrupo $H$ de $G$ es normal si y sólo si $[G, H] \\leq H$.",
+   "en": "Prove that a subgroup $H$ of $G$ is normal if and only if $[G, H] \\leq H$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_32_2c",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $\\prod X_\\alpha$ es normal, entonces también lo es cada $X_\\alpha$. Supón que cada $X_\\alpha$ es no vacío.",
+   "en": "Show that if $\\prod X_\\alpha$ is normal, then so is $X_\\alpha$. Assume that each $X_\\alpha$ is nonempty.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_11_2_13",
+   "fuente": "Artin",
+   "es": "Si $a, b$ son enteros y si $a$ divide a $b$ en el anillo de los enteros de Gauss, entonces $a$ divide a $b$ en $\\mathbb{Z}$.",
+   "en": "If $a, b$ are integers and if $a$ divides $b$ in the ring of Gauss integers, then $a$ divides $b$ in $\\mathbb{Z}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_2_9",
+   "fuente": "Shakarchi",
+   "es": "Sea $\\Omega$ un subconjunto abierto y acotado de $\\mathbb{C}$, y sea $\\varphi: \\Omega \\rightarrow \\Omega$ una función holomorfa. Demuestra que si existe un punto $z_{0} \\in \\Omega$ tal que $\\varphi\\left(z_{0}\\right)=z_{0} \\quad \\text { y } \\quad \\varphi^{\\prime}\\left(z_{0}\\right)=1$, entonces $\\varphi$ es lineal.",
+   "en": "Let $\\Omega$ be a bounded open subset of $\\mathbb{C}$, and $\\varphi: \\Omega \\rightarrow \\Omega$ a holomorphic function. Prove that if there exists a point $z_{0} \\in \\Omega$ such that $\\varphi\\left(z_{0}\\right)=z_{0} \\quad \\text { and } \\quad \\varphi^{\\prime}\\left(z_{0}\\right)=1$ then $\\varphi$ is linear.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_8_3_6b",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $q \\in \\mathbb{Z}$ un primo con $q \\equiv 3 \\bmod 4$. Demuestra que el anillo cociente $\\mathbb{Z}[i] /(q)$ es un cuerpo con $q^{2}$ elementos.",
+   "en": "Let $q \\in \\mathbb{Z}$ be a prime with $q \\equiv 3 \\bmod 4$. Prove that the quotient ring $\\mathbb{Z}[i] /(q)$ is a field with $q^{2}$ elements.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_5_5",
+   "fuente": "Rudin",
+   "es": "Supón que $f$ está definida y es derivable para todo $x>0$, y que $f^{\\prime}(x) \\rightarrow 0$ cuando $x \\rightarrow+\\infty$. Sea $g(x)=f(x+1)-f(x)$. Demuestra que $g(x) \\rightarrow 0$ cuando $x \\rightarrow+\\infty$.",
+   "en": "Suppose $f$ is defined and differentiable for every $x>0$, and $f^{\\prime}(x) \\rightarrow 0$ as $x \\rightarrow+\\infty$. Put $g(x)=f(x+1)-f(x)$. Prove that $g(x) \\rightarrow 0$ as $x \\rightarrow+\\infty$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_10_4_7a",
+   "fuente": "Artin",
+   "es": "Sean $I, J$ ideales de un anillo $R$ tales que $I+J=R$. Demuestra que $I J=I \\cap J$.",
+   "en": "Let $I, J$ be ideals of a ring $R$ such that $I+J=R$. Prove that $I J=I \\cap J$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_20",
+   "fuente": "Rudin",
+   "es": "Sea $\\left\\{p_{n}\\right\\}$ una sucesión de Cauchy en un espacio métrico $X$, y supongamos que alguna subsucesión $\\left\\{p_{n l}\\right\\}$ converge a un punto $p \\in X$. Demuestra que la sucesión completa $\\left\\{p_{n}\\right\\}$ converge a $p$.",
+   "en": "Suppose $\\left\\{p_{n}\\right\\}$ is a Cauchy sequence in a metric space $X$, and some sequence $\\left\\{p_{n l}\\right\\}$ converges to a point $p \\in X$. Prove that the full sequence $\\left\\{p_{n}\\right\\}$ converges to $p$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_2_6c",
+   "fuente": "Herstein",
+   "es": "Sea $G$ un grupo en el que $(a b)^{n}=a^{n} b^{n}$ para algún entero fijo $n>1$ y para todos $a, b \\in G$. Para todos $a, b \\in G$, demuestra que $\\left(a b a^{-1} b^{-1}\\right)^{n(n-1)}=e$.",
+   "en": "Let $G$ be a group in which $(a b)^{n}=a^{n} b^{n}$ for some fixed integer $n>1$ for all $a, b \\in G$. For all $a, b \\in G$, prove that $\\left(a b a^{-1} b^{-1}\\right)^{n(n-1)}=e$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_4_6",
+   "fuente": "Ireland-Rosen",
+   "es": "Si $p=2^{n}+1$ es un primo de Fermat, demuestra que $3$ es una raíz primitiva módulo $p$.",
+   "en": "If $p=2^{n}+1$ is a Fermat prime, show that 3 is a primitive root modulo $p$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_11_4_6b",
+   "fuente": "Artin",
+   "es": "Demuestra que $x^2+1$ es irreducible en $\\mathbb{F}_7$.",
+   "en": "Prove that $x^2+1$ is irreducible in $\\mathbb{F}_7$",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_5_3_7",
+   "fuente": "Herstein",
+   "es": "Si $a \\in K$ es tal que $a^2$ es algebraico sobre el subcuerpo $F$ de $K$, muestra que $a$ es algebraico sobre $F$.",
+   "en": "If $a \\in K$ is such that $a^2$ is algebraic over the subfield $F$ of $K$, show that a is algebraic over $F$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_2_21",
+   "fuente": "Ireland-Rosen",
+   "es": "Define $\\wedge(n)=\\log p$ si $n$ es una potencia de $p$ y cero en otro caso. Demuestra que $\\sum_{A \\mid n} \\mu(n / d) \\log d$ $=\\wedge(n)$.",
+   "en": "Define $\\wedge(n)=\\log p$ if $n$ is a power of $p$ and zero otherwise. Prove that $\\sum_{A \\mid n} \\mu(n / d) \\log d$ $=\\wedge(n)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_10_1",
+   "fuente": "Herstein",
+   "es": "Sea $A$ un subgrupo normal de un grupo $G$, y supón que $b \\in G$ es un elemento de orden primo $p$, y que $b \\not\\in A$. Muestra que $A \\cap (b) = (e)$.",
+   "en": "Let $A$ be a normal subgroup of a group $G$, and suppose that $b \\in G$ is an element of prime order $p$, and that $b \\not\\in A$. Show that $A \\cap (b) = (e)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_1a",
+   "fuente": "Rudin",
+   "es": "Demuestra que la convergencia de $\\left\\{s_{n}\\right\\}$ implica la convergencia de $\\left\\{\\left|s_{n}\\right|\\right\\}$.",
+   "en": "Prove that convergence of $\\left\\{s_{n}\\right\\}$ implies convergence of $\\left\\{\\left|s_{n}\\right|\\right\\}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_4b",
+   "fuente": "Rudin",
+   "es": "Sean $f$ y $g$ aplicaciones continuas de un espacio métrico $X$ en un espacio métrico $Y$, y sea $E$ un subconjunto denso de $X$. Demuestra que si $g(p) = f(p)$ para todo $p \\in P$, entonces $g(p) = f(p)$ para todo $p \\in X$.",
+   "en": "Let $f$ and $g$ be continuous mappings of a metric space $X$ into a metric space $Y$, and let $E$ be a dense subset of $X$. Prove that if $g(p) = f(p)$ for all $p \\in P$ then $g(p) = f(p)$ for all $p \\in X$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_18_13",
+   "fuente": "Munkres",
+   "es": "Sea $A \\subset X$; sea $f: A \\rightarrow Y$ continua; sea $Y$ un espacio de Hausdorff. Demuestra que si $f$ puede extenderse a una función continua $g: \\bar{A} \\rightarrow Y$, entonces $g$ está determinada de manera única por $f$.",
+   "en": "Let $A \\subset X$; let $f: A \\rightarrow Y$ be continuous; let $Y$ be Hausdorff. Show that if $f$ may be extended to a continuous function $g: \\bar{A} \\rightarrow Y$, then $g$ is uniquely determined by $f$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_22a",
+   "fuente": "Dummit-Foote",
+   "es": "Sean $x$ y $g$ elementos del grupo $G$. Demuestra que $|x|=\\left|g^{-1} x g\\right|$.",
+   "en": "If $x$ and $g$ are elements of the group $G$, prove that $|x|=\\left|g^{-1} x g\\right|$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_4",
+   "fuente": "Rudin",
+   "es": "Sea $E$ un subconjunto no vacío de un conjunto ordenado; supón que $\\alpha$ es una cota inferior de $E$ y que $\\beta$ es una cota superior de $E$. Demuestra que $\\alpha \\leq \\beta$.",
+   "en": "Let $E$ be a nonempty subset of an ordered set; suppose $\\alpha$ is a lower bound of $E$ and $\\beta$ is an upper bound of $E$. Prove that $\\alpha \\leq \\beta$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_2_2",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $p(x)=a_{n} x^{n}+a_{n-1} x^{n-1}+\\cdots+a_{1} x+a_{0}$ un elemento del anillo de polinomios $R[x]$. Demuestra que $p(x)$ es un divisor de cero en $R[x]$ si y solo si existe $b \\in R$ no nulo tal que $b p(x)=0$.",
+   "en": "Let $p(x)=a_{n} x^{n}+a_{n-1} x^{n-1}+\\cdots+a_{1} x+a_{0}$ be an element of the polynomial ring $R[x]$. Prove that $p(x)$ is a zero divisor in $R[x]$ if and only if there is a nonzero $b \\in R$ such that $b p(x)=0$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_2_8",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $H$ tiene índice finito $n$ en $G$, entonces existe un subgrupo normal $K$ de $G$ con $K \\leq H$ y $|G: K| \\leq n!$.",
+   "en": "Prove that if $H$ has finite index $n$ then there is a normal subgroup $K$ of $G$ with $K \\leq H$ and $|G: K| \\leq n!$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_2a",
+   "fuente": "Rudin",
+   "es": "Si $f$ es una aplicación continua de un espacio métrico $X$ en un espacio métrico $Y$, demuestra que $f(\\overline{E}) \\subset \\overline{f(E)}$ para todo conjunto $E \\subset X$. ($\\overline{E}$ denota la clausura de $E$.)",
+   "en": "If $f$ is a continuous mapping of a metric space $X$ into a metric space $Y$, prove that $f(\\overline{E}) \\subset \\overline{f(E)}$ for every set $E \\subset X$. ($\\overline{E}$ denotes the closure of $E$).",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Putnam|exercise_2001_a5",
+   "fuente": "Putnam",
+   "es": "Demuestra que existen enteros positivos únicos $a, n$ tales que $a^{n+1}-(a+1)^n=2001$.",
+   "en": "Prove that there are unique positive integers $a, n$ such that $a^{n+1}-(a+1)^n=2001$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_4_4",
+   "fuente": "Dummit-Foote",
+   "es": "Usa el Teorema de Cauchy e inducción para demostrar que un grupo abeliano finito tiene un subgrupo de orden $n$ para cada divisor positivo $n$ de su orden.",
+   "en": "Use Cauchy's Theorem and induction to show that a finite abelian group has a subgroup of order $n$ for each positive divisor $n$ of its order.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_20",
+   "fuente": "Dummit-Foote",
+   "es": "Para $x$ un elemento de $G$, demuestra que $x$ y $x^{-1}$ tienen el mismo orden.",
+   "en": "For $x$ an element in $G$ show that $x$ and $x^{-1}$ have the same order.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_5_4",
+   "fuente": "Axler",
+   "es": "Supón que $S, T \\in \\mathcal{L}(V)$ cumplen $ST=TS$. Demuestra que $\\operatorname{null} (T-\\lambda I)$ es invariante bajo $S$ para todo $\\lambda \\in \\mathbf{F}$.",
+   "en": "Suppose that $S, T \\in \\mathcal{L}(V)$ are such that $S T=T S$. Prove that $\\operatorname{null} (T-\\lambda I)$ is invariant under $S$ for every $\\lambda \\in \\mathbf{F}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_7_5",
+   "fuente": "Axler",
+   "es": "Demuestra que si $\\operatorname{dim} V \\geq 2$, entonces el conjunto de operadores normales en $V$ no es un subespacio de $\\mathcal{L}(V)$.",
+   "en": "Show that if $\\operatorname{dim} V \\geq 2$, then the set of normal operators on $V$ is not a subspace of $\\mathcal{L}(V)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_2_5",
+   "fuente": "Herstein",
+   "es": "Sea $G$ un grupo en el que $(a b)^{3}=a^{3} b^{3}$ y $(a b)^{5}=a^{5} b^{5}$ para todos $a, b \\in G$. Demuestra que $G$ es abeliano.",
+   "en": "Let $G$ be a group in which $(a b)^{3}=a^{3} b^{3}$ and $(a b)^{5}=a^{5} b^{5}$ for all $a, b \\in G$. Show that $G$ is abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_21",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $|G|=2907$ entonces $G$ no es simple.",
+   "en": "Prove that if $|G|=2907$ then $G$ is not simple.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_22_2b",
+   "fuente": "Munkres",
+   "es": "Si $A \\subset X$, una retracción de $X$ sobre $A$ es una aplicación continua $r: X \\rightarrow A$ tal que $r(a)=a$ para cada $a \\in A$. Muestra que una retracción es una aplicación cociente.",
+   "en": "If $A \\subset X$, a retraction of $X$ onto $A$ is a continuous map $r: X \\rightarrow A$ such that $r(a)=a$ for each $a \\in A$. Show that a retraction is a quotient map.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_15",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que un grupo de orden 351 tiene un $p$-subgrupo de Sylow normal para algún primo $p$ que divide a su orden.",
+   "en": "Prove that a group of order 351 has a normal Sylow $p$-subgroup for some prime $p$ dividing its order.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_23_11",
+   "fuente": "Munkres",
+   "es": "Sea $p: X \\rightarrow Y$ una aplicación cociente. Demuestra que si cada conjunto $p^{-1}(\\{y\\})$ es conexo y si $Y$ es conexo, entonces $X$ es conexo.",
+   "en": "Let $p: X \\rightarrow Y$ be a quotient map. Show that if each set $p^{-1}(\\{y\\})$ is connected, and if $Y$ is connected, then $X$ is connected.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_5_6_14",
+   "fuente": "Herstein",
+   "es": "Si $F$ es de característica $p \\neq 0$, muestra que todas las raíces de $x^m - x$, donde $m = p^n$, son distintas.",
+   "en": "If $F$ is of characteristic $p \\neq 0$, show that all the roots of $x^m - x$, where $m = p^n$, are distinct.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_3_3",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $H$ es un subgrupo normal de $G$ de índice primo $p$, entonces para todo $K \\leq G$ se cumple que $K \\leq H$, o bien $G=H K$ y $|K: K \\cap H|=p$.",
+   "en": "Prove that if $H$ is a normal subgroup of $G$ of prime index $p$ then for all $K \\leq G$ either $K \\leq H$, or $G=H K$ and $|K: K \\cap H|=p$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_6_23",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $G$ un grupo finito que posee un automorfismo $\\sigma$ tal que $\\sigma(g)=g$ si y solo si $g=1$. Si $\\sigma^{2}$ es la aplicación identidad de $G$ en $G$, demuestra que $G$ es abeliano.",
+   "en": "Let $G$ be a finite group which possesses an automorphism $\\sigma$ such that $\\sigma(g)=g$ if and only if $g=1$. If $\\sigma^{2}$ is the identity map from $G$ to $G$, prove that $G$ is abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_18a",
+   "fuente": "Rudin",
+   "es": "Si $k \\geq 2$ y $\\mathbf{x} \\in R^{k}$, demuestra que existe $\\mathbf{y} \\in R^{k}$ tal que $\\mathbf{y} \\neq 0$ pero $\\mathbf{x} \\cdot \\mathbf{y}=0$.",
+   "en": "If $k \\geq 2$ and $\\mathbf{x} \\in R^{k}$, prove that there exists $\\mathbf{y} \\in R^{k}$ such that $\\mathbf{y} \\neq 0$ but $\\mathbf{x} \\cdot \\mathbf{y}=0$",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_18b",
+   "fuente": "Rudin",
+   "es": "Si $k = 1$ y $\\mathbf{x} \\in R^{k}$, demuestra que no existe $\\mathbf{y} \\in R^{k}$ tal que $\\mathbf{y} \\neq 0$ pero $\\mathbf{x} \\cdot \\mathbf{y}=0$.",
+   "en": "If $k = 1$ and $\\mathbf{x} \\in R^{k}$, prove that there does not exist $\\mathbf{y} \\in R^{k}$ such that $\\mathbf{y} \\neq 0$ but $\\mathbf{x} \\cdot \\mathbf{y}=0$",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_32_2a",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $\\prod X_\\alpha$ es de Hausdorff, entonces también lo es cada $X_\\alpha$. Supón que cada $X_\\alpha$ es no vacío.",
+   "en": "Show that if $\\prod X_\\alpha$ is Hausdorff, then so is $X_\\alpha$. Assume that each $X_\\alpha$ is nonempty.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_11_4_1b",
+   "fuente": "Artin",
+   "es": "Demuestra que $x^3 + 6x + 12$ es irreducible en $\\mathbb{Q}$.",
+   "en": "Prove that $x^3 + 6x + 12$ is irreducible in $\\mathbb{Q}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_2_27b",
+   "fuente": "Rudin",
+   "es": "Supón que $E\\subset\\mathbb{R}^k$ es no numerable, y sea $P$ el conjunto de los puntos de condensación de $E$. Demuestra que a lo sumo una cantidad numerable de puntos de $E$ no están en $P$.",
+   "en": "Suppose $E\\subset\\mathbb{R}^k$ is uncountable, and let $P$ be the set of condensation points of $E$. Prove that at most countably many points of $E$ are not in $P$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_7_9",
+   "fuente": "Axler",
+   "es": "Demuestra que un operador normal en un espacio con producto interno complejo es autoadjunto si y solo si todos sus autovalores son reales.",
+   "en": "Prove that a normal operator on a complex inner-product space is self-adjoint if and only if all its eigenvalues are real.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_22b",
+   "fuente": "Dummit-Foote",
+   "es": "Deduce que $|a b|=|b a|$ para todos $a, b \\in G$.",
+   "en": "Deduce that $|a b|=|b a|$ for all $a, b \\in G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_16_1",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $Y$ es un subespacio de $X$ y $A$ es un subconjunto de $Y$, entonces la topología que $A$ hereda como subespacio de $Y$ es la misma que la topología que hereda como subespacio de $X$.",
+   "en": "Show that if $Y$ is a subspace of $X$, and $A$ is a subset of $Y$, then the topology $A$ inherits as a subspace of $Y$ is the same as the topology it inherits as a subspace of $X$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_6_17",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $G$ un grupo cualquiera. Demuestra que la aplicación de $G$ en sí mismo definida por $g \\mapsto g^{-1}$ es un homomorfismo si y solo si $G$ es abeliano.",
+   "en": "Let $G$ be any group. Prove that the map from $G$ to itself defined by $g \\mapsto g^{-1}$ is a homomorphism if and only if $G$ is abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_5_7",
+   "fuente": "Rudin",
+   "es": "Supón que existen $f^{\\prime}(x)$ y $g^{\\prime}(x)$, que $g^{\\prime}(x) \\neq 0$, y que $f(x)=g(x)=0$. Demuestra que $\\lim _{t \\rightarrow x} \\frac{f(t)}{g(t)}=\\frac{f^{\\prime}(x)}{g^{\\prime}(x)}.$",
+   "en": "Suppose $f^{\\prime}(x), g^{\\prime}(x)$ exist, $g^{\\prime}(x) \\neq 0$, and $f(x)=g(x)=0$. Prove that $\\lim _{t \\rightarrow x} \\frac{f(t)}{g(t)}=\\frac{f^{\\prime}(x)}{g^{\\prime}(x)}.$",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_10_1_13",
+   "fuente": "Artin",
+   "es": "Un elemento $x$ de un anillo $R$ se llama nilpotente si alguna potencia de $x$ es cero. Demuestra que si $x$ es nilpotente, entonces $1+x$ es una unidad en $R$.",
+   "en": "An element $x$ of a ring $R$ is called nilpotent if some power of $x$ is zero. Prove that if $x$ is nilpotent, then $1+x$ is a unit in $R$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_1a",
+   "fuente": "Rudin",
+   "es": "Sea $r$ un número racional ($r \\neq 0$) y $x$ un número irracional. Demuestra que $r+x$ es irracional.",
+   "en": "If $r$ is rational $(r \\neq 0)$ and $x$ is irrational, prove that $r+x$ is irrational.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_13_6_10",
+   "fuente": "Artin",
+   "es": "Sea $K$ un cuerpo finito. Demuestra que el producto de los elementos no nulos de $K$ es $-1$.",
+   "en": "Let $K$ be a finite field. Prove that the product of the nonzero elements of $K$ is $-1$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_4_3_1",
+   "fuente": "Herstein",
+   "es": "Sea $R$ un anillo conmutativo y $a \\in R$, y sea $L(a) = \\{x \\in R \\mid xa = 0\\}$. Demuestra que $L(a)$ es un ideal de $R$.",
+   "en": "If $R$ is a commutative ring and $a \\in R$, let $L(a) = \\{x \\in R \\mid xa = 0\\}$. Prove that $L(a)$ is an ideal of $R$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_2_2",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que $\\int_{0}^{\\infty} \\frac{\\sin x}{x} d x=\\frac{\\pi}{2}$.",
+   "en": "Show that $\\int_{0}^{\\infty} \\frac{\\sin x}{x} d x=\\frac{\\pi}{2}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_23_4",
+   "fuente": "Munkres",
+   "es": "Muestra que si $X$ es un conjunto infinito, es conexo con la topología del complemento finito.",
+   "en": "Show that if $X$ is an infinite set, it is connected in the finite complement topology.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_5_1_8",
+   "fuente": "Herstein",
+   "es": "Si $F$ es un cuerpo de característica $p \\neq 0$, muestra que $(a + b)^m = a^m + b^m$, donde $m = p^n$, para todo $a, b \\in F$ y cualquier entero positivo $n$.",
+   "en": "If $F$ is a field of characteristic $p \\neq 0$, show that $(a + b)^m = a^m + b^m$, where $m = p^n$, for all $a, b \\in F$ and any positive integer $n$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_1_12",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que todo subanillo de un cuerpo que contiene la identidad es un dominio de integridad.",
+   "en": "Prove that any subring of a field which contains the identity is an integral domain.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_21_8",
+   "fuente": "Munkres",
+   "es": "Sea $X$ un espacio topológico y sea $Y$ un espacio métrico. Sea $f_{n}: X \\rightarrow Y$ una sucesión de funciones continuas. Sea $x_{n}$ una sucesión de puntos de $X$ que converge a $x$. Muestra que si la sucesión $\\left(f_{n}\\right)$ converge uniformemente a $f$, entonces $\\left(f_{n}\\left(x_{n}\\right)\\right)$ converge a $f(x)$.",
+   "en": "Let $X$ be a topological space and let $Y$ be a metric space. Let $f_{n}: X \\rightarrow Y$ be a sequence of continuous functions. Let $x_{n}$ be a sequence of points of $X$ converging to $x$. Show that if the sequence $\\left(f_{n}\\right)$ converges uniformly to $f$, then $\\left(f_{n}\\left(x_{n}\\right)\\right)$ converges to $f(x)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_5_6",
+   "fuente": "Rudin",
+   "es": "Supongamos que (a) $f$ es continua para $x \\geq 0$, (b) $f^{\\prime}(x)$ existe para $x>0$, (c) $f(0)=0$, (d) $f^{\\prime}$ es monótonamente creciente. Sea $g(x)=\\frac{f(x)}{x} \\quad(x>0)$ y demuestra que $g$ es monótonamente creciente.",
+   "en": "Suppose (a) $f$ is continuous for $x \\geq 0$, (b) $f^{\\prime}(x)$ exists for $x>0$, (c) $f(0)=0$, (d) $f^{\\prime}$ is monotonically increasing. Put $g(x)=\\frac{f(x)}{x} \\quad(x>0)$ and prove that $g$ is monotonically increasing.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_6_1_14",
+   "fuente": "Artin",
+   "es": "Sea $Z$ el centro de un grupo $G$. Demuestra que si $G / Z$ es un grupo cíclico, entonces $G$ es abeliano y, por tanto, $G=Z$.",
+   "en": "Let $Z$ be the center of a group $G$. Prove that if $G / Z$ is a cyclic group, then $G$ is abelian and hence $G=Z$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_2_41",
+   "fuente": "Pugh",
+   "es": "Sea $\\|\\cdot\\|$ una norma cualquiera en $\\mathbb{R}^{m}$ y sea $B=\\left\\{x \\in \\mathbb{R}^{m}:\\|x\\| \\leq 1\\right\\}$. Demuestra que $B$ es compacto.",
+   "en": "Let $\\|\\cdot\\|$ be any norm on $\\mathbb{R}^{m}$ and let $B=\\left\\{x \\in \\mathbb{R}^{m}:\\|x\\| \\leq 1\\right\\}$. Prove that $B$ is compact.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_8",
+   "fuente": "Rudin",
+   "es": "Si $\\Sigma a_{n}$ converge y $\\left\\{b_{n}\\right\\}$ es monótona y acotada, demuestra que $\\Sigma a_{n} b_{n}$ converge.",
+   "en": "If $\\Sigma a_{n}$ converges, and if $\\left\\{b_{n}\\right\\}$ is monotonic and bounded, prove that $\\Sigma a_{n} b_{n}$ converges.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_6_4_2",
+   "fuente": "Artin",
+   "es": "Demuestra que ningún grupo de orden $p q$, donde $p$ y $q$ son primos, es simple.",
+   "en": "Prove that no group of order $p q$, where $p$ and $q$ are prime, is simple.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_5",
+   "fuente": "Rudin",
+   "es": "Para dos sucesiones reales cualesquiera $\\left\\{a_{n}\\right\\},\\left\\{b_{n}\\right\\}$, demuestra que $\\limsup _{n \\rightarrow \\infty}\\left(a_{n}+b_{n}\\right) \\leq \\limsup _{n \\rightarrow \\infty} a_{n}+\\limsup _{n \\rightarrow \\infty} b_{n}$, siempre que la suma del lado derecho no sea de la forma $\\infty-\\infty$.",
+   "en": "For any two real sequences $\\left\\{a_{n}\\right\\},\\left\\{b_{n}\\right\\}$, prove that $\\limsup _{n \\rightarrow \\infty}\\left(a_{n}+b_{n}\\right) \\leq \\limsup _{n \\rightarrow \\infty} a_{n}+\\limsup _{n \\rightarrow \\infty} b_{n},$ provided the sum on the right is not of the form $\\infty-\\infty$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_7",
+   "fuente": "Rudin",
+   "es": "Demuestra que la convergencia de $\\Sigma a_{n}$ implica la convergencia de $\\sum \\frac{\\sqrt{a_{n}}}{n}$ si $a_n\\geq 0$.",
+   "en": "Prove that the convergence of $\\Sigma a_{n}$ implies the convergence of $\\sum \\frac{\\sqrt{a_{n}}}{n}$ if $a_n\\geq 0$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_11_22",
+   "fuente": "Herstein",
+   "es": "Muestra que cualquier subgrupo de orden $p^{n-1}$ en un grupo $G$ de orden $p^n$ es normal en $G$.",
+   "en": "Show that any subgroup of order $p^{n-1}$ in a group $G$ of order $p^n$ is normal in $G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_1_6",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $(x, y)$ no es un ideal principal en $\\mathbb{Q}[x, y]$.",
+   "en": "Prove that $(x, y)$ is not a principal ideal in $\\mathbb{Q}[x, y]$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_2_12",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $G=\\left\\{g_{1}, \\ldots, g_{n}\\right\\}$ un grupo finito. Demuestra que el elemento $N=g_{1}+g_{2}+\\ldots+g_{n}$ está en el centro del anillo de grupo $RG$.",
+   "en": "Let $G=\\left\\{g_{1}, \\ldots, g_{n}\\right\\}$ be a finite group. Prove that the element $N=g_{1}+g_{2}+\\ldots+g_{n}$ is in the center of the group ring $R G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_5_2_20",
+   "fuente": "Herstein",
+   "es": "Sea $V$ un espacio vectorial sobre un cuerpo infinito $F$. Muestra que $V$ no puede ser la unión conjuntista de un número finito de subespacios propios de $V$.",
+   "en": "Let $V$ be a vector space over an infinite field $F$. Show that $V$ cannot be the set-theoretic union of a finite number of proper subspaces of $V$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_2_27a",
+   "fuente": "Rudin",
+   "es": "Sea $E\\subset\\mathbb{R}^k$ no numerable, y sea $P$ el conjunto de puntos de condensación de $E$. Demuestra que $P$ es perfecto.",
+   "en": "Suppose $E\\subset\\mathbb{R}^k$ is uncountable, and let $P$ be the set of condensation points of $E$. Prove that $P$ is perfect.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_2_16",
+   "fuente": "Dummit-Foote",
+   "es": "Usa el Teorema de Lagrange en el grupo multiplicativo $(\\mathbb{Z} / p \\mathbb{Z})^{\\times}$ para demostrar el Pequeño Teorema de Fermat: si $p$ es primo, entonces $a^{p} \\equiv a(\\bmod p)$ para todo $a \\in \\mathbb{Z}$.",
+   "en": "Use Lagrange's Theorem in the multiplicative group $(\\mathbb{Z} / p \\mathbb{Z})^{\\times}$to prove Fermat's Little Theorem: if $p$ is a prime then $a^{p} \\equiv a(\\bmod p)$ for all $a \\in \\mathbb{Z}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_1_8",
+   "fuente": "Axler",
+   "es": "Demuestra que la intersección de cualquier colección de subespacios de $V$ es un subespacio de $V$.",
+   "en": "Prove that the intersection of any collection of subspaces of $V$ is a subspace of $V$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_1_7",
+   "fuente": "Axler",
+   "es": "Da un ejemplo de un subconjunto no vacío $U$ de $\\mathbf{R}^2$ que sea cerrado bajo la multiplicación por escalares, pero que no sea un subespacio de $\\mathbf{R}^2$.",
+   "en": "Give an example of a nonempty subset $U$ of $\\mathbf{R}^2$ such that $U$ is closed under scalar multiplication, but $U$ is not a subspace of $\\mathbf{R}^2$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_23_6",
+   "fuente": "Munkres",
+   "es": "Sea $A \\subset X$. Demuestra que si $C$ es un subespacio conexo de $X$ que интерseca tanto a $A$ como a $X-A$, entonces $C$ interseca a $\\operatorname{Bd} A$.",
+   "en": "Let $A \\subset X$. Show that if $C$ is a connected subspace of $X$ that intersects both $A$ and $X-A$, then $C$ intersects $\\operatorname{Bd} A$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_8_12",
+   "fuente": "Herstein",
+   "es": "Demuestra que dos grupos no abelianos cualesquiera de orden $21$ son isomorfos.",
+   "en": "Prove that any two nonabelian groups of order 21 are isomorphic.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_3_8",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $\\Omega=\\{1,2,3, \\ldots\\}$ entonces $S_{\\Omega}$ es un grupo infinito.",
+   "en": "Prove that if $\\Omega=\\{1,2,3, \\ldots\\}$ then $S_{\\Omega}$ is an infinite group",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_2",
+   "fuente": "Rudin",
+   "es": "Demuestra que no existe ningún número racional cuyo cuadrado sea $12$.",
+   "en": "Prove that there is no rational number whose square is $12$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_1_19b",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que la serie de potencias $\\sum zn/n^2$ converge en cada punto de la circunferencia unidad.",
+   "en": "Prove that the power series $\\sum zn/n^2$ converges at every point of the unit circle.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_2_126",
+   "fuente": "Pugh",
+   "es": "Sea $E$ un subconjunto no numerable de $\\mathbb{R}$. Demuestra que existe un punto $p \\in \\mathbb{R}$ en el que $E$ condensa.",
+   "en": "Suppose that $E$ is an uncountable subset of $\\mathbb{R}$. Prove that there exists a point $p \\in \\mathbb{R}$ at which $E$ condenses.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_1_21",
+   "fuente": "Herstein",
+   "es": "Demuestra que todo grupo de orden 5 es abeliano.",
+   "en": "Show that a group of order 5 must be abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_1_26",
+   "fuente": "Herstein",
+   "es": "Si $G$ es un grupo finito, demuestra que, dado $a \\in G$, existe un entero positivo $n$, que depende de $a$, tal que $a^n = e$.",
+   "en": "If $G$ is a finite group, prove that, given $a \\in G$, there is a positive integer $n$, depending on $a$, such that $a^n = e$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_1_19a",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que la serie de potencias $\\sum nz^n$ no converge en ningún punto de la circunferencia unitaria.",
+   "en": "Prove that the power series $\\sum nz^n$ does not converge on any point of the unit circle.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_3_14",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que toda función entera e inyectiva tiene la forma $f(z) = az + b$, con $a, b \\in \\mathbb{C}$ y $a \\neq 0$.",
+   "en": "Prove that all entire functions that are also injective take the form $f(z) = az + b$, $a, b \\in \\mathbb{C}$ and $a \\neq 0$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_1_26",
+   "fuente": "Shakarchi",
+   "es": "Sea $f$ continua en una región $\\Omega$. Demuestra que dos primitivas cualesquiera de $f$ (si existen) difieren en una constante.",
+   "en": "Suppose $f$ is continuous in a region $\\Omega$. Prove that any two primitives of $f$ (if they exist) differ by a constant.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_3_22",
+   "fuente": "Rudin",
+   "es": "Sea $X$ un espacio métrico completo no vacío, y $\\left\\{G_{n}\\right\\}$ una sucesión de conjuntos abiertos densos en $X$. Demuestra el teorema de Baire, es decir, que $\\bigcap_{1}^{\\infty} G_{n}$ no es vacía.",
+   "en": "Suppose $X$ is a nonempty complete metric space, and $\\left\\{G_{n}\\right\\}$ is a sequence of dense open sets of $X$. Prove Baire's theorem, namely, that $\\bigcap_{1}^{\\infty} G_{n}$ is not empty.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_5_31",
+   "fuente": "Herstein",
+   "es": "Supón que $G$ es un grupo abeliano de orden $p^nm$ donde $p \\nmid m$ es primo. Si $H$ es un subgrupo de $G$ de orden $p^n$, demuestra que $H$ es un subgrupo característico de $G$.",
+   "en": "Suppose that $G$ is an abelian group of order $p^nm$ where $p \\nmid m$ is a prime.  If $H$ is a subgroup of $G$ of order $p^n$, prove that $H$ is a characteristic subgroup of $G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_25",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $x^{2}=1$ para todo $x \\in G$, entonces $G$ es abeliano.",
+   "en": "Prove that if $x^{2}=1$ for all $x \\in G$ then $G$ is abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_3_8",
+   "fuente": "Axler",
+   "es": "Supón que $V$ es de dimensión finita y que $T \\in \\mathcal{L}(V, W)$. Demuestra que existe un subespacio $U$ de $V$ tal que $U \\cap \\operatorname{null} T=\\{0\\}$ y $\\operatorname{range} T=\\{T u: u \\in U\\}$.",
+   "en": "Suppose that $V$ is finite dimensional and that $T \\in \\mathcal{L}(V, W)$. Prove that there exists a subspace $U$ of $V$ such that $U \\cap \\operatorname{null} T=\\{0\\}$ and range $T=\\{T u: u \\in U\\}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_16",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $|G|=p q r$, donde $p, q$ y $r$ son primos con $p<q<r$. Demuestra que $G$ tiene un subgrupo de Sylow normal para alguno de los primos $p$, $q$ o $r$.",
+   "en": "Let $|G|=p q r$, where $p, q$ and $r$ are primes with $p<q<r$. Prove that $G$ has a normal Sylow subgroup for either $p, q$ or $r$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_30_10",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $X$ es un producto numerable de espacios que tienen subconjuntos densos numerables, entonces $X$ tiene un subconjunto denso numerable.",
+   "en": "Show that if $X$ is a countable product of spaces having countable dense subsets, then $X$ has a countable dense subset.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_1_13b",
+   "fuente": "Shakarchi",
+   "es": "Supón que $f$ es holomorfa en un conjunto abierto $\\Omega$. Demuestra que si $\\text{Im}(f)$ es constante, entonces $f$ es constante.",
+   "en": "Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $\\text{Im}(f)$ is constant, then $f$ is constant.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_3_5_6",
+   "fuente": "Artin",
+   "es": "Sea $V$ un espacio vectorial generado por un conjunto numerable infinito. Demuestra que todo subconjunto linealmente independiente de $V$ es finito o numerable infinito.",
+   "en": "Let $V$ be a vector space which is spanned by a countably infinite set. Prove that every linearly independent subset of $V$ is finite or countably infinite.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_5_13",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que todo divisor primo de $x^{4}-x^{2}+1$ es congruente con 1 módulo 12.",
+   "en": "Show that any prime divisor of $x^{4}-x^{2}+1$ is congruent to 1 modulo 12 .",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_15",
+   "fuente": "Rudin",
+   "es": "Demuestra que toda aplicación abierta continua de $R^{1}$ en $R^{1}$ es monótona.",
+   "en": "Prove that every continuous open mapping of $R^{1}$ into $R^{1}$ is monotonic.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_19",
+   "fuente": "Rudin",
+   "es": "Sean $a, b \\in R^k$. Encuentra $c \\in R^k$ y $r > 0$ tales que $|x-a|=2|x-b|$ si y solo si $| x - c | = r$. Demuestra que $3c = 4b - a$ y $3r = 2 |b - a|$.",
+   "en": "Suppose $a, b \\in R^k$. Find $c \\in R^k$ and $r > 0$ such that $|x-a|=2|x-b|$ if and only if $| x - c | = r$. Prove that $3c = 4b - a$ and $3r = 2 |b - a|$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_4_4",
+   "fuente": "Axler",
+   "es": "Supón que $p \\in \\mathcal{P}(\\mathbf{C})$ tiene grado $m$. Demuestra que $p$ tiene $m$ raíces distintas si y sólo si $p$ y su derivada $p^{\\prime}$ no tienen raíces en común.",
+   "en": "Suppose $p \\in \\mathcal{P}(\\mathbf{C})$ has degree $m$. Prove that $p$ has $m$ distinct roots if and only if $p$ and its derivative $p^{\\prime}$ have no roots in common.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_1_22a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $H$ y $K$ son subgrupos normales de un grupo $G$, entonces su intersección $H \\cap K$ también es un subgrupo normal de $G$.",
+   "en": "Prove that if $H$ and $K$ are normal subgroups of a group $G$ then their intersection $H \\cap K$ is also a normal subgroup of $G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_2_57",
+   "fuente": "Pugh",
+   "es": "Demuestra que si $S$ es conexo, en general no es cierto que su interior sea conexo.",
+   "en": "Show that if $S$ is connected, it is not true in general that its interior is connected.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_4_5a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que los subgrupos de un grupo resoluble son resolubles.",
+   "en": "Prove that subgroups of a solvable group are solvable.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_13_8a",
+   "fuente": "Munkres",
+   "es": "Demuestra que la colección $\\{(a,b) \\mid a < b, \\text{ con } a \\text{ y } b \\text{ racionales}\\}$ es una base que genera la topología estándar sobre $\\mathbb{R}$.",
+   "en": "Show that the collection $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ is a basis that generates the standard topology on $\\mathbb{R}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_28_4",
+   "fuente": "Munkres",
+   "es": "Un espacio $X$ se dice numerablemente compacto si toda cubierta abierta numerable de $X$ contiene una subcolección finita que cubre $X$. Demuestra que, para un espacio $T_1$ $X$, la compacidad numerable es equivalente a la compacidad por puntos límite.",
+   "en": "A space $X$ is said to be countably compact if every countable open covering of $X$ contains a finite subcollection that covers $X$. Show that for a $T_1$ space $X$, countable compactness is equivalent to limit point compactness.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_6",
+   "fuente": "Rudin",
+   "es": "Si $f$ está definida en $E$, la gráfica de $f$ es el conjunto de puntos $(x, f(x))$, para $x \\in E$. En particular, si $E$ es un conjunto de números reales y $f$ es de valores reales, la gráfica de $f$ es un subconjunto del plano. Supón que $E$ es compacto y demuestra que $f$ es continua en $E$ si y solo si su gráfica es compacta.",
+   "en": "If $f$ is defined on $E$, the graph of $f$ is the set of points $(x, f(x))$, for $x \\in E$. In particular, if $E$ is a set of real numbers, and $f$ is real-valued, the graph of $f$ is a subset of the plane. Suppose $E$ is compact, and prove that $f$ is continuous on $E$ if and only if its graph is compact.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_1_10",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que el anillo $\\mathbb{Z}\\left[x_{1}, x_{2}, x_{3}, \\ldots\\right] /\\left(x_{1} x_{2}, x_{3} x_{4}, x_{5} x_{6}, \\ldots\\right)$ contiene infinitos ideales primos minimales.",
+   "en": "Prove that the ring $\\mathbb{Z}\\left[x_{1}, x_{2}, x_{3}, \\ldots\\right] /\\left(x_{1} x_{2}, x_{3} x_{4}, x_{5} x_{6}, \\ldots\\right)$ contains infinitely many minimal prime ideals.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_4_6a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que los subgrupos característicos son normales.",
+   "en": "Prove that characteristic subgroups are normal.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_4_4_9",
+   "fuente": "Herstein",
+   "es": "Muestra que $(p - 1)/2$ de los números $1, 2, \\ldots, p - 1$ son residuos cuadráticos y $(p - 1)/2$ son no residuos cuadráticos $\\mod p$.",
+   "en": "Show that $(p - 1)/2$ of the numbers $1, 2, \\ldots, p - 1$ are quadratic residues and $(p - 1)/2$ are quadratic nonresidues $\\mod p$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_13_4b1",
+   "fuente": "Munkres",
+   "es": "Sea $\\mathcal{T}_\\alpha$ una familia de topologías sobre $X$. Muestra que existe una única topología más pequeña sobre $X$ que contiene a todas las colecciones $\\mathcal{T}_\\alpha$.",
+   "en": "Let $\\mathcal{T}_\\alpha$ be a family of topologies on $X$. Show that there is a unique smallest topology on $X$ containing all the collections $\\mathcal{T}_\\alpha$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_2_21a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $\\mathbb{Q}$ no tiene subgrupos propios de índice finito.",
+   "en": "Prove that $\\mathbb{Q}$ has no proper subgroups of finite index.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_33_8",
+   "fuente": "Munkres",
+   "es": "Sea $X$ completamente regular, y sean $A$ y $B$ subconjuntos cerrados disjuntos de $X$. Demuestra que si $A$ es compacto, existe una función continua $f \\colon X \\rightarrow [0, 1]$ tal que $f(A) = \\{0\\}$ y $f(B) = \\{1\\}$.",
+   "en": "Let $X$ be completely regular, let $A$ and $B$ be disjoint closed subsets of $X$. Show that if $A$ is compact, there is a continuous function $f \\colon X \\rightarrow [0, 1]$ such that $f(A) = \\{0\\}$ and $f(B) = \\{1\\}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_2_1_13",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $H$ un subgrupo del grupo aditivo de los números racionales con la propiedad de que $1 / x \\in H$ para todo elemento no nulo $x$ de $H$. Demuestra que $H=0$ o $\\mathbb{Q}$.",
+   "en": "Let $H$ be a subgroup of the additive group of rational numbers with the property that $1 / x \\in H$ for every nonzero element $x$ of $H$. Prove that $H=0$ or $\\mathbb{Q}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_3",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que la suma de clases residuales $\\mathbb{Z}/n\\mathbb{Z}$ es asociativa.",
+   "en": "Prove that the addition of residue classes $\\mathbb{Z}/n\\mathbb{Z}$ is associative.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Putnam|exercise_2018_a5",
+   "fuente": "Putnam",
+   "es": "Sea $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ una función infinitamente derivable que satisface $f(0)=0, f(1)=1$, y $f(x) \\geq 0$ para todo $x \\in$ $\\mathbb{R}$. Demuestra que existen un entero positivo $n$ y un número real $x$ tales que $f^{(n)}(x)<0$.",
+   "en": "Let $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ be an infinitely differentiable function satisfying $f(0)=0, f(1)=1$, and $f(x) \\geq 0$ for all $x \\in$ $\\mathbb{R}$. Show that there exist a positive integer $n$ and a real number $x$ such that $f^{(n)}(x)<0$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_5_2",
+   "fuente": "Rudin",
+   "es": "Supongamos que $f^{\\prime}(x)>0$ en $(a, b)$. Demuestra que $f$ es estrictamente creciente en $(a, b)$, y sea $g$ su función inversa. Demuestra que $g$ es derivable, y que $g^{\\prime}(f(x))=\\frac{1}{f^{\\prime}(x)} \\quad(a<x<b)$.",
+   "en": "Suppose $f^{\\prime}(x)>0$ in $(a, b)$. Prove that $f$ is strictly increasing in $(a, b)$, and let $g$ be its inverse function. Prove that $g$ is differentiable, and that $g^{\\prime}(f(x))=\\frac{1}{f^{\\prime}(x)} \\quad(a<x<b)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_29_1",
+   "fuente": "Munkres",
+   "es": "Demuestra que los racionales $\\mathbb{Q}$ no son localmente compactos.",
+   "en": "Show that the rationals $\\mathbb{Q}$ are not locally compact.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_3_4",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que $\\int_{-\\infty}^{\\infty} \\frac{x \\sin x}{x^2 + a^2} dx = \\pi e^{-a}$ para $a > 0$.",
+   "en": "Show that $ \\int_{-\\infty}^{\\infty} \\frac{x \\sin x}{x^2 + a^2} dx = \\pi e^{-a}$ for $a > 0$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_24",
+   "fuente": "Rudin",
+   "es": "Supongamos que $f$ es una función real continua definida en $(a, b)$ tal que $f\\left(\\frac{x+y}{2}\\right) \\leq \\frac{f(x)+f(y)}{2}$ para todos $x, y \\in(a, b)$. Demuestra que $f$ es convexa.",
+   "en": "Assume that $f$ is a continuous real function defined in $(a, b)$ such that $f\\left(\\frac{x+y}{2}\\right) \\leq \\frac{f(x)+f(y)}{2}$ for all $x, y \\in(a, b)$. Prove that $f$ is convex.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_4_11",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $H$ es un subgrupo normal no trivial del grupo resoluble $G$, entonces existe un subgrupo no trivial $A$ de $H$ con $A \\unlhd G$ y $A$ abeliano.",
+   "en": "Prove that if $H$ is a nontrivial normal subgroup of the solvable group $G$ then there is a nontrivial subgroup $A$ of $H$ with $A \\unlhd G$ and $A$ abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_13_4a1",
+   "fuente": "Munkres",
+   "es": "Si $\\mathcal{T}_\\alpha$ es una familia de topologías sobre $X$, muestra que $\\bigcap \\mathcal{T}_\\alpha$ es una topología sobre $X$.",
+   "en": "If $\\mathcal{T}_\\alpha$ is a family of topologies on $X$, show that $\\bigcap \\mathcal{T}_\\alpha$ is a topology on $X$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Putnam|exercise_2010_a4",
+   "fuente": "Putnam",
+   "es": "Demuestra que para cada entero positivo $n$, el número $10^{10^{10^n}}+10^{10^n}+10^n-1$ no es primo.",
+   "en": "Prove that for each positive integer $n$, the number $10^{10^{10^n}}+10^{10^n}+10^n-1$ is not prime.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_2_92",
+   "fuente": "Pugh",
+   "es": "Da una demostración directa de que la intersección anidada y decreciente de conjuntos compactos de recubrimiento no vacíos es no vacía.",
+   "en": "Give a direct proof that the nested decreasing intersection of nonempty covering compact sets is nonempty.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_2_27a",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que $\\sum^{\\prime} 1 / n$, where la suma se toma sobre los enteros libres de cuadrados, diverge.",
+   "en": "Show that $\\sum^{\\prime} 1 / n$, the sum being over square free integers, diverges.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_5",
+   "fuente": "Rudin",
+   "es": "Sea $A$ un conjunto no vacío de números reales acotado inferiormente. Sea $-A$ el conjunto de todos los números $-x$, donde $x \\in A$. Demuestra que $\\inf A=-\\sup (-A)$.",
+   "en": "Let $A$ be a nonempty set of real numbers which is bounded below. Let $-A$ be the set of all numbers $-x$, where $x \\in A$. Prove that $\\inf A=-\\sup (-A)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_11_4_6a",
+   "fuente": "Artin",
+   "es": "Demuestra que $x^2+x+1$ es irreducible en el cuerpo $\\mathbb{F}_2$.",
+   "en": "Prove that $x^2+x+1$ is irreducible in the field $\\mathbb{F}_2$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_5_4",
+   "fuente": "Rudin",
+   "es": "Si $C_{0}+\\frac{C_{1}}{2}+\\cdots+\\frac{C_{n-1}}{n}+\\frac{C_{n}}{n+1}=0,$ donde $C_{0}, \\ldots, C_{n}$ son constantes reales, demuestra que la ecuación $C_{0}+C_{1} x+\\cdots+C_{n-1} x^{n-1}+C_{n} x^{n}=0$ tiene al menos una raíz real entre 0 y 1.",
+   "en": "If $C_{0}+\\frac{C_{1}}{2}+\\cdots+\\frac{C_{n-1}}{n}+\\frac{C_{n}}{n+1}=0,$ where $C_{0}, \\ldots, C_{n}$ are real constants, prove that the equation $C_{0}+C_{1} x+\\cdots+C_{n-1} x^{n-1}+C_{n} x^{n}=0$ has at least one real root between 0 and 1.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_2_8_6",
+   "fuente": "Artin",
+   "es": "Demuestra que el centro del producto de dos grupos es el producto de sus centros.",
+   "en": "Prove that the center of the product of two groups is the product of their centers.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_2_11",
+   "fuente": "Dummit-Foote",
+   "es": "Sean $H \\leq K \\leq G$. Demuestra que $|G: H|=|G: K| \\cdot|K: H|$ (no supongas que $G$ es finito).",
+   "en": "Let $H \\leq K \\leq G$. Prove that $|G: H|=|G: K| \\cdot|K: H|$ (do not assume $G$ is finite).",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_1_9",
+   "fuente": "Axler",
+   "es": "Demuestra que la unión de dos subespacios de $V$ es un subespacio de $V$ si y solo si uno de los subespacios está contenido en el otro.",
+   "en": "Prove that the union of two subspaces of $V$ is a subspace of $V$ if and only if one of the subspaces is contained in the other.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_18_8b",
+   "fuente": "Munkres",
+   "es": "Sea $Y$ un conjunto ordenado con la topología del orden. Sean $f, g: X \\rightarrow Y$ continuas. Sea $h: X \\rightarrow Y$ la función $h(x)=\\min \\{f(x), g(x)\\}$. Muestra que $h$ es continua.",
+   "en": "Let $Y$ be an ordered set in the order topology. Let $f, g: X \\rightarrow Y$ be continuous. Let $h: X \\rightarrow Y$ be the function $h(x)=\\min \\{f(x), g(x)\\}.$ Show that $h$ is continuous.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_3_2_7",
+   "fuente": "Artin",
+   "es": "Demuestra que todo homomorfismo de cuerpos es inyectivo.",
+   "en": "Prove that every homomorphism of fields is injective.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_1_30",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que $\\frac{1}{2}+\\frac{1}{3}+\\cdots+\\frac{1}{n}$ no es un número entero.",
+   "en": "Prove that $\\frac{1}{2}+\\frac{1}{3}+\\cdots+\\frac{1}{n}$ is not an integer.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_8_3_6a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que el anillo cociente $\\mathbb{Z}[i] /(1+i)$ es un cuerpo de orden $2$.",
+   "en": "Prove that the quotient ring $\\mathbb{Z}[i] /(1+i)$ is a field of order 2.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_25_4",
+   "fuente": "Munkres",
+   "es": "Sea $X$ localmente conexo por caminos. Demuestra que todo conjunto abierto conexo en $X$ es conexo por caminos.",
+   "en": "Let $X$ be locally path connected. Show that every connected open set in $X$ is path connected.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_3_22",
+   "fuente": "Shakarchi",
+   "es": "Demuestra que no existe una función holomorfa $f$ en el disco unitario $D$ que se extienda continuamente a $\\partial D$ tal que $f(z) = 1/z$ para $z \\in \\partial D$.",
+   "en": "Show that there is no holomorphic function $f$ in the unit disc $D$ that extends continuously to $\\partial D$ such that $f(z) = 1/z$ for $z \\in \\partial D$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_18",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que todo grupo de orden $200$ tiene un $5$-subgrupo de Sylow normal.",
+   "en": "Prove that a group of order 200 has a normal Sylow 5-subgroup.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_23",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $|G|=462$ entonces $G$ no es simple.",
+   "en": "Prove that if $|G|=462$ then $G$ is not simple.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_2_9a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $p$ es un primo y $G$ es un grupo de orden $p^{\\alpha}$ para algún $\\alpha \\in \\mathbb{Z}^{+}$, entonces todo subgrupo de índice $p$ es normal en $G$.",
+   "en": "Prove that if $p$ is a prime and $G$ is a group of order $p^{\\alpha}$ for some $\\alpha \\in \\mathbb{Z}^{+}$, then every subgroup of index $p$ is normal in $G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_2_1_5",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $G$ no puede tener un subgrupo $H$ con $|H|=n-1$, donde $n=|G|>2$.",
+   "en": "Prove that $G$ cannot have a subgroup $H$ with $|H|=n-1$, where $n=|G|>2$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_4_3_25",
+   "fuente": "Herstein",
+   "es": "Sea $R$ el anillo de las matrices $2 \\times 2$ sobre los números reales; supongamos que $I$ es un ideal de $R$. Muestra que $I = (0)$ o $I = R$.",
+   "en": "Let $R$ be the ring of $2 \\times 2$ matrices over the real numbers; suppose that $I$ is an ideal of $R$. Show that $I = (0)$ or $I = R$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_16_4",
+   "fuente": "Munkres",
+   "es": "Una aplicación $f: X \\rightarrow Y$ se dice abierta si para cada conjunto abierto $U$ de $X$, el conjunto $f(U)$ es abierto en $Y$. Muestra que $\\pi_{1}: X \\times Y \\rightarrow X$ y $\\pi_{2}: X \\times Y \\rightarrow Y$ son aplicaciones abiertas.",
+   "en": "A map $f: X \\rightarrow Y$ is said to be an open map if for every open set $U$ of $X$, the set $f(U)$ is open in $Y$. Show that $\\pi_{1}: X \\times Y \\rightarrow X$ and $\\pi_{2}: X \\times Y \\rightarrow Y$ are open maps.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_18_8a",
+   "fuente": "Munkres",
+   "es": "Sea $Y$ un conjunto ordenado con la topología del orden. Sean $f, g: X \\rightarrow Y$ continuas. Demuestra que el conjunto $\\{x \\mid f(x) \\leq g(x)\\}$ es cerrado en $X$.",
+   "en": "Let $Y$ be an ordered set in the order topology. Let $f, g: X \\rightarrow Y$ be continuous. Show that the set $\\{x \\mid f(x) \\leq g(x)\\}$ is closed in $X$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_5_20",
+   "fuente": "Axler",
+   "es": "Supón que $T \\in \\mathcal{L}(V)$ tiene $\\operatorname{dim} V$ valores propios distintos y que $S \\in \\mathcal{L}(V)$ tiene los mismos vectores propios que $T$ (no necesariamente con los mismos valores propios). Demuestra que $ST=TS$.",
+   "en": "Suppose that $T \\in \\mathcal{L}(V)$ has $\\operatorname{dim} V$ distinct eigenvalues and that $S \\in \\mathcal{L}(V)$ has the same eigenvectors as $T$ (not necessarily with the same eigenvalues). Prove that $S T=T S$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_19",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $|G|=6545$ entonces $G$ no es simple.",
+   "en": "Prove that if $|G|=6545$ then $G$ is not simple.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_2_4_19",
+   "fuente": "Artin",
+   "es": "Demuestra que si un grupo contiene exactamente un elemento de orden $2$, entonces ese elemento está en el centro del grupo.",
+   "en": "Prove that if a group contains exactly one element of order 2 , then that element is in the center of the group.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Putnam|exercise_2020_b5",
+   "fuente": "Putnam",
+   "es": "Para $j \\in\\{1,2,3,4\\}$, sea $z_{j}$ un número complejo con $\\left|z_{j}\\right|=1$ y $z_{j} \\neq 1$. Demuestra que $3-z_{1}-z_{2}-z_{3}-z_{4}+z_{1} z_{2} z_{3} z_{4} \\neq 0 .$",
+   "en": "For $j \\in\\{1,2,3,4\\}$, let $z_{j}$ be a complex number with $\\left|z_{j}\\right|=1$ and $z_{j} \\neq 1$. Prove that $3-z_{1}-z_{2}-z_{3}-z_{4}+z_{1} z_{2} z_{3} z_{4} \\neq 0 .$",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_19_6a",
+   "fuente": "Munkres",
+   "es": "Sea $\\mathbf{x}_1, \\mathbf{x}_2, \\ldots$ una sucesión de puntos del espacio producto $\\prod X_\\alpha$. Muestra que esta sucesión converge al punto $\\mathbf{x}$ si y solo si la sucesión $\\pi_\\alpha(\\mathbf{x}_i)$ converge a $\\pi_\\alpha(\\mathbf{x})$ para cada $\\alpha$.",
+   "en": "Let $\\mathbf{x}_1, \\mathbf{x}_2, \\ldots$ be a sequence of the points of the product space $\\prod X_\\alpha$.  Show that this sequence converges to the point $\\mathbf{x}$ if and only if the sequence $\\pi_\\alpha(\\mathbf{x}_i)$ converges to $\\pi_\\alpha(\\mathbf{x})$ for each $\\alpha$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_4_5b",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que los grupos cociente de un grupo resoluble son resolubles.",
+   "en": "Prove that quotient groups of a solvable group are solvable.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_11_1_13",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que, como espacios vectoriales sobre $\\mathbb{Q}$, $\\mathbb{R}^n \\cong \\mathbb{R}$, para todo $n \\in \\mathbb{Z}^{+}$.",
+   "en": "Prove that as vector spaces over $\\mathbb{Q}, \\mathbb{R}^n \\cong \\mathbb{R}$, for all $n \\in \\mathbb{Z}^{+}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_1_3",
+   "fuente": "Axler",
+   "es": "Demuestra que $-(-v) = v$ para todo $v \\in V$.",
+   "en": "Prove that $-(-v) = v$ for every $v \\in V$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_30_13",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $X$ tiene un subconjunto denso numerable, toda colección de conjuntos abiertos disjuntos en $X$ es numerable.",
+   "en": "Show that if $X$ has a countable dense subset, every collection of disjoint open sets in $X$ is countable.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_11_13_3",
+   "fuente": "Artin",
+   "es": "Demuestra que existen infinitos primos congruentes con $-1$ (módulo $4$).",
+   "en": "Prove that there are infinitely many primes congruent to $-1$ (modulo $4$).",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_6_4_12",
+   "fuente": "Artin",
+   "es": "Demuestra que ningún grupo de orden $224$ es simple.",
+   "en": "Prove that no group of order 224 is simple.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_3_2",
+   "fuente": "Dummit-Foote",
+   "es": "Sean $f(x)$ y $g(x)$ polinomios con coeficientes racionales cuyo producto $f(x) g(x)$ tiene coeficientes enteros. Demuestra que el producto de cualquier coeficiente de $g(x)$ por cualquier coeficiente de $f(x)$ es un entero.",
+   "en": "Prove that if $f(x)$ and $g(x)$ are polynomials with rational coefficients whose product $f(x) g(x)$ has integer coefficients, then the product of any coefficient of $g(x)$ with any coefficient of $f(x)$ is an integer.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Putnam|exercise_1998_a3",
+   "fuente": "Putnam",
+   "es": "Sea $f$ una función real sobre la recta real con tercera derivada continua. Demuestra que existe un punto $a$ tal que",
+   "en": "Let $f$ be a real function on the real line with continuous third derivative. Prove that there exists a point $a$ such that",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_38_6",
+   "fuente": "Munkres",
+   "es": "Sea $X$ completamente regular. Demuestra que $X$ es conexo si y sólo si la compactificación de Stone-Čech de $X$ es conexa.",
+   "en": "Let $X$ be completely regular. Show that $X$ is connected if and only if the Stone-Čech compactification of $X$ is connected.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_17",
+   "fuente": "Rudin",
+   "es": "Demuestra que $|\\mathbf{x}+\\mathbf{y}|^{2}+|\\mathbf{x}-\\mathbf{y}|^{2}=2|\\mathbf{x}|^{2}+2|\\mathbf{y}|^{2}$ si $\\mathbf{x} \\in R^{k}$ y $\\mathbf{y} \\in R^{k}$.",
+   "en": "Prove that $|\\mathbf{x}+\\mathbf{y}|^{2}+|\\mathbf{x}-\\mathbf{y}|^{2}=2|\\mathbf{x}|^{2}+2|\\mathbf{y}|^{2}$ if $\\mathbf{x} \\in R^{k}$ and $\\mathbf{y} \\in R^{k}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_2_3",
+   "fuente": "Herstein",
+   "es": "Si $G$ es un grupo en el que $(a b)^{i}=a^{i} b^{i}$ para tres enteros consecutivos $i$, demuestra que $G$ es abeliano.",
+   "en": "If $G$ is a group in which $(a b)^{i}=a^{i} b^{i}$ for three consecutive integers $i$, prove that $G$ is abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_13_1",
+   "fuente": "Munkres",
+   "es": "Sea $X$ un espacio topológico; sea $A$ un subconjunto de $X$. Supongamos que para cada $x \\in A$ existe un conjunto abierto $U$ que contiene a $x$ tal que $U \\subset A$. Muestra que $A$ es abierto en $X$.",
+   "en": "Let $X$ be a topological space; let $A$ be a subset of $X$. Suppose that for each $x \\in A$ there is an open set $U$ containing $x$ such that $U \\subset A$. Show that $A$ is open in $X$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_5_13",
+   "fuente": "Axler",
+   "es": "Supón que $T \\in \\mathcal{L}(V)$ es tal que todo subespacio de $V$ de dimensión $\\operatorname{dim} V-1$ es invariante bajo $T$. Demuestra que $T$ es un múltiplo escalar de la identidad.",
+   "en": "Suppose $T \\in \\mathcal{L}(V)$ is such that every subspace of $V$ with dimension $\\operatorname{dim} V-1$ is invariant under $T$. Prove that $T$ is a scalar multiple of the identity operator.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_22_5",
+   "fuente": "Munkres",
+   "es": "Sea $p \\colon X \\rightarrow Y$ una aplicación abierta. Demuestra que si $A$ es abierto en $X$, entonces la aplicación $q \\colon A \\rightarrow p(A)$ obtenida al restringir $p$ es una aplicación abierta.",
+   "en": "Let $p \\colon X \\rightarrow Y$ be an open map. Show that if $A$ is open in $X$, then the map $q \\colon A \\rightarrow p(A)$ obtained by restricting $p$ is an open map.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_8_2_4",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $R$ un dominio de integridad. Demuestra que si se cumplen las siguientes dos condiciones, entonces $R$ es un dominio de ideales principales: (i) cualesquiera dos elementos no nulos $a$ y $b$ de $R$ tienen un máximo común divisor que puede escribirse en la forma $r a+s b$ para algunos $r, s \\in R$, y (ii) si $a_{1}, a_{2}, a_{3}, \\ldots$ son elementos no nulos de $R$ tales que $a_{i+1} \\mid a_{i}$ para todo $i$, entonces existe un entero positivo $N$ tal que $a_{n}$ es una unidad por $a_{N}$ para todo $n \\geq N$.",
+   "en": "Let $R$ be an integral domain. Prove that if the following two conditions hold then $R$ is a Principal Ideal Domain: (i) any two nonzero elements $a$ and $b$ in $R$ have a greatest common divisor which can be written in the form $r a+s b$ for some $r, s \\in R$, and (ii) if $a_{1}, a_{2}, a_{3}, \\ldots$ are nonzero elements of $R$ such that $a_{i+1} \\mid a_{i}$ for all $i$, then there is a positive integer $N$ such that $a_{n}$ is a unit times $a_{N}$ for all $n \\geq N$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_7_11",
+   "fuente": "Axler",
+   "es": "Supón que $V$ es un espacio con producto interno complejo. Demuestra que todo operador normal en $V$ tiene una raíz cuadrada. (Un operador $S \\in \\mathcal{L}(V)$ se llama raíz cuadrada de $T \\in \\mathcal{L}(V)$ si $S^{2}=T$.)",
+   "en": "Suppose $V$ is a complex inner-product space. Prove that every normal operator on $V$ has a square root. (An operator $S \\in \\mathcal{L}(V)$ is called a square root of $T \\in \\mathcal{L}(V)$ if $S^{2}=T$.)",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_4_9",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que el polinomio $x^{2}-\\sqrt{2}$ es irreducible sobre $\\mathbb{Z}[\\sqrt{2}]$. Puedes suponer que $\\mathbb{Z}[\\sqrt{2}]$ es un D.F.U.",
+   "en": "Prove that the polynomial $x^{2}-\\sqrt{2}$ is irreducible over $\\mathbb{Z}[\\sqrt{2}]$. You may assume that $\\mathbb{Z}[\\sqrt{2}]$ is a U.F.D.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_2_29",
+   "fuente": "Rudin",
+   "es": "Demuestra que todo conjunto abierto en $\\mathbb{R}$ es la unión de una colección a lo sumo numerable de segmentos disjuntos.",
+   "en": "Prove that every open set in $\\mathbb{R}$ is the union of an at most countable collection of disjoint segments.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_3_1_3a",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $A$ un grupo abeliano y sea $B$ un subgrupo de $A$. Demuestra que $A / B$ es abeliano.",
+   "en": "Let $A$ be an abelian group and let $B$ be a subgroup of $A$. Prove that $A / B$ is abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_21a",
+   "fuente": "Rudin",
+   "es": "Supón que $K$ y $F$ son conjuntos disjuntos en un espacio métrico $X$, que $K$ es compacto y que $F$ es cerrado. Demuestra que existe $\\delta>0$ tal que $d(p, q)>\\delta$ si $p \\in K, q \\in F$.",
+   "en": "Suppose $K$ and $F$ are disjoint sets in a metric space $X, K$ is compact, $F$ is closed. Prove that there exists $\\delta>0$ such that $d(p, q)>\\delta$ if $p \\in K, q \\in F$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_29",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $A \\times B$ es un grupo abeliano si y solo si tanto $A$ como $B$ son abelianos.",
+   "en": "Prove that $A \\times B$ is an abelian group if and only if both $A$ and $B$ are abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_21_6a",
+   "fuente": "Munkres",
+   "es": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ mediante la ecuación $f_{n}(x)=x^{n}$. Muestra que la sucesión $\\left(f_{n}(x)\\right)$ converge para cada $x \\in[0,1]$.",
+   "en": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the equation $f_{n}(x)=x^{n}$. Show that the sequence $\\left(f_{n}(x)\\right)$ converges for each $x \\in[0,1]$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_1_13a",
+   "fuente": "Shakarchi",
+   "es": "Sea $f$ holomorfa en un abierto $\\Omega$. Demuestra que si $\\text{Re}(f)$ es constante, entonces $f$ es constante.",
+   "en": "Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $\\text{Re}(f)$ is constant, then $f$ is constant.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_2_19a",
+   "fuente": "Rudin",
+   "es": "Sean $A$ y $B$ conjuntos cerrados disjuntos en un espacio métrico $X$. Demuestra que están separados.",
+   "en": "If $A$ and $B$ are disjoint closed sets in some metric space $X$, prove that they are separated.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_31_2",
+   "fuente": "Munkres",
+   "es": "Sea $X$ normal. Demuestra que todo par de conjuntos cerrados disjuntos tienen entornos cuyas clausuras son disjuntas.",
+   "en": "Show that if $X$ is normal, every pair of disjoint closed sets have neighborhoods whose closures are disjoint.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_2_26",
+   "fuente": "Pugh",
+   "es": "Demuestra que un conjunto $U \\subset M$ es abierto si y solo si ninguno de sus puntos es límite de su complemento.",
+   "en": "Prove that a set $U \\subset M$ is open if and only if none of its points are limits of its complement.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_5_30",
+   "fuente": "Herstein",
+   "es": "Supongamos que $|G| = pm$, donde $p \\nmid m$ y $p$ es primo. Si $H$ es un subgrupo normal de orden $p$ en $G$, demuestra que $H$ es característico.",
+   "en": "Suppose that $|G| = pm$, where $p \\nmid m$ and $p$ is a prime. If $H$ is a normal subgroup of order $p$ in $G$, prove that $H$ is characteristic.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_3_5",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que la ecuación $7 x^{3}+2=y^{3}$ no tiene soluciones en los enteros.",
+   "en": "Show that the equation $7 x^{3}+2=y^{3}$ has no solution in integers.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_15",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $(a_1a_2\\dots a_n)^{-1} = a_n^{-1}a_{n-1}^{-1}\\dots a_1^{-1}$ para todos $a_1, a_2, \\dots, a_n\\in G$.",
+   "en": "Prove that $(a_1a_2\\dots a_n)^{-1} = a_n^{-1}a_{n-1}^{-1}\\dots a_1^{-1}$ for all $a_1, a_2, \\dots, a_n\\in G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_3_4",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que la ecuación $3 x^{2}+2=y^{2}$ no tiene soluciones en los enteros.",
+   "en": "Show that the equation $3 x^{2}+2=y^{2}$ has no solution in integers.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_13_5a",
+   "fuente": "Munkres",
+   "es": "Muestra que si $\\mathcal{A}$ es una base para una topología sobre $X$, entonces la topología generada por $\\mathcal{A}$ es igual a la intersección de todas las topologías sobre $X$ que contienen a $\\mathcal{A}$.",
+   "en": "Show that if $\\mathcal{A}$ is a basis for a topology on $X$, then the topology generated by $\\mathcal{A}$ equals the intersection of all topologies on $X$ that contain $\\mathcal{A}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_1_6",
+   "fuente": "Axler",
+   "es": "Da un ejemplo de un subconjunto no vacío $U$ de $\\mathbf{R}^2$ tal que $U$ es cerrado bajo la suma y bajo la toma de inversos aditivos (es decir, $-u \\in U$ siempre que $u \\in U$), pero $U$ no es un subespacio de $\\mathbf{R}^2$.",
+   "en": "Give an example of a nonempty subset $U$ of $\\mathbf{R}^2$ such that $U$ is closed under addition and under taking additive inverses (meaning $-u \\in U$ whenever $u \\in U$), but $U$ is not a subspace of $\\mathbf{R}^2$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_7_1_2",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $u$ es una unidad en $R$ entonces también lo es $-u$.",
+   "en": "Prove that if $u$ is a unit in $R$ then so is $-u$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_24_2",
+   "fuente": "Munkres",
+   "es": "Sea $f: S^{1} \\rightarrow \\mathbb{R}$ una aplicación continua. Muestra que existe un punto $x$ de $S^{1}$ tal que $f(x)=f(-x)$.",
+   "en": "Let $f: S^{1} \\rightarrow \\mathbb{R}$ be a continuous map. Show there exists a point $x$ of $S^{1}$ such that $f(x)=f(-x)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_22",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $|G|=132$ entonces $G$ no es simple.",
+   "en": "Prove that if $|G|=132$ then $G$ is not simple.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_2_4_16b",
+   "fuente": "Dummit-Foote",
+   "es": "Muestra que el subgrupo de todas las rotaciones de un grupo diedral es un subgrupo maximal.",
+   "en": "Show that the subgroup of all rotations in a dihedral group is a maximal subgroup.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Putnam|exercise_2000_a2",
+   "fuente": "Putnam",
+   "es": "Demuestra que existen infinitos enteros $n$ tales que $n, n+1, n+2$ son cada uno suma de los cuadrados de dos enteros.",
+   "en": "Prove that there exist infinitely many integers $n$ such that $n, n+1, n+2$ are each the sum of the squares of two integers.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_13",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que un grupo de orden 56 tiene un $p$-subgrupo de Sylow normal para algún primo $p$ que divide a su orden.",
+   "en": "Prove that a group of order 56 has a normal Sylow $p$-subgroup for some prime $p$ dividing its order.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_2_4_16a",
+   "fuente": "Dummit-Foote",
+   "es": "Un subgrupo $M$ de un grupo $G$ se llama subgrupo maximal si $M \\neq G$ y los únicos subgrupos de $G$ que contienen a $M$ son $M$ y $G$. Demuestra que si $H$ es un subgrupo propio del grupo finito $G$, entonces existe un subgrupo maximal de $G$ que contiene a $H$.",
+   "en": "A subgroup $M$ of a group $G$ is called a maximal subgroup if $M \\neq G$ and the only subgroups of $G$ which contain $M$ are $M$ and $G$. Prove that if $H$ is a proper subgroup of the finite group $G$ then there is a maximal subgroup of $G$ containing $H$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_4_6b",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que existe un subgrupo normal que no es característico.",
+   "en": "Prove that there exists a normal subgroup that is not characteristic.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_23_3",
+   "fuente": "Munkres",
+   "es": "Sea $\\left\\{A_{\\alpha}\\right\\}$ una colección de subespacios conexos de $X$; sea $A$ un subconjunto conexo de $X$. Demuestra que si $A \\cap A_{\\alpha} \\neq \\varnothing$ para todo $\\alpha$, entonces $A \\cup\\left(\\bigcup A_{\\alpha}\\right)$ es conexo.",
+   "en": "Let $\\left\\{A_{\\alpha}\\right\\}$ be a collection of connected subspaces of $X$; let $A$ be a connected subset of $X$. Show that if $A \\cap A_{\\alpha} \\neq \\varnothing$ for all $\\alpha$, then $A \\cup\\left(\\bigcup A_{\\alpha}\\right)$ is connected.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_5_5_2",
+   "fuente": "Herstein",
+   "es": "Demuestra que $x^3 - 3x - 1$ es irreducible sobre $\\mathbb{Q}$.",
+   "en": "Prove that $x^3 - 3x - 1$ is irreducible over $\\mathbb{Q}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_24_3a",
+   "fuente": "Munkres",
+   "es": "Sea $f \\colon X \\rightarrow X$ continua. Demuestra que si $X = [0, 1]$, existe un punto $x$ tal que $f(x) = x$. (El punto $x$ se llama punto fijo de $f$.)",
+   "en": "Let $f \\colon X \\rightarrow X$ be continuous. Show that if $X = [0, 1]$, there is a point $x$ such that $f(x) = x$. (The point $x$ is called a fixed point of $f$.)",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_13",
+   "fuente": "Rudin",
+   "es": "Si $x, y$ son complejos, demuestra que $||x|-|y|| \\leq |x-y|$.",
+   "en": "If $x, y$ are complex, prove that $||x|-|y|| \\leq |x-y|$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_3",
+   "fuente": "Rudin",
+   "es": "Sea $f$ una función real continua en un espacio métrico $X$. Sea $Z(f)$ (el conjunto de ceros de $f$) el conjunto de todos los $p \\in X$ en los que $f(p)=0$. Demuestra que $Z(f)$ es cerrado.",
+   "en": "Let $f$ be a continuous real function on a metric space $X$. Let $Z(f)$ (the zero set of $f$ ) be the set of all $p \\in X$ at which $f(p)=0$. Prove that $Z(f)$ is closed.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_6_15",
+   "fuente": "Herstein",
+   "es": "Si $G$ es un grupo abeliano y $G$ tiene un elemento de orden $m$ y uno de orden $n$, donde $m$ y $n$ son primos relativos, demuestra que $G$ tiene un elemento de orden $mn$.",
+   "en": "If $G$ is an abelian group and if $G$ has an element of order $m$ and one of order $n$, where $m$ and $n$ are relatively prime, prove that $G$ has an element of order $mn$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_13_4b2",
+   "fuente": "Munkres",
+   "es": "Sea $\\mathcal{T}_\\alpha$ una familia de topologías sobre $X$. Demuestra que existe una topología única más grande sobre $X$ contenida en todas las colecciones $\\mathcal{T}_\\alpha$.",
+   "en": "Let $\\mathcal{T}_\\alpha$ be a family of topologies on $X$. Show that there is a unique largest topology on $X$ contained in all the collections $\\mathcal{T}_\\alpha$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_6_4",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que los grupos multiplicativos $\\mathbb{R}-\\{0\\}$ y $\\mathbb{C}-\\{0\\}$ no son isomorfos.",
+   "en": "Prove that the multiplicative groups $\\mathbb{R}-\\{0\\}$ and $\\mathbb{C}-\\{0\\}$ are not isomorphic.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_5_1",
+   "fuente": "Rudin",
+   "es": "Sea $f$ definida para todo $x$ real, y supón que $|f(x)-f(y)| \\leq (x-y)^{2}$ para todos los $x$ e $y$ reales. Demuestra que $f$ es constante.",
+   "en": "Let $f$ be defined for all real $x$, and suppose that $|f(x)-f(y)| \\leq (x-y)^{2}$ for all real $x$ and $y$. Prove that $f$ is constant.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_4_2_6",
+   "fuente": "Herstein",
+   "es": "Si $a^2 = 0$ en $R$, muestra que $ax + xa$ conmuta con $a$.",
+   "en": "If $a^2 = 0$ in $R$, show that $ax + xa$ commutes with $a$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_11_6",
+   "fuente": "Herstein",
+   "es": "Si $P$ es un $p$-subgrupo de Sylow de $G$ y $P \\triangleleft G$, demuestra que $P$ es el único $p$-subgrupo de Sylow de $G$.",
+   "en": "If $P$ is a $p$-Sylow subgroup of $G$ and $P \\triangleleft G$, prove that $P$ is the only $p$-Sylow subgroup of $G$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_3_14",
+   "fuente": "Ireland-Rosen",
+   "es": "Sean $p$ y $q$ primos impares distintos tales que $p-1$ divide a $q-1$. Si $(n, p q)=1$, demuestra que $n^{q-1} \\equiv 1(p q)$.",
+   "en": "Let $p$ and $q$ be distinct odd primes such that $p-1$ divides $q-1$. If $(n, p q)=1$, show that $n^{q-1} \\equiv 1(p q)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_34_9",
+   "fuente": "Munkres",
+   "es": "Sea $X$ un espacio compacto de Hausdorff que es la unión de los subespacios cerrados $X_1$ y $X_2$. Si $X_1$ y $X_2$ son metrizables, demuestra que $X$ es metrizable.",
+   "en": "Let $X$ be a compact Hausdorff space that is the union of the closed subspaces $X_1$ and $X_2$. If $X_1$ and $X_2$ are metrizable, show that $X$ is metrizable.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_5_15",
+   "fuente": "Rudin",
+   "es": "Supongamos $a \\in R^{1}$, que $f$ es una función real dos veces derivable en $(a, \\infty)$, y que $M_{0}, M_{1}, M_{2}$ son los supremos de $|f(x)|,\\left|f^{\\prime}(x)\\right|,\\left|f^{\\prime \\prime}(x)\\right|$, respectivamente, en $(a, \\infty)$. Demuestra que $M_{1}^{2} \\leq 4 M_{0} M_{2} .$",
+   "en": "Suppose $a \\in R^{1}, f$ is a twice-differentiable real function on $(a, \\infty)$, and $M_{0}, M_{1}, M_{2}$ are the least upper bounds of $|f(x)|,\\left|f^{\\prime}(x)\\right|,\\left|f^{\\prime \\prime}(x)\\right|$, respectively, on $(a, \\infty)$. Prove that $M_{1}^{2} \\leq 4 M_{0} M_{2} .$",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_2_5_23",
+   "fuente": "Herstein",
+   "es": "Sea $G$ un grupo tal que todos los subgrupos de $G$ son normales en $G$. Si $a, b \\in G$, demuestra que $ba = a^jb$ para algún $j$.",
+   "en": "Let $G$ be a group such that all subgroups of $G$ are normal in $G$. If $a, b \\in G$, prove that $ba = a^jb$ for some $j$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_5_28",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que $x^{4} \\equiv 2(p)$ tiene solución para $p \\equiv 1(4)$ si y solo si $p$ es de la forma $A^{2}+64 B^{2}$.",
+   "en": "Show that $x^{4} \\equiv 2(p)$ has a solution for $p \\equiv 1(4)$ iff $p$ is of the form $A^{2}+64 B^{2}$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_2a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que la operación $\\star$ en $\\mathbb{Z}$ definida por $a\\star b=a-b$ no es conmutativa.",
+   "en": "Prove the the operation $\\star$ on $\\mathbb{Z}$ defined by $a\\star b=a-b$ is not commutative.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_14",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que un grupo de orden 312 tiene un subgrupo de Sylow $p$ normal para algún primo $p$ que divide a su orden.",
+   "en": "Prove that a group of order 312 has a normal Sylow $p$-subgroup for some prime $p$ dividing its order.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_2_28",
+   "fuente": "Rudin",
+   "es": "Demuestra que todo conjunto cerrado en un espacio métrico separable es la unión de un conjunto perfecto (posiblemente vacío) y de un conjunto a lo sumo numerable.",
+   "en": "Prove that every closed set in a separable metric space is the union of a (possibly empty) perfect set and a set which is at most countable.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_29_10",
+   "fuente": "Munkres",
+   "es": "Demuestra que si $X$ es un espacio de Hausdorff que es localmente compacto en el punto $x$, entonces para cada entorno $U$ de $x$ existe un entorno $V$ de $x$ tal que $\\bar{V}$ es compacto y $\\bar{V} \\subset U$.",
+   "en": "Show that if $X$ is a Hausdorff space that is locally compact at the point $x$, then for each neighborhood $U$ of $x$, there is a neighborhood $V$ of $x$ such that $\\bar{V}$ is compact and $\\bar{V} \\subset U$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_18_4",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que 1729 es el menor entero positivo que puede expresarse de dos maneras distintas como suma de dos cubos enteros.",
+   "en": "Show that 1729 is the smallest positive integer expressible as the sum of two different integral cubes in two ways.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_1a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que si $P \\in \\operatorname{Syl}_{p}(G)$ y $H$ es un subgrupo de $G$ que contiene a $P$, entonces $P \\in \\operatorname{Syl}_{p}(H)$.",
+   "en": "Prove that if $P \\in \\operatorname{Syl}_{p}(G)$ and $H$ is a subgroup of $G$ containing $P$ then $P \\in \\operatorname{Syl}_{p}(H)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_12_12",
+   "fuente": "Ireland-Rosen",
+   "es": "Demuestra que $\\sin (\\pi / 12)$ es un número algebraico.",
+   "en": "Show that $\\sin (\\pi / 12)$ is an algebraic number.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Shakarchi|exercise_1_13c",
+   "fuente": "Shakarchi",
+   "es": "Sea $f$ holomorfa en un abierto $\\Omega$. Demuestra que si $|f|$ es constante, entonces $f$ es constante.",
+   "en": "Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $|f|$ is constant, then $f$ is constant.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_29_4",
+   "fuente": "Munkres",
+   "es": "Demuestra que $[0, 1]^\\omega$ no es localmente compacto con la topología uniforme.",
+   "en": "Show that $[0, 1]^\\omega$ is not locally compact in the uniform topology.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_9_4_2a",
+   "fuente": "Dummit-Foote",
+   "es": "Demuestra que $x^4-4x^3+6$ es irreducible en $\\mathbb{Z}[x]$.",
+   "en": "Prove that $x^4-4x^3+6$ is irreducible in $\\mathbb{Z}[x]$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_8",
+   "fuente": "Rudin",
+   "es": "Demuestra que en el cuerpo complejo no se puede definir ningún orden que lo convierta en un cuerpo ordenado.",
+   "en": "Prove that no order can be defined in the complex field that turns it into an ordered field.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_12",
+   "fuente": "Rudin",
+   "es": "Demuestra que una función uniformemente continua compuesta con una función uniformemente continua es uniformemente continua.",
+   "en": "A uniformly continuous function of a uniformly continuous function is uniformly continuous.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_3_26",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $G$ un grupo de permutaciones transitivo sobre el conjunto finito $A$ con $|A|>1$. Muestra que existe algún $\\sigma \\in G$ tal que $\\sigma(a) \\neq a$ para todo $a \\in A$.",
+   "en": "Let $G$ be a transitive permutation group on the finite set $A$ with $|A|>1$. Show that there is some $\\sigma \\in G$ such that $\\sigma(a) \\neq a$ for all $a \\in A$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_3_2_21",
+   "fuente": "Herstein",
+   "es": "Si $\\sigma, \\tau$ son dos permutaciones que no alteran ningún elemento común y $\\sigma \\tau = e$, demuestra que $\\sigma = \\tau = e$.",
+   "en": "If $\\sigma, \\tau$ are two permutations that disturb no common element and $\\sigma \\tau = e$, prove that $\\sigma = \\tau = e$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Herstein|exercise_4_6_2",
+   "fuente": "Herstein",
+   "es": "Demuestra que $f(x) = x^3 + 3x + 2$ es irreducible en $Q[x]$.",
+   "en": "Prove that $f(x) = x^3 + 3x + 2$ is irreducible in $Q[x]$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_1_11a",
+   "fuente": "Rudin",
+   "es": "Si $z$ es un número complejo, demuestra que existe un $r\\geq 0$ y un número complejo $w$ con $| w | = 1$ tales que $z = rw$.",
+   "en": "If $z$ is a complex number, prove that there exists an $r\\geq 0$ and a complex number $w$ with $| w | = 1$ such that $z = rw$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Artin|exercise_10_6_7",
+   "fuente": "Artin",
+   "es": "Demuestra que todo ideal no nulo del anillo de los enteros de Gauss contiene un entero no nulo.",
+   "en": "Prove that every nonzero ideal in the ring of Gauss integers contains a nonzero integer.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Axler|exercise_6_13",
+   "fuente": "Axler",
+   "es": "Supón que $\\left(e_{1}, \\ldots, e_{m}\\right)$ es una lista ortonormal de vectores en $V$. Sea $v \\in V$. Demuestra que $\\|v\\|^{2}=\\left|\\left\\langle v, e_{1}\\right\\rangle\\right|^{2}+\\cdots+\\left|\\left\\langle v, e_{m}\\right\\rangle\\right|^{2}$ si y solo si $v \\in \\operatorname{span}\\left(e_{1}, \\ldots, e_{m}\\right)$.",
+   "en": "Suppose $\\left(e_{1}, \\ldots, e_{m}\\right)$ is an or thonormal list of vectors in $V$. Let $v \\in V$. Prove that $\\|v\\|^{2}=\\left|\\left\\langle v, e_{1}\\right\\rangle\\right|^{2}+\\cdots+\\left|\\left\\langle v, e_{m}\\right\\rangle\\right|^{2}$ if and only if $v \\in \\operatorname{span}\\left(e_{1}, \\ldots, e_{m}\\right)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Pugh|exercise_2_46",
+   "fuente": "Pugh",
+   "es": "Supón que $A, B$ son subconjuntos compactos, disjuntos y no vacíos de $M$. Demuestra que existen $a_0 \\in A$ y $b_0 \\in B$ tales que para todo $a \\in A$ y $b \\in B$ se cumple $d(a_0, b_0) \\leq d(a, b)$.",
+   "en": "Assume that $A, B$ are compact, disjoint, nonempty subsets of $M$. Prove that there are $a_0 \\in A$ and $b_0 \\in B$ such that for all $a \\in A$ and $b \\in B$ we have $d(a_0, b_0) \\leq d(a, b)$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Ireland-Rosen|exercise_4_8",
+   "fuente": "Ireland-Rosen",
+   "es": "Sea $p$ un primo impar. Demuestra que $a$ es una raíz primitiva módulo $p$ si y sólo si $a^{(p-1) / q} \\not \\equiv 1(p)$ para todo divisor primo $q$ de $p-1$.",
+   "en": "Let $p$ be an odd prime. Show that $a$ is a primitive root modulo $p$ iff $a^{(p-1) / q} \\not \\equiv 1(p)$ for all prime divisors $q$ of $p-1$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Munkres|exercise_26_12",
+   "fuente": "Munkres",
+   "es": "Sea $p: X \\rightarrow Y$ una aplicación continua, suprayectiva y cerrada tal que $p^{-1}(\\{y\\})$ es compacto para cada $y \\in Y$. (Una aplicación de este tipo se llama aplicación perfecta.) Demuestra que si $Y$ es compacto, entonces $X$ es compacto.",
+   "en": "Let $p: X \\rightarrow Y$ be a closed continuous surjective map such that $p^{-1}(\\{y\\})$ is compact, for each $y \\in Y$. (Such a map is called a perfect map.) Show that if $Y$ is compact, then $X$ is compact.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_34",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $x$ un elemento de orden infinito en $G$. Demuestra que los elementos $x^{n}, n \\in \\mathbb{Z}$, son todos distintos.",
+   "en": "If $x$ is an element of infinite order in $G$, prove that the elements $x^{n}, n \\in \\mathbb{Z}$ are all distinct.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Rudin|exercise_4_8a",
+   "fuente": "Rudin",
+   "es": "Sea $f$ una función real uniformemente continua en el conjunto acotado $E$ de $R^{1}$. Demuestra que $f$ está acotada en $E$.",
+   "en": "Let $f$ be a real uniformly continuous function on the bounded set $E$ in $R^{1}$. Prove that $f$ is bounded on $E$.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_4_5_28",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $G$ un grupo de orden $105$. Demuestra que si un $3$-subgrupo de Sylow de $G$ es normal, entonces $G$ es abeliano.",
+   "en": "Let $G$ be a group of order 105. Prove that if a Sylow 3-subgroup of $G$ is normal then $G$ is abelian.",
+   "traductor": "claude-haiku-5-5"
+  },
+  {
+   "id": "Dummit-Foote|exercise_1_1_16",
+   "fuente": "Dummit-Foote",
+   "es": "Sea $x$ un elemento de $G$. Demuestra que $x^2=1$ si y solo si $|x|$ es $1$ o $2$.",
+   "en": "Let $x$ be an element of $G$. Prove that $x^2=1$ if and only if $|x|$ is either $1$ or $2$.",
+   "traductor": "claude-haiku-5-5"
   }
  ]
 }

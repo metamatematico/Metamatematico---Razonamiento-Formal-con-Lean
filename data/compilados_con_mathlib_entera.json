@@ -1,0 +1,2066 @@
+{
+"7cceb2b3fa603770": {
+"estado": "SORRY",
+"axiomas": [
+"propext",
+"sorryAx"
+]
+},
+"21263bae5caff051": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"a834b11c2263e82f": {
+"estado": "SUCCESS",
+"axiomas": [
+"Quot.sound",
+"propext"
+]
+},
+"051a0e8de4578c0f": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"4a332660717344c9": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"3a53cbae344110ef": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"dbd8b6b988787441": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"6ffdee9073779369": {
+"estado": "SORRY",
+"axiomas": [
+"propext",
+"sorryAx"
+]
+},
+"0fdb1ec8c4a9778e": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"44c4359df2469c77": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"03e13e73d3b755d0": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"4f87afb79c6013f0": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"73072f57e79d2f60": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"6a7f63d18b645ca5": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"c7ba67444a448cbc": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"55dffe1185d3770e": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"d97f1c74279a8d1e": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"4dd8bd06238aaf3e": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"0774c594cbc710a7": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"7ce858707af93bd3": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"77e8b1f5f6ee96ba": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"4d7140d473caabdb": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"bc6031c17b656e4c": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"5701dbb458e70a6a": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e7ab259d67ba020c": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"144ebf3f7b7138a2": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"ea9f4992bfc4a9bc": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"5d603f1105c2088c": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"6fd74f4180d689f2": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"2d7cca9736c4ad48": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"29e6117dadbcc3f5": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"a44bb52e1b9b6e7e": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"a22bd208e244f79b": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"8d3279fa57afa61a": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"c9227166e5e211c2": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"69d51c2eb382b50e": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"a493eb542f122c98": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"588e932ee329cf07": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"79811473d18ba4e1": {
+"estado": "SORRY",
+"axiomas": [
+"propext",
+"sorryAx"
+]
+},
+"12f67eca658c9b4e": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"31b5daf4f6d98dfe": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"c859fdcb5403086a": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"525914fd540f3d38": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"c208446190f3b3bc": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"da30a9a681dca886": {
+"estado": "ERROR",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"6829f570c69a5099": {
+"estado": "ERROR",
+"axiomas": []
+},
+"73d92468d44a95e9": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"bba9d391b2250e21": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"fb68c1e52b788ae4": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e7ef5c24b941b93f": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"0a4eb62c7a915011": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"95f229de147e40d3": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"d48046fba073366a": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"db927cfd7871b42a": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"f5db3ca6783ffbe3": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"83386b231477cdcd": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"519b18e81de00eb5": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"75c2b2106af8f3b0": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"1bd1708580bf85d4": {
+"estado": "SUCCESS",
+"axiomas": []
+},
+"e9dbad185bc6c426": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"197aa991c975fba1": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"c75b8ab576606a85": {
+"estado": "SIN ELABORAR",
+"axiomas": []
+},
+"7bdc929371109464": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"825529e152761895": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d37cf669a96aa928": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"ec1f19dc8858fb6e": {
+"estado": "SORRY",
+"axiomas": [
+"propext",
+"sorryAx"
+]
+},
+"18411fecc4bf3264": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"e7b4ce8914009e4c": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"ddda74ff32fc9adc": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"672710d97011f742": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"6f99f0978d71cae3": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"657b2a23b22f9b4b": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"54b73f9b3295a3b5": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"363fbf95a2caf09e": {
+"estado": "SIN ELABORAR",
+"axiomas": []
+},
+"8caacf0fe80b0ceb": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"5321980e6d66fdbc": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"0b7db2bbf385dc29": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"6530440f497a2909": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"8c54a0fe37885561": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e17f32aad625bbb8": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"0e09c04afe970b68": {
+"estado": "ERROR",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"92a5201c44df4802": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"118d508f5da28be3": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"65103da865b677a0": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"00bc1148a5199a8f": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d98f4a67545bc3e8": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d76558fb9d19be09": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"a5ef9ec9056c50af": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"82773537f0cce899": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e775eebb665c23fa": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"97d19e04d705b1f4": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"0e2c5bfcaeef331e": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"4d6fab0ac049e665": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"5ba4122a319a99bc": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"f26dd2ec7a2790e5": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e6ff29107fdf10f0": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"7a1aa6b6b20e83a8": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"5a522970b498f62a": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"19bf8b3f5eafdb97": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"88e4f42142de6f76": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"00b8a66fc74da6d0": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d0ea3ec9e5fe2423": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"5d9f348f90c1d53e": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"1d514c5749bbe9cf": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d3eab891f38a8697": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d2d9ea5f18a123b8": {
+"estado": "SIN ELABORAR",
+"axiomas": []
+},
+"229191a19d40489f": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"d5d84fd013b20cda": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"d4299e7e8b3af038": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"931c1fec59ae44cc": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"78fd3f58398b33f3": {
+"estado": "SUCCESS",
+"axiomas": [
+"Quot.sound",
+"propext"
+]
+},
+"204647be25a93c4e": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"cb22cb302505acdd": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"39ae3af7b5558da0": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"5901d78fb767a38c": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e2a2cf1bb1a82e1d": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"9bf8e0e35f3fa118": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"1cf5c7dedc569dda": {
+"estado": "SORRY",
+"axiomas": [
+"propext",
+"sorryAx"
+]
+},
+"0442e6724a5c6801": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"318e4a3baedc5d6f": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"0e812114631944a2": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"17b996114876c97d": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"4b46921547ca487d": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"0399aa4ff2c756f7": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"fbac601284ca4a4b": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"9bd21a8b386d30fc": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"eab448f5ee1b0d3d": {
+"estado": "ERROR",
+"axiomas": []
+},
+"40ae2a598f035eb8": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"5f31e441265a9693": {
+"estado": "ERROR",
+"axiomas": []
+},
+"52205b45b6f590ef": {
+"estado": "ERROR",
+"axiomas": []
+},
+"67786033b118cc1c": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"fdec44b909983711": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"ed16bb787ee1e98d": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"7c3c4652ecbf63a6": {
+"estado": "ERROR",
+"axiomas": []
+},
+"d39148b19e379a7c": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d45c6edeebaf1113": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"6e8f84a64a041106": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"1cb81a6ce7ce3162": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"0355ba083dbde7c6": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"45d48d141d83bbcc": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"f915299d1cbdfb42": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"c186671382badb70": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"35423b605beb9a5f": {
+"estado": "SORRY",
+"axiomas": [
+"propext",
+"sorryAx"
+]
+},
+"72f7f5f60bc286ba": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"cfde6752edfb3f9e": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"6ae80cc4a220699e": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"8646cbbd3e9a5bca": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e15f318ad7c9e440": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"a0c457c4efb5bad5": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"4da861e84e82b1b7": {
+"estado": "SUCCESS",
+"axiomas": []
+},
+"fba74ae3dcf60693": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"73aa0f7dc0ac2af5": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"54778d0138ab80bc": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"362bc53257188f2c": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"0cb88bc69b36cc79": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"7323fff5ded5a71a": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"4c088d8f97f267c5": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"7477f5bdb4eb3395": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"45ee977098a3baab": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d1eb1f95af6a0a04": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"1c725d467cfb20c4": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e71f1408007c97b2": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"1bf6ed5ffc83ac2d": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"3b05cfdd8d3ffafd": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"d394430fc87084a7": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"2bbe4177570db473": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"48f3141ccd5c026c": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"7b95b23890dddd85": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"507d556e731ca655": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"4bb4c9cc117b269f": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"30dd535ba983e336": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"0288738678cb3c54": {
+"estado": "ERROR",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"3429e445c8c8ad06": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"79f8e6e054c39be2": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"fd5c5974c0843649": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"41e60d11b5337c70": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"7c73ca4bb4aab356": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"3f829241be0f4ec4": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"1c4de3d8a4a74934": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"c166c06dd9927526": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"7443bf6f7179b406": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"233c0af043d56250": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"e2def0e0ea2e9985": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"fadafd9bc3d80355": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"ee5c797d8d05a27d": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"f3f84460e1d6b6fa": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"3b94e5bb7114357a": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"fe8e9f4bbba9c047": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d7accccb5088e5b5": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"2856b904bdcec1c7": {
+"estado": "ERROR",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"92633b96af0764f3": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"965a788ca8523743": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"8143612049609c88": {
+"estado": "SUCCESS",
+"axiomas": [
+"Quot.sound",
+"propext"
+]
+},
+"0af405cc0b6815d2": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"d5e328f890f1c7f3": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"f2fd6c8f0d1d868e": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"a64bda92ca35ca37": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"b7272e699202af3b": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"05c747c29b3ebc5d": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"a9c5e7fe1843651f": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"7afc6b5f65b602cb": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"3151aa7d919c28d1": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"eb92ffc5f2006c46": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"39ba11d4dc5909cd": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"c4e3221dda488563": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"b1a3d248700c16e3": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"24cb6dd71e1259b0": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"a50f0b5ccf5da977": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"d84663497c0e89c5": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"4837e588877ff5b7": {
+"estado": "SUCCESS",
+"axiomas": [
+"Quot.sound",
+"propext"
+]
+},
+"8e2b2dc110146456": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"14caa1c8b5155ddb": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"c26894384ea29ca3": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"03857f2f31bb4ccc": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"410d88e7fe700401": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"d56cf2b828227c4b": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"6fdf4f3a03d8a198": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"be558d65d3f3c414": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"130322a417e084c6": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"7612ce830ac4b502": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"0d52ce48161eab4b": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"644919c99240554b": {
+"estado": "ERROR",
+"axiomas": [
+"sorryAx"
+]
+},
+"80bdf1e6e8825fc0": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"335ecc9028b6ba30": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"2be80ee45efb9ab5": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"6e5cdd05eb219295": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"8819b48aa7641ca7": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"f1f966dfbecd1c2c": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"1b6b4aed77ea9ba6": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"20bfd185f749eb71": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"934fc369080b108e": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"1328c9f25180e264": {
+"estado": "SORRY",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"fb5aeffca6755540": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"9ddd7f262b1033fc": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"bab85ad66eb81a9a": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"62c6f53e0f91e93f": {
+"estado": "SORRY",
+"axiomas": [
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"ddee348a80e5789a": {
+"estado": "ERROR",
+"axiomas": []
+},
+"c4d81186f44d9562": {
+"estado": "ERROR",
+"axiomas": []
+},
+"516094f0f53be8c8": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"1531bb8f1066e70d": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"3362f3d0f7954bb4": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"aa0054d3ddd85828": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"8dc013c1641052db": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"147e4f2f881f6f0f": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"d71c88e03cf57ca1": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"736bc1214318c53a": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"773925c9297b9d6d": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"7bd8cbde3d9af5a1": {
+"estado": "SUCCESS",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext"
+]
+},
+"0ba23dbb40b33ffc": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+},
+"2ae791f190bab2fa": {
+"estado": "ERROR",
+"axiomas": [
+"Classical.choice",
+"Quot.sound",
+"propext",
+"sorryAx"
+]
+}
+}

@@ -10,7 +10,7 @@
   "mitades": {
    "A": {
     "campana": "E:\\Metamatematico\\data\\campana_banco_a_2026-10-26.json",
-    "suelo": "E:\\Metamatematico\\data\\linea_base_banco_a_2026-10-26.json",
+    "suelo": "E:\\Metamatematico\\data\\linea_base_banco_a_sin_cortar_2026-10-27.json",
     "grabaciones": "E:\\Metamatematico\\data\\grabaciones\\formalizaciones_banco_a_2026-10-26.jsonl"
    }
   },
@@ -34,10 +34,10 @@
   "total": 246,
   "por_rama": {
    "modelo-solo": {
-    "SUCCESS": 34,
-    "ERROR": 29,
-    "SORRY": 38,
-    "SIN ELABORAR": 22
+    "SUCCESS": 41,
+    "ERROR": 31,
+    "SORRY": 43,
+    "SIN ELABORAR": 8
    },
    "completo": {
     "SORRY": 57,
@@ -49,13 +49,13 @@
   "como_ramas_con_mathlib_entera": null,
   "discrepancias": [],
   "fallos": {
-   "sorry": 95,
-   "otro": 35,
-   "sintaxis": 15,
-   "nombre que no existe": 10,
-   "tipos o uso de la API": 8,
-   "instancia que no se sintetiza": 3,
-   "táctica que no existe": 2
+   "sorry": 100,
+   "otro": 24,
+   "nombre que no existe": 12,
+   "tipos o uso de la API": 11,
+   "sintaxis": 7,
+   "instancia que no se sintetiza": 4,
+   "táctica que no existe": 3
   },
   "nombres_que_no_existen": [
    {
@@ -67,6 +67,16 @@
     "rama": "modelo-solo",
     "consulta": "Supón que $T \\in \\mathcal{L}(V)$. Demuestra que si $U_{1}, \\ldots, U_{m}$ son subespacios de $V$ invariantes bajo $T$, entonces $U_{1}+\\cdots+U_{m}$ es invariante bajo $T$.",
     "nombre": "Submodule.sum_induction"
+   },
+   {
+    "rama": "modelo-solo",
+    "consulta": "Demuestra que hay una cantidad infinita de soluciones de $x^2 = -1$ en los cuaterniones.",
+    "nombre": "Quaternion.imI"
+   },
+   {
+    "rama": "modelo-solo",
+    "consulta": "Demuestra que $\\mathbb{R} \\times \\mathbb{R}$ con la topología del orden lexicográfico (orden del diccionario) es metrizable.",
+    "nombre": "MetrizableSpace"
    },
    {
     "rama": "modelo-solo",
@@ -110,8 +120,14 @@
    }
   ],
   "suelo_como_la_linea_base": {
-   "iguales": 123,
-   "distintos": []
+   "iguales": 122,
+   "distintos": [
+    {
+     "id": "Rudin|exercise_4_5b",
+     "linea_base": "ERROR",
+     "censo": "SUCCESS"
+    }
+   ]
   }
  },
  "ruido_de_muestreo": {},
@@ -120,12 +136,12 @@
   "consultas": 123,
   "elegidos": 615,
   "juzgados": 503,
-  "pertinentes": 144,
-  "tasa": 0.286,
-  "nulo": 0.019,
-  "mismo_modulo": 156,
-  "tasa_mismo_modulo": 0.31,
-  "nulo_mismo_modulo": 0.023,
+  "pertinentes": 147,
+  "tasa": 0.292,
+  "nulo": 0.02,
+  "mismo_modulo": 159,
+  "tasa_mismo_modulo": 0.316,
+  "nulo_mismo_modulo": 0.025,
   "por_clase": {
    "AREA": {
     "juzgados": 8,
@@ -138,30 +154,30 @@
    },
    "CONCEPTO": {
     "juzgados": 265,
-    "pertinentes": 117,
-    "tasa": 0.442,
-    "nulo": 0.017,
-    "mismo_modulo": 129,
-    "tasa_mismo_modulo": 0.487,
-    "nulo_mismo_modulo": 0.025
+    "pertinentes": 119,
+    "tasa": 0.449,
+    "nulo": 0.018,
+    "mismo_modulo": 131,
+    "tasa_mismo_modulo": 0.494,
+    "nulo_mismo_modulo": 0.026
    },
    "MODULO": {
     "juzgados": 226,
-    "pertinentes": 22,
-    "tasa": 0.097,
-    "nulo": 0.015,
-    "mismo_modulo": 22,
-    "tasa_mismo_modulo": 0.097,
-    "nulo_mismo_modulo": 0.015
+    "pertinentes": 23,
+    "tasa": 0.102,
+    "nulo": 0.017,
+    "mismo_modulo": 23,
+    "tasa_mismo_modulo": 0.102,
+    "nulo_mismo_modulo": 0.017
    },
    "TACTICA": {
     "juzgados": 4,
     "pertinentes": 1,
     "tasa": 0.25,
-    "nulo": 0.143,
+    "nulo": 0.231,
     "mismo_modulo": 1,
     "tasa_mismo_modulo": 0.25,
-    "nulo_mismo_modulo": 0.143
+    "nulo_mismo_modulo": 0.231
    }
   },
   "ajenos": [
@@ -186,17 +202,17 @@
     "clase": "MODULO"
    },
    {
-    "id": "mathlib-topology-order",
-    "veces": 9,
-    "clase": "MODULO"
-   },
-   {
     "id": "left-invariant-derivations",
     "veces": 8,
     "clase": "CONCEPTO"
    },
    {
     "id": "mathlib-topology-compactness",
+    "veces": 8,
+    "clase": "MODULO"
+   },
+   {
+    "id": "mathlib-topology-order",
     "veces": 8,
     "clase": "MODULO"
    },
@@ -261,11 +277,6 @@
     "clase": "CONCEPTO"
    },
    {
-    "id": "cardinals",
-    "veces": 4,
-    "clase": "CONCEPTO"
-   },
-   {
     "id": "complex-analysis",
     "veces": 4,
     "clase": "CONCEPTO"
@@ -319,6 +330,11 @@
     "id": "area-grouptheory",
     "veces": 3,
     "clase": "AREA"
+   },
+   {
+    "id": "cardinals",
+    "veces": 3,
+    "clase": "CONCEPTO"
    },
    {
     "id": "differential-topology",
@@ -566,11 +582,6 @@
     "clase": "CONCEPTO"
    },
    {
-    "id": "sylow-theory",
-    "veces": 2,
-    "clase": "CONCEPTO"
-   },
-   {
     "id": "unit-circle",
     "veces": 2,
     "clase": "CONCEPTO"
@@ -791,6 +802,11 @@
     "clase": "CONCEPTO"
    },
    {
+    "id": "sylow-theory",
+    "veces": 1,
+    "clase": "CONCEPTO"
+   },
+   {
     "id": "unique-factorization",
     "veces": 1,
     "clase": "CONCEPTO"
@@ -805,14 +821,36 @@
  "vocabulario": {
   "ofrecidos": 295,
   "usado_en_completo": 111,
-  "usado_por_el_modelo_solo": 97,
+  "usado_por_el_modelo_solo": 107,
   "consultas_con_nombres": 97
  },
  "huecos": {
-  "constantes": 61,
-  "consultas_con_hueco": 43,
-  "consultas_que_verifican": 50,
+  "constantes": 64,
+  "consultas_con_hueco": 47,
+  "consultas_que_verifican": 55,
   "propuestas": [
+   {
+    "constante": "Countable",
+    "modulo": "Mathlib.Data.Countable.Defs",
+    "clase": "clase",
+    "area": "",
+    "consultas": [
+     "Demuestra que los números racionales son numerables",
+     "Demuestra que el conjunto de partes de N no es numerable",
+     "Demuestra que un espacio métrico conexo que tiene más de un punto es no numerable."
+    ],
+    "n_consultas": 3,
+    "ramas": [
+     "completo",
+     "modelo-solo"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "cardinals",
+     "metric-spaces",
+     "p-adic-valuations"
+    ]
+   },
    {
     "constante": "Fintype.card",
     "modulo": "Mathlib.Data.Fintype.Card",
@@ -945,26 +983,6 @@
     ]
    },
    {
-    "constante": "Countable",
-    "modulo": "Mathlib.Data.Countable.Defs",
-    "clase": "clase",
-    "area": "",
-    "consultas": [
-     "Demuestra que los números racionales son numerables",
-     "Demuestra que el conjunto de partes de N no es numerable"
-    ],
-    "n_consultas": 2,
-    "ramas": [
-     "completo",
-     "modelo-solo"
-    ],
-    "conceptos_afines": [],
-    "elegidos_por_la_consulta": [
-     "cardinals",
-     "p-adic-valuations"
-    ]
-   },
-   {
     "constante": "Even",
     "modulo": "Mathlib.Algebra.Group.Even",
     "clase": "def",
@@ -998,6 +1016,33 @@
      "finite-sets",
      "finite-sums",
      "group-theory"
+    ]
+   },
+   {
+    "constante": "Polynomial.X",
+    "modulo": "Mathlib.Algebra.Polynomial.Basic",
+    "clase": "def",
+    "area": "Algebra",
+    "consultas": [
+     "Demuestra que en el anillo $\\mathbb{Z}[x]$ se tiene $(2) \\cap(x)=(2 x)$.",
+     "Si $p$ es primo, demuestra que $q(x) = 1 + x + x^2 + \\cdots x^{p - 1}$ es irreducible en $Q[x]$."
+    ],
+    "n_consultas": 2,
+    "ramas": [
+     "completo",
+     "modelo-solo"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "polynomial-rings",
+      "afinidad": 4
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "polynomial-rings",
+     "prime-factorization",
+     "prime-number-theorem",
+     "ring-theory"
     ]
    },
    {
@@ -1082,6 +1127,39 @@
     "elegidos_por_la_consulta": [
      "complex-analysis",
      "complex-geometry"
+    ]
+   },
+   {
+    "constante": "ContinuousOn",
+    "modulo": "Mathlib.Topology.Defs.Filter",
+    "clase": "def",
+    "area": "Topology",
+    "consultas": [
+     "Demuestra que toda función continua en un compacto alcanza su máximo",
+     "Demuestra que existen un conjunto $E \\subset \\mathbb{R}$ y una función real continua $f$ definida en $E$ tales que no existe ninguna función real continua $g$ en $\\mathbb{R}$ con $g(x)=f(x)$ para todo $x \\in E$."
+    ],
+    "n_consultas": 2,
+    "ramas": [
+     "modelo-solo"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "compactness",
+      "afinidad": 4
+     },
+     {
+      "concepto": "limits-continuity",
+      "afinidad": 4
+     },
+     {
+      "concepto": "point-set-topology",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "compactness",
+     "limits-continuity",
+     "real-analysis"
     ]
    },
    {
@@ -1333,6 +1411,31 @@
     ]
    },
    {
+    "constante": "Finset.Icc",
+    "modulo": "Mathlib.Order.Interval.Finset.Defs",
+    "clase": "def",
+    "area": "OrderTheory",
+    "consultas": [
+     "Demuestra que $\\left(\\sum_{j=1}^{n} a_{j} b_{j}\\right)^{2} \\leq\\left(\\sum_{j=1}^{n} j a_{j}{ }^{2}\\right)\\left(\\sum_{j=1}^{n} \\frac{b_{j}{ }^{2}}{j}\\right)$ para todos los números reales $a_{1}, \\ldots, a_{n}$ y $b_{1}, \\ldots, b_{n}$."
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "modelo-solo"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "intervals",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "left-invariant-derivations",
+     "p-adic-valuations",
+     "real-analysis"
+    ]
+   },
+   {
     "constante": "HomologicalComplex.homology",
     "modulo": "Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex",
     "clase": "def",
@@ -1397,6 +1500,40 @@
     ]
    },
    {
+    "constante": "Ideal.IsMaximal",
+    "modulo": "Mathlib.RingTheory.Ideal.Maximal",
+    "clase": "clase",
+    "area": "RingTheory",
+    "consultas": [
+     "Sea $R$ un anillo y sea $M$ un ideal de $R$. Supón que todo elemento de $R$ que no está en $M$ es una unidad de $R$. Demuestra que $M$ es un ideal maximal y que, además, es el único ideal maximal de $R$."
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "modelo-solo"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "commutative-algebra",
+      "afinidad": 3
+     },
+     {
+      "concepto": "ideals-quotient-rings",
+      "afinidad": 3
+     },
+     {
+      "concepto": "ring-theory",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "different-ideal",
+     "ideals-quotient-rings",
+     "ring-theory",
+     "unit-circle"
+    ]
+   },
+   {
     "constante": "IsDomain",
     "modulo": "Mathlib.Algebra.Ring.Defs",
     "clase": "clase",
@@ -1425,6 +1562,40 @@
     ],
     "elegidos_por_la_consulta": [
      "riemann-integration"
+    ]
+   },
+   {
+    "constante": "IsUnit",
+    "modulo": "Mathlib.Algebra.Group.Units.Defs",
+    "clase": "def",
+    "area": "Algebra",
+    "consultas": [
+     "Sea $R$ un anillo y sea $M$ un ideal de $R$. Supón que todo elemento de $R$ que no está en $M$ es una unidad de $R$. Demuestra que $M$ es un ideal maximal y que, además, es el único ideal maximal de $R$."
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "completo",
+     "modelo-solo"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "abelian-groups",
+      "afinidad": 3
+     },
+     {
+      "concepto": "group-actions",
+      "afinidad": 3
+     },
+     {
+      "concepto": "group-homomorphisms",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": [
+     "different-ideal",
+     "ideals-quotient-rings",
+     "ring-theory",
+     "unit-circle"
     ]
    },
    {
@@ -1870,61 +2041,6 @@
     "elegidos_por_la_consulta": []
    },
    {
-    "constante": "ContinuousOn",
-    "modulo": "Mathlib.Topology.Defs.Filter",
-    "clase": "def",
-    "area": "Topology",
-    "consultas": [
-     "Demuestra que toda función continua en un compacto alcanza su máximo"
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "modelo-solo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "compactness",
-      "afinidad": 4
-     },
-     {
-      "concepto": "limits-continuity",
-      "afinidad": 4
-     },
-     {
-      "concepto": "point-set-topology",
-      "afinidad": 3
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "compactness",
-     "limits-continuity"
-    ]
-   },
-   {
-    "constante": "Finset.Icc",
-    "modulo": "Mathlib.Order.Interval.Finset.Defs",
-    "clase": "def",
-    "area": "OrderTheory",
-    "consultas": [
-     "Demuestra que $\\left(\\sum_{j=1}^{n} a_{j} b_{j}\\right)^{2} \\leq\\left(\\sum_{j=1}^{n} j a_{j}{ }^{2}\\right)\\left(\\sum_{j=1}^{n} \\frac{b_{j}{ }^{2}}{j}\\right)$ para todos los números reales $a_{1}, \\ldots, a_{n}$ y $b_{1}, \\ldots, b_{n}$."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "intervals",
-      "afinidad": 3
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "left-invariant-derivations",
-     "p-adic-valuations",
-     "real-analysis"
-    ]
-   },
-   {
     "constante": "Finset.range",
     "modulo": "Mathlib.Data.Finset.Range",
     "clase": "def",
@@ -1964,39 +2080,6 @@
     "elegidos_por_la_consulta": []
    },
    {
-    "constante": "Ideal.IsMaximal",
-    "modulo": "Mathlib.RingTheory.Ideal.Maximal",
-    "clase": "clase",
-    "area": "RingTheory",
-    "consultas": [
-     "Sea $R$ un anillo y sea $M$ un ideal de $R$. Supón que todo elemento de $R$ que no está en $M$ es una unidad de $R$. Demuestra que $M$ es un ideal maximal y que, además, es el único ideal maximal de $R$."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "commutative-algebra",
-      "afinidad": 3
-     },
-     {
-      "concepto": "ideals-quotient-rings",
-      "afinidad": 3
-     },
-     {
-      "concepto": "ring-theory",
-      "afinidad": 3
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "different-ideal",
-     "ideals-quotient-rings",
-     "ring-theory",
-     "unit-circle"
-    ]
-   },
-   {
     "constante": "Infinite",
     "modulo": "Mathlib.Data.Finite.Defs",
     "clase": "clase",
@@ -2013,6 +2096,34 @@
      "cardinals",
      "p-adic-valuations"
     ]
+   },
+   {
+    "constante": "IsClosed",
+    "modulo": "Mathlib.Topology.Defs.Basic",
+    "clase": "clase",
+    "area": "Topology",
+    "consultas": [
+     "Demuestra que un subespacio cerrado de un espacio normal es normal."
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "modelo-solo"
+    ],
+    "conceptos_afines": [
+     {
+      "concepto": "point-set-topology",
+      "afinidad": 4
+     },
+     {
+      "concepto": "compactness",
+      "afinidad": 3
+     },
+     {
+      "concepto": "limits-continuity",
+      "afinidad": 3
+     }
+    ],
+    "elegidos_por_la_consulta": []
    },
    {
     "constante": "IsConnected",
@@ -2150,39 +2261,6 @@
     ]
    },
    {
-    "constante": "IsUnit",
-    "modulo": "Mathlib.Algebra.Group.Units.Defs",
-    "clase": "def",
-    "area": "Algebra",
-    "consultas": [
-     "Sea $R$ un anillo y sea $M$ un ideal de $R$. Supón que todo elemento de $R$ que no está en $M$ es una unidad de $R$. Demuestra que $M$ es un ideal maximal y que, además, es el único ideal maximal de $R$."
-    ],
-    "n_consultas": 1,
-    "ramas": [
-     "completo"
-    ],
-    "conceptos_afines": [
-     {
-      "concepto": "abelian-groups",
-      "afinidad": 3
-     },
-     {
-      "concepto": "group-actions",
-      "afinidad": 3
-     },
-     {
-      "concepto": "group-homomorphisms",
-      "afinidad": 3
-     }
-    ],
-    "elegidos_por_la_consulta": [
-     "different-ideal",
-     "ideals-quotient-rings",
-     "ring-theory",
-     "unit-circle"
-    ]
-   },
-   {
     "constante": "Nat.primeFactorsList",
     "modulo": "Mathlib.Data.Nat.Factors",
     "clase": "def",
@@ -2210,28 +2288,44 @@
     ]
    },
    {
-    "constante": "Polynomial.X",
-    "modulo": "Mathlib.Algebra.Polynomial.Basic",
-    "clase": "def",
-    "area": "Algebra",
+    "constante": "Nontrivial",
+    "modulo": "Mathlib.Logic.Nontrivial.Defs",
+    "clase": "clase",
+    "area": "Logic",
     "consultas": [
-     "Si $p$ es primo, demuestra que $q(x) = 1 + x + x^2 + \\cdots x^{p - 1}$ es irreducible en $Q[x]$."
+     "Sea $R$ un anillo y sea $M$ un ideal de $R$. Supón que todo elemento de $R$ que no está en $M$ es una unidad de $R$. Demuestra que $M$ es un ideal maximal y que, además, es el único ideal maximal de $R$."
     ],
     "n_consultas": 1,
     "ramas": [
-     "completo"
+     "modelo-solo"
+    ],
+    "conceptos_afines": [],
+    "elegidos_por_la_consulta": [
+     "different-ideal",
+     "ideals-quotient-rings",
+     "ring-theory",
+     "unit-circle"
+    ]
+   },
+   {
+    "constante": "NormalSpace",
+    "modulo": "Mathlib.Topology.Separation.Regular",
+    "clase": "clase",
+    "area": "Topology",
+    "consultas": [
+     "Demuestra que un subespacio cerrado de un espacio normal es normal."
+    ],
+    "n_consultas": 1,
+    "ramas": [
+     "modelo-solo"
     ],
     "conceptos_afines": [
      {
-      "concepto": "polynomial-rings",
-      "afinidad": 4
+      "concepto": "separation-axioms",
+      "afinidad": 3
      }
     ],
-    "elegidos_por_la_consulta": [
-     "polynomial-rings",
-     "prime-factorization",
-     "prime-number-theorem"
-    ]
+    "elegidos_por_la_consulta": []
    },
    {
     "constante": "Polynomial.natDegree",
@@ -2473,6 +2567,16 @@
    },
    {
     "constante": "Norm.norm",
+    "tipo": "notación",
+    "n_consultas": 1
+   },
+   {
+    "constante": "Set.Elem",
+    "tipo": "coerción",
+    "n_consultas": 1
+   },
+   {
+    "constante": "Top.top",
     "tipo": "notación",
     "n_consultas": 1
    },
@@ -5824,16 +5928,23 @@
     "como_se_grabo": false
    },
    "nombres_ofrecidos": {},
-   "referencia": "ninguna elabora",
+   "referencia": "ninguna verifica; elaboran: modelo-solo",
    "nodos": [],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
+     "estado": "ERROR",
+     "enunciado": [
+      "Continuous",
+      "Filter.Tendsto",
+      "Real",
+      "nhds"
+     ],
+     "prueba": [
+      "Nat"
+     ],
+     "elabora": true,
      "nombres_usados": [],
-     "fallo": "otro"
+     "fallo": "sintaxis"
     },
     "completo": {
      "estado": "SIN ELABORAR",
@@ -5845,7 +5956,9 @@
     }
    },
    "huecos": [],
-   "sin_verificar_pide": []
+   "sin_verificar_pide": [
+    "nhds"
+   ]
   },
   {
    "id": "Dummit-Foote|exercise_8_3_4",
@@ -6064,7 +6177,7 @@
      "Cardinal"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "verifican: modelo-solo",
    "nodos": [
     {
      "id": "metric-spaces",
@@ -6076,9 +6189,9 @@
     {
      "id": "cardinals",
      "clase": "CONCEPTO",
-     "pertinente": false,
-     "por": "no usa Cardinal",
-     "mismo_modulo": false
+     "pertinente": true,
+     "por": "Cardinal",
+     "mismo_modulo": true
     },
     {
      "id": "mathlib-geometry-euclidean",
@@ -6104,12 +6217,47 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
-     "nombres_usados": [],
-     "fallo": "otro"
+     "estado": "SUCCESS",
+     "enunciado": [
+      "ConnectedSpace",
+      "Countable",
+      "MetricSpace"
+     ],
+     "prueba": [
+      "Cardinal",
+      "Cardinal.aleph0",
+      "Cardinal.aleph0_lt_continuum",
+      "Cardinal.continuum",
+      "Cardinal.mk",
+      "Cardinal.mk_Icc_real",
+      "Cardinal.mk_le_aleph0_iff",
+      "Continuous",
+      "Continuous.dist",
+      "Dist.dist",
+      "IsPreconnected",
+      "IsPreconnected.Icc_subset",
+      "Real",
+      "Set",
+      "Set.Countable",
+      "Set.Countable.mono",
+      "Set.Elem",
+      "Set.Icc",
+      "Set.countable_coe_iff",
+      "Set.countable_range",
+      "Set.range",
+      "continuous_const",
+      "continuous_id",
+      "dist_pos",
+      "dist_self",
+      "isPreconnected_range",
+      "not_le"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "MetricSpace",
+      "Cardinal"
+     ],
+     "fallo": ""
     },
     "completo": {
      "estado": "SORRY",
@@ -6128,10 +6276,10 @@
      "fallo": "sorry"
     }
    },
-   "huecos": [],
-   "sin_verificar_pide": [
+   "huecos": [
     "Countable"
-   ]
+   ],
+   "sin_verificar_pide": []
   },
   {
    "id": "Rudin|exercise_2_24",
@@ -6213,7 +6361,7 @@
      "prueba": [],
      "elabora": false,
      "nombres_usados": [],
-     "fallo": "sintaxis"
+     "fallo": "táctica que no existe"
     },
     "completo": {
      "estado": "SORRY",
@@ -6654,7 +6802,7 @@
     "como_se_grabo": true
    },
    "nombres_ofrecidos": {},
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "infinite-places",
@@ -6687,12 +6835,103 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
+     "estado": "ERROR",
+     "enunciado": [
+      "Quaternion",
+      "Real",
+      "Set.Infinite",
+      "setOf"
+     ],
+     "prueba": [
+      "Int",
+      "Int.rawCast",
+      "Mathlib.Meta.NormNum.IsInt.of_raw",
+      "Mathlib.Meta.NormNum.IsInt.to_isNat",
+      "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+      "Mathlib.Meta.NormNum.IsNat.of_raw",
+      "Mathlib.Meta.NormNum.IsNat.to_isInt",
+      "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+      "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+      "Mathlib.Meta.NormNum.isInt_add",
+      "Mathlib.Meta.NormNum.isInt_mul",
+      "Mathlib.Meta.NormNum.isNat_add",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+      "Mathlib.Tactic.Linarith.lt_irrefl",
+      "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+      "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+      "Mathlib.Tactic.Ring.add_congr",
+      "Mathlib.Tactic.Ring.add_mul",
+      "Mathlib.Tactic.Ring.add_overlap_pf_zero",
+      "Mathlib.Tactic.Ring.add_pf_add_gt",
+      "Mathlib.Tactic.Ring.add_pf_add_lt",
+      "Mathlib.Tactic.Ring.add_pf_add_overlap_zero",
+      "Mathlib.Tactic.Ring.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.add_pf_zero_add",
+      "Mathlib.Tactic.Ring.atom_pf",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.cast_zero",
+      "Mathlib.Tactic.Ring.mul_add",
+      "Mathlib.Tactic.Ring.mul_congr",
+      "Mathlib.Tactic.Ring.mul_pf_left",
+      "Mathlib.Tactic.Ring.mul_pf_right",
+      "Mathlib.Tactic.Ring.mul_pow",
+      "Mathlib.Tactic.Ring.mul_pp_pf_overlap",
+      "Mathlib.Tactic.Ring.mul_zero",
+      "Mathlib.Tactic.Ring.neg_add",
+      "Mathlib.Tactic.Ring.neg_congr",
+      "Mathlib.Tactic.Ring.neg_mul",
+      "Mathlib.Tactic.Ring.neg_one_mul",
+      "Mathlib.Tactic.Ring.neg_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Mathlib.Tactic.Ring.one_mul",
+      "Mathlib.Tactic.Ring.one_pow",
+      "Mathlib.Tactic.Ring.pow_add",
+      "Mathlib.Tactic.Ring.pow_congr",
+      "Mathlib.Tactic.Ring.pow_zero",
+      "Mathlib.Tactic.Ring.single_pow",
+      "Mathlib.Tactic.Ring.sub_congr",
+      "Mathlib.Tactic.Ring.sub_pf",
+      "Mathlib.Tactic.Ring.zero_mul",
+      "MulZeroClass.mul_zero",
+      "MulZeroClass.zero_mul",
+      "Nat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Nat.rawCast",
+      "QuaternionAlgebra",
+      "QuaternionAlgebra.ext",
+      "QuaternionAlgebra.imI",
+      "QuaternionAlgebra.imJ",
+      "QuaternionAlgebra.imK",
+      "QuaternionAlgebra.mk",
+      "QuaternionAlgebra.re",
+      "Real.cos",
+      "Real.pi",
+      "Real.pi_pos",
+      "Real.sin",
+      "Real.sin_sq_add_cos_sq",
+      "Set",
+      "Set.InjOn",
+      "Set.Ioo",
+      "Set.Ioo_infinite",
+      "Set.infinite_of_injOn_mapsTo",
+      "add_zero",
+      "mul_neg",
+      "mul_one",
+      "neg_eq_zero",
+      "neg_mul",
+      "neg_neg",
+      "neg_zero",
+      "one_mul",
+      "sub_eq_zero_of_eq",
+      "sub_self",
+      "sub_zero",
+      "zero_add"
+     ],
+     "elabora": true,
      "nombres_usados": [],
-     "fallo": "otro"
+     "fallo": "nombre que no existe"
     },
     "completo": {
      "estado": "ERROR",
@@ -6882,7 +7121,7 @@
      "Continuous"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "point-set-topology",
@@ -6922,10 +7161,24 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
+     "estado": "ERROR",
+     "enunciado": [
+      "Compl.compl",
+      "Nat",
+      "Set",
+      "Set.Infinite",
+      "Set.univ"
+     ],
+     "prueba": [
+      "Set.ext",
+      "Set.finite_singleton",
+      "Set.infinite_of_forall_exists_gt",
+      "Set.mem_singleton_iff._simp_1",
+      "Set.singleton_ne_empty._simp_1",
+      "one_ne_zero._simp_1",
+      "setOf"
+     ],
+     "elabora": true,
      "nombres_usados": [],
      "fallo": "otro"
     },
@@ -7279,12 +7532,12 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
+     "estado": "ERROR",
      "enunciado": [],
      "prueba": [],
      "elabora": false,
      "nombres_usados": [],
-     "fallo": "otro"
+     "fallo": "nombre que no existe"
     },
     "completo": {
      "estado": "ERROR",
@@ -7873,13 +8126,13 @@
      "RingHom"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
+   "referencia": "verifican: modelo-solo",
    "nodos": [
     {
      "id": "ring-theory",
      "clase": "CONCEPTO",
      "pertinente": true,
-     "por": "Ideal",
+     "por": "Ideal, RingHom",
      "mismo_modulo": true
     },
     {
@@ -7913,7 +8166,7 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "ERROR",
+     "estado": "SUCCESS",
      "enunciado": [
       "Ideal",
       "Ideal.span",
@@ -7923,12 +8176,41 @@
       "Polynomial.X",
       "Set"
      ],
-     "prueba": [],
+     "prueba": [
+      "DFunLike.coe",
+      "Ideal.mem_span_singleton",
+      "Mathlib.Meta.NormNum.instAtLeastTwo",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Tactic.Ring.add_mul",
+      "Mathlib.Tactic.Ring.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.atom_pf",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.mul_add",
+      "Mathlib.Tactic.Ring.mul_congr",
+      "Mathlib.Tactic.Ring.mul_one",
+      "Mathlib.Tactic.Ring.mul_pf_left",
+      "Mathlib.Tactic.Ring.mul_pf_right",
+      "Mathlib.Tactic.Ring.mul_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Mathlib.Tactic.Ring.one_mul",
+      "Mathlib.Tactic.Ring.zero_mul",
+      "Nat.rawCast",
+      "Polynomial.C",
+      "Polynomial.X_dvd_iff",
+      "Polynomial.coeff",
+      "Polynomial.coeff_C_mul",
+      "RingHom",
+      "Submodule",
+      "Submodule.mem_inf",
+      "le_antisymm",
+      "map_ofNat"
+     ],
      "elabora": true,
      "nombres_usados": [
-      "Ideal"
+      "Ideal",
+      "RingHom"
      ],
-     "fallo": "sintaxis"
+     "fallo": ""
     },
     "completo": {
      "estado": "ERROR",
@@ -7977,10 +8259,10 @@
      "fallo": "nombre que no existe"
     }
    },
-   "huecos": [],
-   "sin_verificar_pide": [
+   "huecos": [
     "Polynomial.X"
-   ]
+   ],
+   "sin_verificar_pide": []
   },
   {
    "id": "Artin|exercise_13_4_10",
@@ -8015,7 +8297,7 @@
      "Nat.Prime"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
+   "referencia": "verifican: modelo-solo",
    "nodos": [
     {
      "id": "prime-factorization",
@@ -8055,24 +8337,22 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "ERROR",
+     "estado": "SUCCESS",
      "enunciado": [
       "Nat",
       "Nat.Prime"
      ],
      "prueba": [
-      "LT.lt.ne'",
-      "Nat.exists_eq_two_pow_mul_odd",
-      "Odd",
-      "pow_mul",
-      "pow_one"
+      "Mathlib.Meta.NormNum.isNat_lt_true",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Nat.pow_of_pow_add_prime"
      ],
      "elabora": true,
      "nombres_usados": [
       "Nat",
       "Nat.Prime"
      ],
-     "fallo": "sintaxis"
+     "fallo": ""
     },
     "completo": {
      "estado": "SORRY",
@@ -8170,12 +8450,97 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
-     "nombres_usados": [],
-     "fallo": "otro"
+     "estado": "ERROR",
+     "enunciado": [
+      "Differentiable",
+      "Real",
+      "abs",
+      "deriv"
+     ],
+     "prueba": [
+      "Convex.norm_image_sub_le_of_norm_deriv_le",
+      "DifferentiableAt",
+      "Int",
+      "Int.rawCast",
+      "LT.lt.le",
+      "Mathlib.Meta.NormNum.IsInt.of_raw",
+      "Mathlib.Meta.NormNum.IsInt.to_isNat",
+      "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+      "Mathlib.Meta.NormNum.IsNat.of_raw",
+      "Mathlib.Meta.NormNum.IsNat.to_isInt",
+      "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+      "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+      "Mathlib.Meta.NormNum.isInt_add",
+      "Mathlib.Meta.NormNum.isInt_mul",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Meta.Positivity.pos_of_isNat",
+      "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+      "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+      "Mathlib.Tactic.Linarith.add_neg",
+      "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+      "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+      "Mathlib.Tactic.Linarith.lt_irrefl",
+      "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+      "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+      "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+      "Mathlib.Tactic.Ring.add_congr",
+      "Mathlib.Tactic.Ring.add_mul",
+      "Mathlib.Tactic.Ring.add_overlap_pf_zero",
+      "Mathlib.Tactic.Ring.add_pf_add_gt",
+      "Mathlib.Tactic.Ring.add_pf_add_lt",
+      "Mathlib.Tactic.Ring.add_pf_add_overlap_zero",
+      "Mathlib.Tactic.Ring.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.add_pf_zero_add",
+      "Mathlib.Tactic.Ring.atom_pf",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.cast_zero",
+      "Mathlib.Tactic.Ring.mul_add",
+      "Mathlib.Tactic.Ring.mul_congr",
+      "Mathlib.Tactic.Ring.mul_one",
+      "Mathlib.Tactic.Ring.mul_pf_left",
+      "Mathlib.Tactic.Ring.mul_pf_right",
+      "Mathlib.Tactic.Ring.mul_zero",
+      "Mathlib.Tactic.Ring.neg_add",
+      "Mathlib.Tactic.Ring.neg_congr",
+      "Mathlib.Tactic.Ring.neg_mul",
+      "Mathlib.Tactic.Ring.neg_one_mul",
+      "Mathlib.Tactic.Ring.neg_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Mathlib.Tactic.Ring.one_mul",
+      "Mathlib.Tactic.Ring.sub_congr",
+      "Mathlib.Tactic.Ring.sub_pf",
+      "Mathlib.Tactic.Ring.zero_mul",
+      "Nat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Nat.rawCast",
+      "Norm.norm",
+      "Right.add_pos_of_nonneg_of_pos",
+      "Set",
+      "Set.mem_univ",
+      "Set.univ",
+      "abs_mul",
+      "abs_neg",
+      "abs_nonneg",
+      "abs_of_pos",
+      "abs_pos",
+      "convex_univ",
+      "div_pos",
+      "le_of_not_gt",
+      "le_trans",
+      "lt_div_iff₀",
+      "lt_of_not_ge",
+      "mul_le_mul_of_nonneg_left",
+      "mul_pos_of_neg_of_neg",
+      "neg_eq_zero",
+      "sub_eq_zero_of_eq",
+      "sub_ne_zero"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Real"
+     ],
+     "fallo": "tipos o uso de la API"
     },
     "completo": {
      "estado": "SUCCESS",
@@ -8517,7 +8882,7 @@
      "ZMod.castHom"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "prime-factorization",
@@ -8557,12 +8922,20 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
-     "nombres_usados": [],
-     "fallo": "otro"
+     "estado": "ERROR",
+     "enunciado": [
+      "Nat",
+      "Nat.ModEq",
+      "Nat.totient"
+     ],
+     "prueba": [
+      "Nat.totient_pos"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Nat"
+     ],
+     "fallo": "tipos o uso de la API"
     },
     "completo": {
      "estado": "SORRY",
@@ -9231,7 +9604,7 @@
     "como_se_grabo": true
    },
    "nombres_ofrecidos": {},
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "mathlib-numbertheory-modularforms",
@@ -9272,9 +9645,44 @@
    "ramas": {
     "modelo-solo": {
      "estado": "ERROR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
+     "enunciado": [
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "Nat",
+      "Real",
+      "Real.sqrt",
+      "nhds"
+     ],
+     "prueba": [
+      "Continuous.tendsto",
+      "Filter.Tendsto.add",
+      "Filter.Tendsto.comp",
+      "Filter.Tendsto.congr'",
+      "Filter.Tendsto.div",
+      "Filter.eventually_gt_atTop",
+      "Filter.mp_mem",
+      "Filter.univ_mem'",
+      "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+      "Mathlib.Meta.NormNum.instAtLeastTwo",
+      "Mathlib.Meta.NormNum.isNNRat_div",
+      "Mathlib.Meta.NormNum.isNNRat_eq_true",
+      "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+      "Mathlib.Meta.NormNum.isNNRat_mul",
+      "Mathlib.Meta.NormNum.isNat_add",
+      "Mathlib.Meta.NormNum.isNat_eq_false",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "NNRat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Rat",
+      "Real.continuous_sqrt",
+      "Set",
+      "Tactic.NormNum.isNat_realSqrt",
+      "setOf",
+      "tendsto_const_nhds",
+      "tendsto_one_div_atTop_nhds_zero_nat"
+     ],
+     "elabora": true,
      "nombres_usados": [],
      "fallo": "sintaxis"
     },
@@ -9510,32 +9918,29 @@
     "modelo-solo": {
      "estado": "ERROR",
      "enunciado": [
-      "AdjoinRoot",
       "Fact",
       "Field",
+      "HasQuotient.Quotient",
+      "Ideal",
+      "Ideal.span",
       "Irreducible",
       "Nat",
       "Nat.Prime",
       "Nat.card",
       "Polynomial",
       "Polynomial.natDegree",
+      "Set",
       "ZMod"
      ],
      "prueba": [
-      "AdjoinRoot.powerBasis",
-      "AdjoinRoot.powerBasis_dim",
-      "Fact.mk",
-      "Irreducible.ne_zero",
-      "Module.finrank",
-      "PowerBasis",
-      "PowerBasis.dim",
-      "PowerBasis.finrank"
+      "Ideal.IsMaximal",
+      "PrincipalIdealRing.isMaximal_of_irreducible"
      ],
      "elabora": true,
      "nombres_usados": [
       "Polynomial"
      ],
-     "fallo": "sintaxis"
+     "fallo": "instancia que no se sintetiza"
     },
     "completo": {
      "estado": "SUCCESS",
@@ -10592,7 +10997,7 @@
     "como_se_grabo": true
    },
    "nombres_ofrecidos": {},
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "left-invariant-derivations",
@@ -10632,12 +11037,42 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
+     "estado": "ERROR",
+     "enunciado": [
+      "Filter.atTop",
+      "Nat",
+      "Real",
+      "Set.Icc",
+      "TendstoUniformlyOn"
+     ],
+     "prueba": [
+      "Dist.dist",
+      "Filter.Eventually",
+      "Filter.eventually_atTop",
+      "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+      "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+      "Mathlib.Meta.NormNum.instAtLeastTwo",
+      "Mathlib.Meta.NormNum.isNNRat_div",
+      "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+      "Mathlib.Meta.NormNum.isNNRat_lt_true",
+      "Mathlib.Meta.NormNum.isNNRat_mul",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Meta.NormNum.isRat_le_true",
+      "Mathlib.Meta.Positivity.pos_of_isNat",
+      "Metric.tendstoUniformlyOn_iff",
+      "Nat.cast_lt._simp_1",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "PartialOrder",
+      "Real.rpow_le_one",
+      "Real.rpow_pos_of_pos",
+      "Set",
+      "div_pos",
+      "le_of_lt"
+     ],
+     "elabora": true,
      "nombres_usados": [],
-     "fallo": "otro"
+     "fallo": "sintaxis"
     },
     "completo": {
      "estado": "SIN ELABORAR",
@@ -10659,7 +11094,8 @@
    "huecos": [],
    "sin_verificar_pide": [
     "Set.Elem",
-    "TendstoUniformly"
+    "TendstoUniformly",
+    "TendstoUniformlyOn"
    ]
   },
   {
@@ -10803,7 +11239,7 @@
      "Rat"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "verifican: modelo-solo",
    "nodos": [
     {
      "id": "real-analysis",
@@ -10843,12 +11279,101 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
-     "nombres_usados": [],
-     "fallo": "otro"
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Continuous",
+      "ContinuousOn",
+      "Real",
+      "Set"
+     ],
+     "prueba": [
+      "AddMonoidWithOne",
+      "CompactIccSpace.isCompact_Icc",
+      "Continuous.continuousOn",
+      "ContinuousOn.div",
+      "Int",
+      "Int.rawCast",
+      "IsCompact.exists_bound_of_continuousOn",
+      "LT.lt.le",
+      "LT.lt.ne'",
+      "Mathlib.Meta.NormNum.IsInt.of_raw",
+      "Mathlib.Meta.NormNum.IsInt.to_isNat",
+      "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+      "Mathlib.Meta.NormNum.IsNat.of_raw",
+      "Mathlib.Meta.NormNum.IsNat.to_isInt",
+      "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+      "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+      "Mathlib.Meta.NormNum.instAtLeastTwo",
+      "Mathlib.Meta.NormNum.isInt_add",
+      "Mathlib.Meta.NormNum.isInt_mul",
+      "Mathlib.Meta.NormNum.isNat_lt_true",
+      "Mathlib.Meta.NormNum.isNat_ofNat",
+      "Mathlib.Meta.Positivity.pos_of_isNat",
+      "Mathlib.Tactic.CancelDenoms.sub_subst",
+      "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+      "Mathlib.Tactic.Linarith.add_neg",
+      "Mathlib.Tactic.Linarith.lt_irrefl",
+      "Mathlib.Tactic.Linarith.mul_neg",
+      "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+      "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+      "Mathlib.Tactic.Linarith.without_one_mul",
+      "Mathlib.Tactic.Linarith.zero_lt_one",
+      "Mathlib.Tactic.Ring.add_congr",
+      "Mathlib.Tactic.Ring.add_mul",
+      "Mathlib.Tactic.Ring.add_overlap_pf_zero",
+      "Mathlib.Tactic.Ring.add_pf_add_gt",
+      "Mathlib.Tactic.Ring.add_pf_add_lt",
+      "Mathlib.Tactic.Ring.add_pf_add_overlap",
+      "Mathlib.Tactic.Ring.add_pf_add_overlap_zero",
+      "Mathlib.Tactic.Ring.add_pf_add_zero",
+      "Mathlib.Tactic.Ring.add_pf_zero_add",
+      "Mathlib.Tactic.Ring.atom_pf",
+      "Mathlib.Tactic.Ring.atom_pf'",
+      "Mathlib.Tactic.Ring.cast_pos",
+      "Mathlib.Tactic.Ring.cast_zero",
+      "Mathlib.Tactic.Ring.div_congr",
+      "Mathlib.Tactic.Ring.div_pf",
+      "Mathlib.Tactic.Ring.mul_add",
+      "Mathlib.Tactic.Ring.mul_congr",
+      "Mathlib.Tactic.Ring.mul_one",
+      "Mathlib.Tactic.Ring.mul_pf_right",
+      "Mathlib.Tactic.Ring.mul_zero",
+      "Mathlib.Tactic.Ring.neg_add",
+      "Mathlib.Tactic.Ring.neg_congr",
+      "Mathlib.Tactic.Ring.neg_mul",
+      "Mathlib.Tactic.Ring.neg_one_mul",
+      "Mathlib.Tactic.Ring.neg_zero",
+      "Mathlib.Tactic.Ring.of_eq",
+      "Mathlib.Tactic.Ring.one_mul",
+      "Mathlib.Tactic.Ring.sub_congr",
+      "Mathlib.Tactic.Ring.sub_pf",
+      "Mathlib.Tactic.Ring.zero_mul",
+      "Nat",
+      "Nat.cast_one",
+      "Nat.cast_zero",
+      "Nat.rawCast",
+      "Norm.norm",
+      "Real.norm_eq_abs",
+      "Right.add_pos_of_nonneg_of_pos",
+      "Set.Icc",
+      "Set.Ioo",
+      "abs",
+      "abs_nonneg",
+      "abs_of_pos",
+      "continuousOn_const",
+      "continuousOn_id",
+      "div_lt_one",
+      "div_pos",
+      "le_abs_self",
+      "lt_of_not_ge",
+      "neg_neg_of_pos",
+      "one_div_one_div"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Real"
+     ],
+     "fallo": ""
     },
     "completo": {
      "estado": "ERROR",
@@ -10975,10 +11500,10 @@
      "fallo": "nombre que no existe"
     }
    },
-   "huecos": [],
-   "sin_verificar_pide": [
+   "huecos": [
     "ContinuousOn"
-   ]
+   ],
+   "sin_verificar_pide": []
   },
   {
    "id": "Shakarchi|exercise_3_9",
@@ -11464,7 +11989,7 @@
      "MetricSpace"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "metric-spaces",
@@ -11504,11 +12029,41 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
-     "nombres_usados": [],
+     "estado": "ERROR",
+     "enunciado": [
+      "Bornology.IsBounded",
+      "CompleteSpace",
+      "ExistsUnique",
+      "Filter.Tendsto",
+      "Filter.atTop",
+      "IsClosed",
+      "Metric.diam",
+      "MetricSpace",
+      "Nat",
+      "Real",
+      "Set",
+      "Set.Nonempty",
+      "Set.iInter",
+      "nhds"
+     ],
+     "prueba": [
+      "Antitone",
+      "CauchySeq",
+      "Dist.dist",
+      "Filter.Eventually",
+      "Filter.eventually_atTop",
+      "IsClosed.mem_of_tendsto",
+      "Metric.dist_le_diam_of_mem",
+      "Set.mem_iInter",
+      "antitone_nat_of_succ_le",
+      "cauchySeq_tendsto_of_complete",
+      "dist_le_zero",
+      "ge_of_tendsto"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "MetricSpace"
+     ],
      "fallo": "otro"
     },
     "completo": {
@@ -11557,6 +12112,7 @@
     "IsClosed",
     "Metric.diam",
     "Set.Nonempty",
+    "Set.iInter",
     "nhds"
    ]
   },
@@ -11847,14 +12403,14 @@
      "Subgroup"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "sylow-theory",
      "clase": "CONCEPTO",
-     "pertinente": false,
-     "por": "no usa Sylow, Sylow.mulAction",
-     "mismo_modulo": false
+     "pertinente": true,
+     "por": "Sylow",
+     "mismo_modulo": true
     },
     {
      "id": "subgroups-cosets",
@@ -11887,12 +12443,27 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "ERROR",
-     "enunciado": [],
+     "estado": "SORRY",
+     "enunciado": [
+      "Fact",
+      "Fintype",
+      "Group",
+      "Nat",
+      "Nat.Prime",
+      "Subgroup",
+      "Subgroup.Normal",
+      "Subgroup.map",
+      "Subgroup.subtype",
+      "Sylow",
+      "Sylow.toSubgroup"
+     ],
      "prueba": [],
-     "elabora": false,
-     "nombres_usados": [],
-     "fallo": "sintaxis"
+     "elabora": true,
+     "nombres_usados": [
+      "Sylow",
+      "Subgroup"
+     ],
+     "fallo": "sorry"
     },
     "completo": {
      "estado": "SORRY",
@@ -11928,7 +12499,8 @@
     "Nat.card",
     "Subgroup.Normal",
     "Subgroup.map",
-    "Subgroup.subtype"
+    "Subgroup.subtype",
+    "Sylow.toSubgroup"
    ]
   },
   {
@@ -12008,7 +12580,7 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "ERROR",
+     "estado": "SORRY",
      "enunciado": [
       "CommGroup",
       "IsSimpleGroup",
@@ -12016,21 +12588,14 @@
       "Multiplicative",
       "Nat",
       "Nat.Prime",
-      "Nontrivial",
       "ZMod"
      ],
-     "prueba": [
-      "Subgroup",
-      "Subgroup.zpowers",
-      "Top.top",
-      "exists_ne"
-     ],
+     "prueba": [],
      "elabora": true,
      "nombres_usados": [
-      "CommGroup",
-      "Subgroup"
+      "CommGroup"
      ],
-     "fallo": "sintaxis"
+     "fallo": "sorry"
     },
     "completo": {
      "estado": "SORRY",
@@ -12055,8 +12620,7 @@
    "sin_verificar_pide": [
     "IsSimpleGroup",
     "MulEquiv",
-    "Multiplicative",
-    "Nontrivial"
+    "Multiplicative"
    ]
   },
   {
@@ -12293,13 +12857,7 @@
       "connectedComponent"
      ],
      "prueba": [
-      "Continuous",
-      "Continuous.image_connectedComponent_subset",
-      "IsTopologicalGroup.continuous_conj",
-      "Nat",
-      "Set.image",
-      "Subgroup.Normal.mk",
-      "Subgroup.connectedComponentOfOne"
+      "Nat"
      ],
      "elabora": true,
      "nombres_usados": [
@@ -12430,9 +12988,10 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "ERROR",
+     "estado": "SORRY",
      "enunciado": [
       "Complex",
+      "Complex.I",
       "Complex.ofReal",
       "Complex.partialOrder",
       "Inner.inner",
@@ -12444,7 +13003,7 @@
      "prueba": [],
      "elabora": true,
      "nombres_usados": [],
-     "fallo": "sintaxis"
+     "fallo": "sorry"
     },
     "completo": {
      "estado": "SORRY",
@@ -12740,7 +13299,7 @@
     "como_se_grabo": true
    },
    "nombres_ofrecidos": {},
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "mathlib-grouptheory-groupaction",
@@ -12780,12 +13339,27 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
+     "estado": "SORRY",
+     "enunciado": [
+      "Filter",
+      "RegularSpace",
+      "Set",
+      "T1Space",
+      "TopologicalSpace",
+      "closure",
+      "nhds"
+     ],
+     "prueba": [
+      "Disjoint",
+      "IsOpen",
+      "IsOpen.mem_nhds",
+      "Nat",
+      "Set.disjoint_left",
+      "Set.eq_empty_of_subset_empty"
+     ],
+     "elabora": true,
      "nombres_usados": [],
-     "fallo": "otro"
+     "fallo": "sorry"
     },
     "completo": {
      "estado": "SORRY",
@@ -12807,9 +13381,11 @@
    },
    "huecos": [],
    "sin_verificar_pide": [
+    "Filter",
     "RegularSpace",
     "T1Space",
-    "closure"
+    "closure",
+    "nhds"
    ]
   },
   {
@@ -12949,7 +13525,7 @@
     "como_se_grabo": true
    },
    "nombres_ofrecidos": {},
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "verifican: modelo-solo",
    "nodos": [
     {
      "id": "mathlib-algebraicgeometry-morphisms",
@@ -12975,9 +13551,9 @@
     {
      "id": "mathlib-topology-order",
      "clase": "MODULO",
-     "pertinente": false,
-     "por": "nada usado en Mathlib.Topology.Order",
-     "mismo_modulo": false
+     "pertinente": true,
+     "por": "Mathlib.Topology.Order",
+     "mismo_modulo": true
     },
     {
      "id": "mathlib-topology-instances",
@@ -12989,12 +13565,32 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
+     "estado": "SUCCESS",
+     "enunciado": [
+      "IsClosed",
+      "NormalSpace",
+      "Set",
+      "Set.Elem",
+      "TopologicalSpace"
+     ],
+     "prueba": [
+      "Disjoint",
+      "Disjoint.preimage",
+      "IsClosed.inter",
+      "IsOpen",
+      "IsOpen.preimage",
+      "NormalSpace.mk",
+      "NormalSpace.normal",
+      "SeparatedNhds",
+      "Set.disjoint_left",
+      "Set.preimage",
+      "TopologicalSpace.induced",
+      "continuous_subtype_val",
+      "isClosed_induced_iff"
+     ],
+     "elabora": true,
      "nombres_usados": [],
-     "fallo": "otro"
+     "fallo": ""
     },
     "completo": {
      "estado": "SORRY",
@@ -13013,12 +13609,12 @@
      "fallo": "sorry"
     }
    },
-   "huecos": [],
-   "sin_verificar_pide": [
+   "huecos": [
     "IsClosed",
     "NormalSpace",
     "Set.Elem"
-   ]
+   ],
+   "sin_verificar_pide": []
   },
   {
    "id": "Herstein|exercise_5_3_10",
@@ -14089,22 +14685,13 @@
       "Subgroup",
       "Top.top"
      ],
-     "prueba": [
-      "Finite",
-      "Int",
-      "IsCyclic.mk",
-      "Subgroup.mem_bot._simp_2",
-      "Subgroup.mem_top",
-      "Subgroup.mem_zpowers",
-      "Subgroup.zpowers",
-      "exists_ne"
-     ],
+     "prueba": [],
      "elabora": true,
      "nombres_usados": [
       "Subgroup",
       "Group"
      ],
-     "fallo": "sintaxis"
+     "fallo": "tipos o uso de la API"
     },
     "completo": {
      "estado": "SORRY",
@@ -14432,7 +15019,7 @@
      "Rat"
     ]
    },
-   "referencia": "verifican: completo",
+   "referencia": "verifican: modelo-solo, completo",
    "nodos": [
     {
      "id": "real-analysis",
@@ -14472,12 +15059,60 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
-     "nombres_usados": [],
-     "fallo": "otro"
+     "estado": "SUCCESS",
+     "enunciado": [
+      "Finset.Icc",
+      "Finset.sum",
+      "Nat",
+      "Real"
+     ],
+     "prueba": [
+      "CommGroupWithZero",
+      "Finset",
+      "Finset.mem_Icc",
+      "Finset.sum_congr",
+      "Finset.sum_mul_sq_le_sq_mul_sq",
+      "GroupWithZero",
+      "Int",
+      "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+      "Mathlib.Tactic.FieldSimp.NF.cons",
+      "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+      "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+      "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+      "Mathlib.Tactic.FieldSimp.NF.eval",
+      "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+      "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+      "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+      "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+      "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+      "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+      "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+      "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+      "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+      "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+      "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+      "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+      "Mathlib.Tactic.FieldSimp.zpow'",
+      "Mathlib.Tactic.FieldSimp.zpow'_one",
+      "Nat.cast_lt._simp_1",
+      "Nat.cast_nonneg",
+      "Nat.cast_zero",
+      "Real.sq_sqrt",
+      "Real.sqrt",
+      "Real.sqrt_pos",
+      "div_one",
+      "div_pow",
+      "mul_one",
+      "mul_pow",
+      "ne_of_gt",
+      "one_mul",
+      "one_ne_zero"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Real"
+     ],
+     "fallo": ""
     },
     "completo": {
      "estado": "SUCCESS",
@@ -14764,7 +15399,7 @@
      "RingHom"
     ]
    },
-   "referencia": "verifican: completo",
+   "referencia": "verifican: modelo-solo, completo",
    "nodos": [
     {
      "id": "ideals-quotient-rings",
@@ -14804,12 +15439,28 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "ERROR",
-     "enunciado": [],
-     "prueba": [],
-     "elabora": false,
-     "nombres_usados": [],
-     "fallo": "sintaxis"
+     "estado": "SUCCESS",
+     "enunciado": [
+      "CommRing",
+      "Ideal",
+      "Ideal.IsMaximal",
+      "IsUnit",
+      "Nontrivial",
+      "Top.top"
+     ],
+     "prueba": [
+      "Ideal.eq_top_of_isUnit_mem",
+      "Ideal.isMaximal_def",
+      "IsCoatom",
+      "LE.le.lt_or_eq",
+      "SetLike.exists_of_lt",
+      "SetLike.not_le_iff_exists"
+     ],
+     "elabora": true,
+     "nombres_usados": [
+      "Ideal"
+     ],
+     "fallo": ""
     },
     "completo": {
      "estado": "SUCCESS",
@@ -14835,7 +15486,9 @@
    },
    "huecos": [
     "Ideal.IsMaximal",
-    "IsUnit"
+    "IsUnit",
+    "Nontrivial",
+    "Top.top"
    ],
    "sin_verificar_pide": []
   },
@@ -16047,9 +16700,9 @@
       "Mathlib.Meta.NormNum.isNat_natCast",
       "Mathlib.Meta.NormNum.isNat_ofNat",
       "Mathlib.Tactic.Group.zpow_trick",
-      "Mathlib.Tactic.Group.zpow_trick_one'",
       "Mathlib.Tactic.Ring.add_congr",
       "Mathlib.Tactic.Ring.add_pf_add_overlap",
+      "Mathlib.Tactic.Ring.add_pf_add_overlap_zero",
       "Mathlib.Tactic.Ring.add_pf_zero_add",
       "Mathlib.Tactic.Ring.cast_pos",
       "Mathlib.Tactic.Ring.neg_add",
@@ -16057,20 +16710,17 @@
       "Mathlib.Tactic.Ring.neg_one_mul",
       "Mathlib.Tactic.Ring.neg_zero",
       "Nat.rawCast",
-      "Set.mem_insert_iff._simp_1",
-      "Set.mem_singleton_iff._simp_1",
+      "Set.mem_insert",
+      "Set.mem_insert_of_mem",
+      "Set.mem_singleton",
       "SetLike.coe",
       "Subgroup.closure_le",
       "Subgroup.inv_mem",
       "Subgroup.mul_mem",
       "Subgroup.pow_mem",
       "Subgroup.subset_closure",
-      "add_neg_cancel",
-      "add_zero",
       "le_antisymm",
       "mul_one",
-      "mul_right_inj._simp_2",
-      "mul_zpow_neg_one",
       "neg_add_cancel",
       "one_mul",
       "zpow_zero"
@@ -16080,7 +16730,7 @@
       "Group",
       "Subgroup"
      ],
-     "fallo": "sintaxis"
+     "fallo": "otro"
     },
     "completo": {
      "estado": "ERROR",
@@ -16234,7 +16884,7 @@
      "Associates"
     ]
    },
-   "referencia": "ninguna verifica; elaboran: completo",
+   "referencia": "ninguna verifica; elaboran: modelo-solo, completo",
    "nodos": [
     {
      "id": "prime-factorization",
@@ -16274,12 +16924,19 @@
    ],
    "ramas": {
     "modelo-solo": {
-     "estado": "SIN ELABORAR",
-     "enunciado": [],
+     "estado": "SORRY",
+     "enunciado": [
+      "Finset.Icc",
+      "Finset.sum",
+      "Int",
+      "Nat",
+      "Nat.Prime",
+      "Rat"
+     ],
      "prueba": [],
-     "elabora": false,
+     "elabora": true,
      "nombres_usados": [],
-     "fallo": "otro"
+     "fallo": "sorry"
     },
     "completo": {
      "estado": "SORRY",
