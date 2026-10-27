@@ -61,6 +61,12 @@ RAMAS = ("completo", "sin-reparacion")
 #: Las consultas que había en español el 26-10: la mitad A.
 EN_A = 123
 
+#: EL SUELO DE A, SIN LO QUE CORTÓ EL TOPE (27-10-2026). Pensaba con 2048
+#: tokens y el sistema con 4096, y el tope le cortó 34 de 123 respuestas:
+#: se repitieron con 4096 (`linea_base_llm --repetir-cortadas`). El corrido
+#: se queda como estaba, en `linea_base_banco_a_2026-10-26.json`.
+SUELO_A = dato("linea_base_banco_a_sin_cortar_2026-10-27.json")
+
 #: Cada mitad en sus propios ficheros, y topes duros por invocación.
 #:
 #: LOS PRIMEROS ESTABAN HECHOS CON LOS CASOS DE LA CAMPAÑA (~$0,005 la consulta
@@ -77,7 +83,7 @@ MITADES = {
     "A": {"desde": 0, "casos": EN_A,
           "campana": dato("campana_banco_a_2026-10-26.json"),
           "grabaciones": dato("grabaciones") / "formalizaciones_banco_a_2026-10-26.jsonl",
-          "suelo": dato("linea_base_banco_a_2026-10-26.json"),
+          "suelo": SUELO_A,
           "tope_campana": 0.90, "tope_suelo": 0.10},
     # B, CON LA REPARACIÓN ARREGLADA (27-10-2026): sin el historial, completo
     # costó en R $0,0028 la consulta; las 271 de B son ~$0,75. El tope, con
@@ -95,7 +101,7 @@ MITADES = {
     "R": {"desde": 0, "casos": EN_A,
           "campana": dato("campana_banco_a_2026-10-27.json"),
           "grabaciones": dato("grabaciones") / "formalizaciones_banco_a_2026-10-27.jsonl",
-          "suelo": dato("linea_base_banco_a_2026-10-26.json"), "suelo_corrido": True,
+          "suelo": SUELO_A, "suelo_corrido": True,
           "tope_campana": 0.70, "tope_suelo": 0.0,
           "sufijo": "_a_reparacion_arreglada_2026-10-27"},
 }

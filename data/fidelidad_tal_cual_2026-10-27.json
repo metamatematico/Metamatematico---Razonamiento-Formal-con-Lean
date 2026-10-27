@@ -1,0 +1,40 @@
+{
+ "que_mide": "si formalizan la consulta las pruebas finales de completo (R) que verifican compiladas tal cual con Mathlib entera y no por el sistema, cuya cabecera estrecha las rechazaba: el mismo juez que fidelidad_del_banco (Haiku 5.5, 2048 tokens, sin ver el veredicto), juzgadas aparte el mismo día",
+ "fecha": "2026-10-27",
+ "juez": "claude-haiku-5-5",
+ "gasto": 0.0012,
+ "campana": "E:\\Metamatematico\\data\\campana_banco_a_2026-10-27.json",
+ "suelo": "E:\\Metamatematico\\data\\linea_base_banco_a_2026-10-26.json",
+ "juicios": [
+  {
+   "rama": "completo",
+   "id": "Pugh|exercise_2_12a",
+   "fiel": true,
+   "motivo": "Formaliza que si p_n → L y f es inyectiva, entonces p_{f(k)} → L, que es el enunciado pedido para sucesiones reales (la pregunta no especifica codominio, y ℝ es"
+  },
+  {
+   "rama": "completo",
+   "id": "Artin|exercise_2_11_3",
+   "fiel": true,
+   "motivo": "Un grupo de orden par es finito y el teorema enuncia exactamente que tal grupo contiene un elemento de orden 2, usando el teorema de Cauchy."
+  },
+  {
+   "rama": "completo",
+   "id": "Herstein|exercise_2_1_18",
+   "fiel": true,
+   "motivo": "El teorema afirma que un grupo finito de orden par tiene un elemento a ≠ 1 con a = a⁻¹, que es exactamente lo que pide la pregunta."
+  },
+  {
+   "rama": "completo",
+   "id": "caso-10",
+   "fiel": true,
+   "motivo": "El teorema afirma que toda sucesión de Cauchy u : ℕ → ℝ converge a algún límite real, que es exactamente lo que pide la pregunta."
+  },
+  {
+   "rama": "completo",
+   "id": "caso-19",
+   "fiel": true,
+   "motivo": "El teorema afirma que, para un cuerpo K y un polinomio irreducible f en K[X], el ideal generado por f es maximal, que es la afirmación pedida; la restricción a "
+  }
+ ]
+}

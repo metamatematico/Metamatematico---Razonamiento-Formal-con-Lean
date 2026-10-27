@@ -430,6 +430,10 @@ MEDICIONES = (
     # y A otra vez con la reparación arreglada (27-10-2026), `--mitades R`
     "analisis_del_banco_a_reparacion_arreglada_2026-10-27.json",
     "censo_del_banco_a_reparacion_arreglada_2026-10-27.json",
+    # R contra el suelo medidos igual (27-10-2026): tal cual con Mathlib
+    # entera, con teorema, los tres axiomas y fieles. Lo compilado y lo
+    # juzgado se guardan; se rehace con `python -m scripts.comparacion_simetrica`
+    "comparacion_simetrica_banco_a_2026-10-27.json",
 )
 
 
