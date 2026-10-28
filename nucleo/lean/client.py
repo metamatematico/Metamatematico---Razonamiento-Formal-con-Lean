@@ -27,6 +27,90 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+# LO QUE NO PUEDE SER UN «VERIFICADO» (27-10-2026). En el banco de la
+# transición, 3 de los 50 verificados de la repetición de A eran ficheros con
+# solo la cabecera: el modelo agotó sus tokens pensando, el sistema puso sus
+# imports, Lean compiló sin errores y el veredicto fue SUCCESS. Y Lean acepta
+# también un `axiom` declarado en el propio fichero, que hace verdadero
+# cualquier enunciado. Un verificado tiene que enunciar algo, y su prueba solo
+# puede apoyarse en los tres axiomas de Lean.
+AXIOMAS_DE_LEAN = frozenset({"propext", "Classical.choice", "Quot.sound"})
+_DECLARA = re.compile(r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
+                      r"(?:theorem|lemma|example)\b")
+_AXIOMA_PROPIO = re.compile(r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*axiom\s")
+_TEOREMA = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?((?:(?:private|protected|noncomputable)\s+)*)"
+                      r"(?:theorem|lemma)\s+([^\s(:\[{]+)")
+_ESPACIO = re.compile(r"^\s*(?:noncomputable\s+)?(namespace|section|end)\b[ \t]*([^\s]*)")
+_DEPENDE = re.compile(r"'([^']+)' depends on axioms: \[(.*)\]")
+SIN_TEOREMA = ("El código no enuncia ningún `theorem`, `lemma` ni `example`: "
+               "no hay nada que verificar.")
+AXIOMA_PROPIO = ("El código declara un `axiom` propio: con él se demuestra cualquier "
+                 "cosa, así que no cuenta como verificado.")
+
+
+def _sin_comentarios(codigo: str) -> str:
+    return re.sub(r"--[^\n]*", "", re.sub(r"/-.*?-/", " ", codigo, flags=re.S))
+
+
+def _teoremas_con_nombre(codigo: str) -> list[str]:
+    """Los teoremas y lemas del código, con el nombre completo que les dan sus
+    `namespace`, para `#print axioms`. Los `private` no: su nombre real no es
+    el escrito."""
+    pila, nombres = [], []
+    for linea in codigo.splitlines():
+        e = _ESPACIO.match(linea)
+        if e and e.group(1) in ("namespace", "section"):
+            pila.append((e.group(1), e.group(2)))
+            continue
+        if e and e.group(1) == "end":
+            if pila:
+                pila.pop()
+            continue
+        t = _TEOREMA.match(linea)
+        if t and "private" not in t.group(1):
+            espacio = [n for k, n in pila if k == "namespace" and n]
+            # sin los universos que se pegan al nombre: `baz.{u}`
+            nombres.append(".".join(espacio + [t.group(2).rstrip(".")]))
+    return nombres
+
+
+def _auditar_axiomas(result: "LeanResult", desde: int) -> "LeanResult":
+    """Separa lo que Lean dijo del código de lo que dijo de las líneas
+    `#print axioms` añadidas (desde la línea `desde`), y deja en ERROR un
+    SUCCESS que dependa de un axioma que no es de Lean.
+
+    Un `#print axioms` que no encuentra su teorema (un nombre mal calificado)
+    no puede tumbar un código bueno: sus errores no cuentan, y ese teorema
+    se queda sin auditar."""
+    propios, auditoria = [], []
+    for m in result.messages:
+        linea = (m.get("pos") or {}).get("line", 0)
+        (auditoria if linea >= desde else propios).append(m)
+    for m in auditoria:
+        texto = " ".join((m.get("data") or "").split())
+        a = _DEPENDE.match(texto)
+        if a:
+            result.axiomas[a.group(1)] = [x.strip() for x in a.group(2).split(",") if x.strip()]
+        elif "does not depend on any axioms" in texto and "'" in texto:
+            result.axiomas[texto.split("'")[1]] = []
+    result.messages = propios
+    errores_propios = any(m.get("severity") == "error" for m in propios)
+    if (result.status == LeanResultStatus.ERROR and not errores_propios
+            and any(m.get("severity") == "error" for m in auditoria)):
+        texto = " ".join((m.get("data") or "") for m in propios).lower()
+        result.status = (LeanResultStatus.SORRY if "sorry" in texto else
+                         LeanResultStatus.INCOMPLETE if result.goals else
+                         LeanResultStatus.SUCCESS)
+    ajenos = sorted({x for xs in result.axiomas.values() for x in xs}
+                    - AXIOMAS_DE_LEAN - {"sorryAx"})
+    if ajenos and result.status == LeanResultStatus.SUCCESS:
+        result.status = LeanResultStatus.ERROR
+        result.messages.append({"severity": "error", "pos": {"line": 1, "column": 0},
+                                "data": "La prueba depende de axiomas que no son los de "
+                                        "Lean: %s" % ", ".join(ajenos)})
+    return result
+
+
 class LeanResultStatus(Enum):
     """Estado del resultado de Lean."""
     SUCCESS = auto()        # Prueba completada
@@ -78,6 +162,9 @@ class LeanResult:
     #: En un sistema cuya tesis es «Lean respalda este codigo», enseñar un
     #: codigo que Lean no ha visto rompe la tesis. Aqui viaja el de verdad.
     codigo_verificado: str = ""
+    #: teorema -> los axiomas de los que depende, de `#print axioms`
+    #: (27-10-2026; ver `_auditar_axiomas`)
+    axiomas: dict[str, list[str]] = field(default_factory=dict)
 
     @property
     def is_success(self) -> bool:
@@ -1119,12 +1206,16 @@ class LeanClient:
 
         return code
 
-    async def check_code(self, code: str) -> LeanResult:
+    async def check_code(self, code: str, exigir_teorema: bool = True) -> LeanResult:
         """
         Verificar codigo Lean arbitrario.
 
         Args:
             code: Codigo Lean a verificar
+            exigir_teorema: sin un `theorem`/`lemma`/`example`, o con un
+                `axiom` propio, ERROR sin llamar a Lean. Lo apagan quienes
+                compilan definiciones y no pruebas: el código que pega el
+                usuario y el hueco conceptual
 
         Returns:
             LeanResult con el estado de verificacion
@@ -1134,6 +1225,21 @@ class LeanClient:
 
         code = self._normalize_code(code)
 
+        # Sin teorema no hay nada que verificar, y con un axioma propio todo
+        # se verifica: ninguno de los dos llega a Lean (ver AXIOMAS_DE_LEAN).
+        cuerpo = _sin_comentarios(code)
+        for falta, aviso in ((not _DECLARA.search(cuerpo), SIN_TEOREMA),
+                             (bool(_AXIOMA_PROPIO.search(cuerpo)), AXIOMA_PROPIO)):
+            if falta and exigir_teorema:
+                return LeanResult(status=LeanResultStatus.ERROR, output=aviso,
+                                  messages=[{"severity": "error", "data": aviso,
+                                             "pos": {"line": 1, "column": 0}}],
+                                  codigo_verificado=code)
+        # y de qué axiomas depende cada teorema, al final del fichero
+        nombres = _teoremas_con_nombre(cuerpo)
+        desde = code.count("\n") + 2
+        texto = code + "\n" + "".join("#print axioms %s\n" % n for n in nombres)
+
         # Crear archivo temporal con el codigo
         with tempfile.NamedTemporaryFile(
             mode="w",
@@ -1142,11 +1248,14 @@ class LeanClient:
             dir=self.project_path,
             encoding="utf-8",
         ) as f:
-            f.write(code)
+            f.write(texto)
             temp_file = Path(f.name)
 
         try:
             result = await self._run_lean_check(temp_file)
+            result = _auditar_axiomas(result, desde)
+            if result.codigo_verificado:
+                result.codigo_verificado = code
             result.elapsed_ms = (time.perf_counter() - start) * 1000
             return result
         finally:

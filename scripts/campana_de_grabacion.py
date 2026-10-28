@@ -526,7 +526,10 @@ async def main(n_casos, configs, ejecutar: bool, tope: float,
         finally:
             restaurar()
 
-    guardar()
+    # una reanudación sin nada que correr no reescribe: dejaba
+    # `gastado_esta_tanda` en 0 sobre la tanda que sí gastó (A, 27-10-2026)
+    if filas or not hechas:
+        guardar()
     print("\n  GASTO REAL DE ESTA TANDA: $%.3f  (estimado $%.2f, tope $%.2f)"
           % (gastado(), coste, tope))
     print("\n-> %s" % salida)

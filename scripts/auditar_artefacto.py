@@ -530,7 +530,8 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "1559 tests", "1 559 tests",
           "1560 tests", "1 560 tests",
           "1561 tests", "1 561 tests",
-          "1563 tests", "1 563 tests"]
+          "1563 tests", "1 563 tests",
+          "1569 tests", "1 569 tests"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

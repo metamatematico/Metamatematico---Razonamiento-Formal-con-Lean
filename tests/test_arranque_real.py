@@ -40,6 +40,11 @@ class TestClasificadorMatematico:
         "20 entre 5", "7 mas 3", "n^k", "el 20% de 300", "f(x) = x^2",
         "demuestra que a <= b", "raiz cuadrada de 144",
         "demuestra que raiz de 2 es irracional", "¿Qué es un grupo abeliano?",
+        # sin keyword: por «muestra que» y por las variables entre dólares
+        # (Munkres 17.4 en el banco de la transición, 27-10-2026)
+        "Muestra que si $U$ es abierto en $X$ y $A$ es cerrado en $X$, entonces "
+        "$U-A$ es abierto en $X$, y $A-U$ es cerrado en $X$.",
+        "Sea $f$ uniforme en $E$",
     ]
 
     #: Un digito suelto NO basta, y es deliberado: exigir un operador entre
@@ -48,7 +53,7 @@ class TestClasificadorMatematico:
         "Hola, ¿qué tal estás?", "buenos días", "gracias por todo",
         "¿quién eres?", "tengo 2 gatos", "quedamos a las 3", "adios",
         "hello there", "me llamo Leonardo", "cuéntame un chiste",
-        "¿qué tiempo hace?",
+        "¿qué tiempo hace?", "cuesta $5 o $10", "una muestra de sangre",
     ]
 
     @pytest.mark.parametrize("q", MATEMATICAS)

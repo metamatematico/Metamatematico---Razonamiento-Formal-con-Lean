@@ -72,6 +72,22 @@ class TestContador:
         d = json.load(io.open(RUTA, encoding="utf-8"))
         assert d["por_modelo"]["claude-opus-5"]["dolares"] == pytest.approx(5.0)
 
+    def test_dos_procesos_no_se_borran_las_llamadas(self):
+        """27-10-2026: cada proceso cargaba el libro una vez y lo reescribía
+        entero, y el juez de fidelidad, que corrió junto a la tanda B, se
+        quedó sin sus llamadas. Ahora cada uno suma lo suyo a lo que hay."""
+        Contador.registrar("claude-opus-5", 1_000_000, 0)                # $5
+        d = json.load(io.open(RUTA, encoding="utf-8"))                  # otro proceso
+        d["por_modelo"]["claude-sonnet-5"] = {"llamadas": 1, "entrada": 1_000_000,
+                                              "salida": 0, "dolares": 2.0}
+        io.open(RUTA, "w", encoding="utf-8").write(json.dumps(d))
+        Contador.registrar("claude-opus-5", 1_000_000, 0)                # $5 más
+        d = json.load(io.open(RUTA, encoding="utf-8"))
+        assert d["por_modelo"]["claude-sonnet-5"]["dolares"] == pytest.approx(2.0)
+        assert d["por_modelo"]["claude-opus-5"]["dolares"] == pytest.approx(10.0)
+        # y los topes de este proceso cuentan solo lo suyo
+        assert Contador.total() == pytest.approx(10.0)
+
     def test_el_resumen_cuadra_con_las_partes(self):
         Contador.registrar("claude-opus-5", 500_000, 200_000)
         Contador.registrar("claude-sonnet-5", 300_000, 100_000)
@@ -120,3 +136,25 @@ class TestElEsfuerzoEsUnaPalanca:
         from nucleo.llm import client
         fuente = inspect.getsource(client.LLMClient.generate)
         assert '_kw["output_config"] = {"effort"' in fuente
+
+
+def test_la_respuesta_dice_si_el_tope_la_corto():
+    """Con el pensamiento adaptativo lo pensado cuenta contra `max_tokens`, y
+    el 27-10-2026 el suelo perdió 34 de 123 respuestas por el tope sin que
+    nada lo dijera. La API lo dice en `stop_reason`, y ahora llega."""
+    import asyncio
+    import types
+    from nucleo.llm.client import LLMClient, LLMConfig, LLMProvider
+
+    class _Mensajes:
+        def create(self, **kw):
+            return types.SimpleNamespace(
+                content=[], model="claude-haiku-5-5", stop_reason="max_tokens",
+                # sin tokens: el contador no apunta nada en data/uso_llm.json
+                usage=types.SimpleNamespace(input_tokens=0, output_tokens=0))
+
+    llm = LLMClient(LLMConfig(provider=LLMProvider.ANTHROPIC, model="claude-haiku-5-5",
+                              api_key="sk-ant-prueba"))
+    llm._client = types.SimpleNamespace(messages=_Mensajes())
+    r = asyncio.run(llm.generate("p", sin_historial=True))
+    assert (r.content, r.stop_reason) == ("", "max_tokens")

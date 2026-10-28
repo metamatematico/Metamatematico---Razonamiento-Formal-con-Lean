@@ -156,6 +156,9 @@ def test_reanudar_deja_lo_pagado_y_corre_lo_que_falta(tmp_path, capsys):
                               str(campana), reanudar=True)) == 1
     assert asyncio.run(L.main(False, m, 1.0, str(suelo), "", 3, 0, True)) == 0
     assert "1 filas sin error se quedan" in capsys.readouterr().out
+    # y una reanudación sin nada que correr no reescribe la tanda: dejaba
+    # `gastado_esta_tanda` en 0 sobre la que sí gastó (27-10-2026)
+    assert "if filas or not hechas:" in inspect.getsource(C.main)
 
 
 def test_el_suelo_piensa_con_los_tokens_del_sistema():
@@ -240,6 +243,12 @@ def test_una_repeticion_corta_no_es_la_respuesta_cortada(tmp_path, monkeypatch):
     monkeypatch.setattr(llm_client, "LLMClient", LLMFalso)
     monkeypatch.setattr(lean_client, "LeanClient", LeanFalso)
     monkeypatch.setattr(RM, "compilar", lambda codigo: ("ERROR", [], 0.0))
+    # `libro` cambia la ruta del contador para todo el proceso: se devuelve al
+    # acabar, o los tests del coste leen un libro y el contador escribe en otro
+    from nucleo.llm import contador
+    monkeypatch.setattr(contador, "RUTA", contador.RUTA)
+    for k, v in (("_por_modelo", {}), ("_pendiente", {}), ("_cargado", False)):
+        monkeypatch.setattr(contador.Contador, k, v)
     monkeypatch.setattr(L, "_cargar_clave", lambda: True)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "falsa")
     m = "claude-haiku-5-5"
@@ -259,18 +268,74 @@ def test_una_repeticion_corta_no_es_la_respuesta_cortada(tmp_path, monkeypatch):
     assert len(filas["caso-03"]["descartadas"]) == L.INTENTOS - 1 and not filas["caso-03"]["larga"]
 
 
-def test_a_y_r_se_comparan_con_el_suelo_sin_cortar():
-    """El suelo de A y de R es el de 4096 tokens, como el sistema: ninguna de
+def test_las_consultas_rotas_en_la_fuente_no_se_comparan(tmp_path, monkeypatch):
+    """ProofNet trae «Let» como enunciado de Putnam 2014 A5 (27-10-2026): las
+    dos ramas recibían media frase. Siguen en el banco, para que no se muevan
+    las posiciones de B, y ni la tanda ni la comparación simétrica las cuentan."""
+    from scripts import banco_de_la_transicion as B
+    from scripts import comparacion_simetrica as S
+    from scripts import tanda_de_la_transicion as T
+    assert "Putnam|exercise_2014_a5" in B.ROTAS
+    rota, buena = sorted(B.ROTAS)[0], "Rudin|1"
+    monkeypatch.setattr(B, "leer", lambda ruta=None: [{"id": rota, "es": "Sea"},
+                                                      {"id": buena, "es": "Demuestra algo"}])
+    campana, suelo = tmp_path / "c.json", tmp_path / "s.json"
+    campana.write_text(json.dumps({"modelo": "m", "filas": [
+        {"id": i, "config": "completo", "veredicto": "", "codigo": "", "error": None}
+        for i in (rota, buena)]}), encoding="utf-8")
+    suelo.write_text(json.dumps({"modelo": "m", "filas": [
+        {"id": i, "veredicto": "", "veredicto_tal_cual": "", "codigo": "", "error": None}
+        for i in (rota, buena)]}), encoding="utf-8")
+    monkeypatch.setattr(T, "MITADES", {"X": {"campana": campana, "suelo": suelo,
+                                             "grabaciones": tmp_path / "no_hay.jsonl"}})
+    assert T.cargar("X")["ids"] == [buena]
+    monkeypatch.setattr(S, "compilar", lambda cods, ruta=None: {})
+    monkeypatch.setattr(S, "sembrar", lambda consultas, semillas=None: {})
+    s = S.analizar(str(campana), str(suelo), salida=str(tmp_path / "salida.json"))
+    assert list(s["detalle"]) == [buena]
+    # y R con B: varias campañas y varios suelos, siempre que sean del mismo grafo
+    otra = tmp_path / "c2.json"
+    otra.write_text(json.dumps({"grafo": {"hash": "otro"}, "filas": [
+        {"id": "Artin|2", "config": "completo", "codigo": "C", "error": None}]}),
+        encoding="utf-8")
+    assert ("completo", "Artin|2") in S.codigos([campana, otra], [suelo])
+    with pytest.raises(SystemExit):
+        S.grafo_de([campana, otra])
+
+
+def test_la_revision_a_mano_se_coteja_con_el_juez(tmp_path):
+    """La muestra de 20 sale sin el dictamen del juez (27-10-2026); lo que el
+    usuario marque, F o I, se compara con él."""
+    from scripts import fidelidad_del_banco as F
+    muestra, salida = tmp_path / "m.md", tmp_path / "f.json"
+    F.escribir_muestra([{"n": k, "id": "Rudin|%d" % k, "consulta": "q", "enunciado": "e"}
+                        for k in (1, 2, 3)], ruta=muestra)
+    texto = muestra.read_text(encoding="utf-8").split("Tu juicio: ")
+    muestra.write_text(texto[0] + "Tu juicio: F" + texto[1] + "Tu juicio: i, es la negación"
+                       + texto[2] + "Tu juicio: " + texto[3], encoding="utf-8")
+    salida.write_text(json.dumps({"muestra_para_revisar": [
+        {"n": 1, "id": "Rudin|1", "juez": True}, {"n": 2, "id": "Rudin|2", "juez": True},
+        {"n": 3, "id": "Rudin|3", "juez": False}]}), encoding="utf-8")
+    c = F.cotejar(muestra, salida)
+    assert (c["marcadas"], c["de"], c["de_acuerdo"]) == (2, 3, 1)
+    assert c["desacuerdos"] == [{"n": 2, "id": "Rudin|2", "usuario": False, "juez": True,
+                                 "nota": "es la negación"}]
+
+
+def test_las_mitades_se_comparan_con_el_suelo_sin_cortar():
+    """El suelo de A, R y B es el de 4096 tokens, como el sistema: ninguna de
     sus respuestas se quedó cortada por un tope menor (27-10-2026)."""
     from scripts import linea_base_llm as L
     from scripts import tanda_de_la_transicion as T
     assert T.MITADES["A"]["suelo"] == T.MITADES["R"]["suelo"] == T.SUELO_A
-    if not T.SUELO_A.exists():
-        pytest.skip("falta el suelo de A sin cortar")
-    d = json.load(io.open(T.SUELO_A, encoding="utf-8"))
-    assert d["max_tokens"] == L.MAX_TOKENS and len(d["filas"]) == T.EN_A
-    assert not [f["id"] for f in d["filas"]
-                if L.cortada(f) and f.get("max_tokens") != L.MAX_TOKENS]
+    assert T.MITADES["B"]["suelo"] == T.SUELO_B
+    for ruta, n in ((T.SUELO_A, T.EN_A), (T.SUELO_B, 271)):
+        if not ruta.exists():
+            continue
+        d = json.load(io.open(ruta, encoding="utf-8"))
+        assert d["max_tokens"] == L.MAX_TOKENS and len(d["filas"]) == n
+        assert not [f["id"] for f in d["filas"]
+                    if L.cortada(f) and f.get("max_tokens") != L.MAX_TOKENS]
 
 
 def test_la_puerta_entre_a_y_b():

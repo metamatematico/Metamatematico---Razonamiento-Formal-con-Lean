@@ -162,6 +162,36 @@ def rejuzgar() -> int:
     return 0
 
 
+_SECCION = re.compile(r"(?m)^## (\d+) · `([^`]+)`")
+_JUICIO = re.compile(r"(?m)^Tu juicio:[ \t]*([FfIi])?(.*)$")
+
+
+def leer_revision(ruta=MUESTRA) -> dict:
+    """n -> (id, True si fiel, False si infiel, None si sin marcar, nota)."""
+    texto = io.open(ruta, encoding="utf-8").read()
+    secciones = list(_SECCION.finditer(texto))
+    out = {}
+    for k, s in enumerate(secciones):
+        fin = secciones[k + 1].start() if k + 1 < len(secciones) else len(texto)
+        j = _JUICIO.search(texto, s.end(), fin)
+        letra = (j.group(1) or "").upper() if j else ""
+        out[int(s.group(1))] = (s.group(2), {"F": True, "I": False}.get(letra),
+                                (j.group(2) if j else "").strip(" .,;:-—"))
+    return out
+
+
+def cotejar(ruta_muestra=MUESTRA, salida=SALIDA) -> dict:
+    """La revisión a mano del usuario frente al juez, sobre la misma muestra."""
+    juez = {m["n"]: m for m in json.load(io.open(salida, encoding="utf-8"))["muestra_para_revisar"]}
+    rev = leer_revision(ruta_muestra)
+    marcadas = {n: r for n, r in rev.items() if r[1] is not None}
+    acuerdo = [n for n, r in marcadas.items() if r[1] == juez[n]["juez"]]
+    return {"marcadas": len(marcadas), "de": len(rev), "de_acuerdo": len(acuerdo),
+            "desacuerdos": [{"n": n, "id": r[0], "usuario": r[1], "juez": juez[n]["juez"],
+                             "nota": r[2]} for n, r in sorted(marcadas.items())
+                            if r[1] != juez[n]["juez"]]}
+
+
 def main(ejecutar: bool) -> int:
     from scripts.banco_de_la_transicion import leer
     consultas = {c["id"]: c["es"] for c in leer()}
@@ -206,5 +236,16 @@ if __name__ == "__main__":
     ap.add_argument("--ejecutar", action="store_true", help="gastar de verdad")
     ap.add_argument("--rejuzgar", action="store_true",
                     help="solo lo que se quedó sin dictamen (gasta API)")
+    ap.add_argument("--cotejar", action="store_true",
+                    help="la revisión a mano de la muestra frente al juez (sin API)")
     a = ap.parse_args()
+    if a.cotejar:
+        c = cotejar()
+        print("  marcadas %d de %d · de acuerdo con el juez %d" % (c["marcadas"], c["de"],
+                                                                  c["de_acuerdo"]))
+        for d in c["desacuerdos"]:
+            print("  #%d %s · tú %s · el juez %s · %s"
+                  % (d["n"], d["id"], "F" if d["usuario"] else "I",
+                     "F" if d["juez"] else "I", d["nota"]))
+        raise SystemExit(0)
     raise SystemExit(rejuzgar() if a.rejuzgar else main(a.ejecutar))
