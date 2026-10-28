@@ -50,6 +50,12 @@ from nucleo.rutas import dato                                      # noqa: E402
 SALIDA = dato("banco_de_la_transicion.json")
 SEMILLA = 20261026
 
+#: ENUNCIADOS ROTOS EN LA FUENTE (27-10-2026). En ProofNet el `nl_statement` de
+#: Putnam 2014 A5 es «Let», y el de 1998 A3 acaba en «…such that»: las dos
+#: ramas recibían media frase y no miden nada. Siguen en el banco, para que no
+#: se muevan las posiciones de B, pero no entran en las comparaciones.
+ROTAS = frozenset({"Putnam|exercise_2014_a5", "Putnam|exercise_1998_a3"})
+
 
 def armar(casos: list, proofnet: list, es: dict, previo=(), semilla: int = SEMILLA) -> list:
     """Los casos primero y en su orden; ProofNet barajado con semilla. Un

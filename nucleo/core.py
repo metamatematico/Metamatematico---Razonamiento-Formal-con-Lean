@@ -1440,7 +1440,9 @@ class Nucleo:
         # solo el codigo: la prosa de alrededor no va al verificador
         code = codigo_del_usuario
 
-        result = await self._lean.check_code(code)
+        # el usuario puede traer solo definiciones: que compilen ya es la
+        # respuesta (los axiomas de sus teoremas se auditan igual)
+        result = await self._lean.check_code(code, exigir_teorema=False)
 
         if result.is_success:
             verification_line = "✓ **Verificado** — Lean 4 aceptó la prueba sin errores."
@@ -1664,6 +1666,15 @@ class Nucleo:
 
         # LaTeX matematico
         if any(cmd in text for cmd in self._MATH_LATEX):
+            return True
+
+        # «MUESTRA QUE» Y LAS VARIABLES ENTRE DÓLARES (27-10-2026). «Muestra
+        # que si $U$ es abierto en $X$ y $A$ es cerrado en $X$…» (Munkres
+        # 17.4, en el banco de la transición) no tenía keyword, símbolo ni
+        # comando LaTeX: se fue a la rama conversacional y Lean no lo vio. El
+        # `$` tiene que abrir con una letra o una barra, para que «cuesta $5 o
+        # $10» no cuente.
+        if "muestra que" in normalized or re.search(r"\$[A-Za-z\\][^$\n]{0,80}\$", text):
             return True
 
         # Keywords: match sobre tokens (versión original y sin acentos)
@@ -4282,8 +4293,9 @@ class Nucleo:
         res["lean_code"] = lean_code
 
         # -- Paso 2: Lean verifica --------------------------------------------
+        # (un concepto nuevo es una definición, no una prueba)
         try:
-            lean_res = await self._lean.check_code(lean_code)
+            lean_res = await self._lean.check_code(lean_code, exigir_teorema=False)
         except Exception as e:
             res["motivo"] = f"fallo al verificar con Lean: {e}"
             return res

@@ -66,6 +66,10 @@ EN_A = 123
 #: se repitieron con 4096 (`linea_base_llm --repetir-cortadas`). El corrido
 #: se queda como estaba, en `linea_base_banco_a_2026-10-26.json`.
 SUELO_A = dato("linea_base_banco_a_sin_cortar_2026-10-27.json")
+#: Y EL DE B, igual (27-10-2026): 86 de 271 cortadas, repetidas con 4096, y
+#: la repetición que salía más corta que 2048 se volvía a pedir (ver
+#: `linea_base_llm.TOPE_VIEJO`).
+SUELO_B = dato("linea_base_banco_b_sin_cortar_2026-10-27.json")
 
 #: Cada mitad en sus propios ficheros, y topes duros por invocación.
 #:
@@ -91,7 +95,7 @@ MITADES = {
     "B": {"desde": EN_A, "casos": None,
           "campana": dato("campana_banco_b_2026-10-26.json"),
           "grabaciones": dato("grabaciones") / "formalizaciones_banco_b_2026-10-26.jsonl",
-          "suelo": dato("linea_base_banco_b_2026-10-26.json"),
+          "suelo": SUELO_B,
           "tope_campana": 1.20, "tope_suelo": 0.30},
     # A OTRA VEZ, CON LA REPARACIÓN ARREGLADA (27-10-2026). La revisión de A
     # llevaba en cada ronda el historial de la sesión (`_revisar_con_lean`): se
@@ -206,8 +210,9 @@ def cargar(mitades: str = "AB") -> dict:
     26-10 también cada grabación, así que ya no se casa por orden. `ids` son las
     consultas que tienen las tres ramas, en el orden del banco; de cada
     consulta y rama vale la PRIMERA grabación. Una mitad sin correr no entra."""
-    from scripts.banco_de_la_transicion import leer
-    banco = {c["id"]: c for c in leer(BANCO)}
+    from scripts.banco_de_la_transicion import ROTAS, leer
+    # las rotas en la fuente no entran (ver `banco_de_la_transicion.ROTAS`)
+    banco = {c["id"]: c for c in leer(BANCO) if c["id"] not in ROTAS}
     ramas = {r: {} for r in RAMAS}
     grabadas = {r: {} for r in RAMAS}
     suelo, grafos, modelos = {}, {}, set()

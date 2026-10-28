@@ -196,3 +196,79 @@ class TestSeEnsenaElCodigoQueLeanVio:
         fuente = (RAIZ / "nucleo" / "core.py").read_text(encoding="utf-8")
         assert "if not _codigo_mostrado:" in fuente
         assert "_codigo_mostrado = lean_code" in fuente
+
+
+class TestLoQueNoPuedeSerVerificado:
+    """27-10-2026: 3 de los 50 verificados de la repetición de A del banco eran
+    la cabecera sola (el modelo agotó sus tokens pensando), y Lean acepta un
+    `axiom` declarado en el propio fichero. Un verificado enuncia algo y su
+    prueba solo se apoya en los tres axiomas de Lean."""
+
+    @staticmethod
+    def _verificar(monkeypatch, codigo, mensajes=(), rc=0, **k):
+        """`check_code` con un Lean falso que contesta `mensajes`: (línea, o la
+        palabra "auditoria" para la primera línea de `#print axioms`,
+        severidad, texto). Devuelve (resultado, fichero que vio Lean)."""
+        import asyncio
+        import json
+        from nucleo.lean.client import LeanClient
+        visto = []
+
+        async def lean(self, ruta):
+            texto = pathlib.Path(ruta).read_text(encoding="utf-8")
+            visto.append(texto)
+            desde = next((n for n, l in enumerate(texto.splitlines(), 1)
+                          if l.startswith("#print axioms")), 0)
+            salida = "\n".join(json.dumps({"severity": s, "data": d, "pos": {
+                "line": desde if linea == "auditoria" else linea, "column": 0}})
+                for linea, s, d in mensajes)
+            return self._parse_lean_output(salida, "", rc, codigo_verificado=texto)
+
+        monkeypatch.setattr(LeanClient, "_run_lean_check", lean)
+        monkeypatch.setattr(LeanClient, "_normalize_code", lambda self, c: c)
+        r = asyncio.run(LeanClient(project_path=RAIZ).check_code(codigo, **k))
+        return r, (visto[0] if visto else None)
+
+    def test_sin_teorema_no_llega_a_lean(self, monkeypatch):
+        r, visto = self._verificar(monkeypatch, "import Mathlib\nopen Real\n")
+        assert r.status == LeanResultStatus.ERROR and visto is None
+        assert "no hay nada que verificar" in r.error_messages[0]
+        # quien compila definiciones lo apaga, y entonces decide Lean
+        r, visto = self._verificar(monkeypatch, "def f : Nat := 3", exigir_teorema=False)
+        assert r.status == LeanResultStatus.SUCCESS and visto
+
+    def test_un_axioma_propio_no_llega_a_lean(self, monkeypatch):
+        r, visto = self._verificar(monkeypatch,
+                                   "axiom trampa : False\ntheorem t : 1 = 2 := trampa.elim")
+        assert r.status == LeanResultStatus.ERROR and visto is None
+        assert "axiom" in r.error_messages[0]
+
+    def test_cada_teorema_se_audita_con_su_nombre_completo(self, monkeypatch):
+        from nucleo.lean.client import _teoremas_con_nombre
+        codigo = ("namespace Foo\ntheorem bar : True := trivial\nsection S\n"
+                  "lemma baz.{u} : True := trivial\nend S\nend Foo\n"
+                  "private theorem p : True := trivial\ntheorem q : True := trivial")
+        assert _teoremas_con_nombre(codigo) == ["Foo.bar", "Foo.baz", "q"]
+        r, visto = self._verificar(monkeypatch, codigo)
+        assert visto.endswith("#print axioms Foo.bar\n#print axioms Foo.baz\n#print axioms q\n")
+        assert "#print axioms" not in r.codigo_verificado
+
+    def test_un_axioma_ajeno_tumba_el_success(self, monkeypatch):
+        r, _ = self._verificar(monkeypatch, "theorem t : True := by native_decide", [
+            ("auditoria", "information", "'t' depends on axioms: [propext, Lean.ofReduceBool]")])
+        assert r.status == LeanResultStatus.ERROR
+        assert "Lean.ofReduceBool" in r.error_messages[0]
+        assert r.axiomas == {"t": ["propext", "Lean.ofReduceBool"]}
+        r, _ = self._verificar(monkeypatch, "theorem t : True := trivial", [
+            ("auditoria", "information",
+             "'t' depends on axioms: [propext, Classical.choice, Quot.sound]")])
+        assert r.status == LeanResultStatus.SUCCESS
+
+    def test_un_print_que_no_encuentra_su_teorema_no_tumba_el_codigo(self, monkeypatch):
+        r, _ = self._verificar(monkeypatch, "theorem t : True := trivial", [
+            ("auditoria", "error", "unknown constant 't'")], rc=1)
+        assert r.status == LeanResultStatus.SUCCESS and not r.messages and not r.axiomas
+        # y un error del código sigue siendo error, sin el de la auditoría
+        r, _ = self._verificar(monkeypatch, "theorem t : 1 = 2 := rfl", [
+            (1, "error", "type mismatch"), ("auditoria", "error", "unknown constant 't'")], rc=1)
+        assert r.status == LeanResultStatus.ERROR and r.error_messages == ["type mismatch"]

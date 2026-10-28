@@ -1,9 +1,9 @@
 {
  "modelo": "claude-haiku-5-5",
  "n": 123,
- "verifica": 17,
- "verifica_tal_cual": 40,
- "gastado": 0.1323,
+ "verifica": 18,
+ "verifica_tal_cual": 39,
+ "gastado": 0.1461,
  "banco": "E:\\Metamatematico\\data\\banco_de_la_transicion.json",
  "desde": 0,
  "max_tokens": 4096,
@@ -413,19 +413,24 @@
    "id": "Rudin|exercise_2_24",
    "consulta": "Sea $X$ un espacio métrico en el que todo subconjunto infinito tiene un punto límite. Demuestra que $X$ es separable.",
    "veredicto": "LeanResultStatus.ERROR",
-   "veredicto_tal_cual": "LeanResultStatus.ERROR",
-   "seg": 47.8,
-   "nchars": 588,
-   "codigo": "import Mathlib\n\nopen Topology Filter\n\n/-- A metric space in which every infinite subset has a limit point is separable. -/\ntheorem metric_limit_point_implies_separable\n    (X : Type*) [MetricSpace X]\n    (h : ∀ S : Set X, S.Infinite → ∃ x : X, AccPt x (Filter.principal S)) :\n    SeparableSpace X := by\n  -- Step 1: limit point compactness of a metric space gives compactness\n  -- (via sequential compactness: every sequence has a convergent subsequence).\n  have hc : CompactSpace X := by\n    sorry\n  -- Step 2: compact metric spaces are second countable, hence separable.\n  inferInstance",
-   "tokens_salida": 1605,
+   "veredicto_tal_cual": "LeanResultStatus.SORRY",
+   "seg": 80.0,
+   "nchars": 318,
+   "codigo": "import Mathlib\n\n/-- Un espacio métrico en el que todo subconjunto infinito tiene un punto límite\nes separable. -/\ntheorem metric_limit_point_implies_separable\n    (X : Type*) [MetricSpace X]\n    (h : ∀ S : Set X, S.Infinite → ∃ x : X, AccPt x (Filter.principal S)) :\n    TopologicalSpace.SeparableSpace X := by\n  sorry",
+   "tokens_salida": 968,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.0044,
+   "gastado": 0.0013,
    "antes": {
     "veredicto": "LeanResultStatus.ERROR",
     "veredicto_tal_cual": "LeanResultStatus.ERROR",
     "nchars": 681
-   }
+   },
+   "descartadas": [
+    1605,
+    1478
+   ],
+   "larga": false
   },
   {
    "id": "Dummit-Foote|exercise_4_5_20",
@@ -476,18 +481,22 @@
    "consulta": "Demuestra que hay una cantidad infinita de soluciones de $x^2 = -1$ en los cuaterniones.",
    "veredicto": "LeanResultStatus.ERROR",
    "veredicto_tal_cual": "LeanResultStatus.ERROR",
-   "seg": 51.4,
-   "nchars": 619,
-   "codigo": "import Mathlib\n\ntheorem quaternion_sq_eq_neg_one_infinite :\n    {x : Quaternion ℝ | x * x = -1}.Infinite := by\n  apply Set.infinite_of_injOn_mapsTo\n    (f := fun t : ℝ => (⟨0, Real.cos t, Real.sin t, 0⟩ : Quaternion ℝ))\n    (s := Set.Ioo 0 Real.pi)\n  · intro x hx y hy hxy\n    have h := congrArg Quaternion.imI hxy\n    simp at h\n    exact Real.injOn_cos (Set.Ioo_subset_Icc_self hx) (Set.Ioo_subset_Icc_self hy) h\n  · intro t _\n    show (⟨0, Real.cos t, Real.sin t, 0⟩ : Quaternion ℝ) * ⟨0, Real.cos t, Real.sin t, 0⟩ = -1\n    ext <;> simp <;> nlinarith [Real.sin_sq_add_cos_sq t]\n  · exact Set.Ioo_infinite Real.pi_pos",
-   "tokens_salida": 1967,
+   "seg": 49.9,
+   "nchars": 674,
+   "codigo": "import Mathlib\n\nopen Real\n\ntheorem quaternion_sq_eq_neg_one_infinite :\n    {x : Quaternion ℝ | x ^ 2 = -1}.Infinite := by\n  let f : ℝ → Quaternion ℝ := fun t => ⟨0, Real.cos t, Real.sin t, 0⟩\n  have key : ∀ t : ℝ, (f t) ^ 2 = -1 := by\n    intro t\n    ext <;> simp [f, pow_two] <;> nlinarith [Real.sin_sq_add_cos_sq t]\n  have hinj : Set.InjOn f (Set.Icc 0 Real.pi) := by\n    intro t ht s hs h\n    have h1 := congrArg Quaternion.imI h\n    simp [f] at h1\n    exact Real.injOn_cos ⟨ht.1, ht.2⟩ ⟨hs.1, hs.2⟩ h1\n  have hinf : (f '' Set.Icc 0 Real.pi).Infinite :=\n    (Set.Icc_infinite Real.pi_pos).image hinj\n  refine Set.Infinite.mono ?_ hinf\n  rintro _ ⟨t, _, rfl⟩\n  exact key t",
+   "tokens_salida": 2231,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.0054,
+   "gastado": 0.0024,
    "antes": {
     "veredicto": "",
     "veredicto_tal_cual": "",
     "nchars": 0
-   }
+   },
+   "descartadas": [
+    1967
+   ],
+   "larga": true
   },
   {
    "id": "Dummit-Foote|exercise_4_4_2",
@@ -544,19 +553,24 @@
    "id": "Munkres|exercise_20_2",
    "consulta": "Demuestra que $\\mathbb{R} \\times \\mathbb{R}$ con la topología del orden lexicográfico (orden del diccionario) es metrizable.",
    "veredicto": "LeanResultStatus.ERROR",
-   "veredicto_tal_cual": "LeanResultStatus.ERROR",
-   "seg": 44.8,
-   "nchars": 291,
-   "codigo": "import Mathlib\n\nopen Topology\n\n/-- El producto ℝ × ℝ con la topología del orden lexicográfico es metrizable.\n    (Un homeomorfismo con ℝ_discreto × ℝ, que es metrizable.) -/\ntheorem lex_prod_real_metrizable :\n    @MetrizableSpace (Lex (ℝ × ℝ)) (Preorder.topology (Lex (ℝ × ℝ))) := by\n  sorry",
-   "tokens_salida": 1723,
+   "veredicto_tal_cual": "LeanResultStatus.SORRY",
+   "seg": 49.1,
+   "nchars": 207,
+   "codigo": "import Mathlib\n\n/-- The lexicographic order topology on `ℝ × ℝ` is metrizable. -/\ntheorem lex_real_plane_metrizable :\n    @TopologicalSpace.MetrizableSpace (ℝ ×ₗ ℝ) (Preorder.topology (ℝ ×ₗ ℝ)) := by\n  sorry",
+   "tokens_salida": 1211,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.008,
+   "gastado": 0.0038,
    "antes": {
     "veredicto": "",
     "veredicto_tal_cual": "",
     "nchars": 0
-   }
+   },
+   "descartadas": [
+    1723,
+    1461
+   ],
+   "larga": false
   },
   {
    "id": "Rudin|exercise_1_1b",
@@ -623,38 +637,47 @@
   {
    "id": "Artin|exercise_13_4_10",
    "consulta": "Demuestra que si un entero primo $p$ tiene la forma $2^r+1$, entonces en realidad tiene la forma $2^{2^k}+1$.",
-   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto": "LeanResultStatus.SUCCESS",
    "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
-   "seg": 44.6,
-   "nchars": 456,
-   "codigo": "import Mathlib\n\n/-- If a prime `p` has the form `2^r + 1` with `r > 0`, then `r` is a power of two,\nso `p` has the form `2^(2^k) + 1`. (The case `r = 0` gives `p = 2`, which is excluded.) -/\ntheorem prime_of_form_two_pow_add_one_is_fermat\n    (p r : ℕ) (hp : p.Prime) (hr : 0 < r) (h : p = 2 ^ r + 1) :\n    ∃ k : ℕ, p = 2 ^ (2 ^ k) + 1 := by\n  subst h\n  obtain ⟨m, hm⟩ := Nat.pow_of_pow_add_prime (by norm_num : 1 < 2) (by omega) hp\n  exact ⟨m, by rw [hm]⟩",
-   "tokens_salida": 1080,
+   "seg": 49.6,
+   "nchars": 881,
+   "codigo": "import Mathlib\n\ntheorem prime_fermat_form (p r : ℕ) (hp : p.Prime) (hr : 0 < r) (h : p = 2^r + 1) :\n    ∃ k : ℕ, p = 2^(2^k) + 1 := by\n  obtain ⟨k, m, hm, hrm⟩ := Nat.exists_eq_two_pow_mul_odd hr.ne'\n  refine ⟨k, ?_⟩\n  by_contra hne\n  have hm1 : m ≠ 1 := by\n    rintro rfl\n    apply hne\n    rw [h, hrm, mul_one]\n  have hd : 2^(2^k) + 1 ∣ (2^(2^k))^m + 1^m := Odd.nat_add_dvd_pow_add_pow _ _ hm\n  have heq : (2^(2^k))^m = 2^r := by rw [hrm, ← pow_mul]\n  rw [one_pow, heq, ← h] at hd\n  have hpos : 0 < 2^(2^k) := by positivity\n  rcases (Nat.dvd_prime hp).1 hd with h1 | h1\n  · omega\n  · have h2 : 2^(2^k) = 2^r := by omega\n    have hkr : 2^k = r := Nat.pow_right_injective (le_refl 2) h2\n    apply hm1\n    have h3 : r * m = r * 1 := by\n      calc r * m = 2^k * m := by rw [hkr]\n        _ = r := hrm.symm\n        _ = r * 1 := (mul_one r).symm\n    exact Nat.eq_of_mul_eq_mul_left hr h3",
+   "tokens_salida": 2836,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.0099,
+   "gastado": 0.0052,
    "antes": {
     "veredicto": "LeanResultStatus.ERROR",
     "veredicto_tal_cual": "LeanResultStatus.ERROR",
     "nchars": 425
-   }
+   },
+   "descartadas": [
+    1080
+   ],
+   "larga": true
   },
   {
    "id": "Rudin|exercise_5_3",
    "consulta": "Supón que $g$ es una función real sobre $R^{1}$, con derivada acotada (digamos $\\left|g^{\\prime}\\right| \\leq M$ ). Fija $\\varepsilon>0$ y define $f(x)=x+\\varepsilon g(x)$. Demuestra que $f$ es inyectiva si $\\varepsilon$ es suficientemente pequeño.",
    "veredicto": "LeanResultStatus.ERROR",
    "veredicto_tal_cual": "LeanResultStatus.ERROR",
-   "seg": 25.1,
-   "nchars": 1408,
-   "codigo": "theorem injective_of_small_perturbation\n    (g : ℝ → ℝ) (M : ℝ) (hg : Differentiable ℝ g)\n    (hM : ∀ x : ℝ, |deriv g x| ≤ M) :\n    ∃ δ > 0, ∀ ε : ℝ, 0 < ε → ε < δ →\n      Function.Injective (fun x : ℝ => x + ε * g x) := by\n  have hM0 : 0 ≤ M := le_trans (abs_nonneg _) (hM 0)\n  have hpos : 0 < 1 / (M + 1) := by positivity\n  refine ⟨1 / (M + 1), hpos, ?_⟩\n  intro ε hε0 hεδ\n  have hlip : ∀ x y : ℝ, |g x - g y| ≤ M * |x - y| := by\n    intro x y\n    have h := Convex.norm_image_sub_le_of_norm_deriv_le\n      (𝕜 := ℝ) (f := g) (s := Set.univ) (C := M)\n      (fun z _ => hg z).differentiableWithinAt\n      (fun z _ => by simpa [Real.norm_eq_abs] using hM z)\n      convex_univ (Set.mem_univ y) (Set.mem_univ x)\n    simpa [Real.norm_eq_abs] using h\n  intro x y hxy\n  simp only at hxy\n  by_contra hne\n  have hxy' : x - y ≠ 0 := sub_ne_zero.mpr hne\n  have habs : 0 < |x - y| := abs_pos.mpr hxy'\n  have h1 : x - y = -(ε * (g x - g y)) := by linarith\n  have h2 : |x - y| = ε * |g x - g y| := by\n    rw [h1, abs_neg, abs_mul, abs_of_pos hε0]\n  have h3 : ε * |g x - g y| ≤ ε * (M * |x - y|) :=\n    mul_le_mul_of_nonneg_left (hlip x y) hε0.le\n  have h4 : ε * M < 1 := by\n    have : ε * M ≤ ε * (M + 1) := by nlinarith\n    have hlt : ε * (M + 1) < 1 := by\n      have := (lt_div_iff₀ (by positivity : (0:ℝ) < M + 1)).mp hεδ\n      linarith\n    linarith\n  have h5 : |x - y| ≤ ε * M * |x - y| := by\n    nlinarith\n  nlinarith",
-   "tokens_salida": 1343,
+   "seg": 34.4,
+   "nchars": 1276,
+   "codigo": "theorem injective_of_small_perturbation\n    (g : ℝ → ℝ) (M : ℝ)\n    (hg : Differentiable ℝ g)\n    (hM : ∀ x, |deriv g x| ≤ M) :\n    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ →\n      Function.Injective (fun x : ℝ => x + ε * g x) := by\n  have hM0 : 0 ≤ M := le_trans (abs_nonneg _) (hM 0)\n  have hpos : 0 < M + 1 := by linarith\n  refine ⟨1 / (M + 1), one_div_pos.mpr hpos, ?_⟩\n  intro ε hε hεlt x y hxy\n  simp only at hxy\n  have hL := Convex.norm_image_sub_le_of_norm_deriv_le (f := g) (s := Set.univ) (C := M)\n    (fun x _ => hg x) (fun x _ => by rw [Real.norm_eq_abs]; exact hM x) convex_univ\n    (Set.mem_univ x) (Set.mem_univ y)\n  rw [Real.norm_eq_abs, Real.norm_eq_abs] at hL\n  have hL' : |g y - g x| ≤ M * |x - y| := by\n    rw [abs_sub_comm x y]; exact hL\n  have hk : ε * (M + 1) < 1 := by\n    rwa [lt_div_iff₀ hpos] at hεlt\n  have hεM : ε * M < 1 := by nlinarith\n  have h3 : x - y = ε * (g y - g x) := by linarith [hxy]\n  have h4 : |x - y| ≤ ε * M * |x - y| := by\n    have e : |x - y| = ε * |g y - g x| := by\n      rw [h3, abs_mul, abs_of_pos hε]\n    rw [e]\n    have := mul_le_mul_of_nonneg_left hL' hε.le\n    linarith [mul_assoc ε M |x - y|]\n  by_contra hne\n  have hpos' : 0 < |x - y| := abs_pos.mpr (sub_ne_zero.mpr hne)\n  nlinarith [mul_lt_mul_of_pos_right hεM hpos']",
+   "tokens_salida": 3234,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.0106,
+   "gastado": 0.0075,
    "antes": {
     "veredicto": "",
     "veredicto_tal_cual": "",
     "nchars": 0
-   }
+   },
+   "descartadas": [
+    1343,
+    1207
+   ],
+   "larga": true
   },
   {
    "id": "Rudin|exercise_1_16a",
@@ -1072,36 +1095,46 @@
    "consulta": "Sea $P$ un $p$-subgrupo de Sylow normal de $G$ y sea $H$ un subgrupo cualquiera de $G$. Demuestra que $P \\cap H$ es el único $p$-subgrupo de Sylow de $H$.",
    "veredicto": "LeanResultStatus.ERROR",
    "veredicto_tal_cual": "LeanResultStatus.SORRY",
-   "seg": 42.8,
-   "nchars": 523,
-   "codigo": "import Mathlib\n\nopen Subgroup\n\n/-- Sea `P` un `p`-subgrupo de Sylow normal de `G` y `H` un subgrupo cualquiera.\nEntonces todo `p`-subgrupo de Sylow `Q` de `H` coincide (vía la inclusión en `G`)\ncon `P ⊓ H`, que es por tanto el único `p`-subgrupo de Sylow de `H`. -/\ntheorem sylow_normal_inter_unique {G : Type*} [Group G] [Fintype G]\n    (p : ℕ) [Fact p.Prime]\n    (P : Sylow p G) (hP : (P : Subgroup G).Normal)\n    (H : Subgroup G) :\n    ∀ Q : Sylow p H, (Q : Subgroup H).map H.subtype = (P : Subgroup G) ⊓ H := by\n  sorry",
-   "tokens_salida": 1202,
+   "seg": 48.6,
+   "nchars": 564,
+   "codigo": "import Mathlib\n\nopen Subgroup\n\n/-- Sea `P` un `p`-subgrupo de Sylow normal de `G` y `H` un subgrupo cualquiera.\nEntonces `P ⊓ H` es el único `p`-subgrupo de Sylow de `H`:\ntodo `p`-subgrupo de Sylow `Q` de `H` (visto en `G`) coincide con `P ⊓ H`. -/\ntheorem sylow_normal_inter_unique {G : Type*} [Group G] [Finite G]\n    (p : ℕ) [hp : Fact p.Prime]\n    (P : Sylow p G) (hP : (P : Subgroup G).Normal)\n    (H : Subgroup G) :\n    ∃ Q₀ : Sylow p H, ∀ Q : Sylow p H,\n      (Q : Subgroup H).map H.subtype = (P : Subgroup G) ⊓ H ∧\n      (Q₀ : Subgroup H) = Q := by\n  sorry",
+   "tokens_salida": 1785,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.0296,
+   "gastado": 0.0089,
    "antes": {
     "veredicto": "LeanResultStatus.ERROR",
     "veredicto_tal_cual": "LeanResultStatus.ERROR",
     "nchars": 485
-   }
+   },
+   "descartadas": [
+    1202,
+    989
+   ],
+   "larga": false
   },
   {
    "id": "Dummit-Foote|exercise_3_4_1",
    "consulta": "Demuestra que si $G$ es un grupo simple abeliano, entonces $G \\cong Z_{p}$ para algún primo $p$ (no supongas que $G$ es un grupo finito).",
-   "veredicto": "LeanResultStatus.ERROR",
+   "veredicto": "LeanResultStatus.SORRY",
    "veredicto_tal_cual": "LeanResultStatus.SORRY",
-   "seg": 40.9,
-   "nchars": 278,
-   "codigo": "import Mathlib\n\n/-- Un grupo simple abeliano (no necesariamente finito) es isomorfo a `ℤ/pℤ` para algún primo `p`. -/\ntheorem simple_abelian_iso_zmod_prime (G : Type*) [CommGroup G] [IsSimpleGroup G] :\n    ∃ p : ℕ, p.Prime ∧ Nonempty (G ≃* Multiplicative (ZMod p)) := by\n  sorry",
-   "tokens_salida": 1066,
+   "seg": 50.8,
+   "nchars": 940,
+   "codigo": "import Mathlib\n\n/-- Un grupo abeliano simple es isomorfo a `ℤ/pℤ` para algún primo `p`\n(sin suponer que el grupo sea finito). Simplicidad se expresa como:\nel grupo es no trivial y sus únicos subgrupos normales son `⊥` y `⊤`. -/\ntheorem simple_abelian_is_cyclic_prime (G : Type*) [CommGroup G] [Nontrivial G]\n    (hsimple : ∀ N : Subgroup G, N.Normal → N = ⊥ ∨ N = ⊤) :\n    ∃ p : ℕ, p.Prime ∧ Nonempty (G ≃* Multiplicative (ZMod p)) := by\n  -- Esbozo: (1) Para g ≠ 1, `Subgroup.zpowers g` es normal (grupo abeliano),\n  --   luego es ⊤; así G es cíclico generado por cualquier g ≠ 1.\n  -- (2) Si G es infinito cíclico, el subgrupo generado por g² es propio y no trivial,\n  --   contradicción; así G es finito cíclico de orden n.\n  -- (3) Si n no es primo, existe un divisor propio d con 1 < d < n, y el subgrupo\n  --   de orden d es normal, propio y no trivial, contradicción. Luego n = p primo,\n  --   y G ≃* Multiplicative (ZMod p).\n  sorry",
+   "tokens_salida": 1673,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.0302,
+   "gastado": 0.0105,
    "antes": {
     "veredicto": "LeanResultStatus.ERROR",
     "veredicto_tal_cual": "LeanResultStatus.ERROR",
     "nchars": 865
-   }
+   },
+   "descartadas": [
+    1066,
+    1449
+   ],
+   "larga": false
   },
   {
    "id": "Pugh|exercise_3_63b",
@@ -1380,19 +1413,24 @@
    "id": "Axler|exercise_6_3",
    "consulta": "Demuestra que $\\left(\\sum_{j=1}^{n} a_{j} b_{j}\\right)^{2} \\leq\\left(\\sum_{j=1}^{n} j a_{j}{ }^{2}\\right)\\left(\\sum_{j=1}^{n} \\frac{b_{j}{ }^{2}}{j}\\right)$ para todos los números reales $a_{1}, \\ldots, a_{n}$ y $b_{1}, \\ldots, b_{n}$.",
    "veredicto": "LeanResultStatus.SUCCESS",
-   "veredicto_tal_cual": "LeanResultStatus.SUCCESS",
-   "seg": 42.5,
-   "nchars": 1128,
-   "codigo": "import Mathlib\n\ntheorem cauchy_weighted_sum (n : ℕ) (a b : ℕ → ℝ) :\n    (∑ j ∈ Finset.Icc 1 n, a j * b j) ^ 2 ≤\n      (∑ j ∈ Finset.Icc 1 n, (j : ℝ) * (a j) ^ 2) *\n      (∑ j ∈ Finset.Icc 1 n, (b j) ^ 2 / (j : ℝ)) := by\n  have key := Finset.sum_mul_sq_le_sq_mul_sq (Finset.Icc 1 n)\n    (fun j => Real.sqrt (j : ℝ) * a j) (fun j => b j / Real.sqrt (j : ℝ))\n  have h1 : ∀ j ∈ Finset.Icc 1 n,\n      (Real.sqrt (j : ℝ) * a j) * (b j / Real.sqrt (j : ℝ)) = a j * b j := by\n    intro j hj\n    rw [Finset.mem_Icc] at hj\n    have hpos : (0 : ℝ) < (j : ℝ) := by\n      exact_mod_cast (show 0 < j by omega)\n    have hs : Real.sqrt (j : ℝ) ≠ 0 := by\n      exact ne_of_gt (Real.sqrt_pos.mpr hpos)\n    field_simp\n  have h2 : ∀ j ∈ Finset.Icc 1 n,\n      (Real.sqrt (j : ℝ) * a j) ^ 2 = (j : ℝ) * (a j) ^ 2 := by\n    intro j _\n    rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg j)]\n  have h3 : ∀ j ∈ Finset.Icc 1 n,\n      (b j / Real.sqrt (j : ℝ)) ^ 2 = (b j) ^ 2 / (j : ℝ) := by\n    intro j _\n    rw [div_pow, Real.sq_sqrt (Nat.cast_nonneg j)]\n  rw [Finset.sum_congr rfl h1, Finset.sum_congr rfl h2,\n    Finset.sum_congr rfl h3] at key\n  exact key",
-   "tokens_salida": 1088,
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 24.6,
+   "nchars": 1138,
+   "codigo": "theorem cauchy_weighted_sum (n : ℕ) (a b : ℕ → ℝ) :\n    (∑ j ∈ Finset.Icc 1 n, a j * b j) ^ 2 ≤\n      (∑ j ∈ Finset.Icc 1 n, (j : ℝ) * a j ^ 2) *\n      (∑ j ∈ Finset.Icc 1 n, b j ^ 2 / (j : ℝ)) := by\n  have h := Finset.sum_mul_sq_le_sq_mul_sq (Finset.Icc 1 n)\n    (fun j => Real.sqrt (j : ℝ) * a j) (fun j => b j / Real.sqrt (j : ℝ))\n  have hprod : ∀ j ∈ Finset.Icc 1 n,\n      (Real.sqrt (j : ℝ) * a j) * (b j / Real.sqrt (j : ℝ)) = a j * b j := by\n    intro j hj\n    have hj1 : 1 ≤ j := (Finset.mem_Icc.mp hj).1\n    have hpos : (0 : ℝ) < (j : ℝ) := by\n      exact_mod_cast (show 0 < j by omega)\n    have hs : Real.sqrt (j : ℝ) ≠ 0 := by\n      exact ne_of_gt (Real.sqrt_pos.mpr hpos)\n    field_simp\n  have hsq1 : ∀ j ∈ Finset.Icc 1 n,\n      (Real.sqrt (j : ℝ) * a j) ^ 2 = (j : ℝ) * a j ^ 2 := by\n    intro j _\n    rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg j)]\n  have hsq2 : ∀ j ∈ Finset.Icc 1 n,\n      (b j / Real.sqrt (j : ℝ)) ^ 2 = b j ^ 2 / (j : ℝ) := by\n    intro j _\n    rw [div_pow, Real.sq_sqrt (Nat.cast_nonneg j)]\n  rw [Finset.sum_congr rfl hprod] at h\n  rw [Finset.sum_congr rfl hsq1, Finset.sum_congr rfl hsq2] at h\n  exact h",
+   "tokens_salida": 1136,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.0411,
+   "gastado": 0.0117,
    "antes": {
     "veredicto": "",
     "veredicto_tal_cual": "",
     "nchars": 0
-   }
+   },
+   "descartadas": [
+    1088,
+    1117
+   ],
+   "larga": false
   },
   {
    "id": "Herstein|exercise_4_6_3",
@@ -1569,19 +1607,23 @@
    "id": "Herstein|exercise_4_2_9",
    "consulta": "Sea $p$ un primo impar y sea $1 + \\frac{1}{2} + ... + \\frac{1}{p - 1} = \\frac{a}{b}$, donde $a, b$ son enteros. Demuestra que $p \\mid a$.",
    "veredicto": "LeanResultStatus.ERROR",
-   "veredicto_tal_cual": "LeanResultStatus.SORRY",
-   "seg": 45.7,
-   "nchars": 329,
-   "codigo": "import Mathlib\n\n/-- Sea `p` un primo impar y `1 + 1/2 + ... + 1/(p-1) = a/b` con `a, b` enteros.\nEntonces `p ∣ a`. -/\ntheorem harmonic_numerator_div_prime (p : ℕ) (hp : p.Prime) (hodd : p ≠ 2)\n    (a b : ℤ) (hb : b ≠ 0)\n    (h : (∑ k ∈ Finset.Icc 1 (p - 1), (1 : ℚ) / (k : ℚ)) = (a : ℚ) / (b : ℚ)) :\n    (p : ℤ) ∣ a := by\n  sorry",
-   "tokens_salida": 2045,
+   "veredicto_tal_cual": "LeanResultStatus.ERROR",
+   "seg": 33.6,
+   "nchars": 197,
+   "codigo": "```lean\ntheorem harmonic_numerator_div_by_p (p : ℕ) (hp : p.Prime) (hodd : p ≠ 2)\n    (a b : ℤ) (hb : b ≠ 0)\n    (h : ∑ k ∈ Finset.Icc 1 (p - 1), (1 : ℚ) / (k : ℚ) = (a : ℚ) / (b : ℚ)) :\n    (p : ℤ",
+   "tokens_salida": 4096,
    "max_tokens": 4096,
    "error": null,
-   "gastado": 0.0498,
+   "gastado": 0.0138,
    "antes": {
     "veredicto": "",
     "veredicto_tal_cual": "",
     "nchars": 0
-   }
+   },
+   "descartadas": [
+    2045
+   ],
+   "larga": true
   },
   {
    "id": "Ireland-Rosen|exercise_4_5",

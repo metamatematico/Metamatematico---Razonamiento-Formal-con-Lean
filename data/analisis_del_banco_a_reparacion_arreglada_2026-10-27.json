@@ -66,21 +66,21 @@
  },
  "por_rama": {
   "modelo-solo": {
-   "verifica": 17,
+   "verifica": 18,
    "n": 123,
-   "tasa": 0.138,
+   "tasa": 0.146,
    "ic95": [
-    0.088,
-    0.21
+    0.095,
+    0.219
    ]
   },
   "modelo-solo-tal-cual": {
-   "verifica": 40,
+   "verifica": 39,
    "n": 123,
-   "tasa": 0.325,
+   "tasa": 0.317,
    "ic95": [
-    0.249,
-    0.412
+    0.241,
+    0.404
    ]
   },
   "completo": {
@@ -95,13 +95,13 @@
  },
  "pares": {
   "completo_vs_suelo_tal_cual": {
-   "rescata": 17,
+   "rescata": 18,
    "rompe": 10,
-   "p_mcnemar": 0.24778856337070465,
-   "diferencia_en_puntos": 5.7,
+   "p_mcnemar": 0.1849333420395851,
+   "diferencia_en_puntos": 6.5,
    "ic95_en_puntos": [
-    -2.5,
-    13.9
+    -1.8,
+    14.9
    ],
    "ids_rescata": [
     "caso-02",
@@ -120,6 +120,7 @@
     "Dummit-Foote|exercise_3_2_8",
     "Munkres|exercise_28_5",
     "Herstein|exercise_4_5_25",
+    "Axler|exercise_6_3",
     "Axler|exercise_1_2"
    ],
    "ids_rompe": [
@@ -136,13 +137,13 @@
    ]
   },
   "suelo_tal_cual_vs_suelo_por_el_sistema": {
-   "rescata": 23,
-   "rompe": 0,
-   "p_mcnemar": 2.384185791015625e-07,
-   "diferencia_en_puntos": 18.7,
+   "rescata": 22,
+   "rompe": 1,
+   "p_mcnemar": 5.7220458984375e-06,
+   "diferencia_en_puntos": 17.1,
    "ic95_en_puntos": [
-    11.8,
-    25.6
+    10.1,
+    24.1
    ],
    "ids_rescata": [
     "caso-01",
@@ -161,7 +162,6 @@
     "Artin|exercise_2_11_3",
     "Herstein|exercise_2_3_17",
     "Artin|exercise_10_2_4",
-    "Artin|exercise_13_4_10",
     "Pugh|exercise_2_12a",
     "Ireland-Rosen|exercise_1_31",
     "Munkres|exercise_32_1",
@@ -169,7 +169,9 @@
     "Artin|exercise_10_7_10",
     "Rudin|exercise_4_11a"
    ],
-   "ids_rompe": []
+   "ids_rompe": [
+    "Axler|exercise_6_3"
+   ]
   }
  },
  "por_grupo": {
@@ -231,21 +233,21 @@
    "n": 100,
    "por_rama": {
     "modelo-solo": {
-     "verifica": 11,
+     "verifica": 12,
      "n": 100,
-     "tasa": 0.11,
+     "tasa": 0.12,
      "ic95": [
-      0.063,
-      0.186
+      0.07,
+      0.198
      ]
     },
     "modelo-solo-tal-cual": {
-     "verifica": 24,
+     "verifica": 23,
      "n": 100,
-     "tasa": 0.24,
+     "tasa": 0.23,
      "ic95": [
-      0.167,
-      0.332
+      0.158,
+      0.322
      ]
     },
     "completo": {
@@ -259,13 +261,13 @@
     }
    },
    "completo_vs_suelo_tal_cual": {
-    "rescata": 12,
+    "rescata": 13,
     "rompe": 7,
-    "p_mcnemar": 0.359283447265625,
-    "diferencia_en_puntos": 5.0,
+    "p_mcnemar": 0.26317596435546875,
+    "diferencia_en_puntos": 6.0,
     "ic95_en_puntos": [
-     -3.5,
-     13.5
+     -2.7,
+     14.7
     ],
     "ids_rescata": [
      "Axler|exercise_5_1",
@@ -279,6 +281,7 @@
      "Dummit-Foote|exercise_3_2_8",
      "Munkres|exercise_28_5",
      "Herstein|exercise_4_5_25",
+     "Axler|exercise_6_3",
      "Axler|exercise_1_2"
     ],
     "ids_rompe": [
@@ -295,12 +298,12 @@
  },
  "segundos_de_media": {
   "completo": 54.9,
-  "suelo": 39.5
+  "suelo": 39.8
  },
  "primera_formalizacion": {
   "por_rama": {
    "modelo-solo": {
-    "verifica": 34,
+    "verifica": 41,
     "n": 123
    },
    "completo": {
@@ -310,13 +313,13 @@
   },
   "frente_al_suelo": {
    "completo": {
-    "rescata": 15,
-    "rompe": 4,
-    "p_mcnemar": 0.0192108154296875,
-    "diferencia_en_puntos": 8.9,
+    "rescata": 12,
+    "rompe": 8,
+    "p_mcnemar": 0.5034446716308594,
+    "diferencia_en_puntos": 3.3,
     "ic95_en_puntos": [
-     2.2,
-     15.7
+     -3.9,
+     10.4
     ],
     "ids_rescata": [
      "caso-02",
@@ -328,17 +331,18 @@
      "Rudin|exercise_1_14",
      "Rudin|exercise_1_1b",
      "Herstein|exercise_2_1_18",
-     "Artin|exercise_13_4_10",
      "Rudin|exercise_5_3",
      "Pugh|exercise_3_1",
-     "Rudin|exercise_4_5b",
-     "Artin|exercise_10_7_10",
      "Axler|exercise_1_2"
     ],
     "ids_rompe": [
      "caso-08",
      "caso-23",
      "Munkres|exercise_32_3",
+     "Munkres|exercise_27_4",
+     "Artin|exercise_10_2_4",
+     "Munkres|exercise_32_1",
+     "Axler|exercise_6_3",
      "Rudin|exercise_4_8b"
     ]
    }

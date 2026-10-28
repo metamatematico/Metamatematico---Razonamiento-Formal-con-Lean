@@ -434,6 +434,10 @@ MEDICIONES = (
     # entera, con teorema, los tres axiomas y fieles. Lo compilado y lo
     # juzgado se guardan; se rehace con `python -m scripts.comparacion_simetrica`
     "comparacion_simetrica_banco_a_2026-10-27.json",
+    # y B, sola y con R (27-10-2026), con el suelo sin cortar:
+    # `python -m scripts.analisis_del_banco --mitades B` (y `--mitades RB`)
+    "analisis_del_banco_b_2026-10-26.json",
+    "analisis_del_banco_rb_2026-10-27.json",
 )
 
 

@@ -1,15 +1,19 @@
 {
  "que_mide": "completo frente al modelo solo, las dos ramas compiladas tal cual con Mathlib entera, con un teorema, los tres axiomas de Lean y fieles a la consulta a juicio de un modelo",
  "fecha": "2026-10-27",
- "campana": "E:\\Metamatematico\\data\\campana_banco_a_2026-10-27.json",
- "suelo": "E:\\Metamatematico\\data\\linea_base_banco_a_sin_cortar_2026-10-27.json",
+ "campana": [
+  "E:\\Metamatematico\\data\\campana_banco_a_2026-10-27.json"
+ ],
+ "suelo": [
+  "E:\\Metamatematico\\data\\linea_base_banco_a_sin_cortar_2026-10-27.json"
+ ],
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
   "hash": "fb89bc8faaf214f9"
  },
  "por_juzgar": [],
- "gasto": 0.0022,
+ "gasto": 0.0029,
  "comparacion": {
   "todas": {
    "n": 123,
@@ -162,9 +166,9 @@
    "SIN ELABORAR": 3
   },
   "modelo-solo": {
-   "SORRY": 43,
+   "SORRY": 44,
    "SUCCESS": 39,
-   "ERROR": 31,
+   "ERROR": 30,
    "SIN CÓDIGO": 8,
    "INFIEL": 2
   }
@@ -312,7 +316,7 @@
   },
   "Rudin|exercise_2_24": {
    "completo": "SORRY",
-   "modelo-solo": "ERROR"
+   "modelo-solo": "SORRY"
   },
   "Dummit-Foote|exercise_4_5_20": {
    "completo": "SORRY",
@@ -352,7 +356,7 @@
   },
   "Munkres|exercise_20_2": {
    "completo": "ERROR",
-   "modelo-solo": "ERROR"
+   "modelo-solo": "SORRY"
   },
   "Rudin|exercise_1_1b": {
    "completo": "SUCCESS",
@@ -656,7 +660,7 @@
   },
   "Herstein|exercise_4_2_9": {
    "completo": "SORRY",
-   "modelo-solo": "SORRY"
+   "modelo-solo": "ERROR"
   },
   "Ireland-Rosen|exercise_4_5": {
    "completo": "SORRY",
@@ -1239,6 +1243,18 @@
    "id": "Artin|exercise_10_7_10",
    "fiel": true,
    "motivo": "Formaliza el enunciado pedido (M maximal y único ideal maximal bajo la hipótesis de que los no elementos de M son unidades); la hipótesis extra M ≠ ⊤ es implíci"
+  },
+  "d8dd1bdc0da7a8aa": {
+   "rama": "modelo-solo",
+   "id": "Artin|exercise_13_4_10",
+   "fiel": true,
+   "motivo": "El teorema afirma que si p primo es de la forma 2^r+1 (con r>0), entonces existe k con p = 2^(2^k)+1, que es exactamente lo pedido; la hipótesis 0<r solo excluy"
+  },
+  "9548f2ae83387957": {
+   "rama": "modelo-solo",
+   "id": "Axler|exercise_6_3",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente la desigualdad pedida: (Σ_{j=1}^n a_j b_j)² ≤ (Σ_{j=1}^n j·a_j²)(Σ_{j=1}^n b_j²/j) para sucesiones reales a, b, con los índices 1"
   }
  }
 }

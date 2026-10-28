@@ -64,15 +64,30 @@ def huella(*partes: str) -> str:
     return hashlib.sha1("\x00".join(partes).encode("utf-8")).hexdigest()[:16]
 
 
+def _varias(rutas) -> list:
+    """Una ruta o varias: R y B juntos son dos campañas y dos suelos."""
+    return [rutas] if isinstance(rutas, (str, os.PathLike)) else list(rutas)
+
+
 def codigos(campana=CAMPANA, suelo=SUELO) -> dict:
     """(rama, id) -> el código final de cada rama; una fila con error no tiene."""
     out = {}
-    for f in json.load(io.open(campana, encoding="utf-8"))["filas"]:
-        if f.get("config") == "completo":
-            out[("completo", f["id"])] = "" if f.get("error") else (f.get("codigo") or "")
-    for f in json.load(io.open(suelo, encoding="utf-8"))["filas"]:
-        out[("modelo-solo", f["id"])] = "" if f.get("error") else (f.get("codigo") or "")
+    for ruta in _varias(campana):
+        for f in json.load(io.open(ruta, encoding="utf-8"))["filas"]:
+            if f.get("config") == "completo":
+                out[("completo", f["id"])] = "" if f.get("error") else (f.get("codigo") or "")
+    for ruta in _varias(suelo):
+        for f in json.load(io.open(ruta, encoding="utf-8"))["filas"]:
+            out[("modelo-solo", f["id"])] = "" if f.get("error") else (f.get("codigo") or "")
     return out
+
+
+def grafo_de(campana) -> dict:
+    """El grafo de las campañas, que tiene que ser uno: el suelo no lo usa."""
+    grafos = [json.load(io.open(r, encoding="utf-8")).get("grafo") for r in _varias(campana)]
+    if any(g != grafos[0] for g in grafos):
+        raise SystemExit("las campañas son de grafos distintos: %s" % grafos)
+    return grafos[0]
 
 
 def compilar(cods: dict, ruta=COMPILADOS) -> dict:
@@ -143,11 +158,15 @@ def comparar(ids: list, v: dict) -> dict:
     return out
 
 
-def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA) -> dict:
-    from scripts.banco_de_la_transicion import leer
+def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA,
+             sin_fidelidad=False) -> dict:
+    """`sin_fidelidad`: verificado con teorema y los tres axiomas, sin el juez;
+    la lectura que hay mientras lo verificado está por juzgar."""
+    from scripts.banco_de_la_transicion import ROTAS, leer
     consultas = {c["id"]: c["es"] for c in leer()}
     cods = codigos(campana, suelo)
-    ids = [i for i in consultas if ("completo", i) in cods and ("modelo-solo", i) in cods]
+    ids = [i for i in consultas if ("completo", i) in cods and ("modelo-solo", i) in cods
+           and i not in ROTAS]
     hechos = compilar(cods)
     previo = json.load(io.open(salida, encoding="utf-8")) if os.path.exists(salida) else {}
     juicios = {**sembrar(consultas), **previo.get("juicios", {})}
@@ -164,14 +183,18 @@ def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA) -> dic
             if (r, i) in por_clave:
                 juicios[huella(consultas[i], c)] = por_clave[(r, i)]
     v = {i: {r: lectura(hechos.get(huella(cods[(r, i)])),
-                        juicios.get(huella(consultas[i], cods[(r, i)])))
+                        {"fiel": True} if sin_fidelidad
+                        else juicios.get(huella(consultas[i], cods[(r, i)])))
              for r in RAMAS} for i in ids}
     return {"que_mide": "completo frente al modelo solo, las dos ramas compiladas tal cual con "
-                        "Mathlib entera, con un teorema, los tres axiomas de Lean y fieles a la "
-                        "consulta a juicio de un modelo",
-            "fecha": time.strftime("%Y-%m-%d"), "campana": str(campana), "suelo": str(suelo),
-            # el grafo es el de la campaña: el suelo no lo usa
-            "grafo": json.load(io.open(campana, encoding="utf-8")).get("grafo"),
+                        "Mathlib entera, con un teorema, los tres axiomas de Lean" +
+                        ("" if sin_fidelidad else
+                         " y fieles a la consulta a juicio de un modelo"),
+            "sin_fidelidad": sin_fidelidad,
+            "fecha": time.strftime("%Y-%m-%d"),
+            "campana": [str(r) for r in _varias(campana)],
+            "suelo": [str(r) for r in _varias(suelo)],
+            "grafo": grafo_de(campana),
             "por_juzgar": [[r, i] for r, i, _c in pendientes()],
             "gasto": round(previo.get("gasto", 0.0) + gasto, 4),
             "comparacion": comparar(ids, v),
@@ -182,7 +205,7 @@ def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA) -> dic
 
 def informe(s: dict) -> None:
     print("=== LA COMPARACIÓN SIMÉTRICA ===")
-    print("  %s\n  frente a %s" % (s["campana"], s["suelo"]))
+    print("  %s\n  frente a %s" % (" + ".join(s["campana"]), " + ".join(s["suelo"])))
     for r in RAMAS:
         print("  %-12s %s" % (r, s["lecturas"][r]))
     for g, c in s["comparacion"].items():
@@ -196,13 +219,14 @@ def informe(s: dict) -> None:
               % len(s["por_juzgar"]))
 
 
-def main(ejecutar=False, campana=CAMPANA, suelo=SUELO, salida=SALIDA) -> int:
+def main(ejecutar=False, campana=CAMPANA, suelo=SUELO, salida=SALIDA,
+         sin_fidelidad=False) -> int:
     if ejecutar:
         from scripts.banco_fidelidad import _cargar_clave
         if not _cargar_clave():
             print("  No hay ANTHROPIC_API_KEY ni .env.")
             return 1
-    s = analizar(campana, suelo, ejecutar, salida)
+    s = analizar(campana, suelo, ejecutar and not sin_fidelidad, salida, sin_fidelidad)
     informe(s)
     json.dump(s, io.open(salida, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("-> %s" % salida)
@@ -212,8 +236,12 @@ def main(ejecutar=False, campana=CAMPANA, suelo=SUELO, salida=SALIDA) -> int:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ejecutar", action="store_true", help="juzgar lo que falte (gasta API)")
-    ap.add_argument("--campana", default=str(CAMPANA))
-    ap.add_argument("--suelo", default=str(SUELO))
+    ap.add_argument("--campana", nargs="+", default=[str(CAMPANA)],
+                    help="una campaña o varias (R y B: RB)")
+    ap.add_argument("--suelo", nargs="+", default=[str(SUELO)],
+                    help="el suelo de cada una")
     ap.add_argument("--salida", default=str(SALIDA))
+    ap.add_argument("--sin-fidelidad", action="store_true",
+                    help="sin el juez: verificado con teorema y los tres axiomas (sin API)")
     a = ap.parse_args()
-    raise SystemExit(main(a.ejecutar, a.campana, a.suelo, a.salida))
+    raise SystemExit(main(a.ejecutar, a.campana, a.suelo, a.salida, a.sin_fidelidad))

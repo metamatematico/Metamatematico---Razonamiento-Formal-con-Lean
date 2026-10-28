@@ -106,7 +106,7 @@ def test_a_lean_llega_el_codigo_del_alumno_y_no_su_traduccion():
     llegado = []
 
     class Lean:
-        async def check_code(self, code):
+        async def check_code(self, code, **k):
             llegado.append(code)
             return SimpleNamespace(is_success=True)
 

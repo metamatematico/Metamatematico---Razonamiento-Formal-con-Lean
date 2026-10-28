@@ -23,10 +23,12 @@ contar tokens.
 """
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import os
 import threading
+import time
 from dataclasses import dataclass, field
 
 #: Precio por millon de tokens, (entrada, salida). Los de pensamiento van en
@@ -79,6 +81,33 @@ class _Uso:
     dolares: float = 0.0
 
 
+@contextlib.contextmanager
+def _cerrojo(ruta: str, espera: float = 5.0, caduca: float = 30.0):
+    """Un fichero que solo un proceso puede crear a la vez. Uno de más de
+    `caduca` segundos es de un proceso que murió con él puesto, y se quita."""
+    t0 = time.time()
+    while True:
+        try:
+            fd = os.open(ruta, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(ruta) > caduca:
+                    os.remove(ruta)
+                    continue
+            except OSError:
+                pass
+            if time.time() - t0 > espera:
+                raise TimeoutError(ruta)
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        os.close(fd)
+        with contextlib.suppress(OSError):
+            os.remove(ruta)
+
+
 class Contador:
     """Acumulador de gasto, con persistencia y por modelo.
 
@@ -88,6 +117,8 @@ class Contador:
 
     _lock = threading.Lock()
     _por_modelo: dict[str, _Uso] = {}
+    #: lo de este proceso que aún no está en disco (ver `_guardar`)
+    _pendiente: dict[str, _Uso] = {}
     _cargado = False
 
     # ── persistencia ──────────────────────────────────────────────────────
@@ -108,11 +139,31 @@ class Contador:
 
     @classmethod
     def _guardar(cls) -> None:
+        """SUMA lo pendiente a lo que haya en disco, con cerrojo (27-10-2026).
+
+        Antes reescribía el fichero entero con lo que el proceso tenía en
+        memoria, y con dos procesos gastando a la vez cada uno borraba las
+        llamadas del otro: así se perdieron las del juez de fidelidad, que
+        corrió junto a la tanda B. Los topes no cambian: `total()` sigue siendo
+        lo que este proceso cargó más lo suyo. Si no se puede escribir, lo
+        pendiente se queda para la próxima."""
+        if not cls._pendiente:
+            return
         try:
             os.makedirs(os.path.dirname(RUTA), exist_ok=True)
-            io.open(RUTA, "w", encoding="utf-8").write(json.dumps(
-                {"por_modelo": {m: vars(u) for m, u in cls._por_modelo.items()}},
-                ensure_ascii=False, indent=2))
+            with _cerrojo(RUTA + ".cerrojo"):
+                en_disco = {}
+                if os.path.exists(RUTA):
+                    en_disco = json.load(io.open(RUTA, encoding="utf-8")).get("por_modelo", {})
+                for m, p in cls._pendiente.items():
+                    u = en_disco.setdefault(m, vars(_Uso()))
+                    for k, v in vars(p).items():
+                        u[k] = u.get(k, 0) + v
+                tmp = RUTA + ".tmp"
+                io.open(tmp, "w", encoding="utf-8").write(json.dumps(
+                    {"por_modelo": en_disco}, ensure_ascii=False, indent=2))
+                os.replace(tmp, RUTA)
+            cls._pendiente = {}
         except Exception:
             pass
 
@@ -125,11 +176,12 @@ class Contador:
         coste = entrada / 1e6 * pe + salida / 1e6 * ps
         with cls._lock:
             cls._cargar()
-            u = cls._por_modelo.setdefault(modelo, _Uso())
-            u.llamadas += 1
-            u.entrada += entrada
-            u.salida += salida
-            u.dolares += coste
+            for u in (cls._por_modelo.setdefault(modelo, _Uso()),
+                      cls._pendiente.setdefault(modelo, _Uso())):
+                u.llamadas += 1
+                u.entrada += entrada
+                u.salida += salida
+                u.dolares += coste
             cls._guardar()
         return coste
 
@@ -163,5 +215,11 @@ class Contador:
         """Pone el contador a cero. Solo a peticion explicita."""
         with cls._lock:
             cls._por_modelo = {}
+            cls._pendiente = {}
             cls._cargado = True
-            cls._guardar()
+            try:
+                os.makedirs(os.path.dirname(RUTA), exist_ok=True)
+                io.open(RUTA, "w", encoding="utf-8").write(json.dumps(
+                    {"por_modelo": {}}, ensure_ascii=False, indent=2))
+            except Exception:
+                pass

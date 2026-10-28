@@ -375,6 +375,9 @@ Responde en el mismo idioma que el usuario."""
             content = ""
             model_name = self.config.model
             in_tok = out_tok = 0
+            # «max_tokens» dice que el tope cortó la respuesta: con el
+            # pensamiento adaptativo, lo pensado cuenta contra él (27-10-2026)
+            parada = None
 
             if provider == LLMProvider.ANTHROPIC:
                 # LLAMADAS SIN ESTADO.
@@ -418,6 +421,7 @@ Responde en el mismo idioma que el usuario."""
                 in_tok  = resp.usage.input_tokens
                 out_tok = resp.usage.output_tokens
                 model_name = resp.model
+                parada = getattr(resp, "stop_reason", None)
 
             elif provider == LLMProvider.GOOGLE:
                 from google.genai import types as gtypes
@@ -489,6 +493,7 @@ Responde en el mismo idioma que el usuario."""
                 model=model_name,
                 usage={"input_tokens": in_tok, "output_tokens": out_tok,
                        "usd": round(coste, 6)},
+                stop_reason=parada,
             )
 
             # Agregar respuesta a la conversacion
