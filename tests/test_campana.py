@@ -590,6 +590,18 @@ def test_el_nombre_del_teorema_sin_sus_universos():
     assert nombres_de_teoremas(cuerpo) == ["vector_space_has_basis", "otro"]
 
 
+def test_un_lote_no_para_a_los_cien_errores(monkeypatch):
+    """Con las 271 del suelo de B, Lean paraba a los 101 errores: lo de detrás
+    quedaba sin elaborar y el censo no llegaba a su volcado (27-10-2026)."""
+    from types import SimpleNamespace
+    from scripts import ramas_con_mathlib_entera as R
+    visto = []
+    monkeypatch.setattr(R.subprocess, "run",
+                        lambda args, **k: visto.append(args) or SimpleNamespace(stdout=b""))
+    R.compilar_casos(["theorem t : True := trivial"])
+    assert any(a.startswith("-DmaxErrors=") and int(a.split("=")[1]) > 10_000 for a in visto[0])
+
+
 def test_las_dos_medidas_del_suelo_cuadran():
     """El suelo con Mathlib entera se midió dos veces: tal cual al correr la
     línea base y, en las ramas, con `relaxedAutoImplicit false`. Si no dan lo

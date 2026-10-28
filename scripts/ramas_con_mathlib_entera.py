@@ -88,8 +88,11 @@ def compilar_casos(codigos: list, cabecera=CABECERA, cola=(), primero: int = 0) 
     with tempfile.TemporaryDirectory() as tmp:
         ruta = os.path.join(tmp, "ramas.lean")
         io.open(ruta, "w", encoding="utf-8").write("\n".join(lineas) + "\n")
-        p = subprocess.run(["lake", "env", "lean", "--json", ruta], cwd=str(RAIZ),
-                           capture_output=True, timeout=1500)
+        # SIN EL TOPE DE 100 ERRORES (27-10-2026): con las 271 del suelo de B,
+        # Lean paraba a los 101 y lo de detrás quedaba SIN ELABORAR —65 min
+        # compilándolo de uno en uno— y el censo no llegaba a su volcado
+        p = subprocess.run(["lake", "env", "lean", "-DmaxErrors=100000", "--json", ruta],
+                           cwd=str(RAIZ), capture_output=True, timeout=1500)
     for linea in p.stdout.decode("utf-8", "replace").splitlines():
         try:
             m = json.loads(linea)

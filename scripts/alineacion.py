@@ -438,6 +438,9 @@ MEDICIONES = (
     # `python -m scripts.analisis_del_banco --mitades B` (y `--mitades RB`)
     "analisis_del_banco_b_2026-10-26.json",
     "analisis_del_banco_rb_2026-10-27.json",
+    # y sus censos: `python -m scripts.censo_de_la_transicion --banco --mitades B`
+    "censo_del_banco_b_2026-10-26.json",
+    "censo_del_banco_rb_2026-10-27.json",
 )
 
 
