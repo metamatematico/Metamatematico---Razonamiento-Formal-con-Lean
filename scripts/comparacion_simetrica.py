@@ -55,6 +55,9 @@ SUELO = dato("linea_base_banco_a_sin_cortar_2026-10-27.json")
 SEMILLAS = (dato("fidelidad_del_banco_2026-10-27.json"),
             dato("fidelidad_tal_cual_2026-10-27.json"))
 COMPILADOS = dato("compilados_con_mathlib_entera.json")
+#: Y lo juzgado por esta comparación, de cualquier campaña (huella de consulta
+#: y código -> juicio): A, B y R+B comparten juez sin pagarlo dos veces.
+JUICIOS = dato("juicios_de_fidelidad.json")
 SALIDA = dato("comparacion_simetrica_banco_a_2026-10-27.json")
 RAMAS = ("completo", "modelo-solo")
 TOPE = 0.05
@@ -158,8 +161,12 @@ def comparar(ids: list, v: dict) -> dict:
     return out
 
 
+def guardados(ruta=JUICIOS) -> dict:
+    return json.load(io.open(ruta, encoding="utf-8")) if os.path.exists(ruta) else {}
+
+
 def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA,
-             sin_fidelidad=False) -> dict:
+             sin_fidelidad=False, tope=TOPE, ruta_juicios=JUICIOS) -> dict:
     """`sin_fidelidad`: verificado con teorema y los tres axiomas, sin el juez;
     la lectura que hay mientras lo verificado está por juzgar."""
     from scripts.banco_de_la_transicion import ROTAS, leer
@@ -169,7 +176,7 @@ def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA,
            and i not in ROTAS]
     hechos = compilar(cods)
     previo = json.load(io.open(salida, encoding="utf-8")) if os.path.exists(salida) else {}
-    juicios = {**sembrar(consultas), **previo.get("juicios", {})}
+    juicios = {**sembrar(consultas), **guardados(ruta_juicios), **previo.get("juicios", {})}
     def pendientes():
         return [(r, i, cods[(r, i)]) for i in ids for r in RAMAS
                 if verificada(hechos.get(huella(cods[(r, i)])))
@@ -177,11 +184,14 @@ def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA,
     gasto = 0.0
     if pendientes() and ejecutar:
         from scripts import fidelidad_del_banco as F
-        nuevos, gasto = asyncio.run(F.juzgar(pendientes(), consultas, tope=TOPE))
+        nuevos, gasto = asyncio.run(F.juzgar(pendientes(), consultas, tope=tope))
         por_clave = {(j["rama"], j["id"]): j for j in nuevos if j["fiel"] is not None}
         for r, i, c in pendientes():
             if (r, i) in por_clave:
                 juicios[huella(consultas[i], c)] = por_clave[(r, i)]
+        # al almacén común, con lo que otra comparación haya guardado entretanto
+        json.dump({**guardados(ruta_juicios), **juicios},
+                  io.open(ruta_juicios, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
     v = {i: {r: lectura(hechos.get(huella(cods[(r, i)])),
                         {"fiel": True} if sin_fidelidad
                         else juicios.get(huella(consultas[i], cods[(r, i)])))
@@ -220,13 +230,13 @@ def informe(s: dict) -> None:
 
 
 def main(ejecutar=False, campana=CAMPANA, suelo=SUELO, salida=SALIDA,
-         sin_fidelidad=False) -> int:
+         sin_fidelidad=False, tope=TOPE) -> int:
     if ejecutar:
         from scripts.banco_fidelidad import _cargar_clave
         if not _cargar_clave():
             print("  No hay ANTHROPIC_API_KEY ni .env.")
             return 1
-    s = analizar(campana, suelo, ejecutar and not sin_fidelidad, salida, sin_fidelidad)
+    s = analizar(campana, suelo, ejecutar and not sin_fidelidad, salida, sin_fidelidad, tope)
     informe(s)
     json.dump(s, io.open(salida, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("-> %s" % salida)
@@ -243,5 +253,7 @@ if __name__ == "__main__":
     ap.add_argument("--salida", default=str(SALIDA))
     ap.add_argument("--sin-fidelidad", action="store_true",
                     help="sin el juez: verificado con teorema y los tres axiomas (sin API)")
+    ap.add_argument("--tope", type=float, default=TOPE,
+                    help="tope duro del juez, en dólares (def. %.2f)" % TOPE)
     a = ap.parse_args()
-    raise SystemExit(main(a.ejecutar, a.campana, a.suelo, a.salida, a.sin_fidelidad))
+    raise SystemExit(main(a.ejecutar, a.campana, a.suelo, a.salida, a.sin_fidelidad, a.tope))

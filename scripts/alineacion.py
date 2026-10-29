@@ -441,6 +441,10 @@ MEDICIONES = (
     # y sus censos: `python -m scripts.censo_de_la_transicion --banco --mitades B`
     "censo_del_banco_b_2026-10-26.json",
     "censo_del_banco_rb_2026-10-27.json",
+    # y sus comparaciones simétricas, con el juez (28-10-2026):
+    # `python -m scripts.comparacion_simetrica --campana … --suelo … --salida …`
+    "comparacion_simetrica_banco_b_2026-10-27.json",
+    "comparacion_simetrica_banco_rb_2026-10-27.json",
 )
 
 
