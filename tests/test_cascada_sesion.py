@@ -173,3 +173,30 @@ class TestPorComando:
         s = _sesion_falsa([{"messages": [{"severity": "error", "data": "boom"}]}])
         cierres, err = cerrar_sorries_por_comando(s, self._COD, "rfl")
         assert cierres == [] and "boom" in err
+
+
+class TestTopeDeMemoria:
+    """En la tanda B (27-10-2026) el REPL llegó a 9,9 GB con tres cabeceras:
+    cada comando deja su estado en el proceso. Al pasar del tope se reinicia."""
+
+    def test_pasado_el_tope_se_reabre(self, monkeypatch):
+        from types import SimpleNamespace
+        from nucleo.lean.cascada_sesion import SesionCompartida
+        c = SesionCompartida()
+        assert c.necesita_abrir()                                 # sin sesión
+        c.sesion = SimpleNamespace(viva=True)
+        monkeypatch.setattr(c, "memoria_gb", lambda: 5.0)          # Mathlib cargada
+        assert not c.necesita_abrir()
+        monkeypatch.setattr(c, "memoria_gb", lambda: c.MAX_GB + 0.1)
+        assert c.necesita_abrir()
+
+    def test_mide_el_proceso_y_sus_hijos(self):
+        """Y si no puede medir, 0: un contador roto no reinicia nada."""
+        import os
+        from types import SimpleNamespace
+        from nucleo.lean.cascada_sesion import SesionCompartida
+        c = SesionCompartida()
+        c.sesion = SimpleNamespace(viva=True, p=SimpleNamespace(pid=os.getpid()))
+        assert 0 < c.memoria_gb() < c.MAX_GB
+        c.sesion = SimpleNamespace(viva=True, p=None)
+        assert c.memoria_gb() == 0.0

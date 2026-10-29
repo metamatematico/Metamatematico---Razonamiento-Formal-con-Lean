@@ -111,6 +111,24 @@ def _rango_de_sort(sort: Optional[str]) -> int:
     return _RANGOS.get(POLITICA_RANKING, {}).get(sort or "CONCEPTO", 0)
 
 
+#: LOS MODULO, FUERA DE LA ELECCION (28-10-2026, decidido por el usuario). En
+#: el censo de R+B (392 consultas) aciertan el 9,8 % frente al 40 % de los
+#: CONCEPTO, y quitarlos no cambia el prompt de nombres en ninguna de 383
+#: consultas: no tienen nombres de trabajo. Solo ensuciaban lo que se muestra
+#: como «activado». Siguen en el grafo.
+FUERA_DE_LA_ELECCION = frozenset({"MODULO"})
+
+#: Y LOS COMANDOS LaTeX NO SON PALABRAS (28-10-2026). `\left(` contaba como
+#: «left», `\prime` como «prime», `\lim` como «lim»: en R+B, 167 elecciones
+#: salian solo de eso, y ninguna de las de CONCEPTO era pertinente
+#: (`left-invariant-derivations` 25 veces por `\left`).
+_COMANDO_LATEX = re.compile(r"\\[A-Za-z]+")
+
+
+def sin_comandos_latex(texto: str) -> str:
+    return _COMANDO_LATEX.sub(" ", texto or "")
+
+
 class NucleoMode(Enum):
     """Modos de operacion del Nucleo."""
     INTERACTIVE = auto()   # Interaccion con usuario
@@ -5248,6 +5266,7 @@ class Nucleo:
         # Normalizar SOLO la consulta empeoraria las cosas, porque entonces una
         # keyword acentuada dejaria de casar. Por eso `nucleo.texto` se aplica
         # tambien a los ids, los nombres y las keywords.
+        query = sin_comandos_latex(query)
         query_norm = _norm(query)
         query_tokens = _tok(query)
 
@@ -5258,6 +5277,8 @@ class Nucleo:
         for skill_id in graph.skill_ids:
             skill = graph.get_skill(skill_id)
             if not skill:
+                continue
+            if (skill.metadata or {}).get("sort") in FUERA_DE_LA_ELECCION:
                 continue
 
             # Tokens del id y del nombre, por la misma via

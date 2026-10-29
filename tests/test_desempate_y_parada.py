@@ -168,3 +168,44 @@ class TestLaNotacionDePuntoNoEsUnaInvencion:
         assert "_es_punto_local" in s[i:i + 300], (
             "el filtro existe pero ya no se aplica donde se construye "
             "`_desconocidos`, que es lo que llega al panel")
+
+
+class TestElLatexNoEsPalabraYLosModulosNoSeEligen:
+    """Del censo de R+B (28-10-2026): `\\left(` contaba como «left» y `\\prime`
+    como «prime» —167 elecciones salían solo del LaTeX, ninguna pertinente
+    entre los CONCEPTO— y los MODULO acertaban el 9,8 % sin cambiar el prompt
+    de nombres en ninguna consulta. Sin los dos, la pertinencia de lo elegido
+    pasó del 26,7 % al 46,5 %, con los mismos 345 CONCEPTO pertinentes y los
+    mismos nombres ofrecidos en las 392 consultas."""
+
+    @pytest.fixture(scope="class")
+    def grafo(self):
+        from nucleo.core import Nucleo
+        from nucleo.graph.category import SkillCategory
+        n = Nucleo.__new__(Nucleo)
+        n._graph = SkillCategory()
+        Nucleo._load_foundational_skills(n)
+        return n, n._graph
+
+    def test_un_comando_latex_no_es_una_palabra(self, grafo):
+        from nucleo.core import Nucleo, sin_comandos_latex
+        from nucleo.texto import tokens
+        assert not {"left", "right", "prime"} & tokens(
+            sin_comandos_latex(r"$\left( f^{\prime} \right)$"))
+        n, g = grafo
+        activados = set(Nucleo._match_skills_to_query(
+            n, r"Sea $f$ derivable con $\left( f^{\prime} \right) > 0$", g))
+        assert not activados & {"left-invariant-derivations", "prime-factorization"}
+        # y la palabra escrita sigue valiendo
+        assert "prime-factorization" in Nucleo._match_skills_to_query(
+            n, "the prime factorization of an integer is unique", g)
+
+    def test_los_modulo_no_se_eligen(self, grafo):
+        from nucleo.core import FUERA_DE_LA_ELECCION, Nucleo
+        n, g = grafo
+        assert "MODULO" in FUERA_DE_LA_ELECCION
+        for q in ("Demuestra que todo subconjunto de un conjunto finito es finito",
+                  "Sea $G$ un grupo de orden $p^2$; demuestra que es abeliano",
+                  "Show that every compact subset of a metric space is closed"):
+            for sid in Nucleo._match_skills_to_query(n, q, g):
+                assert (g.get_skill(sid).metadata or {}).get("sort") != "MODULO", (q, sid)

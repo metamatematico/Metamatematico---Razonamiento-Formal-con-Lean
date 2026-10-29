@@ -258,16 +258,39 @@ class SesionCompartida:
     máquina por no reiniciar. Al pasar del tope, se reinicia.
     """
 
-    def __init__(self, max_cabeceras: int = 3):
+    #: Y UN TOPE DE MEMORIA (28-10-2026). Con tres cabeceras como mucho, el
+    #: REPL llegó a 9,9 GB en la tanda B: cada comando deja su estado en el
+    #: proceso. Con WSL y el IDE abiertos, Windows se quedó con 118 MB de
+    #: compromiso libre y agrandó la paginación hasta dejar C: con 236 MB.
+    #: Cargar Mathlib ya ocupa unos 5 GB, así que el tope va por encima.
+    MAX_GB = 7.0
+
+    def __init__(self, max_cabeceras: int = 3, max_gb: float = MAX_GB):
         import threading
         self.cerrojo = threading.Lock()
         self.sesion = None
         self.entornos: dict = {}
         self.max_cabeceras = max_cabeceras
+        self.max_gb = max_gb
 
     @property
     def viva(self) -> bool:
         return self.sesion is not None and self.sesion.viva
+
+    def memoria_gb(self) -> float:
+        """La memoria privada de `lake` y del REPL, que arranca como su hijo.
+        0 si no se puede saber: un contador roto no reinicia nada."""
+        try:
+            import psutil
+            raiz = psutil.Process(self.sesion.p.pid)
+            procesos = [raiz] + raiz.children(recursive=True)
+            return sum(getattr(m, "private", m.rss) for m in
+                       (p.memory_info() for p in procesos)) / 2 ** 30
+        except Exception:                                      # noqa: BLE001
+            return 0.0
+
+    def necesita_abrir(self) -> bool:
+        return not self.viva or self.memoria_gb() > self.max_gb
 
     def abrir(self) -> None:
         from nucleo.lean.sesion import SesionLean
@@ -324,7 +347,7 @@ async def resolver(codigo: str, cliente, orden_de) -> Optional[dict]:
     comp = compartida()
     with comp.cerrojo:
         try:
-            if not comp.viva:
+            if comp.necesita_abrir():
                 comp.abrir()
             env = comp.entorno(cab)
             if env is None:

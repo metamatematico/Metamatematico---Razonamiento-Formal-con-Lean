@@ -291,7 +291,8 @@ def test_las_consultas_rotas_en_la_fuente_no_se_comparan(tmp_path, monkeypatch):
     assert T.cargar("X")["ids"] == [buena]
     monkeypatch.setattr(S, "compilar", lambda cods, ruta=None: {})
     monkeypatch.setattr(S, "sembrar", lambda consultas, semillas=None: {})
-    s = S.analizar(str(campana), str(suelo), salida=str(tmp_path / "salida.json"))
+    s = S.analizar(str(campana), str(suelo), salida=str(tmp_path / "salida.json"),
+                   ruta_juicios=str(tmp_path / "juicios.json"))
     assert list(s["detalle"]) == [buena]
     # y R con B: varias campañas y varios suelos, siempre que sean del mismo grafo
     otra = tmp_path / "c2.json"
