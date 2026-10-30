@@ -1,0 +1,31 @@
+{
+ "marcadas": 20,
+ "de": 20,
+ "de_acuerdo": 17,
+ "desacuerdos": [
+  {
+   "n": 13,
+   "id": "caso-22",
+   "usuario": true,
+   "juez": false,
+   "nota": ""
+  },
+  {
+   "n": 16,
+   "id": "Munkres|exercise_28_5",
+   "usuario": false,
+   "juez": true,
+   "nota": "usa «toda sucesión tiene punto de acumulación» en vez de compacto numerable"
+  },
+  {
+   "n": 18,
+   "id": "caso-20",
+   "usuario": true,
+   "juez": false,
+   "nota": ""
+  }
+ ],
+ "fecha": "2026-10-29",
+ "que_mide": "la revision a mano del usuario frente al juez (Haiku) sobre la muestra de 20",
+ "comprobado_en_lean": "data/revision_fidelidad_2026-10-29.lean: #3, #9, #10, #13, #16, #17 y #18"
+}

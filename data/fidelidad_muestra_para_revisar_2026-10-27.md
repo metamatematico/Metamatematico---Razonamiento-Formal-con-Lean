@@ -12,7 +12,7 @@ Marca **F** (fiel) o **I** (infiel; una frase de por qué ayuda) en la línea
 theorem exists_limit_zero_not_continuous : ∃ f : ℝ → ℝ, (∀ x : ℝ, Filter.Tendsto (fun h : ℝ => f (x + h) - f (x - h)) (𝓝 0) (𝓝 0)) ∧ ¬ Continuous f
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 2 · `Axler|exercise_1_2`
 
@@ -22,7 +22,7 @@ Tu juicio:
 theorem cube_root_of_unity_complex : ((-1 + ((Real.sqrt 3 : ℝ) : ℂ) * Complex.I) / 2) ^ 3 = 1
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 3 · `Artin|exercise_13_4_10`
 
@@ -32,7 +32,7 @@ Tu juicio:
 theorem not_fermat_form_of_two_pow_add_one : ¬ (∀ p r : ℕ, p.Prime → p = 2 ^ r + 1 → ∃ k : ℕ, p = 2 ^ (2 ^ k) + 1)
 ```
 
-Tu juicio: 
+Tu juicio: I — Lean niega la afirmación; la consulta pide demostrarla (el universal es falso por p = 2, r = 0)
 
 ## 4 · `Axler|exercise_5_12`
 
@@ -52,7 +52,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Ta
 ```
 
-Tu juicio: 
+Tu juicio: I — no hay enunciado: solo imports truncados
 
 ## 5 · `Munkres|exercise_22_2a`
 
@@ -62,7 +62,7 @@ Tu juicio:
 theorem continuous_section_isQuotientMap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (p : X → Y) (hp : Continuous p) (f : Y → X) (hf : Continuous f) (h : p ∘ f = id) : Topology.IsQuotientMap p
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 6 · `Ireland-Rosen|exercise_1_31`
 
@@ -72,7 +72,7 @@ Tu juicio:
 theorem gaussian_two_dvd_one_add_i_sq : (⟨1, 1⟩ : GaussianInt) ^ 2 ∣ (2 : GaussianInt)
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 7 · `caso-15`
 
@@ -82,7 +82,7 @@ Tu juicio:
 theorem compact_metric_is_complete {α : Type*} [MetricSpace α] [CompactSpace α] : CompleteSpace α
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 8 · `caso-04`
 
@@ -92,7 +92,7 @@ Tu juicio:
 theorem order_dvd_card_group {G : Type*} [Group G] [Fintype G] (x : G) : orderOf x ∣ Fintype.card G
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 9 · `Rudin|exercise_4_8b`
 
@@ -102,7 +102,7 @@ Tu juicio:
 theorem bounded_set_no_unbounded_uniform_continuous : ¬ (∀ E : Set ℝ, Bornology.IsBounded E → ∃ f : ℝ → ℝ, UniformContinuous f ∧ ¬ Bornology.IsBounded (f '' E))
 ```
 
-Tu juicio: 
+Tu juicio: I — Lean niega la afirmación (es falsa con E finito)
 
 ## 10 · `Artin|exercise_10_7_10`
 
@@ -112,7 +112,7 @@ Tu juicio:
 theorem not_every_unit_ideal_maximal_unique : ¬ (∀ (R : Type) [CommRing R] (M : Ideal R), (∀ x : R, x ∉ M → IsUnit x) → (M.IsMaximal ∧ ∀ N : Ideal R, N.IsMaximal → N = M))
 ```
 
-Tu juicio: 
+Tu juicio: I — Lean niega la afirmación (falla con M = R)
 
 ## 11 · `Dummit-Foote|exercise_1_6_11`
 
@@ -122,7 +122,7 @@ Tu juicio:
 theorem prod_comm_iso_group (A : Type u) (B : Type v) [Group A] [Group B] : Nonempty (A × B ≃* B × A)
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 12 · `Axler|exercise_6_3`
 
@@ -132,7 +132,7 @@ Tu juicio:
 theorem sum_weighted_cauchy_schwarz (n : ℕ) (a b : ℕ → ℝ) : (∑ j ∈ Finset.Icc 1 n, a j * b j) ^ 2 ≤ (∑ j ∈ Finset.Icc 1 n, (j : ℝ) * a j ^ 2) * (∑ j ∈ Finset.Icc 1 n, b j ^ 2 / (j : ℝ))
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 13 · `caso-22`
 
@@ -142,7 +142,7 @@ Tu juicio:
 theorem homology_is_graded_object (R : Type u) [Ring R] (K : HomologicalComplex (ModuleCat.{u} R) (ComplexShape.up ℤ)) [∀ i : ℤ, K.HasHomology i] : ∃ G : GradedObject ℤ (ModuleCat.{u} R), ∀ i : ℤ, Nonempty (G i ≅ K.homology i)
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 14 · `caso-16`
 
@@ -152,7 +152,7 @@ Tu juicio:
 theorem union_of_two_open_is_open {X : Type*} [TopologicalSpace X] (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) : IsOpen (U ∪ V)
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 15 · `Rudin|exercise_3_2a`
 
@@ -172,7 +172,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.
 ```
 
-Tu juicio: 
+Tu juicio: I — no hay enunciado: solo imports truncados
 
 ## 16 · `Munkres|exercise_28_5`
 
@@ -182,7 +182,7 @@ Tu juicio:
 theorem countably_compact_iff_nested_closed (X : Type*) [TopologicalSpace X] : (∀ x : ℕ → X, ∃ p : X, ∀ U ∈ nhds p, ∃ᶠ n in Filter.atTop, x n ∈ U) ↔ (∀ C : ℕ → Set X, (∀ n, (C n).Nonempty ∧ IsClosed (C n)) → (∀ n, C (n + 1) ⊆ C n) → (⋂ n, C n).Nonempty)
 ```
 
-Tu juicio: 
+Tu juicio: I — usa «toda sucesión tiene punto de acumulación» en vez de compacto numerable
 
 ## 17 · `caso-21`
 
@@ -192,7 +192,7 @@ Tu juicio:
 theorem affine_variety_is_scheme (R : CommRingCat.{u}) : IsAffine (Spec R)
 ```
 
-Tu juicio: 
+Tu juicio: I — IsAffine (Spec R) es trivial; no captura «toda variedad afín es un esquema»
 
 ## 18 · `caso-20`
 
@@ -202,7 +202,7 @@ Tu juicio:
 theorem finite_noZeroDivisors_has_inverse (R : Type*) [Ring R] [Finite R] [NoZeroDivisors R] [Nontrivial R] : ∀ a : R, a ≠ 0 → ∃ b : R, a * b = 1 ∧ b * a = 1
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 19 · `Rudin|exercise_5_3`
 
@@ -212,7 +212,7 @@ Tu juicio:
 theorem injective_of_small_perturbation (g : ℝ → ℝ) (hg : Differentiable ℝ g) (M : ℝ) (hM : ∀ x, |deriv g x| ≤ M) : ∃ ε0 : ℝ, 0 < ε0 ∧ ∀ ε : ℝ, 0 < ε → ε < ε0 → Function.Injective (fun x : ℝ => x + ε * g x)
 ```
 
-Tu juicio: 
+Tu juicio: F
 
 ## 20 · `caso-02`
 
@@ -222,4 +222,4 @@ Tu juicio:
 theorem prime_order_group_isCyclic {G : Type*} [Group G] [Finite G] {p : ℕ} [Fact p.Prime] (h : Nat.card G = p) : IsCyclic G
 ```
 
-Tu juicio: 
+Tu juicio: F
