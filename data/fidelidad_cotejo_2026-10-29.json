@@ -27,5 +27,6 @@
  ],
  "fecha": "2026-10-29",
  "que_mide": "la revision a mano del usuario frente al juez (Haiku) sobre la muestra de 20",
- "comprobado_en_lean": "data/revision_fidelidad_2026-10-29.lean: #3, #9, #10, #13, #16, #17 y #18"
+ "comprobado_en_lean": "data/revision_fidelidad_2026-10-29.lean: #3, #9, #10, #13, #16, #17 y #18",
+ "decision": "el usuario, 29-10: en los desacuerdos vale el juez. Criterio desde hoy: una formalizacion trivial cuenta como infiel aunque la consulta sea casi trivial (caso-22); una mas debil cuyo hueco cierra un teorema de Mathlib cuenta como infiel (caso-20); una con otra definicion demostrablemente equivalente cuenta como fiel (Munkres 28.5, ver numerablementeCompacto_iff)"
 }
