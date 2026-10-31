@@ -2,42 +2,42 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-10-14",
+ "fecha": "2026-10-29",
  "puerta": {
   "factor_minimo": 5.0,
   "nulo_maximo": 0.05,
   "flechas_juzgadas": 203,
-  "tasa_flechas": 0.3744,
+  "tasa_flechas": 0.3842,
   "pares_nulos": 600,
   "nulo_juzgados": 588,
   "tasa_nulo": 0.0119,
-  "nulo_al_reves": 0.017,
-  "factor": 31.45,
+  "nulo_al_reves": 0.0187,
+  "factor": 32.28,
   "pasa": true
  },
  "ampliaciones_medidas": {
   "instancia": {
    "ganadas": 6,
-   "tasa_flechas": 0.4039,
-   "tasa_nulo": 0.0255,
-   "factor": 15.83,
+   "tasa_flechas": 0.4138,
+   "tasa_nulo": 0.0272,
+   "factor": 15.21,
    "pasaria": true
   },
   "construccion": {
    "ganadas": 10,
-   "tasa_flechas": 0.4236,
-   "tasa_nulo": 0.0272,
-   "factor": 15.57,
+   "tasa_flechas": 0.4335,
+   "tasa_nulo": 0.0289,
+   "factor": 14.99,
    "pasaria": true
   },
   "las dos": {
    "ganadas": 14,
-   "tasa_flechas": 0.4433,
-   "tasa_nulo": 0.0408,
-   "factor": 10.86,
+   "tasa_flechas": 0.4532,
+   "tasa_nulo": 0.0425,
+   "factor": 10.66,
    "pasaria": true
   }
  },
@@ -51,8 +51,8 @@
    "sin denotación": 124
   },
   "dependencia a mano": {
-   "sin relación": 124,
-   "verdadera": 76,
+   "sin relación": 122,
+   "verdadera": 78,
    "misma denotación": 1,
    "sin denotación": 91,
    "al revés": 3
@@ -80,24 +80,8 @@
  },
  "ausentes": [
   [
-   "algebraic-topology",
-   "RelCWComplex"
-  ],
-  [
    "brownian-motion",
    "ProbabilityTheory.IsBrownianReal"
-  ],
-  [
-   "ideals-quotient-rings",
-   "Ideal.Quotient"
-  ],
-  [
-   "subgroups-cosets",
-   "QuotientGroup"
-  ],
-  [
-   "triangle-geometry",
-   "EuclideanGeometry"
   ]
  ],
  "proyeccion": {
@@ -588,7 +572,8 @@
   "group-theory": {
    "area_declarada": "Algebra",
    "areas_de_sus_anclas": [
-    "Algebra"
+    "Algebra",
+    "GroupTheory"
    ],
    "coincide": true
   },
@@ -1347,7 +1332,7 @@
   "collinearity-coplanarity": 86,
   "commutative-algebra": 22099,
   "compactness": 1695,
-  "complex-analysis": 517,
+  "complex-analysis": 5594,
   "complex-geometry": 371,
   "conditional-expectation": 162,
   "conformal-maps": 16,
@@ -1394,7 +1379,7 @@
   "graph-theory": 2762,
   "group-actions": 1957,
   "group-homomorphisms": 3818,
-  "group-theory": 16306,
+  "group-theory": 16525,
   "harmonic-analysis": 5,
   "hereditarily-finite-sets": 33,
   "higher-category-theory": 1510,
@@ -1420,7 +1405,7 @@
   "lie-groups": 40,
   "limits": 734,
   "limits-continuity": 555,
-  "linear-algebra": 27795,
+  "linear-algebra": 29434,
   "localization": 573,
   "markov-chains": 1516,
   "martingale-theory": 357,
@@ -2144,8 +2129,8 @@
    "pertenencia": {
     "veredicto": "verdadera",
     "testigo": [
-     "Module",
-     "Mathlib.Algebra.Module.Defs"
+     "Submodule",
+     "Mathlib.Algebra.Module.Submodule.Defs"
     ]
    }
   },
@@ -7635,9 +7620,9 @@
     "medido": {
      "G": "no",
      "G1": "no",
-     "T1": 6,
-     "T2": 0,
-     "T3": 0,
+     "T1": 14,
+     "T2": 1,
+     "T3": 1,
      "T4a": 0,
      "T4b": 0
     }
@@ -7657,15 +7642,15 @@
     "clase": "teorema",
     "variante": "T4a",
     "discrimina": true,
-    "testigo": "AnalyticOnNhd.differentiableOn",
-    "teoremas": 2,
+    "testigo": "analyticOnNhd_cexp",
+    "teoremas": 16,
     "medido": {
      "G": "no",
      "G1": "no",
-     "T1": 3,
-     "T2": 3,
-     "T3": 2,
-     "T4a": 2,
+     "T1": 32,
+     "T2": 32,
+     "T3": 19,
+     "T4a": 16,
      "T4b": 0
     }
    }
@@ -7674,23 +7659,16 @@
    "de": "complex-analysis",
    "a": "upper-half-plane",
    "grupo": "dependencia a mano",
-   "veredicto": "sin relación",
+   "veredicto": "verdadera",
    "tipos": [
     "STUDY"
    ],
    "lectura": "estudio",
-   "no_confirmada": {
-    "clase": "navegación",
-    "medido": {
-     "G": "no",
-     "G1": "no",
-     "T1": 3,
-     "T2": 3,
-     "T3": 2,
-     "T4a": 0,
-     "T4b": 0
-    }
-   }
+   "relacion": "usa",
+   "testigo": [
+    "UpperHalfPlane",
+    "Complex"
+   ]
   },
   {
    "de": "computability-theory",
@@ -9180,9 +9158,9 @@
     "medido": {
      "G": "adelante",
      "G1": "no",
-     "T1": 1321,
-     "T2": 737,
-     "T3": 0,
+     "T1": 1324,
+     "T2": 741,
+     "T3": 4,
      "T4a": 0,
      "T4b": 0
     }
@@ -9789,16 +9767,16 @@
     "clase": "teorema",
     "variante": "T4a",
     "discrimina": true,
-    "testigo": "LinearMap.convexOn",
-    "teoremas": 9,
+    "testigo": "Submodule.convex",
+    "teoremas": 10,
     "medido": {
      "G": "adelante",
      "G1": "no",
-     "T1": 394,
-     "T2": 14,
-     "T3": 11,
-     "T4a": 9,
-     "T4b": 9
+     "T1": 395,
+     "T2": 17,
+     "T3": 12,
+     "T4a": 10,
+     "T4b": 10
     }
    },
    "sostiene_colimites": 1
@@ -10863,27 +10841,16 @@
    "de": "real-analysis",
    "a": "complex-analysis",
    "grupo": "dependencia a mano",
-   "veredicto": "sin relación",
+   "veredicto": "verdadera",
    "tipos": [
     "DEPENDENCY"
    ],
    "lectura": "lean",
-   "no_confirmada": {
-    "clase": "teorema",
-    "variante": "T4a",
-    "discrimina": true,
-    "testigo": "analyticOnNhd_log",
-    "teoremas": 41,
-    "medido": {
-     "G": "no",
-     "G1": "no",
-     "T1": 169,
-     "T2": 164,
-     "T3": 55,
-     "T4a": 41,
-     "T4b": 0
-    }
-   }
+   "relacion": "usa",
+   "testigo": [
+    "Complex",
+    "Real"
+   ]
   },
   {
    "de": "real-analysis",
@@ -15122,18 +15089,18 @@
  "no_confirmadas": {
   "puertas": {
    "G": {
-    "tasa_flechas": 0.4089,
+    "tasa_flechas": 0.4187,
     "tasa_nulo": 0.0544,
-    "factor": 7.51,
+    "factor": 7.69,
     "pasa": false,
     "solo_la_variante_en_el_nulo": 0.0493,
     "nulo": "nulo",
     "pares_nulos": 588
    },
    "G1": {
-    "tasa_flechas": 0.3892,
+    "tasa_flechas": 0.399,
     "tasa_nulo": 0.0255,
-    "factor": 15.26,
+    "factor": 15.64,
     "pasa": true,
     "solo_la_variante_en_el_nulo": 0.0204,
     "nulo": "nulo",
@@ -15149,36 +15116,36 @@
     "pares_nulos": 588
    },
    "T2": {
-    "tasa_flechas": 0.6847,
+    "tasa_flechas": 0.6897,
     "tasa_nulo": 0.1565,
-    "factor": 4.38,
+    "factor": 4.41,
     "pasa": false,
     "solo_la_variante_en_el_nulo": 0.1514,
     "nulo": "nulo",
     "pares_nulos": 588
    },
    "T3": {
-    "tasa_flechas": 0.5222,
+    "tasa_flechas": 0.532,
     "tasa_nulo": 0.0629,
-    "factor": 8.3,
+    "factor": 8.45,
     "pasa": false,
     "solo_la_variante_en_el_nulo": 0.051,
     "nulo": "nulo",
     "pares_nulos": 588
    },
    "T4a": {
-    "tasa_flechas": 0.5074,
+    "tasa_flechas": 0.5123,
     "tasa_nulo": 0.0287,
-    "factor": 17.7,
+    "factor": 17.87,
     "pasa": true,
     "solo_la_variante_en_el_nulo": 0.0169,
     "nulo": "nulo2",
     "pares_nulos": 593
    },
    "T4b": {
-    "tasa_flechas": 0.4581,
+    "tasa_flechas": 0.468,
     "tasa_nulo": 0.0202,
-    "factor": 22.64,
+    "factor": 23.13,
     "pasa": true,
     "solo_la_variante_en_el_nulo": 0.0084,
     "nulo": "nulo2",
@@ -15200,8 +15167,8 @@
    "dependencia a mano · al revés": 3,
    "dependencia a mano · grano": 3,
    "dependencia a mano · narrativa": 16,
-   "dependencia a mano · navegación": 78,
-   "dependencia a mano · teorema": 27
+   "dependencia a mano · navegación": 77,
+   "dependencia a mano · teorema": 26
   }
  },
  "cobertura": {
@@ -15251,16 +15218,16 @@
  },
  "lecturas": {
   "lean": {
-   "verdadera": 75,
+   "verdadera": 76,
    "misma denotación": 1,
    "sin denotación": 91,
-   "teorema": 27,
+   "teorema": 26,
    "al revés": 2,
    "grano": 3
   },
   "estudio": {
-   "navegación": 78,
-   "verdadera": 1,
+   "navegación": 77,
+   "verdadera": 2,
    "al revés": 1,
    "narrativa": 16
   },
@@ -15269,6 +15236,11 @@
    [
     "algebraic-geometry",
     "arithmetic-geometry",
+    "verdadera"
+   ],
+   [
+    "complex-analysis",
+    "upper-half-plane",
     "verdadera"
    ]
   ]
@@ -15733,7 +15705,7 @@
     "veredicto": "sin relación",
     "lectura": "lean",
     "clase": "teorema",
-    "testigo": "LinearMap.convexOn",
+    "testigo": "Submodule.convex",
     "colimites": [
      {
       "apice": "convexity",

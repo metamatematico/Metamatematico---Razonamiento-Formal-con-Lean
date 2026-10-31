@@ -1,19 +1,19 @@
 {
  "que_mide": "de las formalizaciones grabadas que siguen en ERROR con la cabecera estrecha arreglada, cuantas elaboran con import Mathlib entero",
  "nulo": "la cabecera estrecha con relaxedAutoImplicit apagado (data/cabecera_de_los_nombres.json, brazo tratamiento)",
- "fecha": "2026-10-22",
+ "fecha": "2026-10-29",
  "n_banco": 66,
  "siguen_en_error": 31,
  "elaboran_con_mathlib_entera": 4,
- "segundos_por_compilado": 22.2,
+ "segundos_por_compilado": 25.6,
  "detalle": [
   {
    "consulta": "Demuestra que en un grupo el elemento neutro es único",
    "clase_con_la_estrecha": "sintaxis",
-   "error_con_la_estrecha": "unexpected end of input; expected ':=' or '|'",
+   "error_con_la_estrecha": "unexpected token '#print'; expected ':=' or '|'",
    "con_mathlib_entera": "ERROR",
    "error": "unsolved goals case h2 G : Type u_1 inst✝ : Group G e f : G he : ∀ (x : G), e * x = x ∧ x * e = x hf : ∀ (x : G), f * x = x ∧ x * f = x h1 : e * f = f ⊢ e * f = e G : Type u_1 inst✝ : Group G e f : G he : ∀ (x : G), e * x = x ∧ x * e = x hf",
-   "segundos": 22.7
+   "segundos": 24.9
   },
   {
    "consulta": "It shows that every vector space has a base.",
@@ -21,7 +21,7 @@
    "error_con_la_estrecha": "Application type mismatch: The argument s has type Set V of sort `Type u_2` but is expected to have type Type u_3 of sort `Type (u_3 + 1)` in the application Exists.intro s",
    "con_mathlib_entera": "ERROR",
    "error": "Application type mismatch: The argument b has type Nonempty (Basis (↑s) K V) of sort `Prop` but is expected to have type Basis (↑s) K V of sort `Type (max u v)` in the application Exists.intro b",
-   "segundos": 21.9
+   "segundos": 25.5
   },
   {
    "consulta": "It shows that every vector space has a base.",
@@ -29,7 +29,7 @@
    "error_con_la_estrecha": "Application type mismatch: The argument b has type Nonempty (Basis (↑s) K V) of sort `Prop` but is expected to have type Basis (↑s) K V of sort `Type (max u v)` in the application Exists.intro b",
    "con_mathlib_entera": "ERROR",
    "error": "Application type mismatch: The argument b has type Nonempty (Basis (↑s) K V) of sort `Prop` but is expected to have type Basis (↑s) K V of sort `Type (max u v)` in the application Exists.intro b",
-   "segundos": 22.1
+   "segundos": 25.4
   },
   {
    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
@@ -37,7 +37,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class IsCyclic ↥H Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "ERROR",
    "error": "Function expected at IsCyclic.exists_generator but this term has type ∃ g, ∀ (x : ↥H), x ∈ Subgroup.zpowers g Note: Expected a function because this term is being applied to the argument (by haveI : IsCyclic G := ⟨g, hg⟩ infer_instance)",
-   "segundos": 22.2
+   "segundos": 25.2
   },
   {
    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
@@ -45,7 +45,7 @@
    "error_con_la_estrecha": "Unknown identifier `isCyclic_of_subgroup_isCyclic`",
    "con_mathlib_entera": "ERROR",
    "error": "Function expected at IsCyclic.exists_generator but this term has type ∃ g, ∀ (x : ↥H), x ∈ Subgroup.zpowers g Note: Expected a function because this term is being applied to the argument (by haveI : IsCyclic G := ⟨g, hg⟩ infer_instance)",
-   "segundos": 22.2
+   "segundos": 25.9
   },
   {
    "consulta": "Demuestra que un grupo de orden primo es cíclico",
@@ -53,7 +53,7 @@
    "error_con_la_estrecha": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
    "con_mathlib_entera": "ERROR",
    "error": "failed to synthesize instance of type class Fact (Nat.Prime p) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-   "segundos": 22.0
+   "segundos": 25.6
   },
   {
    "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
@@ -61,7 +61,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.343) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "ERROR",
    "error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.870) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-   "segundos": 22.3
+   "segundos": 26.4
   },
   {
    "consulta": "Demuestra que el conjunto de partes de N no es numerable",
@@ -69,7 +69,7 @@
    "error_con_la_estrecha": "Invalid field `not_le`: The environment does not contain `And.not_le`, so it is not possible to project the field `not_le` from an expression Cardinal.cantor (Cardinal.mk ℕ) of type Cardinal.mk ℕ ≤ 2 ^ Cardinal.mk ℕ ∧ ¬2 ^ Cardinal.mk ℕ ≤ C",
    "con_mathlib_entera": "ERROR",
    "error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal ⊢ ¬Set.univ.Countable",
-   "segundos": 22.3
+   "segundos": 26.3
   },
   {
    "consulta": "Demuestra que la serie armónica diverge",
@@ -77,7 +77,7 @@
    "error_con_la_estrecha": "Unknown constant `Real.not_summable_iff_tendsto_nat_atTop_of_nonneg`",
    "con_mathlib_entera": "ERROR",
    "error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
-   "segundos": 22.0
+   "segundos": 26.9
   },
   {
    "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
@@ -85,7 +85,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "ERROR",
    "error": "Unknown constant `IsCompact.exists_forall_ge`",
-   "segundos": 22.1
+   "segundos": 25.9
   },
   {
    "consulta": "Demuestra que todo espacio vectorial tiene una base",
@@ -93,7 +93,7 @@
    "error_con_la_estrecha": "Invalid argument name `R` for function `Module.Basis.exists_basis` Hint: Perhaps you meant one of the following parameter names: • `K`: R̵K̲ • `V`: R̵V̲",
    "con_mathlib_entera": "ERROR",
    "error": "Application type mismatch: The argument b has type Nonempty (Module.Basis (↑s) K V) of sort `Prop` but is expected to have type Module.Basis (↑s) K V of sort `Type` in the application Nonempty.intro b",
-   "segundos": 22.3
+   "segundos": 25.7
   },
   {
    "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
@@ -101,7 +101,7 @@
    "error_con_la_estrecha": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ↑hP.unit in the target expression Ring.inverse P.det * A.det * P.det = A.det n : Type u_1 inst✝² : Fintype n inst✝¹ : DecidableEq n R : Type u_2 inst✝ : CommRing R A P : Mat",
    "con_mathlib_entera": "ERROR",
    "error": "Function expected at Ring.inverse_eq_inv' but this term has type Ring.inverse = Inv.inv Note: Expected a function because this term is being applied to the argument hP",
-   "segundos": 22.0
+   "segundos": 25.8
   },
   {
    "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
@@ -109,7 +109,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class IsPrincipalIdealRing K[X] Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "SUCCESS",
    "error": "",
-   "segundos": 22.5
+   "segundos": 26.1
   },
   {
    "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
@@ -117,7 +117,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class CommRing R Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "SUCCESS",
    "error": "",
-   "segundos": 22.2
+   "segundos": 26.6
   },
   {
    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
@@ -125,7 +125,7 @@
    "error_con_la_estrecha": "Unknown identifier `isCyclic_of_subgroup`",
    "con_mathlib_entera": "ERROR",
    "error": "Function expected at IsCyclic.exists_generator but this term has type ∃ g, ∀ (x : ↥H), x ∈ Subgroup.zpowers g Note: Expected a function because this term is being applied to the argument (by haveI : IsCyclic G := ⟨g, hg⟩ infer_instance)",
-   "segundos": 22.5
+   "segundos": 25.9
   },
   {
    "consulta": "Demuestra que un grupo de orden primo es cíclico",
@@ -133,7 +133,7 @@
    "error_con_la_estrecha": "Application type mismatch: The argument hp has type Nat.Prime (Fintype.card G) but is expected to have type Nat.card G = ?m.5 in the application isCyclic_of_prime_card hp",
    "con_mathlib_entera": "ERROR",
    "error": "failed to synthesize instance of type class Fact (Nat.Prime p) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-   "segundos": 22.1
+   "segundos": 25.6
   },
   {
    "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
@@ -141,7 +141,7 @@
    "error_con_la_estrecha": "Unknown constant `AddCommGroup.equiv_directSum_zmod_of_fintype`",
    "con_mathlib_entera": "ERROR",
    "error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.870) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-   "segundos": 22.1
+   "segundos": 25.1
   },
   {
    "consulta": "Demuestra que el conjunto de partes de N no es numerable",
@@ -149,7 +149,7 @@
    "error_con_la_estrecha": "Unknown constant `Cardinal.not_countable_of_lt_cardinal_mk`",
    "con_mathlib_entera": "ERROR",
    "error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal ⊢ ¬Set.univ.Countable",
-   "segundos": 22.1
+   "segundos": 24.9
   },
   {
    "consulta": "Demuestra que la serie armónica diverge",
@@ -157,7 +157,7 @@
    "error_con_la_estrecha": "Unknown constant `Real.not_summable_one_div_nat_cast`",
    "con_mathlib_entera": "ERROR",
    "error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
-   "segundos": 22.2
+   "segundos": 24.9
   },
   {
    "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
@@ -165,7 +165,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "ERROR",
    "error": "Unknown constant `IsCompact.exists_forall_ge`",
-   "segundos": 22.1
+   "segundos": 24.9
   },
   {
    "consulta": "Demuestra que un espacio métrico compacto es completo",
@@ -173,7 +173,7 @@
    "error_con_la_estrecha": "Unknown constant `CompactSpace.complete_of_metricSpace`",
    "con_mathlib_entera": "SUCCESS",
    "error": "",
-   "segundos": 22.1
+   "segundos": 25.3
   },
   {
    "consulta": "Demuestra que todo espacio vectorial tiene una base",
@@ -181,7 +181,7 @@
    "error_con_la_estrecha": "Application type mismatch: The argument b has type Nonempty (Module.Basis (↑s) K V) of sort `Prop` but is expected to have type Module.Basis (↑s) K V of sort `Type` in the application Nonempty.intro b",
    "con_mathlib_entera": "ERROR",
    "error": "Application type mismatch: The argument b has type Nonempty (Module.Basis (↑s) K V) of sort `Prop` but is expected to have type Module.Basis (↑s) K V of sort `Type` in the application Nonempty.intro b",
-   "segundos": 22.0
+   "segundos": 24.8
   },
   {
    "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
@@ -189,7 +189,7 @@
    "error_con_la_estrecha": "Function expected at Ring.inverse_eq_inv' but this term has type Ring.inverse = Inv.inv Note: Expected a function because this term is being applied to the argument hP",
    "con_mathlib_entera": "ERROR",
    "error": "Function expected at Ring.inverse_eq_inv' but this term has type Ring.inverse = Inv.inv Note: Expected a function because this term is being applied to the argument hP",
-   "segundos": 22.2
+   "segundos": 24.6
   },
   {
    "consulta": "Demuestra que los polinomios irreducibles generan ideales maximales",
@@ -197,7 +197,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class IsPrincipalIdealRing (Polynomial K) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "SUCCESS",
    "error": "",
-   "segundos": 22.3
+   "segundos": 26.3
   },
   {
    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
@@ -205,7 +205,7 @@
    "error_con_la_estrecha": "Unknown identifier `isCyclic_of_subgroup`",
    "con_mathlib_entera": "ERROR",
    "error": "Function expected at IsCyclic.exists_generator but this term has type ∃ g, ∀ (x : ↥H), x ∈ Subgroup.zpowers g Note: Expected a function because this term is being applied to the argument (by haveI : IsCyclic G := ⟨g, hg⟩ infer_instance)",
-   "segundos": 22.1
+   "segundos": 25.5
   },
   {
    "consulta": "Demuestra que todo subgrupo de un grupo cíclico es cíclico",
@@ -213,7 +213,7 @@
    "error_con_la_estrecha": "Unknown constant `IsCyclic.exists_generator`",
    "con_mathlib_entera": "ERROR",
    "error": "Function expected at IsCyclic.exists_generator but this term has type ∃ g, ∀ (x : ↥H), x ∈ Subgroup.zpowers g Note: Expected a function because this term is being applied to the argument (by haveI : IsCyclic G := ⟨g, hg⟩ infer_instance)",
-   "segundos": 22.3
+   "segundos": 25.2
   },
   {
    "consulta": "Demuestra que un grupo de orden primo es cíclico",
@@ -221,7 +221,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class Fact (Nat.Prime p) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "ERROR",
    "error": "failed to synthesize instance of type class Fact (Nat.Prime p) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-   "segundos": 22.2
+   "segundos": 25.5
   },
   {
    "consulta": "Demuestra que un grupo abeliano finito es producto de cíclicos",
@@ -229,7 +229,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.343) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "ERROR",
    "error": "failed to synthesize instance of type class CategoryTheory.Limits.HasZeroMorphisms (Type ?u.870) Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-   "segundos": 22.1
+   "segundos": 24.8
   },
   {
    "consulta": "Demuestra que el conjunto de partes de N no es numerable",
@@ -237,7 +237,7 @@
    "error_con_la_estrecha": "Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal ⊢ ¬Set.univ.Countable",
    "con_mathlib_entera": "ERROR",
    "error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal ⊢ ¬Set.univ.Countable",
-   "segundos": 21.8
+   "segundos": 25.4
   },
   {
    "consulta": "Demuestra que la serie armónica diverge",
@@ -245,7 +245,7 @@
    "error_con_la_estrecha": "Unknown constant `Real.not_summable_one_div_nat_cast`",
    "con_mathlib_entera": "ERROR",
    "error": "Unknown constant `Real.not_summable_one_div_nat_cast`",
-   "segundos": 22.1
+   "segundos": 25.8
   },
   {
    "consulta": "Demuestra que toda función continua en un compacto alcanza su máximo",
@@ -253,7 +253,7 @@
    "error_con_la_estrecha": "failed to synthesize instance of type class TopologicalSpace ℝ Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
    "con_mathlib_entera": "ERROR",
    "error": "Unknown constant `IsCompact.exists_forall_ge`",
-   "segundos": 22.1
+   "segundos": 25.7
   }
  ]
 }

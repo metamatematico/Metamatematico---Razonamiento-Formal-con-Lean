@@ -1,0 +1,501 @@
+{
+ "que_mide": "lo que verifica cada rama de la tanda del banco, casado por id, y los pares que deciden: el sistema frente al modelo solo con Mathlib entera, y la reparacion",
+ "nulo": "el modelo solo, con su codigo compilado tal cual con Mathlib entera; y, en la primera formalizacion, lo que discrepan completo y sin-reparacion, que reciben el mismo prompt",
+ "fecha": "2026-10-30",
+ "mitades": "XY",
+ "modelos": [
+  "claude-haiku-5-5"
+ ],
+ "consultas": 392,
+ "por_fuente": {
+  "campaña": 23,
+  "Artin": 28,
+  "Munkres": 60,
+  "Herstein": 47,
+  "Shakarchi": 16,
+  "Axler": 28,
+  "Dummit-Foote": 87,
+  "Rudin": 58,
+  "Putnam": 10,
+  "Pugh": 14,
+  "Ireland-Rosen": 21
+ },
+ "integridad": {
+  "consultas_con_todas_las_ramas": 392,
+  "ramas_corridas": [
+   "completo"
+  ],
+  "grafos": {
+   "X": {
+    "nodos": 367,
+    "morfismos": 1687,
+    "hash": "10e5efafaddfd4f4"
+   },
+   "Y": {
+    "nodos": 367,
+    "morfismos": 1687,
+    "hash": "10e5efafaddfd4f4"
+   }
+  },
+  "mismo_grafo_en_las_mitades": true,
+  "grafo_de_hoy": {
+   "X": "el mismo",
+   "Y": "el mismo"
+  },
+  "sin_primera_formalizacion_grabada": {
+   "completo": [
+    "Rudin|exercise_4_1a",
+    "Munkres|exercise_23_2",
+    "Munkres|exercise_31_1",
+    "Axler|exercise_5_12",
+    "Rudin|exercise_3_3",
+    "Munkres|exercise_23_9",
+    "Munkres|exercise_23_11",
+    "Artin|exercise_6_1_14",
+    "Dummit-Foote|exercise_2_1_13",
+    "Munkres|exercise_31_2"
+   ]
+  },
+  "exito_con_el_enunciado_cambiado": {
+   "completo": [
+    "Herstein|exercise_4_5_25",
+    "Munkres|exercise_22_2b",
+    "Munkres|exercise_16_4"
+   ]
+  },
+  "verificado_sin_teorema": {
+   "completo": []
+  },
+  "primera_formalizacion_vacia": {
+   "completo": []
+  },
+  "filas_con_excepcion_fuera": {
+   "completo": 0,
+   "sin-reparacion": 0,
+   "suelo": 0
+  }
+ },
+ "por_rama": {
+  "modelo-solo": {
+   "verifica": 53,
+   "n": 392,
+   "tasa": 0.135,
+   "ic95": [
+    0.105,
+    0.173
+   ]
+  },
+  "modelo-solo-tal-cual": {
+   "verifica": 110,
+   "n": 392,
+   "tasa": 0.281,
+   "ic95": [
+    0.238,
+    0.327
+   ]
+  },
+  "completo": {
+   "verifica": 162,
+   "n": 392,
+   "tasa": 0.413,
+   "ic95": [
+    0.366,
+    0.463
+   ]
+  }
+ },
+ "pares": {
+  "completo_vs_suelo_tal_cual": {
+   "rescata": 74,
+   "rompe": 22,
+   "p_mcnemar": 9.43985778811796e-08,
+   "diferencia_en_puntos": 13.3,
+   "ic95_en_puntos": [
+    8.5,
+    18.0
+   ],
+   "ids_rescata": [
+    "caso-11",
+    "caso-13",
+    "caso-17",
+    "Axler|exercise_5_1",
+    "Rudin|exercise_4_1a",
+    "Rudin|exercise_1_14",
+    "Herstein|exercise_4_1_19",
+    "Rudin|exercise_5_3",
+    "Pugh|exercise_3_1",
+    "Rudin|exercise_3_2a",
+    "Rudin|exercise_4_5b",
+    "Munkres|exercise_25_9",
+    "Dummit-Foote|exercise_3_2_8",
+    "Herstein|exercise_4_5_25",
+    "Axler|exercise_6_3",
+    "Axler|exercise_1_2",
+    "Artin|exercise_6_8_1",
+    "Rudin|exercise_1_12",
+    "Rudin|exercise_3_6a",
+    "Dummit-Foote|exercise_7_1_15",
+    "Artin|exercise_2_2_9",
+    "Dummit-Foote|exercise_4_4_7",
+    "Dummit-Foote|exercise_1_1_18",
+    "Ireland-Rosen|exercise_2_4",
+    "Dummit-Foote|exercise_7_4_27",
+    "Artin|exercise_11_2_13",
+    "Rudin|exercise_5_5",
+    "Rudin|exercise_3_20",
+    "Axler|exercise_5_4",
+    "Munkres|exercise_22_2b",
+    "Herstein|exercise_5_6_14",
+    "Rudin|exercise_1_18a",
+    "Rudin|exercise_1_18b",
+    "Dummit-Foote|exercise_1_6_17",
+    "Artin|exercise_10_1_13",
+    "Rudin|exercise_1_1a",
+    "Herstein|exercise_4_3_1",
+    "Herstein|exercise_5_1_8",
+    "Dummit-Foote|exercise_7_1_12",
+    "Munkres|exercise_21_8",
+    "Rudin|exercise_5_6",
+    "Rudin|exercise_3_7",
+    "Dummit-Foote|exercise_3_2_16",
+    "Axler|exercise_1_7",
+    "Munkres|exercise_23_6",
+    "Pugh|exercise_2_126",
+    "Shakarchi|exercise_1_19a",
+    "Axler|exercise_3_8",
+    "Munkres|exercise_30_10",
+    "Shakarchi|exercise_1_13b",
+    "Dummit-Foote|exercise_3_4_5a",
+    "Dummit-Foote|exercise_4_4_6a",
+    "Rudin|exercise_1_5",
+    "Artin|exercise_2_8_6",
+    "Dummit-Foote|exercise_3_2_11",
+    "Munkres|exercise_25_4",
+    "Shakarchi|exercise_3_22",
+    "Dummit-Foote|exercise_2_1_5",
+    "Artin|exercise_2_4_19",
+    "Munkres|exercise_30_13",
+    "Munkres|exercise_13_1",
+    "Rudin|exercise_4_21a",
+    "Ireland-Rosen|exercise_3_5",
+    "Ireland-Rosen|exercise_3_4",
+    "Axler|exercise_1_6",
+    "Munkres|exercise_23_3",
+    "Munkres|exercise_24_3a",
+    "Rudin|exercise_1_13",
+    "Rudin|exercise_5_1",
+    "Ireland-Rosen|exercise_18_4",
+    "Ireland-Rosen|exercise_12_12",
+    "Rudin|exercise_4_12",
+    "Rudin|exercise_1_11a",
+    "Munkres|exercise_26_12"
+   ],
+   "ids_rompe": [
+    "caso-10",
+    "caso-15",
+    "caso-22",
+    "caso-23",
+    "Munkres|exercise_32_3",
+    "Munkres|exercise_27_4",
+    "Herstein|exercise_2_3_17",
+    "Artin|exercise_13_4_10",
+    "Pugh|exercise_2_12a",
+    "Munkres|exercise_32_1",
+    "Pugh|exercise_3_4",
+    "Rudin|exercise_4_8b",
+    "Munkres|exercise_18_13",
+    "Dummit-Foote|exercise_1_1_22b",
+    "Rudin|exercise_5_7",
+    "Dummit-Foote|exercise_7_2_12",
+    "Herstein|exercise_2_1_21",
+    "Rudin|exercise_3_22",
+    "Artin|exercise_3_5_6",
+    "Herstein|exercise_4_3_25",
+    "Munkres|exercise_21_6a",
+    "Munkres|exercise_31_2"
+   ]
+  },
+  "suelo_tal_cual_vs_suelo_por_el_sistema": {
+   "rescata": 63,
+   "rompe": 6,
+   "p_mcnemar": 4.4735298364989573e-13,
+   "diferencia_en_puntos": 14.5,
+   "ic95_en_puntos": [
+    10.6,
+    18.4
+   ],
+   "ids_rescata": [
+    "caso-01",
+    "caso-06",
+    "caso-07",
+    "caso-09",
+    "caso-10",
+    "caso-14",
+    "caso-15",
+    "caso-21",
+    "caso-22",
+    "caso-23",
+    "Munkres|exercise_32_3",
+    "Munkres|exercise_27_4",
+    "Axler|exercise_1_4",
+    "Artin|exercise_2_11_3",
+    "Herstein|exercise_2_3_17",
+    "Artin|exercise_10_2_4",
+    "Pugh|exercise_2_12a",
+    "Ireland-Rosen|exercise_1_31",
+    "Munkres|exercise_32_1",
+    "Herstein|exercise_2_1_27",
+    "Artin|exercise_10_7_10",
+    "Rudin|exercise_4_11a",
+    "Artin|exercise_10_4_6",
+    "Dummit-Foote|exercise_7_3_16",
+    "Dummit-Foote|exercise_7_3_37",
+    "Rudin|exercise_3_13",
+    "Pugh|exercise_2_32a",
+    "Pugh|exercise_2_29",
+    "Artin|exercise_2_3_2",
+    "Dummit-Foote|exercise_5_4_2",
+    "Herstein|exercise_5_3_7",
+    "Rudin|exercise_3_1a",
+    "Munkres|exercise_16_1",
+    "Rudin|exercise_5_7",
+    "Pugh|exercise_2_41",
+    "Dummit-Foote|exercise_7_2_12",
+    "Axler|exercise_1_8",
+    "Dummit-Foote|exercise_1_3_8",
+    "Shakarchi|exercise_1_19b",
+    "Herstein|exercise_2_1_21",
+    "Rudin|exercise_3_22",
+    "Artin|exercise_3_5_6",
+    "Munkres|exercise_13_4b1",
+    "Pugh|exercise_2_92",
+    "Axler|exercise_1_9",
+    "Munkres|exercise_18_8b",
+    "Artin|exercise_3_2_7",
+    "Herstein|exercise_4_3_25",
+    "Munkres|exercise_18_8a",
+    "Munkres|exercise_19_6a",
+    "Dummit-Foote|exercise_3_4_5b",
+    "Axler|exercise_1_3",
+    "Rudin|exercise_1_17",
+    "Munkres|exercise_22_5",
+    "Munkres|exercise_21_6a",
+    "Shakarchi|exercise_1_13a",
+    "Pugh|exercise_2_26",
+    "Rudin|exercise_4_3",
+    "Munkres|exercise_13_4b2",
+    "Ireland-Rosen|exercise_3_14",
+    "Shakarchi|exercise_1_13c",
+    "Herstein|exercise_3_2_21",
+    "Pugh|exercise_2_46"
+   ],
+   "ids_rompe": [
+    "Axler|exercise_6_3",
+    "Rudin|exercise_3_6a",
+    "Dummit-Foote|exercise_2_1_13",
+    "Ireland-Rosen|exercise_3_5",
+    "Ireland-Rosen|exercise_3_4",
+    "Axler|exercise_1_6"
+   ]
+  }
+ },
+ "por_grupo": {
+  "campaña": {
+   "n": 23,
+   "por_rama": {
+    "modelo-solo": {
+     "verifica": 6,
+     "n": 23,
+     "tasa": 0.261,
+     "ic95": [
+      0.125,
+      0.465
+     ]
+    },
+    "modelo-solo-tal-cual": {
+     "verifica": 16,
+     "n": 23,
+     "tasa": 0.696,
+     "ic95": [
+      0.491,
+      0.844
+     ]
+    },
+    "completo": {
+     "verifica": 15,
+     "n": 23,
+     "tasa": 0.652,
+     "ic95": [
+      0.449,
+      0.812
+     ]
+    }
+   },
+   "completo_vs_suelo_tal_cual": {
+    "rescata": 3,
+    "rompe": 4,
+    "p_mcnemar": 1.0,
+    "diferencia_en_puntos": -4.3,
+    "ic95_en_puntos": [
+     -26.8,
+     18.1
+    ],
+    "ids_rescata": [
+     "caso-11",
+     "caso-13",
+     "caso-17"
+    ],
+    "ids_rompe": [
+     "caso-10",
+     "caso-15",
+     "caso-22",
+     "caso-23"
+    ]
+   }
+  },
+  "ProofNet": {
+   "n": 369,
+   "por_rama": {
+    "modelo-solo": {
+     "verifica": 47,
+     "n": 369,
+     "tasa": 0.127,
+     "ic95": [
+      0.097,
+      0.165
+     ]
+    },
+    "modelo-solo-tal-cual": {
+     "verifica": 94,
+     "n": 369,
+     "tasa": 0.255,
+     "ic95": [
+      0.213,
+      0.302
+     ]
+    },
+    "completo": {
+     "verifica": 147,
+     "n": 369,
+     "tasa": 0.398,
+     "ic95": [
+      0.35,
+      0.449
+     ]
+    }
+   },
+   "completo_vs_suelo_tal_cual": {
+    "rescata": 71,
+    "rompe": 18,
+    "p_mcnemar": 1.296874986918779e-08,
+    "diferencia_en_puntos": 14.4,
+    "ic95_en_puntos": [
+     9.6,
+     19.2
+    ],
+    "ids_rescata": [
+     "Axler|exercise_5_1",
+     "Rudin|exercise_4_1a",
+     "Rudin|exercise_1_14",
+     "Herstein|exercise_4_1_19",
+     "Rudin|exercise_5_3",
+     "Pugh|exercise_3_1",
+     "Rudin|exercise_3_2a",
+     "Rudin|exercise_4_5b",
+     "Munkres|exercise_25_9",
+     "Dummit-Foote|exercise_3_2_8",
+     "Herstein|exercise_4_5_25",
+     "Axler|exercise_6_3",
+     "Axler|exercise_1_2",
+     "Artin|exercise_6_8_1",
+     "Rudin|exercise_1_12",
+     "Rudin|exercise_3_6a",
+     "Dummit-Foote|exercise_7_1_15",
+     "Artin|exercise_2_2_9",
+     "Dummit-Foote|exercise_4_4_7",
+     "Dummit-Foote|exercise_1_1_18",
+     "Ireland-Rosen|exercise_2_4",
+     "Dummit-Foote|exercise_7_4_27",
+     "Artin|exercise_11_2_13",
+     "Rudin|exercise_5_5",
+     "Rudin|exercise_3_20",
+     "Axler|exercise_5_4",
+     "Munkres|exercise_22_2b",
+     "Herstein|exercise_5_6_14",
+     "Rudin|exercise_1_18a",
+     "Rudin|exercise_1_18b",
+     "Dummit-Foote|exercise_1_6_17",
+     "Artin|exercise_10_1_13",
+     "Rudin|exercise_1_1a",
+     "Herstein|exercise_4_3_1",
+     "Herstein|exercise_5_1_8",
+     "Dummit-Foote|exercise_7_1_12",
+     "Munkres|exercise_21_8",
+     "Rudin|exercise_5_6",
+     "Rudin|exercise_3_7",
+     "Dummit-Foote|exercise_3_2_16",
+     "Axler|exercise_1_7",
+     "Munkres|exercise_23_6",
+     "Pugh|exercise_2_126",
+     "Shakarchi|exercise_1_19a",
+     "Axler|exercise_3_8",
+     "Munkres|exercise_30_10",
+     "Shakarchi|exercise_1_13b",
+     "Dummit-Foote|exercise_3_4_5a",
+     "Dummit-Foote|exercise_4_4_6a",
+     "Rudin|exercise_1_5",
+     "Artin|exercise_2_8_6",
+     "Dummit-Foote|exercise_3_2_11",
+     "Munkres|exercise_25_4",
+     "Shakarchi|exercise_3_22",
+     "Dummit-Foote|exercise_2_1_5",
+     "Artin|exercise_2_4_19",
+     "Munkres|exercise_30_13",
+     "Munkres|exercise_13_1",
+     "Rudin|exercise_4_21a",
+     "Ireland-Rosen|exercise_3_5",
+     "Ireland-Rosen|exercise_3_4",
+     "Axler|exercise_1_6",
+     "Munkres|exercise_23_3",
+     "Munkres|exercise_24_3a",
+     "Rudin|exercise_1_13",
+     "Rudin|exercise_5_1",
+     "Ireland-Rosen|exercise_18_4",
+     "Ireland-Rosen|exercise_12_12",
+     "Rudin|exercise_4_12",
+     "Rudin|exercise_1_11a",
+     "Munkres|exercise_26_12"
+    ],
+    "ids_rompe": [
+     "Munkres|exercise_32_3",
+     "Munkres|exercise_27_4",
+     "Herstein|exercise_2_3_17",
+     "Artin|exercise_13_4_10",
+     "Pugh|exercise_2_12a",
+     "Munkres|exercise_32_1",
+     "Pugh|exercise_3_4",
+     "Rudin|exercise_4_8b",
+     "Munkres|exercise_18_13",
+     "Dummit-Foote|exercise_1_1_22b",
+     "Rudin|exercise_5_7",
+     "Dummit-Foote|exercise_7_2_12",
+     "Herstein|exercise_2_1_21",
+     "Rudin|exercise_3_22",
+     "Artin|exercise_3_5_6",
+     "Herstein|exercise_4_3_25",
+     "Munkres|exercise_21_6a",
+     "Munkres|exercise_31_2"
+    ]
+   }
+  }
+ },
+ "segundos_de_media": {
+  "completo": 53.9,
+  "suelo": 40.7
+ },
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "10e5efafaddfd4f4"
+ }
+}

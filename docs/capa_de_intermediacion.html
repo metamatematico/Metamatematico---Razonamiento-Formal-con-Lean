@@ -107,7 +107,7 @@
 
   <div class="caja">
     <p>La regla del proyecto: <strong>toda cifra va con su modelo nulo</strong>.
-    Un 23,9&nbsp;% no significa nada hasta saber qué acierta el azar. Aquí cada
+    Un 21,5&nbsp;% no significa nada hasta saber qué acierta el azar. Aquí cada
     medición se presenta con el suyo, y varias capacidades están apagadas
     porque miden peor que no hacer nada.</p>
   </div>
@@ -123,20 +123,20 @@
   <div class="med">
     <div class="med-f">
       <b>Vocabulario contra ProofNet <span style="color:var(--tenue)">· 371 ejercicios con formalización de oro</span></b>
-      <span class="vered v-si">16,5×</span>
+      <span class="vered v-si">14,8×</span>
       <div class="barras"><span>real</span><div class="tira r" style="width:100%"></div></div>
-      <div class="barras"><span>nulo</span><div class="tira z" style="width:6%"></div></div>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue);margin-top:6px">precisión 23,9&nbsp;% &nbsp;·&nbsp; azar 1,45&nbsp;% (los identificadores más frecuentes, sin mirar la consulta)</span>
+      <div class="barras"><span>nulo</span><div class="tira z" style="width:7%"></div></div>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue);margin-top:6px">precisión 21,5&nbsp;% &nbsp;·&nbsp; azar 1,45&nbsp;% (los identificadores más frecuentes, sin mirar la consulta)</span>
     </div>
     <div class="med-f">
       <b>Sobre Mathlib entero <span style="color:var(--tenue)">· 53&#8239;613 docstrings</span></b>
-      <span class="vered v-si">19,8×</span>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue)">5,2&nbsp;% contra 0,3&nbsp;%</span>
+      <span class="vered v-si">19,1×</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">5,0&nbsp;% contra 0,3&nbsp;%</span>
     </div>
     <div class="med-f">
       <b>Contra Herald <span style="color:var(--tenue)">· 43&#8239;856 enunciados reescritos por otro sistema</span></b>
-      <span class="vered v-si">9,4×</span>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue)">11,0&nbsp;% contra 1,2&nbsp;% · control independiente</span>
+      <span class="vered v-si">9,1×</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">10,7&nbsp;% contra 1,2&nbsp;% · control independiente</span>
     </div>
     <div class="med-f">
       <b>Sus aristas contra el DAG de imports de Mathlib</b>
@@ -191,10 +191,10 @@
   <div class="med">
     <div class="med-f">
       <b>Flechas a mano que Lean confirma <span style="color:var(--tenue)">· 203 con las dos puntas denotadas</span></b>
-      <span class="vered v-si">31,4×</span>
+      <span class="vered v-si">32,3×</span>
       <div class="barras"><span>real</span><div class="tira r" style="width:100%"></div></div>
       <div class="barras"><span>nulo</span><div class="tira z" style="width:3%"></div></div>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue);margin-top:6px">76 verdaderas, 37,4&nbsp;% &nbsp;·&nbsp; en 588 pares que el grafo no une, 1,2&nbsp;%</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue);margin-top:6px">78 verdaderas, 38,4&nbsp;% &nbsp;·&nbsp; en 588 pares que el grafo no une, 1,2&nbsp;%</span>
     </div>
     <div class="med-f">
       <b>Colímites, en cada uno de los dos órdenes</b>
@@ -205,7 +205,7 @@
 
   <p>Pasa lo mismo que con el vocabulario: la relación discrimina, así que lo
   que certifica es información, y certifica poco. Lo que no confirma, Lean
-  lo separa: 3 dependencias son de grano y 27 las une un teorema —las dos
+  lo separa: 3 dependencias son de grano y 26 las une un teorema —las dos
   relaciones pasan su puerta y certifican—, 16 son la narrativa conjuntista
   del estudiante y 78 son navegación. Las de estudio no sobran: desde el 02-10
   son su propio tipo de flecha, el orden de estudio, que Lean no juzga y que
@@ -239,7 +239,7 @@ prompt</div>
   hay búsqueda sobre el grafo, ni caminos, ni ranking por estructura.</p>
 
   <p>Eso explica las dos mitades de la medición anterior: el índice léxico es
-  bueno —de ahí el 16,5×— y la estructura apenas participa, de ahí que la capa
+  bueno —de ahí el 14,8×— y la estructura apenas participa, de ahí que la capa
   de áreas no aparezca en ningún resultado.</p>
 
   <hr class="regla">
@@ -260,29 +260,32 @@ prompt</div>
 veredicto</div>
 
   <p>Esto es lo que distingue al sistema de un generador suelto, y está medido
-  de punta a punta sobre veinte enunciados en español con Lean como único juez:</p>
+  de punta a punta sobre 392 enunciados en español, con las dos ramas
+  compiladas igual, Lean de juez de lo verificado y otro modelo de juez de la
+  fidelidad:</p>
 
   <div class="med">
     <div class="med-f">
       <b>El aparato completo contra el modelo solo</b>
-      <span class="vered v-si">p = 0,0078</span>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue)">12/20 contra 4/20 · 8 rescates, 0 roturas (McNemar exacto)</span>
+      <span class="vered v-si">p = 0,001</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">153/392 contra 122/392 · 58 rescates, 27 roturas (McNemar exacto) · +7,9 puntos</span>
     </div>
     <div class="med-f">
       <b>Con vocabulario del grafo contra sin él</b>
       <span class="vered v-no">p = 1,0</span>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue)">12/20 contra 11/20 · 3 rescates, 2 roturas</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">107/285 contra 107/285 · 18 rescates, 18 roturas · en las consultas donde el grafo ofrece nombres</span>
     </div>
   </div>
 
   <div class="aviso">
     <p><strong>Las dos filas son verdad y confundirlas es fácil.</strong> El
-    aparato triplica al modelo aislado y es significativo. El grafo,
+    aparato verifica más que el modelo aislado, y es significativo. El grafo,
     <em>dentro</em> del aparato, no se distingue del ruido. Comparar el sistema
     con y sin grafo responde si el grafo aporta, no si el sistema aporta.</p>
-    <p>Con n = 20 ninguna mejora del vocabulario sería detectable. Agrandar ese
-    banco es el prerrequisito de cualquier afirmación sobre el grafo en el
-    resultado final.</p>
+    <p>La primera medida, con veinte enunciados, decía que el aparato
+    triplicaba al modelo (12 contra 4, p = 0,0078). No era simétrica: el modelo
+    solo compilaba con la cabecera estrecha del sistema y sin su reparación.
+    Medida igual, la ventaja es de ocho puntos, no de tres veces.</p>
   </div>
 
   <h3>Por paso — construido, y fuera del camino servido</h3>
@@ -376,7 +379,7 @@ pares paralelos        16        estados que ramifican  72 (0,29 %)</pre>
   <div class="med">
     <div class="med-f">
       <b>Emparejador léxico</b>
-      <span class="n">21,6&nbsp;% precisión · 18,3&nbsp;% cobertura <span style="color:var(--tenue)">· en la misma corrida; hoy 23,9&nbsp;%</span></span>
+      <span class="n">21,6&nbsp;% precisión · 18,3&nbsp;% cobertura <span style="color:var(--tenue)">· en la misma corrida; hoy 21,5&nbsp;%</span></span>
     </div>
     <div class="med-f">
       <b>Emparejador semántico <span style="color:var(--tenue)">· embeddings</span></b>
@@ -471,7 +474,7 @@ pares paralelos        16        estados que ramifican  72 (0,29 %)</pre>
 
   <p class="pie">Metamatemático · Núcleo Lógico Evolutivo v7.0 · Leonardo
   Jiménez Martínez · BIOMAT, Centro de Biomatemáticas.<br>
-  1&#8239;413 tests en 78 suites (10-10) · auditor de alineación 7/7 · diecisiete mediciones
+  1&#8239;588 tests en 84 suites (31-10) · auditor de alineación 7/7 · treinta y tres mediciones
   sobre el grafo del día.</p>
 
 </div>

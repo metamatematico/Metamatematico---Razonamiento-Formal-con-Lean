@@ -7,7 +7,7 @@ import MetamathProver.CategoryFoundations.CarcajEnCat
 
 GENERADO por `scripts/carcaj_en_cat.py`: no se edita a mano.
 
-Grafo 367 nodos / 1687 morfismos (huella fb89bc8faaf214f9), 2026-10-25.
+Grafo 367 nodos / 1687 morfismos (huella 10e5efafaddfd4f4), 2026-10-29.
 
 Lo que el censo afirma de cada concepto y de cada flecha, para que Lean lo
 vuelva a comprobar en cada compilación: qué categoría es la comprensión de qué

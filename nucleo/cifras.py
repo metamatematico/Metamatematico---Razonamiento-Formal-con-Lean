@@ -52,8 +52,13 @@ def corpus_lean() -> dict:
 
     El `sorry` se cuenta fuera de los comentarios: un docstring que explica
     por que no hay ninguno no es uno.
+
+    `Pilotos/` no entra: no lo importa nada y `lake build` no lo compila, y
+    el corpus es lo que se le pregunta al compilador. Un piloto se comprueba
+    aparte, con `lake env lean` (30-10-2026).
     """
-    ficheros = sorted((RAIZ / "MetamathProver").rglob("*.lean"))
+    ficheros = sorted(f for f in (RAIZ / "MetamathProver").rglob("*.lean")
+                      if "Pilotos" not in f.parts)
     teoremas = sorry = 0
     for f in ficheros:
         t = _sin_comentarios(io.open(f, encoding="utf-8").read())

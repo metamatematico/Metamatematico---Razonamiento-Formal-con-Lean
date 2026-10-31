@@ -6,7 +6,7 @@ import MetamathProver.Verdad.Teorias
 
 GENERADO por `scripts/teorias_en_lean.py`: no se edita a mano.
 
-Grafo 367 nodos / 1687 morfismos (huella fb89bc8faaf214f9), 2026-10-23.
+Grafo 367 nodos / 1687 morfismos (huella 10e5efafaddfd4f4), 2026-10-29.
 
 Cada `afirma_axiomas "C" [...]` dice cuáles son los axiomas de la clase o
 estructura `C` que denota a un concepto del carcaj: sus campos que son
@@ -98,6 +98,7 @@ afirma_axiomas "IntermediateField" ["add_mem'", "algebraMap_mem'", "inv_mem'", "
 afirma_axiomas "InvOneClass" ["inv_one"]
 afirma_axiomas "InvolutiveInv" ["inv_inv"]
 afirma_axiomas "InvolutiveNeg" ["neg_neg"]
+afirma_axiomas "IsCyclic" ["exists_zpow_surjective"]
 afirma_axiomas "IsGalois" ["to_isSeparable", "to_normal"]
 afirma_axiomas "IsManifold" ["compatible"]
 afirma_axiomas "IsOrderedRing" ["add_le_add_left", "add_le_add_right", "mul_le_mul_of_nonneg_left", "mul_le_mul_of_nonneg_right", "zero_le_one"]
@@ -169,6 +170,7 @@ afirma_axiomas "StandardBorelSpace" ["polish"]
 afirma_axiomas "SubNegMonoid" ["add_assoc", "add_zero", "zero_add"]
 afirma_axiomas "SubNegZeroMonoid" ["add_assoc", "add_zero", "neg_zero", "zero_add"]
 afirma_axiomas "Subgroup" ["inv_mem'", "mul_mem'", "one_mem'"]
+afirma_axiomas "Submodule" ["add_mem'", "smul_mem'", "zero_mem'"]
 afirma_axiomas "SubtractionCommMonoid" ["add_assoc", "add_comm", "add_zero", "neg_add_rev", "neg_eq_of_add", "neg_neg", "zero_add"]
 afirma_axiomas "SubtractionMonoid" ["add_assoc", "add_zero", "neg_add_rev", "neg_eq_of_add", "neg_neg", "zero_add"]
 afirma_axiomas "Sylow" ["inv_mem'", "isPGroup'", "is_maximal'", "mul_mem'", "one_mem'"]

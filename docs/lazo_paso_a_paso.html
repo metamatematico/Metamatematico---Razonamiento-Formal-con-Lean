@@ -251,7 +251,7 @@ svg .punta{fill:var(--text-dim)}
 <h2><span class="n">03</span>Dos búsquedas y una frontera</h2>
 <p>El sistema busca dos veces, sobre cosas distintas. Lo que separa las dos búsquedas es el momento en que existe un enunciado formal: la <b>frontera de formalización</b>.</p>
 <ul>
-  <li><b>Antes de la frontera se busca con palabras.</b> La pregunta es prosa, y lo que la ayuda es el grafo de conceptos: reconoce de qué habla y ofrece al modelo los nombres de Mathlib. Medido contra ProofNet, la precisión de esos nombres es del 23,9&nbsp;%, frente al 1,45&nbsp;% de ofrecer los nombres más frecuentes de Mathlib.</li>
+  <li><b>Antes de la frontera se busca con palabras.</b> La pregunta es prosa, y lo que la ayuda es el grafo de conceptos: reconoce de qué habla y ofrece al modelo los nombres de Mathlib. Medido contra ProofNet, la precisión de esos nombres es del 21,5&nbsp;%, frente al 1,45&nbsp;% de ofrecer los nombres más frecuentes de Mathlib.</li>
   <li><b>Después de la frontera se busca con tipos.</b> Ya hay un objetivo formal, y lo que lo cierra son las tácticas de Lean, que buscan por la forma del objetivo en toda la biblioteca. Ahí trabajan la cascada y, en el diseño, el lazo.</li>
 </ul>
 <p>A cada lado le corresponde una categoría. Antes de la frontera, la del <b>grafo de conceptos</b>: sus objetos son conceptos, módulos y áreas, y sus flechas dicen qué hace falta para qué. Después, la de <b>estados de prueba</b>: sus objetos son lo que Lean devuelve tras cada táctica —hipótesis y objetivos—, y sus flechas, las tácticas que Lean aceptó. El lazo trabaja en la segunda (§6). Entre las dos hay un puente, la etiqueta φ, que a cada estado le asigna los conceptos del grafo de los que habla. No se usa para buscar, sino para explicarle al alumno qué cambió en cada paso.</p>
@@ -262,8 +262,8 @@ svg .punta{fill:var(--text-dim)}
 <div class="piezas">
   <div class="pieza g">
     <h3>El grafo de conceptos</h3>
-    <p>Un carcaj de 367 objetos —204 conceptos escritos a mano, 124 módulos y 24 áreas leídos de Mathlib, 9 tácticas y 6 estrategias— y 1&nbsp;320 flechas. De ellas, 633 son dependencias («para escribir <i>b</i> en Lean hace falta <i>a</i>»), 97 de estudio («<i>a</i> se estudia antes que <i>b</i>»), 583 traducciones y 7 analogías. El sistema lo construye en memoria en cada arranque, desde el código.</p>
-    <p>Lean juzga sus flechas. Cada concepto se denota por constantes de Lean, y una flecha es verdadera si una constante del destino usa o extiende a una del origen. Lean certifica hoy 106 flechas a mano y 282 de pertenencia y contención, dentro de la compilación por defecto.</p>
+    <p>Una metacategoría de conceptos, en el lenguaje de ETCC, cuya sintaxis es un carcaj de 367 objetos —204 conceptos escritos a mano, 124 módulos y 24 áreas leídos de Mathlib, 9 tácticas y 6 estrategias— y 1&nbsp;320 flechas. De ellas, 633 son dependencias («para escribir <i>b</i> en Lean hace falta <i>a</i>»), 97 de estudio («<i>a</i> se estudia antes que <i>b</i>»), 583 traducciones y 7 analogías. El sistema lo construye en memoria en cada arranque, desde el código.</p>
+    <p>Lean juzga sus flechas. Cada concepto se denota por constantes de Lean, y una flecha es verdadera si una constante del destino usa o extiende a una del origen. Lean certifica hoy 107 flechas a mano y 282 de pertenencia y contención, dentro de la compilación por defecto.</p>
     <p class="donde">nucleo/core.py · _load_foundational_skills · nucleo/graph/ · MetamathProver/Verdad/</p>
   </div>
   <div class="pieza m">
@@ -323,7 +323,7 @@ svg .punta{fill:var(--text-dim)}
     <tr><td>verificación con Lean</td><td class="si">siempre</td><td>es el propósito del sistema; se mide como sistema entero (§8)</td></tr>
     <tr><td>revisión de la sintaxis de la notación</td><td class="si">sí</td><td><b>60,8&nbsp;%</b> de las roturas cazadas, frente al 3,6&nbsp;% de una moneda con los mismos falsos positivos</td></tr>
     <tr><td>clasificación del área por palabras clave</td><td class="si">sí</td><td><b>62,1&nbsp;%</b> de acierto equilibrado, frente al 33,3&nbsp;% de decir siempre «álgebra»</td></tr>
-    <tr><td>nombres de Mathlib en el prompt</td><td class="si">sí</td><td><b>23,9&nbsp;%</b> de precisión, frente al 1,45&nbsp;% de los nombres más frecuentes</td></tr>
+    <tr><td>nombres de Mathlib en el prompt</td><td class="si">sí</td><td><b>21,5&nbsp;%</b> de precisión, frente al 1,45&nbsp;% de los nombres más frecuentes</td></tr>
     <tr><td>premisas híbridas</td><td class="si">sí</td><td><b>1,24&nbsp;%</b> de precisión, frente al 1,04&nbsp;% de las premisas más frecuentes</td></tr>
     <tr><td>cascada en la sesión viva</td><td class="si">sí</td><td><b>372,7&nbsp;s</b> frente a 380,6&nbsp;s de un compilado por hueco, sin perder ningún cierre</td></tr>
     <tr><td>orden de la cascada por el clasificador</td><td class="si">sí</td><td><b>62,1&nbsp;%</b> de acierto, frente al 31,8&nbsp;% de decir siempre <code>nlinarith</code></td></tr>
@@ -469,19 +469,19 @@ python -m scripts.lazo_por_pasos --con-api --ejecutar --tope 5</pre>
 
 <section id="medido">
 <h2><span class="n">08</span>Lo medido del conjunto</h2>
-<p>Veinte preguntas en castellano, con Lean como único juez:</p>
+<p>392 preguntas en castellano —los 23 casos de la campaña y los 369 ejercicios de ProofNet que llegaron enteros—, con las dos ramas compiladas igual: el código final, tal cual, con Mathlib entera. Cuenta como verificado un teorema con nombre, sin <code>sorry</code> y sin más axiomas que los tres de Lean, que un juez —otro modelo, que no ve el veredicto de Lean ni la rama— da por fiel a la consulta.</p>
 <div class="tabla"><table>
-  <thead><tr><th>configuración</th><th>verifica</th></tr></thead>
+  <thead><tr><th>configuración, con Claude Haiku 5.5</th><th>verifica y es fiel</th></tr></thead>
   <tbody>
-    <tr><td>el modelo solo, una llamada, sin sistema</td><td class="num">4 de 20</td></tr>
-    <tr><td>el sistema sin el grafo</td><td class="num">11 de 20</td></tr>
-    <tr><td>el sistema completo, como se sirve</td><td class="num">12 de 20</td></tr>
+    <tr><td>el modelo solo, una llamada, sin sistema</td><td class="num">122 de 392</td></tr>
+    <tr><td>el sistema completo, como se sirve</td><td class="num">153 de 392</td></tr>
   </tbody>
 </table></div>
 <ul>
-  <li><b>El sistema frente al modelo solo:</b> rescata 8 casos y no rompe ninguno, McNemar exacto p&nbsp;=&nbsp;0,0078. El aparato triplica al modelo, y es significativo.</li>
-  <li><b>La revisión con los errores de Lean:</b> rescata 4 y no rompe ninguno sobre 15 casos, p&nbsp;=&nbsp;0,125.</li>
-  <li><b>El grafo dentro del sistema:</b> rescata 3 y rompe 2, p&nbsp;=&nbsp;1,0. Ofrece los nombres correctos, y eso está medido y gana a su nulo. Pero con veinte casos, su efecto sobre lo que Lean acaba verificando no se distingue del ruido.</li>
+  <li><b>El sistema frente al modelo solo:</b> rescata 58 casos y rompe 27, +7,9 puntos [+3,4; +12,5], McNemar exacto p&nbsp;=&nbsp;0,001. Gana, con la ventaja concentrada en Rudin y Dummit–Foote, frente a un solo intento del modelo y costando unas 2,2 veces más.</li>
+  <li><b>El grafo dentro del sistema:</b> en las 285 consultas donde el grafo ofrece nombres, con el resto del sistema igual, verifican 107 con el vocabulario y 107 sin él: rescata 18 y rompe 18, p&nbsp;=&nbsp;1,0. Ofrece los nombres correctos, y eso está medido y gana a su nulo. Pero su efecto sobre lo que Lean acaba verificando no se distingue del ruido, ni siquiera sin el juez: 118 frente a 113, p&nbsp;=&nbsp;0,49.</li>
+  <li><b>La revisión con los errores de Lean:</b> en la primera campaña rescató 4 casos y no rompió ninguno, sobre 15, p&nbsp;=&nbsp;0,125. No se ha vuelto a medir.</li>
+  <li><b>La primera medida, y por qué no vale:</b> con veinte casos el sistema verificaba 12 y el modelo solo 4 (p&nbsp;=&nbsp;0,0078), «el aparato triplica al modelo». Pero el verificador le ponía al modelo solo la cabecera estrecha del sistema, sin la reparación que la arregla. Con su código compilado tal cual, el suelo subió de 5 a 12, el sistema verificaba 13 y nada se separaba del ruido.</li>
 </ul>
 </section>
 
@@ -491,7 +491,7 @@ python -m scripts.lazo_por_pasos --con-api --ejecutar --tope 5</pre>
   <li><b>Lean es el único juez.</b> El sello de verificado sale del kernel. Las flechas del grafo que Lean da por verdaderas están escritas en Lean y entran en la compilación por defecto: si Mathlib cambia y una deja de ser verdad, la compilación falla con su nombre.</li>
   <li><b>El decisor lee la evidencia; no la lleva escrita a mano.</b> Cada capacidad apunta al fichero de su medición, y el veredicto se recalcula al volver a medir.</li>
   <li><b>Cada medición lleva la huella del grafo</b> que midió: número de nodos, número de morfismos y un resumen de sus identificadores y nombres. Un auditor de alineación avisa si alguna describe un grafo que ya no es el de hoy.</li>
-  <li><b>1&nbsp;587 tests en 84 suites</b> vigilan que el sistema no pueda afirmar más de lo que sabe.</li>
+  <li><b>1&nbsp;588 tests en 84 suites</b> vigilan que el sistema no pueda afirmar más de lo que sabe.</li>
 </ul>
 <p class="pie">Metamatemático · Núcleo Lógico Evolutivo v7.0 · Leonardo Jiménez Martínez · BIOMAT, Centro de Biomatemáticas. Lean <code>v4.29.0-rc4</code> · Mathlib <code>401ee04</code> · grafo de huella <code>fb89bc8faaf214f9</code> (367 nodos, 1&nbsp;687 morfismos).</p>
 </section>

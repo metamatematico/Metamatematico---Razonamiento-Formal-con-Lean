@@ -247,7 +247,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     <li><a href="#arquitectura">La arquitectura por capas</a></li>
     <li><a href="#capas">Las dos capas de conocimiento</a></li>
     <li><a href="#grafo">El grafo: anatomía</a></li>
-    <li><a href="#categorias">El carcaj, su transcripción y el mapa de Lean</a></li>
+    <li><a href="#categorias">La metacategoría: sintaxis, transcripción y el mapa de Lean</a></li>
     <li><a href="#fibra">La base y las fibras</a></li>
     <li><a href="#lista">La lista y los índices</a></li>
     <li><a href="#lean">Lean: caminos y veredictos</a></li>
@@ -266,7 +266,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
     438 teoremas Lean · 0 sorry<br>
-    1587 tests · 84 suites
+    1588 tests · 84 suites
   </p>
 </nav>
 
@@ -310,7 +310,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
       <div><div class="n">438</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">1587</div><div class="l">tests en verde</div></div>
+      <div><div class="n">1588</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -476,7 +476,7 @@ svg .sLine{stroke:var(--muted); fill:none}
   <text class="sTxt" x="158" y="346" font-size="12.5" font-weight="600">1 · EL GRAFO PREPARA EL PROMPT</text>
   <text class="sTxt sDim" x="158" y="365" font-size="11">conceptos activados · nombres de Mathlib comprobados con #check · ejemplos few-shot</text>
   <text class="sTxt sDim" x="158" y="381" font-size="11">de miniF2F · definiciones de los pilares · declaración de la lectura elegida</text>
-  <text class="sMono" x="158" y="396" font-size="10.5" fill="var(--lean)">APORTA — 23,9 % precisión contra un nulo de 1,45 % · 16,5x</text>
+  <text class="sMono" x="158" y="396" font-size="10.5" fill="var(--lean)">APORTA — 21,5 % precisión contra un nulo de 1,45 % · 14,8x</text>
   <path class="sLine" d="M440 400 L440 414" marker-end="url(#fl)" stroke-width="1.6"/>
 
   <rect x="140" y="416" width="600" height="66" rx="9" fill="var(--llm-soft)" stroke="var(--llm)" stroke-width="1.3"/>
@@ -619,7 +619,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <table>
         <thead><tr><th class="mono">paso</th><th>quién</th><th>qué hace</th><th>evidencia</th></tr></thead>
         <tbody>
-          <tr><td class="mono">1</td><td><strong>grafo</strong></td><td>inyecta nombres de Mathlib verificados en el prompt<span class="sub">_find_relevant_context</span></td><td><span class="pill v">aporta · 16,5×</span></td></tr>
+          <tr><td class="mono">1</td><td><strong>grafo</strong></td><td>inyecta nombres de Mathlib verificados en el prompt<span class="sub">_find_relevant_context</span></td><td><span class="pill v">aporta · 14,8×</span></td></tr>
           <tr><td class="mono">2</td><td>modelo</td><td>escribe Lean 4 — no juzga si es correcto<span class="sub">LEAN_SYSTEM_PROMPT</span></td><td>—</td></tr>
           <tr><td class="mono">3</td><td><strong>grafo</strong></td><td>da el módulo de cada nombre que el paso 1 ofreció<span class="sub">_modulos_de_los_nombres · va siempre</span></td><td><span class="pill v">imprescindible · 282 de 284</span></td></tr>
           <tr><td class="mono">4</td><td><strong>Lean</strong></td><td>verifica · veredicto inapelable<span class="sub">lean/client.py</span></td><td>—</td></tr>
@@ -686,8 +686,8 @@ svg .sLine{stroke:var(--muted); fill:none}
       <p>La <code>ñ</code> se conserva: es una letra del alfabeto, no una
       <code>n</code> con tilde — <code>año</code> → <code>ano</code> cambia la
       palabra. Sobre 3&nbsp;000 consultas etiquetadas, el grafo guarda silencio
-      total en el <strong>7,7&nbsp;%</strong> de los casos y activa
-      <strong>6,95 conceptos</strong> por consulta de media.</p>
+      total en el <strong>37&nbsp;%</strong> de los casos y activa
+      <strong>2,22 conceptos</strong> por consulta de media, desde que el 28-10-2026 el emparejador dejó de elegir módulos (antes, 7,7&nbsp;% y 6,95).</p>
     </div>
 
     <p><strong>Los nombres de los teoremas cruzan enteros.</strong> «Demuestra el
@@ -856,7 +856,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <table>
         <thead><tr><th>antes de la frontera</th><th class="mono">precisión</th><th>veredicto</th></tr></thead>
         <tbody>
-          <tr><td><strong>grafo curado</strong> <span class="sub">367 nodos</span></td><td class="mono">23,9 %</td><td><span class="pill v">16,5× · aporta</span></td></tr>
+          <tr><td><strong>grafo curado</strong> <span class="sub">367 nodos</span></td><td class="mono">21,5 %</td><td><span class="pill v">14,8× · aporta</span></td></tr>
           <tr><td>índice completo de Mathlib <span class="sub">217 419 nombres</span></td><td class="mono">1,53 %</td><td><span class="pill">empata con el azar</span></td></tr>
           <tr><td><span class="pill n">modelo nulo</span></td><td class="mono">1,45 %</td><td>—</td></tr>
         </tbody>
@@ -935,7 +935,7 @@ svg .sLine{stroke:var(--muted); fill:none}
         <thead><tr><th>capa</th><th>en el camino</th><th>quién la gobierna</th><th>evidencia</th></tr></thead>
         <tbody>
           <tr><td><strong>L0</strong> lengua</td><td><span class="pill v">sí</span></td><td><code>clasificacion_por_palabras_clave</code></td><td class="mono">62,1 % vs 33,3 %</td></tr>
-          <tr><td><strong>L1</strong> concepto</td><td><span class="pill v">sí</span></td><td><code>nombres_de_mathlib_en_el_prompt</code></td><td class="mono">23,9 % vs 1,45 %</td></tr>
+          <tr><td><strong>L1</strong> concepto</td><td><span class="pill v">sí</span></td><td><code>nombres_de_mathlib_en_el_prompt</code></td><td class="mono">21,5 % vs 1,45 %</td></tr>
           <tr><td><strong>L2</strong> territorio</td><td><span class="pill">alcance, sin nombres</span></td><td>— por diseño</td><td>no transfiere</td></tr>
           <tr><td><strong>Lean</strong></td><td><span class="pill v">sí</span></td><td><code>verificacion_con_lean</code><span class="sub">la excepción declarada: no pasa por la regla</span></td><td>el veredicto</td></tr>
           <tr><td><strong>L3</strong> evidencia</td><td><span class="pill v">sí · desde el 10-09</span></td><td><code>modelo_de_orden_de_cascada</code></td><td class="mono">0,621 vs 0,318<br>1,57 vs 2,44 posiciones</td></tr>
@@ -1084,8 +1084,8 @@ svg .sLine{stroke:var(--muted); fill:none}
     <h4>L1 — Concepto</h4>
     <p><strong>Por qué.</strong> El modelo inventa <strong>21 de cada 28</strong>
     identificadores cuando tira de memoria.<br>
-    <strong>Qué muestra.</strong> 180 de 186 nombres existen; los seis restantes
-    son espacios de nombres y están filtrados antes del prompt, así que la
+    <strong>Qué muestra.</strong> 358 de 359 nombres existen, comprobado en Lean el 29-10-2026; el que falta,
+    <code>ProbabilityTheory.IsBrownianReal</code>, no está en este Mathlib y se filtra antes del prompt, así que la
     etiqueta «verificado» es cierta para todo lo que se ofrece.<br>
     <strong>Lo que NO muestra:</strong> que eso haga verificar más a Lean. Se
     midió — rescata 3, rompe 2, <em>p</em> = 1,0. Es <em>puntería</em>, no
@@ -1170,7 +1170,7 @@ svg .sLine{stroke:var(--muted); fill:none}
         <thead><tr><th>pieza</th><th>busca</th><th>explica</th><th>evidencia</th></tr></thead>
         <tbody>
           <tr><td><strong>L0</strong> lengua</td><td>sí</td><td>poco</td><td class="mono">62,1 % vs 33,3 %</td></tr>
-          <tr><td><strong>L1</strong> vocabulario</td><td>sí, y no llega al final</td><td><strong>mucho</strong></td><td class="mono">23,9 % vs 1,45 %<span class="sub">p = 1,0 en verificación</span></td></tr>
+          <tr><td><strong>L1</strong> vocabulario</td><td>sí, y no llega al final</td><td><strong>mucho</strong></td><td class="mono">21,5 % vs 1,45 %<span class="sub">p = 1,0 en verificación</span></td></tr>
           <tr><td><strong>L2</strong> territorio</td><td>reconoce temas</td><td>poco</td><td>no transfiere</td></tr>
           <tr><td><strong>L3</strong> rankeador</td><td><strong>la más efectiva</strong></td><td>poco</td><td class="mono">3,7× menos compilaciones</td></tr>
           <tr><td><strong>L4</strong> coocurrencia</td><td>no</td><td>podría, y no llega al alumno<span class="sub">sin lector desde el 22-10</span></td><td class="mono">exceso hasta +6,74</td></tr>
@@ -1245,7 +1245,7 @@ svg .sLine{stroke:var(--muted); fill:none}
   <rect x="16" y="400" width="968" height="60" rx="9" fill="var(--llm-soft)" stroke="var(--llm)" stroke-width="1.3"/>
   <text class="sTxt" x="34" y="422" font-size="12" font-weight="600">Y EN TIEMPO DE EJECUCIÓN NO SE TIENDE — POR MEDICIÓN, NO POR OLVIDO</text>
   <text class="sTxt sDim" x="34" y="441" font-size="11">`premisas.py` tiene CERO menciones del grafo. El área se la da classify_query, y con exactitud equilibrada eso</text>
-  <text class="sTxt sDim" x="34" y="455" font-size="11">acierta 62,1 % frente al 39,1 % del grafo, sobre un azar del 33,3 %. Tender el cable cambiaría lo bueno por lo malo.</text>
+  <text class="sTxt sDim" x="34" y="455" font-size="11">acierta 62,1 % frente al 32,5 % del grafo, con un azar del 33,3 %. Tender el cable cambiaría lo bueno por lo malo.</text>
 </svg>
       </div>
       <figcaption><b>Fig. 3 —</b> Las dos capas, y las dos vías por las que se
@@ -2561,12 +2561,17 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
   </section>
 
   <section id="categorias">
-    <div class="head"><span class="num">08</span><h2>El <span class="g">carcaj</span>, su transcripción y el mapa de <span class="v">Lean</span></h2></div>
+    <div class="head"><span class="num">08</span><h2>La <span class="g">metacategoría</span>: su sintaxis, su transcripción y el mapa de <span class="v">Lean</span></h2></div>
 
-    <p>Lo que este proyecto construye es un <strong>carcaj de conceptos</strong>,
-    y las categorías que presenta: el grafo de §7, con sus 367 objetos y sus
-    flechas. Lean y Mathlib no lo sustituyen. Son <strong>mapas que lo
-    robustecen</strong>: lo contrastan con una matemática formalizada que una
+    <p>Lo que este proyecto construye es una <strong>metacategoría de
+    conceptos</strong>: una teoría escrita en el lenguaje de ETCC, la teoría
+    elemental de la categoría de las categorías de Lawvere, en la que cada
+    concepto es una categoría y cada flecha un funtor, con ET2CC —su versión
+    2-categórica— como extensión cuando las flechas paralelas lleven 2-celdas.
+    Su sintaxis es un <strong>carcaj de conceptos</strong> —el grafo de §7, con
+    sus 367 objetos y sus flechas— y las categorías que presenta; su semántica,
+    la traducción a <code>Cat</code> de Mathlib. Lean y Mathlib no la
+    sustituyen. Son <strong>mapas que la robustecen</strong>: la contrastan con una matemática formalizada que una
     máquina comprueba, y así le dicen qué de lo que afirma es verdad, qué le
     falta y qué es solo suyo.</p>
 
@@ -2925,7 +2930,7 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
     <ul>
       <li><strong>Certifica.</strong> Cada flecha de dependencia se manda a Lean
       y vuelve con un veredicto. De las 203 que Lean puede juzgar salen
-      verdaderas 76, un 37,4 %, contra un 1,2 % en los pares que el grafo no
+      verdaderas 78, un 38,4 %, contra un 1,2 % en los pares que el grafo no
       une. Quedan en
       <code>Certificados.lean</code>, y <code>lake build</code> las vuelve a
       decidir en cada compilación: si Mathlib cambia y una deja de serlo, la
@@ -3048,20 +3053,27 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
     mantiene para sus páginas y que un CI comprueba contra la librería. Para
     <em>nombrar</em>, que es lo que del carcaj llega al formalizador, sí lo era:
     con la vara de L1, una búsqueda léxica sobre esos mapas empata con el carcaj
-    a igual volumen —61 contra 64 enunciados de ProofNet, p&nbsp;=&nbsp;0,86— y
-    acierta en enunciados distintos, así que juntos cubren más: 21,2&nbsp;% frente
-    a 16,6&nbsp;%, sin quitar en ninguno. Y traen teoremas, que el carcaj no
+    a igual volumen —57 contra 72 enunciados de ProofNet, p&nbsp;=&nbsp;0,22— y
+    acierta en enunciados distintos, así que juntos cubren más: 22,5&nbsp;% frente
+    a 18,3&nbsp;%, sin quitar en ninguno. Y traen teoremas, que el carcaj no
     ofrece: ante «el teorema del punto fijo» el carcaj callaba y el mapa da
     <code>ContractingWith.exists_fixedPoint</code>. Desde el 23-10-2026 el decisor
     los añade al prompt (<code>mapas_de_mathlib_en_el_prompt</code>). Lo que
     cambia en Lean, con Claude Haiku 5.5 de formalizador y la misma pregunta con
-    y sin los mapas: en 90 pares verifican 31 con mapas y 29 sin ellos —los
-    mapas rescatan 6 y rompen 4, p&nbsp;=&nbsp;0,75—: no se distingue. Lo que
-    sí se mueve, en una medida secundaria que no era la que decidía, es que el
-    enunciado compile: con mapas lo hace en 12 casos en que sin ellos no, y al
-    revés en 3 (p&nbsp;=&nbsp;0,035). Los nombres ayudan a escribir bien el
-    enunciado; cerrar la prueba sigue siendo cosa del modelo
-    (<code>data/mapas_en_la_verificacion.json</code>).</p>
+    y sin los mapas, medido otra vez el 30-10-2026 con el grafo curado: en
+    206 pares verifican 72 con mapas y 71 sin ellos —los mapas rescatan 14 y
+    rompen 13, p&nbsp;=&nbsp;1,0, una diferencia de +0,5 puntos [−4,5; +5,4]—: no
+    se distingue, y tampoco se descarta un efecto de unos cinco puntos en
+    ningún sentido. La medida secundaria, que el enunciado compile, se movía a
+    favor el 23-10 (12 contra 3 en 90 pares, p&nbsp;=&nbsp;0,035) y no se
+    reproduce: en esas mismas 90 consultas sale ahora 5 contra 11, al revés y
+    sin significación, y en los 206 pares, 13 contra 20 (p&nbsp;=&nbsp;0,30). Entre dos
+    corridas del mismo brazo cambia la verificación de 7 a 13 de esas 90
+    consultas: el ruido es del orden de la señal. Se quedan por la regla
+    escrita antes de medir —se quitan solo si con ellos se verifica menos, con
+    p&nbsp;&lt;&nbsp;0,05—, y lo que aportan se queda en nombrar. Dos cláusulas:
+    lo verificado no está juzgado por fidelidad, y en cada par corre primero el
+    brazo con mapas (<code>data/mapas_en_la_verificacion.json</code>).</p>
     <p>Lo que esos mapas no tienen es lo demás del carcaj: son árboles sin
     flechas. Los prerrequisitos, las construcciones entre áreas y la categoría
     que este trabajo estudia siguen siendo suyos. Lo más parecido en la
@@ -3082,7 +3094,7 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
     de una operación derivada: es implementación, no teoría. Así tienen axiomas
     91 de los 204 conceptos: 63 de las 95 categorías, 11 de las 24
     subcategorías, 12 de las 45 construcciones, 2 de los 6 objetos y 3 de los 34
-    marcados T, que son sobre todo resultados y técnicas. Los de 165 clases y
+    marcados T, que son sobre todo resultados y técnicas. Los de 167 clases y
     estructuras los vuelve a comprobar <code>AxiomasCertificados.lean</code> en
     cada <code>lake build</code>. Si lo denotan teoremas, sus enunciados son su
     teoría: los axiomas de ZFC son, en Mathlib, teoremas sobre el modelo
@@ -3811,9 +3823,9 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       <code>Finset.prod</code>), cada área por prefijos de módulo, y una
       dependencia <code>a → b</code> es verdadera si alguna constante de
       <code>b</code> extiende o usa a alguna de <code>a</code>.</p>
-      <p>La relación discrimina —37,4 % en las 203 flechas a mano que Lean
-      puede juzgar, 1,2 % en los pares que el grafo no une: 31,4 veces— y
-      <strong>76 son verdaderas</strong>: quedan certificadas dentro de la
+      <p>La relación discrimina —38,4 % en las 203 flechas a mano que Lean
+      puede juzgar, 1,2 % en los pares que el grafo no une: 32,3 veces— y
+      <strong>78 son verdaderas</strong>: quedan certificadas dentro de la
       compilación por defecto, que falla con su nombre si una deja de
       serlo.</p>
       <p>Desde el 02-10 Lean dice también <em>por qué</em> no confirma una
@@ -3825,7 +3837,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       propiedad de uno, menciona al otro y es del territorio del segundo, como
       Abel–Ruffini une grupos resolubles y teoría de Galois; como esa forma se
       pensó después de ver el nulo de otra más laxa, se midió contra un nulo
-      nuevo. Las dos se certifican: 3 y 27 dependencias, cada una de teorema
+      nuevo. Las dos se certifican: 3 y 26 dependencias, cada una de teorema
       con su teorema testigo.</p>
       <p><strong>Lo que Lean no ve no sobra: es orden de estudio.</strong> Una
       sola clase de flecha cargaba dos lecturas —«para escribir b hace falta a»
@@ -3883,8 +3895,8 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       predecesores— hay 9 enlaces complejos, ningún emergente, y no bate a su
       nulo.</p>
       <p>Lean no decide la estructura entera, y es a propósito: lo que
-      construimos es el carcaj de conceptos (§8), y Lean y Mathlib son los
-      mapas que lo robustecen. Ninguna
+      construimos es la metacategoría de conceptos (§8), y Lean y Mathlib son los
+      mapas que la robustecen. Ninguna
       librería de teoría de categorías en Python: la maquinaria es del
       proyecto, y lo que afirma está demostrado en Lean, donde sí se usa
       Mathlib y el kernel verifica cada paso.</p>
@@ -3979,16 +3991,20 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
     «el sistema sin el grafo». Esa pareja contesta si aporta el <em>grafo</em>,
     no si aporta el <em>sistema</em>: la rama sin grafo sigue llevando
     reparación, premisas, cascada y ejemplos. Faltaba el suelo — el mismo
-    modelo, una llamada, sin nada.</p>
+    modelo, una llamada, sin nada. Y faltaba medir igual las dos ramas: desde
+    el 27-10-2026 el código final de cada una se compila tal cual, con Mathlib
+    entera; cuenta como verificado solo un teorema con nombre, sin
+    <code>sorry</code> ni más axiomas que los tres de Lean; y un juez —otro
+    modelo, que no ve el veredicto de Lean ni la rama— decide si es fiel a la
+    consulta.</p>
 
     <div class="tabla">
       <table>
-        <thead><tr><th>configuración</th><th class="mono">verifica</th><th>qué es</th></tr></thead>
+        <thead><tr><th>configuración, 392 consultas en castellano</th><th class="mono">verifica y es fiel</th><th>qué es</th></tr></thead>
         <tbody>
-          <tr><td>modelo solo</td><td class="mono">4 de 20 · 20 %</td><td>una llamada, sin sistema</td></tr>
-          <tr><td>sin reparación</td><td class="mono">6 de 15 · 40 %</td><td>el sistema menos el bucle de reparación</td></tr>
-          <tr><td>sin vocabulario</td><td class="mono">11 de 20 · 55 %</td><td>el sistema menos el grafo</td></tr>
-          <tr><td><strong>sistema completo</strong></td><td class="mono"><strong>12 de 20 · 60 %</strong></td><td>la configuración que se sirve</td></tr>
+          <tr><td>modelo solo</td><td class="mono">122 · 31,1 %</td><td>una llamada, sin sistema, un intento</td></tr>
+          <tr><td>sistema completo, grafo anterior</td><td class="mono">154 · 39,3 %</td><td>la configuración servida el 27-10</td></tr>
+          <tr><td><strong>sistema completo</strong></td><td class="mono"><strong>153 · 39,0 %</strong></td><td>la que se sirve, con el grafo curado del 29-10</td></tr>
         </tbody>
       </table>
     </div>
@@ -3997,28 +4013,38 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       <table>
         <thead><tr><th>comparación pareada</th><th class="mono">rescata</th><th class="mono">rompe</th><th class="mono">p · McNemar exacto</th></tr></thead>
         <tbody>
-          <tr><td><strong>el sistema</strong> frente al modelo solo</td><td class="mono">8</td><td class="mono">0</td><td class="mono"><strong>0,0078</strong></td></tr>
-          <tr><td><strong>la reparación</strong> <span class="sub">completo frente a sin reparación</span></td><td class="mono">4</td><td class="mono">0</td><td class="mono">0,1250</td></tr>
-          <tr><td>el vocabulario <span class="sub">con frente a sin</span></td><td class="mono">3</td><td class="mono">2</td><td class="mono">1,0000</td></tr>
+          <tr><td><strong>el sistema</strong> frente al modelo solo</td><td class="mono">58</td><td class="mono">27</td><td class="mono"><strong>0,0010</strong></td></tr>
+          <tr><td>la curación <span class="sub">grafo curado frente al anterior</span></td><td class="mono">23</td><td class="mono">24</td><td class="mono">1,0000</td></tr>
+          <tr><td>el vocabulario <span class="sub">con frente a sin, en las 285 consultas donde ofrece nombres</span></td><td class="mono">18</td><td class="mono">18</td><td class="mono">1,0000</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="nota v">
       <b>Las dos cosas son verdad a la vez</b>
-      <p><strong>El aparato triplica al modelo aislado y es significativo. El
-      grafo, dentro de él, no se distingue del ruido.</strong> El vocabulario
-      cambió lo que el modelo escribió en 19 de los 20 casos, pero no movió el
-      veredicto en una dirección consistente.</p>
-      <p>Y hay una tercera pieza medida contra el mismo suelo: la
-      <strong>reparación</strong> —devolverle al modelo el error de Lean— rescata
-      cuatro casos y no rompe ninguno. Con 15 pares no llega a significancia,
-      pero es, junto al aparato entero, la única pieza que <em>nunca</em>
-      estropea un caso; el vocabulario rescata tres y rompe dos.</p>
+      <p><strong>El sistema verifica más que el modelo aislado, +7,9 puntos
+      [+3,4; +12,5], y es significativo. El grafo, dentro de él, no se distingue
+      del ruido.</strong> La ventaja no es uniforme: Rudin aporta casi la mitad
+      (rescata 16, rompe 1) y Dummit–Foote le sigue, mientras Munkres y Pugh
+      quedan en −1. Se mide frente a un solo intento del modelo, cuesta unas 2,2
+      veces más ($1,10 frente a $0,50 en todo el banco) y el juez coincidió con la
+      revisión a mano en 17 de 20 casos.</p>
+      <p><strong>La primera medida decía «triplica», y no vale.</strong> Con
+      veinte enunciados, el 10-09-2026, el sistema verificaba 12 y el modelo solo
+      4 (p = 0,0078). Pero el verificador cambiaba el <code>import Mathlib</code>
+      del modelo solo por la cabecera estrecha del sistema, sin la reparación que
+      arregla sus huecos. Con su código compilado tal cual, el 25-10, el suelo
+      subió de 5 a 12, el sistema verificaba 13 y nada se separaba del ruido. Esa
+      misma campaña midió la <strong>reparación</strong> —devolverle al modelo el
+      error de Lean—: rescata cuatro casos y no rompe ninguno, en 15 pares, y no
+      se ha vuelto a medir.</p>
       <p>La afirmación sostenible es, por tanto: el grafo <em>ofrece los
-      identificadores correctos</em> —dieciséis veces y media mejor que su nulo— y eso es
+      identificadores correctos</em> —14,8 veces mejor que su nulo— y eso es
       <em>puntería</em>, no <em>resultado</em>. Que haga verificar más a Lean se
-      midió y no se ve a n=20.</p>
+      midió en las 285 consultas donde ofrece nombres, con el resto del sistema
+      igual, y no se ve: 107 con él frente a 107 sin él. Sin el juez,
+      contando todo lo que Lean acepta, 118 frente a 113 (p = 0,49):
+      tampoco.</p>
     </div>
 
     <p>Catorce mediciones, cada una con su modelo nulo. La figura las pone todas
@@ -4027,7 +4053,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Gráfico comparativo de las catorce mediciones del sistema frente a sus modelos nulos, en escala logarítmica de razón. La línea vertical de una vez marca la frontera: a la derecha, el componente bate a su nulo; a la izquierda, no. Los que baten: la revisión de sintaxis de la consulta con 16,9 veces, el vocabulario de Mathlib en precisión con 16,5 veces, el mismo en cobertura con 5,0 veces, el reconocedor de área por la forma del enunciado con 3,2 veces, que se quitó del código porque por el camino real no pagaba, las dependencias curadas del grafo contra el DAG de imports con 1,94 veces, la clasificación de área en exactitud equilibrada con 1,86 veces, los n-gramas junto con los rasgos del árbol prediciendo premisas con 1,43 veces, de las cuales los rasgos del árbol aportan cuatro coma un puntos sobre los n-gramas solos, el área de la primera skill con 1,17 veces y la selección de premisas sin los lemas marcados simp con 1,20 veces. En la frontera exacta, dos: la elección de módulos que importa Lean, que empata con un conjunto fijo, y la costura de cobertura del grafo contra el DAG, cuyo nulo emparejado también acierta el cien por cien y por tanto no distingue nada. Y los que no baten: el orden de tácticas de la cascada con 0,87, la poda por área antes de elegir premisas con 0,69 incluso suponiendo localización perfecta, y la fibración del grafo con 0,09, muy por debajo del azar." viewBox="0 0 1000 496" style="min-width:700px">
+<svg role="img" aria-label="Gráfico comparativo de las catorce mediciones del sistema frente a sus modelos nulos, en escala logarítmica de razón. La línea vertical de una vez marca la frontera: a la derecha, el componente bate a su nulo; a la izquierda, no. Los que baten: la revisión de sintaxis de la consulta con 16,9 veces, el vocabulario de Mathlib en precisión con 14,8 veces, el mismo en cobertura con 5,6 veces, el reconocedor de área por la forma del enunciado con 3,2 veces, que se quitó del código porque por el camino real no pagaba, las dependencias curadas del grafo contra el DAG de imports con 1,94 veces, la clasificación de área en exactitud equilibrada con 1,86 veces, los n-gramas junto con los rasgos del árbol prediciendo premisas con 1,43 veces, de las cuales los rasgos del árbol aportan cuatro coma un puntos sobre los n-gramas solos, y la selección de premisas sin los lemas marcados simp con 1,20 veces. En la frontera exacta, dos: la elección de módulos que importa Lean, que empata con un conjunto fijo, y la costura de cobertura del grafo contra el DAG, cuyo nulo emparejado también acierta el cien por cien y por tanto no distingue nada. Y los que no baten: el área del primer concepto elegido con 0,97, desde que el emparejador ya no elige módulos, el orden de tácticas de la cascada con 0,87, la poda por área antes de elegir premisas con 0,69 incluso suponiendo localización perfecta, y la fibración del grafo con 0,09, muy por debajo del azar." viewBox="0 0 1000 496" style="min-width:700px">
   <text class="sMono sDim" x="16" y="16" font-size="10.5" letter-spacing="1.3">CUÁNTAS VECES BATE A SU MODELO NULO — ESCALA LOGARÍTMICA</text>
 
   <line x1="340" y1="34" x2="340" y2="430" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>
@@ -4049,14 +4075,14 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <text class="sMono sDim" x="880" y="51" font-size="10">60,8 % vs 3,6 %</text>
 
   <text class="sTxt" x="16" y="76" font-size="11.5">Vocabulario de Mathlib · precisión</text>
-  <rect x="540" y="66" width="243" height="14" rx="3" fill="var(--lean)" opacity=".88"/>
-  <text class="sMono" x="820" y="77" font-size="11" fill="var(--lean)">16,5×</text>
-  <text class="sMono sDim" x="880" y="77" font-size="10">23,9 % vs 1,45 %</text>
+  <rect x="540" y="66" width="234" height="14" rx="3" fill="var(--lean)" opacity=".88"/>
+  <text class="sMono" x="820" y="77" font-size="11" fill="var(--lean)">14,8×</text>
+  <text class="sMono sDim" x="880" y="77" font-size="10">21,5 % vs 1,45 %</text>
 
   <text class="sTxt" x="16" y="102" font-size="11.5">Vocabulario de Mathlib · cobertura</text>
-  <rect x="540" y="92" width="140" height="14" rx="3" fill="var(--lean)" opacity=".88"/>
-  <text class="sMono" x="820" y="103" font-size="11" fill="var(--lean)">5,0×</text>
-  <text class="sMono sDim" x="880" y="103" font-size="10">16,5 % vs 3,3 %</text>
+  <rect x="540" y="92" width="149" height="14" rx="3" fill="var(--lean)" opacity=".88"/>
+  <text class="sMono" x="820" y="103" font-size="11" fill="var(--lean)">5,6×</text>
+  <text class="sMono sDim" x="880" y="103" font-size="10">18,3 % vs 3,3 %</text>
 
   <text class="sTxt" x="16" y="128" font-size="11.5">Reconocedor de área · quitado</text>
   <rect x="540" y="118" width="101" height="14" rx="3" fill="var(--lean)" opacity=".88"/>
@@ -4078,28 +4104,28 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <text class="sMono" x="820" y="207" font-size="11" fill="var(--lean)">1,43×</text>
   <text class="sMono sDim" x="880" y="207" font-size="10">80,9 % vs 56,6 %</text>
 
-  <text class="sTxt" x="16" y="232" font-size="11.5">Área de la 1ª skill · equilibrada</text>
-  <rect x="540" y="222" width="14" height="14" rx="3" fill="var(--lean)" opacity=".7"/>
-  <text class="sMono" x="820" y="233" font-size="11" fill="var(--lean)">1,17×</text>
-  <text class="sMono sDim" x="880" y="233" font-size="10">39,1 % vs 33,3 %</text>
+  <text class="sTxt" x="16" y="232" font-size="11.5">Premisas, sin los <tspan font-family="'IBM Plex Mono',monospace" font-size="10.5">@[simp]</tspan></text>
+  <rect x="540" y="222" width="16" height="14" rx="3" fill="var(--lean)" opacity=".7"/>
+  <text class="sMono" x="820" y="233" font-size="11" fill="var(--lean)">1,20×</text>
+  <text class="sMono sDim" x="880" y="233" font-size="10">14,0 % vs 11,7 %</text>
 
-  <text class="sTxt" x="16" y="258" font-size="11.5">Premisas, sin los <tspan font-family="'IBM Plex Mono',monospace" font-size="10.5">@[simp]</tspan></text>
-  <rect x="540" y="248" width="16" height="14" rx="3" fill="var(--lean)" opacity=".7"/>
-  <text class="sMono" x="820" y="259" font-size="11" fill="var(--lean)">1,20×</text>
-  <text class="sMono sDim" x="880" y="259" font-size="10">14,0 % vs 11,7 %</text>
+  <text class="sTxt" x="16" y="258" font-size="11.5">Elección de módulos para Lean</text>
+  <circle cx="540" cy="253" r="5" fill="var(--nulo)"/>
+  <text class="sMono" x="820" y="259" font-size="11" fill="var(--nulo)">1,00×</text>
+  <text class="sMono sDim" x="880" y="259" font-size="10">18/20 vs 18/20</text>
 
-  <text class="sTxt" x="16" y="284" font-size="11.5">Elección de módulos para Lean</text>
+  <text class="sTxt" x="16" y="284" font-size="11.5">Costura de cobertura vs el DAG</text>
   <circle cx="540" cy="279" r="5" fill="var(--nulo)"/>
   <text class="sMono" x="820" y="285" font-size="11" fill="var(--nulo)">1,00×</text>
-  <text class="sMono sDim" x="880" y="285" font-size="10">18/20 vs 18/20</text>
+  <text class="sMono sDim" x="880" y="285" font-size="10">10/10 vs 10/10</text>
 
-  <text class="sTxt" x="16" y="310" font-size="11.5">Costura de cobertura vs el DAG</text>
-  <circle cx="540" cy="305" r="5" fill="var(--nulo)"/>
-  <text class="sMono" x="820" y="311" font-size="11" fill="var(--nulo)">1,00×</text>
-  <text class="sMono sDim" x="880" y="311" font-size="10">10/10 vs 10/10</text>
+  <line x1="16" y1="300" x2="984" y2="300" stroke="var(--border)" stroke-width="1"/>
+  <text class="sMono" x="16" y="320" font-size="10" fill="var(--alerta)" letter-spacing="1.2">NO BATEN A SU NULO</text>
 
-  <line x1="16" y1="326" x2="984" y2="326" stroke="var(--border)" stroke-width="1"/>
-  <text class="sMono" x="16" y="346" font-size="10" fill="var(--alerta)" letter-spacing="1.2">NO BATEN A SU NULO</text>
+  <text class="sTxt" x="16" y="344" font-size="11.5">Área del 1.er concepto · equilibrada</text>
+  <rect x="537" y="334" width="3" height="14" rx="1" fill="var(--alerta)" opacity=".85"/>
+  <text class="sMono" x="820" y="345" font-size="11" fill="var(--alerta)">0,97×</text>
+  <text class="sMono sDim" x="880" y="345" font-size="10">32,5 % vs 33,3 %</text>
 
   <text class="sTxt" x="16" y="370" font-size="11.5">Orden de tácticas de la cascada</text>
   <rect x="528" y="360" width="12" height="14" rx="3" fill="var(--alerta)" opacity=".85"/>
@@ -4124,21 +4150,21 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       escala común. Todo lo que queda a la izquierda de la línea roja está
       <strong>quitado del código o marcado como no concluyente</strong> — no hay ningún
       componente activo en producción que pierda contra su nulo sin que este
-      documento lo diga.</figcaption>
+      documento lo diga. El área del primer concepto elegido cruzó la línea el 30-10-2026, al dejar el emparejador de elegir módulos; no alimenta nada en producción, porque el área la decide <code>classify_query</code>.</figcaption>
     </figure>
 
     <div class="tabla">
       <table>
         <thead><tr><th>qué se mide</th><th class="mono">resultado</th><th class="mono">modelo nulo</th><th>veredicto</th></tr></thead>
         <tbody>
-          <tr><td><strong>Vocabulario contra ProofNet</strong><span class="sub">371 ejercicios con formalización de oro · k=2, el valor de producción</span></td><td class="mono">23,9 % precisión<br>16,5 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">16,5× · aporta</span></td></tr>
+          <tr><td><strong>Vocabulario contra ProofNet</strong><span class="sub">371 ejercicios con formalización de oro · k=2, el valor de producción</span></td><td class="mono">21,5 % precisión<br>18,3 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">14,8× · aporta</span></td></tr>
           <tr><td><strong>Flechas <em>curadas</em> contra el DAG real</strong><span class="sub">179 aristas <code>skill→skill</code> medibles · nulo emparejado · las de Lean 1,84×, las de estudio 1,63×</span></td><td class="mono">139 confirmadas<br>77,7 %</td><td class="mono">40,1 %</td><td><span class="pill v">1,94× · aporta</span></td></tr>
-          <tr><td><strong>Verdad de las dependencias, decidida por Lean</strong><span class="sub">203 pares con los dos extremos denotados · nulo: 588 pares que el grafo no une</span></td><td class="mono">76 verdaderas<br>37,4 %</td><td class="mono">1,2 %</td><td><span class="pill v">31,4× · discrimina</span></td></tr>
-          <tr><td><strong>Grano: la dependencia a otra estructura de la jerarquía</strong><span class="sub">un escalón de <code>extends</code> · relación ampliada, mismos pares</span></td><td class="mono">38,9 %</td><td class="mono">2,5 %</td><td><span class="pill v">15,3× · certifica</span></td></tr>
-          <tr><td><strong>Teorema: un enunciado de b que une los dos</strong><span class="sub">conclusión sobre uno, mención del otro, del territorio de b · contra un nulo nuevo</span></td><td class="mono">50,7 %</td><td class="mono">2,9 %</td><td><span class="pill v">17,7× · certifica</span></td></tr>
+          <tr><td><strong>Verdad de las dependencias, decidida por Lean</strong><span class="sub">203 pares con los dos extremos denotados · nulo: 588 pares que el grafo no une</span></td><td class="mono">78 verdaderas<br>38,4 %</td><td class="mono">1,2 %</td><td><span class="pill v">32,3× · discrimina</span></td></tr>
+          <tr><td><strong>Grano: la dependencia a otra estructura de la jerarquía</strong><span class="sub">un escalón de <code>extends</code> · relación ampliada, mismos pares</span></td><td class="mono">39,9 %</td><td class="mono">2,5 %</td><td><span class="pill v">15,6× · certifica</span></td></tr>
+          <tr><td><strong>Teorema: un enunciado de b que une los dos</strong><span class="sub">conclusión sobre uno, mención del otro, del territorio de b · contra un nulo nuevo</span></td><td class="mono">51,2 %</td><td class="mono">2,9 %</td><td><span class="pill v">17,9× · certifica</span></td></tr>
           <tr><td><strong>Costura de <em>cobertura</em> contra el DAG</strong><span class="sub">10 aristas <code>skill→módulo</code> medibles</span></td><td class="mono">10 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
-          <tr><td><strong>Vocabulario sobre <em>Mathlib entero</em></strong><span class="sub">53 613 docstrings limpios · cubre todos los módulos, no sólo los de grado</span></td><td class="mono">5,2 % precisión<br>2,3 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,8× · aporta</span></td></tr>
-          <tr><td><strong>Vocabulario contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control</span></td><td class="mono">11,0 % precisión<br>7,3 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,4× · aporta</span></td></tr>
+          <tr><td><strong>Vocabulario sobre <em>Mathlib entero</em></strong><span class="sub">53 613 docstrings limpios · cubre todos los módulos, no sólo los de grado</span></td><td class="mono">5,0 % precisión<br>2,4 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,1× · aporta</span></td></tr>
+          <tr><td><strong>Vocabulario contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control</span></td><td class="mono">10,7 % precisión<br>7,6 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,1× · aporta</span></td></tr>
           <tr><td><strong>La tanda de curación, en su barrio</strong><span class="sub">384 y 691 filas de los temas que trajo · sin ella contra con ella</span></td><td class="mono">3,9 → 16,9 %<br>4,0 → 20,6 %</td><td class="mono">0,5 %<br>0,2 %</td><td><span class="pill v">×4,3 y ×5,2</span></td></tr>
           <tr><td><strong>La tanda 2, en su barrio y en concurso</strong><span class="sub">413 docstrings y 403 enunciados de Herald de sus 26 módulos · 4 000 problemas de LeanWorkbook · precisión sin ella contra con ella</span></td><td class="mono">1,76 → 3,77 %<br>20,45 → 19,75 %<br>7,41 → 8,26 %</td><td class="mono">—</td><td><span class="pill a">la puerta dijo no<br><span class="sub">entra por decisión, con su coste</span></span></td></tr>
           <tr><td><strong>Revisión de sintaxis de la consulta</strong><span class="sub">23 243 enunciados de LeanWorkbook, todos correctos</span></td><td class="mono">3,6 % falsos pos.<br>60,8 % de caza</td><td class="mono">3,6 %<br>(moneda)</td><td><span class="pill v">+57,3 puntos</span></td></tr>
@@ -4252,7 +4278,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
     <div class="ficha">
       <header><h3>Buscar en los 217 419 nombres no bate al vocabulario curado</h3></header>
       <div class="paso"><div class="et">la idea</div><p>El índice de nombres se usa para comprobar y cualificar, nunca para buscar. ¿Y si se usara como buscador, con índice invertido e idf?</p></div>
-      <div class="paso"><div class="et">medido</div><p>Contra ProofNet, mismo K y mismo nulo: el índice completo da <strong>0,0 %</strong> de precisión y el de sólo sustantivos <strong>1,5 %</strong>, frente al <strong>23,9 %</strong> del vocabulario curado y al 1,45 % del nulo. El mejor índice <em>empata con el azar</em>.</p></div>
+      <div class="paso"><div class="et">medido</div><p>Contra ProofNet, mismo K y mismo nulo: el índice completo da <strong>0,0 %</strong> de precisión y el de sólo sustantivos <strong>1,5 %</strong>, frente al <strong>21,5 %</strong> del vocabulario curado y al 1,45 % del nulo. El mejor índice <em>empata con el azar</em>.</p></div>
       <div class="paso"><div class="et">la lección</div><p>Más candidatos no es más información. Las colisiones de palabra dominan: «Banach» lleva a los espacios de Banach, no al teorema del punto fijo.</p></div>
     </div>
 
@@ -4293,7 +4319,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <section id="tests">
     <div class="head"><span class="num">18</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>1 587 tests en 84 suites</strong>, verdes en los dos intérpretes
+    <p><strong>1 588 tests en 84 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>
@@ -4682,10 +4708,10 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       <li><strong>Un banco en español con premisas de oro.</strong> Sin él,
       todo lo que se construye para el alumno hispanohablante se mide en inglés
       y por analogía.</li>
-      <li><strong>Subir el n de la campaña.</strong> Los tres contrastes
-      pareados corren sobre 20 casos (15 en la rama sin reparación). Con ese
-      tamaño, «rescata 4 y rompe 0» no llega a significancia aunque el efecto
-      sea real.</li>
+      <li><strong>Repetir la campaña.</strong> La de 392 consultas corrió una
+      vez, con un solo modelo y un intento del suelo, y volver a correrla cambia
+      cerca del 12 % de las consultas. La reparación sigue medida solo sobre 15
+      pares de la campaña de veinte.</li>
     </ul>
 
     <h3>Identificado, con el camino claro</h3>

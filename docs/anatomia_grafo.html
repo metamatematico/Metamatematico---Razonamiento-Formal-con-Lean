@@ -952,7 +952,7 @@ tactic-omega         7                area-categorytheory 21</pre>
           <tr><td><strong>Colímites</strong><span class="sub">propiedad universal y unicidad del mediador</span></td><td class="mono"><span class="pill v">verificado</span></td><td><code>ColimitVerifier</code> · <code>JoinColimit</code> · <code>IsColimitBridge</code></td></tr>
           <tr><td><strong>Funtor π : Skills → Áreas</strong></td><td class="mono"><span class="pill v">cumple las dos leyes</span></td><td><code>QuotientFunctor.lean</code></td></tr>
           <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">24 de 7032 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
-          <tr><td><strong>Denotación F : grafo → Lean, en las flechas</strong><span class="sub">la verdad de cada dependencia: alguna constante de b extiende o usa a alguna de a · +30: 3 a otro grano, 27 por un teorema de b</span></td><td class="mono">76 de 203 · +30 <span class="pill v">certificadas</span></td><td><code>Verdad/Relaciones.lean</code> · <code>Certificados.lean</code></td></tr>
+          <tr><td><strong>Denotación F : grafo → Lean, en las flechas</strong><span class="sub">la verdad de cada dependencia: alguna constante de b extiende o usa a alguna de a · +29: 3 a otro grano, 26 por un teorema de b</span></td><td class="mono">78 de 203 · +29 <span class="pill v">certificadas</span></td><td><code>Verdad/Relaciones.lean</code> · <code>Certificados.lean</code></td></tr>
           <tr><td><strong>Denotación F, en la jerarquía algebraica</strong><span class="sub">tanda 3: 32 clases en cuatro conceptos nuevos, 30 como anclas · sus siete flechas, verdaderas por extends</span></td><td class="mono">70 de 70 clases <span class="pill v">con concepto</span></td><td><code>tanda_3.py</code> · <code>Certificados.lean</code></td></tr>
           <tr><td><strong>Colímites, en cada orden</strong><span class="sub">33 en el de estudio, 16 en el de Lean · 13 solo con aristas que Lean certifica</span></td><td class="mono">33 · 16 · 13 <span class="pill v">el kernel los confirma</span></td><td><code>ColimitVerifier</code> · <code>forma_sobre_verdad.py</code></td></tr>
           <tr><td><strong>Relaciones declaradas</strong><span class="sub">el pushout de la categoría derivada y, desde el 04-10-2026, el diamante de los cuerpos: el anillo de un cuerpo es el mismo por <code>CommRing</code> que por <code>DivisionRing</code></span></td><td class="mono">2 · un colímite depende de ellas <span class="pill v">el diamante, por rfl</span></td><td><code>RELACIONES_DECLARADAS</code> · <code>JerarquiaCategoria.lean</code></td></tr>
@@ -1011,13 +1011,13 @@ tactic-omega         7                area-categorytheory 21</pre>
       cada concepto se <strong>denota</strong> por constantes de Lean y cada
       dependencia <code>a → b</code> es verdadera si alguna constante de
       <code>b</code> extiende o usa a alguna de <code>a</code>. La relación
-      discrimina: sale verdadera en el 37,4 % de las 203 flechas a mano que
+      discrimina: sale verdadera en el 38,4 % de las 203 flechas a mano que
       Lean puede juzgar y en el 1,2 % de los pares que el grafo no une.</p>
-      <p>De 295 pares, <strong>76 son verdaderos</strong> y quedan en
+      <p>De 295 pares, <strong>78 son verdaderos</strong> y quedan en
       <code>Certificados.lean</code>, dentro de la compilación por defecto; 3
       van al revés, 124 sin relación que Lean vea, 91 sin denotación, y en 1
       los dos nodos denotan lo mismo. De las 124, Lean dice por qué: 3 son de
-      grano y 27 las une un teorema de Mathlib —las dos relaciones pasan su
+      grano y 26 las une un teorema de Mathlib —las dos relaciones pasan su
       puerta y se certifican, cada teorema con su testigo—, 16 son la
       narrativa conjuntista del estudiante, que <code>Narrativa.lean</code>
       respalda por dentro, y 78 son navegación.</p>
@@ -1043,7 +1043,13 @@ tactic-omega         7                area-categorytheory 21</pre>
       arithmetic-geometry—, pero ningún emergente.</p>
     </div>
 
-    <h3>El carcaj, su transcripción y el mapa de Lean</h3>
+    <h3>La metacategoría: su sintaxis, su transcripción y el mapa de Lean</h3>
+
+    <p>El grafo es una <strong>metacategoría de conceptos</strong>: una teoría
+    escrita en el lenguaje de ETCC —la teoría elemental de la categoría de las
+    categorías—, en la que cada concepto es una categoría y cada flecha un
+    funtor, con ET2CC como extensión cuando las flechas paralelas lleven
+    2-celdas. Su sintaxis es un carcaj, y de él trata esta sección.</p>
 
     <p>Un <strong>carcaj</strong> (en inglés, <em>quiver</em>) es lo mínimo
     que hace falta para hablar de flechas: unos objetos, y unas flechas entre
@@ -1107,7 +1113,7 @@ tactic-omega         7                area-categorytheory 21</pre>
     correspondencia que certifica flecha por flecha. Así Lean y Mathlib hacen
     de mapas que robustecen el grafo:</p>
     <ul>
-      <li><strong>certifican sus flechas:</strong> 76 de las 203 que Lean puede
+      <li><strong>certifican sus flechas:</strong> 78 de las 203 que Lean puede
       juzgar, y <code>lake build</code> las vuelve a decidir en cada
       compilación;</li>
       <li><strong>señalan lo que falta:</strong> <code>commutative-algebra →
@@ -1416,12 +1422,12 @@ tactic-omega         7                area-categorytheory 21</pre>
       <table>
         <thead><tr><th>qué se mide del grafo</th><th class="mono">resultado</th><th class="mono">modelo nulo</th><th>veredicto</th></tr></thead>
         <tbody>
-          <tr><td><strong>El vocabulario que inyecta</strong><span class="sub">371 ejercicios de ProofNet con formalización de oro, k=2</span></td><td class="mono">23,9 % precisión<br>16,5 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">16,5× · aporta</span></td></tr>
+          <tr><td><strong>El vocabulario que inyecta</strong><span class="sub">371 ejercicios de ProofNet con formalización de oro, k=2</span></td><td class="mono">21,5 % precisión<br>18,3 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">14,8× · aporta</span></td></tr>
           <tr><td><strong>Sus flechas <em>curadas</em></strong><span class="sub">179 aristas <code>skill→skill</code> medibles · nulo emparejado · las de Lean 1,84×, las de estudio 1,63×</span></td><td class="mono">139 confirmadas<br>77,7 %</td><td class="mono">40,1 %</td><td><span class="pill v">1,94× · aporta</span></td></tr>
           <tr><td><strong>Su costura de <em>cobertura</em></strong><span class="sub">10 aristas <code>skill→módulo</code> medibles contra el mismo DAG</span></td><td class="mono">10 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
-          <tr><td><strong>El vocabulario, sobre Mathlib entero</strong><span class="sub">53 613 docstrings limpios — dónde el grafo tiene nodo y dónde no</span></td><td class="mono">5,2 % precisión<br>2,3 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,8× · aporta</span></td></tr>
-          <tr><td><strong>El vocabulario, contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control independiente</span></td><td class="mono">11,0 % precisión<br>7,3 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,4× · aporta</span></td></tr>
-          <tr><td><strong>El área que acierta</strong><span class="sub">3 000 consultas etiquetadas · exactitud equilibrada</span></td><td class="mono">39,1 %</td><td class="mono">33,3 %</td><td><span class="pill">+5,8 · por encima del azar</span></td></tr>
+          <tr><td><strong>El vocabulario, sobre Mathlib entero</strong><span class="sub">53 613 docstrings limpios — dónde el grafo tiene nodo y dónde no</span></td><td class="mono">5,0 % precisión<br>2,4 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,1× · aporta</span></td></tr>
+          <tr><td><strong>El vocabulario, contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control independiente</span></td><td class="mono">10,7 % precisión<br>7,6 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,1× · aporta</span></td></tr>
+          <tr><td><strong>El área que acierta</strong><span class="sub">3 000 consultas etiquetadas · exactitud equilibrada · desde el 28-10, sin módulos</span></td><td class="mono">32,5 %</td><td class="mono">33,3 %</td><td><span class="pill a">−0,9 · por debajo del azar</span></td></tr>
           <tr><td><strong>Su cobertura de Mathlib</strong><span class="sub">teoremas alcanzados por concepto</span></td><td class="mono">138 619<br>de 173 636</td><td class="mono">—</td><td><span class="pill">79,8 %</span></td></tr>
           <tr><td><strong>La fibración</strong><span class="sub">7032 pares (objeto, área por debajo)</span></td><td class="mono">24 se levantan<br>0,3 %</td><td class="mono">4,0 %</td><td><span class="pill a">peor que el azar</span></td></tr>
         </tbody>
@@ -1430,21 +1436,25 @@ tactic-omega         7                area-categorytheory 21</pre>
 
     <div class="nota v">
       <b>El resultado que sostiene al grafo</b>
-      <p>El vocabulario es lo mejor medido de todo el grafo: <strong>16,5
+      <p>El vocabulario es lo mejor medido de todo el grafo: <strong>14,8
       veces su modelo nulo</strong>, sobre un banco de 371 ejercicios donde la
       formalización correcta —escrita por matemáticos— dice qué identificadores
       hacían falta de verdad. Es la razón de que el grafo esté en el camino.</p>
-      <p><strong>Y es puntería, no resultado.</strong> Que ofrecer los
-      identificadores correctos haga verificar más a Lean se midió aparte, con
-      20 casos pareados y Lean de juez: rescata 3, rompe 2, <em>p</em> = 1,0.
-      El sistema entero sí triplica al modelo desnudo —12 de 20 frente a 4,
-      <em>p</em> = 0,0078— pero el vocabulario, dentro de él, no se distingue
-      del ruido. Las dos cosas son verdad a la vez.</p>
+      <p><strong>Y es puntería, no resultado.</strong> El sistema entero sí
+      hace verificar más a Lean: sobre 392 consultas en castellano, con las dos
+      ramas compiladas igual y un juez de fidelidad, 153 frente a 122 del modelo
+      solo, +7,9 puntos, <em>p</em> = 0,001. Que lo haga el vocabulario, dentro
+      de él, se midió aparte, en las 285 consultas donde el grafo ofrece nombres
+      y con el resto del sistema igual: 107 con él, 107 sin él, rescata 18 y
+      rompe 18, <em>p</em> = 1,0. No se distingue del ruido. Las dos cosas son
+      verdad a la vez. (La primera medida, con veinte casos, decía que el sistema
+      triplicaba al modelo; pero el modelo solo compilaba con la cabecera estrecha
+      del sistema y sin su reparación.)</p>
     </div>
 
     <p>Además, en 3 000 consultas reales el grafo <strong>guarda silencio total
-    en el 7,7 %</strong> y activa <strong>6,95 conceptos por consulta</strong>
-    de media.</p>
+    en el 37 %</strong> y activa <strong>2,22 conceptos por consulta</strong>
+    de media, desde que el 28-10-2026 el emparejador dejó de elegir módulos (antes, 7,7 % y 6,95).</p>
   </section>
 
   <section id="defectos">

@@ -676,13 +676,19 @@ def carcaj() -> str:
     else:
         frase += ", y no falta ninguna."
     return rellenar("""
-### El carcaj, su transcripción y el mapa de Lean
+### La metacategoría: su sintaxis, su transcripción y el mapa de Lean
 
 Lean no decide aquí la estructura entera, y es a propósito. Lo que
-construimos es un **carcaj de conceptos** y las categorías que presenta: los
-conceptos, el orden de estudio y la narrativa son nuestros. Lean y Mathlib son
-los mapas que lo robustecen: arbitran si lo que afirma de la matemática es
-verdad, señalan lo que le falta y dejan ver lo que es solo suyo.
+construimos es una **metacategoría de conceptos**: una teoría escrita en el
+lenguaje de ETCC, la teoría elemental de la categoría de las categorías de
+Lawvere, en la que cada concepto es una categoría y cada flecha un funtor, con
+ET2CC —su versión 2-categórica— como extensión cuando las flechas paralelas
+lleven 2-celdas. Su sintaxis es un **carcaj de conceptos**, que presenta tres
+categorías de conceptos; su semántica es la traducción a `Cat` de Mathlib
+(`CategoryFoundations/CarcajEnCat.lean`). Los conceptos, el orden de estudio y
+la narrativa son nuestros. Lean y Mathlib son los mapas que la robustecen:
+arbitran si lo que afirma de la matemática es verdad, señalan lo que le falta y
+dejan ver lo que es solo suyo.
 
 Un **carcaj** (*quiver*) es lo mínimo que hace falta para hablar de flechas:
 unos objetos, y unas flechas entre ellos, cada una con un origen y un destino.

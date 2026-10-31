@@ -126,25 +126,26 @@ pre b{color:var(--tinta); font-weight:600}
 
 <h1>Diagnóstico del Metamatemático</h1>
 <div class="nota azul">
-<strong>Dónde estamos, 25-10-2026.</strong> Todo lo de octubre está en el commit
-<code>fa99273</code> de la rama <code>respaldo-02-10</code>: 1&nbsp;508 tests verdes,
-<code>lake build</code> con 16&nbsp;308 trabajos y el auditor de alineación sin
-hallazgos en sus 25 mediciones.
+<strong>Dónde estamos, 31-10-2026.</strong> Todo lo de octubre está en la rama
+<code>respaldo-02-10</code>: 1&nbsp;588 tests verdes, <code>lake build</code> con
+16&nbsp;314 trabajos y el auditor de alineación sin hallazgos en sus 33
+mediciones.
 <ul>
-<li><strong>Lo que está medido que ayuda.</strong> El aparato triplica al modelo
-solo: de 4 a 12 enunciados verificados de 20, p&nbsp;=&nbsp;0,008. Los nombres
-del grafo y de los mapas de Mathlib aciertan el 23,9&nbsp;% y el 28,9&nbsp;%,
-frente al 1,45&nbsp;% del nulo. La cabecera reparada hace elaborar 35 de las 66
-formalizaciones grabadas, frente a 32, y la notación de los complejos, 45 de 50
-pruebas, frente a ninguna. El rankeador acierta la táctica el 62&nbsp;%, frente
-al 32&nbsp;%.</li>
-<li><strong>Lo que no se ve.</strong> El grafo dentro del aparato (11 frente a 12,
-p&nbsp;=&nbsp;1), los mapas en lo que verifica Lean (31 frente a 29) y la
-emergencia (0 emergentes, 13 bloqueados).</li>
-<li><strong>La cifra que sostiene lo demás está vieja.</strong> El 4&nbsp;→&nbsp;12
-se midió el 10-09, antes de la cabecera, de la revisión con firmas, de los mapas
-y del enrutado por la forma. Se sabe que mejoraron piezas, no cuánto mejoró el
-conjunto: repetirla con el sistema de hoy es lo siguiente.</li>
+<li><strong>Lo que está medido que ayuda.</strong> El aparato verifica más que
+el modelo solo: 153 frente a 122 de 392 consultas en castellano, con las dos
+ramas compiladas igual y un juez de fidelidad, +7,9 puntos, p&nbsp;=&nbsp;0,001.
+Los nombres del grafo y de los mapas de Mathlib aciertan el 21,5&nbsp;% y el
+28,9&nbsp;%, frente al 1,45&nbsp;% del nulo. La cabecera reparada hace elaborar
+35 de las 66 formalizaciones grabadas, frente a 32, y la notación de los
+complejos, 45 de 50 pruebas, frente a ninguna. El rankeador acierta la táctica
+el 62&nbsp;%, frente al 32&nbsp;%.</li>
+<li><strong>Lo que no se ve.</strong> El grafo dentro del aparato (107 frente a
+107 de 285, p&nbsp;=&nbsp;1,0), la curación del 29-10 (153 frente a 154) y los
+mapas en lo que verifica Lean (72 frente a 71 de 206).</li>
+<li><strong>La cifra que sostenía lo demás no valía.</strong> El 4&nbsp;→&nbsp;12
+de veinte casos, del 10-09, comparaba al modelo solo con la cabecera estrecha
+del sistema y sin su reparación. Medida igual, la ventaja del aparato es de
+ocho puntos, no de tres veces.</li>
 <li><strong>Lo que no deja rastro.</strong> La app no graba el código que escribe
 el modelo y el lanzador vacía su registro al arrancar: un fallo como el del
 teorema espectral hay que reconstruirlo.</li>
@@ -183,7 +184,7 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
 </p>
 
 <div class="ficha">
-  <div><div class="v">1587</div><div class="e">tests en verde, 84 suites</div></div>
+  <div><div class="v">1588</div><div class="e">tests en verde, 84 suites</div></div>
   <div><div class="v">62/63</div><div class="e">operaciones con respaldo formal en Lean</div></div>
   <div><div class="v">438</div><div class="e">teoremas Lean en 40 archivos, 0 <code>sorry</code></div></div>
   <div><div class="v">42 004</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
@@ -257,17 +258,18 @@ Durante mucho tiempo la comparación fue «el sistema con el grafo» contra «el
 sistema sin el grafo». Esa pareja contesta si aporta el <em>grafo</em>, no si
 aporta el <em>sistema</em>: la rama sin grafo sigue llevando reparación,
 premisas, cascada y ejemplos. Faltaba el suelo — el mismo modelo, una llamada,
-sin nada alrededor.
+sin nada alrededor. Y faltaba medir igual las dos ramas: desde el 27-10-2026
+el código final de cada una se compila tal cual, con Mathlib entera, y un
+juez decide si lo verificado es lo que la consulta pide.
 </p>
 
 <div class="tabla">
 <table>
-<thead><tr><th>configuración</th><th>verifica</th><th>qué es</th></tr></thead>
+<thead><tr><th>configuración, 392 consultas</th><th>verifica y es fiel</th><th>qué es</th></tr></thead>
 <tbody>
-<tr><td>modelo solo</td><td class="num">4 / 20 · 20 %</td><td>una llamada, sin sistema</td></tr>
-<tr><td>sin reparación</td><td class="num">6 / 15 · 40 %</td><td>el sistema menos el bucle de reparación</td></tr>
-<tr><td>sin vocabulario</td><td class="num">11 / 20 · 55 %</td><td>el sistema menos el grafo</td></tr>
-<tr><td><strong>sistema completo</strong></td><td class="num">12 / 20 · 60 %</td><td>la configuración que se sirve</td></tr>
+<tr><td>modelo solo</td><td class="num">122 · 31,1 %</td><td>una llamada, sin sistema, un intento</td></tr>
+<tr><td>sistema completo, grafo anterior</td><td class="num">154 · 39,3 %</td><td>la configuración servida el 27-10</td></tr>
+<tr><td><strong>sistema completo</strong></td><td class="num">153 · 39,0 %</td><td>la que se sirve, con el grafo curado del 29-10</td></tr>
 </tbody>
 </table>
 </div>
@@ -276,36 +278,41 @@ sin nada alrededor.
 <table>
 <thead><tr><th>comparación pareada</th><th>rescata</th><th>rompe</th><th>p · McNemar exacto</th></tr></thead>
 <tbody>
-<tr><td><strong>el sistema</strong> frente al modelo solo</td><td class="num">8</td><td class="num">0</td><td class="num"><strong>0,0078</strong></td></tr>
-<tr><td><strong>la reparación</strong> <span class="m">completo vs. sin reparación</span></td><td class="num">4</td><td class="num">0</td><td class="num">0,1250</td></tr>
-<tr><td>el vocabulario <span class="m">con vs. sin</span></td><td class="num">3</td><td class="num">2</td><td class="num">1,0000</td></tr>
+<tr><td><strong>el sistema</strong> frente al modelo solo</td><td class="num">58</td><td class="num">27</td><td class="num"><strong>0,0010</strong></td></tr>
+<tr><td>la curación <span class="m">curado vs. anterior</span></td><td class="num">23</td><td class="num">24</td><td class="num">1,0000</td></tr>
+<tr><td>el vocabulario <span class="m">con vs. sin, 285 consultas</span></td><td class="num">18</td><td class="num">18</td><td class="num">1,0000</td></tr>
 </tbody>
 </table>
 </div>
 
 <div class="nota verde">
-<strong>El aparato triplica al modelo aislado y es significativo. El grafo,
-dentro de él, no se distingue del ruido.</strong> Las dos cosas son verdad a la
-vez, y conviene no elegir una. El vocabulario cambió lo que el modelo escribió
-en 19 de los 20 casos — lo que no hizo fue mover el veredicto en una dirección
-consistente.
+<strong>El aparato verifica más que el modelo aislado, y es significativo. El
+grafo, dentro de él, no se distingue del ruido.</strong> Las dos cosas son verdad
+a la vez, y conviene no elegir una. La ventaja es de 7,9 puntos [+3,4; +12,5] y
+no es uniforme: Rudin aporta casi la mitad y Dummit–Foote le sigue, mientras
+Munkres y Pugh quedan en −1.
 </div>
 
 <div class="nota ambar">
 <strong>Lo que esto le hace al resto del documento.</strong> La sección 04
 lista capacidades apagadas por no batir a su nulo; ésta añade una que
-<em>sí</em> lo bate en su banco propio —el vocabulario, 16,5× contra
+<em>sí</em> lo bate en su banco propio —el vocabulario, 14,8× contra
 ProofNet— y aun así no mueve el resultado final. No es una contradicción: son
 dos preguntas distintas. <em>Ofrecer los identificadores correctos</em> es
 puntería; <em>hacer que Lean verifique más</em> es resultado. La puntería está
-demostrada y el resultado no se ve a n=20.
+demostrada, y el resultado no se ve en las 285 consultas donde el grafo ofrece
+nombres.
 </div>
 
 <div class="nota">
-Coste total de la campaña: <strong>0,63 USD</strong> con
-<code>claude-sonnet-5</code>, más 0,03 de la línea base. Los tres contrastes
-corren sobre 20 casos (15 en la rama sin reparación), así que «rescata 4 y
-rompe 0» no llega a significancia aunque el efecto sea real.
+<strong>La primera medida, y por qué no vale.</strong> El 10-09-2026, con veinte
+casos y <code>claude-sonnet-5</code>, el sistema verificaba 12 y el modelo solo
+4, p&nbsp;=&nbsp;0,0078: «el aparato triplica al modelo». El verificador le
+cambiaba al modelo solo el <code>import Mathlib</code> por la cabecera estrecha
+del sistema, sin la reparación que arregla sus huecos. Con su código compilado
+tal cual, el 25-10, el suelo subió de 5 a 12 y el sistema verificaba 13. La
+campaña de 392 cuesta $1,10 con el sistema y $0,50 con el modelo solo, con
+Claude Haiku 5.5, y frente a un solo intento del modelo.
 </div>
 
 
@@ -321,11 +328,12 @@ puesto se leen al revés.
 <thead><tr><th>medida sobre 3 000 consultas</th><th>cruda</th><th>equilibrada</th></tr></thead>
 <tbody>
 <tr><td><code>classify_query</code></td><td class="num">60,3 %</td><td class="num">62,1 %</td></tr>
-<tr><td>área de la 1.ª skill del grafo</td><td class="num">31,5 %</td><td class="num">39,1 %</td></tr>
+<tr><td>área del 1.er concepto elegido *</td><td class="num">18,8 %</td><td class="num">32,5 %</td></tr>
 <tr><td><em>nulo: responder siempre «algebra», sin leer</em></td><td class="num nulo">88,6 %</td><td class="num nulo">33,3 %</td></tr>
 </tbody>
 </table>
 </div>
+<p><small>* Desde el 28-10-2026 el emparejador no elige módulos ni lee los comandos LaTeX: en 1 109 de las 3 000 consultas no elige ningún concepto, y la fila se mide sobre las 1 405 evaluables en que elige alguno, donde el nulo crudo es 85,1 %. Con los módulos: 31,5 % y 39,1 %.</small></p>
 
 <p>
 <strong>El banco es 89 % álgebra.</strong> Una constante gana a las dos medidas
@@ -399,8 +407,8 @@ exactamente la diferencia entre un comentario de código y una frase escrita.
 <tbody>
 <tr><td>docstrings</td><td>sus 30 módulos · 384 filas</td><td class="num nulo">3,9 %</td><td class="num"><strong>16,9 %</strong></td><td class="num nulo">0,5 %</td></tr>
 <tr><td>Herald</td><td>sus temas · 691 filas</td><td class="num nulo">4,0 %</td><td class="num"><strong>20,6 %</strong></td><td class="num nulo">0,2 %</td></tr>
-<tr><td>docstrings</td><td><strong>Mathlib entero</strong> · 53 613</td><td class="num nulo">5,1 %</td><td class="num">5,2 %</td><td class="num nulo">0,3 %</td></tr>
-<tr><td>Herald</td><td><strong>entero</strong> · 43 856</td><td class="num nulo">10,8 %</td><td class="num">11,0 %</td><td class="num nulo">1,2 %</td></tr>
+<tr><td>docstrings</td><td><strong>Mathlib entero</strong> · 53 613</td><td class="num nulo">4,9 %</td><td class="num">5,0 %</td><td class="num nulo">0,3 %</td></tr>
+<tr><td>Herald</td><td><strong>entero</strong> · 43 856</td><td class="num nulo">10,5 %</td><td class="num">10,7 %</td><td class="num nulo">1,2 %</td></tr>
 </tbody>
 </table>
 </div>
@@ -416,7 +424,7 @@ instrumento.</strong>
 <p>
 Lo que la comparación dice es dónde está el margen: <strong>no en afinar lo que
 hay, sino en cubrir lo que falta</strong>. Fuera de los módulos con nodo el
-grafo ya da 10,8&nbsp;% en Herald; cada rama que se cure sube su barrio de
+grafo ya da 10,5&nbsp;% en Herald; cada rama que se cure sube su barrio de
 ~4&nbsp;% a ~17-20&nbsp;% sin tocar el resto. Es aditivo, y por eso se puede ir
 rama por rama midiendo cada una.
 </p>
@@ -447,7 +455,7 @@ fino en casi todas partes</strong>, no sólo en los rincones exóticos.
 <div class="nota ambar">
 <strong>El criterio de aceptación deja de ser ciego.</strong> Una tanda se mide
 ahora <em>en su barrio</em> —¿sube de ~4&nbsp;% a ~17&nbsp;%?— <strong>y</strong>
-en el global —¿no baja los 10,8&nbsp;% de Herald?—. Dos condiciones, las dos
+en el global —¿no baja los 10,7&nbsp;% de Herald?—. Dos condiciones, las dos
 comprobables sin gastar API. La vez anterior sólo se podía comprobar la
 segunda, y por eso hubo que construir la puerta de las plazas para que la
 tanda entrara.
@@ -455,13 +463,14 @@ tanda entrara.
 
 <div class="nota">
 <strong>Dos cautelas que no conviene perder.</strong> El factor sobre el nulo
-—19,8× y 9,4×— <strong>no es comparable</strong> con el 16,5× de ProofNet: aquí
+—19,1× y 9,1×— <strong>no es comparable</strong> con el 14,8× de ProofNet: aquí
 el oro es la firma entera de la declaración, con sus clases de tipos, así que
 «los nombres más frecuentes» acierta menos por construcción. Lo comparable es
 la columna sin/con tanda. Y los dos bancos miden <strong>puntería, no
 resultado</strong>: que el grafo ofrezca los identificadores correctos no es lo
-mismo que hacer que Lean verifique más — eso sigue en la campaña de 20 casos,
-donde el vocabulario rescata 3 y rompe 2, <em>p</em>&nbsp;=&nbsp;1,0.
+mismo que hacer que Lean verifique más — eso se mide en el banco de 392
+consultas, donde el vocabulario rescata 18 y rompe 18 en las 285 que ofrecen nombres,
+<em>p</em>&nbsp;=&nbsp;1,0.
 </div>
 
 
@@ -494,7 +503,7 @@ su propio nulo le gana por veintiocho puntos.
 <thead><tr><th>capacidad</th><th>real</th><th>nulo</th><th>contra qué</th></tr></thead>
 <tbody>
 <tr><td>Revisión de sintaxis <span class="m">(caza de roturas)</span></td><td class="num">60,8 %</td><td class="num nulo">3,6 %</td><td>una moneda que rechaza igual</td></tr>
-<tr><td>Nombres de Mathlib en el prompt <span class="m">(precisión)</span></td><td class="num">23,9 %</td><td class="num nulo">1,45 %</td><td>los nombres más frecuentes</td></tr>
+<tr><td>Nombres de Mathlib en el prompt <span class="m">(precisión)</span></td><td class="num">21,5 %</td><td class="num nulo">1,45 %</td><td>los nombres más frecuentes</td></tr>
 <tr><td>Reconocedor de área <span class="m">(acierto equilibrado) · MEDIDO, NO CABLEADO</span></td><td class="num">0,759</td><td class="num nulo">0,238</td><td>siempre el área mayoritaria</td></tr>
 <tr><td>TacticRanker <span class="m">(acierto de táctica)</span></td><td class="num">0,621</td><td class="num nulo">0,318</td><td>siempre <code>nlinarith</code></td></tr>
 <tr><td>Premisas híbridas <span class="m">(precisión)</span></td><td class="num">1,243</td><td class="num nulo">1,040</td><td>las premisas más frecuentes</td></tr>

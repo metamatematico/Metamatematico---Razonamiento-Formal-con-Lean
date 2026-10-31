@@ -462,7 +462,7 @@ def test_un_verificado_sin_teorema_no_cuenta():
 def test_la_comparacion_simetrica_mide_igual_las_dos_ramas(tmp_path, monkeypatch):
     """27-10-2026: las dos ramas compiladas tal cual con Mathlib entera, con un
     teorema, los tres axiomas de Lean y fieles; lo ya compilado y lo ya
-    juzgado no se repite."""
+    juzgado no se repite. Y desde el 30-10, también contra una rama de campaña."""
     from scripts import comparacion_simetrica as S
     tres = ["Classical.choice", "Quot.sound", "propext"]
     ok = {"estado": "SUCCESS", "axiomas": tres}
@@ -500,6 +500,39 @@ def test_la_comparacion_simetrica_mide_igual_las_dos_ramas(tmp_path, monkeypatch
     assert (c["todas"]["completo"]["verifica"], c["todas"]["modelo-solo"]["verifica"]) == (2, 1)
     assert (c["todas"]["rescata"], c["todas"]["rompe"]) == (1, 0)
     assert c["ProofNet"]["n"] == 2 and c["campana"]["ids_rescata"] == ["caso-01"]
+    # contra una rama de campaña: de lo que va en `suelo` solo cuentan sus
+    # filas, y se parea con ella y no con el suelo
+    otra = tmp_path / "sin_vocabulario.json"
+    otra.write_text(json.dumps({"filas": [{"id": "x", "config": "sin-vocabulario", "codigo": "C"},
+                                          {"id": "x", "config": "completo", "codigo": "Z"}]}),
+                    encoding="utf-8")
+    assert S.codigos(str(campana), str(otra), "sin-vocabulario") == {
+        ("completo", "x"): "A", ("sin-vocabulario", "x"): "C"}
+    c = S.comparar(["x"], {"x": {"completo": "SUCCESS", "sin-vocabulario": "INFIEL"}},
+                   "sin-vocabulario")
+    assert c["todas"]["sin-vocabulario"]["verifica"] == 0 and c["todas"]["rescata"] == 1
+
+
+def test_la_curacion_del_29_10_no_mueve_la_transicion():
+    """30-10-2026: el grafo curado («ampliar los que hay») contra el anterior,
+    los dos contra el mismo suelo y medidos igual. El sistema sigue batiendo al
+    modelo solo (153 frente a 122, p = 0,001), y la curación —con el
+    emparejador del 28-10— no se distingue de no curar: gana 23 consultas y
+    pierde 24. Si al volver a medir cambia, esto falla hasta que se diga."""
+    rutas = [dato("comparacion_simetrica_banco_%s.json" % m) for m in ("curado_2026-10-29", "rb_2026-10-27")]
+    if not all(p.exists() for p in rutas):
+        pytest.skip("faltan las comparaciones simétricas")
+    n, v = (json.load(io.open(p, encoding="utf-8")) for p in rutas)
+    assert n["suelo"] == v["suelo"] and n["grafo"]["hash"] != v["grafo"]["hash"]
+    t = n["comparacion"]["todas"]
+    assert (t["n"], t["completo"]["verifica"], t["modelo-solo"]["verifica"]) == (392, 153, 122)
+    assert t["p_mcnemar"] < 0.01 and not n["por_juzgar"]
+    ok = lambda d, i: d["detalle"][i]["completo"] == "SUCCESS"            # noqa: E731
+    ids = [i for i in n["detalle"] if i in v["detalle"]]
+    assert all(n["detalle"][i]["modelo-solo"] == v["detalle"][i]["modelo-solo"] for i in ids)
+    gana = sum(ok(n, i) and not ok(v, i) for i in ids)
+    pierde = sum(ok(v, i) and not ok(n, i) for i in ids)
+    assert (len(ids), gana, pierde) == (392, 23, 24)
 
 
 def test_sin_la_rama_sin_reparacion_se_analiza_lo_que_hay(tmp_path, monkeypatch):

@@ -1,15 +1,15 @@
 {
  "que_mide": "cada concepto del carcaj como el par (clase, categoria) que Lean certifica como comprension, y cada flecha DEPENDENCY como instancia sobre el mismo portador (1), funtor sobre Type (2), funtor sin mas (3) o nada encontrado (4)",
  "nulo": "pares de conceptos sin ninguna flecha entre ellos, con la misma vara: una muestra de 400 (semilla 0) para las instancias y todos para los funtores",
- "fecha": "2026-10-25",
+ "fecha": "2026-10-29",
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "largo_max": 3,
  "entorno": {
-  "constantes_recorridas": 720149,
+  "constantes_recorridas": 720157,
   "aristas": 149,
   "por_tipo": {
    "nombrado/rfl": 47,
@@ -196,9 +196,8 @@
    "otras": [
     "FundamentalGroupoid",
     "Path.Homotopy",
-    "RelCWComplex",
-    "TopCat.CWComplex",
     "Topology.RelCWComplex",
+    "TopCat.CWComplex",
     "Topology.CWComplex"
    ]
   },
@@ -344,6 +343,7 @@
    "categorias": [],
    "comprension": [],
    "otras": [
+    "Complex",
     "AnalyticOnNhd",
     "DifferentiableOn"
    ]
@@ -786,6 +786,8 @@
     ]
    ],
    "otras": [
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom"
    ]
@@ -891,7 +893,6 @@
    "comprension": [],
    "otras": [
     "Ideal",
-    "Ideal.Quotient",
     "Ideal.Quotient.mk"
    ]
   },
@@ -1019,6 +1020,7 @@
    "categorias": [],
    "comprension": [],
    "otras": [
+    "Submodule",
     "Module",
     "LinearMap",
     "Matrix",
@@ -1674,7 +1676,6 @@
    "comprension": [],
    "otras": [
     "Subgroup",
-    "QuotientGroup",
     "QuotientGroup.mk"
    ]
   },
@@ -1710,7 +1711,6 @@
    "comprension": [],
    "otras": [
     "Affine.Triangle",
-    "EuclideanGeometry",
     "EuclideanGeometry.angle"
    ]
   },

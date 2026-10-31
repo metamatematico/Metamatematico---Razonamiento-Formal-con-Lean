@@ -1066,7 +1066,8 @@ def test_las_diez_divergentes_conservan_su_teoria():
 
 def test_nombres_de_trabajo_prefiere_la_teoria():
     from nucleo.graph.interpretacion import VEREDICTO, nombres_de_trabajo
-    assert nombres_de_trabajo("group-theory") == "Group, Subgroup, MonoidHom"
+    # curación del 29-10-2026: el orden de un elemento y los cíclicos
+    assert nombres_de_trabajo("group-theory") == "Group, orderOf, IsCyclic, Subgroup, MonoidHom"
     assert VEREDICTO["group-theory"].lean == "GrpCat"      # la identidad, intacta
     # sin divergencia, cae a `lean`
     assert nombres_de_trabajo("schemes") == VEREDICTO["schemes"].lean

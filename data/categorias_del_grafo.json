@@ -2,10 +2,10 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-10-14",
+ "fecha": "2026-10-29",
  "importar": "Mathlib",
  "filas": [
   {
@@ -189,7 +189,9 @@
    "en_lean_es": [
     "Type"
    ],
-   "sobre": [],
+   "sobre": [
+    "TopologicalSpace"
+   ],
    "instancias_de_categoria": [
     "TopCat.instCategory"
    ],
@@ -205,12 +207,14 @@
      "instancia": "TopCat.instCategory"
     },
     {
-     "nombre": "RelCWComplex",
-     "clase": "falta",
-     "que_es": "",
-     "sobre": [],
+     "nombre": "Topology.RelCWComplex",
+     "clase": "clase",
+     "que_es": "Type",
+     "sobre": [
+      "TopologicalSpace"
+     ],
      "cabeza": "",
-     "categoria": "",
+     "categoria": "no",
      "instancia": ""
     },
     {
@@ -3184,7 +3188,8 @@
    "parte_de": "es ella misma una categoría",
    "formalizacion": "categoría delgada en Mathlib, y el veredicto dice lo mismo",
    "en_lean_es": [
-    "Type"
+    "Type",
+    "termino"
    ],
    "sobre": [
     "Group"
@@ -3206,12 +3211,14 @@
      "instancia": "Preorder.smallCategory"
     },
     {
-     "nombre": "QuotientGroup",
-     "clase": "namespace",
-     "que_es": "",
-     "sobre": [],
-     "cabeza": "",
-     "categoria": "",
+     "nombre": "QuotientGroup.mk",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [
+      "Group"
+     ],
+     "cabeza": "Quot",
+     "categoria": "no aplica",
      "instancia": ""
     }
    ]
@@ -3327,12 +3334,17 @@
    "parte_de": "es ella misma una categoría",
    "formalizacion": "la estructura existe; la categoría no está en Mathlib",
    "en_lean_es": [
-    "Type"
+    "Type",
+    "termino"
    ],
    "sobre": [
     "AddCommGroup",
     "AddTorsor",
+    "InnerProductSpace",
+    "MetricSpace",
     "Module",
+    "NormedAddCommGroup",
+    "NormedAddTorsor",
     "Ring"
    ],
    "instancias_de_categoria": [],
@@ -3353,12 +3365,17 @@
      "instancia": ""
     },
     {
-     "nombre": "EuclideanGeometry",
-     "clase": "namespace",
-     "que_es": "",
-     "sobre": [],
-     "cabeza": "",
-     "categoria": "",
+     "nombre": "EuclideanGeometry.angle",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [
+      "NormedAddCommGroup",
+      "InnerProductSpace",
+      "MetricSpace",
+      "NormedAddTorsor"
+     ],
+     "cabeza": "Real",
+     "categoria": "no aplica",
      "instancia": ""
     }
    ]
@@ -3844,12 +3861,15 @@
    "sort": "CONCEPTO",
    "objeto": "un ideal de R (reticulo completo)",
    "morfismos": "inclusiones; R ↦ R/I es el funtor",
-   "parte_de": "subcategoría plena de SemiRingCat",
+   "parte_de": "subcategoría plena de estructuras con Ideal.IsTwoSided, Ring, Semiring (ambiente ambiguo)",
    "formalizacion": "formalizado",
    "en_lean_es": [
-    "Type"
+    "Type",
+    "termino"
    ],
    "sobre": [
+    "Ideal.IsTwoSided",
+    "Ring",
     "Semiring"
    ],
    "instancias_de_categoria": [
@@ -3869,12 +3889,15 @@
      "instancia": "Preorder.smallCategory"
     },
     {
-     "nombre": "Ideal.Quotient",
-     "clase": "namespace",
-     "que_es": "",
-     "sobre": [],
-     "cabeza": "",
-     "categoria": "",
+     "nombre": "Ideal.Quotient.mk",
+     "clase": "def",
+     "que_es": "termino",
+     "sobre": [
+      "Ring",
+      "Ideal.IsTwoSided"
+     ],
+     "cabeza": "RingHom",
+     "categoria": "no aplica",
      "instancia": ""
     }
    ]
@@ -7457,6 +7480,14 @@
    "categoria": "no aplica",
    "instancia": ""
   },
+  "Complex": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
+  },
   "Computable": {
    "clase": "def",
    "que_es": "Prop",
@@ -7750,12 +7781,17 @@
    "categoria": "no aplica",
    "instancia": ""
   },
-  "EuclideanGeometry": {
-   "clase": "namespace",
-   "que_es": "",
-   "sobre": [],
-   "cabeza": "",
-   "categoria": "",
+  "EuclideanGeometry.angle": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "NormedAddCommGroup",
+    "InnerProductSpace",
+    "MetricSpace",
+    "NormedAddTorsor"
+   ],
+   "cabeza": "Real",
+   "categoria": "no aplica",
    "instancia": ""
   },
   "EuclideanSpace": {
@@ -8131,12 +8167,15 @@
    "categoria": "no aplica",
    "instancia": ""
   },
-  "Ideal.Quotient": {
-   "clase": "namespace",
-   "que_es": "",
-   "sobre": [],
-   "cabeza": "",
-   "categoria": "",
+  "Ideal.Quotient.mk": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "Ring",
+    "Ideal.IsTwoSided"
+   ],
+   "cabeza": "RingHom",
+   "categoria": "no aplica",
    "instancia": ""
   },
   "Ideal.span": {
@@ -8218,6 +8257,16 @@
    "sobre": [
     "TopologicalSpace",
     "TopologicalSpace"
+   ],
+   "cabeza": "",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "IsCyclic": {
+   "clase": "clase",
+   "que_es": "Prop",
+   "sobre": [
+    "Pow"
    ],
    "cabeza": "",
    "categoria": "no aplica",
@@ -9122,12 +9171,14 @@
    "categoria": "no",
    "instancia": ""
   },
-  "QuotientGroup": {
-   "clase": "namespace",
-   "que_es": "",
-   "sobre": [],
-   "cabeza": "",
-   "categoria": "",
+  "QuotientGroup.mk": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "Group"
+   ],
+   "cabeza": "Quot",
+   "categoria": "no aplica",
    "instancia": ""
   },
   "QuotientGroup.mk'": {
@@ -9203,14 +9254,6 @@
    "sobre": [],
    "cabeza": "Real",
    "categoria": "no aplica",
-   "instancia": ""
-  },
-  "RelCWComplex": {
-   "clase": "falta",
-   "que_es": "",
-   "sobre": [],
-   "cabeza": "",
-   "categoria": "",
    "instancia": ""
   },
   "Rep": {
@@ -9458,6 +9501,18 @@
    "categoria": "si",
    "instancia": "Preorder.smallCategory"
   },
+  "Submodule": {
+   "clase": "estructura",
+   "que_es": "Type",
+   "sobre": [
+    "Semiring",
+    "AddCommMonoid",
+    "Module"
+   ],
+   "cabeza": "",
+   "categoria": "si",
+   "instancia": "Preorder.smallCategory"
+  },
   "Sylow": {
    "clase": "estructura",
    "que_es": "Type",
@@ -9550,6 +9605,16 @@
    "cabeza": "",
    "categoria": "si",
    "instancia": "Preorder.smallCategory"
+  },
+  "Topology.RelCWComplex": {
+   "clase": "clase",
+   "que_es": "Type",
+   "sobre": [
+    "TopologicalSpace"
+   ],
+   "cabeza": "",
+   "categoria": "no",
+   "instancia": ""
   },
   "Turing.TM0.Machine": {
    "clase": "def",
@@ -9689,6 +9754,16 @@
     "ChartedSpace"
    ],
    "cabeza": "ContinuousLinearMap",
+   "categoria": "no aplica",
+   "instancia": ""
+  },
+  "orderOf": {
+   "clase": "def",
+   "que_es": "termino",
+   "sobre": [
+    "Monoid"
+   ],
+   "cabeza": "Nat",
    "categoria": "no aplica",
    "instancia": ""
   },
@@ -11728,19 +11803,6 @@
    "categoria": "no aplica",
    "instancia": ""
   },
-  "EuclideanGeometry.angle": {
-   "clase": "def",
-   "que_es": "termino",
-   "sobre": [
-    "NormedAddCommGroup",
-    "InnerProductSpace",
-    "MetricSpace",
-    "NormedAddTorsor"
-   ],
-   "cabeza": "Real",
-   "categoria": "no aplica",
-   "instancia": ""
-  },
   "Exists.classicalRecOn": {
    "clase": "def",
    "que_es": "termino",
@@ -12340,17 +12402,6 @@
    "que_es": "Prop",
    "sobre": [],
    "cabeza": "",
-   "categoria": "no aplica",
-   "instancia": ""
-  },
-  "Ideal.Quotient.mk": {
-   "clase": "def",
-   "que_es": "termino",
-   "sobre": [
-    "Ring",
-    "Ideal.IsTwoSided"
-   ],
-   "cabeza": "RingHom",
    "categoria": "no aplica",
    "instancia": ""
   },
@@ -14687,16 +14738,6 @@
    "categoria": "sin sondear",
    "instancia": ""
   },
-  "QuotientGroup.mk": {
-   "clase": "def",
-   "que_es": "termino",
-   "sobre": [
-    "Group"
-   ],
-   "cabeza": "Quot",
-   "categoria": "no aplica",
-   "instancia": ""
-  },
   "RCLike": {
    "clase": "clase",
    "que_es": "Type",
@@ -15563,16 +15604,6 @@
    ],
    "cabeza": "",
    "categoria": "no aplica",
-   "instancia": ""
-  },
-  "Topology.RelCWComplex": {
-   "clase": "clase",
-   "que_es": "Type",
-   "sobre": [
-    "TopologicalSpace"
-   ],
-   "cabeza": "",
-   "categoria": "sin sondear",
    "instancia": ""
   },
   "TruncatedWittVector": {

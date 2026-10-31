@@ -1,11 +1,11 @@
 {
  "que_es": "la teoría de cada concepto del carcaj, decidida por Lean: axiomas (campos Prop que hay que dar), operaciones (campos dato que hay que dar), la fibra (teoremas cuyo enunciado menciona el ancla) y los de la teoría (los que toman una instancia de una clase del ancla)",
  "palabra": "theorem, lemma o alias es la palabra del autor de Mathlib en el fuente; generado, que lo produjo un atributo a partir de otra declaración. Lean no distingue lema de teorema, y corolario no existe: los corolarios son lo que su docstring llama así",
- "fecha": "2026-10-23",
+ "fecha": "2026-10-29",
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "resumen": {
   "nodos_denotados": 173,
@@ -28,17 +28,17 @@
    "T": 34,
    "S": 24
   },
-  "clases_y_estructuras_certificadas": 165,
+  "clases_y_estructuras_certificadas": 167,
   "teoremas_recorridos": 312343,
-  "teoremas_en_alguna_fibra": 249683,
+  "teoremas_en_alguna_fibra": 249996,
   "palabra_de_mathlib": {
-   "lemma": 46774,
-   "theorem": 125205,
-   "sin fuente": 25151,
-   "generado": 49941,
-   "alias": 2612
+   "lemma": 46846,
+   "theorem": 125398,
+   "sin fuente": 25173,
+   "generado": 49964,
+   "alias": 2615
   },
-  "documentados": 33559,
+  "documentados": 33605,
   "corolarios_en_docstring": 42,
   "fibra_igual_que_verdad": true,
   "descuadres_con_verdad": {}
@@ -852,16 +852,12 @@
      "es": "estructura"
     },
     {
-     "nombre": "RelCWComplex",
-     "es": "falta"
+     "nombre": "Topology.RelCWComplex",
+     "es": "clase"
     },
     {
      "nombre": "TopCat.CWComplex",
      "es": "def"
-    },
-    {
-     "nombre": "Topology.RelCWComplex",
-     "es": "clase"
     },
     {
      "nombre": "Topology.CWComplex",
@@ -2553,6 +2549,10 @@
    "marca": "C",
    "anclas": [
     {
+     "nombre": "Complex",
+     "es": "estructura"
+    },
+    {
      "nombre": "AnalyticOnNhd",
      "es": "def"
     },
@@ -2563,25 +2563,43 @@
    ],
    "teoria_de": null,
    "axiomas": [],
-   "operaciones": [],
+   "operaciones": [
+    {
+     "ancla": "Complex",
+     "campo": "re",
+     "enunciado": "ℝ",
+     "viene_de": "Complex"
+    },
+    {
+     "ancla": "Complex",
+     "campo": "im",
+     "enunciado": "ℝ",
+     "viene_de": "Complex"
+    }
+   ],
    "de_implementacion": {},
    "enunciados": [],
    "teoremas": {
-    "fibra": 517,
+    "fibra": 5594,
     "de_la_teoria": 0,
-    "theorem": 394,
-    "lemma": 90,
-    "alias": 10,
-    "generado": 21,
-    "sin fuente": 2,
-    "documentados": 244,
-    "fibra_en_verdad": 517
+    "theorem": 3089,
+    "lemma": 1790,
+    "alias": 122,
+    "generado": 281,
+    "sin fuente": 312,
+    "documentados": 1545,
+    "fibra_en_verdad": 5594
    },
    "corolarios": [
     "AnalyticOnNhd.eq_const_add_im_mul_I_of_re_eq_const",
     "AnalyticOnNhd.eq_const_of_im_eq_const",
     "AnalyticOnNhd.eq_const_of_re_eq_const",
-    "AnalyticOnNhd.eq_re_add_const_mul_I_of_re_eq_const"
+    "AnalyticOnNhd.eq_re_add_const_mul_I_of_re_eq_const",
+    "Differentiable.apply_eq_of_tendsto_cocompact",
+    "Differentiable.eq_const_of_tendsto_cocompact",
+    "Real.tsum_eq_tsum_fourierIntegral_of_rpow_decay",
+    "Real.tsum_eq_tsum_fourier_of_rpow_decay",
+    "circleAverage_log_norm_sub_const_of_mem_closedBall"
    ],
    "destacados": [],
    "destacados_total": 0
@@ -6989,6 +7007,14 @@
      "es": "clase"
     },
     {
+     "nombre": "orderOf",
+     "es": "def"
+    },
+    {
+     "nombre": "IsCyclic",
+     "es": "clase"
+    },
+    {
      "nombre": "Subgroup",
      "es": "estructura"
     },
@@ -7078,6 +7104,12 @@
      "campo": "inv_mul_cancel",
      "enunciado": "∀ (a : G), a⁻¹ * a = 1",
      "viene_de": "Group"
+    },
+    {
+     "ancla": "IsCyclic",
+     "campo": "exists_zpow_surjective",
+     "enunciado": "∃ g, Function.Surjective fun x => g ^ x",
+     "viene_de": "IsCyclic"
     },
     {
      "ancla": "Subgroup",
@@ -7654,15 +7686,15 @@
    },
    "enunciados": [],
    "teoremas": {
-    "fibra": 16306,
-    "de_la_teoria": 11933,
-    "theorem": 5861,
-    "lemma": 2483,
-    "alias": 107,
-    "generado": 5689,
-    "sin fuente": 2166,
-    "documentados": 2147,
-    "fibra_en_verdad": 16306
+    "fibra": 16525,
+    "de_la_teoria": 11962,
+    "theorem": 6007,
+    "lemma": 2539,
+    "alias": 109,
+    "generado": 5697,
+    "sin fuente": 2173,
+    "documentados": 2197,
+    "fibra_en_verdad": 16525
    },
    "corolarios": [
     "Finset.doubling_lt_two"
@@ -7869,7 +7901,7 @@
     "MeasureTheory.integral_mul_left_eq_self",
     "MeasureTheory.integral_mul_right_eq_self"
    ],
-   "destacados_total": 600
+   "destacados_total": 601
   },
   "harmonic-analysis": {
    "nombre": "Harmonic Analysis",
@@ -8810,10 +8842,6 @@
     {
      "nombre": "Ideal",
      "es": "def"
-    },
-    {
-     "nombre": "Ideal.Quotient",
-     "es": "falta"
     },
     {
      "nombre": "Ideal.Quotient.mk",
@@ -9834,6 +9862,10 @@
    "marca": "C",
    "anclas": [
     {
+     "nombre": "Submodule",
+     "es": "estructura"
+    },
+    {
      "nombre": "Module",
      "es": "clase"
     },
@@ -9856,6 +9888,24 @@
    ],
    "teoria_de": "Module",
    "axiomas": [
+    {
+     "ancla": "Submodule",
+     "campo": "add_mem'",
+     "enunciado": "∀ {a b : M}, a ∈ self.carrier → b ∈ self.carrier → a + b ∈ self.carrier",
+     "viene_de": "AddSubsemigroup"
+    },
+    {
+     "ancla": "Submodule",
+     "campo": "zero_mem'",
+     "enunciado": "0 ∈ self.carrier",
+     "viene_de": "AddSubmonoid"
+    },
+    {
+     "ancla": "Submodule",
+     "campo": "smul_mem'",
+     "enunciado": "∀ (c : R) {x : M}, x ∈ self.carrier → c • x ∈ self.carrier",
+     "viene_de": "Submodule"
+    },
     {
      "ancla": "Module",
      "campo": "mul_smul",
@@ -9907,6 +9957,12 @@
    ],
    "operaciones": [
     {
+     "ancla": "Submodule",
+     "campo": "carrier",
+     "enunciado": "Set M",
+     "viene_de": "AddSubsemigroup"
+    },
+    {
      "ancla": "Module",
      "campo": "smul",
      "enunciado": "R → M → M",
@@ -9940,17 +9996,18 @@
    "de_implementacion": {},
    "enunciados": [],
    "teoremas": {
-    "fibra": 27795,
+    "fibra": 29434,
     "de_la_teoria": 18521,
-    "theorem": 15659,
-    "lemma": 6118,
-    "alias": 209,
-    "generado": 3774,
-    "sin fuente": 2035,
-    "documentados": 4275,
-    "fibra_en_verdad": 27795
+    "theorem": 16628,
+    "lemma": 6492,
+    "alias": 232,
+    "generado": 3925,
+    "sin fuente": 2157,
+    "documentados": 4686,
+    "fibra_en_verdad": 29434
    },
    "corolarios": [
+    "ContinuousLinearMap.exist_extension_of_finiteDimensional_range",
     "LinearMap.ker_le_of_iterateMapComap_eq_succ",
     "Submodule.card_quotient_mul_card_quotient"
    ],
@@ -18817,10 +18874,6 @@
      "es": "estructura"
     },
     {
-     "nombre": "QuotientGroup",
-     "es": "falta"
-    },
-    {
      "nombre": "QuotientGroup.mk",
      "es": "def"
     }
@@ -19070,10 +19123,6 @@
     {
      "nombre": "Affine.Triangle",
      "es": "def"
-    },
-    {
-     "nombre": "EuclideanGeometry",
-     "es": "falta"
     },
     {
      "nombre": "EuclideanGeometry.angle",

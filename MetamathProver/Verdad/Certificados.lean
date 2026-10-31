@@ -6,7 +6,7 @@ import MetamathProver.Verdad.Relaciones
 
 GENERADO por `scripts/verdad_en_lean.py`: no se edita a mano.
 
-Grafo 367 nodos / 1687 morfismos (huella fb89bc8faaf214f9), Mathlib 401ee04251820d5c3604d9fb076a31c70690eb55, 2026-10-14.
+Grafo 367 nodos / 1687 morfismos (huella 10e5efafaddfd4f4), Mathlib 401ee04251820d5c3604d9fb076a31c70690eb55, 2026-10-29.
 
 Cada `afirma "a" "b"` es una dependencia del modelo que Lean dio por
 verdadera: alguna constante que denota a `b` extiende o usa a alguna que
@@ -26,7 +26,7 @@ denota "adjunctions" ["CategoryTheory.Adjunction"]
 denota "affine-varieties" ["AlgebraicGeometry.AffineScheme"]
 denota "algebraic-geometry" ["AlgebraicGeometry.Scheme"]
 denota "algebraic-number-theory" ["NumberField", "FunctionField", "NumberField.RingOfIntegers"]
-denota "algebraic-topology" ["FundamentalGroupoid", "Path.Homotopy", "TopCat", "TopCat.CWComplex", "Topology.RelCWComplex", "Topology.CWComplex"]
+denota "algebraic-topology" ["FundamentalGroupoid", "Path.Homotopy", "TopCat", "Topology.RelCWComplex", "TopCat.CWComplex", "Topology.CWComplex"]
 denota "arithmetic-geometry" ["AlgebraicGeometry.Scheme", "AlgebraicGeometry.IsSeparated", "AlgebraicGeometry.LocallyOfFiniteType"]
 denota "banach-spaces" ["NormedSpace", "CompleteSpace"]
 denota "bases-and-dimension" ["Module.Basis", "LinearIndependent", "Module.finrank"]
@@ -38,7 +38,7 @@ denota "character-theory" ["FDRep.character"]
 denota "collinearity-coplanarity" ["Collinear", "Coplanar"]
 denota "commutative-algebra" ["CommRing", "Ideal", "Ideal.span", "CommRingCat"]
 denota "compactness" ["CompactSpace", "IsCompact", "CompHaus"]
-denota "complex-analysis" ["AnalyticOnNhd", "DifferentiableOn"]
+denota "complex-analysis" ["Complex", "AnalyticOnNhd", "DifferentiableOn"]
 denota "complex-geometry" ["IsManifold"]
 denota "conditional-expectation" ["MeasureTheory.condExp"]
 denota "conformal-maps" ["IsConformalMap"]
@@ -84,7 +84,7 @@ denota "graph-coloring" ["SimpleGraph.Coloring"]
 denota "graph-theory" ["SimpleGraph"]
 denota "group-actions" ["MulAction", "Action"]
 denota "group-homomorphisms" ["MonoidHom"]
-denota "group-theory" ["Group", "Subgroup", "MonoidHom", "GrpCat", "DivInvMonoid", "SubNegMonoid", "InvolutiveInv", "InvolutiveNeg", "InvOneClass", "NegZeroClass", "DivInvOneMonoid", "SubNegZeroMonoid", "DivisionMonoid", "SubtractionMonoid", "DivisionCommMonoid", "SubtractionCommMonoid", "AddGroup"]
+denota "group-theory" ["Group", "orderOf", "IsCyclic", "Subgroup", "MonoidHom", "GrpCat", "DivInvMonoid", "SubNegMonoid", "InvolutiveInv", "InvolutiveNeg", "InvOneClass", "NegZeroClass", "DivInvOneMonoid", "SubNegZeroMonoid", "DivisionMonoid", "SubtractionMonoid", "DivisionCommMonoid", "SubtractionCommMonoid", "AddGroup"]
 denota "harmonic-analysis" ["PontryaginDual"]
 denota "hereditarily-finite-sets" ["Lists"]
 denota "higher-category-theory" ["CategoryTheory.Bicategory", "SSet.Quasicategory"]
@@ -109,7 +109,7 @@ denota "lie-algebras" ["LieAlgebra"]
 denota "lie-groups" ["LieGroup"]
 denota "limits" ["CategoryTheory.Limits.Cone", "CategoryTheory.Limits.HasLimits"]
 denota "limits-continuity" ["ContinuousAt"]
-denota "linear-algebra" ["Module", "LinearMap", "Matrix", "ModuleCat", "FGModuleCat"]
+denota "linear-algebra" ["Submodule", "Module", "LinearMap", "Matrix", "ModuleCat", "FGModuleCat"]
 denota "localization" ["IsLocalization"]
 denota "markov-chains" ["ProbabilityTheory.Kernel", "PMF"]
 denota "martingale-theory" ["MeasureTheory.Martingale", "MeasureTheory.Filtration"]
@@ -342,6 +342,7 @@ afirma "commutative-algebra" "different-ideal"
 afirma "commutative-algebra" "field-theory"
 afirma "commutative-algebra" "homogeneous-ideals"
 afirma "commutative-algebra" "homogeneous-localization"
+afirma "complex-analysis" "upper-half-plane"
 afirma "derivations" "left-invariant-derivations"
 afirma "differential-geometry" "lie-groups"
 afirma "division-rings" "field-theory"
@@ -392,6 +393,7 @@ afirma "point-set-topology" "differential-geometry"
 afirma "point-set-topology" "differential-topology"
 afirma "point-set-topology" "functional-analysis"
 afirma "point-set-topology" "separation-axioms"
+afirma "real-analysis" "complex-analysis"
 afirma "real-analysis" "exponential-logarithm"
 afirma "real-analysis" "metric-spaces"
 afirma "real-analysis" "trigonometric-functions"
@@ -412,7 +414,7 @@ afirma_grano "partial-orders" "intervals"
 afirma_grano "ring-theory" "ordered-rings"
 afirma_grano "ring-theory" "polynomial-rings"
 
-afirma_teorema "complex-analysis" "holomorphic-functions" "AnalyticOnNhd.differentiableOn"
+afirma_teorema "complex-analysis" "holomorphic-functions" "analyticOnNhd_cexp"
 afirma_teorema "exact-sequences" "abelian-categories" "CategoryTheory.Functor.IsHomological.exact"
 afirma_teorema "exact-sequences" "derived-category" "DerivedCategory.HomologySequence.exact₃"
 afirma_teorema "exact-sequences" "homological-algebra" "HomologicalComplex.cycles_left_exact"
@@ -423,7 +425,7 @@ afirma_teorema "ideals-quotient-rings" "noetherian-rings" "IsNoetherianRing.of_p
 afirma_teorema "ideals-quotient-rings" "unique-factorization" "Ideal.uniqueFactorizationMonoid"
 afirma_teorema "limits-continuity" "differentiation" "HasDerivAt.continuousAt"
 afirma_teorema "limits-continuity" "riemann-integration" "intervalIntegral.continuousAt_of_dominated_interval"
-afirma_teorema "linear-algebra" "convexity" "LinearMap.convexOn"
+afirma_teorema "linear-algebra" "convexity" "Submodule.convex"
 afirma_teorema "module-theory" "exact-sequences" "ModuleCat.shortComplex_exact"
 afirma_teorema "module-theory" "projective-injective-modules" "ModuleCat.ulift_injective_of_injective"
 afirma_teorema "ordered-rings" "real-analysis" "Real.instIsOrderedRing"
@@ -431,7 +433,6 @@ afirma_teorema "point-set-topology" "ergodic-theory" "MonoidHom.ergodic_of_dense
 afirma_teorema "point-set-topology" "holder-continuity" "HolderWith.continuous"
 afirma_teorema "point-set-topology" "sheafed-space-complexes" "AlgebraicGeometry.LocallyRingedSpace.HasCoequalizer.imageBasicOpen_image_open"
 afirma_teorema "probability-theory" "martingale-theory" "ProbabilityTheory.Kernel.martingale_densityProcess"
-afirma_teorema "real-analysis" "complex-analysis" "analyticOnNhd_log"
 afirma_teorema "real-analysis" "differential-geometry" "instIsManifoldIcc"
 afirma_teorema "real-analysis" "limits-continuity" "ContinuousAt.pathExtend"
 afirma_teorema "real-analysis" "measure-theory" "Real.integrable_sinc"

@@ -404,12 +404,12 @@ VEREDICTO: dict[str, Etiqueta] = {
         "«cuerpos de numeros», los dos vertices coinciden"),
     "algebraic-topology": _e(
         C, "un CW-complejo", "aplicaciones continuas",
-        "TopCat, RelCWComplex, TopCat.CWComplex",
+        # curacion del 29-10-2026: `RelCWComplex` vive en `Topology`, y la
+        # identidad lleva ya el nombre real (comprobado con #check)
+        "TopCat, Topology.RelCWComplex, TopCat.CWComplex",
         "si significara «espacio topologico» seria el mismo vertice que "
         "point-set-topology",
         teoria="FundamentalGroupoid, Path.Homotopy",
-        # tanda 3: `RelCWComplex` vive en `Topology`; el prompt ya lo filtra
-        # (`Nucleo._MATHLIB_INVALIDOS`) y la denotacion gana el nombre real
         anclas="Topology.RelCWComplex, Topology.CWComplex"),
     "arithmetic-geometry": _e(
         C, "un esquema separado y de tipo finito sobre Spec A_K",
@@ -510,7 +510,10 @@ VEREDICTO: dict[str, Etiqueta] = {
         C, "un dominio de C, o una superficie de Riemann",
         "aplicaciones holomorfas", "AnalyticOnNhd, DifferentiableOn",
         "subcategoria plena de complex-geometry (dimension 1); sus clases de "
-        "isomorfia son el teorema de la aplicacion de Riemann"),
+        "isomorfia son el teorema de la aplicacion de Riemann",
+        # curacion del 29-10-2026: ningun nodo denotaba ℂ, y `Complex` era el
+        # hueco mas claro del censo de R+B (10 consultas que verifican)
+        teoria="Complex, AnalyticOnNhd, DifferentiableOn"),
     "complex-geometry": _e(
         # Mismo caso que `cic`: "IsManifold con modelo complejo" es prosa y
         # se ofrecia entera como identificador. El nombre real es
@@ -551,7 +554,11 @@ VEREDICTO: dict[str, Etiqueta] = {
         C, "una extension de Galois finita de k", "k-homomorfismos",
         "IsGalois, IntermediateField"),
     "group-theory": _e(C, "un grupo", "homomorfismos", "GrpCat",
-        teoria="Group, Subgroup, MonoidHom",
+        # curacion del 29-10-2026: el orden de un elemento y los grupos
+        # ciclicos (12 consultas de R+B) entran en las tres plazas que llegan
+        # al prompt; `Subgroup` y `MonoidHom` el modelo ya los usa sin que se
+        # los ofrezcan (45 de 45; `MonoidHom` 70 ofertas y 4 usos)
+        teoria="Group, orderOf, IsCyclic, Subgroup, MonoidHom",
         # tanda 3: las clases de la jerarquia que denotan este concepto
         anclas="DivInvMonoid, SubNegMonoid, InvolutiveInv, InvolutiveNeg, "
                "InvOneClass, NegZeroClass, DivInvOneMonoid, SubNegZeroMonoid, "
@@ -587,9 +594,9 @@ VEREDICTO: dict[str, Etiqueta] = {
         "inconsistente. UNICA etiqueta excluida por fundamento, no por biblioteca"),
     "ideals-quotient-rings": _e(
         S, "un ideal de R (reticulo completo)",
-        "inclusiones; R ↦ R/I es el funtor", "Ideal, Ideal.Quotient",
-        # tanda 3: `Ideal.Quotient` es un espacio de nombres; la flecha R -> R/I
-        anclas="Ideal.Quotient.mk"),
+        # `Ideal.Quotient` es un espacio de nombres; la identidad lleva desde
+        # la curacion del 29-10-2026 la flecha R -> R/I, que si es constante
+        "inclusiones; R ↦ R/I es el funtor", "Ideal, Ideal.Quotient.mk"),
     "measure-theory": _e(
         C, "un espacio MEDIBLE (no un espacio de medida)",
         "nucleos (CategoryTheory.Kleisli de la monada de MeasCat.Giry)",
@@ -765,7 +772,9 @@ VEREDICTO: dict[str, Etiqueta] = {
                                "MeasureTheory.integral"),
     "linear-algebra": _e(C, "un espacio vectorial", "aplicaciones lineales",
                          "ModuleCat, FGModuleCat",
-        teoria="Module, LinearMap, Matrix"),
+        # curacion del 29-10-2026: los subespacios (9 consultas de R+B con
+        # `Submodule`, que ningun nodo ofrecia) entran primero
+        teoria="Submodule, Module, LinearMap, Matrix"),
     "localization": _e(F, "", "S^-1 R; y la localizacion de categorias",
                        "IsLocalization"),
     "markov-chains": _e(C, "un objeto con un endomorfismo en la categoria de nucleos",
@@ -858,10 +867,10 @@ VEREDICTO: dict[str, Etiqueta] = {
                                "", "MeasureTheory.Filtration, MeasureTheory.Adapted"),
     "subgroups-cosets": _e(C, "un subgrupo de G; forman un reticulo completo",
                            "inclusiones; G/H es el G-conjunto asociado",
-                           "Subgroup, QuotientGroup",
-                           # tanda 3: `QuotientGroup` es un espacio de
-                           # nombres; la proyeccion G -> G/H
-                           anclas="QuotientGroup.mk"),
+                           # `QuotientGroup` es un espacio de nombres; desde la
+                           # curacion del 29-10-2026 la identidad lleva la
+                           # proyeccion G -> G/H, que si es constante
+                           "Subgroup, QuotientGroup.mk"),
     "sylow-theory": _e(C, "un p-subgrupo de Sylow de G",
                        "conjugaciones: es un GRUPOIDE CONEXO (2.º teorema)",
                        "Sylow, Sylow.mulAction"),
@@ -872,10 +881,10 @@ VEREDICTO: dict[str, Etiqueta] = {
     "topos-theory": _e(C, "un topos", "morfismos geometricos",
                        "CategoryTheory.Classifier, CategoryTheory.Sheaf", "sin topos elemental"),
     "triangle-geometry": _e(C, "un 2-simplex afin", "semejanzas",
-                            "Affine.Triangle, EuclideanGeometry",
-                            # tanda 3: `EuclideanGeometry` es un espacio de
-                            # nombres; el angulo de un triangulo
-                            anclas="EuclideanGeometry.angle"),
+                            # `EuclideanGeometry` es un espacio de nombres;
+                            # desde la curacion del 29-10-2026 la identidad
+                            # lleva el angulo de un triangulo
+                            "Affine.Triangle, EuclideanGeometry.angle"),
     # DOS CORRECCIONES EN UNA ETIQUETA, que gastaba dos plazas y no resolvia
     # ninguna. `Turing.TM0` es un espacio de nombres; la maquina es
     # `Turing.TM0.Machine`, en Mathlib.Computability.PostTuringMachine desde

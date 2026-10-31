@@ -399,24 +399,50 @@ MEDICIONES = (
     # cada clase que denota un concepto; se rehace con
     # `python -m scripts.teorias_en_lean`
     "teorias.json",
-    # la campaña central repetida con Haiku 5.5 sobre el sistema de octubre
-    # (25-10-2026), con el suelo tal cual —el código del modelo con Mathlib
-    # entera— y la primera formalización de cada rama compilada igual; la
-    # campaña cuesta API, y el análisis y las ramas se rehacen sin ella con
-    # `python -m scripts.analisis_campana --campana
-    # data/campana_haiku_2026-10-25.json` (más el suelo y las grabaciones de
-    # ese día) y `python -m scripts.ramas_con_mathlib_entera`
-    "analisis_campana_haiku_2026-10-25.json",
-    "ramas_con_mathlib_entera_haiku_2026-10-25.json",
     # el carcaj dentro de Cat (25-10-2026): cada concepto con la categoría que
     # es la comprensión de su clase y cada flecha como instancia, funtor sobre
     # Type o funtor sin más; el certificado (Verdad/CarcajEnCatCertificado.lean)
     # es del mismo grafo. Se rehace con `python -m scripts.carcaj_en_cat`
     "carcaj_en_cat.json",
-    # el censo del paso consulta → Lean (26-10-2026): lo que usan las 80
-    # primeras formalizaciones del 25-10 frente a lo que el grafo denota,
-    # elige y ofrece; las propuestas de curación salen de aquí. Se rehace con
-    # `python -m scripts.censo_de_la_transicion`
+    # la tanda del banco con el grafo curado (29-10-2026, «ampliar los que
+    # hay»): las 392 en completo, mitades X e Y, contra los mismos suelos sin
+    # cortar. La tanda cuesta API (`python -m scripts.tanda_de_la_transicion
+    # --mitades XY --ejecutar`); el análisis, el censo y la comparación con el
+    # juez se rehacen sin ella con `python -m scripts.analisis_del_banco
+    # --mitades XY` (y X, Y), `python -m scripts.censo_de_la_transicion --banco
+    # --mitades XY` y `python -m scripts.comparacion_simetrica --campana …
+    # --suelo … --salida data/comparacion_simetrica_banco_curado_2026-10-29.json`
+    "analisis_del_banco_curado_a_2026-10-29.json",
+    "analisis_del_banco_curado_b_2026-10-29.json",
+    "analisis_del_banco_curado_2026-10-29.json",
+    "censo_del_banco_curado_2026-10-29.json",
+    "comparacion_simetrica_banco_curado_2026-10-29.json",
+    # el grafo contra ningún grafo (30-10-2026): completo contra la rama sin
+    # vocabulario, en las 285 consultas donde el grafo curado ofrece nombres
+    # (data/banco_con_nombres_curado_2026-10-30.json). La rama cuesta API; la
+    # comparación se rehace con `python -m scripts.comparacion_simetrica
+    # --contra sin-vocabulario --suelo data/campana_banco_curado_sin_vocabulario_2026-10-30.json …`
+    "comparacion_simetrica_sin_vocabulario_2026-10-30.json",
+    # la forma en cada orden, decidida por el kernel: los colímites del orden
+    # de estudio, del de Lean y de lo certificado. Fuera de esta lista hasta el
+    # 31-10-2026: seguía con la huella del 04-10 y solo lo vio un test. Se
+    # rehace con `python -m scripts.forma_sobre_verdad` (unos 15 min de
+    # Lean, sin Mathlib), nunca junto a una tanda
+    "forma_sobre_verdad.json",
+)
+
+#: Mediciones del grafo de ANTES de la curación del 29-10-2026 (huella
+#: fb89bc8faaf214f9: los mismos 367 nodos y 1687 morfismos, otros nombres de
+#: trabajo). Son historia, no referencia viva: se guardan porque contra ellas
+#: se midió la curación (154 → 153 con el juez, sin efecto detectable), y el
+#: chequeo 7 no les pide el grafo de hoy. Citarlas como cifra de hoy es el
+#: fallo que el chequeo 7 existe para evitar: se citan con su fecha.
+DEL_GRAFO_ANTERIOR = (
+    # la campaña central repetida con Haiku 5.5 sobre el sistema de octubre
+    # (25-10-2026), con el suelo tal cual, y su censo del paso consulta → Lean
+    # (26-10-2026), del que salieron las propuestas de curación
+    "analisis_campana_haiku_2026-10-25.json",
+    "ramas_con_mathlib_entera_haiku_2026-10-25.json",
     "censo_de_la_transicion_haiku_2026-10-25.json",
     # la tanda del banco (26-10-2026): primero A —las 123 consultas que había
     # en español— y después B, el resto de ProofNet. La tanda cuesta API
@@ -445,6 +471,10 @@ MEDICIONES = (
     # `python -m scripts.comparacion_simetrica --campana … --suelo … --salida …`
     "comparacion_simetrica_banco_b_2026-10-27.json",
     "comparacion_simetrica_banco_rb_2026-10-27.json",
+    # las dos que cuestan API, tal como se midieron (18-10 y 23-10-2026);
+    # se repitieron con el grafo curado el 30-10 en sus nombres de siempre
+    "traductor_local_contra_claude_2026-10-18.json",
+    "mapas_en_la_verificacion_2026-10-23.json",
 )
 
 
@@ -560,6 +590,8 @@ def main() -> int:
         print("   %-32s %s" % (rel, motivo))
     if not f:
         print("   (las %d miden el grafo de hoy)" % len(MEDICIONES))
+    print("   %d del grafo anterior, como historia (DEL_GRAFO_ANTERIOR)"
+          % len(DEL_GRAFO_ANTERIOR))
 
     print("\n%s" % ("=" * 62))
     if total:

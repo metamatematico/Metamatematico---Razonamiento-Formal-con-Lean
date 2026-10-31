@@ -4,24 +4,24 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "area_acierta": 1423,
  "area_falla": 935,
  "area_excluidas": 642,
- "sin_skill": 230,
- "skills_por_consulta": 6.946,
- "skill_area_ok": 677,
- "skill_area_mal": 1478,
+ "sin_skill": 1109,
+ "skills_por_consulta": 2.22,
+ "skill_area_ok": 264,
+ "skill_area_mal": 1141,
  "nulo_mayoria_area": "algebra",
- "nulo_mayoria_cruda": 88.58,
+ "nulo_mayoria_cruda": 85.12,
  "nulo_mayoria_equilibrada": 33.33,
  "area_equilibrada": 62.07,
- "skill_area_equilibrada": 39.07,
+ "skill_area_equilibrada": 32.47,
  "distribucion_areas": {
-  "algebra": 1909,
-  "number-theory": 131,
-  "geometry": 115
+  "algebra": 1196,
+  "number-theory": 113,
+  "geometry": 96
  },
  "confusiones": {
   "algebra->lean-tactics": 229,
@@ -46,25 +46,25 @@
   "algebra->proof-strategies": 2
  },
  "mas_activadas": {
-  "mathlib-analysis-boxintegral": 458,
-  "mathlib-data-nat": 420,
-  "mathlib-algebraicgeometry-ellipticcurve": 307,
-  "mathlib-geometry-euclidean": 262,
+  "area-numbertheory": 443,
+  "area-geometry": 238,
   "p-adic-valuations": 216,
-  "mathlib-combinatorics-additive": 215,
   "real-analysis": 195,
-  "mathlib-order-succpred": 182,
-  "triangle-geometry": 180,
-  "left-invariant-derivations": 160,
-  "mathlib-topology-order": 151,
-  "mathlib-algebra-mvpolynomial": 140,
-  "mathlib-data-real": 138,
+  "area-analysis": 161,
+  "triangle-geometry": 148,
   "elementary-number-theory": 134,
-  "upper-half-plane": 132,
-  "mathlib-data-list": 124,
+  "upper-half-plane": 133,
   "unit-circle": 107,
-  "mathlib-algebra-order": 105,
-  "sequences-series": 103,
-  "partitions": 101
+  "area-algebra": 106,
+  "sequences-series": 104,
+  "partitions": 103,
+  "circle-geometry": 97,
+  "probability-theory": 82,
+  "divisibility-gcd": 80,
+  "left-invariant-derivations": 72,
+  "inner-product-spaces": 71,
+  "bases-and-dimension": 70,
+  "area-algebraicgeometry": 68,
+  "area-linearalgebra": 67
  }
 }

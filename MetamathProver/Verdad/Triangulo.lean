@@ -1,5 +1,5 @@
 -- GENERADO por scripts/triangulo_en_lean.py: no editar a mano.
--- Grafo: 367 nodos · 1687 morfismos · huella fb89bc8faaf214f9
+-- Grafo: 367 nodos · 1687 morfismos · huella 10e5efafaddfd4f4
 import Mathlib
 import MetamathProver.Verdad.Relaciones
 import MetamathProver.Verdad.LasDosCategorias
@@ -23,7 +23,7 @@ denota_si_existe "adjunctions" ["CategoryTheory.Adjunction"]
 denota_si_existe "affine-varieties" ["AlgebraicGeometry.AffineScheme"]
 denota_si_existe "algebraic-geometry" ["AlgebraicGeometry.Scheme"]
 denota_si_existe "algebraic-number-theory" ["NumberField", "FunctionField", "NumberField.RingOfIntegers"]
-denota_si_existe "algebraic-topology" ["FundamentalGroupoid", "Path.Homotopy", "TopCat", "RelCWComplex", "TopCat.CWComplex", "Topology.RelCWComplex", "Topology.CWComplex"]
+denota_si_existe "algebraic-topology" ["FundamentalGroupoid", "Path.Homotopy", "TopCat", "Topology.RelCWComplex", "TopCat.CWComplex", "Topology.CWComplex"]
 denota_si_existe "arithmetic-geometry" ["AlgebraicGeometry.Scheme", "AlgebraicGeometry.IsSeparated", "AlgebraicGeometry.LocallyOfFiniteType"]
 denota_si_existe "banach-spaces" ["NormedSpace", "CompleteSpace"]
 denota_si_existe "bases-and-dimension" ["Module.Basis", "LinearIndependent", "Module.finrank"]
@@ -38,7 +38,7 @@ denota_si_existe "collinearity-coplanarity" ["Collinear", "Coplanar"]
 denota_si_existe "commutative-algebra" ["CommRing", "Ideal", "Ideal.span", "CommRingCat"]
 denota_si_existe "compactness" ["CompactSpace", "IsCompact", "CompHaus"]
 denota_si_existe "compactness-theorem" ["FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable"]
-denota_si_existe "complex-analysis" ["AnalyticOnNhd", "DifferentiableOn"]
+denota_si_existe "complex-analysis" ["Complex", "AnalyticOnNhd", "DifferentiableOn"]
 denota_si_existe "complex-geometry" ["IsManifold"]
 denota_si_existe "conditional-expectation" ["MeasureTheory.condExp"]
 denota_si_existe "conformal-maps" ["IsConformalMap"]
@@ -85,7 +85,7 @@ denota_si_existe "graph-coloring" ["SimpleGraph.Coloring"]
 denota_si_existe "graph-theory" ["SimpleGraph"]
 denota_si_existe "group-actions" ["MulAction", "Action"]
 denota_si_existe "group-homomorphisms" ["MonoidHom"]
-denota_si_existe "group-theory" ["Group", "Subgroup", "MonoidHom", "GrpCat", "DivInvMonoid", "SubNegMonoid", "InvolutiveInv", "InvolutiveNeg", "InvOneClass", "NegZeroClass", "DivInvOneMonoid", "SubNegZeroMonoid", "DivisionMonoid", "SubtractionMonoid", "DivisionCommMonoid", "SubtractionCommMonoid", "AddGroup"]
+denota_si_existe "group-theory" ["Group", "orderOf", "IsCyclic", "Subgroup", "MonoidHom", "GrpCat", "DivInvMonoid", "SubNegMonoid", "InvolutiveInv", "InvolutiveNeg", "InvOneClass", "NegZeroClass", "DivInvOneMonoid", "SubNegZeroMonoid", "DivisionMonoid", "SubtractionMonoid", "DivisionCommMonoid", "SubtractionCommMonoid", "AddGroup"]
 denota_si_existe "harmonic-analysis" ["PontryaginDual"]
 denota_si_existe "hereditarily-finite-sets" ["Lists"]
 denota_si_existe "higher-category-theory" ["CategoryTheory.Bicategory", "SSet.Quasicategory"]
@@ -97,7 +97,7 @@ denota_si_existe "homogeneous-localization" ["HomogeneousLocalization"]
 denota_si_existe "homological-algebra" ["HomologicalComplex", "DerivedCategory"]
 denota_si_existe "homological-algebra-cat" ["CategoryTheory.Abelian"]
 denota_si_existe "ideal-class-group" ["ClassGroup"]
-denota_si_existe "ideals-quotient-rings" ["Ideal", "Ideal.Quotient", "Ideal.Quotient.mk"]
+denota_si_existe "ideals-quotient-rings" ["Ideal", "Ideal.Quotient.mk"]
 denota_si_existe "inclusion-exclusion" ["Finset.inclusion_exclusion_card_biUnion", "Finset.inclusion_exclusion_sum_biUnion", "IncidenceAlgebra"]
 denota_si_existe "infinite-places" ["NumberField.InfinitePlace"]
 denota_si_existe "inner-product-spaces" ["InnerProductSpace"]
@@ -112,7 +112,7 @@ denota_si_existe "lie-groups" ["LieGroup"]
 denota_si_existe "limit-theorems" ["ProbabilityTheory.strong_law_ae"]
 denota_si_existe "limits" ["CategoryTheory.Limits.Cone", "CategoryTheory.Limits.HasLimits"]
 denota_si_existe "limits-continuity" ["ContinuousAt"]
-denota_si_existe "linear-algebra" ["Module", "LinearMap", "Matrix", "ModuleCat", "FGModuleCat"]
+denota_si_existe "linear-algebra" ["Submodule", "Module", "LinearMap", "Matrix", "ModuleCat", "FGModuleCat"]
 denota_si_existe "localization" ["IsLocalization"]
 denota_si_existe "markov-chains" ["ProbabilityTheory.Kernel", "PMF"]
 denota_si_existe "martingale-theory" ["MeasureTheory.Martingale", "MeasureTheory.Filtration"]
@@ -173,11 +173,11 @@ denota_si_existe "solvable-groups" ["IsSolvable"]
 denota_si_existe "spectral-theory" ["spectrum", "ContinuousFunctionalCalculus"]
 denota_si_existe "splitting-fields" ["Polynomial.SplittingField", "Polynomial.IsSplittingField"]
 denota_si_existe "stochastic-processes" ["MeasureTheory.Filtration", "MeasureTheory.Adapted"]
-denota_si_existe "subgroups-cosets" ["Subgroup", "QuotientGroup", "QuotientGroup.mk"]
+denota_si_existe "subgroups-cosets" ["Subgroup", "QuotientGroup.mk"]
 denota_si_existe "sylow-theory" ["Sylow", "Sylow.mulAction"]
 denota_si_existe "tensor-products" ["TensorProduct"]
 denota_si_existe "topos-theory" ["CategoryTheory.Classifier", "CategoryTheory.Sheaf"]
-denota_si_existe "triangle-geometry" ["Affine.Triangle", "EuclideanGeometry", "EuclideanGeometry.angle"]
+denota_si_existe "triangle-geometry" ["Affine.Triangle", "EuclideanGeometry.angle"]
 denota_si_existe "trigonometric-functions" ["Real.sin", "Real.cos", "Real.tan"]
 denota_si_existe "turing-degrees" ["TuringDegree"]
 denota_si_existe "turing-machines" ["Turing.TM0.Machine"]
@@ -1032,7 +1032,7 @@ def directoLean_3 : List (String × String × String) :=
    ("probability-theory", "martingale-theory", "sin relación"),
    ("probability-theory", "probabilistic-method", "sin denotación"),
    ("proof-theory", "incompleteness", "sin denotación"),
-   ("real-analysis", "complex-analysis", "sin relación"),
+   ("real-analysis", "complex-analysis", "verdadera"),
    ("real-analysis", "convex-optimization", "sin denotación"),
    ("real-analysis", "differential-geometry", "sin relación"),
    ("real-analysis", "exponential-logarithm", "verdadera"),
@@ -1563,7 +1563,7 @@ def directoEstudio_2 : List (String × String × String) :=
    ("complex-analysis", "analytic-number-theory", "sin denotación"),
    ("complex-analysis", "complex-geometry", "sin relación"),
    ("complex-analysis", "holomorphic-functions", "sin relación"),
-   ("complex-analysis", "upper-half-plane", "sin relación"),
+   ("complex-analysis", "upper-half-plane", "verdadera"),
    ("computability-theory", "computational-complexity", "sin denotación"),
    ("computability-theory", "formal-languages", "sin denotación"),
    ("computability-theory", "partial-functions", "sin denotación"),
@@ -1749,7 +1749,7 @@ def directoEstudio_3 : List (String × String × String) :=
    ("quotient-groups", "solvable-groups", "sin relación"),
    ("random-variables", "conditional-expectation", "sin relación"),
    ("random-variables", "limit-theorems", "sin relación"),
-   ("real-analysis", "complex-analysis", "sin relación"),
+   ("real-analysis", "complex-analysis", "verdadera"),
    ("real-analysis", "convex-optimization", "sin denotación"),
    ("real-analysis", "differential-geometry", "sin relación"),
    ("real-analysis", "exponential-logarithm", "verdadera"),

@@ -1756,5 +1756,1679 @@
 "id": "Munkres|exercise_13_4b2",
 "fiel": true,
 "motivo": "El teorema formaliza exactamente la existencia y unicidad de la mayor topología contenida en todas las F i, usando el ínfimo ⨅ en el orden de inclusión de abier"
+},
+"e23235fbd7639626": {
+"rama": "completo",
+"id": "caso-01",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que todo subgrupo H de un grupo cíclico G es cíclico, con la generalidad pedida."
+},
+"db7ef767e9fc4d86": {
+"rama": "completo",
+"id": "caso-03",
+"fiel": true,
+"motivo": "El teorema afirma, para cualquier familia de subgrupos, que existe un subgrupo cuyo conjunto subyacente es su intersección, que es exactamente lo que pide la pr"
+},
+"c6cc4567680b191d": {
+"rama": "completo",
+"id": "caso-04",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que para todo grupo finito G y todo x en G, el orden de x divide al cardinal de G, que es lo que pide la pregunta."
+},
+"724d1c465c05cc2e": {
+"rama": "completo",
+"id": "caso-06",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que √2 es irracional (Irrational (Real.sqrt 2)), que es lo que pide la pregunta; los comentarios extra no alteran la afirmación f"
+},
+"1c945dde4aa863b1": {
+"rama": "completo",
+"id": "caso-07",
+"fiel": true,
+"motivo": "El teorema `Countable ℚ` expresa exactamente que los racionales son numerables, que es lo que pide la pregunta; la instancia `inferInstance` lo demuestra sin ta"
+},
+"60a587efb13bca2c": {
+"rama": "completo",
+"id": "caso-08",
+"fiel": true,
+"motivo": "El teorema formaliza para n natural no nulo la existencia de factorización en primos y la unicidad salvo orden (vía Perm con primeFactorsList), que es el teorem"
+},
+"c163769b8dd717d2": {
+"rama": "completo",
+"id": "caso-09",
+"fiel": true,
+"motivo": "El teorema afirma que Set ℕ (el conjunto de partes de ℕ) no es Countable, que es exactamente lo pedido; la prueba por Cantor es coherente con el enunciado."
+},
+"9209c6fe1d60edfd": {
+"rama": "completo",
+"id": "caso-10",
+"fiel": true,
+"motivo": "El teorema afirma que toda sucesión u : ℕ → ℝ de Cauchy converge a un límite real, que es exactamente lo que pide la pregunta; la prueba usa la completitud de ℝ"
+},
+"0ee0d4be929ad5ed": {
+"rama": "completo",
+"id": "caso-11",
+"fiel": true,
+"motivo": "El teorema afirma que la serie de término 1/(n+1), que es la serie armónica con índice desplazado, no es sumable en ℝ, lo que equivale a su divergencia."
+},
+"be08ef5d721c6210": {
+"rama": "completo",
+"id": "caso-12",
+"fiel": true,
+"motivo": "El teorema afirma que la derivada de la función constante (x ↦ c) es idénticamente cero en ℝ, que es exactamente lo que pide la pregunta."
+},
+"532c0fbd79a9aabc": {
+"rama": "completo",
+"id": "caso-13",
+"fiel": true,
+"motivo": "Formaliza que toda función f : ℝ → ℝ diferenciable en todo punto es continua, que es la lectura estándar de la pregunta; el código tiene el mismo contenido, sol"
+},
+"65f434dbb0e89849": {
+"rama": "completo",
+"id": "caso-14",
+"fiel": true,
+"motivo": "El teorema afirma que una función continua f : X → ℝ alcanza su máximo sobre un compacto K no vacío, que es el teorema de Weierstrass pedido; la hipótesis de no"
+},
+"ce2777ea34fc0749": {
+"rama": "completo",
+"id": "caso-16",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que la unión de dos conjuntos abiertos en un espacio topológico es abierta, que es lo que pide la pregunta."
+},
+"0ff427b3cdfef15e": {
+"rama": "completo",
+"id": "caso-17",
+"fiel": true,
+"motivo": "El teorema afirma que todo espacio vectorial sobre un anillo de división K admite una base (existe ι con Module.Basis ι K V), que es la afirmación pedida, gener"
+},
+"c1b67a05092dc12a": {
+"rama": "completo",
+"id": "caso-18",
+"fiel": true,
+"motivo": "El teorema afirma que det(P⁻¹AP) = det(A) con P invertible (det P ≠ 0) sobre ℝ, que es exactamente la invariancia del determinante bajo semejanza pedida, genera"
+},
+"af6e38b7cf1e4b3a": {
+"rama": "completo",
+"id": "caso-20",
+"fiel": true,
+"motivo": "Asume anillo conmutativo con unidad (convención habitual de «anillo» en el contexto) y concluye que todo elemento no nulo tiene inverso, que es lo que significa"
+},
+"0ea843f6a09cf63f": {
+"rama": "completo",
+"id": "caso-21",
+"fiel": false,
+"motivo": "El enunciado es trivial: `Spec R` es un esquema por definición en Mathlib y la prueba es `rfl`, así que no formaliza el contenido de que toda variedad afín es u"
+},
+"e39b2721e6de36cb": {
+"rama": "completo",
+"id": "Munkres|exercise_22_2a",
+"fiel": false,
+"motivo": "El código demuestra que p es sobreyectiva y que la preimagen abierta implica abierto (una propiedad de cociente), pero no formaliza la definición de aplicación "
+},
+"341e50351cfda9af": {
+"rama": "completo",
+"id": "Axler|exercise_5_1",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente que, para T lineal y una familia finita de subespacios T-invariantes, la suma (supremo) de los subespacios es T-invariante, con"
+},
+"611d0c9157d014fb": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_3_1_22b",
+"fiel": true,
+"motivo": "El teorema afirma que para un conjunto no vacío arbitrario S de subgrupos normales de G, sInf S es normal, sin hipótesis de numerabilidad, que es exactamente lo"
+},
+"485ab112d6addd36": {
+"rama": "completo",
+"id": "Rudin|exercise_4_1a",
+"fiel": true,
+"motivo": "El teorema afirma la existencia de una f con la propiedad del límite de f(x+h)-f(x-h) en 0 igual a 0 para todo x, y que f no es continua, que es exactamente lo "
+},
+"3351aed8363d68ea": {
+"rama": "completo",
+"id": "Rudin|exercise_1_14",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la pregunta: si ‖z‖ = 1 (equivalente a z z̄ = 1), entonces ‖1+z‖² + ‖1−z‖² = 4, que es el valor que se pide calcular."
+},
+"98ba693f9db88322": {
+"rama": "completo",
+"id": "Axler|exercise_1_4",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que en un espacio vectorial V sobre un cuerpo F, si a•w = 0 entonces a = 0 o w = 0, que es lo que pide la pregunta."
+},
+"c8558b50bc8184c1": {
+"rama": "completo",
+"id": "Herstein|exercise_4_1_19",
+"fiel": true,
+"motivo": "El enunciado afirma que el conjunto de cuaterniones x con x*x = -1 es infinito, que es exactamente lo que pide la pregunta."
+},
+"06b06a4133b2bbfe": {
+"rama": "completo",
+"id": "Artin|exercise_2_11_3",
+"fiel": true,
+"motivo": "El teorema afirma que todo grupo finito de orden par contiene un elemento de orden 2, que es exactamente lo que pide la pregunta (vía el teorema de Cauchy)."
+},
+"deebde47ec525912": {
+"rama": "completo",
+"id": "Herstein|exercise_2_1_18",
+"fiel": true,
+"motivo": "El teorema afirma que todo grupo finito de orden par tiene un elemento distinto de la identidad con a = a⁻¹, que es exactamente lo que pide la pregunta."
+},
+"9576129dd421cdd1": {
+"rama": "completo",
+"id": "Artin|exercise_10_2_4",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente (2) ∩ (x) = (2x) en ℤ[x] mediante Ideal.span {2} ⊓ Ideal.span {X} = Ideal.span {2 * X}, sin cambiar la afirmación."
+},
+"2a21d1215b4053a0": {
+"rama": "completo",
+"id": "Rudin|exercise_5_3",
+"fiel": true,
+"motivo": "El teorema asume g diferenciable con |g'| ≤ M y concluye que existe ε0 > 0 tal que, para todo 0 < ε < ε0, x ↦ x + ε·g(x) es inyectiva, que es la afirmación pedi"
+},
+"aaf362cd9e9f1999": {
+"rama": "completo",
+"id": "Pugh|exercise_3_1",
+"fiel": true,
+"motivo": "La hipótesis |f(t)-f(x)| ≤ |t-x|² coincide con la del enunciado, y la conclusión ∀ a b, f a = f b es exactamente la constancia de f pedida."
+},
+"9e21387f425b2248": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_6_11",
+"fiel": true,
+"motivo": "El teorema afirma que existe un isomorfismo de grupos entre A × B y B × A (Nonempty de MulEquiv), que es exactamente lo pedido para grupos arbitrarios."
+},
+"8c0e9088a7216b81": {
+"rama": "completo",
+"id": "Ireland-Rosen|exercise_1_27",
+"fiel": true,
+"motivo": "El teorema enuncia que para todo entero impar n, 8 divide a n²−1, que es exactamente lo pedido; el dominio ℤ es una generalización natural de los impares."
+},
+"616d7f6723e35e2e": {
+"rama": "completo",
+"id": "Rudin|exercise_3_2a",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente el límite de √(n²+n) − n cuando n tiende a infinito igual a 1/2, sobre ℕ con valores reales, que es lo que pide la pregunta."
+},
+"ff5fee78095ad700": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_7_1_11",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente que en un dominio íntegro conmutativo, x^2=1 implica x=1 o x=-1 (el «±1» de la pregunta), con hipótesis y conclusión correspond"
+},
+"72ac9642dc541baa": {
+"rama": "completo",
+"id": "Pugh|exercise_2_12a",
+"fiel": true,
+"motivo": "El teorema afirma que si p_n converge a L y f es inyectiva, entonces p_{f(k)} converge a L, que es exactamente la afirmación pedida sobre el reordenamiento."
+},
+"7b71c2aa1e92765a": {
+"rama": "completo",
+"id": "Rudin|exercise_4_5b",
+"fiel": true,
+"motivo": "El teorema afirma exactamente la existencia de un E ⊆ ℝ y una f continua en E sin extensión continua a ℝ; el ejemplo E = (0,∞), f = 1/x es un witness válido y l"
+},
+"1c7e4021ad5ce3cf": {
+"rama": "completo",
+"id": "Ireland-Rosen|exercise_1_31",
+"fiel": true,
+"motivo": "El código formaliza en Zsqrtd (-1), es decir ℤ[i], que (1+i)² divide a 2, con el testigo -i, y coincide con la pregunta."
+},
+"c502b196d3f024fe": {
+"rama": "completo",
+"id": "Munkres|exercise_25_9",
+"fiel": true,
+"motivo": "El teorema afirma que existe un subgrupo H de G cuyo conjunto subyacente es la componente conexa de 1 y que es normal, lo que equivale exactamente a decir que C"
+},
+"3cad13cef0e977e4": {
+"rama": "completo",
+"id": "Rudin|exercise_4_4a",
+"fiel": true,
+"motivo": "El enunciado formaliza que f(X) ⊆ cl(f(E)), que equivale a que f(E) sea denso en f(X), usando la hipótesis de continuidad de f y la densidad de E; la función g "
+},
+"94c7887f67300381": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_2_4_4",
+"fiel": true,
+"motivo": "El teorema afirma que el subgrupo generado por H \\ {1} (Subgroup.closure) es igual a H, que es exactamente lo que pide la pregunta, y la demostración cubre amba"
+},
+"5ac3d5016e355eb9": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_3_2_8",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente que, para subgrupos finitos H y K con órdenes coprimos, H ⊓ K = ⊥ (intersección trivial), que es la afirmación pedida."
+},
+"a2943abd806fd6b8": {
+"rama": "completo",
+"id": "Herstein|exercise_4_5_25",
+"fiel": true,
+"motivo": "El teorema afirma que, para p primo, la suma de X^i con i de 0 a p-1 es irreducible en ℚ[x], que es exactamente lo que pide la pregunta."
+},
+"d98baac15e536422": {
+"rama": "completo",
+"id": "Herstein|exercise_2_1_27",
+"fiel": true,
+"motivo": "El teorema afirma que existe m>0 natural con a^m = 1 para todo a en un grupo finito G, que es exactamente lo pedido (el neutro e corresponde a 1 en notación mul"
+},
+"5b443177132cd550": {
+"rama": "completo",
+"id": "Axler|exercise_6_3",
+"fiel": true,
+"motivo": "El teorema enuncia la misma desigualdad de Cauchy-Schwarz ponderada para sumas de j=1 a n con reales a_j, b_j, sin hipótesis adicionales ni conclusión trivializ"
+},
+"f1fb473e0bf7654a": {
+"rama": "completo",
+"id": "Artin|exercise_10_7_10",
+"fiel": false,
+"motivo": "La pregunta pide demostrar que M es el único ideal maximal bajo la hipótesis dada, pero el código formaliza la negación de un enunciado universal y solo exhibe "
+},
+"c49d1a3a3bc8c7b4": {
+"rama": "completo",
+"id": "Axler|exercise_1_2",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que ((-1 + √3·i)/2)³ = 1 en ℂ, que es lo que pide la pregunta."
+},
+"5ae6adbe90d6fda0": {
+"rama": "completo",
+"id": "Rudin|exercise_4_11a",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que una función uniformemente continua entre espacios métricos transforma toda sucesión de Cauchy en X en una sucesión de Cauchy "
+},
+"ab0f0d018baec5d1": {
+"rama": "completo",
+"id": "Herstein|exercise_2_7_7",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la pregunta: φ suprayectivo, N normal en G, y la conclusión de que la imagen φ(N) es normal en G'."
+},
+"0d08dff66e6c1a22": {
+"rama": "completo",
+"id": "Rudin|exercise_4_8b",
+"fiel": false,
+"motivo": "El código formaliza la negación (existe un E acotado tal que toda f uniformemente continua en E es acotada), no la afirmación pedida (existe f uniformemente con"
+},
+"459a91b71b519685": {
+"rama": "completo",
+"id": "Artin|exercise_6_8_1",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que ⟨a, b⟩ = ⟨b·a·b², b·a·b³⟩ en un grupo arbitrario G, que es lo que pide la pregunta."
+},
+"419a7e19b9b4ecf3": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_17",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que si el orden de x es n>0 entonces x⁻¹ = x^(n-1), que es lo que pide la pregunta (|x|=n implica x⁻¹=x^(n-1)); la hipótesis 0<n e"
+},
+"ddfa3d0e3cd5bcb4": {
+"rama": "completo",
+"id": "Axler|exercise_6_16",
+"fiel": true,
+"motivo": "Formaliza la equivalencia U^⊥ = {0} ↔ U = V para un subespacio de un espacio de producto interno real de dimensión finita, que es el contexto implícito habitual"
+},
+"bf839c62868b60b2": {
+"rama": "completo",
+"id": "Munkres|exercise_17_4",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación pedida: U abierto y A cerrado implican U \\ A abierto y A \\ U cerrado en un espacio topológico X."
+},
+"7aaf2a7dad16a7f0": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_4_4_8a",
+"fiel": true,
+"motivo": "El teorema formaliza fielmente la pregunta: H ≤ K, H característico en K (invariante bajo todo automorfismo de K), K normal en G, concluyendo H normal en G."
+},
+"1e4fb2a31f9076c6": {
+"rama": "completo",
+"id": "Artin|exercise_10_4_6",
+"fiel": true,
+"motivo": "El teorema afirma que la clase de x ∈ I ⊓ J en R/(I·J) es nilpotente, lo que coincide con la pregunta; el uso de CommRing es el contexto habitual de ideales en "
+},
+"d19beb0202e6d419": {
+"rama": "completo",
+"id": "Rudin|exercise_1_12",
+"fiel": true,
+"motivo": "El teorema para n complejos z : Fin n → ℂ afirma ‖∑ z i‖ ≤ ∑ ‖z i‖, que es exactamente la desigualdad triangular generalizada pedida (la norma de ℂ es el módulo"
+},
+"63b225308b156d72": {
+"rama": "completo",
+"id": "Rudin|exercise_3_6a",
+"fiel": true,
+"motivo": "El enunciado de Lean afirma que las sumas parciales de sqrt(i+1)-sqrt(i) sobre i<n tienden a infinito cuando n→∞, que es exactamente lo que pide la pregunta."
+},
+"6cc8dd9ec8268ca3": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_7_3_16",
+"fiel": true,
+"motivo": "El teorema afirma que para todo x central en R y todo y en S, y·f(x) = f(x)·y, es decir, que f(x) es central en S, lo que equivale a f(Z(R)) ⊆ Z(S) usando la so"
+},
+"3aac2e1125615fa4": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_7_1_15",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que en un anillo con a*a = a para todo a, se cumple a*b = b*a, que es lo que pide la pregunta; la hipótesis es la definición de a"
+},
+"794e0a5b7ad87ead": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_7_3_37",
+"fiel": true,
+"motivo": "El ideal span{p} en ZMod(p^m) es exactamente pZ/p^mZ, y el teorema afirma que alguna potencia n≥1 de ese ideal es ⊥, que es la definición de nilpotente pedida."
+},
+"ccd975d64015c7a9": {
+"rama": "completo",
+"id": "Artin|exercise_2_2_9",
+"fiel": true,
+"motivo": "El teorema afirma que cualquier par de elementos x, y del subgrupo generado por a y b conmuta (xy = yx), que es exactamente que H es abeliano bajo la hipótesis "
+},
+"274033fbe16ba53c": {
+"rama": "completo",
+"id": "Rudin|exercise_3_13",
+"fiel": true,
+"motivo": "El teorema toma f y g con normas sumables y concluye que la serie del producto de Cauchy (suma sobre la antidiagonal) es absolutamente sumable, que es exactamen"
+},
+"25269d5e1268d3a5": {
+"rama": "completo",
+"id": "Pugh|exercise_2_32a",
+"fiel": true,
+"motivo": "Con la topología usual de ℕ (la discreta, que es la que Mathlib asigna por defecto), el teorema afirma exactamente que todo subconjunto es abierto y cerrado, co"
+},
+"608a5f6f69e3803a": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_5",
+"fiel": true,
+"motivo": "El teorema afirma que no todo elemento de ZMod n tiene inverso multiplicativo (por la izquierda), lo que, para un monoide, equivale a que no es un grupo, y es l"
+},
+"b0a1ee42a9a8d271": {
+"rama": "completo",
+"id": "Pugh|exercise_2_29",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que existe una biyección entre los abiertos y los cerrados de un espacio métrico, construida mediante el complemento, que es lo qu"
+},
+"c54f9af4f3f2e843": {
+"rama": "completo",
+"id": "Artin|exercise_2_3_2",
+"fiel": true,
+"motivo": "El teorema afirma que a·b e b·a son conjugados en un grupo arbitrario (IsConj), que es exactamente lo que pide la pregunta; el testigo c = a⁻¹ es correcto, pues"
+},
+"b8673fad4f78277c": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_18",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente las dos equivalencias pedidas: xy = yx ↔ y⁻¹xy = x y y⁻¹xy = x ↔ x⁻¹y⁻¹xy = 1, para x, y en un grupo G arbitrario."
+},
+"df3437b4ffc08a30": {
+"rama": "completo",
+"id": "Ireland-Rosen|exercise_2_4",
+"fiel": false,
+"motivo": "El teorema formaliza la negación de la afirmación pedida (demuestra que la afirmación falla), en lugar de enunciar la propia afirmación de la pregunta sobre el "
+},
+"7b0b07cab9ac4596": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_4",
+"fiel": true,
+"motivo": "El teorema enuncia la asociatividad de la multiplicación en ZMod n para todo n natural y elementos a, b, c, que es exactamente lo que pide la pregunta."
+},
+"4ed79e04cfba77af": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_7_4_27",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que, en un anillo conmutativo con 1 ≠ 0 (modelado con [Nontrivial R]), si a es nilpotente entonces 1 - a*b es unidad para todo b;"
+},
+"1cca8b9d4ee4e7e5": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_5_4_2",
+"fiel": true,
+"motivo": "El enunciado afirma que H es normal si y sólo si el subgrupo generado por los conmutadores g·h·g⁻¹·h⁻¹ (g∈G, h∈H), es decir [G,H], está contenido en H, que es e"
+},
+"64ecd7b3cfd63ffe": {
+"rama": "completo",
+"id": "Artin|exercise_11_2_13",
+"fiel": true,
+"motivo": "El código formaliza exactamente la afirmación: para enteros a, b, si a divide a b en Z[i] = Zsqrtd (-1), entonces a divide a b en Z; la hipótesis no es trivial "
+},
+"a6afae5aa9255394": {
+"rama": "completo",
+"id": "Rudin|exercise_5_5",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la hipótesis (f derivable para x>0, f' → 0 en +∞) y la conclusión pedida (f(x+1)−f(x) → 0 en +∞), sin debilitar ni cambiar la a"
+},
+"135670969ed5bde8": {
+"rama": "completo",
+"id": "Rudin|exercise_3_20",
+"fiel": true,
+"motivo": "El código formaliza exactamente lo pedido: en un espacio métrico X, una sucesión de Cauchy p con una subsucesión estrictamente creciente φ que converge a x impl"
+},
+"1e57715ae3b945a2": {
+"rama": "completo",
+"id": "Herstein|exercise_5_3_7",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que si a² es algebraico sobre F entonces a es algebraico sobre F, con F generalizado como extensión mediante Algebra F K, lo que c"
+},
+"3813a69cf4496a73": {
+"rama": "completo",
+"id": "Rudin|exercise_3_1a",
+"fiel": true,
+"motivo": "El teorema afirma que si s_n converge a L entonces |s_n| converge a |L|, lo que implica exactamente que la convergencia de {s_n} implica la de {|s_n|}, con el l"
+},
+"ae2f5a2e86c436c0": {
+"rama": "completo",
+"id": "Rudin|exercise_4_4b",
+"fiel": true,
+"motivo": "El teorema formaliza el resultado pedido: f y g continuas de X en Y, coincidentes en un subconjunto denso E (la P de la pregunta se interpreta como E) y, por ta"
+},
+"5de6a66e5c2a9279": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_22a",
+"fiel": true,
+"motivo": "El teorema afirma que el orden de x es igual al orden de g⁻¹xg para elementos de un grupo G, que es exactamente lo que pide la pregunta."
+},
+"b154cd7a950f71a1": {
+"rama": "completo",
+"id": "Rudin|exercise_1_4",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la pregunta: para E no vacío en un conjunto parcialmente ordenado, una cota inferior a y una cota superior b satisfacen a ≤ b, "
+},
+"d62a690a0fa789da": {
+"rama": "completo",
+"id": "Rudin|exercise_4_2a",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente f(cl E) ⊆ cl(f(E)) para f continua entre espacios métricos y E arbitrario, que es la afirmación pedida."
+},
+"c42d12afee2f6192": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_20",
+"fiel": true,
+"motivo": "El teorema afirma orderOf x⁻¹ = orderOf x para x en un grupo G, que es exactamente lo que pide la pregunta."
+},
+"6bc0f3f2e8dccb50": {
+"rama": "completo",
+"id": "Axler|exercise_5_4",
+"fiel": true,
+"motivo": "El teorema afirma, para todo escalar c (variable universal) y endomorfismos S, T que conmutan, que si v está en el núcleo de T - c·I entonces S v también, que e"
+},
+"5af470e5a27a5dd0": {
+"rama": "completo",
+"id": "Munkres|exercise_22_2b",
+"fiel": true,
+"motivo": "El teorema afirma que una aplicación continua r: X → A con r(a)=a para todo a∈A es un morfismo cociente (IsQuotientMap), que es exactamente lo que pide la pregu"
+},
+"4cddeaecb254508b": {
+"rama": "completo",
+"id": "Herstein|exercise_5_6_14",
+"fiel": true,
+"motivo": "El teorema afirma que X^(p^n) - X es separable, que es la formalización estándar de que sus raíces son distintas, con la hipótesis n > 0 que la pregunta implíci"
+},
+"9b6243125bc029c2": {
+"rama": "completo",
+"id": "Rudin|exercise_1_18a",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación pedida: para k ≥ 2 y x en ℝ^k existe y ≠ 0 en ℝ^k con producto escalar x·y = 0."
+},
+"792c24fb5d1ce770": {
+"rama": "completo",
+"id": "Rudin|exercise_1_18b",
+"fiel": false,
+"motivo": "La pregunta pide demostrar que para todo x en R^1 no existe y ≠ 0 con x·y = 0, pero el código demuestra la negación (existencia de x e y con y ≠ 0 y x·y = 0), q"
+},
+"7fd72037b5a3f285": {
+"rama": "completo",
+"id": "Munkres|exercise_16_1",
+"fiel": true,
+"motivo": "El enunciado afirma que la topología de A como subespacio de Y (inducida por la inclusión A → Y con la topología de Y) coincide con la de A como subespacio de X"
+},
+"c0fd3ec04f4fd6f8": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_6_17",
+"fiel": true,
+"motivo": "El enunciado formaliza correctamente que g ↦ g⁻¹ es homomorfismo (∀a,b: (ab)⁻¹ = a⁻¹b⁻¹) si y solo si G es conmutativo (∀a,b: ab = ba), que es exactamente lo pe"
+},
+"9b79093f78102014": {
+"rama": "completo",
+"id": "Artin|exercise_10_1_13",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente lo pedido: en un anillo (no necesariamente conmutativo) R, si x es nilpotente entonces 1 + x es una unidad, usando IsNilpotent x "
+},
+"141d321e0264b686": {
+"rama": "completo",
+"id": "Rudin|exercise_1_1a",
+"fiel": true,
+"motivo": "El teorema afirma que la suma de un racional r (no nulo) y un irracional x es irracional, que es exactamente lo pedido; la hipótesis r ≠ 0 es superflua pero no "
+},
+"39d410239992b610": {
+"rama": "completo",
+"id": "Herstein|exercise_4_3_1",
+"fiel": true,
+"motivo": "El teorema afirma que existe un ideal cuyo conjunto subyacente es {x | x·a = 0}, lo que equivale exactamente a demostrar que L(a) es un ideal de R, sin tautolog"
+},
+"aa26d1663af0af80": {
+"rama": "completo",
+"id": "Herstein|exercise_5_1_8",
+"fiel": true,
+"motivo": "Para un cuerpo de característica p ≠ 0, p es primo, así que exigir `Fact p.Prime` y `CharP F p` equivale a la hipótesis de la pregunta; el teorema enuncia (a+b)"
+},
+"e46a8d3e1d6916fd": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_7_1_12",
+"fiel": true,
+"motivo": "El teorema afirma que todo Subring S de un cuerpo K es un dominio de integridad, que es exactamente lo pedido; en Mathlib los subanillos contienen siempre la id"
+},
+"71bcd418df203dc9": {
+"rama": "completo",
+"id": "Munkres|exercise_21_8",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación: X espacio topológico, Y espacio métrico, f_n continuas, x_n → x0, convergencia uniforme de f_n a g, y conclusión"
+},
+"153da75b3494bbfa": {
+"rama": "completo",
+"id": "Rudin|exercise_5_6",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente las hipótesis (continuidad en [0,∞), derivabilidad en (0,∞), f(0)=0, f' monótona creciente) y concluye que x ↦ f(x)/x es monóto"
+},
+"a4f0f1989c6fd18c": {
+"rama": "completo",
+"id": "Pugh|exercise_2_41",
+"fiel": true,
+"motivo": "El código enuncia que la bola unidad cerrada de cualquier espacio normado real de dimensión finita m es compacta, lo que incluye ℝ^m con cualquier norma; es una"
+},
+"9a478925fbb4ba7c": {
+"rama": "completo",
+"id": "Rudin|exercise_3_7",
+"fiel": true,
+"motivo": "Formaliza la misma implicación (Σa_n convergente ⇒ Σ√a_n/n convergente con a_n ≥ 0), con un reindexado natural m = n+1 que solo omite el término indefinido para"
+},
+"c60ab9a6391da433": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_3_2_16",
+"fiel": true,
+"motivo": "El enunciado es la misma afirmación (a^p ≡ a mod p para todo entero a y primo p), aunque la demostración usa ZMod.pow_card en lugar del Teorema de Lagrange que "
+},
+"9c264556a484e93a": {
+"rama": "completo",
+"id": "Axler|exercise_1_8",
+"fiel": true,
+"motivo": "El teorema afirma que existe un subespacio W cuyo conjunto subyacente es la intersección de cualquier colección C de subespacios, que es exactamente lo que pide"
+},
+"204dfeb6ad717efc": {
+"rama": "completo",
+"id": "Axler|exercise_1_7",
+"fiel": true,
+"motivo": "Dado que U es no vacío y cerrado por escalares, no ser subespacio equivale a no ser cerrado bajo la suma; el código exhibe el conjunto de los dos ejes, que cump"
+},
+"884195dea377c828": {
+"rama": "completo",
+"id": "Munkres|exercise_23_6",
+"fiel": true,
+"motivo": "El teorema afirma que un subconjunto preconexo C que corta tanto a A como a Aᶜ corta a frontier A (= Bd A), que es exactamente lo pedido; preconexo coincide con"
+},
+"5a64c779dff22738": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_3_8",
+"fiel": true,
+"motivo": "S_Ω con Ω = {1,2,3,...} es el grupo de permutaciones de ℕ+, y el teorema afirma exactamente que Equiv.Perm ℕ+ es infinito."
+},
+"7ae28c59084c5dfc": {
+"rama": "completo",
+"id": "Shakarchi|exercise_1_19b",
+"fiel": true,
+"motivo": "Interpreto «zn/n²» como z^n/n² (superíndice perdido), y el teorema afirma que la serie es sumable para todo z con |z|=1, lo que equivale a convergencia absoluta"
+},
+"5d11a08b50e328fa": {
+"rama": "completo",
+"id": "Pugh|exercise_2_126",
+"fiel": true,
+"motivo": "El teorema afirma que existe p ∈ ℝ tal que todo entorno de p corta a E en un conjunto no numerable, que es exactamente la definición de punto de condensación pe"
+},
+"ba88885e371f5893": {
+"rama": "completo",
+"id": "Herstein|exercise_2_1_26",
+"fiel": true,
+"motivo": "El teorema afirma que para todo a en un grupo finito G existe n>0 con a^n = 1 (identidad), lo que formaliza exactamente la pregunta; la prueba usa orderOf, que "
+},
+"021231d7bc020f9f": {
+"rama": "completo",
+"id": "Shakarchi|exercise_1_19a",
+"fiel": false,
+"motivo": "El código demuestra ¬Summable (no sumabilidad incondicional, equivalente a convergencia absoluta en ℂ), pero la pregunta pide que las sumas parciales no converj"
+},
+"2f58367ac9bc7372": {
+"rama": "completo",
+"id": "Rudin|exercise_3_22",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente el teorema de Baire: en un espacio métrico completo no vacío, una sucesión de abiertos densos tiene intersección no vacía."
+},
+"1f2f30aa5c685f25": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_25",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que si x^2=1 para todo x en G entonces todo par de elementos conmuta (G es abeliano), que es lo que pide la pregunta."
+},
+"97b20f07cdcca6a2": {
+"rama": "completo",
+"id": "Axler|exercise_3_8",
+"fiel": true,
+"motivo": "El teorema exige un subespacio U de V con U ⊓ ker T = ⊥ (U ∩ null T = {0}) y range T = U.map T (range T = {Tu : u ∈ U}), con V de dimensión finita y T lineal, q"
+},
+"2de929b14c9fbd7d": {
+"rama": "completo",
+"id": "Munkres|exercise_30_10",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación: un producto numerable de espacios separables (con subconjunto denso numerable) es separable, usando la topología"
+},
+"a18f6bed66a0da9b": {
+"rama": "completo",
+"id": "Shakarchi|exercise_1_13b",
+"fiel": false,
+"motivo": "El código formaliza un contraejemplo (existencia de un abierto disconexo con f no constante) en lugar del teorema pedido, que afirma que si Im(f) es constante e"
+},
+"d9b5e73f8e5d4573": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_3_1_22a",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que la intersección de dos subgrupos normales H y K de G es un subgrupo normal (H ⊓ K).Normal, sin hipótesis adicionales ni tauto"
+},
+"8232ec53a2fa75ef": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_3_4_5a",
+"fiel": true,
+"motivo": "El teorema afirma que todo subgrupo H de un grupo resoluble G es resoluble, que es exactamente lo que pide la pregunta, usando la noción estándar IsSolvable de "
+},
+"32cec4c821e9b8e7": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_4_4_6a",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación pedida: si H es invariante bajo todos los automorfismos de G (la definición de subgrupo característico), entonces"
+},
+"7ac20bb553ddb291": {
+"rama": "completo",
+"id": "Munkres|exercise_13_4b1",
+"fiel": false,
+"motivo": "El código usa el orden de Mathlib, donde `T ≤ t` significa que `t` es más gruesa, así que el enunciado describe el supremo en ese orden, es decir, la topología "
+},
+"fff00826ebcab4b9": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_3",
+"fiel": true,
+"motivo": "El teorema afirma la asociatividad de la suma en ZMod n para todo n natural y todos a, b, c, que es exactamente lo que la pregunta pide, aunque la formalización"
+},
+"31a79020a25c5ba0": {
+"rama": "completo",
+"id": "Pugh|exercise_2_92",
+"fiel": true,
+"motivo": "El teorema enuncia que una sucesión decreciente de compactos no vacíos tiene intersección no vacía, que es lo pedido; la hipótesis T2 es la versión habitual del"
+},
+"613842e50dc309f0": {
+"rama": "completo",
+"id": "Rudin|exercise_1_5",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la hipótesis (A no vacío y acotado inferiormente) y la conclusión inf A = -sup(-A), usando el conjunto imagen de x ↦ -x como -A"
+},
+"24569f0e2340d867": {
+"rama": "completo",
+"id": "Artin|exercise_2_8_6",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que el centro de G × H es el producto de los centros de G y H, que es lo que pide la pregunta."
+},
+"f24359d4f410bb8a": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_3_2_11",
+"fiel": true,
+"motivo": "El teorema formaliza la ley de la torre H ≤ K ≤ G con índices en ℕ (0 para índice infinito), que coincide con la igualdad de cardinales pedida, sin suponer G fi"
+},
+"9806171f1471198c": {
+"rama": "completo",
+"id": "Axler|exercise_1_9",
+"fiel": true,
+"motivo": "El enunciado afirma que existe un subespacio S igual a la unión U ∪ W si y solo si U ≤ W o W ≤ U, que es exactamente que la unión de dos subespacios sea subespa"
+},
+"b5970d29ba4248a0": {
+"rama": "completo",
+"id": "Munkres|exercise_18_8b",
+"fiel": true,
+"motivo": "El teorema usa Y con orden lineal y topología del orden, con f y g continuas, y concluye que x ↦ min(f x, g x) es continua, que es exactamente lo pedido."
+},
+"7b4e5125d0cb650b": {
+"rama": "completo",
+"id": "Artin|exercise_3_2_7",
+"fiel": true,
+"motivo": "El teorema afirma que todo homomorfismo de anillos f : K →+* L entre cuerpos es inyectivo, que es exactamente lo que pide la pregunta."
+},
+"f674bf242634fb30": {
+"rama": "completo",
+"id": "Munkres|exercise_25_4",
+"fiel": true,
+"motivo": "El teorema asume X localmente conexo por caminos (LocPathConnectedSpace), toma U abierto y conexo, y concluye que U es conexo por caminos, que es exactamente la"
+},
+"216b5a9d0c49a9c7": {
+"rama": "completo",
+"id": "Shakarchi|exercise_3_22",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente lo pedido: f holomorfa en la bola abierta, continua en la bola cerrada y igual a z⁻¹ en la esfera, con la conclusión de que no "
+},
+"6a249c3775bb4cd0": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_2_1_5",
+"fiel": true,
+"motivo": "El teorema afirma que, para G finito con |G| > 2, ningún subgrupo H tiene |H| = |G| - 1, que es exactamente lo que pide la pregunta."
+},
+"a100b6dcfad7fcef": {
+"rama": "completo",
+"id": "Munkres|exercise_16_4",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que las dos proyecciones de X × Y son aplicaciones abiertas, que es lo que pide la pregunta, usando la noción estándar IsOpenMap."
+},
+"dd2cac1f022fe166": {
+"rama": "completo",
+"id": "Munkres|exercise_18_8a",
+"fiel": true,
+"motivo": "En la convención de Munkres, «conjunto ordenado» significa conjunto linealmente ordenado, que es lo que formaliza LinearOrder con OrderTopology; el enunciado {x"
+},
+"1945e2548ab038a2": {
+"rama": "completo",
+"id": "Artin|exercise_2_4_19",
+"fiel": true,
+"motivo": "El teorema afirma que, si existe exactamente un elemento de orden 2 (∃!), todo elemento de orden 2 está en el centro, que es lo que pide la pregunta sin añadir "
+},
+"9fb614186031623f": {
+"rama": "completo",
+"id": "Munkres|exercise_19_6a",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que una sucesión en el producto (con topología producto, índices ℕ) converge a y si y solo si cada proyección converge a π_α(y), q"
+},
+"e7d6980a9f092d26": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_3_4_5b",
+"fiel": true,
+"motivo": "El teorema afirma que G ⧸ N es resoluble para G resoluble y N normal, lo que es exactamente que los grupos cociente de un grupo resoluble son resolubles; la sob"
+},
+"3fae89c4039042a4": {
+"rama": "completo",
+"id": "Axler|exercise_1_3",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente -(-v) = v para todo v en un espacio vectorial V sobre un cuerpo K, que es lo que pide la pregunta; la prueba con neg_neg es válid"
+},
+"68d2ed4e35860379": {
+"rama": "completo",
+"id": "Munkres|exercise_30_13",
+"fiel": false,
+"motivo": "La formalización añade la hipótesis `hne` (todos los abiertos son no vacíos), que no aparece en la pregunta y deja fuera el caso de la colección que contiene el"
+},
+"03ed250d0c18f3b9": {
+"rama": "completo",
+"id": "Munkres|exercise_13_1",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que, si cada x de A tiene un abierto U con x ∈ U ⊆ A, entonces A es abierto en X, que es lo que pide la pregunta."
+},
+"826ae3f6fc3cba28": {
+"rama": "completo",
+"id": "Munkres|exercise_22_5",
+"fiel": true,
+"motivo": "El enunciado asume que p es abierta y A es abierto en X, y concluye que la restricción q: A → p(A) es abierta con las topologías de subespacio, que es exactamen"
+},
+"77da203c509f90e4": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_3_1_3a",
+"fiel": true,
+"motivo": "El teorema afirma que todo par de elementos del cociente A/B conmuta, con A grupo abeliano y B subgrupo, que es exactamente lo pedido."
+},
+"0cb2b9658474fb45": {
+"rama": "completo",
+"id": "Rudin|exercise_4_21a",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación pedida: K compacto, F cerrado, disjuntos en un espacio métrico, y existe δ>0 con δ < dist p q para todo p∈K, q∈F."
+},
+"978e7a74d9ad5490": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_29",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que A × B es conmutativo si y solo si A y B son conmutativos, que es lo que pide la pregunta."
+},
+"fef5e9065ee9694e": {
+"rama": "completo",
+"id": "Shakarchi|exercise_1_13a",
+"fiel": true,
+"motivo": "Formaliza el mismo enunciado (Re f constante en Ω implica f constante), añadiendo la conexión de Ω, que es necesaria para que sea cierto y está implícita en el "
+},
+"6cb99f74072413da": {
+"rama": "completo",
+"id": "Rudin|exercise_2_19a",
+"fiel": true,
+"motivo": "Con la definición estándar de conjuntos separados (cl(A)∩B=∅ y A∩cl(B)=∅), el teorema formaliza exactamente la afirmación pedida, aunque no prueba la variante c"
+},
+"5757063744a300e4": {
+"rama": "completo",
+"id": "Ireland-Rosen|exercise_3_5",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que no existen enteros x, y con 7x³+2 = y³, que es lo que pide la pregunta."
+},
+"876df09ab0621f13": {
+"rama": "completo",
+"id": "Ireland-Rosen|exercise_3_4",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que no existen enteros x, y con 3x² + 2 = y², que es lo que pide la pregunta."
+},
+"322eee8568671a22": {
+"rama": "completo",
+"id": "Axler|exercise_1_6",
+"fiel": true,
+"motivo": "El teorema exige un U no vacío, cerrado bajo suma y bajo inversos aditivos, y que no sea el conjunto de ningún subespacio de ℝ×ℝ, que es exactamente lo que pide"
+},
+"efa02ddf612b63c4": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_7_1_2",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que si u es unidad en un anillo R entonces -u es unidad, que es la afirmación pedida (IsUnit.neg)."
+},
+"b1880b145eb66acc": {
+"rama": "completo",
+"id": "Munkres|exercise_23_3",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la hipótesis (A y cada A_α preconexos, A ∩ A_α no vacío para todo α) y la conclusión (A ∪ ⋃ A_α preconexo), sin añadir ni cambi"
+},
+"90b7b672907d3826": {
+"rama": "completo",
+"id": "Munkres|exercise_24_3a",
+"fiel": true,
+"motivo": "El enunciado formaliza f: [0,1]→[0,1] continua (con ContinuousOn y MapsTo sobre Icc 0 1) y concluye la existencia de un punto fijo en [0,1], que es exactamente "
+},
+"fa78023c8b2f4eeb": {
+"rama": "completo",
+"id": "Rudin|exercise_1_13",
+"fiel": true,
+"motivo": "El teorema enuncia para x, y complejos que |‖x‖ − ‖y‖| ≤ ‖x − y‖, que es exactamente la desigualdad triangular inversa pedida (|x| denota el módulo complejo, aq"
+},
+"fc0ac7bfeb59bf1a": {
+"rama": "completo",
+"id": "Rudin|exercise_4_3",
+"fiel": true,
+"motivo": "El teorema afirma que el conjunto {p : X | f p = 0} es cerrado para f continua de un espacio métrico X en ℝ, que es exactamente lo que pide la pregunta."
+},
+"f33dfdbfa41606c8": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_6_4",
+"fiel": true,
+"motivo": "El teorema afirma que no existe isomorfismo de grupos multiplicativos entre ℝˣ y ℂˣ, que es exactamente lo que pide la pregunta, sin añadir hipótesis ni cambiar"
+},
+"fd0c1f32b866aa38": {
+"rama": "completo",
+"id": "Rudin|exercise_5_1",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la hipótesis |f(x)-f(y)| ≤ (x-y)² para todo x, y reales y concluye que f es constante (∃ c, ∀ x, f x = c), sin cambiar la afirm"
+},
+"60d6d0e072bee4ae": {
+"rama": "completo",
+"id": "Herstein|exercise_4_2_6",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que, si a^2 = 0, el elemento ax + xa conmuta con a (a(ax+xa) = (ax+xa)a), que es lo que pide la pregunta, y la hipótesis no es la"
+},
+"3fa3b58af2f87150": {
+"rama": "completo",
+"id": "Ireland-Rosen|exercise_3_14",
+"fiel": true,
+"motivo": "El teorema recoge las mismas hipótesis (p, q primos impares distintos, p-1 divide a q-1, n coprimo con pq) y concluye exactamente n^(q-1) ≡ 1 mod pq."
+},
+"5059b90ba423f73d": {
+"rama": "completo",
+"id": "Herstein|exercise_2_5_23",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que para todo grupo G con todos los subgrupos normales y a, b en G existe un entero j con ba = a^j b, que es lo que pide la pregun"
+},
+"1849992313572b50": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_2a",
+"fiel": true,
+"motivo": "El enunciado ¬(∀ a b : ℤ, a - b = b - a) expresa exactamente que la operación a⋆b = a - b no es conmutativa en ℤ, que es lo que se pide demostrar."
+},
+"bd7239db78adae37": {
+"rama": "completo",
+"id": "Ireland-Rosen|exercise_18_4",
+"fiel": false,
+"motivo": "El teorema formaliza la negación (existe m<1729 con dos representaciones con cubos enteros), no la afirmación pedida de que 1729 es el menor entero positivo con"
+},
+"7e2656148a2b0f28": {
+"rama": "completo",
+"id": "Ireland-Rosen|exercise_12_12",
+"fiel": true,
+"motivo": "El teorema afirma que sin(π/12) es algebraico sobre ℚ (IsAlgebraic ℚ), que es exactamente lo que pide la pregunta; el polinomio 16X⁴−16X²+1 es válido y la demos"
+},
+"2bd092d92d4e4b23": {
+"rama": "completo",
+"id": "Shakarchi|exercise_1_13c",
+"fiel": false,
+"motivo": "La pregunta pide demostrar que f es constante (con Ω conexo, como exige la hipótesis implícita de dominio), pero el código demuestra la negación de la versión c"
+},
+"4f969866b03c8f72": {
+"rama": "completo",
+"id": "Rudin|exercise_1_8",
+"fiel": true,
+"motivo": "El teorema afirma que no existe ninguna relación de orden total compatible con la suma y con el producto de no negativos en ℂ, que es exactamente lo que pide la"
+},
+"42627646bc06cdc6": {
+"rama": "completo",
+"id": "Rudin|exercise_4_12",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que la composición g ∘ f de funciones uniformemente continuas entre espacios métricos es uniformemente continua, que es lo que pid"
+},
+"86533e938523d2c2": {
+"rama": "completo",
+"id": "Herstein|exercise_3_2_21",
+"fiel": true,
+"motivo": "La hipótesis ∀x, σx = x ∨ τx = x formaliza que no hay elementos movidos por ambas permutaciones, στ = 1 es στ = e, y la conclusión σ = 1 ∧ τ = 1 coincide con σ "
+},
+"9523f73b7b5d0372": {
+"rama": "completo",
+"id": "Rudin|exercise_1_11a",
+"fiel": true,
+"motivo": "El teorema afirma que existe r ≥ 0 real y w complejo con |w| = 1 tales que z = r·w, que es exactamente la forma polar pedida en la pregunta; el caso z = 0 y el "
+},
+"74986ab8a44ea54a": {
+"rama": "completo",
+"id": "Pugh|exercise_2_46",
+"fiel": true,
+"motivo": "El teorema afirma exactamente lo pedido: en un espacio métrico, dos compactos no vacíos y disjuntos A y B tienen puntos a0∈A, b0∈B que minimizan la distancia en"
+},
+"8402e057b69e2855": {
+"rama": "completo",
+"id": "Munkres|exercise_26_12",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente que una aplicación continua, suprayectiva, cerrada con fibras compactas desde X hacia Y compacto implica X compacto, con las mi"
+},
+"7429ab05d84d1f0e": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_34",
+"fiel": true,
+"motivo": "En Mathlib, orden infinito se codifica como orderOf x = 0, y la conclusión (n ↦ x^n inyectiva sobre ℤ) es exactamente que los x^n son todos distintos."
+},
+"7df8bbae57a7cc01": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_1_1_16",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que x^2 = 1 si y solo si orderOf x es 1 o 2, que es la equivalencia pedida; el caso de orden infinito (orderOf = 0) queda correcta"
+},
+"d545a29aec5067a2": {
+"rama": "completo",
+"id": "Dummit-Foote|exercise_4_4_7",
+"fiel": false,
+"motivo": "El código añade la hipótesis de finitud [Finite G] (lo cual es razonable) pero la conclusión formalizada es que H.map φ = H para todo automorfismo, que sí coinc"
+},
+"963d82917535b4da": {
+"rama": "completo",
+"id": "Munkres|exercise_13_4b2",
+"fiel": false,
+"motivo": "La pregunta pide la mayor topología contenida en todas las T_α (la intersección de abiertos), pero el código toma el ínfimo en el orden de Mathlib (⨅), que corr"
+},
+"711ec22ff2af75f9": {
+"rama": "sin-vocabulario",
+"id": "caso-01",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que todo subgrupo H de un grupo cíclico G es cíclico (IsCyclic H), que es lo que pide la pregunta; el comentario extra sobre cardi"
+},
+"8887cb53a8eb6eee": {
+"rama": "sin-vocabulario",
+"id": "caso-02",
+"fiel": true,
+"motivo": "El teorema afirma que todo grupo G de orden primo p (Nat.card G = p, con p primo) es cíclico, que es exactamente lo que pide la pregunta."
+},
+"f8955a687d498764": {
+"rama": "sin-vocabulario",
+"id": "caso-03",
+"fiel": true,
+"motivo": "El teorema afirma que existe un subgrupo L de G cuyo conjunto subyacente es H ∩ K, lo que equivale a decir que la intersección de dos subgrupos es un subgrupo, "
+},
+"77672af2095775b9": {
+"rama": "sin-vocabulario",
+"id": "caso-04",
+"fiel": true,
+"motivo": "El teorema afirma que para todo grupo finito G y todo g en G, orderOf g divide a Fintype.card G, que es exactamente el enunciado pedido (el orden de un elemento"
+},
+"045f6219213bc092": {
+"rama": "sin-vocabulario",
+"id": "caso-06",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que Real.sqrt 2 es irracional, que es la afirmación pedida; el uso de irrational_sqrt_two de Mathlib es una prueba válida del mis"
+},
+"279abc3a76f77f92": {
+"rama": "sin-vocabulario",
+"id": "caso-07",
+"fiel": true,
+"motivo": "El teorema enuncia Countable ℚ, que es exactamente la afirmación de que los racionales son numerables; la prueba por inferInstance es válida y no altera el enun"
+},
+"c1d22274e87d73f6": {
+"rama": "sin-vocabulario",
+"id": "caso-09",
+"fiel": true,
+"motivo": "El teorema `¬ Countable (Set ℕ)` expresa que 𝒫(ℕ) no es numerable, que es lo que pide la pregunta; al ser 𝒫(ℕ) infinito, `Countable` en Mathlib coincide con la "
+},
+"fc279f0848e07c1b": {
+"rama": "sin-vocabulario",
+"id": "caso-10",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que toda sucesión de Cauchy u : ℕ → ℝ tiene un límite real l al que converge, que es lo que pide la pregunta."
+},
+"cf243f2095892cb2": {
+"rama": "sin-vocabulario",
+"id": "caso-11",
+"fiel": true,
+"motivo": "El teorema afirma que las sumas parciales de 1/(i+1) para i<n tienden a infinito, que es exactamente la divergencia de la serie armónica ∑1/n."
+},
+"f12df167653dca6d": {
+"rama": "sin-vocabulario",
+"id": "caso-12",
+"fiel": true,
+"motivo": "El teorema afirma que la derivada de la función constante x ↦ c es 0 en todo punto x de ℝ, que es exactamente lo pedido."
+},
+"b5f5892b9b5bcd9c": {
+"rama": "sin-vocabulario",
+"id": "caso-13",
+"fiel": true,
+"motivo": "El teorema formaliza la afirmación pedida: para f : ℝ → ℝ derivable en todo punto, f es continua; es la lectura global natural de la pregunta, aunque no cubre l"
+},
+"e75929ba8c08afd8": {
+"rama": "sin-vocabulario",
+"id": "caso-14",
+"fiel": true,
+"motivo": "El teorema afirma que una función real continua sobre un compacto no vacío alcanza su máximo en algún punto de K, que es exactamente lo que pide la pregunta, en"
+},
+"e65b081a969c79e5": {
+"rama": "sin-vocabulario",
+"id": "caso-15",
+"fiel": true,
+"motivo": "El enunciado `CompactSpace X → CompleteSpace X` para un espacio métrico coincide con la afirmación de que todo espacio métrico compacto es completo."
+},
+"540dc04b786474db": {
+"rama": "sin-vocabulario",
+"id": "caso-18",
+"fiel": true,
+"motivo": "El teorema afirma que si B = P⁻¹AP con P invertible sobre un cuerpo, entonces det B = det A, que es exactamente lo que pide la pregunta sobre matrices semejante"
+},
+"5988673cccd1e368": {
+"rama": "sin-vocabulario",
+"id": "caso-20",
+"fiel": false,
+"motivo": "El enunciado pide que el anillo sea un cuerpo, lo que exige conmutatividad, pero el teorema solo concluye la existencia de inversos biláteros (anillo de divisió"
+},
+"8b5a74746e550716": {
+"rama": "sin-vocabulario",
+"id": "caso-21",
+"fiel": false,
+"motivo": "El enunciado es trivial: `∃ X, X = Spec(...)` se cumple por tipado con `⟨_, rfl⟩` para cualquier anillo, así que no formaliza que la variedad afín sea un esquem"
+},
+"c21bc59c2071f894": {
+"rama": "sin-vocabulario",
+"id": "caso-22",
+"fiel": true,
+"motivo": "La pregunta pide probar que la (co)homología de un complejo forma un objeto graduado; el código lo formaliza como la existencia de una familia indexada por ℤ is"
+},
+"6a54bd20540bd986": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_22_2a",
+"fiel": true,
+"motivo": "El código formaliza exactamente la hipótesis (p y f continuas con p∘f = id) y la conclusión de que p es cociente (sobreyectiva y s abierto ⇔ p⁻¹(s) abierto), qu"
+},
+"e67ff2eeefe72b86": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_32_3",
+"fiel": true,
+"motivo": "El teorema enuncia que todo espacio T2 localmente compacto es T3 (regular, con T0 implicado por T2), que es exactamente lo que pide la pregunta."
+},
+"263e6df103f55478": {
+"rama": "sin-vocabulario",
+"id": "Axler|exercise_5_1",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación: si cada U_i es invariante bajo T (hU), entonces la suma ⨆ U_i es invariante bajo T; la hipótesis no es la conclu"
+},
+"bb0eb6e2dcfeb0ef": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_3_1_22b",
+"fiel": true,
+"motivo": "El teorema afirma que el ínfimo (intersección) de una familia no vacía arbitraria de subgrupos normales es normal, sin suponer numerabilidad, que es exactamente"
+},
+"95f451a57f4ae91c": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_1_14",
+"fiel": true,
+"motivo": "La hipótesis normSq z = 1 equivale a |z| = 1 y la conclusión es exactamente |1+z|² + |1−z|² = 4, que es el resultado pedido."
+},
+"8acf6a8b3649de26": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_2_11_3",
+"fiel": true,
+"motivo": "El teorema afirma que todo grupo finito de orden par tiene un elemento de orden 2, que es lo que pide la pregunta; la hipótesis de finitud está implícita en hab"
+},
+"449ba665c7001ab9": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_2_1_18",
+"fiel": true,
+"motivo": "El teorema afirma, para todo grupo finito de orden par, la existencia de un a ≠ 1 con a = a⁻¹, que es exactamente lo que pide la pregunta (el elemento e corresp"
+},
+"696eb7e46f139d0c": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_10_2_4",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que el ideal (2) intersecado con (x) en Z[x] es (2x), que es lo que pide la pregunta, sin cambiar hipótesis ni generalizar."
+},
+"04e93e8a8d8d8499": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_13_4_10",
+"fiel": true,
+"motivo": "El teorema afirma que si p primo es 2^r+1 con r>0, entonces r = 2^k, lo que equivale a p = 2^(2^k)+1; la hipótesis r>0 excluye solo el caso degenerado p=2 y es "
+},
+"b49eb18449fc6905": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_5_3",
+"fiel": true,
+"motivo": "El teorema afirma que existe ε₀>0 tal que x ↦ x + ε·g(x) es inyectiva para todo 0<ε<ε₀, con g diferenciable y |g'| ≤ M, que es exactamente lo pedido."
+},
+"654b0e70e4fabe28": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_6_11",
+"fiel": true,
+"motivo": "El teorema afirma que existe un isomorfismo de grupos entre A × B y B × A para grupos arbitrarios A y B, que es exactamente lo que pide la pregunta; la construc"
+},
+"b5117a2a76ad809e": {
+"rama": "sin-vocabulario",
+"id": "Ireland-Rosen|exercise_1_27",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que para todo entero impar n, 8 divide a n²−1, que es lo pedido; el dominio ℤ es una generalización natural de «todo n impar»."
+},
+"eea8dbf48cd43eac": {
+"rama": "sin-vocabulario",
+"id": "Pugh|exercise_2_12a",
+"fiel": true,
+"motivo": "El teorema afirma que, si p_n → L y f:ℕ→ℕ es inyectiva, entonces p∘f → L, que es exactamente la afirmación pedida para sucesiones reales."
+},
+"de6325a54f9ac04a": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_4_4a",
+"fiel": true,
+"motivo": "El teorema afirma f(X) ⊆ closure(f(E)), que es exactamente la densidad de f(E) en f(X) cuando E es denso en X y f es continua; la aplicación g no interviene en "
+},
+"40b4f5cb1d25f887": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_2_4_4",
+"fiel": true,
+"motivo": "El teorema afirma que el subgrupo generado por H \\ {1} es H, que es exactamente lo que pide la pregunta para un subgrupo H de G."
+},
+"3e46be86190858d7": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_3_2_8",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación pedida: para subgrupos finitos H y K de G con órdenes coprimos, H ⊓ K = ⊥ (el subgrupo trivial), con la finitud c"
+},
+"50c7be46687ffe74": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_4_5_25",
+"fiel": true,
+"motivo": "El teorema afirma que la suma de X^i para i de 0 a p-1 es irreducible en ℚ[x] para p primo, que es exactamente el polinomio y la afirmación pedidos."
+},
+"de0525f539461932": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_2_1_27",
+"fiel": true,
+"motivo": "El teorema afirma que existe m > 0 tal que a^m = 1 para todo a en un grupo finito G, que es exactamente lo que pide la pregunta (e corresponde a 1 en notación m"
+},
+"44b3c08a0a4df3ec": {
+"rama": "sin-vocabulario",
+"id": "Axler|exercise_6_3",
+"fiel": true,
+"motivo": "El teorema enuncia la misma desigualdad de Cauchy-Schwarz ponderada para sumas de j=1 a n con a_j, b_j reales, sin hipótesis adicionales ni cambios en la conclu"
+},
+"b72defca2a3d5f67": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_10_7_10",
+"fiel": false,
+"motivo": "El código formaliza la negación (existe un ideal de ℤ que cumple la hipótesis y no es maximal), no el teorema pedido, que afirma para todo anillo R y todo ideal"
+},
+"57893a898f5d3a12": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_4_11a",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que una función uniformemente continua entre espacios métricos transforma toda sucesión de Cauchy {x_n} en una sucesión de Cauchy "
+},
+"0e14727f4556fe6c": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_2_7_7",
+"fiel": true,
+"motivo": "El código toma un homomorfismo suprayectivo φ: G → G' y un subgrupo normal N de G, y concluye que la imagen φ(N) es normal en G', que es exactamente la afirmaci"
+},
+"ccb43c347298199c": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_4_8b",
+"fiel": false,
+"motivo": "El teorema formaliza la negación del enunciado (¬∀E acotado ∃f uniformemente continua no acotada en E), no la afirmación pedida, que es la existencia de tal f p"
+},
+"a1f48b8caf49bc60": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_1_17",
+"fiel": true,
+"motivo": "El teorema afirma que, si orderOf x = n con n > 0, entonces x⁻¹ = x^(n-1), que es exactamente lo que pide la pregunta; la hipótesis hn corresponde a que n sea e"
+},
+"bd129e1e3ea87c19": {
+"rama": "sin-vocabulario",
+"id": "Axler|exercise_6_16",
+"fiel": true,
+"motivo": "Formaliza la equivalencia U^⊥ = {0} ⇔ U = V para subespacios de un espacio con producto interno real; la hipótesis de dimensión finita es implícita en el contex"
+},
+"57ca4cfd6ef2a7d7": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_4_4_8a",
+"fiel": true,
+"motivo": "El enunciado formaliza fielmente la hipótesis de que H es característico en K (invariancia bajo automorfismos de K), la normalidad de K en G y H ≤ K, y concluye"
+},
+"e95414853ede75d9": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_10_4_6",
+"fiel": true,
+"motivo": "El teorema afirma que para todo x en I ⊓ J (la intersección de los ideales I y J), la clase residual de x en R/(I*J) es nilpotente, que es exactamente lo que pi"
+},
+"0d0aa40a9be06514": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_2_25",
+"fiel": true,
+"motivo": "El teorema afirma que todo espacio métrico compacto tiene una base topológica numerable, que es exactamente lo que pide la pregunta."
+},
+"da20472edd892a91": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_1_12",
+"fiel": true,
+"motivo": "El teorema enuncia la desigualdad triangular para una suma finita de n complejos z : Fin n → ℂ, usando la norma de ℂ, que coincide con el módulo |·| pedido en l"
+},
+"8837069b72ed8947": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_7_3_16",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que la imagen por φ del centro de R está contenida en el centro de S, usando sobreyectividad de φ como se pide en la pregunta."
+},
+"e4a5b77b9355b445": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_7_1_15",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que en un anillo R con a*a = a para todo a, se cumple a*b = b*a para todos a, b, que es lo que pide la pregunta."
+},
+"598b13b44a2ddd0c": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_7_3_37",
+"fiel": true,
+"motivo": "El teorema afirma que el ideal generado por p en ZMod(p^m) tiene alguna potencia n ≥ 1 igual a ⊥, que es exactamente la nilpotencia de pZ/p^mZ pedida; las hipót"
+},
+"2bc7d5b7a6806e54": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_2_2_9",
+"fiel": true,
+"motivo": "El teorema afirma que todo par de elementos del subgrupo generado por {a, b} conmuta, que es exactamente que ese subgrupo es abeliano, con la hipótesis ab = ba."
+},
+"91fb6731ce80b321": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_4_4_7",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que si H es el único subgrupo de su orden en G, entonces H es característico (invariante bajo todos los automorfismos), que es lo"
+},
+"aa023d3528f4392b": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_3_13",
+"fiel": true,
+"motivo": "El teorema afirma que la serie de normas de los términos del producto de Cauchy (sumas sobre antidiagonales) es sumable, dado que ∑‖f n‖ y ∑‖g n‖ son sumables; "
+},
+"d70e2148824229cd": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_1_5",
+"fiel": true,
+"motivo": "Un monoide multiplicativo es grupo si y solo si todo elemento es invertible, así que ¬(∀ x, IsUnit x) equivale a que Z/nZ no sea grupo bajo la multiplicación, p"
+},
+"74653870b878af63": {
+"rama": "sin-vocabulario",
+"id": "Pugh|exercise_2_29",
+"fiel": true,
+"motivo": "El código construye una biyección entre abiertos y cerrados mediante complementación, que es exactamente la afirmación pedida: existe una biyección de la colecc"
+},
+"4d381119316c6e12": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_2_3_2",
+"fiel": true,
+"motivo": "El teorema afirma que a*b e b*a son conjugados (IsConj), es decir, existe c con c*(a*b)*c⁻¹ = b*a, que es exactamente lo que pide la pregunta en un grupo arbitr"
+},
+"f993b83ef497ff8c": {
+"rama": "sin-vocabulario",
+"id": "Ireland-Rosen|exercise_2_4",
+"fiel": false,
+"motivo": "El código no formaliza la afirmación pedida (la igualdad de gcd según paridad) sino su negación existencial con un contraejemplo a=3, m=0, n=1; es otra proposic"
+},
+"2b0e2a4a5fa99be2": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_5_4_2",
+"fiel": true,
+"motivo": "El código formaliza H normal ↔ ⟨[g,h] : g∈G, h∈H⟩ ≤ H, que es exactamente [G,H] ≤ H con [G,H] generado por los conmutadores de G con H."
+},
+"13750491f7eaf9a5": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_11_2_13",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que si a y b son enteros y a divide a b en los enteros de Gauss, entonces a divide a b en ℤ, sin añadir hipótesis ni cambiar la c"
+},
+"59037e613cb234fb": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_3_20",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente lo pedido: una sucesión de Cauchy p en un espacio métrico X con una subsucesión (φ estrictamente creciente) convergente a x imp"
+},
+"eb4089e6945fe1b5": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_2_10_1",
+"fiel": true,
+"motivo": "El teorema afirma que A ⊓ ⟨b⟩ = ⊥ bajo las hipótesis de que A es normal, b tiene orden primo p y b ∉ A, que es exactamente lo que pide la pregunta."
+},
+"63e2650e86bad2a2": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_3_1a",
+"fiel": true,
+"motivo": "La pregunta pide probar que la convergencia de s_n implica la de |s_n|; el teorema afirma que si s_n converge a algún L entonces |s_n| converge a algún M, lo cu"
+},
+"48a9d0496c8bb2e8": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_4_4b",
+"fiel": true,
+"motivo": "El enunciado pide que, si f y g son continuas y coinciden en un denso E (el 'P' del texto es una errata de E), coincidan en todo X; el teorema formaliza exactam"
+},
+"7bbc34d70d2dfdd3": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_1_22a",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que el orden de x es igual al orden de g⁻¹xg en un grupo arbitrario G, que es lo que pide la pregunta (|x| = |g⁻¹xg|)."
+},
+"9f9689e9ab09c649": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_4_2a",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente f(cl E) ⊆ cl(f(E)) para f continua entre espacios métricos y E arbitrario, que es lo que pide la pregunta."
+},
+"aa3dbcc0567ec9b9": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_6_23",
+"fiel": true,
+"motivo": "El código modela un grupo finito G con automorfismo σ (G ≃* G) sin puntos fijos salvo 1, σ∘σ = id, y concluye que G es abeliano, que es exactamente la afirmació"
+},
+"71671ed046e22e16": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_2_27b",
+"fiel": true,
+"motivo": "El código formaliza exactamente la afirmación pedida: P son los puntos de E cuyos entornos contienen un conjunto no numerable de puntos de E, y la conclusión es"
+},
+"485c6f1dc5159923": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_6_17",
+"fiel": true,
+"motivo": "El enunciado formaliza exactamente que g ↦ g⁻¹ es homomorfismo (ab)⁻¹ = a⁻¹b⁻¹ para todo a, b si y solo si G es conmutativo (ab = ba para todo a, b), sin añadir"
+},
+"87c5c5b1b02f9e10": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_10_1_13",
+"fiel": true,
+"motivo": "El teorema enuncia que si x es nilpotente (IsNilpotent x) en un anillo R, entonces 1 + x es unidad, que es exactamente lo pedido."
+},
+"a217994c71358f26": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_1_1a",
+"fiel": true,
+"motivo": "El enunciado formaliza exactamente lo pedido: r racional, x irracional (Irrational x) y la conclusión Irrational (r + x), con la hipótesis r ≠ 0 incluida como e"
+},
+"ac81a9ba658037fc": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_4_3_1",
+"fiel": true,
+"motivo": "El teorema afirma que existe un ideal I de R cuyo conjunto subyacente es {x | x·a = 0}, que es exactamente la afirmación de que L(a) es un ideal; el núcleo de x"
+},
+"4a7c5d4a32b8b014": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_23_4",
+"fiel": false,
+"motivo": "El teorema demuestra que dos abiertos no vacíos se cortan (un paso intermedio), pero no enuncia la conexidad de X, que es lo que pide la pregunta."
+},
+"bff00bba39775a81": {
+"rama": "sin-vocabulario",
+"id": "Pugh|exercise_2_41",
+"fiel": true,
+"motivo": "El código toma un espacio normado real de dimensión finita m (equivalente a R^m con una norma cualquiera) y demuestra que la bola cerrada unidad closedBall 0 1 "
+},
+"b24d69766f7786ec": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_3_7",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación pedida: para a_n ≥ 0 con Σa_n sumable, la serie Σ√(a_n)/n es sumable, sin añadir hipótesis extra ni cambiar la co"
+},
+"6e983b3a97151e67": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_3_2_16",
+"fiel": true,
+"motivo": "El enunciado formaliza exactamente el Pequeño Teorema de Fermat (a^p ≡ a mod p para todo entero a y primo p); la prueba usa ZMod.pow_card en vez de Lagrange exp"
+},
+"094e92708575faf8": {
+"rama": "sin-vocabulario",
+"id": "Axler|exercise_1_8",
+"fiel": true,
+"motivo": "El teorema afirma que, para cualquier conjunto de submódulos de V, existe un submódulo W cuyo conjunto subyacente es la intersección, lo que equivale a que la i"
+},
+"f094e7fd05318777": {
+"rama": "sin-vocabulario",
+"id": "Axler|exercise_1_7",
+"fiel": true,
+"motivo": "El conjunto de los puntos con una coordenada nula es no vacío, cerrado bajo escalares y no cerrado bajo suma, lo que basta para que no sea subespacio; es un eje"
+},
+"172c9ac4fca4c180": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_23_6",
+"fiel": true,
+"motivo": "El teorema afirma exactamente lo pedido: para un conjunto A y un conexo C que corta tanto a A como a su complementario, C corta a la frontera de A (frontier A e"
+},
+"1098017dcc40b46f": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_3_8",
+"fiel": true,
+"motivo": "El teorema afirma que el grupo de permutaciones Equiv.Perm ℕ+ (S_Ω con Ω = {1,2,3,…}) es infinito, que es exactamente lo pedido; la estructura de grupo viene da"
+},
+"28e235e3e4b1e369": {
+"rama": "sin-vocabulario",
+"id": "Shakarchi|exercise_1_19b",
+"fiel": true,
+"motivo": "Interpretando «zn/n^2» como z^n/n^2 (lectura habitual de la serie de potencias), el teorema afirma que la serie es sumable para todo |z|=1, que es exactamente l"
+},
+"5c00ba45d61635ce": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_2_1_26",
+"fiel": true,
+"motivo": "El teorema afirma que para todo grupo finito G y todo a en G existe n natural positivo con a^n = 1 (neutro), que es exactamente lo pedido; la prueba con orderOf"
+},
+"4da463b6dace99eb": {
+"rama": "sin-vocabulario",
+"id": "Shakarchi|exercise_1_19a",
+"fiel": true,
+"motivo": "El teorema afirma que, para ‖z‖=1, la sucesión de sumas parciales de ∑ n z^n no tiene límite en ℂ, que es exactamente la no convergencia pedida en la circunfere"
+},
+"0f96bfe4a8dcbff6": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_3_22",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente el de Baire: en un espacio métrico completo no vacío, una sucesión numerable de abiertos densos tiene intersección no vacía."
+},
+"24ad508eb81d22c6": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_1_25",
+"fiel": true,
+"motivo": "El teorema enuncia que si x^2 = 1 para todo x en G entonces a*b = b*a para todos a, b en G, que es exactamente que G es abeliano."
+},
+"5f3e14ed86f279ee": {
+"rama": "sin-vocabulario",
+"id": "Axler|exercise_3_8",
+"fiel": true,
+"motivo": "El enunciado en Lean exige un submódulo U de V con U ⊓ ker T = ⊥ y range T = map T U, que es exactamente la afirmación pedida, con V de dimensión finita y T lin"
+},
+"f9cd0bd7508153b5": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_30_10",
+"fiel": true,
+"motivo": "El teorema afirma que un producto numerable de espacios, cada uno con un subconjunto denso numerable, tiene un subconjunto denso numerable, que es exactamente l"
+},
+"b7dacd54d7ba91c6": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_3_1_22a",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que si H y K son subgrupos normales de G, entonces H ⊓ K (la intersección) es subgrupo normal de G, sin añadir hipótesis ni cambia"
+},
+"34c782e86b3cb234": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_4_4_6a",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la afirmación pedida: un subgrupo invariante bajo todos los automorfismos (la definición de característico) es normal, usando l"
+},
+"0a522bc01ab77580": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_13_4b1",
+"fiel": true,
+"motivo": "El teorema afirma existencia y unicidad de una topología que contiene a todas las T_i y es menor o igual que cualquier otra topología que las contenga, que es e"
+},
+"91aad4856522719a": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_13_4a1",
+"fiel": true,
+"motivo": "El teorema afirma que existe una topología cuyos abiertos son exactamente los conjuntos abiertos en todas las T_i, es decir, la intersección de la familia de to"
+},
+"178d01f9d6314382": {
+"rama": "sin-vocabulario",
+"id": "Pugh|exercise_2_92",
+"fiel": true,
+"motivo": "El teorema formaliza la intersección de Cantor: una sucesión anidada y decreciente de compactos no vacíos tiene intersección no vacía, que es lo que se pide; la"
+},
+"ecd78ea124fb4dda": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_1_5",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente sInf A = -sSup(-A) para A no vacío y acotado inferiormente en ℝ, que es la afirmación pedida con -A definido como {-x | x ∈ A}."
+},
+"0933b357d300d8b6": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_5_4",
+"fiel": true,
+"motivo": "La hipótesis Σ C_k/(k+1) = 0 para k de 0 a n coincide con C_0 + C_1/2 + ... + C_n/(n+1) = 0, y la conclusión exige x en (0,1) con Σ C_k x^k = 0, es decir, una r"
+},
+"678f8ebbed931e85": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_2_8_6",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que el centro de G×H es el producto de los centros de G y H, que es lo que pide la pregunta."
+},
+"8fd7f83c2f09f79f": {
+"rama": "sin-vocabulario",
+"id": "Axler|exercise_1_9",
+"fiel": true,
+"motivo": "El enunciado formaliza «la unión U ∪ W es un subespacio» como «existe un subespacio S con S = U ∪ W», y la equivalencia con U ≤ W ∨ W ≤ U es exactamente lo que "
+},
+"36b132aa86d76eec": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_18_8b",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la pregunta: Y es un orden lineal con topología del orden, f y g son continuas y se concluye que x ↦ min(f x, g x) es continua."
+},
+"57e9b3914d66a4bc": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_3_2_7",
+"fiel": true,
+"motivo": "El teorema enuncia exactamente que todo homomorfismo de anillos entre cuerpos K → L es inyectivo, que es lo que pide la pregunta; el comentario READING es irrel"
+},
+"5be889ba24717999": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_4_3_25",
+"fiel": true,
+"motivo": "El teorema afirma que todo ideal bilátero de M₂(ℝ) es ⊥ o ⊤, que es exactamente la simplicidad del anillo de matrices 2×2 pedida en la pregunta, usando ideales "
+},
+"cf57963ff9255460": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_18_8a",
+"fiel": true,
+"motivo": "El código formaliza el resultado para Y con orden lineal y topología del orden, que es la lectura estándar de «conjunto ordenado» aquí (en un orden parcial gene"
+},
+"57c7152ea725b69a": {
+"rama": "sin-vocabulario",
+"id": "Artin|exercise_2_4_19",
+"fiel": true,
+"motivo": "La hipótesis `∃! x, orderOf x = 2` expresa exactamente que existe un único elemento de orden 2, y la conclusión afirma que todo elemento de orden 2 conmuta con "
+},
+"9357a551db2b893d": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_3_4_5b",
+"fiel": true,
+"motivo": "El teorema afirma que para un grupo resoluble G y un subgrupo normal N, el cociente G ⧸ N es resoluble, que es exactamente lo pedido; la prueba vía sobreyectivi"
+},
+"cdb52b2ad3ac5061": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_3_1_3a",
+"fiel": true,
+"motivo": "El teorema afirma que para A conmutativo y B subgrupo, todos los elementos de A/B conmutan, que es exactamente que A/B es abeliano."
+},
+"031e01e25c4a5cc4": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_1_29",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente que G × H es abeliano si y solo si G y H son abelianos, con grupos G y H arbitrarios, que es la afirmación pedida."
+},
+"78354ceebf9c9019": {
+"rama": "sin-vocabulario",
+"id": "Axler|exercise_1_6",
+"fiel": true,
+"motivo": "El teorema exhibe U = {(n,0) : n ∈ ℤ}, no vacío, cerrado bajo suma y opuestos, y prueba que no es el conjunto de ningún Submodule de ℝ×ℝ, que es exactamente lo "
+},
+"c10949b0293e7660": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_23_3",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la unión de un conexo A con una familia de conexos A_i que cada uno corta a A, concluyendo que la unión es conexa, como pide la"
+},
+"06dd53dab21d76a2": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_1_13",
+"fiel": true,
+"motivo": "El teorema enuncia |‖x‖ − ‖y‖| ≤ ‖x − y‖ para x, y complejos, que es exactamente la desigualdad pedida con |·| como módulo complejo."
+},
+"a5d6094253bec802": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_4_3",
+"fiel": true,
+"motivo": "El teorema afirma que el conjunto {p : X | f p = 0} es cerrado para f continua en un espacio métrico X, exactamente lo que pide la pregunta."
+},
+"d08f060192f934c2": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_2_6_15",
+"fiel": true,
+"motivo": "El teorema afirma exactamente que un grupo abeliano con elementos de órdenes coprimos m y n tiene un elemento de orden m·n, que es lo que pide la pregunta."
+},
+"737e20806738d6e4": {
+"rama": "sin-vocabulario",
+"id": "Munkres|exercise_13_4b2",
+"fiel": true,
+"motivo": "El enunciado afirma que existe una única topología mayor contenida en todas las T_α, es decir, el ínfimo de la familia en el retículo de topologías; el código e"
+},
+"c3525c9c7ad85893": {
+"rama": "sin-vocabulario",
+"id": "Dummit-Foote|exercise_1_6_4",
+"fiel": true,
+"motivo": "El enunciado ¬ Nonempty (ℝˣ ≃* ℂˣ) afirma exactamente que los grupos multiplicativos ℝ∖{0} y ℂ∖{0} no son isomorfos, que es lo que pide la pregunta."
+},
+"c7f29bcb16143fb3": {
+"rama": "sin-vocabulario",
+"id": "Herstein|exercise_2_5_23",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la pregunta: G con todos los subgrupos normales, y para a, b existe un entero j con ba = a^j b; el uso de ℤ para j es la lectur"
+},
+"84e0848f246c1899": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_1_8",
+"fiel": true,
+"motivo": "El teorema afirma que no existe un orden lineal sobre ℂ que lo convierta en anillo estrictamente ordenado, lo que implica la ausencia de orden de cuerpo ordenad"
+},
+"5378ed9566a75193": {
+"rama": "sin-vocabulario",
+"id": "Rudin|exercise_1_11a",
+"fiel": true,
+"motivo": "El teorema afirma que existen r ≥ 0 y w con |w| = 1 tales que z = r·w, que es exactamente lo pedido; la unicidad mencionada en el comentario no es parte de la p"
+},
+"068a67d4db41ce06": {
+"rama": "sin-vocabulario",
+"id": "Pugh|exercise_2_46",
+"fiel": true,
+"motivo": "El teorema formaliza exactamente la pregunta: existen a0 ∈ A y b0 ∈ B que minimizan dist sobre A×B, con A, B compactos, no vacíos y disjuntos en un espacio métr"
 }
 }

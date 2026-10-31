@@ -2,9 +2,9 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
- "fecha": "2026-10-04",
+ "fecha": "2026-10-31",
  "registrados": 33,
  "colimites_por_orden": {
   "estudio": 33,
@@ -551,7 +551,7 @@
  },
  "niveles": {
   "estricta": {
-   "aristas": 233,
+   "aristas": 235,
    "colimites": [
     {
      "apice": "ring-theory",
@@ -625,7 +625,7 @@
    "kernel_confirma": 8
   },
   "con grano": {
-   "aristas": 236,
+   "aristas": 238,
    "colimites": [
     {
      "apice": "ring-theory",
@@ -707,7 +707,7 @@
    "kernel_confirma": 9
   },
   "con teorema": {
-   "aristas": 263,
+   "aristas": 264,
    "colimites": [
     {
      "apice": "ring-theory",
