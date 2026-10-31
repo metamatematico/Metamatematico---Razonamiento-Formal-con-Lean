@@ -291,7 +291,9 @@ import networkx as _nx                                        # noqa: E402
 from nucleo.cifras import contar_teoremas as _teoremas        # noqa: E402
 
 
-_lean = sorted(_glob.glob(R + "MetamathProver/**/*.lean", recursive=True))
+#: sin `Pilotos/`, como `corpus_lean`: `lake build` no lo compila (30-10-2026)
+_lean = sorted(f for f in _glob.glob(R + "MetamathProver/**/*.lean", recursive=True)
+               if "Pilotos" not in f.replace("\\", "/").split("/"))
 _cf = [f for f in _lean if "CategoryFoundations" in f]
 _nt = sum(_teoremas(f) for f in _lean)
 _ncf = sum(_teoremas(f) for f in _cf)
@@ -384,6 +386,15 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "73,7 %", "31,3 %", "2,35×", "112 confirmadas", "10 de 6753",
           "6753 pares", "95 de 447", "346 existen", "19,2×",
           "orden 3 del sistema",
+          # el grafo antes de la curación del 29-10-2026 (y el emparejador
+          # antes del 28-10): el vocabulario contra ProofNet, la puerta de la
+          # verdad, Mathlib entero y el área del primer concepto. Los
+          # documentos citan algunas como «antes», así que se veta el
+          # contexto, no el número
+          "16,5× · aporta", "16,5× sobre el azar", "vocabulario, 16,5×",
+          "+5,8 · por encima del azar", "31,4×", "31,4 veces", "1,17×",
+          "19,8×", "76 verdaderas", "verdaderas 76", "9,4× · aporta",
+          "11,0 % precisión",
           # el grafo antes de la tanda 2 (29-09-2026), 351 nodos. «462
           # relaciones» SALIO de esta lista: la clausura de la base volvio a
           # dar 462 con la tanda, y la cifra vetada paso a ser la buena
@@ -396,8 +407,10 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "440 de las 506", "552 aristas", "147 lo hacen", "4 639",
           # el emparejamiento medido con un grafo de hace diez dias
           "7,03 conceptos",
-          # docstrings y Herald sobre el grafo de 351 nodos
-          "19,1×", "10,6 % precisión", "9,0× · aporta",
+          # docstrings y Herald sobre el grafo de 351 nodos («19,1×» SALIÓ de
+          # la lista el 30-10-2026: con el grafo curado docstrings vuelve a dar
+          # 19,1× y la cifra vetada pasó a ser la buena)
+          "10,6 % precisión", "9,0× · aporta",
           # la verdad antes del 02-10-2026: la regla de anclas compartidas
           # juzga 23 pares más, y el teorema pasó su puerta contra un nulo nuevo
           "38,5 %", "17,4×", "60 de 156", "156 pares", "60 verdaderas",
@@ -533,7 +546,17 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "1563 tests", "1 563 tests",
           "1569 tests", "1 569 tests",
           "1582 tests", "1 582 tests",
-          "1583 tests", "1 583 tests"]
+          "1583 tests", "1 583 tests",
+          "1587 tests", "1 587 tests",
+          # el «triplica» del 10-09-2026, medido contra un suelo que solo
+          # compilaba con la cabecera estrecha; desde el 30-10-2026 manda la
+          # comparación simétrica de 392 consultas. Los documentos lo citan en
+          # minúscula y entre comillas para decir por qué no vale: se veta la
+          # frase que lo afirma, no la cita
+          "El aparato triplica al modelo", "4 de 20 · 20 %", "12 de 20 · 60 %",
+          "no se ve a n=20", "dieciséis veces y media",
+          # el lazo antes de la curación del 29-10-2026 (78 + 3 + 26 = 107)
+          "certifica hoy 106 flechas"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

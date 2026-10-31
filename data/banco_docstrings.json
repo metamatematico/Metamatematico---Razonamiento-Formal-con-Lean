@@ -10,24 +10,24 @@
   "grafo": {
     "nodos": 367,
     "morfismos": 1687,
-    "hash": "fb89bc8faaf214f9"
+    "hash": "10e5efafaddfd4f4"
   },
   "resultados": {
     "grafo": {
-      "precision": 5.18095736503835,
-      "cobertura": 2.2674487265283627,
-      "con_algo": 34765,
-      "tp": 6336,
-      "fp": 115958,
-      "fn": 273097
+      "precision": 5.004678335881695,
+      "cobertura": 2.3544105384832856,
+      "con_algo": 34893,
+      "tp": 6579,
+      "fp": 124878,
+      "fn": 272854
     },
     "sin_tanda": {
-      "precision": 5.065862008936343,
-      "cobertura": 2.1869285302738044,
-      "con_algo": 33990,
-      "tp": 6111,
-      "fp": 114520,
-      "fn": 273322
+      "precision": 4.8928862946820475,
+      "cobertura": 2.2738903422287273,
+      "con_algo": 34128,
+      "tp": 6354,
+      "fp": 123508,
+      "fn": 273079
     },
     "nulo": {
       "precision": 0.2619596822495373,

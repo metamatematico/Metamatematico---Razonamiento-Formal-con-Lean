@@ -2,13 +2,13 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-10-14",
+ "fecha": "2026-10-29",
  "fuentes": {
-  "contrapartes_formales": "2026-10-14",
-  "categorias_del_grafo": "2026-10-14"
+  "contrapartes_formales": "2026-10-29",
+  "categorias_del_grafo": "2026-10-29"
  },
  "conceptos": {
   "abelian-categories": {
@@ -210,9 +210,8 @@
     "FundamentalGroupoid": "estructura",
     "Path.Homotopy": "def",
     "TopCat": "estructura",
-    "RelCWComplex": "falta",
-    "TopCat.CWComplex": "def",
     "Topology.RelCWComplex": "clase",
+    "TopCat.CWComplex": "def",
     "Topology.CWComplex": "clase"
    },
    "que_es": [
@@ -1078,11 +1077,13 @@
    "origen": "curado",
    "marca": "C",
    "nombres": {
+    "Complex": "estructura",
     "AnalyticOnNhd": "def",
     "DifferentiableOn": "def"
    },
    "que_es": [
-    "Prop"
+    "Prop",
+    "Type"
    ],
    "modulos": [
     "Mathlib.Analysis.Analytic.Basic",
@@ -2630,6 +2631,8 @@
    "marca": "C",
    "nombres": {
     "Group": "clase",
+    "orderOf": "def",
+    "IsCyclic": "clase",
     "Subgroup": "estructura",
     "MonoidHom": "estructura",
     "GrpCat": "estructura",
@@ -2648,7 +2651,9 @@
     "AddGroup": "clase"
    },
    "que_es": [
-    "Type"
+    "Prop",
+    "Type",
+    "termino"
    ],
    "modulos": [
     "Mathlib.Algebra.Group.Defs",
@@ -3030,7 +3035,6 @@
    "marca": "S",
    "nombres": {
     "Ideal": "def",
-    "Ideal.Quotient": "namespace",
     "Ideal.Quotient.mk": "def"
    },
    "que_es": [
@@ -3049,7 +3053,7 @@
    ],
    "categoria": {
     "formalizacion": "formalizado",
-    "parte_de": "subcategoría plena de SemiRingCat",
+    "parte_de": "subcategoría plena de estructuras con Ideal.IsTwoSided, Ring, Semiring (ambiente ambiguo)",
     "instancias": [
      "Preorder.smallCategory"
     ],
@@ -3484,6 +3488,7 @@
    "origen": "curado",
    "marca": "C",
    "nombres": {
+    "Submodule": "estructura",
     "Module": "clase",
     "LinearMap": "estructura",
     "Matrix": "def",
@@ -8886,7 +8891,6 @@
    "marca": "C",
    "nombres": {
     "Subgroup": "estructura",
-    "QuotientGroup": "namespace",
     "QuotientGroup.mk": "def"
    },
    "que_es": [
@@ -9195,7 +9199,6 @@
    "marca": "C",
    "nombres": {
     "Affine.Triangle": "def",
-    "EuclideanGeometry": "namespace",
     "EuclideanGeometry.angle": "def"
    },
    "que_es": [
@@ -9792,9 +9795,9 @@
    "a": "complex-analysis",
    "tipo": "DEPENDENCY",
    "grupo": "dependencia a mano",
-   "contraparte": "puente",
-   "direccion": "sin dirección",
-   "por": "se ve en Real.analyticOnNhd_sin, AnalyticOnNhd.re_ofReal"
+   "contraparte": "N3",
+   "direccion": "confirma",
+   "por": "de Complex se construye Real: 5 (Complex.im, Complex.arg)"
   },
   {
    "de": "zfc-axioms",
@@ -10883,7 +10886,7 @@
    "grupo": "dependencia a mano",
    "contraparte": "puente",
    "direccion": "sin dirección",
-   "por": "se ve en ConvexOn.smul'', ConvexCone.convex"
+   "por": "se ve en ConvexOn.smul'', Submodule.convex"
   },
   {
    "de": "ordered-rings",
@@ -10928,7 +10931,7 @@
    "grupo": "dependencia a mano",
    "contraparte": "N3",
    "direccion": "confirma",
-   "por": "de Module se construye Module.Basis: 76 (Module.finBasisOfFinrankEq, Module.Basis.mkFinCons)"
+   "por": "de Module.Basis se construye Submodule: 1 (Module.Basis.flag)"
   },
   {
    "de": "linear-algebra",
@@ -10937,7 +10940,7 @@
    "grupo": "dependencia a mano",
    "contraparte": "N3",
    "direccion": "confirma",
-   "por": "de Module se construye Module.End: 4 (Module.preReflection, Module.End.smulLeft)"
+   "por": "de Module.End se construye Submodule: 3 (Module.End.eigenspace, Module.End.genEigenrange)"
   },
   {
    "de": "eigen-theory",
@@ -10964,7 +10967,7 @@
    "grupo": "dependencia a mano",
    "contraparte": "N3",
    "direccion": "confirma",
-   "por": "de Module se construye LinearMap.BilinForm: 17 (ContinuousLinearMap.toBilinForm, LinearMap.BilinForm.baseChange)"
+   "por": "de LinearMap.BilinForm se construye Submodule: 2 (LinearMap.BilinForm.orthogonal, LinearMap.BilinForm.dualSubmodule)"
   },
   {
    "de": "group-theory",
@@ -11475,9 +11478,9 @@
    "a": "upper-half-plane",
    "tipo": "STUDY",
    "grupo": "dependencia a mano",
-   "contraparte": "puente",
-   "direccion": "sin dirección",
-   "por": "se ve en UpperHalfPlane.mdifferentiable_iff, ModularFormClass.differentiableOn_cuspFunction_ball"
+   "contraparte": "N3",
+   "direccion": "confirma",
+   "por": "de UpperHalfPlane se construye Complex: 13 (SlashInvariantForm.toFun, UpperHalfPlane.coe)"
   },
   {
    "de": "holomorphic-functions",
@@ -21453,8 +21456,7 @@
    "mathlib": 123
   },
   "nombres_que_no_son_constante": {
-   "curado · falta": 2,
-   "curado · namespace": 3,
+   "curado · falta": 1,
    "mathlib · falta": 2
   },
   "con_categoria_en_mathlib": [
@@ -21508,10 +21510,10 @@
    },
    "dependencia a mano": {
     "sin nombres": 102,
-    "N3": 82,
+    "N3": 84,
     "N0": 46,
-    "puente": 43,
     "N2": 22,
+    "puente": 41,
     "N4": 7
    },
    "jerarquía de módulos": {

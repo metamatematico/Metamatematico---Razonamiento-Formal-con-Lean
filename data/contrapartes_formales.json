@@ -2,12 +2,12 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
- "fecha": "2026-10-14",
+ "fecha": "2026-10-29",
  "importar": "Mathlib",
- "segundos_lean": null,
+ "segundos_lean": 73.10050964355469,
  "semilla_nulo": 20260927,
  "portadores": [
   "Complex",
@@ -23,11 +23,7 @@
  "conceptos_con_nombres": 172,
  "nombres": 359,
  "nombres_que_faltan": [
-  "EuclideanGeometry",
-  "Ideal.Quotient",
-  "ProbabilityTheory.IsBrownianReal",
-  "QuotientGroup",
-  "RelCWComplex"
+  "ProbabilityTheory.IsBrownianReal"
  ],
  "sin_nombres_por_grupo": {
   "dependencia a mano": 102,
@@ -60,11 +56,11 @@
   "dependencia a mano": {
    "con portadores": {
     "total": 200,
-    "N3": 44.5,
-    "N3 o N2": 55.5,
+    "N3": 45.5,
+    "N3 o N2": 56.5,
     "alguna": 77.0,
     "con puente": 75.5,
-    "confirma": 40.0,
+    "confirma": 41.0,
     "invierte": 1.5
    },
    "sin portadores": {
@@ -258,6 +254,8 @@
    ],
    "nombres_a": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -321,11 +319,12 @@
      "de AddGroup se construye AddCancelMonoid: 1 (AddGroup.toAddCancelMonoid)"
     ],
     "usa": [
+     "la definición de orderOf usa Monoid",
      "la definición de DivInvMonoid usa Monoid",
      "la definición de SubNegMonoid usa AddMonoid"
     ],
     "usa_al_reves": [],
-    "puentes": 1620,
+    "puentes": 1741,
     "puentes_ejemplos": [
      "map_units_inv",
      "tsum_comp_neg",
@@ -346,6 +345,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -412,11 +413,11 @@
      "la definición de RingHom usa MonoidHom"
     ],
     "usa_al_reves": [],
-    "puentes": 624,
+    "puentes": 642,
     "puentes_ejemplos": [
      "conjneg_conj",
-     "AffineBasis.coe_smul",
-     "conjnegRingHom_apply"
+     "orderOf_neg_one",
+     "orderOf_abs_ne_one"
     ]
    }
   },
@@ -939,9 +940,9 @@
    "a": "complex-analysis",
    "tipo": "DEPENDENCY",
    "grupo": "dependencia a mano",
-   "nivel": "puente",
+   "nivel": "N3",
    "nivel_sin_portadores": "N0",
-   "direccion": "sin dirección",
+   "direccion": "confirma",
    "teorema_lean": null,
    "construccion_declarada": null,
    "imports": null,
@@ -951,20 +952,26 @@
     "Rat"
    ],
    "nombres_a": [
+    "Complex",
     "AnalyticOnNhd",
     "DifferentiableOn"
    ],
    "evidencia": {
     "extiende": [],
     "extiende_al_reves": [],
-    "construccion": [],
-    "usa": [],
+    "construccion": [
+     "de Complex se construye Real: 5 (Complex.im, Complex.arg)",
+     "de Real se construye Complex: 13 (Function.Periodic.qParam, Function.Periodic.invQParam)"
+    ],
+    "usa": [
+     "la definición de Complex usa Real"
+    ],
     "usa_al_reves": [],
-    "puentes": 169,
+    "puentes": 3576,
     "puentes_ejemplos": [
-     "Real.analyticOnNhd_sin",
-     "AnalyticOnNhd.re_ofReal",
-     "Complex.cderiv_eq_deriv"
+     "Complex.im_qsmul",
+     "Complex.norm_conj",
+     "Real.analyticOnNhd_sin"
     ]
    }
   },
@@ -1671,6 +1678,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -1919,6 +1928,7 @@
    "construccion_declarada": null,
    "imports": null,
    "nombres_de": [
+    "Complex",
     "AnalyticOnNhd",
     "DifferentiableOn"
    ],
@@ -1931,7 +1941,7 @@
     "construccion": [],
     "usa": [],
     "usa_al_reves": [],
-    "puentes": 6,
+    "puentes": 14,
     "puentes_ejemplos": [
      "mdifferentiable_iff",
      "mdifferentiableOn_iff",
@@ -2181,9 +2191,8 @@
     "FundamentalGroupoid",
     "Path.Homotopy",
     "TopCat",
-    "RelCWComplex",
-    "TopCat.CWComplex",
     "Topology.RelCWComplex",
+    "TopCat.CWComplex",
     "Topology.CWComplex"
    ],
    "evidencia": {
@@ -2228,9 +2237,8 @@
     "FundamentalGroupoid",
     "Path.Homotopy",
     "TopCat",
-    "RelCWComplex",
-    "TopCat.CWComplex",
     "Topology.RelCWComplex",
+    "TopCat.CWComplex",
     "Topology.CWComplex"
    ],
    "evidencia": {
@@ -3159,6 +3167,7 @@
    "construccion_declarada": null,
    "imports": null,
    "nombres_de": [
+    "Submodule",
     "Module",
     "LinearMap",
     "Matrix",
@@ -3176,11 +3185,11 @@
     "construccion": [],
     "usa": [],
     "usa_al_reves": [],
-    "puentes": 449,
+    "puentes": 453,
     "puentes_ejemplos": [
      "ConvexOn.smul''",
-     "ConvexCone.convex",
-     "LinearMap.convexOn"
+     "Submodule.convex",
+     "ConvexCone.convex"
     ]
    }
   },
@@ -3378,6 +3387,7 @@
    "construccion_declarada": null,
    "imports": null,
    "nombres_de": [
+    "Submodule",
     "Module",
     "LinearMap",
     "Matrix",
@@ -3393,6 +3403,8 @@
     "extiende": [],
     "extiende_al_reves": [],
     "construccion": [
+     "de Module.Basis se construye Submodule: 1 (Module.Basis.flag)",
+     "de Submodule se construye Module.Basis: 12 (Module.Basis.mkFinCons, Module.Basis.sumQuot)",
      "de Module se construye Module.Basis: 76 (Module.finBasisOfFinrankEq, Module.Basis.mkFinCons)",
      "de Module.Basis se construye LinearMap: 9 (Module.Basis.coord, Module.Basis.toDual)",
      "de LinearMap se construye Module.Basis: 3 (Module.Basis.ofSplitExact, Module.Basis.ofIsLocalizedModule)",
@@ -3406,7 +3418,7 @@
      "la definición de LinearIndependent usa LinearMap"
     ],
     "usa_al_reves": [],
-    "puentes": 2648,
+    "puentes": 3225,
     "puentes_ejemplos": [
      "FDRep.char_one",
      "Orientation.oangle.eq_1",
@@ -3426,6 +3438,7 @@
    "construccion_declarada": null,
    "imports": null,
    "nombres_de": [
+    "Submodule",
     "Module",
     "LinearMap",
     "Matrix",
@@ -3440,6 +3453,7 @@
     "extiende": [],
     "extiende_al_reves": [],
     "construccion": [
+     "de Module.End se construye Submodule: 3 (Module.End.eigenspace, Module.End.genEigenrange)",
      "de Module se construye Module.End: 4 (Module.preReflection, Module.End.smulLeft)"
     ],
     "usa": [
@@ -3448,7 +3462,7 @@
      "la definición de Module.End usa LinearMap"
     ],
     "usa_al_reves": [],
-    "puentes": 942,
+    "puentes": 1137,
     "puentes_ejemplos": [
      "FDRep.Iso.conj_ρ",
      "eigenvalue_mem_ball",
@@ -3468,6 +3482,7 @@
    "construccion_declarada": null,
    "imports": null,
    "nombres_de": [
+    "Submodule",
     "Module",
     "LinearMap",
     "Matrix",
@@ -3483,6 +3498,8 @@
     ],
     "extiende_al_reves": [],
     "construccion": [
+     "de InnerProductSpace se construye Submodule: 3 (LinearPMap.adjointDomain, Submodule.orthogonal)",
+     "de Submodule se construye InnerProductSpace: 1 (Submodule.innerProductSpace)",
      "de Module se construye InnerProductSpace: 3 (InnerProductSpace.ofCoreOfTopology, Bundle.instInnerProductSpaceReal)",
      "de InnerProductSpace se construye LinearMap: 10 (LinearPMap.adjointAux, Orientation.rightAngleRotationAux₁)",
      "de InnerProductSpace se construye Matrix: 1 (RKHS.kernel)",
@@ -3490,7 +3507,7 @@
     ],
     "usa": [],
     "usa_al_reves": [],
-    "puentes": 328,
+    "puentes": 896,
     "puentes_ejemplos": [
      "Matrix.gram_zero",
      "LinearPMap.adjointAux.eq_1",
@@ -3510,6 +3527,7 @@
    "construccion_declarada": null,
    "imports": null,
    "nombres_de": [
+    "Submodule",
     "Module",
     "LinearMap",
     "Matrix",
@@ -3524,6 +3542,9 @@
     "extiende": [],
     "extiende_al_reves": [],
     "construccion": [
+     "de LinearMap.BilinForm se construye Submodule: 2 (LinearMap.BilinForm.orthogonal, LinearMap.BilinForm.dualSubmodule)",
+     "de Submodule se construye LinearMap.BilinForm: 1 (LinearMap.BilinForm.restrict)",
+     "de QuadraticForm se construye Submodule: 1 (CliffordAlgebra.evenOdd)",
      "de Module se construye LinearMap.BilinForm: 17 (ContinuousLinearMap.toBilinForm, LinearMap.BilinForm.baseChange)",
      "de QuadraticForm se construye Module: 1 (CliffordAlgebra.instModule)",
      "de Module se construye QuadraticForm: 4 (CliffordAlgebra.EquivEven.Q', QuadraticForm.tmul)",
@@ -3537,7 +3558,7 @@
      "la definición de QuadraticForm usa Module"
     ],
     "usa_al_reves": [],
-    "puentes": 1635,
+    "puentes": 1858,
     "puentes_ejemplos": [
      "BilinForm.toMatrix_symm",
      "QuadraticModuleCat.mk.inj",
@@ -3558,6 +3579,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -3577,7 +3600,6 @@
    ],
    "nombres_a": [
     "Subgroup",
-    "QuotientGroup",
     "QuotientGroup.mk"
    ],
    "evidencia": {
@@ -3609,6 +3631,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -3685,6 +3709,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -3725,7 +3751,7 @@
      "la definición de Action usa MonoidHom"
     ],
     "usa_al_reves": [],
-    "puentes": 1799,
+    "puentes": 1802,
     "puentes_ejemplos": [
      "arrowAction.eq_1",
      "arrowAction_smul",
@@ -3777,6 +3803,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -3811,6 +3839,7 @@
      "de CommGroup se construye Group: 1 (CommGroup.toGroup)",
      "de Group se construye CommGroup: 15 (MonoidHom.FixedPointFree.commGroupOfInvolutive, IsPGroup.commGroupOfCardEqPrimeSq)",
      "de AddCommGroup se construye Group: 5 (spinGroup.instGroupSubtypeCliffordAlgebraMemSubmonoid, RootPairing.Equiv.instGroup)",
+     "de IsCyclic se construye CommGroup: 2 (IsCyclic.commGroup, commGroupOfCyclicCenterQuotient)",
      "de CommGroup se construye Subgroup: 9 (CommGroup.torsion, FiniteMulArchimedeanClass.closedBallSubgroup)",
      "de Subgroup se construye CommGroup: 3 (Subgroup.toCommGroup, Subgroup.commGroupTopologicalClosure)",
      "de AddCommGroup se construye Subgroup: 2 (RootPairing.weylGroup, lipschitzGroup)",
@@ -3830,7 +3859,7 @@
      "la definición de AddCommGroup usa AddGroup"
     ],
     "usa_al_reves": [],
-    "puentes": 692,
+    "puentes": 722,
     "puentes_ejemplos": [
      "AddChar.inv_apply'",
      "AddChar.neg_apply'",
@@ -3851,6 +3880,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -3937,7 +3968,6 @@
    ],
    "nombres_a": [
     "Ideal",
-    "Ideal.Quotient",
     "Ideal.Quotient.mk"
    ],
    "evidencia": {
@@ -4017,7 +4047,6 @@
    "imports": "independiente",
    "nombres_de": [
     "Ideal",
-    "Ideal.Quotient",
     "Ideal.Quotient.mk"
    ],
    "nombres_a": [
@@ -4050,7 +4079,6 @@
    "imports": "independiente",
    "nombres_de": [
     "Ideal",
-    "Ideal.Quotient",
     "Ideal.Quotient.mk"
    ],
    "nombres_a": [
@@ -4083,7 +4111,6 @@
    "imports": null,
    "nombres_de": [
     "Ideal",
-    "Ideal.Quotient",
     "Ideal.Quotient.mk"
    ],
    "nombres_a": [
@@ -5434,6 +5461,7 @@
    "construccion_declarada": null,
    "imports": null,
    "nombres_de": [
+    "Complex",
     "AnalyticOnNhd",
     "DifferentiableOn"
    ],
@@ -5455,13 +5483,14 @@
    "a": "upper-half-plane",
    "tipo": "STUDY",
    "grupo": "dependencia a mano",
-   "nivel": "puente",
+   "nivel": "N3",
    "nivel_sin_portadores": "puente",
-   "direccion": "sin dirección",
+   "direccion": "confirma",
    "teorema_lean": null,
    "construccion_declarada": null,
    "imports": "independiente",
    "nombres_de": [
+    "Complex",
     "AnalyticOnNhd",
     "DifferentiableOn"
    ],
@@ -5471,14 +5500,18 @@
    "evidencia": {
     "extiende": [],
     "extiende_al_reves": [],
-    "construccion": [],
-    "usa": [],
+    "construccion": [
+     "de UpperHalfPlane se construye Complex: 13 (SlashInvariantForm.toFun, UpperHalfPlane.coe)"
+    ],
+    "usa": [
+     "la definición de UpperHalfPlane usa Complex"
+    ],
     "usa_al_reves": [],
-    "puentes": 3,
+    "puentes": 453,
     "puentes_ejemplos": [
-     "UpperHalfPlane.mdifferentiable_iff",
-     "ModularFormClass.differentiableOn_cuspFunction_ball",
-     "EisensteinSeries.eisSummand_extension_differentiableOn"
+     "ModularForm.coe_mul",
+     "CuspFormClass.qExpansion_isBigO",
+     "UpperHalfPlane.mdifferentiable_iff"
     ]
    }
   },
@@ -5779,9 +5812,8 @@
     "FundamentalGroupoid",
     "Path.Homotopy",
     "TopCat",
-    "RelCWComplex",
-    "TopCat.CWComplex",
     "Topology.RelCWComplex",
+    "TopCat.CWComplex",
     "Topology.CWComplex"
    ],
    "nombres_a": [
@@ -5813,9 +5845,8 @@
     "FundamentalGroupoid",
     "Path.Homotopy",
     "TopCat",
-    "RelCWComplex",
-    "TopCat.CWComplex",
     "Topology.RelCWComplex",
+    "TopCat.CWComplex",
     "Topology.CWComplex"
    ],
    "nombres_a": [
@@ -6251,7 +6282,6 @@
    "imports": null,
    "nombres_de": [
     "Ideal",
-    "Ideal.Quotient",
     "Ideal.Quotient.mk"
    ],
    "nombres_a": [
@@ -6344,7 +6374,6 @@
    ],
    "nombres_a": [
     "Affine.Triangle",
-    "EuclideanGeometry",
     "EuclideanGeometry.angle"
    ],
    "evidencia": {
@@ -7317,9 +7346,8 @@
     "FundamentalGroupoid",
     "Path.Homotopy",
     "TopCat",
-    "RelCWComplex",
-    "TopCat.CWComplex",
     "Topology.RelCWComplex",
+    "TopCat.CWComplex",
     "Topology.CWComplex"
    ],
    "nombres_a": [
@@ -7447,9 +7475,8 @@
     "FundamentalGroupoid",
     "Path.Homotopy",
     "TopCat",
-    "RelCWComplex",
-    "TopCat.CWComplex",
     "Topology.RelCWComplex",
+    "TopCat.CWComplex",
     "Topology.CWComplex"
    ],
    "evidencia": {
@@ -7575,9 +7602,8 @@
     "FundamentalGroupoid",
     "Path.Homotopy",
     "TopCat",
-    "RelCWComplex",
-    "TopCat.CWComplex",
     "Topology.RelCWComplex",
+    "TopCat.CWComplex",
     "Topology.CWComplex"
    ],
    "evidencia": {
@@ -7651,6 +7677,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -7717,11 +7745,11 @@
      "la definición de RingHom usa MonoidHom"
     ],
     "usa_al_reves": [],
-    "puentes": 624,
+    "puentes": 642,
     "puentes_ejemplos": [
      "conjneg_conj",
-     "AffineBasis.coe_smul",
-     "conjnegRingHom_apply"
+     "orderOf_neg_one",
+     "orderOf_abs_ne_one"
     ]
    }
   },
@@ -7738,6 +7766,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -7804,11 +7834,11 @@
      "la definición de RingHom usa MonoidHom"
     ],
     "usa_al_reves": [],
-    "puentes": 624,
+    "puentes": 642,
     "puentes_ejemplos": [
      "conjneg_conj",
-     "AffineBasis.coe_smul",
-     "conjnegRingHom_apply"
+     "orderOf_neg_one",
+     "orderOf_abs_ne_one"
     ]
    }
   },
@@ -7825,6 +7855,8 @@
    "imports": null,
    "nombres_de": [
     "Group",
+    "orderOf",
+    "IsCyclic",
     "Subgroup",
     "MonoidHom",
     "GrpCat",
@@ -7891,11 +7923,11 @@
      "la definición de RingHom usa MonoidHom"
     ],
     "usa_al_reves": [],
-    "puentes": 624,
+    "puentes": 642,
     "puentes_ejemplos": [
      "conjneg_conj",
-     "AffineBasis.coe_smul",
-     "conjnegRingHom_apply"
+     "orderOf_neg_one",
+     "orderOf_abs_ne_one"
     ]
    }
   },
@@ -8070,10 +8102,11 @@
    "a": "linear-algebra",
    "nivel": "N3",
    "por": [
+    "la definición de Submodule usa Semiring",
     "la definición de Module usa Semiring",
     "la definición de LinearMap usa Semiring"
    ],
-   "puentes": 15658,
+   "puentes": 18265,
    "ejemplos": [
     "LinearMap.flip_mul",
     "LinearMap.mul'_comm",
@@ -8087,7 +8120,7 @@
    "por": [
     "la definición de ModuleCat usa AddCommGroup"
    ],
-   "puentes": 13488,
+   "puentes": 15908,
    "ejemplos": [
     "FDRep.of_ρ'",
     "LinearMap.charpoly_def",
@@ -8099,14 +8132,43 @@
    "a": "linear-algebra",
    "nivel": "N3",
    "por": [
+    "la definición de Submodule usa AddCommMonoid",
     "la definición de Module usa AddCommMonoid",
     "la definición de LinearMap usa AddCommMonoid"
    ],
-   "puentes": 12035,
+   "puentes": 13966,
    "ejemplos": [
     "Matrix.mul_smul",
     "FDRep.char_tensor",
     "Derivation.coe_mk'"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "commutative-algebra",
+   "nivel": "N3",
+   "por": [
+    "la definición de Ideal usa Submodule"
+   ],
+   "puentes": 12767,
+   "ejemplos": [
+    "Ideal.torsionOf.eq_1",
+    "FDRep.isoToLinearEquiv.eq_1",
+    "Matrix.det_updateCol_eq_zero"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "ring-theory",
+   "nivel": "N3",
+   "por": [
+    "la definición de Ideal usa Submodule"
+   ],
+   "puentes": 11724,
+   "ejemplos": [
+    "cfcₙ_def",
+    "CFC.sqrt.eq_1",
+    "Matrix.scalar_inj"
    ]
   },
   {
@@ -8118,7 +8180,7 @@
     "la definición de FGModuleCat usa Ring",
     "la definición de LinearMap usa RingHom"
    ],
-   "puentes": 9611,
+   "puentes": 11724,
    "ejemplos": [
     "cfcₙ_def",
     "CFC.sqrt.eq_1",
@@ -8185,6 +8247,20 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "tensor-products",
+   "nivel": "N3",
+   "por": [
+    "la definición de TensorProduct usa Module"
+   ],
+   "puentes": 2712,
+   "ejemplos": [
+    "Pi.comul_eq_adjoint",
+    "DFinsupp.comul_single",
+    "Matrix.toLin_kronecker"
+   ]
+  },
+  {
    "de": "measure-theory",
    "a": "probability-theory",
    "nivel": "N3",
@@ -8217,16 +8293,18 @@
   },
   {
    "de": "linear-algebra",
-   "a": "tensor-products",
+   "a": "representation-theory",
    "nivel": "N3",
    "por": [
-    "la definición de TensorProduct usa Module"
+    "la definición de Representation usa Module",
+    "la definición de Representation usa LinearMap",
+    "la definición de Rep usa ModuleCat"
    ],
-   "puentes": 2462,
+   "puentes": 2271,
    "ejemplos": [
-    "Pi.comul_eq_adjoint",
-    "DFinsupp.comul_single",
-    "Matrix.toLin_kronecker"
+    "FDRep.of_ρ",
+    "FDRep.forget₂_ρ",
+    "FDRep.char_tensor"
    ]
   },
   {
@@ -8245,22 +8323,6 @@
    ]
   },
   {
-   "de": "linear-algebra",
-   "a": "representation-theory",
-   "nivel": "N3",
-   "por": [
-    "la definición de Representation usa Module",
-    "la definición de Representation usa LinearMap",
-    "la definición de Rep usa ModuleCat"
-   ],
-   "puentes": 1922,
-   "ejemplos": [
-    "FDRep.of_ρ",
-    "FDRep.forget₂_ρ",
-    "FDRep.char_tensor"
-   ]
-  },
-  {
    "de": "semirings",
    "a": "tensor-products",
    "nivel": "N3",
@@ -8272,6 +8334,52 @@
     "LinearMap.mul'_comm",
     "DFinsupp.comul_single",
     "LinearMap.convMul_def"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "operator-theory",
+   "nivel": "N3",
+   "por": [
+    "ContinuousLinearMap extiende LinearMap",
+    "la definición de ContinuousLinearMap usa Module",
+    "la definición de ContinuousLinearMap usa LinearMap"
+   ],
+   "puentes": 1601,
+   "ejemplos": [
+    "Polynomial.fderiv",
+    "Matrix.cstar_nnnorm_def",
+    "TopModuleCat.hom_cokerπ"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "functional-analysis",
+   "nivel": "N3",
+   "por": [
+    "ContinuousLinearMap extiende LinearMap",
+    "la definición de ContinuousLinearMap usa Module",
+    "la definición de ContinuousLinearMap usa LinearMap"
+   ],
+   "puentes": 1598,
+   "ejemplos": [
+    "Polynomial.fderiv",
+    "Matrix.cstar_nnnorm_def",
+    "TopModuleCat.hom_cokerπ"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "ideals-quotient-rings",
+   "nivel": "N3",
+   "por": [
+    "la definición de Ideal usa Submodule"
+   ],
+   "puentes": 1545,
+   "ejemplos": [
+    "Ideal.torsionOf.eq_1",
+    "HenselianRing.is_henselian",
+    "Module.Quotient.mk_smul_mk"
    ]
   },
   {
@@ -8291,34 +8399,31 @@
   },
   {
    "de": "linear-algebra",
-   "a": "operator-theory",
+   "a": "banach-spaces",
    "nivel": "N3",
    "por": [
-    "ContinuousLinearMap extiende LinearMap",
-    "la definición de ContinuousLinearMap usa Module",
-    "la definición de ContinuousLinearMap usa LinearMap"
+    "NormedSpace extiende Module",
+    "la definición de NormedSpace usa Module"
    ],
-   "puentes": 1311,
+   "puentes": 1473,
    "ejemplos": [
-    "Polynomial.fderiv",
-    "Matrix.cstar_nnnorm_def",
-    "TopModuleCat.hom_cokerπ"
+    "Matrix.exp_neg",
+    "Matrix.exp_conj'",
+    "ContMDiffAt.coordChangeL"
    ]
   },
   {
    "de": "linear-algebra",
-   "a": "functional-analysis",
+   "a": "hilbert-spaces",
    "nivel": "N3",
    "por": [
-    "ContinuousLinearMap extiende LinearMap",
-    "la definición de ContinuousLinearMap usa Module",
-    "la definición de ContinuousLinearMap usa LinearMap"
+    "InnerProductSpace extiende Module"
    ],
-   "puentes": 1309,
+   "puentes": 1322,
    "ejemplos": [
-    "Polynomial.fderiv",
-    "Matrix.cstar_nnnorm_def",
-    "TopModuleCat.hom_cokerπ"
+    "Matrix.exp_neg",
+    "Matrix.exp_conj'",
+    "Matrix.gram_zero"
    ]
   },
   {
@@ -8396,21 +8501,6 @@
    ]
   },
   {
-   "de": "linear-algebra",
-   "a": "banach-spaces",
-   "nivel": "N3",
-   "por": [
-    "NormedSpace extiende Module",
-    "la definición de NormedSpace usa Module"
-   ],
-   "puentes": 1067,
-   "ejemplos": [
-    "Matrix.exp_neg",
-    "Matrix.exp_conj'",
-    "ContMDiffAt.coordChangeL"
-   ]
-  },
-  {
    "de": "banach-spaces",
    "a": "differentiation",
    "nivel": "N3",
@@ -8484,6 +8574,21 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "lie-algebras",
+   "nivel": "N3",
+   "por": [
+    "LieAlgebra extiende Module",
+    "la definición de LieAlgebra usa Module"
+   ],
+   "puentes": 825,
+   "ejemplos": [
+    "LieDerivation.coe_smul",
+    "LieSubalgebra.top_toSubmodule",
+    "TensorProduct.LieModule.liftLie_apply"
+   ]
+  },
+  {
    "de": "monoids",
    "a": "bases-and-dimension",
    "nivel": "N3",
@@ -8512,21 +8617,6 @@
     "LinearPMap.adjointAux.eq_1",
     "LinearMap.IsSymmetric.clm_adjoint_eq",
     "InnerProductSpace.HarmonicContOnCl.add"
-   ]
-  },
-  {
-   "de": "linear-algebra",
-   "a": "lie-algebras",
-   "nivel": "N3",
-   "por": [
-    "LieAlgebra extiende Module",
-    "la definición de LieAlgebra usa Module"
-   ],
-   "puentes": 681,
-   "ejemplos": [
-    "LieDerivation.coe_smul",
-    "TensorProduct.LieModule.liftLie_apply",
-    "LieModule.trivial_iff_lower_central_eq_bot"
    ]
   },
   {
@@ -8616,20 +8706,6 @@
     "MeasureTheory.Adapted.add",
     "MeasureTheory.Adapted.mul",
     "MeasureTheory.Martingale.smul"
-   ]
-  },
-  {
-   "de": "linear-algebra",
-   "a": "hilbert-spaces",
-   "nivel": "N3",
-   "por": [
-    "InnerProductSpace extiende Module"
-   ],
-   "puentes": 573,
-   "ejemplos": [
-    "Matrix.exp_neg",
-    "Matrix.exp_conj'",
-    "Matrix.gram_zero"
    ]
   },
   {
@@ -8728,6 +8804,20 @@
     "AlgebraicGeometry.Scheme.toSpecΓ_apply",
     "AlgebraicGeometry.Scheme.Opens.ι_image_basicOpen",
     "AlgebraicGeometry.Scheme.SpecToEquivOfField.eq_1"
+   ]
+  },
+  {
+   "de": "group-actions",
+   "a": "linear-algebra",
+   "nivel": "N3",
+   "por": [
+    "Module extiende MulAction"
+   ],
+   "puentes": 478,
+   "ejemplos": [
+    "Submodule.smul_mem_iff'",
+    "Matrix.det_smul_of_tower",
+    "FDRep.isoToLinearEquiv.eq_1"
    ]
   },
   {
@@ -8834,20 +8924,6 @@
    ]
   },
   {
-   "de": "group-actions",
-   "a": "linear-algebra",
-   "nivel": "N3",
-   "por": [
-    "Module extiende MulAction"
-   ],
-   "puentes": 405,
-   "ejemplos": [
-    "Matrix.det_smul_of_tower",
-    "FDRep.isoToLinearEquiv.eq_1",
-    "Rep.coe_linearization_obj_ρ"
-   ]
-  },
-  {
    "de": "point-set-topology",
    "a": "complex-geometry",
    "nivel": "N3",
@@ -8919,6 +8995,22 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "lie-algebra-morphisms",
+   "nivel": "N3",
+   "por": [
+    "LieHom extiende LinearMap",
+    "LieModuleHom extiende LinearMap",
+    "la definición de LieModuleHom usa Module"
+   ],
+   "puentes": 325,
+   "ejemplos": [
+    "LieModuleHom.coe_mk",
+    "LieModuleHom.mk_coe",
+    "LieSubmodule.map_iSup"
+   ]
+  },
+  {
    "de": "group-homomorphisms",
    "a": "ring-theory",
    "nivel": "N3",
@@ -8978,22 +9070,6 @@
    ]
   },
   {
-   "de": "linear-algebra",
-   "a": "lie-algebra-morphisms",
-   "nivel": "N3",
-   "por": [
-    "LieHom extiende LinearMap",
-    "LieModuleHom extiende LinearMap",
-    "la definición de LieModuleHom usa Module"
-   ],
-   "puentes": 285,
-   "ejemplos": [
-    "LieModuleHom.coe_mk",
-    "LieModuleHom.mk_coe",
-    "LieSubmodule.map_iSup"
-   ]
-  },
-  {
    "de": "group-theory",
    "a": "monoids-with-zero",
    "nivel": "N3",
@@ -9002,11 +9078,11 @@
     "GroupWithZero extiende DivInvMonoid",
     "CommGroupWithZero extiende DivInvMonoid"
    ],
-   "puentes": 278,
+   "puentes": 282,
    "ejemplos": [
+    "orderOf_zero",
     "MulChar.eq_iff",
-    "Ideal.relNorm_smul",
-    "WithZero.lift'_coe"
+    "orderOf_lt_card"
    ]
   },
   {
@@ -9106,7 +9182,7 @@
     "la definición de Derivation usa Module",
     "la definición de Derivation usa LinearMap"
    ],
-   "puentes": 209,
+   "puentes": 222,
    "ejemplos": [
     "Derivation.coe_add",
     "Derivation.map_natCast",
@@ -9234,11 +9310,11 @@
    "por": [
     "la definición de ContinuousAlternatingMap usa Module"
    ],
-   "puentes": 137,
+   "puentes": 138,
    "ejemplos": [
     "ContinuousAlternatingMap.cons_add",
     "ContinuousAlternatingMap.mk.sizeOf_spec",
-    "ContinuousAlternatingMap.toAlternatingMap_curryLeft"
+    "ContinuousAlternatingMap.codRestrict_apply_coe"
    ]
   },
   {
@@ -9369,6 +9445,20 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "projective-geometry",
+   "nivel": "N3",
+   "por": [
+    "la definición de Projectivization usa Module"
+   ],
+   "puentes": 85,
+   "ejemplos": [
+    "OnePoint.smul_infty_def",
+    "Projectivization.submodule_eq",
+    "Projectivization.map_injective"
+   ]
+  },
+  {
    "de": "banach-spaces",
    "a": "euclidean-geometry",
    "nivel": "N3",
@@ -9380,20 +9470,6 @@
     "AffineIsometry.comp_id",
     "differentiable_euclidean",
     "AffineIsometry.coeFn_injective"
-   ]
-  },
-  {
-   "de": "linear-algebra",
-   "a": "projective-geometry",
-   "nivel": "N3",
-   "por": [
-    "la definición de Projectivization usa Module"
-   ],
-   "puentes": 77,
-   "ejemplos": [
-    "OnePoint.smul_infty_def",
-    "Projectivization.map_injective",
-    "Projectivization.Subspace.mem_add'"
    ]
   },
   {
@@ -9680,6 +9756,20 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "triangle-geometry",
+   "nivel": "N3",
+   "por": [
+    "la definición de Affine.Triangle usa Module"
+   ],
+   "puentes": 18,
+   "ejemplos": [
+    "Affine.Triangle.toPolygon_vertices",
+    "EuclideanGeometry.angle_orthogonalProjection_self",
+    "EuclideanGeometry.angle_self_orthogonalProjection"
+   ]
+  },
+  {
    "de": "metric-spaces",
    "a": "operator-theory",
    "nivel": "N3",
@@ -9719,20 +9809,6 @@
     "AlgebraicGeometry.Scheme.forgetToTop_map",
     "AlgebraicGeometry.Scheme.forgetToTop_obj",
     "AlgebraicGeometry.Scheme.restrictFunctorΓ_inv_app"
-   ]
-  },
-  {
-   "de": "linear-algebra",
-   "a": "triangle-geometry",
-   "nivel": "N3",
-   "por": [
-    "la definición de Affine.Triangle usa Module"
-   ],
-   "puentes": 10,
-   "ejemplos": [
-    "Affine.Triangle.toPolygon_vertices",
-    "Affine.Triangle.prod_eq_prod_one_sub_of_mem_line_point_lineMap",
-    "Affine.Triangle.equilateral_iff_dist_01_eq_02_and_dist_01_eq_12"
    ]
   },
   {
@@ -10606,6 +10682,22 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "projective-injective-modules",
+   "nivel": "N2",
+   "por": [
+    "la definición de Module.Projective usa Module",
+    "la definición de Module.Injective usa Module",
+    "la definición de Module.Projective usa LinearMap"
+   ],
+   "puentes": 149,
+   "ejemplos": [
+    "Module.Baer.injective",
+    "Module.Baer.iff_injective",
+    "Module.Flat.of_projective"
+   ]
+  },
+  {
    "de": "sets",
    "a": "algebraic-topology",
    "nivel": "N2",
@@ -10648,22 +10740,6 @@
     "QuotientGroup.coe_mk'",
     "QuotientGroup.mk'.eq_1",
     "Subgroup.transferFocal.eq_1"
-   ]
-  },
-  {
-   "de": "linear-algebra",
-   "a": "projective-injective-modules",
-   "nivel": "N2",
-   "por": [
-    "la definición de Module.Projective usa Module",
-    "la definición de Module.Injective usa Module",
-    "la definición de Module.Projective usa LinearMap"
-   ],
-   "puentes": 133,
-   "ejemplos": [
-    "Module.Baer.injective",
-    "Module.Baer.iff_injective",
-    "Module.Flat.of_projective"
    ]
   },
   {
@@ -10751,6 +10827,20 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "euclidean-geometry",
+   "nivel": "N2",
+   "por": [
+    "la definición de AffineIsometry usa LinearMap"
+   ],
+   "puentes": 85,
+   "ejemplos": [
+    "Euclidean.dist.eq_1",
+    "Pi.comul_eq_adjoint",
+    "toEuclidean.congr_simp"
+   ]
+  },
+  {
    "de": "polynomial-rings",
    "a": "splitting-fields",
    "nivel": "N2",
@@ -10796,6 +10886,22 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "differentiation",
+   "nivel": "N2",
+   "por": [
+    "la definición de deriv usa Module",
+    "la definición de HasDerivAt usa Module",
+    "la definición de DifferentiableAt usa Module"
+   ],
+   "puentes": 79,
+   "ejemplos": [
+    "deriv.eq_1",
+    "deriv_smul",
+    "deriv_fun_smul"
+   ]
+  },
+  {
    "de": "functors",
    "a": "kan-extensions",
    "nivel": "N2",
@@ -10807,36 +10913,6 @@
     "CategoryTheory.Functor.coconeOfIsLeftKanExtension_ι",
     "CategoryTheory.Functor.isLeftKanExtension_iff_isIso",
     "CategoryTheory.Functor.leftKanExtensionUniqueOfIso_inv"
-   ]
-  },
-  {
-   "de": "linear-algebra",
-   "a": "differentiation",
-   "nivel": "N2",
-   "por": [
-    "la definición de deriv usa Module",
-    "la definición de HasDerivAt usa Module",
-    "la definición de DifferentiableAt usa Module"
-   ],
-   "puentes": 73,
-   "ejemplos": [
-    "deriv.eq_1",
-    "deriv_smul",
-    "deriv_fun_smul"
-   ]
-  },
-  {
-   "de": "linear-algebra",
-   "a": "euclidean-geometry",
-   "nivel": "N2",
-   "por": [
-    "la definición de AffineIsometry usa LinearMap"
-   ],
-   "puentes": 73,
-   "ejemplos": [
-    "Euclidean.dist.eq_1",
-    "Pi.comul_eq_adjoint",
-    "toEuclidean.congr_simp"
    ]
   },
   {
@@ -10936,6 +11012,22 @@
     "CuspForm.mk.sizeOf_spec",
     "SlashInvariantForm.slash_action_eq'",
     "SlashInvariantForm.coe_prodEqualWeights"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "collinearity-coplanarity",
+   "nivel": "N2",
+   "por": [
+    "la definición de Collinear usa Submodule",
+    "la definición de Coplanar usa Submodule",
+    "la definición de Collinear usa Module"
+   ],
+   "puentes": 63,
+   "ejemplos": [
+    "Collinear.eq_1",
+    "coplanar_empty",
+    "collinear_singleton"
    ]
   },
   {
@@ -11039,21 +11131,6 @@
    ]
   },
   {
-   "de": "linear-algebra",
-   "a": "collinearity-coplanarity",
-   "nivel": "N2",
-   "por": [
-    "la definición de Collinear usa Module",
-    "la definición de Coplanar usa Module"
-   ],
-   "puentes": 52,
-   "ejemplos": [
-    "Collinear.eq_1",
-    "coplanar_empty",
-    "collinear_singleton"
-   ]
-  },
-  {
    "de": "division-rings",
    "a": "collinearity-coplanarity",
    "nivel": "N2",
@@ -11126,6 +11203,20 @@
    ]
   },
   {
+   "de": "linear-algebra",
+   "a": "complex-analysis",
+   "nivel": "N2",
+   "por": [
+    "la definición de DifferentiableOn usa Module"
+   ],
+   "puentes": 47,
+   "ejemplos": [
+    "AnalyticOnNhd.smul",
+    "DifferentiableOn.congr",
+    "AnalyticOnNhd.eval_linearMap"
+   ]
+  },
+  {
    "de": "arithmetic-geometry",
    "a": "projective-varieties",
    "nivel": "N2",
@@ -11179,20 +11270,6 @@
     "ContMDiffAt.inv",
     "Prod.instLieGroup",
     "ContMDiffMap.commGroup.eq_1"
-   ]
-  },
-  {
-   "de": "linear-algebra",
-   "a": "complex-analysis",
-   "nivel": "N2",
-   "por": [
-    "la definición de DifferentiableOn usa Module"
-   ],
-   "puentes": 39,
-   "ejemplos": [
-    "AnalyticOnNhd.smul",
-    "DifferentiableOn.congr",
-    "AnalyticOnNhd.eval_linearMap"
    ]
   },
   {
@@ -11359,7 +11436,7 @@
     "la definición de FDRep.character usa ModuleCat",
     "la definición de FDRep.character usa FGModuleCat"
    ],
-   "puentes": 18,
+   "puentes": 19,
    "ejemplos": [
     "FDRep.char_linHom",
     "FDRep.char_tensor",
@@ -11533,6 +11610,20 @@
     "solvable_of_ker_le_range",
     "subgroup_solvable_of_solvable",
     "IsSolvable.commutator_lt_of_ne_bot"
+   ]
+  },
+  {
+   "de": "linear-algebra",
+   "a": "different-ideal",
+   "nivel": "N2",
+   "por": [
+    "la definición de differentIdeal usa Submodule"
+   ],
+   "puentes": 9,
+   "ejemplos": [
+    "differentialIdeal_le_iff",
+    "coeSubmodule_differentIdeal",
+    "conductor_mul_differentIdeal"
    ]
   },
   {

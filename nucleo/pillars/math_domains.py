@@ -675,7 +675,10 @@ SUBBRANCH_SKILLS = [
         [], "algebra",
         ["algebra lineal", "lineal", "vectorial", "vector", "vectores",
          "matriz", "matrices", "determinante", "determinantes", "rango",
-         "linear", "matrix", "determinant"], level=1, estudio=["zfc-axioms"]),
+         "linear", "matrix", "determinant",
+         # los subespacios, con la curacion del 29-10-2026
+         "subespacio", "subespacios", "subspace", "subspaces"],
+        level=1, estudio=["zfc-axioms"]),
     # BASE, DIMENSION E INDEPENDENCIA FALTABAN POR COMPLETO, y son lo mas
     # central que se pregunta de algebra lineal. Se vio en produccion: ante
     # «todo espacio vectorial tiene una base» el unico nodo que casaba era
@@ -1881,7 +1884,10 @@ CATEGORIAS_DE_DOMINIO: list[str] = sorted(
 # Se aplica en load_math_domains() y NO pisa los keywords ya declarados.
 EXTRA_KEYWORDS: dict[str, list[str]] = {
     # Algebra
-    "group-theory":       ["grupo", "grupos", "group", "groups"],
+    # el orden de un elemento y los ciclicos, con la curacion del 29-10-2026
+    "group-theory":       ["grupo", "grupos", "group", "groups", "ciclico",
+                           "ciclicos", "cyclic", "orden de un elemento",
+                           "order of an element"],
     "ring-theory":        ["anillo", "anillos", "ring", "rings"],
     "field-theory":       ["cuerpo", "cuerpos", "campo", "campos", "field"],
     "module-theory":      ["modulo", "modulos", "module", "modules"],

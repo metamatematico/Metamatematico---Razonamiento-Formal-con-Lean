@@ -2,11 +2,11 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
  "lemas_de_mathlib": 183433,
- "fecha": "2026-10-10",
+ "fecha": "2026-10-29",
  "ejemplos": [
   {
    "clave": "de-morgan",
@@ -57,11 +57,11 @@
       "calla": false
      },
      {
-      "id": "mathlib-order-filter",
-      "nombre": "Order · Filter",
-      "sort": "MODULO",
-      "area": "OrderTheory",
-      "nivel": 2,
+      "id": "area-settheory",
+      "nombre": "Área · SetTheory",
+      "sort": "AREA",
+      "area": "SetTheory",
+      "nivel": 1,
       "calla": false
      }
     ],
@@ -534,38 +534,10 @@
       "area": "NumberTheory",
       "nivel": 3,
       "calla": false
-     },
-     {
-      "id": "mathlib-data-fin",
-      "nombre": "Data · Fin",
-      "sort": "MODULO",
-      "area": "SetTheory",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-numbertheory-lseries",
-      "nombre": "NumberTheory · LSeries",
-      "sort": "MODULO",
-      "area": "NumberTheory",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-linearalgebra-cliffordalgebra",
-      "nombre": "LinearAlgebra · CliffordAlgebra",
-      "sort": "MODULO",
-      "area": "LinearAlgebra",
-      "nivel": 2,
-      "calla": false
      }
     ],
     "prerrequisitos_al_prompt": [
-     "area-algebra",
-     "zfc-axioms",
-     "area-settheory",
-     "area-numbertheory",
-     "area-linearalgebra"
+     "area-algebra"
     ],
     "pilar": "SET"
    },
@@ -771,21 +743,11 @@
       "area": "Analysis",
       "nivel": 1,
       "calla": false
-     },
-     {
-      "id": "mathlib-linearalgebra-rootsystem",
-      "nombre": "LinearAlgebra · RootSystem",
-      "sort": "MODULO",
-      "area": "LinearAlgebra",
-      "nivel": 2,
-      "calla": false
      }
     ],
     "prerrequisitos_al_prompt": [
      "ordered-rings",
-     "area-analysis",
-     "zfc-axioms",
-     "area-linearalgebra"
+     "area-analysis"
     ],
     "pilar": "SET"
    },
@@ -997,21 +959,11 @@
       "area": "Analysis",
       "nivel": 1,
       "calla": false
-     },
-     {
-      "id": "mathlib-linearalgebra-rootsystem",
-      "nombre": "LinearAlgebra · RootSystem",
-      "sort": "MODULO",
-      "area": "LinearAlgebra",
-      "nivel": 2,
-      "calla": false
      }
     ],
     "prerrequisitos_al_prompt": [
      "ordered-rings",
-     "area-analysis",
-     "zfc-axioms",
-     "area-linearalgebra"
+     "area-analysis"
     ],
     "pilar": "SET"
    },
@@ -1393,22 +1345,6 @@
       "calla": false
      },
      {
-      "id": "mathlib-grouptheory-groupaction",
-      "nombre": "GroupTheory · GroupAction",
-      "sort": "MODULO",
-      "area": "GroupTheory",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-combinatorics-additive",
-      "nombre": "Combinatorics · Additive",
-      "sort": "MODULO",
-      "area": "Combinatorics",
-      "nivel": 2,
-      "calla": false
-     },
-     {
       "id": "area-grouptheory",
       "nombre": "Área · GroupTheory",
       "sort": "AREA",
@@ -1428,15 +1364,13 @@
     "prerrequisitos_al_prompt": [
      "group-theory",
      "area-algebra",
-     "zfc-axioms",
-     "area-grouptheory",
-     "area-combinatorics"
+     "zfc-axioms"
     ],
     "pilar": "SET"
    },
    "ofrecido": {
     "nombres": {
-     "subgroups-cosets": "Subgroup"
+     "subgroups-cosets": "Subgroup, QuotientGroup.mk"
     },
     "modulos": [
      "Mathlib.Algebra.Group.Subgroup.Defs"
@@ -1453,7 +1387,6 @@
     },
     "denota": [
      "Subgroup",
-     "QuotientGroup",
      "QuotientGroup.mk"
     ],
     "cuelga_de": [
@@ -1602,52 +1535,18 @@
       "calla": false
      },
      {
-      "id": "mathlib-ringtheory-powerseries",
-      "nombre": "RingTheory · PowerSeries",
-      "sort": "MODULO",
-      "area": "RingTheory",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-ringtheory-polynomial",
-      "nombre": "RingTheory · Polynomial",
-      "sort": "MODULO",
-      "area": "RingTheory",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-ringtheory-mvpowerseries",
-      "nombre": "RingTheory · MvPowerSeries",
-      "sort": "MODULO",
-      "area": "RingTheory",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-ringtheory-wittvector",
-      "nombre": "RingTheory · WittVector",
-      "sort": "MODULO",
-      "area": "RingTheory",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-algebra-order",
-      "nombre": "Algebra · Order",
-      "sort": "MODULO",
-      "area": "Algebra",
-      "nivel": 2,
+      "id": "area-analysis",
+      "nombre": "Área · Analysis",
+      "sort": "AREA",
+      "area": "Analysis",
+      "nivel": 1,
       "calla": false
      }
     ],
     "prerrequisitos_al_prompt": [
      "limits-continuity",
      "area-analysis",
-     "zfc-axioms",
-     "area-ringtheory",
-     "area-algebra"
+     "zfc-axioms"
     ],
     "pilar": "SET"
    },
@@ -1829,35 +1728,19 @@
       "calla": false
      },
      {
-      "id": "mathlib-topology-order",
-      "nombre": "Topology · Order",
-      "sort": "MODULO",
-      "area": "Topology",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-topology-continuousmap",
-      "nombre": "Topology · ContinuousMap",
-      "sort": "MODULO",
-      "area": "Topology",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-topology-compactness",
-      "nombre": "Topology · Compactness",
-      "sort": "MODULO",
-      "area": "Topology",
-      "nivel": 2,
-      "calla": false
-     },
-     {
-      "id": "mathlib-analysis-distribution",
-      "nombre": "Analysis · Distribution",
-      "sort": "MODULO",
+      "id": "area-analysis",
+      "nombre": "Área · Analysis",
+      "sort": "AREA",
       "area": "Analysis",
-      "nivel": 2,
+      "nivel": 1,
+      "calla": false
+     },
+     {
+      "id": "area-topology",
+      "nombre": "Área · Topology",
+      "sort": "AREA",
+      "area": "Topology",
+      "nivel": 1,
       "calla": false
      }
     ],
@@ -1865,8 +1748,7 @@
      "real-analysis",
      "point-set-topology",
      "area-topology",
-     "zfc-axioms",
-     "area-analysis"
+     "zfc-axioms"
     ],
     "pilar": "SET"
    },

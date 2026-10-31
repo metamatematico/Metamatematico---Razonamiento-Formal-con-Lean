@@ -5,91 +5,91 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "modelo_banco": "claude-opus-5",
  "modelo_candidato": "claude-sonnet-5",
  "resultados": {
   "ingles": {
-   "precision": 24.719101123595507,
-   "cobertura": 17.36842105263158,
-   "con_algo": 75,
-   "tp": 66,
-   "fp": 201,
-   "fn": 314,
+   "precision": 22.76923076923077,
+   "cobertura": 19.473684210526315,
+   "con_algo": 77,
+   "tp": 74,
+   "fp": 251,
+   "fn": 306,
    "igual_que_en_ingles": 94.0
   },
   "sin_traducir": {
-   "precision": 25.259515570934255,
-   "cobertura": 19.210526315789473,
-   "con_algo": 77,
-   "tp": 73,
-   "fp": 216,
-   "fn": 307,
+   "precision": 23.61516034985423,
+   "cobertura": 21.31578947368421,
+   "con_algo": 78,
+   "tp": 81,
+   "fp": 262,
+   "fn": 299,
    "igual_que_en_ingles": 75.0
   },
   "local_antes": {
-   "precision": 24.603174603174605,
-   "cobertura": 16.31578947368421,
-   "con_algo": 73,
-   "tp": 62,
-   "fp": 190,
-   "fn": 318,
+   "precision": 22.29299363057325,
+   "cobertura": 18.42105263157895,
+   "con_algo": 76,
+   "tp": 70,
+   "fp": 244,
+   "fn": 310,
    "igual_que_en_ingles": 78.0
   },
   "local": {
-   "precision": 24.603174603174605,
-   "cobertura": 16.31578947368421,
-   "con_algo": 73,
-   "tp": 62,
-   "fp": 190,
-   "fn": 318,
+   "precision": 22.29299363057325,
+   "cobertura": 18.42105263157895,
+   "con_algo": 76,
+   "tp": 70,
+   "fp": 244,
+   "fn": 310,
    "igual_que_en_ingles": 78.0
   },
   "claude": {
-   "precision": 24.63768115942029,
-   "cobertura": 17.894736842105264,
-   "con_algo": 75,
-   "tp": 68,
-   "fp": 208,
-   "fn": 312,
+   "precision": 22.75449101796407,
+   "cobertura": 20.0,
+   "con_algo": 77,
+   "tp": 76,
+   "fp": 258,
+   "fn": 304,
    "igual_que_en_ingles": 89.0
   },
   "sin_traducir_alumno": {
-   "precision": 25.259515570934255,
-   "cobertura": 19.210526315789473,
-   "con_algo": 77,
-   "tp": 73,
-   "fp": 216,
-   "fn": 307,
+   "precision": 23.61516034985423,
+   "cobertura": 21.31578947368421,
+   "con_algo": 78,
+   "tp": 81,
+   "fp": 262,
+   "fn": 299,
    "igual_que_en_ingles": 75.0
   },
   "local_antes_alumno": {
-   "precision": 24.324324324324323,
-   "cobertura": 16.57894736842105,
-   "con_algo": 72,
-   "tp": 63,
-   "fp": 196,
-   "fn": 317,
+   "precision": 22.118380062305295,
+   "cobertura": 18.68421052631579,
+   "con_algo": 75,
+   "tp": 71,
+   "fp": 250,
+   "fn": 309,
    "igual_que_en_ingles": 78.0
   },
   "local_alumno": {
-   "precision": 24.324324324324323,
-   "cobertura": 16.57894736842105,
-   "con_algo": 72,
-   "tp": 63,
-   "fp": 196,
-   "fn": 317,
+   "precision": 22.118380062305295,
+   "cobertura": 18.68421052631579,
+   "con_algo": 75,
+   "tp": 71,
+   "fp": 250,
+   "fn": 309,
    "igual_que_en_ingles": 78.0
   },
   "claude_alumno": {
-   "precision": 24.63768115942029,
-   "cobertura": 17.894736842105264,
-   "con_algo": 75,
-   "tp": 68,
-   "fp": 208,
-   "fn": 312,
-   "igual_que_en_ingles": 89.0
+   "precision": 22.59036144578313,
+   "cobertura": 19.736842105263158,
+   "con_algo": 77,
+   "tp": 75,
+   "fp": 257,
+   "fn": 305,
+   "igual_que_en_ingles": 90.0
   },
   "nulo": {
    "precision": 1.3002364066193854,
@@ -108,12 +108,12 @@
    "p_signos": 0.109375
   },
   "claude_contra_local_alumno": {
-   "aciertos_claude_mas": 7,
+   "aciertos_claude_mas": 6,
    "aciertos_local_mas": 2,
-   "p_signos": 0.1796875
+   "p_signos": 0.2890625
   }
  },
- "gasto_dolares": 0.4533,
+ "gasto_dolares": 0.2084,
  "ejemplos": [
   {
    "id": "Pugh|exercise_3_63a",
@@ -156,7 +156,7 @@
    "ingles": "Suppose $V$ is a complex inner-product space and $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and $T^{2}=T$.",
    "es": "Supón que $V$ es un espacio con producto interno complejo y que $T \\in \\mathcal{L}(V)$ es un operador normal tal que $T^{9}=T^{8}$. Demuestra que $T$ es autoadjunto y que $T^{2}=T$.",
    "local": "Suppose that $V$ is a space with complex internal product and that $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$ . Proves that $T$ is autoattached and that $T^{2}=T$ .",
-   "claude": "Suppose $V$ is a complex inner product space and that $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and that $T^{2}=T$.",
+   "claude": "Suppose $V$ is a complex inner product space and $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and that $T^{2}=T$.",
    "local_alumno": "suppose that $V$ is a space with complex internal product and that $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$ . demonstrates that $T$ is autoattached and that $T^{2}=T$ .",
    "claude_alumno": "Suppose that $V$ is a complex inner product space and that $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and that $T^{2}=T$."
   },
@@ -165,7 +165,7 @@
    "ingles": "Let $n$ be a positive integer, and let $f_{n}(z)=n+(n-1) z+$ $(n-2) z^{2}+\\cdots+z^{n-1}$. Prove that $f_{n}$ has no roots in the closed unit disk $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$.",
    "es": "Sea $n$ un entero positivo y sea $f_{n}(z)=n+(n-1) z+ (n-2) z^{2}+\\cdots+z^{n-1}$. Demuestra que $f_{n}$ no tiene raíces en el disco unitario cerrado $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$.",
    "local": "Be $n$ a positive integer and be $f_{n}(z)=n+(n-1) z+ (n-2) z^{2}+\\cdots+z^{n-1}$ . Prove that $f_{n}$ has no roots on the closed unit disk $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$ .",
-   "claude": "Let $n$ be a positive integer and let $f_{n}(z)=n+(n-1) z+ (n-2) z^{2}+\\cdots+z^{n-1}$. Prove that $f_{n}$ has no roots in the closed unit disk $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$.",
+   "claude": "Let $n$ be a positive integer and let $f_{n}(z)=n+(n-1) z+(n-2) z^{2}+\\cdots+z^{n-1}$. Prove that $f_{n}$ has no roots in the closed unit disk $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$.",
    "local_alumno": "be $n$ a positive integer and be $f_{n}(z)=n+(n-1) z+ (n-2) z^{2}+\\cdots+z^{n-1}$ . demonstrates that $f_{n}$ has no roots on the $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$ closed unit disk .",
    "claude_alumno": "Let $n$ be a positive integer and let $f_{n}(z)=n+(n-1) z+(n-2) z^{2}+\\cdots+z^{n-1}$. Prove that $f_{n}$ has no roots in the closed unit disk $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$."
   },
@@ -174,7 +174,7 @@
    "ingles": "Show that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cube root of 1 (meaning that its cube equals 1).",
    "es": "Demuestra que $\\frac{-1 + \\sqrt{3}i}{2}$ es una raíz cúbica de 1 (es decir, que su cubo es igual a 1).",
    "local": "It shows that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cubic root of 1 (i.e. that its cube is equal to 1).",
-   "claude": "Prove that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cube root of 1 (that is, that its cube is equal to 1).",
+   "claude": "Prove that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cube root of 1 (that is, that its cube equals 1).",
    "local_alumno": "shows that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cubic root of 1 (i.e. that its cube is equal to 1).",
    "claude_alumno": "Prove that $\\frac{-1 + \\sqrt{3}i}{2}$ is a cube root of 1 (that is, that its cube is equal to 1)."
   },
@@ -192,16 +192,16 @@
    "ingles": "Suppose $f$ is a real, three times differentiable function on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
    "es": "Supón que $f$ es una función real tres veces derivable en $[-1,1]$, tal que $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Demuestra que $f^{(3)}(x) \\geq 3$ para algún $x \\in(-1,1)$.",
    "local": "Suppose that $f$ is a three-fold derivation function in $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Proves that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
-   "claude": "Suppose $f$ is a real function, three times differentiable on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
+   "claude": "Suppose $f$ is a real function three times differentiable on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
    "local_alumno": "suppose that $f$ is a three-fold derivative function in $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ demonstrates that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
-   "claude_alumno": "Suppose $f$ is a real function three times differentiable on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$."
+   "claude_alumno": "Suppose $f$ is a real function, three times differentiable on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0.$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$."
   },
   {
    "id": "Artin|exercise_2_11_3",
    "ingles": "Prove that a group of even order contains an element of order $2 .$",
    "es": "Demuestra que un grupo de orden par contiene un elemento de orden $2 .$",
    "local": "Proves that a pair-order group contains an $2 .$ command element",
-   "claude": "Prove that a group of even order contains an element of order $2 .$",
+   "claude": "Prove that a group of even order contains an element of order $2$.",
    "local_alumno": "shows that a pair-order group contains an $2 .$ command element",
    "claude_alumno": "Prove that a group of even order contains an element of order $2.$"
   },
@@ -257,7 +257,7 @@
    "local": "It shows that 2 is divisible by $(1+i)^{2}$ in $\\mathbb{Z}[i]$ .",
    "claude": "Prove that 2 is divisible by $(1+i)^{2}$ in $\\mathbb{Z}[i]$.",
    "local_alumno": "shows that 2 is divisible by $(1+i)^{2}$ in $\\mathbb{Z}[i]$ .",
-   "claude_alumno": "Show that 2 is divisible by $(1+i)^{2}$ in $\\mathbb{Z}[i]$."
+   "claude_alumno": "Prove that 2 is divisible by $(1+i)^{2}$ in $\\mathbb{Z}[i]$."
   },
   {
    "id": "Rudin|exercise_5_3",
@@ -275,7 +275,7 @@
    "local": "Be $F = \\mathbb{Z}_7$ and be $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ in $F[x]$ . Prove that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that $F[x]/(p(x))$ and $F[x]/(q(x))$ bodies are isomorphic.",
    "claude": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ in $F[x]$. Prove that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic.",
    "local_alumno": "be $F = \\mathbb{Z}_7$ and be $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ in $F[x]$ . demonstrates that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that $F[x]/(p(x))$ and $F[x]/(q(x))$ bodies are isomorphic.",
-   "claude_alumno": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ in $F[x]$. Show that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic."
+   "claude_alumno": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ in $F[x]$. Prove that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic."
   },
   {
    "id": "Axler|exercise_5_1",
@@ -327,18 +327,18 @@
    "ingles": "Let $N$ be a positive integer. Let $M$ be an integer relatively prime to $N$ and let $d$ be an integer relatively prime to $\\varphi(N)$, where $\\varphi$ denotes Euler's $\\varphi$-function. Prove that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$ where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$.",
    "es": "Sea $N$ un entero positivo. Sea $M$ un entero primo relativo con $N$ y sea $d$ un entero primo relativo con $\\varphi(N)$, donde $\\varphi$ denota la función $\\varphi$ de Euler. Demuestra que si $M_{1} \\equiv M^{d} \\pmod N$ entonces $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$, donde $d^{\\prime}$ es el inverso de $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$.",
    "local": "Be $N$ a positive integer. Be $M$ an integer relative prime with $N$ and be $d$ a relative integer prime with $\\varphi(N)$ , where $\\varphi$ denotes the $\\varphi$ function of Euler. Proves that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$ , where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$ : $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$ .",
-   "claude": "Let $N$ be a positive integer. Let $M$ be an integer relatively prime to $N$ and let $d$ be an integer relatively prime to $\\varphi(N)$, where $\\varphi$ denotes Euler's $\\varphi$ function. Prove that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$, where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$.",
+   "claude": "Let $N$ be a positive integer. Let $M$ be an integer relatively prime to $N$ and let $d$ be an integer relatively prime to $\\varphi(N)$, where $\\varphi$ denotes the Euler $\\varphi$ function. Prove that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$, where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$.",
    "local_alumno": "be $N$ a positive integer. be $M$ an integer relative prime with $N$ and be $d$ an integer relative prime with $\\varphi(N)$ , where $\\varphi$ denotes the $\\varphi$ function of Euler. demonstrate that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$ , where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$ : $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$ .",
-   "claude_alumno": "Let $N$ be a positive integer. Let $M$ be an integer relatively prime to $N$ and let $d$ be an integer relatively prime to $\\varphi(N)$, where $\\varphi$ denotes the Euler $\\varphi$ function. Prove that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$, where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$."
+   "claude_alumno": "Let $N$ be a positive integer. Let $M$ be an integer relatively prime to $N$ and let $d$ be an integer relatively prime to $\\varphi(N)$, where $\\varphi$ denotes Euler's $\\varphi$ function. Prove that if $M_{1} \\equiv M^{d} \\pmod N$ then $M \\equiv M_{1}^{d^{\\prime}} \\pmod N$, where $d^{\\prime}$ is the inverse of $d \\bmod \\varphi(N)$: $d d^{\\prime} \\equiv 1 \\pmod {\\varphi(N)}$."
   },
   {
    "id": "Herstein|exercise_4_6_3",
    "ingles": "Show that there is an infinite number of integers a such that $f(x) = x^7 + 15x^2 - 30x + a$ is irreducible in $Q[x]$.",
    "es": "Demuestra que existe una cantidad infinita de enteros $a$ tales que $f(x) = x^7 + 15x^2 - 30x + a$ es irreducible en $Q[x]$.",
    "local": "It shows that there is an infinite amount of $a$ integers such that $f(x) = x^7 + 15x^2 - 30x + a$ is irreducible in $Q[x]$.",
-   "claude": "Prove that there exists an infinite number of integers $a$ such that $f(x) = x^7 + 15x^2 - 30x + a$ is irreducible in $Q[x]$.",
+   "claude": "Prove that there exist infinitely many integers $a$ such that $f(x) = x^7 + 15x^2 - 30x + a$ is irreducible in $Q[x]$.",
    "local_alumno": "shows that there is an infinite amount of $a$ integers such that $f(x) = x^7 + 15x^2 - 30x + a$ is irreducible in $Q[x]$ .",
-   "claude_alumno": "Prove that there exists an infinite number of integers $a$ such that $f(x) = x^7 + 15x^2 - 30x + a$ is irreducible in $Q[x]$."
+   "claude_alumno": "Prove that there exists an infinite quantity of integers $a$ such that $f(x) = x^7 + 15x^2 - 30x + a$ is irreducible in $Q[x]$."
   },
   {
    "id": "Herstein|exercise_2_3_16",
@@ -356,7 +356,7 @@
    "local": "Suppose $f(x)=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ is a series of powers in which each $c_{i}$ coefficient is 0 or 1. Prove that if $f(2 / 3)=3 / 2$ , then $f(1 / 2)$ must be irrational.",
    "claude": "Suppose $f(x)=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ is a power series in which each coefficient $c_{i}$ is 0 or 1. Prove that if $f(2 / 3)=3 / 2$, then $f(1 / 2)$ must be irrational.",
    "local_alumno": "suppose that $f(x)=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ is a series of powers in which each $c_{i}$ coefficient is 0 or 1. it shows that if $f(2 / 3)=3 / 2$ , then $f(1 / 2)$ must be irrational.",
-   "claude_alumno": "Suppose that $f(x)=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ is a power series in which each coefficient $c_{i}$ is 0 or 1. Prove that if $f(2 / 3)=3 / 2$, then $f(1 / 2)$ must be irrational."
+   "claude_alumno": "Suppose $f(x)=\\sum_{i=0}^{\\infty} c_{i} x^{i}$ is a power series in which each coefficient $c_{i}$ is 0 or 1. Prove that if $f(2/3) = 3/2$, then $f(1/2)$ must be irrational."
   },
   {
    "id": "Axler|exercise_7_6",
@@ -390,9 +390,9 @@
    "ingles": "Show that every linear map from a one-dimensional vector space to itself is multiplication by some scalar. More precisely, prove that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$, then there exists $a \\in \\mathbf{F}$ such that $T v=a v$ for all $v \\in V$.",
    "es": "Demuestra que toda aplicación lineal de un espacio vectorial de dimensión uno en sí mismo es la multiplicación por algún escalar. Más precisamente, demuestra que si $\\operatorname{dim} V=1$ y $T \\in \\mathcal{L}(V, V)$, entonces existe $a \\in \\mathbf{F}$ tal que $T v=a v$ para todo $v \\in V$.",
    "local": "It shows that any linear application of a dimension vector space one in itself is the multiplication by some scalar. More precisely, it shows that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$ , then there is $a \\in \\mathbf{F}$ such that $T v=a v$ for all $v \\in V$ .",
-   "claude": "Prove that every linear map from a one-dimensional vector space into itself is multiplication by some scalar. More precisely, prove that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$, then there exists $a \\in \\mathbf{F}$ such that $T v=a v$ for all $v \\in V$.",
+   "claude": "Prove that every linear map from a one-dimensional vector space to itself is multiplication by some scalar. More precisely, prove that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$, then there exists $a \\in \\mathbf{F}$ such that $T v=a v$ for every $v \\in V$.",
    "local_alumno": "shows that every linear application of a dimension one vector space in itself is the multiplication by some scaler. more precisely, it shows that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$ , then there is $a \\in \\mathbf{F}$ such that $T v=a v$ for all $v \\in V$ .",
-   "claude_alumno": "Prove that every linear map from a one-dimensional vector space to itself is multiplication by some scalar. More precisely, prove that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$, then there exists $a \\in \\mathbf{F}$ such that $T v=a v$ for every $v \\in V$."
+   "claude_alumno": "Prove that every linear map from a one-dimensional vector space to itself is multiplication by some scalar. More precisely, prove that if $\\operatorname{dim} V=1$ and $T \\in \\mathcal{L}(V, V)$, then there exists $a \\in \\mathbf{F}$ such that $T v=a v$ for all $v \\in V$."
   },
   {
    "id": "Rudin|exercise_1_1b",
@@ -410,7 +410,7 @@
    "local": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ using the $f_{n}(x)=x^{n}$ equation. It shows that the $\\left(f_{n}\\right)$ succession does not converge evenly.",
    "claude": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the equation $f_{n}(x)=x^{n}$. Prove that the sequence $\\left(f_{n}\\right)$ does not converge uniformly.",
    "local_alumno": "defines $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the $f_{n}(x)=x^{n}$ equation . demonstrates that the $\\left(f_{n}\\right)$ succession does not converge evenly.",
-   "claude_alumno": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the equation $f_{n}(x)=x^{n}$. Prove that the sequence $\\left(f_{n}\\right)$ does not converge uniformly."
+   "claude_alumno": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the equation $f_{n}(x)=x^{n}$. Show that the sequence $\\left(f_{n}\\right)$ does not converge uniformly."
   },
   {
    "id": "Pugh|exercise_2_12a",
@@ -435,16 +435,16 @@
    "ingles": "Suppose $f$ is an analytic function defined everywhere in $\\mathbb{C}$ and such that for each $z_0 \\in \\mathbb{C}$ at least one coefficient in the expansion $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ is equal to 0. Prove that $f$ is a polynomial.",
    "es": "Supón que $f$ es una función analítica definida en todo $\\mathbb{C}$ y tal que para cada $z_0 \\in \\mathbb{C}$ al menos un coeficiente del desarrollo $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ es igual a 0. Demuestra que $f$ es un polinomio.",
    "local": "Suppose that $f$ is an analytical function defined throughout $\\mathbb{C}$ and such that for each $z_0 \\in \\mathbb{C}$ at least one $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ development coefficient is equal to 0. It shows that $f$ is a polynomial.",
-   "claude": "Suppose $f$ is an analytic function defined on all of $\\mathbb{C}$ such that for each $z_0 \\in \\mathbb{C}$ at least one coefficient of the expansion $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ is equal to 0. Prove that $f$ is a polynomial.",
+   "claude": "Suppose $f$ is an analytic function defined on all of $\\mathbb{C}$ and such that for every $z_0 \\in \\mathbb{C}$ at least one coefficient of the expansion $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ is equal to 0. Prove that $f$ is a polynomial.",
    "local_alumno": "suppose that $f$ is an analytical function defined throughout $\\mathbb{C}$ and such that for each $z_0 \\in \\mathbb{C}$ at least one $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ development coefficient is equal to 0. shows that $f$ is a polynomial.",
-   "claude_alumno": "Suppose $f$ is an analytic function defined on all of $\\mathbb{C}$ and such that for each $z_0 \\in \\mathbb{C}$ at least one coefficient of the expansion $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ is equal to 0. Prove that $f$ is a polynomial."
+   "claude_alumno": "Suppose $f$ is an analytic function defined on all of $\\mathbb{C}$ such that for every $z_0 \\in \\mathbb{C}$ at least one coefficient of the expansion $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ is equal to 0. Prove that $f$ is a polynomial."
   },
   {
    "id": "Munkres|exercise_25_9",
    "ingles": "Let $G$ be a topological group; let $C$ be the component of $G$ containing the identity element $e$. Show that $C$ is a normal subgroup of $G$.",
    "es": "Sea $G$ un grupo topológico; sea $C$ la componente de $G$ que contiene al elemento identidad $e$. Demuestra que $C$ es un subgrupo normal de $G$.",
    "local": "Be $G$ a topological group; be $C$ the $G$ component containing the $e$ identity element . Prove that $C$ is a normal subgroup of $G$ .",
-   "claude": "Let $G$ be a topological group; let $C$ be the component of $G$ containing the identity element $e$. Show that $C$ is a normal subgroup of $G$.",
+   "claude": "Let $G$ be a topological group; let $C$ be the component of $G$ containing the identity element $e$. Prove that $C$ is a normal subgroup of $G$.",
    "local_alumno": "is $G$ a topological group; is $C$ the $G$ component containing the $e$ identity element . demonstrates that $C$ is a normal subgroup of $G$ .",
    "claude_alumno": "Let $G$ be a topological group; let $C$ be the component of $G$ containing the identity element $e$. Prove that $C$ is a normal subgroup of $G$."
   },
@@ -455,7 +455,7 @@
    "local": "It shows that two $a, b$ elements in a group generate the same subgroup as $b a b^2, b a b^3$ .",
    "claude": "Prove that two elements $a, b$ of a group generate the same subgroup as $b a b^2, b a b^3$.",
    "local_alumno": "shows that two $a, b$ elements in a group generate the same subgroup as $b a b^2, b a b^3$ .",
-   "claude_alumno": "Prove that two elements $a, b$ of a group generate the same subgroup as $bab^2, bab^3$."
+   "claude_alumno": "Prove that two elements $a, b$ of a group generate the same subgroup as $b a b^2, b a b^3$."
   },
   {
    "id": "Herstein|exercise_2_5_44",
@@ -471,7 +471,7 @@
    "ingles": "Suppose $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$.",
    "es": "Supón que $f$ es una aplicación uniformemente continua de un espacio métrico $X$ en un espacio métrico $Y$ y demuestra que $\\left\\{f\\left(x_{n}\\right)\\right\\}$ es una sucesión de Cauchy en $Y$ para toda sucesión de Cauchy $\\{x_n\\}$ en $X$.",
    "local": "Suppose that $f$ is a uniformly continuous application of a metric space $X$ in a metric space $Y$ and demonstrates that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a succession of Cauchy in $Y$ for every succession of Cauchy $\\{x_n\\}$ in $X$ .",
-   "claude": "Suppose $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$.",
+   "claude": "Suppose that $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$.",
    "local_alumno": "suppose that $f$ is a uniformly continuous application of an $X$ metric space in a $Y$ metric space and demonstrates that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy succession in $Y$ for all Cauchy $\\{x_n\\}$ succession in $X$.",
    "claude_alumno": "Suppose $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$."
   },
@@ -518,7 +518,7 @@
    "local": "Sean $(X, d_X)$ and $(Y, d_Y)$ metric spaces; be $Y$ complete. Be $A \\subset X$. Prove that if $f \\colon A \\rightarrow Y$ is uniformly continuous, then $f$ can be uniquely extended to a continuous $g \\colon \\bar{A} \\rightarrow Y$ function, and $g$ is uniformly continuous.",
    "claude": "Let $(X, d_X)$ and $(Y, d_Y)$ be metric spaces; let $Y$ be complete. Let $A \\subset X$. Prove that if $f \\colon A \\rightarrow Y$ is uniformly continuous, then $f$ can be extended uniquely to a continuous function $g \\colon \\bar{A} \\rightarrow Y$, and $g$ is uniformly continuous.",
    "local_alumno": "be $(X, d_X)$ and $(Y, d_Y)$ metric spaces; be $Y$ complete. be $A \\subset X$ . shows that if $f \\colon A \\rightarrow Y$ is uniformly continuous, then $f$ can be extended only to a continuous function $g \\colon \\bar{A} \\rightarrow Y$ , and $g$ is uniformly continuous.",
-   "claude_alumno": "Let $(X, d_X)$ and $(Y, d_Y)$ be metric spaces; let $Y$ be complete. Let $A \\subset X$. Prove that if $f \\colon A \\rightarrow Y$ is uniformly continuous, then $f$ can be extended uniquely to a continuous function $g \\colon \\bar{A} \\rightarrow Y$, and $g$ is uniformly continuous."
+   "claude_alumno": "Let $(X, d_X)$ and $(Y, d_Y)$ be metric spaces; let $Y$ be complete. Let $A \\subset X$. Prove that if $f \\colon A \\rightarrow Y$ is uniformly continuous, then $f$ can be uniquely extended to a continuous function $g \\colon \\bar{A} \\rightarrow Y$, and $g$ is uniformly continuous."
   },
   {
    "id": "Dummit-Foote|exercise_1_6_11",
@@ -534,7 +534,7 @@
    "ingles": "Prove that the intersection of an arbitrary nonempty collection of normal subgroups of a group is a normal subgroup (do not assume the collection is countable).",
    "es": "Demuestra que la intersección de una colección no vacía arbitraria de subgrupos normales de un grupo es un subgrupo normal (no supongas que la colección es numerable).",
    "local": "It shows that the intersection of an arbitrary non-empty collection of normal subgroups of a group is a normal subgroup (don't suppose the collection is numerable).",
-   "claude": "Prove that the intersection of an arbitrary nonempty collection of normal subgroups of a group is a normal subgroup (do not assume that the collection is countable).",
+   "claude": "Prove that the intersection of an arbitrary non-empty collection of normal subgroups of a group is a normal subgroup (do not assume that the collection is countable).",
    "local_alumno": "shows that the intersection of an arbitrary non-empty collection of normal subgroups of a group is a normal subgroup (don't suppose the collection is numerable).",
    "claude_alumno": "Prove that the intersection of an arbitrary non-empty collection of normal subgroups of a group is a normal subgroup (do not assume that the collection is countable)."
   },
@@ -552,7 +552,7 @@
    "ingles": "Show that the collection $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ does not need to be a topology on the set $X$.",
    "es": "Demuestra que la colección $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ no tiene por qué ser una topología sobre el conjunto $X$.",
    "local": "It shows that the $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ collection does not have to be a topology of the $X$ set.",
-   "claude": "Prove that the collection $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ need not be a topology on the set $X$.",
+   "claude": "Prove that the collection $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ does not have to be a topology on the set $X$.",
    "local_alumno": "demonstrates that the $$\\mathcal{t}_\\infty = \\{u | x - u \\text{ is infinite or empty or all of x}\\}$$ collection does not have to be a topology on the $X$ set.",
    "claude_alumno": "Prove that the collection $$\\mathcal{t}_\\infty = \\{u | x - u \\text{ is infinite or empty or all of x}\\}$$ does not have to be a topology on the set $X$."
   },
@@ -608,7 +608,7 @@
    "local": "Suppose that $T \\in \\mathcal{L}(V)$ is such that every vector of $V$ is a vector proper to $T$ . Proves that $T$ is a multiple scalar of the identity operator.",
    "claude": "Suppose $T \\in \\mathcal{L}(V)$ is such that every vector of $V$ is an eigenvector of $T$. Prove that $T$ is a scalar multiple of the identity operator.",
    "local_alumno": "suppose that $T \\in \\mathcal{L}(V)$ is such that every vector of $V$ is an own vector of $T$ . demonstrates that $T$ is a scalar multiple of the identity operator.",
-   "claude_alumno": "Suppose that $T \\in \\mathcal{L}(V)$ is such that every vector in $V$ is an eigenvector of $T$. Prove that $T$ is a scalar multiple of the identity operator."
+   "claude_alumno": "Suppose that $T \\in \\mathcal{L}(V)$ is such that every vector of $V$ is an eigenvector of $T$. Prove that $T$ is a scalar multiple of the identity operator."
   },
   {
    "id": "Ireland-Rosen|exercise_3_1",
@@ -651,7 +651,7 @@
    "ingles": "If $\\left\\{E_{n}\\right\\}$ is a sequence of closed nonempty and bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}^{\\infty} E_{n}$ consists of exactly one point.",
    "es": "Si $\\left\\{E_{n}\\right\\}$ es una sucesión de conjuntos cerrados, no vacíos y acotados en un espacio métrico completo $X$, si $E_{n} \\supset E_{n+1}$, y si $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ entonces $\\bigcap_{1}^{\\infty} E_{n}$ consta exactamente de un punto.",
    "local": "If $\\left\\{E_{n}\\right\\}$ is a succession of closed, non-empty and bounded sets in a complete metric space $X$ , if $E_{n} \\supset E_{n+1}$ , and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}^{\\infty} E_{n}$ consists of exactly one point.",
-   "claude": "If $\\{E_{n}\\}$ is a sequence of nonempty, closed, bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim_{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0$, then $\\bigcap_{1}^{\\infty} E_{n}$ consists of exactly one point.",
+   "claude": "If $\\left\\{E_{n}\\right\\}$ is a sequence of closed, nonempty, and bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}^{\\infty} E_{n}$ consists of exactly one point.",
    "local_alumno": "if $\\left\\{E_{n}\\right\\}$ is a sequence of closed, non-empty and bounded sets in a complete $X$ metric space, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}^{\\infty} E_{n}$ consists of exactly one point.",
    "claude_alumno": "If $\\left\\{E_{n}\\right\\}$ is a sequence of closed, nonempty, and bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}^{\\infty} E_{n}$ consists of exactly one point."
   },
@@ -669,7 +669,7 @@
    "ingles": "If $G$ is a finite group, prove that there is an integer $m > 0$ such that $a^m = e$ for all $a \\in G$.",
    "es": "Si $G$ es un grupo finito, demuestra que existe un entero $m > 0$ tal que $a^m = e$ para todo $a \\in G$.",
    "local": "If $G$ is a finite group, it shows that there is an integer $m > 0$ such that $a^m = e$ for all $a \\in G$ .",
-   "claude": "If $G$ is a finite group, prove that there exists an integer $m > 0$ such that $a^m = e$ for every $a \\in G$.",
+   "claude": "If $G$ is a finite group, prove that there exists an integer $m > 0$ such that $a^m = e$ for all $a \\in G$.",
    "local_alumno": "if $G$ is a finite group, it shows that there is an integer $m > 0$ such that $a^m = e$ for all $a \\in G$ .",
    "claude_alumno": "If $G$ is a finite group, prove that there exists an integer $m > 0$ such that $a^m = e$ for all $a \\in G$."
   },
@@ -723,7 +723,7 @@
    "ingles": "Prove that if $a \\in \\mathbf{F}$, $v \\in V$, and $av = 0$, then $a = 0$ or $v = 0$.",
    "es": "Demuestra que si $a \\in \\mathbf{F}$, $v \\in V$ y $av = 0$, entonces $a = 0$ o $v = 0$.",
    "local": "It shows that if $a \\in \\mathbf{F}$, $v \\in V$ and $av = 0$, then $a = 0$ or $v = 0$.",
-   "claude": "Prove that if $a \\in \\mathbf{F}$, $v \\in V$ and $av = 0$, then $a = 0$ or $v = 0$.",
+   "claude": "Prove that if $a \\in \\mathbf{F}$, $v \\in V$, and $av = 0$, then $a = 0$ or $v = 0$.",
    "local_alumno": "shows that if $a \\in \\mathbf{F}$, $v \\in V$ and $av = 0$, then $a = 0$ or $v = 0$.",
    "claude_alumno": "Prove that if $a \\in \\mathbf{F}$, $v \\in V$ and $av = 0$, then $a = 0$ or $v = 0$."
   },
@@ -743,25 +743,25 @@
    "local": "Be $E$ a set bounded in $R^{1}$ . It shows that there is a real $f$ function such that $f$ is uniformly continuous and is not bounded in $E$ .",
    "claude": "Let $E$ be a bounded set in $R^{1}$. Prove that there exists a real function $f$ such that $f$ is uniformly continuous and is not bounded on $E$.",
    "local_alumno": "be $E$ a set bounded in $R^{1}$ . demonstrates that there is a real $f$ function such that $f$ is uniformly continuous and is not bounded in $E$ .",
-   "claude_alumno": "Let $E$ be a bounded set in $R^{1}$. Prove that there exists a real function $f$ such that $f$ is uniformly continuous and not bounded on $E$."
+   "claude_alumno": "Let $E$ be a bounded set in $R^{1}$. Prove that there exists a real function $f$ such that $f$ is uniformly continuous and is not bounded on $E$."
   },
   {
    "id": "Herstein|exercise_4_5_16",
    "ingles": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is a prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Show that $F[x]/(q(x))$ is a field having at exactly $p^n$ elements.",
    "es": "Sea $F = \\mathbb{Z}_p$ el cuerpo de los enteros $\\mod p$, donde $p$ es primo, y sea $q(x) \\in F[x]$ irreducible de grado $n$. Demuestra que $F[x]/(q(x))$ es un cuerpo que tiene exactamente $p^n$ elementos.",
    "local": "Be $F = \\mathbb{Z}_p$ the body of the $\\mod p$ integers, where $p$ is prime, and be $q(x) \\in F[x]$ degree irreducible $n$. Prove that $F[x]/(q(x))$ is a body that has exactly $p^n$ elements.",
-   "claude": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Prove that $F[x]/(q(x))$ is a field that has exactly $p^n$ elements.",
+   "claude": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Prove that $F[x]/(q(x))$ is a field having exactly $p^n$ elements.",
    "local_alumno": "be $F = \\mathbb{Z}_p$ the body of the $\\mod p$ integers, where $p$ is prime, and be $q(x) \\in F[x]$ degree irreducible $n$ . demonstrates that $F[x]/(q(x))$ is a body that has exactly $p^n$ elements.",
-   "claude_alumno": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Prove that $F[x]/(q(x))$ is a field that has exactly $p^n$ elements."
+   "claude_alumno": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Prove that $F[x]/(q(x))$ is a field having exactly $p^n$ elements."
   },
   {
    "id": "Rudin|exercise_4_5b",
    "ingles": "Show that there exist a set $E \\subset \\mathbb{R}$ and a real continuous function $f$ defined on $E$, such that there does not exist a continuous real function $g$ on $\\mathbb{R}$ such that $g(x)=f(x)$ for all $x \\in E$.",
    "es": "Demuestra que existen un conjunto $E \\subset \\mathbb{R}$ y una función real continua $f$ definida en $E$ tales que no existe ninguna función real continua $g$ en $\\mathbb{R}$ con $g(x)=f(x)$ para todo $x \\in E$.",
    "local": "It shows that there is an $E \\subset \\mathbb{R}$ set and a real continuous $f$ function defined in $E$ such that there is no actual $g$ continuous function in $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$ .",
-   "claude": "Prove that there exist a set $E \\subset \\mathbb{R}$ and a continuous real function $f$ defined on $E$ such that there does not exist any continuous real function $g$ on $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$.",
+   "claude": "Prove that there exist a set $E \\subset \\mathbb{R}$ and a continuous real function $f$ defined on $E$ such that there is no continuous real function $g$ on $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$.",
    "local_alumno": "demonstrates that there is an $E \\subset \\mathbb{R}$ set and a $f$ continuous real function defined in $E$ such that there is no $g$ continuous real function in $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$ .",
-   "claude_alumno": "Prove that there exist a set $E \\subset \\mathbb{R}$ and a continuous real function $f$ defined on $E$ such that there is no continuous real function $g$ on $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$."
+   "claude_alumno": "Prove that there exist a set $E \\subset \\mathbb{R}$ and a continuous real function $f$ defined on $E$ such that there exists no continuous real function $g$ on $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$."
   },
   {
    "id": "Rudin|exercise_1_14",
@@ -779,7 +779,7 @@
    "local": "Suppose $k \\geq 3$ , $x, y \\in \\mathbb{R}^k$ , $|x - y| = d > 0$ and $r > 0$ . Prove that if $2r > d$ , then there are infinite $z \\in \\mathbb{R}^k$ such that $|z-x|=|z-y|=r$ .",
    "claude": "Suppose $k \\geq 3$, $x, y \\in \\mathbb{R}^k$, $|x - y| = d > 0$ and $r > 0$. Prove that if $2r > d$, then there are infinitely many $z \\in \\mathbb{R}^k$ such that $|z-x|=|z-y|=r$.",
    "local_alumno": "suppose that $k \\geq 3$ , $x, y \\in \\mathbb{R}^k$ , $|x - y| = d > 0$ and $r > 0$ . demonstrates that if $2r > d$ , then there are infinite $z \\in \\mathbb{R}^k$ such that $|z-x|=|z-y|=r$ .",
-   "claude_alumno": "Suppose that $k \\geq 3$, $x, y \\in \\mathbb{R}^k$, $|x - y| = d > 0$ and $r > 0$. Prove that if $2r > d$, then there are infinitely many $z \\in \\mathbb{R}^k$ such that $|z-x|=|z-y|=r$."
+   "claude_alumno": "Suppose $k \\geq 3$, $x, y \\in \\mathbb{R}^k$, $|x - y| = d > 0$ and $r > 0$. Prove that if $2r > d$, then there are infinitely many $z \\in \\mathbb{R}^k$ such that $|z-x|=|z-y|=r$."
   },
   {
    "id": "Herstein|exercise_2_5_37",
@@ -788,7 +788,7 @@
    "local": "If $G$ is a non-Abbelian group of order 6, it proves that $G \\simeq S_3$.",
    "claude": "If $G$ is a non-abelian group of order 6, prove that $G \\simeq S_3$.",
    "local_alumno": "if $G$ is a non-Abbelian group of order 6, it proves that $G \\simeq S_3$.",
-   "claude_alumno": "If $G$ is a non-abelian group of order 6, prove that $G \\simeq S_3$."
+   "claude_alumno": "If $G$ is a nonabelian group of order 6, prove that $G \\simeq S_3$."
   },
   {
    "id": "Munkres|exercise_23_2",
@@ -815,7 +815,7 @@
    "local": "It shows that if an integer is sum of two rational squares, then it is sum of two integer squares.",
    "claude": "Prove that if an integer is a sum of two rational squares, then it is a sum of two integer squares.",
    "local_alumno": "shows that if an integer is sum of two rational squares, then it is sum of two integer squares.",
-   "claude_alumno": "Prove that if an integer is the sum of two rational squares, then it is the sum of two integer squares."
+   "claude_alumno": "Prove that if an integer is a sum of two rational squares, then it is a sum of two integer squares."
   },
   {
    "id": "Dummit-Foote|exercise_2_4_4",
@@ -860,7 +860,7 @@
    "local": "It shows that for all $n$ odd $8 \\mid n^{2}-1$ is met.",
    "claude": "Prove that for every odd $n$ it holds that $8 \\mid n^{2}-1$.",
    "local_alumno": "shows that for all $n$ odd $8 \\mid n^{2}-1$ is met.",
-   "claude_alumno": "Prove that for all odd $n$ it holds that $8 \\mid n^{2}-1$."
+   "claude_alumno": "Prove that for every odd $n$ it holds that $8 \\mid n^{2}-1$."
   },
   {
    "id": "Artin|exercise_10_2_4",
@@ -932,7 +932,7 @@
    "local": "It shows that if $f$ is holomorphic on drive disk, bounded and not identically null, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its $\\left(\\left|z_{k}\\right|<1\\right)$ zeros, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
    "claude": "Prove that if $f$ is holomorphic on the unit disk, bounded, and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
    "local_alumno": "shows that if $f$ is holomorphic on drive disk, bounded and not identically null, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its $\\left(\\left|z_{k}\\right|<1\\right)$ zeros, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
-   "claude_alumno": "Prove that if $f$ is holomorphic on the unit disk, bounded and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$."
+   "claude_alumno": "Prove that if $f$ is holomorphic on the unit disk, bounded, and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$."
   },
   {
    "id": "Munkres|exercise_26_11",
@@ -941,7 +941,7 @@
    "local": "Be $X$ a compact Hausdorff space. Be $\\mathcal{A}$ a collection of closed and related $X$ subsets that is simply ordered by own inclusion. Prove that $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is related.",
    "claude": "Let $X$ be a compact Hausdorff space. Let $\\mathcal{A}$ be a collection of closed, connected subsets of $X$ that is simply ordered by proper inclusion. Prove that $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is connected.",
    "local_alumno": "be $X$ a compact space of Hausdorff. be $\\mathcal{A}$ a collection of closed and related subsets of $X$ that is simply ordered by own inclusion. demonstrate that $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is related.",
-   "claude_alumno": "Let $X$ be a compact Hausdorff space. Let $\\mathcal{A}$ be a collection of closed and connected subsets of $X$ that is simply ordered by proper inclusion. Prove that $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is connected."
+   "claude_alumno": "Let $X$ be a compact Hausdorff space. Let $\\mathcal{A}$ be a collection of closed, connected subsets of $X$ that is simply ordered by proper inclusion. Prove that $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is connected."
   },
   {
    "id": "Herstein|exercise_2_4_36",
@@ -957,7 +957,7 @@
    "ingles": "Let $R$ be a ring, with $M$ an ideal of $R$. Suppose that every element of $R$ which is not in $M$ is a unit of $R$. Prove that $M$ is a maximal ideal and that moreover it is the only maximal ideal of $R$.",
    "es": "Sea $R$ un anillo y sea $M$ un ideal de $R$. Supón que todo elemento de $R$ que no está en $M$ es una unidad de $R$. Demuestra que $M$ es un ideal maximal y que, además, es el único ideal maximal de $R$.",
    "local": "Be $R$ a ring and be $M$ an ideal $R$ . Suppose that every $R$ element that is not in $M$ is a $R$ unit . Prove that $M$ is a maximal ideal and that it is also the only maximal ideal of $R$ .",
-   "claude": "Let $R$ be a ring and let $M$ be an ideal of $R$. Suppose that every element of $R$ that is not in $M$ is a unit of $R$. Prove that $M$ is a maximal ideal and that, moreover, it is the only maximal ideal of $R$.",
+   "claude": "Let $R$ be a ring and let $M$ be an ideal of $R$. Suppose that every element of $R$ that is not in $M$ is a unit of $R$. Prove that $M$ is a maximal ideal and that, moreover, it is the unique maximal ideal of $R$.",
    "local_alumno": "be $R$ a ring and be $M$ an ideal $R$ . suppose that every $R$ element that is not in $M$ is a $R$ unit . demonstrate that $M$ is a maximal ideal and that, in addition, it is the only maximal ideal of $R$ .",
    "claude_alumno": "Let $R$ be a ring and let $M$ be an ideal of $R$. Suppose that every element of $R$ that is not in $M$ is a unit of $R$. Prove that $M$ is a maximal ideal and that, moreover, it is the unique maximal ideal of $R$."
   },

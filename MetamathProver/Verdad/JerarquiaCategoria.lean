@@ -1,5 +1,5 @@
 -- GENERADO por scripts/dos_categorias_en_lean.py: no editar a mano.
--- Grafo: 367 nodos · 1687 morfismos · huella fb89bc8faaf214f9
+-- Grafo: 367 nodos · 1687 morfismos · huella 10e5efafaddfd4f4
 import Mathlib
 import MetamathProver.Verdad.LasDosCategorias
 

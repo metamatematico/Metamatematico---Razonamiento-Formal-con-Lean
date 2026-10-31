@@ -108,6 +108,23 @@ MITADES = {
           "suelo": SUELO_A, "suelo_corrido": True,
           "tope_campana": 0.70, "tope_suelo": 0.0,
           "sufijo": "_a_reparacion_arreglada_2026-10-27"},
+    # LA CURACION DEL 29-10-2026, MEDIDA ENTERA OTRA VEZ (el usuario: «volver
+    # a medir todo»). Completo en las 392 con el grafo nuevo —`Complex`,
+    # `orderOf`/`IsCyclic` y `Submodule` en sus nodos, y los cuatro nombres
+    # corregidos—, en sus ficheros, contra los suelos sin cortar: el modelo
+    # solo no ve el grafo, y no se repite. X es la parte de A; Y, la de B.
+    "X": {"desde": 0, "casos": EN_A,
+          "campana": dato("campana_banco_curado_a_2026-10-29.json"),
+          "grabaciones": dato("grabaciones") / "formalizaciones_banco_curado_a_2026-10-29.jsonl",
+          "suelo": SUELO_A, "suelo_corrido": True,
+          "tope_campana": 0.70, "tope_suelo": 0.0,
+          "sufijo": "_curado_a_2026-10-29"},
+    "Y": {"desde": EN_A, "casos": None,
+          "campana": dato("campana_banco_curado_b_2026-10-29.json"),
+          "grabaciones": dato("grabaciones") / "formalizaciones_banco_curado_b_2026-10-29.jsonl",
+          "suelo": SUELO_B, "suelo_corrido": True,
+          "tope_campana": 1.20, "tope_suelo": 0.0,
+          "sufijo": "_curado_b_2026-10-29"},
 }
 
 
@@ -115,6 +132,8 @@ def sufijo(mitades: str) -> str:
     """Con qué nombre salen el censo y el análisis de estas mitades."""
     if "sufijo" in MITADES.get(mitades, {}):
         return MITADES[mitades]["sufijo"]
+    if mitades == "XY":
+        return "_curado_2026-10-29"
     # R lleva la fecha de la repetición, y con ella lo que la junta con B
     fecha = "2026-10-27" if "R" in mitades else "2026-10-26"
     return ("" if mitades == "AB" else "_" + mitades.lower()) + "_" + fecha

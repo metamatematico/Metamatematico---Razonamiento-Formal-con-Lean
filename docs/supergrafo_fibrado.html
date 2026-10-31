@@ -439,10 +439,10 @@
           <tr><th>Qué se juzga</th><th class="num">Pares</th><th>Veredicto</th></tr>
         </thead>
         <tbody>
-          <tr><td>Flechas a mano con las dos puntas denotadas. Una es de estudio: <code>algebraic-geometry ⇒ arithmetic-geometry</code>, que Lean confirma desde el 04-10</td><td class="num">76 de 203</td><td><span class="v v-si">verdaderas · certificadas</span></td></tr>
+          <tr><td>Flechas a mano con las dos puntas denotadas. Una es de estudio: <code>algebraic-geometry ⇒ arithmetic-geometry</code>, que Lean confirma desde el 04-10</td><td class="num">78 de 203</td><td><span class="v v-si">verdaderas · certificadas</span></td></tr>
           <tr><td>De esas 203, al revés: <code>zfc-classes → zfc-sets</code> y <code>field-extensions → finite-fields</code>, las dos inclusiones que se habían aceptado</td><td class="num">2</td><td><span class="v v-mal">al revés</span></td></tr>
           <tr><td>De esas 203, de grano: la dependencia existe con otra estructura de la misma jerarquía —<code>IsStrictOrderedRing</code> pide <code>Semiring</code>, no <code>Ring</code>—</td><td class="num">3</td><td><span class="v v-si">grano · certificadas</span></td></tr>
-          <tr><td>De esas 203, de teorema: un teorema del territorio de b concluye una propiedad de uno y menciona al otro, como Abel–Ruffini</td><td class="num">27</td><td><span class="v v-si">teorema · con testigo</span></td></tr>
+          <tr><td>De esas 203, de teorema: un teorema del territorio de b concluye una propiedad de uno y menciona al otro, como Abel–Ruffini</td><td class="num">26</td><td><span class="v v-si">teorema · con testigo</span></td></tr>
           <tr><td>De esas 203, narrativa conjuntista: salen de <code>zfc-axioms</code> o de <code>sets</code>, y Mathlib construye sobre tipos</td><td class="num">16</td><td><span class="v v-no">estudio · narrativa</span></td></tr>
           <tr><td>De esas 203, navegación: ni definición, ni grano, ni teorema. Incluye las 7 dependencias que Lean no veía como prerrequisito —como <code>model-theory → compactness-theorem</code>—, que el 04-10 pasaron al orden de estudio</td><td class="num">78</td><td><span class="v v-no">estudio · navegación</span></td></tr>
           <tr><td>De esas 203, la de enseñanza que volvió: <code>homological-algebra ⇒ homological-algebra-cat</code>, que Lean construye al revés</td><td class="num">1</td><td><span class="v v-no">estudio · manda en su orden</span></td></tr>
@@ -457,8 +457,8 @@
     <p>La puerta se escribió antes de medir, porque una relación que casi
     cualquier par cumple no certifica nada: en los 588 pares que el grafo no
     une y Lean puede juzgar sale verdadera en el 1,2&nbsp;%; en las 203
-    flechas a mano que puede juzgar, en el 37,4&nbsp;%, 31,4 veces más.
-    Las relaciones de grano y de teorema pasan la misma puerta —15,3 y 17,7
+    flechas a mano que puede juzgar, en el 38,4&nbsp;%, 32,3 veces más.
+    Las relaciones de grano y de teorema pasan la misma puerta —15,6 y 17,9
     veces su nulo— y por eso certifican. Lo que Lean no ve —navegación y
     narrativa— no sobra: desde el 02-10 es su propio tipo de flecha,
     <code>STUDY</code>, el orden de estudio, y es lo que hace navegable el

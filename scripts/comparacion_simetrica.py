@@ -23,6 +23,11 @@ todo el banco y por grupos: ProofNet y los casos de la campaña.
 Lo compilado se guarda por la huella del código, y lo juzgado por la de la
 consulta y el código: al volver a correrlo solo se compila y se juzga lo nuevo.
 
+CONTRA UNA RAMA DE CAMPAÑA (30-10-2026). Para saber si el grafo hace su
+trabajo, completo contra `sin-vocabulario`, que es el mismo sistema sin el
+bloque de nombres: con `--contra sin-vocabulario`, lo que va en `--suelo` son
+las campañas de esa rama, del mismo grafo, y se parea solo donde están las dos.
+
     python -m scripts.comparacion_simetrica              # sin API: dice qué falta juzgar
     python -m scripts.comparacion_simetrica --ejecutar   # juzga lo que falte (céntimos)
 """
@@ -60,6 +65,8 @@ COMPILADOS = dato("compilados_con_mathlib_entera.json")
 JUICIOS = dato("juicios_de_fidelidad.json")
 SALIDA = dato("comparacion_simetrica_banco_a_2026-10-27.json")
 RAMAS = ("completo", "modelo-solo")
+#: El otro lado: el suelo, o una rama de campaña contra la que medir completo.
+CONTRAS = ("modelo-solo", "sin-vocabulario", "sin-reparacion", "con-estructura")
 TOPE = 0.05
 
 
@@ -72,8 +79,9 @@ def _varias(rutas) -> list:
     return [rutas] if isinstance(rutas, (str, os.PathLike)) else list(rutas)
 
 
-def codigos(campana=CAMPANA, suelo=SUELO) -> dict:
-    """(rama, id) -> el código final de cada rama; una fila con error no tiene."""
+def codigos(campana=CAMPANA, suelo=SUELO, contra="modelo-solo") -> dict:
+    """(rama, id) -> el código final de cada rama; una fila con error no tiene.
+    Con `contra` de campaña, de lo que va en `suelo` solo cuentan sus filas."""
     out = {}
     for ruta in _varias(campana):
         for f in json.load(io.open(ruta, encoding="utf-8"))["filas"]:
@@ -81,7 +89,8 @@ def codigos(campana=CAMPANA, suelo=SUELO) -> dict:
                 out[("completo", f["id"])] = "" if f.get("error") else (f.get("codigo") or "")
     for ruta in _varias(suelo):
         for f in json.load(io.open(ruta, encoding="utf-8"))["filas"]:
-            out[("modelo-solo", f["id"])] = "" if f.get("error") else (f.get("codigo") or "")
+            if contra == "modelo-solo" or f.get("config") == contra:
+                out[(contra, f["id"])] = "" if f.get("error") else (f.get("codigo") or "")
     return out
 
 
@@ -97,7 +106,7 @@ def compilar(cods: dict, ruta=COMPILADOS) -> dict:
     """huella del código -> {estado, axiomas}; solo se compila lo que no esté.
     Cada rama en su fichero, como en el censo."""
     hechos = json.load(io.open(ruta, encoding="utf-8")) if os.path.exists(ruta) else {}
-    for rama in RAMAS:
+    for rama in sorted({r for r, _i in cods}):
         faltan = sorted({c for (r, _i), c in cods.items()
                          if r == rama and c and huella(c) not in hechos})
         if not faltan:
@@ -147,17 +156,18 @@ def lectura(v, juicio) -> str:
     return "SUCCESS" if juicio["fiel"] else "INFIEL"
 
 
-def comparar(ids: list, v: dict) -> dict:
+def comparar(ids: list, v: dict, contra="modelo-solo") -> dict:
     """Por rama y pareado, en todo el banco y por grupos."""
+    ramas = ("completo", contra)
     grupos = {"todas": ids,
               "ProofNet": [i for i in ids if not i.startswith("caso-")],
               "campana": [i for i in ids if i.startswith("caso-")]}
     out = {}
     for g, sub in grupos.items():
-        ok = {r: sum(AB.exito(v[i][r]) for i in sub) for r in RAMAS}
-        par = AB.parear(sub, v, "completo", "modelo-solo")
+        ok = {r: sum(AB.exito(v[i][r]) for i in sub) for r in ramas}
+        par = AB.parear(sub, v, "completo", contra)
         out[g] = {"n": len(sub), **{r: {"verifica": ok[r], "ic95": AB.wilson(ok[r], len(sub))}
-                                     for r in RAMAS}, **par}
+                                     for r in ramas}, **par}
     return out
 
 
@@ -166,19 +176,20 @@ def guardados(ruta=JUICIOS) -> dict:
 
 
 def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA,
-             sin_fidelidad=False, tope=TOPE, ruta_juicios=JUICIOS) -> dict:
+             sin_fidelidad=False, tope=TOPE, ruta_juicios=JUICIOS, contra="modelo-solo") -> dict:
     """`sin_fidelidad`: verificado con teorema y los tres axiomas, sin el juez;
     la lectura que hay mientras lo verificado está por juzgar."""
     from scripts.banco_de_la_transicion import ROTAS, leer
     consultas = {c["id"]: c["es"] for c in leer()}
-    cods = codigos(campana, suelo)
-    ids = [i for i in consultas if ("completo", i) in cods and ("modelo-solo", i) in cods
+    ramas = ("completo", contra)
+    cods = codigos(campana, suelo, contra)
+    ids = [i for i in consultas if ("completo", i) in cods and (contra, i) in cods
            and i not in ROTAS]
     hechos = compilar(cods)
     previo = json.load(io.open(salida, encoding="utf-8")) if os.path.exists(salida) else {}
     juicios = {**sembrar(consultas), **guardados(ruta_juicios), **previo.get("juicios", {})}
     def pendientes():
-        return [(r, i, cods[(r, i)]) for i in ids for r in RAMAS
+        return [(r, i, cods[(r, i)]) for i in ids for r in ramas
                 if verificada(hechos.get(huella(cods[(r, i)])))
                 and huella(consultas[i], cods[(r, i)]) not in juicios]
     gasto = 0.0
@@ -195,48 +206,55 @@ def analizar(campana=CAMPANA, suelo=SUELO, ejecutar=False, salida=SALIDA,
     v = {i: {r: lectura(hechos.get(huella(cods[(r, i)])),
                         {"fiel": True} if sin_fidelidad
                         else juicios.get(huella(consultas[i], cods[(r, i)])))
-             for r in RAMAS} for i in ids}
-    return {"que_mide": "completo frente al modelo solo, las dos ramas compiladas tal cual con "
-                        "Mathlib entera, con un teorema, los tres axiomas de Lean" +
+             for r in ramas} for i in ids}
+    otro = ("el modelo solo" if contra == "modelo-solo"
+            else "la rama %s de una campaña del mismo grafo" % contra)
+    return {"que_mide": "completo frente a %s, las dos ramas compiladas tal cual con "
+                        "Mathlib entera, con un teorema, los tres axiomas de Lean" % otro +
                         ("" if sin_fidelidad else
                          " y fieles a la consulta a juicio de un modelo"),
             "sin_fidelidad": sin_fidelidad,
+            "contra": contra,
             "fecha": time.strftime("%Y-%m-%d"),
             "campana": [str(r) for r in _varias(campana)],
             "suelo": [str(r) for r in _varias(suelo)],
-            "grafo": grafo_de(campana),
+            # el suelo no usa el grafo; una rama de campaña, sí: el mismo
+            "grafo": grafo_de(campana if contra == "modelo-solo"
+                              else _varias(campana) + _varias(suelo)),
             "por_juzgar": [[r, i] for r, i, _c in pendientes()],
             "gasto": round(previo.get("gasto", 0.0) + gasto, 4),
-            "comparacion": comparar(ids, v),
+            "comparacion": comparar(ids, v, contra),
             "lecturas": {r: dict(collections.Counter(v[i][r] for i in ids).most_common())
-                         for r in RAMAS},
+                         for r in ramas},
             "detalle": v, "juicios": juicios}
 
 
 def informe(s: dict) -> None:
     print("=== LA COMPARACIÓN SIMÉTRICA ===")
     print("  %s\n  frente a %s" % (" + ".join(s["campana"]), " + ".join(s["suelo"])))
-    for r in RAMAS:
+    contra = s.get("contra", "modelo-solo")
+    for r in ("completo", contra):
         print("  %-12s %s" % (r, s["lecturas"][r]))
     for g, c in s["comparacion"].items():
-        print("  %-9s n=%3d · completo %3d · modelo solo %3d · %+.1f puntos [%+.1f, %+.1f]"
+        print("  %-9s n=%3d · completo %3d · %s %3d · %+.1f puntos [%+.1f, %+.1f]"
               " · rescata %d, rompe %d · p=%.4f"
-              % (g, c["n"], c["completo"]["verifica"], c["modelo-solo"]["verifica"],
-                 c["diferencia_en_puntos"], c["ic95_en_puntos"][0], c["ic95_en_puntos"][1],
-                 c["rescata"], c["rompe"], c["p_mcnemar"]))
+              % (g, c["n"], c["completo"]["verifica"], contra.replace("-", " "),
+                 c[contra]["verifica"], c["diferencia_en_puntos"], c["ic95_en_puntos"][0],
+                 c["ic95_en_puntos"][1], c["rescata"], c["rompe"], c["p_mcnemar"]))
     if s["por_juzgar"]:
         print("  FALTAN POR JUZGAR %d (cuentan como no verificadas): --ejecutar"
               % len(s["por_juzgar"]))
 
 
 def main(ejecutar=False, campana=CAMPANA, suelo=SUELO, salida=SALIDA,
-         sin_fidelidad=False, tope=TOPE) -> int:
+         sin_fidelidad=False, tope=TOPE, contra="modelo-solo") -> int:
     if ejecutar:
         from scripts.banco_fidelidad import _cargar_clave
         if not _cargar_clave():
             print("  No hay ANTHROPIC_API_KEY ni .env.")
             return 1
-    s = analizar(campana, suelo, ejecutar and not sin_fidelidad, salida, sin_fidelidad, tope)
+    s = analizar(campana, suelo, ejecutar and not sin_fidelidad, salida, sin_fidelidad, tope,
+                 contra=contra)
     informe(s)
     json.dump(s, io.open(salida, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("-> %s" % salida)
@@ -249,11 +267,14 @@ if __name__ == "__main__":
     ap.add_argument("--campana", nargs="+", default=[str(CAMPANA)],
                     help="una campaña o varias (R y B: RB)")
     ap.add_argument("--suelo", nargs="+", default=[str(SUELO)],
-                    help="el suelo de cada una")
+                    help="el suelo de cada una; con --contra de campaña, sus campañas")
+    ap.add_argument("--contra", default="modelo-solo", choices=CONTRAS,
+                    help="la otra rama: el suelo (def.) o una rama de campaña del mismo grafo")
     ap.add_argument("--salida", default=str(SALIDA))
     ap.add_argument("--sin-fidelidad", action="store_true",
                     help="sin el juez: verificado con teorema y los tres axiomas (sin API)")
     ap.add_argument("--tope", type=float, default=TOPE,
                     help="tope duro del juez, en dólares (def. %.2f)" % TOPE)
     a = ap.parse_args()
-    raise SystemExit(main(a.ejecutar, a.campana, a.suelo, a.salida, a.sin_fidelidad, a.tope))
+    raise SystemExit(main(a.ejecutar, a.campana, a.suelo, a.salida, a.sin_fidelidad, a.tope,
+                          a.contra))

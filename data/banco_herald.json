@@ -10,20 +10,20 @@
   },
   "resultados": {
     "grafo": {
-      "precision": 11.025540833362935,
-      "cobertura": 7.298216242399161,
-      "con_algo": 34903,
-      "tp": 15519,
-      "fp": 125236,
-      "fn": 197122
+      "precision": 10.705562377048098,
+      "cobertura": 7.626469025258534,
+      "con_algo": 34888,
+      "tp": 16217,
+      "fp": 135265,
+      "fn": 196424
     },
     "sin_tanda": {
-      "precision": 10.840453294248025,
-      "cobertura": 7.130327641423809,
-      "con_algo": 34180,
-      "tp": 15162,
-      "fp": 124703,
-      "fn": 197479
+      "precision": 10.527258375839905,
+      "cobertura": 7.463753462408473,
+      "con_algo": 34166,
+      "tp": 15871,
+      "fp": 134890,
+      "fn": 196770
     },
     "nulo": {
       "precision": 1.1715108030321455,
@@ -37,7 +37,7 @@
   "grafo": {
     "nodos": 367,
     "morfismos": 1687,
-    "hash": "fb89bc8faaf214f9"
+    "hash": "10e5efafaddfd4f4"
   },
   "muestra": [
     {

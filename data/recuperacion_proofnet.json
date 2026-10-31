@@ -4,16 +4,16 @@
  "grafo": {
   "nodos": 367,
   "morfismos": 1687,
-  "hash": "fb89bc8faaf214f9"
+  "hash": "10e5efafaddfd4f4"
  },
  "resultados": {
   "lexico": {
-   "precision": 23.91304347826087,
-   "cobertura": 16.54727793696275,
-   "con_algo": 273,
-   "tp": 231,
-   "fp": 735,
-   "fn": 1165
+   "precision": 21.530698065601346,
+   "cobertura": 18.33810888252149,
+   "con_algo": 281,
+   "tp": 256,
+   "fp": 933,
+   "fn": 1140
   },
   "nulo": {
    "precision": 1.452020202020202,

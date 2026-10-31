@@ -76,8 +76,10 @@ def test_las_anclas_son_un_canal_aparte_del_prompt():
     # clases de la jerarquía, 4 con el nombre real de un espacio de nombres y
     # 10 que no denotaban nada. +1 el 04-10-2026: arithmetic-geometry, que
     # pierde `CategoryTheory.Over` y se distingue de algebraic-geometry por
-    # «separado» y «de tipo finito».
-    assert len(con_anclas) == 22
+    # «separado» y «de tipo finito». -3 el 29-10-2026: en ideals-quotient-rings,
+    # subgroups-cosets y triangle-geometry el nombre real pasó a la identidad
+    # (curación de los nombres que no existían), y el ancla sobraba.
+    assert len(con_anclas) == 19
     for k in con_anclas:
         trabajo = {p.strip() for p in re.split(r"[,+]", I.nombres_de_trabajo(k) or "")}
         assert not (set(I.anclas_de(k)) & trabajo), k
