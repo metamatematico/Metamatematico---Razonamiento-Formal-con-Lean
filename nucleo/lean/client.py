@@ -38,61 +38,68 @@ AXIOMAS_DE_LEAN = frozenset({"propext", "Classical.choice", "Quot.sound"})
 _DECLARA = re.compile(r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
                       r"(?:theorem|lemma|example)\b")
 _AXIOMA_PROPIO = re.compile(r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*axiom\s")
-_TEOREMA = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?((?:(?:private|protected|noncomputable)\s+)*)"
-                      r"(?:theorem|lemma)\s+([^\s(:\[{]+)")
-_ESPACIO = re.compile(r"^\s*(?:noncomputable\s+)?(namespace|section|end)\b[ \t]*([^\s]*)")
-_DEPENDE = re.compile(r"'([^']+)' depends on axioms: \[(.*)\]")
+#: Un `example` no deja nada en el entorno: para auditarlo se compila con nombre.
+_EJEMPLO = re.compile(r"(?m)^(\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*)"
+                      r"example\b")
 SIN_TEOREMA = ("El código no enuncia ningún `theorem`, `lemma` ni `example`: "
                "no hay nada que verificar.")
 AXIOMA_PROPIO = ("El código declara un `axiom` propio: con él se demuestra cualquier "
                  "cosa, así que no cuenta como verificado.")
+
+# LA AUDITORÍA RECORRE EL ENTORNO (02-11-2026). Se añadía un `#print axioms`
+# por cada `theorem`/`lemma` con nombre que reconocía una regex, y solo de los
+# que no eran `private`; el que no encontraba su teorema se callaba. Quedaban
+# sin auditar un `example`, un `private theorem` y todo lo que hubiera detrás
+# de un `#exit` del modelo: con un `native_decide` dentro, el sello de
+# verificado salía igual. Lo encontró el guardián del camino en el primer
+# barrido del equipo de alineación.
+#
+# Ahora una sola orden al final recorre TODO lo declarado en el fichero, con el
+# nombre que Lean le dio de verdad (`map₂`: lo de aquí, no lo importado), y
+# cierra con una marca. Si la marca no llega, la auditoría no se hizo y el
+# código no cuenta como verificado. Probado en Lean v4.29 sobre un `private` y
+# un `example` con `native_decide` (tmp/auditoria_verificador/, 02-11-2026).
+_MARCA_AXIOMAS = "NLE-AXIOMAS"
+_MARCA_FIN = "NLE-AUDITORIA-FIN"
+_AUDITORIA = (
+    "#eval show Lean.Elab.Command.CommandElabM Unit from do\n"
+    "  let env ← Lean.getEnv\n"
+    "  for (n, _) in env.constants.map₂.toList do\n"
+    "    let axs ← Lean.collectAxioms n\n"
+    '    Lean.logInfo m!"' + _MARCA_AXIOMAS + ' {n} := {axs.toList}"\n'
+    '  Lean.logInfo "' + _MARCA_FIN + '"\n'
+)
+_AXIOMAS_DE = re.compile(re.escape(_MARCA_AXIOMAS) + r" (.+?) := \[(.*)\]$")
+SIN_AUDITAR = ("La auditoría de axiomas no llegó al final (un `#exit`, o un error al "
+               "recorrer las declaraciones): sin ella no se puede decir que la prueba "
+               "solo use los axiomas de Lean.")
 
 
 def _sin_comentarios(codigo: str) -> str:
     return re.sub(r"--[^\n]*", "", re.sub(r"/-.*?-/", " ", codigo, flags=re.S))
 
 
-def _teoremas_con_nombre(codigo: str) -> list[str]:
-    """Los teoremas y lemas del código, con el nombre completo que les dan sus
-    `namespace`, para `#print axioms`. Los `private` no: su nombre real no es
-    el escrito."""
-    pila, nombres = [], []
-    for linea in codigo.splitlines():
-        e = _ESPACIO.match(linea)
-        if e and e.group(1) in ("namespace", "section"):
-            pila.append((e.group(1), e.group(2)))
-            continue
-        if e and e.group(1) == "end":
-            if pila:
-                pila.pop()
-            continue
-        t = _TEOREMA.match(linea)
-        if t and "private" not in t.group(1):
-            espacio = [n for k, n in pila if k == "namespace" and n]
-            # sin los universos que se pegan al nombre: `baz.{u}`
-            nombres.append(".".join(espacio + [t.group(2).rstrip(".")]))
-    return nombres
+def _auditar_axiomas(result: "LeanResult", desde: int,
+                     exigir: bool = True) -> "LeanResult":
+    """Separa lo que Lean dijo del código de lo que dijo la auditoría añadida
+    (desde la línea `desde`; ver `_AUDITORIA`), y deja en ERROR un SUCCESS que
+    dependa de un axioma que no es de Lean.
 
-
-def _auditar_axiomas(result: "LeanResult", desde: int) -> "LeanResult":
-    """Separa lo que Lean dijo del código de lo que dijo de las líneas
-    `#print axioms` añadidas (desde la línea `desde`), y deja en ERROR un
-    SUCCESS que dependa de un axioma que no es de Lean.
-
-    Un `#print axioms` que no encuentra su teorema (un nombre mal calificado)
-    no puede tumbar un código bueno: sus errores no cuentan, y ese teorema
-    se queda sin auditar."""
+    Con `exigir`, un SUCCESS cuya auditoría no llegó a su marca final pasa a
+    ERROR: antes se callaba, y por ese hueco pasaban el `example`, el `private`
+    y el `#exit`. Quien compila definiciones y no pruebas no lo exige."""
     propios, auditoria = [], []
     for m in result.messages:
         linea = (m.get("pos") or {}).get("line", 0)
         (auditoria if linea >= desde else propios).append(m)
+    completa = False
     for m in auditoria:
         texto = " ".join((m.get("data") or "").split())
-        a = _DEPENDE.match(texto)
+        a = _AXIOMAS_DE.match(texto)
         if a:
             result.axiomas[a.group(1)] = [x.strip() for x in a.group(2).split(",") if x.strip()]
-        elif "does not depend on any axioms" in texto and "'" in texto:
-            result.axiomas[texto.split("'")[1]] = []
+        elif texto == _MARCA_FIN:
+            completa = True
     result.messages = propios
     errores_propios = any(m.get("severity") == "error" for m in propios)
     if (result.status == LeanResultStatus.ERROR and not errores_propios
@@ -101,6 +108,10 @@ def _auditar_axiomas(result: "LeanResult", desde: int) -> "LeanResult":
         result.status = (LeanResultStatus.SORRY if "sorry" in texto else
                          LeanResultStatus.INCOMPLETE if result.goals else
                          LeanResultStatus.SUCCESS)
+    if exigir and not completa and result.status == LeanResultStatus.SUCCESS:
+        result.status = LeanResultStatus.ERROR
+        result.messages.append({"severity": "error", "pos": {"line": 1, "column": 0},
+                                "data": SIN_AUDITAR})
     ajenos = sorted({x for xs in result.axiomas.values() for x in xs}
                     - AXIOMAS_DE_LEAN - {"sorryAx"})
     if ajenos and result.status == LeanResultStatus.SUCCESS:
@@ -1235,10 +1246,18 @@ class LeanClient:
                                   messages=[{"severity": "error", "data": aviso,
                                              "pos": {"line": 1, "column": 0}}],
                                   codigo_verificado=code)
-        # y de qué axiomas depende cada teorema, al final del fichero
-        nombres = _teoremas_con_nombre(cuerpo)
-        desde = code.count("\n") + 2
-        texto = code + "\n" + "".join("#print axioms %s\n" % n for n in nombres)
+        # y de qué axiomas depende cada declaración, al final del fichero (ver
+        # `_AUDITORIA`). Lean ve los `example` con nombre; el alumno, su código.
+        compilado = code
+        if exigir_teorema:
+            k = [0]
+
+            def _con_nombre(m):
+                k[0] += 1
+                return "%stheorem _nle_ejemplo_%d" % (m.group(1), k[0])
+            compilado = _EJEMPLO.sub(_con_nombre, code)
+        desde = compilado.count("\n") + 2
+        texto = compilado + "\n" + _AUDITORIA
 
         # Crear archivo temporal con el codigo
         with tempfile.NamedTemporaryFile(
@@ -1253,7 +1272,7 @@ class LeanClient:
 
         try:
             result = await self._run_lean_check(temp_file)
-            result = _auditar_axiomas(result, desde)
+            result = _auditar_axiomas(result, desde, exigir=exigir_teorema)
             if result.codigo_verificado:
                 result.codigo_verificado = code
             result.elapsed_ms = (time.perf_counter() - start) * 1000

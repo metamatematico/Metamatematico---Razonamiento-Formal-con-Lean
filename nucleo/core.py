@@ -237,6 +237,7 @@ _TODAS_LAS_GOBERNADAS = frozenset({
     "modelo_de_orden_de_cascada",
     "cascada_por_estado",
     "mapas_de_mathlib_en_el_prompt",
+    "enunciado_primero",
 })
 
 
@@ -2525,6 +2526,26 @@ class Nucleo:
             if not _is_trivial_lean(lean_code2):
                 lean_code = lean_code2
 
+        # ── El enunciado, juzgado ANTES de buscarle prueba ─────────────────
+        #
+        # LOS INFIELES NACEN AQUÍ, NO EN LA REPARACIÓN. En la campaña del
+        # 29-10 (grafo curado), de 167 verificados con juicio 14 eran
+        # infieles, y los 14 traían el enunciado de su primera formalización
+        # (01-11-2026). Siete salían con el sello de VERIFICADO sin aviso: un
+        # `rfl`, dos hipótesis añadidas, dos nociones más débiles y dos
+        # sup/inf cambiados por el orden de Mathlib en las topologías.
+        #
+        # El juez es el del banco, con sus ajustes de calibración, y lee la
+        # pregunta del alumno, no la traducción. Si dice infiel, el
+        # formalizador lo rehace UNA vez con su motivo. Una refutación marcada
+        # no pasa por aquí: el juez llama infiel a la negación, y rehacerla
+        # tiraría la respuesta correcta a un enunciado falso.
+        self._ultimo_enunciado_primero = None
+        if ("enunciado_primero" in _corre and not _is_definitional
+                and _prueba_algo(lean_code) and not _es_refutacion(lean_code)):
+            lean_code = await self._enunciado_primero(
+                lean_code, formalize_prompt, lean_system, context)
+
         # ── Paso 2: Lean verifier ─────────────────────────────────────────
         # OFRECER UN NOMBRE Y PODER IMPORTARLO SON EL MISMO ACTO.
         #
@@ -4006,6 +4027,73 @@ class Nucleo:
         "LEMA. Demuestra lo que ese lema afirma; no describas la linea que lo "
         "invoca.\n\n"
     )
+
+    async def _enunciado_primero(
+        self,
+        lean_code: str,
+        formalize_prompt: str,
+        lean_system: str,
+        context: dict,
+    ) -> str:
+        """
+        El juez de fidelidad lee la primera formalización antes que Lean; si
+        la da por infiel, el formalizador la rehace UNA vez con su motivo.
+
+        Lo gobierna la capacidad `enunciado_primero`, apagada mientras no se
+        mida contra `completo`: cuesta una llamada al juez por consulta y otra
+        al formalizador cuando reformula.
+
+        Returns:
+            El código con el que seguir: el reformulado, o el que había si el
+            juez lo da por fiel, no dictamina o falla. Lo que pasó queda en
+            `self._ultimo_enunciado_primero`.
+        """
+        from nucleo import fidelidad
+
+        info = {"juicio": None, "motivo": "", "reformulado": False,
+                "original": lean_code}
+        self._ultimo_enunciado_primero = info
+        pregunta = (getattr(self, "_consulta_original", "") or "").strip()
+        if not pregunta:
+            return lean_code
+        try:
+            juez = fidelidad.cliente(
+                api_key=getattr(getattr(self._llm, "config", None), "api_key", None))
+            fiel, motivo = await fidelidad.juzgar(juez, pregunta, lean_code)
+        except Exception as e:                                  # noqa: BLE001
+            logger.debug(f"_enunciado_primero: el juez fallo: {e}")
+            return lean_code
+        info.update(juicio=fiel, motivo=motivo)
+        logger.info("enunciado primero: %s (%s)",
+                    {True: "fiel", False: "INFIEL", None: "sin dictamen"}[fiel], motivo)
+        if fiel is not False:
+            return lean_code
+
+        # Como el reintento por tautología: se dice QUÉ está mal y se
+        # devuelve el problema a la pregunta, sin elegir la matemática.
+        reformula_prompt = (
+            f"{formalize_prompt}\n\n"
+            "WARNING: a reviewer compared your formalization with the question "
+            "and judged that its theorem does NOT state what was asked:\n"
+            f"  «{motivo}»\n"
+            "Formalize the ORIGINAL question again. The theorem must carry exactly "
+            "its hypotheses and its conclusion: no hypothesis the question does "
+            "not make, no weaker or trivial version, and mind Mathlib's "
+            "conventions where they differ from the textbook's. If you do not "
+            "know the proof, write the faithful statement and close with `sorry`."
+        )
+        try:
+            gen = await self._llm.generate(
+                reformula_prompt, system=lean_system, context=context,
+                sin_historial=True)
+        except Exception as e:                                  # noqa: BLE001
+            logger.debug(f"_enunciado_primero: fallo al reformular: {e}")
+            return lean_code
+        nuevo = self._extract_lean_code(gen.content) or gen.content.strip()
+        if not nuevo or nuevo == lean_code:
+            return lean_code
+        info.update(reformulado=True, nuevo=nuevo)
+        return nuevo
 
     async def _revisar_con_lean(
         self,
