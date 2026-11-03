@@ -118,26 +118,10 @@ def muestra_rapida(casos=None):
     return [c for c in casos if c in fuera]
 
 
-JUEZ = """Eres un revisor de formalizaciones matemáticas. Se te da una PREGUNTA en \
-lenguaje natural y un CÓDIGO Lean 4 que pretende formalizarla.
-
-Tu única tarea: decir si el teorema del código es LA MISMA afirmación que la \
-pregunta pide, o si formaliza otra cosa.
-
-Ejemplos de INFIEL:
-- la pregunta es «¿cuánto es 127 + 458?» y el teorema habla de vectores ortogonales
-- la pregunta pide (a+b)²=a²+2ab+b² y el teorema lo enuncia en espacios normados
-- el teorema toma la conclusión como hipótesis (tautología)
-- el teorema demuestra un caso particular cuando se pedía el general, o al revés
-
-Ejemplos de FIEL:
-- se pide 127+458 y el teorema dice `127 + 458 = 585`
-- se pide que √2 es irracional y el teorema dice `Irrational (Real.sqrt 2)`
-- el teorema generaliza de forma natural y evidente (ℕ en vez de un número concreto) \
-manteniendo exactamente lo que se preguntó
-
-Responde SOLO con un JSON, sin nada más:
-{"fiel": true|false, "motivo": "una frase"}"""
+#: El juez se calibró aquí y vive en `nucleo/fidelidad.py` desde el
+#: 01-11-2026, sin cambiar una letra: lo usa también el camino servido
+#: (capacidad `enunciado_primero`). Se importa de allí para que sea uno.
+from nucleo.fidelidad import JUEZ, juzgar as _juzgar               # noqa: E402,F401
 
 
 def _cargar_clave():
@@ -172,26 +156,6 @@ _INFRA = ("credit balance", "rate_limit", "overloaded", "not_found_error",
 
 def _es_infra(msg):
     return bool(msg) and any(p.lower() in msg.lower() for p in _INFRA)
-
-
-async def _juzgar(llm, pregunta, codigo):
-    """El juez ve la pregunta y el código. NO ve el veredicto de Lean."""
-    if not codigo:
-        return None, "sin código que juzgar"
-    # Sin historial: un juez que lee sus juicios anteriores ya no es ciego, y
-    # cada llamada costaria mas que la anterior (la reparacion, 27-10-2026).
-    r = await llm.generate(
-        f"PREGUNTA: {pregunta}\n\nCÓDIGO Lean 4:\n```lean\n{codigo}\n```",
-        system=JUEZ, sin_historial=True,
-    )
-    m = re.search(r"\{.*\}", r.content, re.S)
-    if not m:
-        return None, "el juez no devolvió JSON"
-    try:
-        d = json.loads(m.group(0))
-        return bool(d.get("fiel")), str(d.get("motivo", ""))[:160]
-    except Exception:
-        return None, "JSON del juez ilegible"
 
 
 async def main(rapido=False, desde=0):

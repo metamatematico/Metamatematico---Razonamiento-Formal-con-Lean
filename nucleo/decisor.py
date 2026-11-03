@@ -371,6 +371,23 @@ CAPACIDADES: list[Capacidad] = [
             " este bloque, y a partir de ahí `replay.py` la repite gratis"),
     ),
     Capacidad(
+        nombre="enunciado_primero",
+        que_hace="antes de Lean, el juez de fidelidad lee la primera"
+                 " formalización; si la da por infiel, el formalizador la"
+                 " rehace una vez con el motivo del juez",
+        coste=LLAMADA,
+        donde="nucleo/core.py::_enunciado_primero · nucleo/fidelidad.py",
+        sin_evidencia_porque=(
+            "Los 14 infieles verificados de la campaña del 29-10 (de 167"
+            " juzgados) traían el enunciado de su primera formalización: la"
+            " reparación no metió ninguno (01-11-2026). Esto ataca ahí, pero"
+            " cuesta una llamada al juez por consulta y otra al formalizador"
+            " cuando reformula, y sin medirlo contra `completo` no se gasta."
+            " El piloto del 01-11 sobre los 7 infieles silenciosos no llegó"
+            " a actuar: el juez dio fiel a las 7 formalizaciones nuevas"
+            " (data/piloto_enunciado_primero_2026-11-01.json)"),
+    ),
+    Capacidad(
         nombre="premisas_hibridas",
         que_hace="elige qué premisas de Mathlib ofrecer combinando léxico y"
                  " frecuencia",

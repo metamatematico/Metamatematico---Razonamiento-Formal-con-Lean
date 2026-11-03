@@ -1,0 +1,456 @@
+{
+ "tope": 0.05,
+ "modelo": "claude-haiku-5-5",
+ "grafo": "10e5efafaddfd4f4",
+ "B": [
+  {
+   "id": "Dummit-Foote|exercise_4_4_7",
+   "consulta": "Si $H$ es el único subgrupo de un orden dado en un grupo $G$, demuestra que $H$ es característico en $G$.",
+   "veredicto": "SUCCESS",
+   "codigo": "import Mathlib.Algebra.Group.Defs\nimport Mathlib.Algebra.Group.Hom.Defs\nimport Mathlib.Algebra.Group.Subgroup.Defs\nimport Mathlib.GroupTheory.Coset.Card\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.GroupTheory.QuotientGroup.Basic\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Si H es el único subgrupo de su orden en G, entonces H es característico en G (todo automorfismo de G lleva H en H) | also: versión con grupos finitos, o con la definición de Mathlib `Subgroup.Characteristic`\ntheorem unique_subgroup_order_characteristic\n    (G : Type*) [Group G] (H : Subgroup G)\n    (h : ∀ K : Subgroup G, Nat.card K = Nat.card H → K = H) :\n    ∀ φ : G ≃* G, H.map φ.toMonoidHom = H := by\n  intro φ\n  apply h\n  exact (Nat.card_congr (H.equivMapOfInjective φ.toMonoidHom φ.injective).toEquiv).symm",
+   "error": null,
+   "paso": {
+    "juicio": true,
+    "motivo": "El teorema formaliza la afirmación pedida: si todo subgrupo de igual orden que H es igual a H, entonces todo automorfismo de G lleva H en H, que es la definició",
+    "reformulado": false,
+    "original": "-- READING: Si H es el único subgrupo de su orden en G, entonces H es característico en G (todo automorfismo de G lleva H en H) | also: versión con grupos finitos, o con la definición de Mathlib `Subgroup.Characteristic`\ntheorem unique_subgroup_order_characteristic\n    (G : Type*) [Group G] (H : Subgroup G)\n    (h : ∀ K : Subgroup G, Nat.card K = Nat.card H → K = H) :\n    ∀ φ : G ≃* G, H.map φ.toMonoidHom = H := by\n  intro φ\n  apply h\n  exact (Nat.card_congr (H.equivMapOfInjective φ.toMonoidHom φ.injective).toEquiv).symm"
+   },
+   "firma_final": "theorem unique_subgroup_order_characteristic (G : Type*) [Group G] (H : Subgroup G) (h : ∀ K : Subgroup G, Nat.card K = Nat.card H → K = H) : ∀ φ : G ≃* G, H.map φ.toMonoidHom = H :=",
+   "seg": 80.3,
+   "coste": 0.00135,
+   "mathlib_entera": {
+    "estado": "SUCCESS",
+    "axiomas": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "verificada": true,
+   "juicio_final": {
+    "fiel": true,
+    "motivo": "El teorema formaliza exactamente la hipótesis (H es el único subgrupo de su orden) y la conclusión (H es invariante bajo todo automorfismo, H.map φ = H), que es"
+   }
+  },
+  {
+   "id": "Munkres|exercise_13_4b1",
+   "consulta": "Sea $\\mathcal{T}_\\alpha$ una familia de topologías sobre $X$. Muestra que existe una única topología más pequeña sobre $X$ que contiene a todas las colecciones $\\mathcal{T}_\\alpha$.",
+   "veredicto": "SORRY",
+   "codigo": "import Mathlib.Topology.Defs.Basic\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Topology.Basic\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Circle\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Existe una única topología más pequeña sobre X que contiene a todas las T_α (la topología generada por la unión de las T_α) | also: formulación con el supremo en el retículo de topologías, o la intersección de todas las topologías que contienen a la unión\n\nopen TopologicalSpace\n\ntheorem exists_unique_coarsest_topology_containing_family\n    {X ι : Type*} (T : ι → TopologicalSpace X) :\n    ∃! S : TopologicalSpace X,\n      (∀ i : ι, ∀ U : Set X, @IsOpen X (T i) U → @IsOpen X S U) ∧\n      (∀ S' : TopologicalSpace X,\n        (∀ i : ι, ∀ U : Set X, @IsOpen X (T i) U → @IsOpen X S' U) →\n        ∀ U : Set X, @IsOpen X S U → @IsOpen X S' U) := by\n  let g : Set (Set X) := ⋃ i, {s : Set X | @IsOpen X (T i) s}\n  have hmem : ∀ i : ι, ∀ U : Set X, @IsOpen X (T i) U → U ∈ g := by\n    intro i U hU\n    exact Set.mem_iUnion.mpr ⟨i, hU⟩\n  refine ⟨generateFrom g, ⟨?_, ?_⟩, ?_⟩\n  · intro i U hU\n    exact isOpen_generateFrom_of_mem (hmem i U hU)\n  · intro S' hS' U hU\n    induction hU with\n    | basic s hs =>\n      obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hs\n      exact hS' i s hi\n    | univ => exact @isOpen_univ X S'\n    | inter s t _ _ hs ht => exact hs.inter ht\n    | sUnion F _ h => exact @isOpen_sUnion X S' F h\n  · rintro S1 ⟨h1, m1⟩\n    have key : ∀ S2 : TopologicalSpace X,\n        ((∀ i : ι, ∀ U : Set X, @IsOpen X (T i) U → @IsOpen X S2 U) ∧\n        (∀ S' : TopologicalSpace X,\n          (∀ i : ι, ∀ U : Set X, @IsOpen X (T i) U → @IsOpen X S' U) →\n          ∀ U : Set X, @IsOpen X S2 U → @IsOpen X S' U)) → S2 = S1 := by\n      sorry\n    sorry",
+   "error": null,
+   "paso": {
+    "juicio": true,
+    "motivo": "El teorema afirma la existencia y unicidad de la topología S que contiene a todas las T i y es menor o igual que cualquier otra que las contenga, lo que corresp",
+    "reformulado": false,
+    "original": "-- READING: Existe una única topología más gruesa (la mínima que contiene a todas las T_α, es decir, el supremo en el retículo de topologías) | also: la topología generada por la unión de las T_α, o la formulación con la intersección de todas las topologías que contienen a la unión\nimport Mathlib\n\nopen TopologicalSpace\n\ntheorem exists_unique_coarsest_topology_containing_family\n    {X ι : Type*} (T : ι → TopologicalSpace X) :\n    ∃! S : TopologicalSpace X,\n      (∀ i, T i ≤ S) ∧ ∀ S' : TopologicalSpace X, (∀ i, T i ≤ S') → S ≤ S' := by\n  refine ⟨⨆ i, T i, ⟨fun i => le_iSup T i, fun S' h => iSup_le h⟩, ?_⟩\n  rintro S ⟨hS, hmin⟩\n  exact le_antisymm (hmin _ (fun i => le_iSup T i)) (iSup_le hS)"
+   },
+   "firma_final": "theorem exists_unique_coarsest_topology_containing_family {X ι : Type*} (T : ι → TopologicalSpace X) : ∃! S : TopologicalSpace X, (∀ i : ι, ∀ U : Set X, @IsOpen X (T i) U → @IsOpen X S U) ∧ (∀ S' : TopologicalSpace X, (∀ i : ι, ∀ U : Set X, @IsOpen X (T i) U → @IsOpen X S' U) → ∀ U : Set X, @IsOpen X S U → @IsOpen X S' U) :=",
+   "seg": 173.3,
+   "coste": 0.00288,
+   "mathlib_entera": {
+    "estado": "SORRY",
+    "axiomas": [
+     "sorryAx"
+    ]
+   },
+   "verificada": false,
+   "juicio_final": {
+    "fiel": true,
+    "motivo": "El enunciado afirma existencia y unicidad de una topología S que contiene a todas las T_i y es la menos fina con esa propiedad, que es exactamente lo pedido (lo"
+   }
+  },
+  {
+   "id": "Munkres|exercise_13_4b2",
+   "consulta": "Sea $\\mathcal{T}_\\alpha$ una familia de topologías sobre $X$. Demuestra que existe una topología única más grande sobre $X$ contenida en todas las colecciones $\\mathcal{T}_\\alpha$.",
+   "veredicto": "SUCCESS",
+   "codigo": "import Mathlib.Topology.Defs.Basic\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Topology.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Circle\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Para una familia de topologías {T_i} sobre X, existe una topología S sobre X contenida en todas las T_i (S ≤ T_i) y que es la mayor con esa propiedad (toda topología U contenida en todas las T_i está contenida en S) | also: la unicidad de la topología mayor, o la descripción de S como intersección de las T_i\n\nuniverse u v\n\ntheorem largest_common_coarsening_topology {X : Type u} {ι : Type v}\n    (T : ι → TopologicalSpace X) :\n    ∃ S : TopologicalSpace X,\n      (∀ i, S ≤ T i) ∧\n      ∀ U : TopologicalSpace X, (∀ i, U ≤ T i) → U ≤ S := by\n  refine ⟨⨅ i, T i, fun i => iInf_le _ i, fun U hU => le_iInf hU⟩",
+   "error": null,
+   "paso": {
+    "juicio": true,
+    "motivo": "El teorema afirma la existencia de una topología S contenida en todas las T_i que contiene a toda topología U con esa propiedad, es decir, la mayor cota inferio",
+    "reformulado": false,
+    "original": "-- READING: Para una familia de topologías {T_i} sobre X, existe una topología S sobre X contenida en todas las T_i (S ≤ T_i) y que es la mayor con esa propiedad (toda topología U contenida en todas las T_i está contenida en S) | also: la unicidad de la topología mayor, o la descripción de S como intersección de las T_i\nimport Mathlib\n\nuniverse u v\n\ntheorem largest_common_coarsening_topology {X : Type u} {ι : Type v}\n    (T : ι → TopologicalSpace X) :\n    ∃ S : TopologicalSpace X,\n      (∀ i, S ≤ T i) ∧\n      ∀ U : TopologicalSpace X, (∀ i, U ≤ T i) → U ≤ S := by\n  refine ⟨⨅ i, T i, fun i => iInf_le _ i, fun U hU => le_iInf hU⟩"
+   },
+   "firma_final": "theorem largest_common_coarsening_topology {X : Type u} {ι : Type v} (T : ι → TopologicalSpace X) : ∃ S : TopologicalSpace X, (∀ i, S ≤ T i) ∧ ∀ U : TopologicalSpace X, (∀ i, U ≤ T i) → U ≤ S :=",
+   "seg": 25.6,
+   "coste": 0.00106,
+   "mathlib_entera": {
+    "estado": "SUCCESS",
+    "axiomas": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "verificada": true,
+   "juicio_final": {
+    "fiel": true,
+    "motivo": "El teorema afirma que existe una topología S ≤ todas las T_i y que todo U ≤ todas las T_i satisface U ≤ S, es decir, el máximo de las cotas inferiores (el ínfim"
+   }
+  },
+  {
+   "id": "Munkres|exercise_22_2a",
+   "consulta": "Sea $p: X \\rightarrow Y$ una aplicación continua. Demuestra que si existe una aplicación continua $f: Y \\rightarrow X$ tal que $p \\circ f$ es igual a la aplicación identidad de $Y$, entonces $p$ es una aplicación cociente.",
+   "veredicto": "SUCCESS",
+   "codigo": "import Mathlib.GroupTheory.QuotientGroup.Defs\nimport Mathlib.Analysis.Analytic.IsolatedZeros\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Topology.Basic\nimport Mathlib.GroupTheory.QuotientGroup.Basic\nopen Real\nset_option relaxedAutoImplicit false\nopen Topology\ntheorem continuous_section_isQuotientMap\n    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]\n    (p : X → Y) (hp : Continuous p) (f : Y → X) (hf : Continuous f)\n    (hpf : p ∘ f = id) : IsQuotientMap p := by\n  have hpy : ∀ y, p (f y) = y := fun y => congrFun hpf y\n  have hsurj : Function.Surjective p := fun y => ⟨f y, hpy y⟩\n  rw [isQuotientMap_iff]\n  refine ⟨hsurj, fun s => ⟨fun hs => hs.preimage hp, fun hs => ?_⟩⟩\n  have hs_eq : s = f ⁻¹' (p ⁻¹' s) := by\n    ext y\n    simp [hpy y]\n  rw [hs_eq]\n  exact hs.preimage hf",
+   "error": null,
+   "paso": {
+    "juicio": true,
+    "motivo": "El teorema recoge la hipótesis de que p es continua, la existencia de una sección continua f con p∘f = id, y concluye que p es una aplicación cociente (IsQuotie",
+    "reformulado": false,
+    "original": "theorem continuous_section_isQuotientMap\n    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]\n    (p : X → Y) (hp : Continuous p) (f : Y → X) (hf : Continuous f)\n    (hpf : p ∘ f = id) : IsQuotientMap p := by\n  have hpy : ∀ y, p (f y) = y := fun y => congrFun hpf y\n  have hsurj : Function.Surjective p := fun y => ⟨f y, hpy y⟩\n  rw [isQuotientMap_iff]\n  refine ⟨hsurj, fun s => ⟨fun hs => hs.preimage hp, fun hs => ?_⟩⟩\n  have hs_eq : s = f ⁻¹' (p ⁻¹' s) := by\n    ext y\n    simp [hpy y]\n  rw [hs_eq]\n  exact hs.preimage hf"
+   },
+   "firma_final": "theorem continuous_section_isQuotientMap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (p : X → Y) (hp : Continuous p) (f : Y → X) (hf : Continuous f) (hpf : p ∘ f = id) : IsQuotientMap p :=",
+   "seg": 46.9,
+   "coste": 0.00124,
+   "mathlib_entera": {
+    "estado": "SUCCESS",
+    "axiomas": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "verificada": true,
+   "juicio_final": {
+    "fiel": true,
+    "motivo": "El teorema recoge las mismas hipótesis (p continua, f continua con p∘f = id) y concluye exactamente que p es una aplicación cociente (IsQuotientMap p), sin añad"
+   }
+  },
+  {
+   "id": "Munkres|exercise_30_13",
+   "consulta": "Demuestra que si $X$ tiene un subconjunto denso numerable, toda colección de conjuntos abiertos disjuntos en $X$ es numerable.",
+   "veredicto": "ERROR",
+   "codigo": "import Mathlib.SetTheory.Cardinal.Defs\nimport Mathlib.Data.Set.Defs\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Set.Countable\nimport Mathlib.Topology.Closure\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Topology.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Defs\nimport Mathlib.Data.Nat.Factorial.Basic\nopen Real\nset_option relaxedAutoImplicit false\ntheorem separable_disjoint_open_countable {X : Type*} [TopologicalSpace X]\n    (hX : ∃ D : Set X, D.Countable ∧ Dense D)\n    (F : Set (Set X)) (hopen : ∀ U ∈ F, IsOpen U)\n    (hdisj : F.PairwiseDisjoint id) : F.Countable := by\n  obtain ⟨D, hDc, hDd⟩ := hX\n  classical\n  have key : ∀ U ∈ F, U.Nonempty → ∃ d ∈ D, d ∈ U :=\n    fun U hU hne => hDd.exists_mem_open (hopen U hU) hne\n  choose! g hgD hgU using key\n  have h1 : (F \\ {∅}).Countable := by\n    refine Set.MapsTo.countable_of_injOn (f := g) (s := F \\ {∅}) (t := D) ?_ ?_ hDc\n    · intro U hU\n      exact hgD U hU.1 (Set.nonempty_iff_ne_empty.2 hU.2)\n    · intro U hU V hV hUV\n      by_contra hne\n      have hdis := hdisj hU.1 hV.1 hne\n      have hmem : g U ∈ U ∩ V :=\n        ⟨hgU U hU.1 (Set.nonempty_iff_ne_empty.2 hU.2),\n         hUV ▸ hgU V hV.1 (Set.nonempty_iff_ne_empty.2 hV.2)⟩\n      exact Set.disjoint_left.1 hdis hmem.1 hmem.2\n  refine Set.Countable.mono ?_ (h1.union (Set.countable_singleton ∅))\n  intro U hU\n  by_cases h : U = ∅\n  · exact Or.inr h\n  · exact Or.inl ⟨hU, h⟩",
+   "error": null,
+   "paso": {
+    "juicio": true,
+    "motivo": "El teorema formaliza exactamente la afirmación: si X tiene un subconjunto denso numerable, toda familia F de abiertos disjuntos por pares es numerable (F.Counta",
+    "reformulado": false,
+    "original": "theorem separable_disjoint_open_countable {X : Type*} [TopologicalSpace X]\n    (hX : ∃ D : Set X, D.Countable ∧ Dense D)\n    (F : Set (Set X)) (hopen : ∀ U ∈ F, IsOpen U)\n    (hdisj : F.PairwiseDisjoint id) : F.Countable := by\n  obtain ⟨D, hDc, hDd⟩ := hX\n  classical\n  have key : ∀ U ∈ F, U.Nonempty → ∃ d ∈ D, d ∈ U :=\n    fun U hU hne => hDd.exists_mem_open (hopen U hU) hne\n  choose! g hgD hgU using key\n  have h1 : (F \\ {∅}).Countable := by\n    refine Set.MapsTo.countable_of_injOn (f := g) (s := F \\ {∅}) (t := D) ?_ ?_ hDc\n    · intro U hU\n      exact hgD U hU.1 (Set.nonempty_iff_ne_empty.2 hU.2)\n    · intro U hU V hV hUV\n      by_contra hne\n      have hdis := hdisj hU.1 hV.1 hne\n      have hmem : g U ∈ U ∩ V :=\n        ⟨hgU U hU.1 (Set.nonempty_iff_ne_empty.2 hU.2),\n         hUV ▸ hgU V hV.1 (Set.nonempty_iff_ne_empty.2 hV.2)⟩\n      exact Set.disjoint_left.1 hdis hmem.1 hmem.2\n  refine Set.Countable.mono ?_ (h1.union (Set.countable_singleton ∅))\n  intro U hU\n  by_cases h : U = ∅\n  · exact Or.inr h\n  · exact Or.inl ⟨hU, h⟩"
+   },
+   "firma_final": "theorem separable_disjoint_open_countable {X : Type*} [TopologicalSpace X] (hX : ∃ D : Set X, D.Countable ∧ Dense D) (F : Set (Set X)) (hopen : ∀ U ∈ F, IsOpen U) (hdisj : F.PairwiseDisjoint id) : F.Countable :=",
+   "seg": 97.5,
+   "coste": 0.00448,
+   "mathlib_entera": {
+    "estado": "ERROR",
+    "axiomas": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ]
+   },
+   "verificada": false,
+   "juicio_final": {
+    "fiel": true,
+    "motivo": "El teorema formaliza exactamente la afirmación pedida: X con un subconjunto denso numerable implica que cualquier familia F de abiertos disjuntos por pares es n"
+   }
+  },
+  {
+   "id": "Shakarchi|exercise_1_19a",
+   "consulta": "Demuestra que la serie de potencias $\\sum nz^n$ no converge en ningún punto de la circunferencia unitaria.",
+   "veredicto": "SUCCESS",
+   "codigo": "import Mathlib.Order.Filter.AtTopBot.Defs\nimport Mathlib.Order.Filter.Defs\nimport Mathlib.Topology.UniformSpace.Cauchy\nimport Mathlib.RingTheory.PowerSeries.Basic\nimport Mathlib.Algebra.Field.GeomSum\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Topology.Basic\nimport Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Defs\nimport Mathlib.Analysis.SpecialFunctions.Complex.Circle\nimport Mathlib.Analysis.Normed.Field.Basic\nopen Real\nset_option relaxedAutoImplicit false\ntheorem power_series_n_z_pow_diverges_on_unit_circle :\n    ∀ z : ℂ, ‖z‖ = 1 →\n      ¬ ∃ L : ℂ, Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, (n : ℂ) * z ^ n)\n        Filter.atTop (nhds L) := by\n  intro z hz ⟨L, hL⟩\n  have h1 : Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range (N + 1), (n : ℂ) * z ^ n)\n      Filter.atTop (nhds L) :=\n    hL.comp (Filter.tendsto_add_atTop_nat 1)\n  have h3 : Filter.Tendsto (fun N : ℕ => (N : ℂ) * z ^ N) Filter.atTop (nhds 0) := by\n    have := h1.sub hL\n    rw [sub_self] at this\n    refine Filter.Tendsto.congr (fun N => ?_) this\n    simp [Finset.sum_range_succ]\n  have h4 := h3.norm\n  simp [norm_mul, norm_pow, hz] at h4\n  exact not_tendsto_nhds_of_tendsto_atTop tendsto_natCast_atTop_atTop 0 h4",
+   "error": null,
+   "paso": {
+    "juicio": true,
+    "motivo": "El teorema afirma que, para todo z con |z|=1, las sumas parciales de ∑ n·zⁿ no convergen a ningún límite L, que es exactamente la afirmación de que la serie no ",
+    "reformulado": false,
+    "original": "theorem power_series_n_z_pow_diverges_on_unit_circle :\n    ∀ z : ℂ, ‖z‖ = 1 →\n      ¬ ∃ L : ℂ, Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, (n : ℂ) * z ^ n)\n        Filter.atTop (nhds L) := by\n  intro z hz ⟨L, hL⟩\n  have h1 : Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range (N + 1), (n : ℂ) * z ^ n)\n      Filter.atTop (nhds L) :=\n    hL.comp (Filter.tendsto_add_atTop_nat 1)\n  have h3 : Filter.Tendsto (fun N : ℕ => (N : ℂ) * z ^ N) Filter.atTop (nhds 0) := by\n    have := h1.sub hL\n    rw [sub_self] at this\n    refine Filter.Tendsto.congr (fun N => ?_) this\n    simp [Finset.sum_range_succ]\n  have h4 := h3.norm\n  simp [norm_mul, norm_pow, hz] at h4\n  exact not_tendsto_nhds_of_tendsto_atTop tendsto_natCast_atTop_atTop 0 h4"
+   },
+   "firma_final": "theorem power_series_n_z_pow_diverges_on_unit_circle : ∀ z : ℂ, ‖z‖ = 1 → ¬ ∃ L : ℂ, Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, (n : ℂ) * z ^ n) Filter.atTop (nhds L) :=",
+   "seg": 34.5,
+   "coste": 0.00153,
+   "mathlib_entera": {
+    "estado": "SUCCESS",
+    "axiomas": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "verificada": true,
+   "juicio_final": {
+    "fiel": true,
+    "motivo": "El teorema afirma que, para todo z con |z|=1, las sumas parciales ∑_{n<N} n·zⁿ no tienen límite en ℂ, que es exactamente la no convergencia de la serie en cada "
+   }
+  },
+  {
+   "id": "caso-21",
+   "consulta": "Demuestra que toda variedad afín es un esquema",
+   "veredicto": "SUCCESS",
+   "codigo": "import Mathlib.AlgebraicGeometry.Scheme\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Toda variedad afín (spectrum de una k-álgebra finitamente generada y reducida) es un esquema de Spec | also: la versión con Spec de un anillo arbitrario, o la descripción como esquema afín localmente anillado\ntheorem affine_variety_is_scheme.{u} (k : Type u) [Field k] (A : Type u) [CommRing A]\n    [Algebra k A] [Algebra.FiniteType k A] [IsReduced A] :\n    ∃ X : AlgebraicGeometry.Scheme.{u},\n      Nonempty (X ≅ AlgebraicGeometry.Spec (CommRingCat.of A)) :=\n  ⟨AlgebraicGeometry.Spec (CommRingCat.of A), ⟨CategoryTheory.Iso.refl _⟩⟩",
+   "error": null,
+   "paso": {
+    "juicio": true,
+    "motivo": "Formaliza que Spec de una k-álgebra finitamente generada y reducida es (isomorfo a) un esquema, aunque la prueba es trivial porque Spec A es un esquema por cons",
+    "reformulado": false,
+    "original": "-- READING: Toda variedad afín (spectrum de una k-álgebra finitamente generada y reducida) es un esquema de Spec | also: la versión con Spec de un anillo arbitrario, o la descripción como esquema afín localmente anillado\ntheorem affine_variety_is_scheme.{u} (k : Type u) [Field k] (A : Type u) [CommRing A]\n    [Algebra k A] [Algebra.FiniteType k A] [IsReduced A] :\n    ∃ X : AlgebraicGeometry.Scheme.{u},\n      Nonempty (X ≅ AlgebraicGeometry.Spec (CommRingCat.of A)) :=\n  ⟨AlgebraicGeometry.Spec (CommRingCat.of A), ⟨CategoryTheory.Iso.refl _⟩⟩"
+   },
+   "firma_final": "theorem affine_variety_is_scheme.{u} (k : Type u) [Field k] (A : Type u) [CommRing A] [Algebra k A] [Algebra.FiniteType k A] [IsReduced A] : ∃ X : AlgebraicGeometry.Scheme.{u}, Nonempty (X ≅ AlgebraicGeometry.Spec (CommRingCat.of A)) :=",
+   "seg": 33.2,
+   "coste": 0.00125,
+   "mathlib_entera": {
+    "estado": "SUCCESS",
+    "axiomas": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "verificada": true,
+   "juicio_final": {
+    "fiel": true,
+    "motivo": "Modela una variedad afín como Spec de una k-álgebra finitamente generada y reducida, y concluye que existe un esquema isomorfo a ella; aunque la prueba es trivi"
+   }
+  }
+ ],
+ "A": [
+  {
+   "grupo": "silencioso",
+   "id": "Dummit-Foote|exercise_4_4_7",
+   "fiel": true,
+   "motivo": "El código formaliza que, si H es el único subgrupo de su orden, H es invariante bajo todo automorfismo (H.map φ = H), que es la definición de característico; la"
+  },
+  {
+   "grupo": "silencioso",
+   "id": "Munkres|exercise_13_4b1",
+   "fiel": true,
+   "motivo": "El teorema afirma existencia y unicidad de la topología mínima que contiene a todas las T_i (el supremo en el retículo de topologías), que es exactamente lo que"
+  },
+  {
+   "grupo": "silencioso",
+   "id": "Munkres|exercise_13_4b2",
+   "fiel": true,
+   "motivo": "El teorema afirma exactamente que existe una única topología T₀ que es cota inferior de la familia y mayor que cualquier otra cota inferior, es decir, el ínfimo"
+  },
+  {
+   "grupo": "silencioso",
+   "id": "Munkres|exercise_22_2a",
+   "fiel": true,
+   "motivo": "El teorema afirma que p es suprayectiva y que los abiertos de Y son exactamente los s con p⁻¹(s) abierto (la otra implicación sale de la continuidad de p, dada "
+  },
+  {
+   "grupo": "silencioso",
+   "id": "Munkres|exercise_30_13",
+   "fiel": true,
+   "motivo": "Formaliza el resultado estándar: en un espacio separable, una familia de abiertos no vacíos disjuntos dos a dos es numerable (la hipótesis de no vacío es la lec"
+  },
+  {
+   "grupo": "silencioso",
+   "id": "Shakarchi|exercise_1_19a",
+   "fiel": false,
+   "motivo": "El código demuestra que la serie no es sumable (`Summable`, es decir, sumable incondicionalmente), no que las sumas parciales no converjan en ningún punto de la"
+  },
+  {
+   "grupo": "silencioso",
+   "id": "caso-21",
+   "fiel": false,
+   "motivo": "El teorema solo afirma la trivialidad de que Spec R es igual a sí mismo (∃ X, X = Spec R con X := Spec R, por rfl), sin demostrar que Spec R sea un esquema; ade"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_1_1_16",
+   "fiel": true,
+   "motivo": "El teorema afirma exactamente que x^2=1 si y solo si el orden de x es 1 o 2, que es la equivalencia pedida; el comentario inicial no altera la afirmación formal"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_1_1_29",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente la equivalencia pedida: A × B es conmutativo si y solo si A y B son conmutativos (en grupos arbitrarios, con la operación produ"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Rudin|exercise_1_11a",
+   "fiel": true,
+   "motivo": "El teorema afirma exactamente la existencia de r ≥ 0 real y w complejo con |w| = 1 tales que z = r·w, sin añadir hipótesis ni cambiar la afirmación; el comentar"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_1_7",
+   "fiel": true,
+   "motivo": "El enunciado exige un subconjunto no vacío cerrado bajo escalares que no sea subespacio; dado que es no vacío y cerrado por escalares, no ser subespacio equival"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_1_2",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente que ((-1 + √3·i)/2)³ = 1 en ℂ, que es lo que pide la pregunta."
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_1_3",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente -(-v) = v para todo v en un espacio vectorial V sobre un cuerpo K, que es lo que pide la pregunta."
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_7_3_16",
+   "fiel": true,
+   "motivo": "El código formaliza que, para todo x central en R (conmuta con todo g) y todo y en S, f(x) conmuta con y; con la sobreyectividad de f esto es exactamente que f("
+  },
+  {
+   "grupo": "fiel",
+   "id": "Herstein|exercise_5_6_14",
+   "fiel": true,
+   "motivo": "Separabilidad de X^(p^n) - X en un cuerpo de característica p con n > 0 equivale a que sus raíces sean distintas, que es lo que pide la pregunta; el enunciado n"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Munkres|exercise_22_5",
+   "fiel": true,
+   "motivo": "El teorema asume que p es abierta y que A es abierto en X, y concluye que la restricción q: A → p(A) es abierta con las topologías de subespacio, que es exactam"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_1_1_34",
+   "fiel": true,
+   "motivo": "Formaliza exactamente que x de orden infinito (orderOf x = 0) implica que la aplicación n ↦ x^n con n ∈ ℤ es inyectiva, es decir, que las potencias x^n son toda"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_1_6_11",
+   "fiel": true,
+   "motivo": "El teorema enuncia exactamente que existe un isomorfismo de grupos entre A × B y B × A, usando el intercambio de componentes, que es la demostración estándar de"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Rudin|exercise_3_22",
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente el enunciado pedido: en un espacio métrico completo no vacío, una sucesión de abiertos densos tiene intersección no vacía, sin "
+  },
+  {
+   "grupo": "fiel",
+   "id": "caso-13",
+   "fiel": true,
+   "motivo": "Formaliza el enunciado de que una función derivable en todo punto es continua, en la versión natural para f : ℝ → ℝ, y la conclusión Continuous f es exactamente"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Rudin|exercise_4_5b",
+   "fiel": true,
+   "motivo": "El teorema afirma exactamente la existencia de un E ⊂ ℝ y una f continua en E sin extensión continua a ℝ; el ejemplo E = (0,∞), f = 1/x cumple ContinuousOn y la"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_1_1_5",
+   "fiel": true,
+   "motivo": "El enunciado afirma que no todo elemento de ZMod n tiene inverso multiplicativo (el 0 no lo tiene para n>1), lo que equivale a que (ZMod n, ·) no sea grupo, ya "
+  },
+  {
+   "grupo": "fiel",
+   "id": "Artin|exercise_10_1_13",
+   "fiel": true,
+   "motivo": "El teorema afirma exactamente que si x es nilpotente en un anillo (no necesariamente conmutativo) entonces 1 + x es unidad, que es lo que pide la pregunta; la d"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Munkres|exercise_26_12",
+   "fiel": true,
+   "motivo": "El teorema recoge exactamente las hipótesis de la pregunta (continuidad, suprayectividad, aplicación cerrada, fibras compactas, Y compacto) y concluye que X es "
+  },
+  {
+   "grupo": "fiel",
+   "id": "Artin|exercise_2_3_2",
+   "fiel": true,
+   "motivo": "El teorema afirma que a·b y b·a son conjugados en un grupo arbitrario (IsConj), que es exactamente lo pedido; el testigo a⁻¹ satisface a⁻¹(ab)a = ba."
+  },
+  {
+   "grupo": "fiel",
+   "id": "Pugh|exercise_3_1",
+   "fiel": true,
+   "motivo": "La hipótesis y la conclusión coinciden con la pregunta: |f(t)-f(x)| ≤ |t-x|² para todo t, x, y se concluye que f(a)=f(b) para cualesquiera a, b, lo que equivale"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_1_1_20",
+   "fiel": true,
+   "motivo": "El teorema afirma orderOf x⁻¹ = orderOf x para x en un grupo G, que es exactamente lo que pide la pregunta."
+  }
+ ],
+ "gastado": 0.02348,
+ "silenciosos": [
+  "Dummit-Foote|exercise_4_4_7",
+  "Munkres|exercise_13_4b1",
+  "Munkres|exercise_13_4b2",
+  "Munkres|exercise_22_2a",
+  "Munkres|exercise_30_13",
+  "Shakarchi|exercise_1_19a",
+  "caso-21"
+ ],
+ "antes": {
+  "Dummit-Foote|exercise_4_4_7": {
+   "juicio": {
+    "rama": "completo",
+    "id": "Dummit-Foote|exercise_4_4_7",
+    "fiel": false,
+    "motivo": "El código añade la hipótesis de finitud [Finite G] (lo cual es razonable) pero la conclusión formalizada es que H.map φ = H para todo automorfismo, que sí coinc"
+   },
+   "firma": "theorem unique_subgroup_of_order_is_characteristic (G : Type*) [Group G] [Finite G] (H : Subgroup G) (h : ∀ K : Subgroup G, Nat.card K = Nat.card H → K = H) : ∀ φ : G ≃* G, H.map (φ : G →* G) = H :=",
+   "firma_primera": "theorem unique_subgroup_of_order_is_characteristic (G : Type*) [Group G] [Finite G] (H : Subgroup G) (h : ∀ K : Subgroup G, Nat.card K = Nat.card H → K = H) : ∀ φ : G ≃* G, H.map (φ : G →* G) = H :="
+  },
+  "Munkres|exercise_13_4b1": {
+   "juicio": {
+    "rama": "completo",
+    "id": "Munkres|exercise_13_4b1",
+    "fiel": false,
+    "motivo": "El código usa el orden de Mathlib, donde `T ≤ t` significa que `t` es más gruesa, así que el enunciado describe el supremo en ese orden, es decir, la topología "
+   },
+   "firma": "theorem exists_unique_smallest_topology_containing_family {X : Type*} {ι : Type*} (T : ι → TopologicalSpace X) : ∃! t : TopologicalSpace X, (∀ i, T i ≤ t) ∧ ∀ s : TopologicalSpace X, (∀ i, T i ≤ s) → t ≤ s :=",
+   "firma_primera": "theorem exists_unique_smallest_topology_containing_family {X : Type*} {ι : Type*} (T : ι → TopologicalSpace X) : ∃! t : TopologicalSpace X, (∀ i, T i ≤ t) ∧ ∀ s : TopologicalSpace X, (∀ i, T i ≤ s) → t ≤ s :="
+  },
+  "Munkres|exercise_13_4b2": {
+   "juicio": {
+    "rama": "completo",
+    "id": "Munkres|exercise_13_4b2",
+    "fiel": false,
+    "motivo": "La pregunta pide la mayor topología contenida en todas las T_α (la intersección de abiertos), pero el código toma el ínfimo en el orden de Mathlib (⨅), que corr"
+   },
+   "firma": "theorem exists_unique_largest_common_topology {X : Type*} {ι : Sort*} (T : ι → TopologicalSpace X) : ∃! T₀ : TopologicalSpace X, (∀ i, T₀ ≤ T i) ∧ ∀ S : TopologicalSpace X, (∀ i, S ≤ T i) → S ≤ T₀ :=",
+   "firma_primera": "theorem exists_unique_largest_common_topology {X : Type*} {ι : Sort*} (T : ι → TopologicalSpace X) : ∃! T₀ : TopologicalSpace X, (∀ i, T₀ ≤ T i) ∧ ∀ S : TopologicalSpace X, (∀ i, S ≤ T i) → S ≤ T₀ :="
+  },
+  "Munkres|exercise_22_2a": {
+   "juicio": {
+    "rama": "completo",
+    "id": "Munkres|exercise_22_2a",
+    "fiel": false,
+    "motivo": "El código demuestra que p es sobreyectiva y que la preimagen abierta implica abierto (una propiedad de cociente), pero no formaliza la definición de aplicación "
+   },
+   "firma": "theorem continuous_section_is_quotient {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (p : X → Y) (hp : Continuous p) (f : Y → X) (hf : Continuous f) (hpf : p ∘ f = id) : Function.Surjective p ∧ ∀ s : Set Y, IsOpen (p ⁻¹' s) → IsOpen s :=",
+   "firma_primera": "theorem continuous_section_is_quotient {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (p : X → Y) (hp : Continuous p) (f : Y → X) (hf : Continuous f) (hpf : p ∘ f = id) : Function.Surjective p ∧ ∀ s : Set Y, IsOpen (p ⁻¹' s) → IsOpen s :="
+  },
+  "Munkres|exercise_30_13": {
+   "juicio": {
+    "rama": "completo",
+    "id": "Munkres|exercise_30_13",
+    "fiel": false,
+    "motivo": "La formalización añade la hipótesis `hne` (todos los abiertos son no vacíos), que no aparece en la pregunta y deja fuera el caso de la colección que contiene el"
+   },
+   "firma": "theorem separable_disjoint_open_countable {X : Type*} [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] {ι : Type*} (A : ι → Set X) (hA : Pairwise (Function.onFun Disjoint A)) (hopen : ∀ i, IsOpen (A i)) (hne : ∀ i, (A i).Nonempty) : Set.Countable (Set.univ : Set ι) :=",
+   "firma_primera": "theorem separable_disjoint_open_countable {X : Type*} [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] {ι : Type*} (A : ι → Set X) (hA : Pairwise (Function.onFun Disjoint A)) (hopen : ∀ i, IsOpen (A i)) (hne : ∀ i, (A i).Nonempty) : Set.Countable (Set.univ : Set ι) :="
+  },
+  "Shakarchi|exercise_1_19a": {
+   "juicio": {
+    "rama": "completo",
+    "id": "Shakarchi|exercise_1_19a",
+    "fiel": false,
+    "motivo": "El código demuestra ¬Summable (no sumabilidad incondicional, equivalente a convergencia absoluta en ℂ), pero la pregunta pide que las sumas parciales no converj"
+   },
+   "firma": "theorem power_series_n_z_pow_not_summable_on_unit_circle (z : ℂ) (hz : ‖z‖ = 1) : ¬ Summable (fun n : ℕ => (n : ℂ) * z ^ n) :=",
+   "firma_primera": "theorem power_series_n_z_pow_not_summable_on_unit_circle (z : ℂ) (hz : ‖z‖ = 1) : ¬ Summable (fun n : ℕ => (n : ℂ) * z ^ n) :="
+  },
+  "caso-21": {
+   "juicio": {
+    "rama": "completo",
+    "id": "caso-21",
+    "fiel": false,
+    "motivo": "El enunciado es trivial: `Spec R` es un esquema por definición en Mathlib y la prueba es `rfl`, así que no formaliza el contenido de que toda variedad afín es u"
+   },
+   "firma": "theorem affine_variety_is_scheme (R : CommRingCat) : ∃ X : AlgebraicGeometry.Scheme, X = AlgebraicGeometry.Spec R :=",
+   "firma_primera": "theorem affine_variety_is_scheme (R : CommRingCat) : ∃ X : AlgebraicGeometry.Scheme, X = AlgebraicGeometry.Spec R :="
+  }
+ },
+ "segundos": 658
+}

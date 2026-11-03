@@ -113,13 +113,11 @@ def escribir_muestra(filas: list, ruta=MUESTRA) -> None:
 
 
 async def juzgar(filas: list, consultas: dict, modelo=MODELO, tope=TOPE) -> tuple:
-    from nucleo.llm.client import LLMClient, LLMConfig
+    from nucleo.fidelidad import cliente
     from nucleo.llm.contador import Contador
     from scripts import banco_fidelidad as F
-    # 2048 y no 512: con el pensamiento adaptativo, los tokens de pensar cuentan
-    # contra el tope, y con 512 el juez se quedó sin dictamen en 8 de 84
-    # (27-10-2026): pensaba y no llegaba a escribir el JSON.
-    llm = LLMClient(LLMConfig(model=modelo, temperature=0.0, effort="low", max_tokens=2048))
+    # los ajustes de la calibración, en un solo sitio: `nucleo/fidelidad.py`
+    llm = cliente(modelo=modelo)
     antes = Contador.total()
     orden = list(filas)
     random.Random(SEMILLA).shuffle(orden)        # el juez no sabe de qué rama viene

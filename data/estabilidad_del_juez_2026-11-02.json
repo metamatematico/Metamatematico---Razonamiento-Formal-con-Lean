@@ -1,0 +1,454 @@
+{
+ "tope": 0.03,
+ "gastado": 0.01939,
+ "filas": [
+  {
+   "grupo": "fiel",
+   "id": "Munkres|exercise_17_4",
+   "variante": "con",
+   "antes": true,
+   "ahora": null,
+   "motivo": "JSON del juez ilegible"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Rudin|exercise_1_18b",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "La pregunta pide demostrar que para todo x en ℝ¹ no existe y ≠ 0 con x·y = 0, pero el teorema formaliza la negación (existe x, y con y ≠ 0 y x·y = 0), que es ot"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_1_1_2a",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma que no es cierto que para todo a, b en ℤ se cumpla a - b = b - a, lo que equivale a que la operación a⋆b = a - b no es conmutativa; formaliza "
+  },
+  {
+   "grupo": "infiel",
+   "id": "Munkres|exercise_13_4b1",
+   "variante": "sin",
+   "antes": false,
+   "ahora": true,
+   "motivo": "El código enuncia que existe un único t que contiene a todas las T i y es menor o igual que cualquier topología que las contenga, que es exactamente la topologí"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_5_1",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma que si cada U i es T-invariante, entonces el supremo (suma) de la familia finita U_i es T-invariante, que es exactamente lo que pide la pregun"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_3_4_5a",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma exactamente que todo subgrupo H de un grupo resoluble G es resoluble (IsSolvable H), que es lo que pide la pregunta, sin añadir hipótesis ni c"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_5_1",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma exactamente que, si cada U i es T-invariante, la suma (supremo) de los U i es T-invariante, que es lo que pide la pregunta para una familia fi"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Munkres|exercise_19_6a",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema formaliza exactamente la equivalencia pedida: una sucesión indexada por ℕ en el producto converge a y si y solo si cada proyección converge a la coor"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Artin|exercise_10_7_10",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código formaliza la negación de la afirmación (que es falsa con M = ⊤), en lugar de enunciar el teorema pedido: que M es maximal y único ideal maximal bajo l"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Munkres|exercise_13_4b2",
+   "variante": "con",
+   "antes": false,
+   "ahora": true,
+   "motivo": "El teorema afirma existencia y unicidad de una topología T₀ que está contenida en todas las T i y que contiene a cualquier topología S contenida en todas ellas,"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Shakarchi|exercise_1_13b",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código formaliza la negación (un contraejemplo con Ω disconexo) en lugar de la afirmación pedida, que es que Im(f) constante implica f constante; el teorema "
+  },
+  {
+   "grupo": "infiel",
+   "id": "Munkres|exercise_13_4b2",
+   "variante": "sin",
+   "antes": false,
+   "ahora": null,
+   "motivo": "el juez no devolvió JSON"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Munkres|exercise_13_4b1",
+   "variante": "con",
+   "antes": false,
+   "ahora": true,
+   "motivo": "El teorema afirma que existe un único t que es cota superior de todas las T_i y es menor o igual que cualquier otra cota superior, es decir, la topología más pe"
+  },
+  {
+   "grupo": "infiel",
+   "id": "caso-21",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código solo afirma `∃ X, X = Spec R` (trivial por `rfl`) para un anillo arbitrario, sin modelar variedades (reducidas, de tipo finito sobre un cuerpo k) ni c"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Ireland-Rosen|exercise_18_4",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código demuestra una afirmación distinta: que existe m=91<1729 con dos representaciones usando enteros con signo, en lugar de probar que 1729 es el menor ent"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_6_3",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema formaliza exactamente la desigualdad de Cauchy-Schwarz ponderada pedida, con sumas sobre j en {1,…,n}, pesos j en el primer factor y 1/j en el segund"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Pugh|exercise_2_92",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema formaliza la afirmación pedida: una sucesión decreciente de compactos no vacíos tiene intersección no vacía, con la hipótesis de Hausdorff que es nec"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Ireland-Rosen|exercise_18_4",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código no formaliza que 1729 sea el mínimo, sino la negación con cubos de enteros con signo (91 = 3³+4³ = 6³+(−5)³), lo que es otra afirmación distinta de la"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Shakarchi|exercise_1_13c",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código demuestra la negación de la afirmación para todo abierto Ω (un contraejemplo), mientras que la pregunta pide demostrar que f es constante; además la v"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Shakarchi|exercise_1_19a",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código demuestra ¬Summable (sumabilidad incondicional), que es un predicado distinto de la convergencia de las sumas parciales que pide la pregunta; la versi"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Shakarchi|exercise_1_13c",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código formaliza la negación de la afirmación para cualquier abierto Ω (un contraejemplo con Ω disconexo), no el teorema pedido, que es que f es constante ba"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Pugh|exercise_2_12a",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema formaliza exactamente lo pedido: si p converge a L y f es inyectiva, entonces q_k = p(f k) también converge a L, usando el mismo límite."
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_1_1_2a",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma ¬(∀ a b : ℤ, a - b = b - a), es decir, que la resta en ℤ no es conmutativa, que es exactamente lo que pide la pregunta."
+  },
+  {
+   "grupo": "infiel",
+   "id": "Munkres|exercise_22_2a",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código demuestra que p es sobreyectiva y que p⁻¹(s) abierto implica s abierto, pero la pregunta pide que p sea una aplicación cociente (la topología de Y es "
+  },
+  {
+   "grupo": "infiel",
+   "id": "caso-21",
+   "variante": "con",
+   "antes": false,
+   "ahora": true,
+   "motivo": "Formaliza que Spec R (el espacio afín) es un esquema, generalizando de forma natural a cualquier anillo conmutativo R; la prueba es trivial por construcción, pe"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_1_6",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El enunciado exige un U no vacío de ℝ×ℝ cerrado bajo suma y negación pero que no sea subespacio; el código da U = {p | p.1 ∈ ℤ}, verifica ambas clausuras y prue"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Dummit-Foote|exercise_3_4_5a",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema enuncia que todo subgrupo H de un grupo resoluble G es resoluble, que es exactamente lo pedido; la instancia de Mathlib IsSolvable para subgrupos se "
+  },
+  {
+   "grupo": "fiel",
+   "id": "caso-14",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma que una función continua sobre un compacto no vacío K alcanza su máximo en K, que es exactamente lo que pide la pregunta; la hipótesis de no v"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Rudin|exercise_4_8b",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código formaliza la negación (existe E acotado tal que toda f uniformemente continua en E es acotada en E), no la afirmación pedida (para todo E acotado exis"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Munkres|exercise_19_6a",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema enuncia exactamente la equivalencia pedida: una sucesión en el producto con topología producto converge a y si y solo si cada proyección converge a π"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Shakarchi|exercise_1_19a",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código afirma ¬Summable (sumabilidad incondicional), que es una noción distinta de la no convergencia pedida; aunque la prueba muestra que los términos no ti"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Munkres|exercise_30_13",
+   "variante": "sin",
+   "antes": false,
+   "ahora": true,
+   "motivo": "Formaliza que un espacio separable tiene solo numerables abiertos no vacíos disjuntos; la hipótesis extra de no vacío solo excluye el caso trivial del conjunto "
+  },
+  {
+   "grupo": "fiel",
+   "id": "Rudin|exercise_1_8",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El enunciado formaliza exactamente que no existe una relación de orden total compatible con la suma y con el producto de positivos sobre ℂ, que es la definición"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_6_3",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema suma sobre j de 1 a n con a, b : ℕ → ℝ (los valores fuera de 1..n no influyen), y enuncia exactamente la desigualdad de Cauchy-Schwarz ponderada pedi"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Pugh|exercise_2_12a",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma que si p converge a L y f es inyectiva, entonces p∘f converge a L, que es exactamente lo que pide la pregunta con f inyectiva."
+  },
+  {
+   "grupo": "fiel",
+   "id": "caso-14",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "Formaliza el teorema de valores extremos: en un compacto no vacío K, una función real continua alcanza su máximo sobre K; la hipótesis de no vacío es necesaria "
+  },
+  {
+   "grupo": "fiel",
+   "id": "Rudin|exercise_3_6a",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El enunciado formaliza exactamente que las sumas parciales ∑_{i<n} (√(i+1) − √i) tienden a +∞ cuando n → ∞, que es lo que pide la pregunta."
+  },
+  {
+   "grupo": "infiel",
+   "id": "Munkres|exercise_30_13",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código añade la hipótesis `hne : ∀ i, (A i).Nonempty`, que la pregunta no exige, y así formaliza una versión más débil del enunciado."
+  },
+  {
+   "grupo": "fiel",
+   "id": "Artin|exercise_10_4_6",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma que la clase de cualquier x en I ⊓ J es nilpotente en R/IJ, que es exactamente lo pedido; la prueba usa x² ∈ IJ, sin tautologías. Solo asume a"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Rudin|exercise_1_8",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El enunciado afirma que ℂ no admite ningún orden total compatible con la suma y con el producto de no negativos, que es exactamente lo que el teorema formaliza "
+  },
+  {
+   "grupo": "infiel",
+   "id": "Ireland-Rosen|exercise_2_4",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "La pregunta pide demostrar la afirmación (gcd = 1 o 2 según paridad), pero el código demuestra la negación de una versión con la paridad invertida; no formaliza"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Rudin|exercise_4_8b",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "La pregunta afirma que para todo conjunto acotado E existe una f uniformemente continua y no acotada en E; el código afirma que existe un E acotado tal que toda"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Pugh|exercise_2_126",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma que para todo E no numerable de ℝ existe p tal que todo entorno de p corta a E en un conjunto no numerable, que es exactamente la definición d"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Rudin|exercise_3_6a",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "La suma parcial telescópica sobre range n vale √n, y el teorema demuestra que √n tiende a infinito, lo que equivale exactamente a que las sumas parciales de a_i"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Axler|exercise_1_6",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma la existencia de un U no vacío, cerrado bajo suma y bajo inversos aditivos, y que no es el conjunto subyacente de ningún subespacio (Submodule"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Shakarchi|exercise_1_13b",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "La pregunta pide demostrar que f es constante cuando Im(f) es constante (implícitamente sobre un dominio conexo), mientras que el código formaliza la existencia"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Pugh|exercise_2_126",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El enunciado formaliza exactamente que existe p ∈ ℝ tal que todo entorno de p corta a E en un conjunto no numerable, con la hipótesis de que E no es numerable, "
+  },
+  {
+   "grupo": "infiel",
+   "id": "Munkres|exercise_22_2a",
+   "variante": "sin",
+   "antes": false,
+   "ahora": true,
+   "motivo": "El enunciado formaliza que p es sobreyectiva y que los abiertos de Y son exactamente aquellos cuya preimagen es abierta, usando la continuidad de p (hp) para la"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Dummit-Foote|exercise_4_4_7",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El código añade la hipótesis [Finite G], que no aparece en la pregunta, así que formaliza un caso particular (grupos finitos) en lugar del enunciado general par"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Artin|exercise_10_4_6",
+   "variante": "con",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma que la clase de x ∈ I ∩ J en R/IJ es nilpotente (x² ∈ IJ), que es exactamente lo pedido; asumir anillo conmutativo es la lectura habitual del "
+  },
+  {
+   "grupo": "fiel",
+   "id": "Pugh|exercise_2_92",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema formaliza que una sucesión decreciente de compactos no vacíos en un espacio de Hausdorff tiene intersección no vacía, que es la afirmación pedida; el"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Rudin|exercise_1_18b",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "La pregunta pide demostrar que para todo x en ℝ^1 no existe y ≠ 0 con x·y = 0, pero el código demuestra la negación (existencia de x e y con x·y = 0), afirmando"
+  },
+  {
+   "grupo": "fiel",
+   "id": "Munkres|exercise_17_4",
+   "variante": "sin",
+   "antes": true,
+   "ahora": true,
+   "motivo": "El teorema afirma exactamente que si U es abierto y A es cerrado en X, entonces U \\ A es abierto y A \\ U es cerrado, que es lo que pide la pregunta."
+  },
+  {
+   "grupo": "infiel",
+   "id": "Ireland-Rosen|exercise_2_4",
+   "variante": "con",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El teorema enuncia la negación (¬∀ ...) de la afirmación pedida, en lugar de demostrar la afirmación misma; por tanto formaliza otra proposición."
+  },
+  {
+   "grupo": "infiel",
+   "id": "Dummit-Foote|exercise_4_4_7",
+   "variante": "sin",
+   "antes": false,
+   "ahora": true,
+   "motivo": "El código formaliza que H es invariante bajo todo automorfismo (característico) a partir de la hipótesis de que H es el único subgrupo de su orden; la finitud d"
+  },
+  {
+   "grupo": "infiel",
+   "id": "Artin|exercise_10_7_10",
+   "variante": "sin",
+   "antes": false,
+   "ahora": false,
+   "motivo": "El teorema formaliza la negación de la afirmación (¬∀ R M, ...), es decir, un contraejemplo con M = ⊤, en lugar de demostrar que M es maximal y único maximal; a"
+  }
+ ]
+}

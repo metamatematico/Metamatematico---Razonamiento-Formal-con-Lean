@@ -207,8 +207,8 @@ class TestLoQueNoPuedeSerVerificado:
     @staticmethod
     def _verificar(monkeypatch, codigo, mensajes=(), rc=0, **k):
         """`check_code` con un Lean falso que contesta `mensajes`: (línea, o la
-        palabra "auditoria" para la primera línea de `#print axioms`,
-        severidad, texto). Devuelve (resultado, fichero que vio Lean)."""
+        palabra "auditoria" para la línea de la auditoría añadida, severidad,
+        texto). Devuelve (resultado, fichero que vio Lean)."""
         import asyncio
         import json
         from nucleo.lean.client import LeanClient
@@ -218,7 +218,7 @@ class TestLoQueNoPuedeSerVerificado:
             texto = pathlib.Path(ruta).read_text(encoding="utf-8")
             visto.append(texto)
             desde = next((n for n, l in enumerate(texto.splitlines(), 1)
-                          if l.startswith("#print axioms")), 0)
+                          if l.startswith("#eval show Lean.Elab.Command")), 0)
             salida = "\n".join(json.dumps({"severity": s, "data": d, "pos": {
                 "line": desde if linea == "auditoria" else linea, "column": 0}})
                 for linea, s, d in mensajes)
@@ -243,32 +243,60 @@ class TestLoQueNoPuedeSerVerificado:
         assert r.status == LeanResultStatus.ERROR and visto is None
         assert "axiom" in r.error_messages[0]
 
-    def test_cada_teorema_se_audita_con_su_nombre_completo(self, monkeypatch):
-        from nucleo.lean.client import _teoremas_con_nombre
-        codigo = ("namespace Foo\ntheorem bar : True := trivial\nsection S\n"
-                  "lemma baz.{u} : True := trivial\nend S\nend Foo\n"
-                  "private theorem p : True := trivial\ntheorem q : True := trivial")
-        assert _teoremas_con_nombre(codigo) == ["Foo.bar", "Foo.baz", "q"]
-        r, visto = self._verificar(monkeypatch, codigo)
-        assert visto.endswith("#print axioms Foo.bar\n#print axioms Foo.baz\n#print axioms q\n")
-        assert "#print axioms" not in r.codigo_verificado
+    FIN = ("auditoria", "information", "NLE-AUDITORIA-FIN")
+
+    def test_la_auditoria_recorre_todo_lo_declarado(self, monkeypatch):
+        """02-11-2026: se auditaban solo los `theorem`/`lemma` con nombre y no
+        privados. Ahora una orden recorre todo lo declarado en el fichero, y los
+        `example`, que no dejan nada en el entorno, se compilan con nombre."""
+        from nucleo.lean.client import _AUDITORIA
+        codigo = ("namespace Foo\nprivate theorem p : True := trivial\nend Foo\n"
+                  "example : True := trivial\n@[simp] example : 1 = 1 := rfl")
+        r, visto = self._verificar(monkeypatch, codigo, [self.FIN])
+        assert visto.endswith(_AUDITORIA) and "#print axioms" not in visto
+        assert "\ntheorem _nle_ejemplo_1 : True" in visto
+        assert "@[simp] theorem _nle_ejemplo_2 : 1 = 1" in visto
+        # el alumno ve su código, sin la auditoría ni los nombres puestos
+        assert r.codigo_verificado == codigo and r.status == LeanResultStatus.SUCCESS
 
     def test_un_axioma_ajeno_tumba_el_success(self, monkeypatch):
         r, _ = self._verificar(monkeypatch, "theorem t : True := by native_decide", [
-            ("auditoria", "information", "'t' depends on axioms: [propext, Lean.ofReduceBool]")])
+            ("auditoria", "information", "NLE-AXIOMAS t := [propext, Lean.ofReduceBool]"),
+            self.FIN])
         assert r.status == LeanResultStatus.ERROR
         assert "Lean.ofReduceBool" in r.error_messages[0]
         assert r.axiomas == {"t": ["propext", "Lean.ofReduceBool"]}
         r, _ = self._verificar(monkeypatch, "theorem t : True := trivial", [
             ("auditoria", "information",
-             "'t' depends on axioms: [propext, Classical.choice, Quot.sound]")])
+             "NLE-AXIOMAS t := [propext, Classical.choice, Quot.sound]"), self.FIN])
         assert r.status == LeanResultStatus.SUCCESS
 
-    def test_un_print_que_no_encuentra_su_teorema_no_tumba_el_codigo(self, monkeypatch):
+    def test_un_example_o_un_private_con_native_decide_ya_no_pasan(self, monkeypatch):
+        """Lo que contestó Lean v4.29 de verdad (tmp/auditoria_verificador/)."""
+        for codigo, nombre in (
+                ("example : (1 : Nat) + 1 = 2 := by native_decide", "_nle_ejemplo_1"),
+                ("private theorem p : (3 : Nat) < 5 := by native_decide",
+                 "_private.tmp.0.p")):
+            r, _ = self._verificar(monkeypatch, codigo, [
+                ("auditoria", "information", "NLE-AXIOMAS %s := [%s._native.native_decide.ax_1_1]"
+                 % (nombre, nombre)), self.FIN])
+            assert r.status == LeanResultStatus.ERROR, codigo
+            assert "native_decide" in r.error_messages[0]
+
+    def test_una_auditoria_que_no_llega_al_final_tumba_el_success(self, monkeypatch):
+        """Antes un `#print axioms` que no encontraba su teorema se callaba, y
+        así pasaban el `example`, el `private` y lo que hubiera tras un `#exit`.
+        Sin la marca final no hay verificado."""
+        from nucleo.lean.client import SIN_AUDITAR
+        r, _ = self._verificar(monkeypatch, "theorem t : True := trivial\n#exit")
+        assert r.status == LeanResultStatus.ERROR and r.error_messages == [SIN_AUDITAR]
         r, _ = self._verificar(monkeypatch, "theorem t : True := trivial", [
-            ("auditoria", "error", "unknown constant 't'")], rc=1)
-        assert r.status == LeanResultStatus.SUCCESS and not r.messages and not r.axiomas
+            ("auditoria", "error", "unknown identifier 'Lean.collectAxioms'")], rc=1)
+        assert r.status == LeanResultStatus.ERROR and r.error_messages == [SIN_AUDITAR]
+        # quien compila definiciones no la exige
+        r, _ = self._verificar(monkeypatch, "def f : Nat := 3", exigir_teorema=False)
+        assert r.status == LeanResultStatus.SUCCESS
         # y un error del código sigue siendo error, sin el de la auditoría
         r, _ = self._verificar(monkeypatch, "theorem t : 1 = 2 := rfl", [
-            (1, "error", "type mismatch"), ("auditoria", "error", "unknown constant 't'")], rc=1)
+            (1, "error", "type mismatch"), ("auditoria", "error", "x")], rc=1)
         assert r.status == LeanResultStatus.ERROR and r.error_messages == ["type mismatch"]
