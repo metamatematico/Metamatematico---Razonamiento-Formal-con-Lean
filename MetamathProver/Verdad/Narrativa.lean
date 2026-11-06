@@ -11,8 +11,9 @@ axioma de elección, del que sale el tercero excluido (`Classical.em`, por el
 teorema de Diaconescu).
 
 Este fichero no cambia una narrativa por otra: MUESTRA la conjuntista dentro de
-Lean. Cada hecho de esa narrativa es aquí un teorema, y `#print axioms` dice de
-cada uno si necesitó el tercero excluido (`Classical.choice`). Las pruebas son
+Lean. Cada hecho de esa narrativa es aquí un teorema, y `#print axioms` (lo
+lanza `scripts/narrativa_en_lean.py`, fuera de `lake build`) dice de cada uno
+si necesitó el tercero excluido (`Classical.choice`). Las pruebas son
 mínimas a propósito: las de Mathlib pasan casi siempre por estructuras
 clásicas, y su lista de axiomas diría «clásico» incluso de lo que no lo es.
 

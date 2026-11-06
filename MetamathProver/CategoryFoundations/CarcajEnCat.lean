@@ -55,11 +55,14 @@ y dos de las cuatro paralelas group-theory → ring-theory:
 
 ## Qué no dice
 
-Son 5 conceptos de 367. Qué funtor es cada una de las cuatro paralelas no lo
-dice el grafo, que no tiene metadatos en esas flechas: el aditivo y las unidades
-son una elección de este fichero, no del carcaj. monoids-with-zero va a
-`GrpWithZero` porque Mathlib no tiene categoría de monoides con cero; está en su
-lista de denotaciones, pero es una aproximación.
+Son 5 conceptos de 367. De las cuatro paralelas, el grafo sí nombra la
+construcción de tres —grupo-aditivo, grupo-unidades y grupo-trivial, en
+`nucleo/graph/no_delgado.py::MORFISMOS_CERTIFICADOS`, con su teorema en
+`MorfismosGrupoAnillo.lean`— y solo la curada no lleva ninguna. Este fichero no
+lee esas etiquetas: el aditivo y las unidades son una elección suya.
+monoids-with-zero va a `GrpWithZero` porque Mathlib no tiene categoría de
+monoides con cero; no está en su lista de denotaciones (`lean=None` en
+`interpretacion.py`), es su ancla, y es una aproximación.
 -/
 
 open CategoryTheory Opposite
@@ -80,7 +83,8 @@ inductive Flecha : Concepto → Concepto → Type
 
 instance : Quiver Concepto := ⟨Flecha⟩
 
-/-- Cada concepto, a una categoría de su lista de denotaciones. -/
+/-- Cada concepto, a una categoría de su lista de denotaciones; monoids-with-zero,
+a su ancla `GrpWithZero` (ver arriba). -/
 def categoria : Concepto → Cat.{0, 1}
   | .monoids => Cat.of MonCat.{0}
   | .monoidsWithZero => Cat.of GrpWithZero.{0}

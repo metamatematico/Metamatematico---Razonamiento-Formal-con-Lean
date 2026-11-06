@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1602_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1593_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -1094,7 +1094,7 @@ lo mismo acierta el 79 %.
 | Orden de la cascada — el TacticRanker<br><sub>1 530 casos que no vio · n-gramas + 74 rasgos del estado</sub> | 1,57 posiciones | **2,44** | **aporta · 3,7× menos compilados** |
 | La cascada sobre la sesión de Lean<br><sub>30 casos · los 21 que no cierran</sub> | 40,4 s | 276 s | **aporta · mismos cierres** |
 | Selección de premisas<br><sub>sin los `@[simp]`, que simp ya tiene</sub> | 14,0 % cobertura | 11,7 % | mejora pequeña |
-| Banco de fidelidad<br><sub>banco de 24 · corrida registrada: muestra rápida de 8</sub> | 8/8 medidos | — | **0 infieles** |
+| Banco de fidelidad<br><sub>banco de 24 · corrida registrada: muestra rápida de 8</sub> | 8/8 medidos: 7 juzgados y 1 control sin código<br><sub>juez: el modelo del sistema, no el calibrado del 29-10</sub> | — | **0 infieles** |
 | Nombres de los nodos generados<br><sub>447 identificadores, preguntados al entorno de Lean</sub> | 221 existen | — | **226 no son un término** |
 | Revisión de sintaxis de la consulta<br><sub>23 243 enunciados de LeanWorkbook, todos correctos</sub> | 3,6 % falsos positivos<br>60,8 % de caza | 3,6 % (moneda) | **+57,3 puntos · aporta** |
 | N-gramas **+** rasgos del árbol → premisas<br><sub>22 117 enunciados · el 80,9 % es de LAS DOS juntas: los 68 rasgos añaden +4,1 puntos sobre los n-gramas solos (76,8 %)</sub> | 80,9 % cobertura | 56,6 % (los 6 más citados) | **1,43× · aporta** |
@@ -1377,7 +1377,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1602 tests en 85 suites.** Los que más valen no comprueban que el código
+**1593 tests en 85 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1661,7 +1661,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           438 teoremas Lean · 40 archivos
-tests/                    1602 tests en 85 suites
+tests/                    1593 tests en 85 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```

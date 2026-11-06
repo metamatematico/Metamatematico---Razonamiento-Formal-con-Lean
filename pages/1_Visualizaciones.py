@@ -1131,9 +1131,9 @@ def fig_architecture():
             "poda por área (0,42 vs 0,93) · recuperación léxica de lemas (0,065 vs 7,78)",
             fontsize=6.4, color="#6b7280")
     ax.text(0.2, 0.25,
-            "El sistema completo verifica 12/20 donde el modelo solo verifica 4/20  "
-            "(McNemar exacto, p = 0,0078).  El vocabulario, dentro del aparato: "
-            "rescata 3, rompe 2, p = 1,0 — puntería, no resultado.",
+            "El sistema completo verifica 153 de 392 donde el modelo solo verifica 122  "
+            "(fieles según el juez; McNemar exacto, p = 0,001).  El vocabulario: "
+            "rescata 18, rompe 18, p = 1 — puntería, no resultado.",
             fontsize=6.6, color="#9ca3af")
 
     ax.set_title("Metamatemático — cinco capas y una frontera",
@@ -2605,7 +2605,7 @@ with tab6:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1602", "85 suites")
+    col3.metric("Tests", "1593", "85 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 

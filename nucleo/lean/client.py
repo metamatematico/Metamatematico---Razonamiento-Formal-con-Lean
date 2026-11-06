@@ -73,6 +73,11 @@ _AXIOMAS_DE = re.compile(re.escape(_MARCA_AXIOMAS) + r" (.+?) := \[(.*)\]$")
 SIN_AUDITAR = ("La auditoría de axiomas no llegó al final (un `#exit`, o un error al "
                "recorrer las declaraciones): sin ella no se puede decir que la prueba "
                "solo use los axiomas de Lean.")
+#: Cómo empieza cada rechazo del propio verificador, no de Lean: sin teorema o
+#: con un `axiom` propio, Lean ni llega a correr; con axiomas ajenos o sin
+#: auditar, Lean aceptó y quien rechaza es la auditoría.
+RECHAZOS_DEL_VERIFICADOR = (SIN_TEOREMA[:40], AXIOMA_PROPIO[:40], SIN_AUDITAR[:40],
+                            "La prueba depende de axiomas que no son los de Lean")
 
 
 def _sin_comentarios(codigo: str) -> str:

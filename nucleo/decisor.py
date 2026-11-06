@@ -273,12 +273,13 @@ CAPACIDADES: list[Capacidad] = [
         # POR QUE EL NULO ES EL EQUILIBRADO Y NO EL CRUDO. Esta funcion, si
         # ninguna palabra clave aparece, devuelve "algebra" — o sea que su
         # desempate ES el modelo nulo. Y el banco de 3 000 consultas es 89 %
-        # algebra, asi que en crudo el nulo saca 88,57 % y le gana por 27
-        # puntos: en esa metrica no se puede distinguir el trabajo del sesgo.
-        # El acierto equilibrado —la media de los aciertos DENTRO de cada
-        # area— es el que separa las dos cosas, y ahi el nulo se hunde al
-        # 33,33 % y esto queda 25 puntos por encima. La misma cifra sale en
-        # el artefacto como «Area de la consulta · equilibrada · 1,76x».
+        # algebra, asi que en crudo el nulo saca 85,12 % (sobre las 2 358 que
+        # se juzgan) y le gana por 25 puntos: en esa metrica no se puede
+        # distinguir el trabajo del sesgo. El acierto equilibrado —la media de
+        # los aciertos DENTRO de cada area— es el que separa las dos cosas, y
+        # ahi el nulo se hunde al 33,33 % y esto queda 28,7 puntos por encima
+        # (62,07 %). La misma cifra sale en el artefacto como «Area de la
+        # consulta · equilibrada · 1,86x».
     ),
     # SIGUE ENCENDIDA, Y AHORA SE SABE LO QUE NO SE SABE.
     #
@@ -369,23 +370,6 @@ CAPACIDADES: list[Capacidad] = [
             " interpretacion.py, y los nodos de cobertura). La medición está"
             " preparada: `scripts/campana_de_grabacion.py` graba con y sin"
             " este bloque, y a partir de ahí `replay.py` la repite gratis"),
-    ),
-    Capacidad(
-        nombre="enunciado_primero",
-        que_hace="antes de Lean, el juez de fidelidad lee la primera"
-                 " formalización; si la da por infiel, el formalizador la"
-                 " rehace una vez con el motivo del juez",
-        coste=LLAMADA,
-        donde="nucleo/core.py::_enunciado_primero · nucleo/fidelidad.py",
-        sin_evidencia_porque=(
-            "Los 14 infieles verificados de la campaña del 29-10 (de 167"
-            " juzgados) traían el enunciado de su primera formalización: la"
-            " reparación no metió ninguno (01-11-2026). Esto ataca ahí, pero"
-            " cuesta una llamada al juez por consulta y otra al formalizador"
-            " cuando reformula, y sin medirlo contra `completo` no se gasta."
-            " El piloto del 01-11 sobre los 7 infieles silenciosos no llegó"
-            " a actuar: el juez dio fiel a las 7 formalizaciones nuevas"
-            " (data/piloto_enunciado_primero_2026-11-01.json)"),
     ),
     Capacidad(
         nombre="premisas_hibridas",

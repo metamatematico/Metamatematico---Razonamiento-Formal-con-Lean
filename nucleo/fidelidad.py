@@ -9,10 +9,11 @@ infieles LÍMITE no: con el mismo texto cambió 3 de 14, justo en la
 convención de orden de Mathlib y en lo trivial
 (`data/estabilidad_del_juez_2026-11-02.json`, 02-11-2026).
 
-Se movió aquí SIN CAMBIAR UNA LETRA (01-11-2026) para que el camino servido
-pueda llamarlo —la capacidad `enunciado_primero`—, y el banco lo importa de
+Se movió aquí SIN CAMBIAR UNA LETRA (01-11-2026), y los bancos lo importan de
 aquí: un juez copiado en dos sitios acaba siendo dos jueces. La huella del
-prompt la fija `tests/test_enunciado_primero.py`.
+prompt la fija `tests/test_juez_de_fidelidad.py`. La capacidad que lo
+llamaba desde el camino servido, `enunciado_primero`, se quitó el 06-11-2026
+sin haber llegado a actuar (`data/descartado.json`).
 """
 from __future__ import annotations
 
@@ -72,6 +73,13 @@ async def juzgar(llm, pregunta, codigo):
         return None, "el juez no devolvió JSON"
     try:
         d = json.loads(m.group(0))
-        return bool(d.get("fiel")), str(d.get("motivo", ""))[:160]
     except Exception:
         return None, "JSON del juez ilegible"
+    # Un JSON sin «fiel», o con un texto, no es un dictamen: `bool()` lo daba
+    # por infiel, y entonces se reformulaba (02-11-2026, guardián del camino).
+    fiel = d.get("fiel") if isinstance(d, dict) else None
+    if isinstance(fiel, str):
+        fiel = {"true": True, "false": False}.get(fiel.strip().lower())
+    if not isinstance(fiel, bool):
+        return None, "el juez no dijo si es fiel"
+    return fiel, str(d.get("motivo", ""))[:160]
