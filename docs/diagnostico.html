@@ -184,7 +184,7 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
 </p>
 
 <div class="ficha">
-  <div><div class="v">1602</div><div class="e">tests en verde, 85 suites</div></div>
+  <div><div class="v">1593</div><div class="e">tests en verde, 85 suites</div></div>
   <div><div class="v">62/63</div><div class="e">operaciones con respaldo formal en Lean</div></div>
   <div><div class="v">438</div><div class="e">teoremas Lean en 40 archivos, 0 <code>sorry</code></div></div>
   <div><div class="v">42 004</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
@@ -782,7 +782,7 @@ autoridad de la que tiene.
 <h2><span class="n">10</span>Lo que no está medido</h2>
 <ul>
 <li><strong>La calidad extremo a extremo del decisor</strong> contra «ejecútalo todo». Se mide el coste, no la calidad.</li>
-<li><strong>El banco de fidelidad completo.</strong> Los 24 casos están escritos y la corrida registrada es la muestra rápida: <strong>8 medidos, 8 correctos, 0 infieles</strong>. Es la única medida de si la respuesta responde a la pregunta, y necesita presupuesto de API y de Lean.</li>
+<li><strong>El banco de fidelidad completo.</strong> Los 24 casos están escritos y la corrida registrada es la muestra rápida: <strong>8 medidos, 8 correctos, 0 infieles</strong> (7 con juicio de fidelidad y un control sin código; juzgados por el modelo del sistema, no por el juez calibrado). Es la única medida de si la respuesta responde a la pregunta, y necesita presupuesto de API y de Lean.</li>
 <li><strong>El efecto de los prompts en inglés.</strong> La instrucción se cumple y hay guardián; que mejore la calidad no está medido.</li>
 <li><strike>El GNN no tiene estudio ablativo.</strike> <strong>Ya lo tiene, y sale degenerado.</strong> La sonda le da cuatro entradas deliberadamente heterogéneas —un teorema, un saludo, un hecho no matemático y un fragmento de Lean— y responde <code>ASSIST</code> a las cuatro: <strong>1 acción distinta, que es exactamente lo que da la política constante</strong>. El 100 % del informe de entrenamiento no era un logro sino un modelo nulo con otro nombre, porque el objetivo «todo problema → ASSIST» se satisface con una constante. El runtime ya lo detectaba y lo ignoraba; el 21-09 se quitó el código y la cifra quedó en <code>data/descartado.json</code>.</li>
 <li><strong>Las palabras clave de los diez fundacionales.</strong> Riesgo cero medido, beneficio no medible: ningún banco disponible contiene consultas de fundamentos.</li>

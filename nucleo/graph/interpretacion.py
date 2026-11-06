@@ -38,9 +38,10 @@ por morfismos. La generalizacion de ambos casos es la categoria coma:
 `Arrow C = Comma (𝟭 C) (𝟭 C)` cierra por `rfl`.
 
 O sea: «ser flecha» no clasifica a la cosa, clasifica al par (cosa, ambiente).
-`homology` es un morfismo en la categoria de complejos y es un objeto en la
-categoria de funtores donde vive; las dos lecturas son ciertas y no se
-contradicen, porque hablan de categorias distintas.
+`homology` es un funtor —un morfismo en la categoria de las categorias— y es
+un objeto en la categoria de funtores donde vive; las dos lecturas son
+ciertas y no se contradicen, porque hablan de categorias distintas
+(`FlechasComoObjetos.lean`). No es un morfismo de la categoria de complejos.
 
 Lo que la marca `F` dice de verdad, y que hasta ahora no estaba declarado, es:
 
@@ -60,8 +61,8 @@ Buscar los consumidores dio una sorpresa, asi que queda escrito.
 BIEN, y se queda: `complexity.py::_es_objeto` impide que una etiqueta `F` sea
 apice o pata de un patron de colimite. Ahi la pregunta SI es «¿esto es un
 objeto de este grafo?», que es justo lo que la marca contesta. No las borra del
-grafo: 26 de las 28 siguen siendo nodos vivos y tocan 134 de los 1356
-morfismos.
+grafo: 26 de las 28 seguian siendo nodos vivos y tocaban 134 de los 1356
+morfismos del grafo del 12-09-2026.
 
 MAL, y se quito: `scripts/mapa_modulos_mathlib.py` filtraba por `VERTICES`
 antes de decidir en que fichero de Mathlib vive cada nombre. Esa pregunta no

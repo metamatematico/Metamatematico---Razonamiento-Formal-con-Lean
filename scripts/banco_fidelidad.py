@@ -119,8 +119,7 @@ def muestra_rapida(casos=None):
 
 
 #: El juez se calibró aquí y vive en `nucleo/fidelidad.py` desde el
-#: 01-11-2026, sin cambiar una letra: lo usa también el camino servido
-#: (capacidad `enunciado_primero`). Se importa de allí para que sea uno.
+#: 01-11-2026, sin cambiar una letra. Se importa de allí para que sea uno.
 from nucleo.fidelidad import JUEZ, juzgar as _juzgar               # noqa: E402,F401
 
 
@@ -172,6 +171,9 @@ async def main(rapido=False, desde=0):
     if desde:
         print("(reanudando desde el caso %d de %d)" % (desde + 1, len(CASOS)))
     n = Nucleo(NucleoConfig())
+    # el juez es el calibrado, no el modelo del sistema (02-11-2026)
+    from nucleo.fidelidad import cliente
+    _juez = cliente()
     await n.initialize()
 
     # espia: nos quedamos con el ULTIMO codigo que se mandó a Lean
@@ -204,7 +206,7 @@ async def main(rapido=False, desde=0):
         fiel, motivo = (None, "")
         if codigo and espera != "no-math":
             try:
-                fiel, motivo = await _juzgar(n._llm, q, codigo)
+                fiel, motivo = await _juzgar(_juez, q, codigo)
             except Exception as e:
                 motivo = "juez fallo: %s" % type(e).__name__
 

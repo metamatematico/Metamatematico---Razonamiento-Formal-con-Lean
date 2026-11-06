@@ -65,12 +65,10 @@ class TestLosDosPromptsDeSistema:
 class TestQuePromptVaEnCadaPaso:
 
     def test_formalizar_revisar_y_reintentar_usan_el_de_lean(self):
-        """Los cuatro pasos que PRODUCEN código Lean: el cuarto es la
-        reformulación de `enunciado_primero` (01-11-2026)."""
+        """Los tres pasos que PRODUCEN código Lean."""
         assert CORE.count("formalize_prompt, system=lean_system") == 1
         assert CORE.count("retry_prompt, system=lean_system") == 1
         assert CORE.count("revise_prompt, system=lean_system") == 1
-        assert CORE.count("reformula_prompt, system=lean_system") == 1
 
     def test_traducir_y_explicar_usan_el_del_alumno(self):
         """Los dos pasos cuya salida LEE EL USUARIO. Usaban `lean_system`, que
@@ -84,7 +82,6 @@ class TestQuePromptVaEnCadaPaso:
             ("formalizacion", "formalize_prompt = (", "lean_gen = await"),
             ("reintento", "retry_prompt = (", "lean_gen2 = await"),
             ("revision", "revise_prompt = (", "gen = await"),
-            ("reformulacion", "reformula_prompt = (", "gen = await"),
         ):
             a = CORE.index(ini)
             b = CORE.index(fin, a)

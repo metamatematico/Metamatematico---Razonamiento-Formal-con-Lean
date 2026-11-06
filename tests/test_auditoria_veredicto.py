@@ -300,3 +300,15 @@ class TestLoQueNoPuedeSerVerificado:
         r, _ = self._verificar(monkeypatch, "theorem t : 1 = 2 := rfl", [
             (1, "error", "type mismatch"), ("auditoria", "error", "x")], rc=1)
         assert r.status == LeanResultStatus.ERROR and r.error_messages == ["type mismatch"]
+
+
+def test_los_rechazos_del_verificador_no_se_atribuyen_a_lean():
+    """Sin teorema o con un `axiom` propio, Lean ni corre: el alumno no debe
+    leer «Lean 4 rechazó la prueba» (02-11-2026)."""
+    from nucleo.lean.client import (AXIOMA_PROPIO, RECHAZOS_DEL_VERIFICADOR,
+                                    SIN_AUDITAR, SIN_TEOREMA)
+    for aviso in (SIN_TEOREMA, AXIOMA_PROPIO, SIN_AUDITAR,
+                  "La prueba depende de axiomas que no son los de Lean: x"):
+        assert any(aviso.startswith(p) for p in RECHAZOS_DEL_VERIFICADOR), aviso
+    src = pathlib.Path(RAIZ, "nucleo", "core.py").read_text(encoding="utf-8")
+    assert "El verificador rechazó la prueba" in src

@@ -134,6 +134,17 @@
    "nulo": 0,
    "por_que_se_quito": "mandaba «grupo simple», «anillo booleano» o «simplex» a verificar código —66 de 2 732 textos de prosa, el 3 % de ProofNet— y el código escrito con `example` a responder —364 de 1 096, el 97 % de las formalizaciones de ProofNet—, con lo que el modelo reescribía el código del alumno en vez de que Lean lo verificara. La forma del código da 0 y 0 (data/enrutador_por_forma.json; la regla vieja está copiada en scripts/enrutador_por_forma.py para repetir la comparación)",
    "codigo_en_el_commit": "608905f"
+  },
+  {
+   "nombre": "enunciado_primero",
+   "que_hacia": "antes de Lean, el juez de fidelidad leía la primera formalización y, si la daba por infiel, el formalizador la rehacía una vez con su motivo",
+   "donde_estaba": "nucleo/core.py::_enunciado_primero",
+   "metrica": "reformulaciones en las 7 consultas cuyo verificado era infiel sin aviso (campaña del 29-10)",
+   "contra": "el sistema sin el paso, que es lo que corre",
+   "real": 0,
+   "nulo": 0,
+   "por_que_se_quito": "en el piloto del 01-11 no llegó a actuar: el juez dio fiel a las 7 formalizaciones nuevas, y sobre las grabadas solo marcó 2 de 7 (data/piloto_enunciado_primero_2026-11-01.json). El cuello de botella es el juez, inestable en los casos límite (data/estabilidad_del_juez_2026-11-02.json). Quitada a petición del usuario el 06-11-2026: «no pongas cosas que no funcionan»",
+   "codigo_en_el_commit": "17af18a"
   }
  ]
 }
