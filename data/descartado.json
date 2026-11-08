@@ -145,6 +145,17 @@
    "nulo": 0,
    "por_que_se_quito": "en el piloto del 01-11 no llegó a actuar: el juez dio fiel a las 7 formalizaciones nuevas, y sobre las grabadas solo marcó 2 de 7 (data/piloto_enunciado_primero_2026-11-01.json). El cuello de botella es el juez, inestable en los casos límite (data/estabilidad_del_juez_2026-11-02.json). Quitada a petición del usuario el 06-11-2026: «no pongas cosas que no funcionan»",
    "codigo_en_el_commit": "17af18a"
+  },
+  {
+   "nombre": "esqueleto_de_la_prueba",
+   "que_hacia": "cambiaba la línea de las instrucciones de formalización «si no sabes la prueba completa, pon sorry» por otra que pide la prueba como cadena de pasos `have`, cada uno con su enunciado, `sorry` solo en el paso que no se sepa y nunca la prueba entera en `sorry`; la cascada cerraba cada paso y se componía la prueba. Es la descomposición de DeepSeek-Prover V2, sin entrenar nada",
+   "donde_estaba": "scripts/campana_de_grabacion.py, ramas `esqueleto` y `esqueleto-sin-vocabulario`; nunca entró en el camino servido, y las ramas se quedan ahí para poder repetir el piloto",
+   "metrica": "verificadas por Lean, directamente o por la prueba compuesta, en 40 consultas «Demuestra…» cuya prueba había quedado entera en sorry (campaña del 29-10)",
+   "contra": "las instrucciones de hoy, corridas otra vez el mismo día sobre las mismas 40",
+   "real": 3,
+   "nulo": 3,
+   "por_que_se_quito": "el modelo obedece —0 de 40 pruebas enteras en sorry frente a 32, y 4,47 pasos por prueba frente a 0,47—, pero verifican 3 contra 3 (discordantes 1 contra 1; 2 contra 2 sin la negación del enunciado que verifican las dos, Artin 13.4.10), y la cascada cierra 2 de 82 pasos y ninguna prueba completa: el modelo deja el sorry en el paso matemático central, que ninguna táctica fija alcanza; en DeepSeek ese paso lo cierra un demostrador entrenado (data/piloto_esqueleto_2026-11-06.json, data/pasos_del_piloto_tras_aesop_2026-11-07.json). La regla escrita antes de correr —entra si da más verificadas y fieles que el control— no se cumplió (07-11-2026)",
+   "codigo_en_el_commit": "a419b7b"
   }
  ]
 }
