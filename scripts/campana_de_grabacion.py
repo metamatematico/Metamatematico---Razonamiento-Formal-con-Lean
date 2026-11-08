@@ -198,7 +198,46 @@ def _apagar(n, config):
         n._revisar_con_lean = sin_revisar
         return lambda: setattr(n, "_revisar_con_lean", orig)
 
+    if config in ("esqueleto", "esqueleto-sin-vocabulario"):
+        # EL PILOTO DEL ESQUELETO (06-11-2026), la descomposición de
+        # DeepSeek-Prover V2 sin entrenar nada. En 182 de los 191 SORRY de la
+        # campaña del 29-10 la prueba ENTERA era `sorry`: con «If you do not
+        # know the full proof, use `sorry`», el modelo no intentaba ni un paso.
+        # Esta rama cambia SOLO esa frase por ESQUELETO: los pasos del
+        # argumento como `have`, cada uno con su `sorry` si hace falta, que la
+        # cascada intenta cerrar uno a uno. `-sin-vocabulario` además quita
+        # los nombres del carcaj: mide si el carcaj aporta al esqueleto.
+        from nucleo import core as _core
+        deshacer = []
+        ins = _core._INSTRUCCION_SORRY
+        _core._INSTRUCCION_SORRY = ESQUELETO
+        deshacer.append(lambda: setattr(_core, "_INSTRUCCION_SORRY", ins))
+        if config == "esqueleto-sin-vocabulario":
+            orig = n._find_relevant_context
+
+            def sin_nombres(*a, **k):
+                ctx = orig(*a, **k)
+                if isinstance(ctx, dict):
+                    ctx.pop("mathlib_verificado", None)
+                return ctx
+
+            n._find_relevant_context = sin_nombres
+            deshacer.append(lambda: setattr(n, "_find_relevant_context", orig))
+        return lambda: [f() for f in reversed(deshacer)]
+
     raise ValueError(config)
+
+
+#: La instrucción de la rama `esqueleto`, en inglés como todo lo que va al
+#: formalizador. Sustituye a `core._INSTRUCCION_SORRY`.
+ESQUELETO = (
+    "- Write the proof, not only the statement. Follow the textbook argument as a\n"
+    "  chain of small steps: each step is a `have` with its own statement, with the\n"
+    "  informal reason in a `--` comment above it, and the last line concludes from\n"
+    "  them. If you cannot prove a step, close THAT step with `sorry` and go on;\n"
+    "  never leave the whole proof as one `sorry`. If Mathlib already has the result\n"
+    "  or a step, use its lemma.\n"
+)
 
 
 #: Tokens que consume UN caso completo. TERCERA CIFRA, Y LAS DOS ANTERIORES
@@ -486,9 +525,18 @@ async def main(n_casos, configs, ejecutar: bool, tope: float,
                     break
                 t0 = time.time()
                 codigo = ""
+                estado, compuesta = "", None
                 actual["id"] = qid
                 try:
                     r = await n.process(q)
+                    # EL ESTADO FINAL, NO SOLO EL DE LEAN. `veredicto` es el de
+                    # la formalización, ANTES de la cascada: un SORRY que la
+                    # cascada cierra entero seguía grabándose como SORRY. La
+                    # prueba compuesta es la que Lean compiló en modo estricto
+                    # con los cierres de la cascada (06-11-2026).
+                    _md = getattr(r, "metadata", None) or {}
+                    estado = _md.get("verification_status", "") or ""
+                    compuesta = _md.get("prueba_compuesta")
                     # EL VEREDICTO VIVE EN `lean_result.status`.
                     #
                     # Aqui ponia `getattr(r, "lean_status", "")`, que NO existe
@@ -513,7 +561,8 @@ async def main(n_casos, configs, ejecutar: bool, tope: float,
                 filas.append({"id": qid, "consulta": q, "config": config,
                               "veredicto": str(veredicto), "seg": round(seg, 1),
                               "error": err, "gastado": round(gastado(), 4),
-                              "nchars": len(codigo), "codigo": codigo})
+                              "nchars": len(codigo), "codigo": codigo,
+                              "estado": estado, "compuesta": compuesta})
                 guardar()
                 print("  [%2d/%2d] %-42s %-10s %5.1fs  $%.3f%s"
                       % (i, len(casos), q[:42], veredicto, seg, gastado(),

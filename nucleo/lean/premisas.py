@@ -137,7 +137,15 @@ def premisas_para(objetivo: str, area: str = "", k: int = 8) -> list[str]:
 
 #: Que tacticas admiten una lista de lemas entre corchetes. `ring` y `omega` no
 #: la admiten, asi que no se les ofrece.
-_ADMITEN_PREMISAS = ("simp", "nlinarith", "linarith", "aesop", "field_simp")
+#:
+#: `aesop` TAMPOCO (07-11-2026). Estuvo aqui desde el 02-09 y `aesop [x, y]` no
+#: es sintaxis de Aesop: Lean responde «unexpected token '['; expected ')'».
+#: Dentro del `first | … | …` de la cascada ese error es de LECTURA, no de una
+#: rama, asi que tumbaba el bloque ENTERO y no se probaba ninguna tactica. Pasaba
+#: siempre que el objetivo enganchaba con el catalogo de premisas. Lo destapo el
+#: lazo: cerraba con `exact?` solo tres consultas en las que la cascada servida,
+#: que tambien tiene `exact?`, no cerraba (scripts/diagnostico_exact.py).
+_ADMITEN_PREMISAS = ("simp", "nlinarith", "linarith", "field_simp")
 
 
 def tacticas_con_premisas(objetivo: str, area: str = "", k: int = 8,

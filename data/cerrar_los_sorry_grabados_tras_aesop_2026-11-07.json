@@ -1,0 +1,1370 @@
+{
+ "fecha": "2026-11-06",
+ "campana": [
+  "campana_banco_curado_a_2026-10-29.json",
+  "campana_banco_curado_b_2026-10-29.json"
+ ],
+ "A": {
+  "a:caso-05": {
+   "cierra": false,
+   "seg": 20.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:caso-15": {
+   "cierra": true,
+   "seg": 38.3,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "Cada sorry se cerró por separado (exact?), pero la prueba entera, con todos a la vez, no se volvió a verificar.",
+   "sin_confirmar": false,
+   "refuta": false,
+   "compuesta": "import Mathlib.Topology.MetricSpace.Defs\nimport Mathlib.Topology.Defs.Filter\nimport Mathlib.Topology.MetricSpace.Cauchy\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Topology.Basic\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Todo espacio métrico compacto es completo (CompactSpace ⇒ CompleteSpace) | also: toda sucesión de Cauchy en un espacio métrico compacto tiene límite\ntheorem compact_metric_is_complete (X : Type*) [MetricSpace X] [CompactSpace X] :\n    CompleteSpace X := by\n  exact?"
+  },
+  "a:caso-19": {
+   "cierra": false,
+   "seg": 13.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 2 sorry."
+  },
+  "a:caso-23": {
+   "cierra": true,
+   "seg": 59.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "Cada sorry se cerró por separado (exact?), pero la prueba entera, con todos a la vez, no se volvió a verificar.",
+   "sin_confirmar": false,
+   "refuta": false,
+   "compuesta": "import Mathlib.Algebra.Ring.Defs\nimport Mathlib.Algebra.Ring.Hom.Defs\nimport Mathlib.RingTheory.Ideal.Defs\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.NumberTheory.NumberField.Basic\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Circle\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: El anillo de enteros de un cuerpo de números K es un dominio de Dedekind (IsDedekindDomain) | also: normalidad de su cierre integral, o caracterización por ideales primos no nulos maximales\n\ntheorem ringOfIntegers_isDedekindDomain (K : Type) [Field K] [NumberField K] :\n    IsDedekindDomain (NumberField.RingOfIntegers K) := by\n  exact?"
+  },
+  "a:Artin|exercise_3_7_2": {
+   "cierra": false,
+   "seg": 17.4,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_4_5_23": {
+   "cierra": false,
+   "seg": 22.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Shakarchi|exercise_5_1": {
+   "cierra": false,
+   "seg": 34.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_32_3": {
+   "cierra": true,
+   "seg": 43.6,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "Cada sorry se cerró por separado (exact?), pero la prueba entera, con todos a la vez, no se volvió a verificar.",
+   "sin_confirmar": false,
+   "refuta": false,
+   "compuesta": "import Mathlib.Topology.Defs.Filter\nimport Mathlib.Topology.Separation.Basic\nimport Mathlib.Topology.Separation.Hausdorff\nimport Mathlib.Topology.MetricSpace.GromovHausdorff\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Topology.Basic\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Todo espacio de Hausdorff localmente compacto es regular | also: versión con T3Space (regular + T1) como conclusión\n\ntheorem locally_compact_hausdorff_regular (X : Type*) [TopologicalSpace X]\n    [T2Space X] [LocallyCompactSpace X] : RegularSpace X := by\n  exact?"
+  },
+  "a:Dummit-Foote|exercise_8_3_4": {
+   "cierra": false,
+   "seg": 11.3,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Artin|exercise_11_4_6c": {
+   "cierra": false,
+   "seg": 19.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_27_4": {
+   "cierra": false,
+   "seg": 14.7,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Rudin|exercise_2_24": {
+   "cierra": false,
+   "seg": 9.4,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_4_5_20": {
+   "cierra": false,
+   "seg": 17.8,
+   "area": "lean-tactics",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Putnam|exercise_1998_b6": {
+   "cierra": false,
+   "seg": 12.5,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_4_4_2": {
+   "cierra": false,
+   "seg": 7.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_13_3b": {
+   "cierra": false,
+   "seg": 21.4,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 2 sorry."
+  },
+  "a:Herstein|exercise_2_3_17": {
+   "cierra": false,
+   "seg": 9.4,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_20_2": {
+   "cierra": false,
+   "seg": 7.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_2_5_44": {
+   "cierra": false,
+   "seg": 16.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Artin|exercise_13_4_10": {
+   "cierra": false,
+   "seg": 17.9,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Rudin|exercise_1_16a": {
+   "cierra": false,
+   "seg": 15.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_8_1_12": {
+   "cierra": false,
+   "seg": 30.0,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_33_7": {
+   "cierra": false,
+   "seg": 7.8,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_2_4_36": {
+   "cierra": false,
+   "seg": 22.0,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 2 sorry."
+  },
+  "a:Putnam|exercise_2017_b3": {
+   "cierra": false,
+   "seg": 17.4,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_4_5_16": {
+   "cierra": false,
+   "seg": 14.2,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Ireland-Rosen|exercise_3_10": {
+   "cierra": false,
+   "seg": 23.7,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Shakarchi|exercise_2_13": {
+   "cierra": false,
+   "seg": 19.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_9_4_2b": {
+   "cierra": false,
+   "seg": 10.4,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Putnam|exercise_2018_b2": {
+   "cierra": false,
+   "seg": 30.2,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Putnam|exercise_1999_b4": {
+   "cierra": false,
+   "seg": 25.8,
+   "area": "analysis",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Ireland-Rosen|exercise_5_37": {
+   "cierra": false,
+   "seg": 20.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_2_9_2": {
+   "cierra": false,
+   "seg": 8.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Rudin|exercise_4_19": {
+   "cierra": false,
+   "seg": 19.4,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Shakarchi|exercise_3_9": {
+   "cierra": false,
+   "seg": 22.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_9_4_11": {
+   "cierra": false,
+   "seg": 9.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Pugh|exercise_3_63a": {
+   "cierra": false,
+   "seg": 38.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Axler|exercise_7_6": {
+   "cierra": false,
+   "seg": 34.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Rudin|exercise_3_21": {
+   "cierra": false,
+   "seg": 13.1,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_4_1_34": {
+   "cierra": false,
+   "seg": 21.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_26_11": {
+   "cierra": false,
+   "seg": 12.6,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_4_5_33": {
+   "cierra": false,
+   "seg": 9.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_3_4_1": {
+   "cierra": false,
+   "seg": 15.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Pugh|exercise_3_63b": {
+   "cierra": false,
+   "seg": 36.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Axler|exercise_6_7": {
+   "cierra": false,
+   "seg": 15.3,
+   "area": "geometry",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_31_1": {
+   "cierra": false,
+   "seg": 15.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_4_5_17": {
+   "cierra": false,
+   "seg": 11.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_32_1": {
+   "cierra": false,
+   "seg": 8.8,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_5_3_10": {
+   "cierra": false,
+   "seg": 19.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_28_5": {
+   "cierra": false,
+   "seg": 12.2,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_2_5_43": {
+   "cierra": false,
+   "seg": 10.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_2_11_7": {
+   "cierra": false,
+   "seg": 16.3,
+   "area": "geometry",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_28_6": {
+   "cierra": false,
+   "seg": 8.2,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Munkres|exercise_43_2": {
+   "cierra": false,
+   "seg": 8.8,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_2_5_37": {
+   "cierra": false,
+   "seg": 15.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_2_3_16": {
+   "cierra": false,
+   "seg": 8.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Axler|exercise_5_12": {
+   "cierra": false,
+   "seg": 13.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_4_6_3": {
+   "cierra": false,
+   "seg": 25.2,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Dummit-Foote|exercise_9_4_2c": {
+   "cierra": false,
+   "seg": 11.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Pugh|exercise_3_4": {
+   "cierra": false,
+   "seg": 26.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Ireland-Rosen|exercise_3_1": {
+   "cierra": false,
+   "seg": 15.0,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Herstein|exercise_4_2_9": {
+   "cierra": false,
+   "seg": 14.8,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "a:Ireland-Rosen|exercise_4_5": {
+   "cierra": false,
+   "seg": 23.6,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_5_4_3": {
+   "cierra": false,
+   "seg": 42.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_6_2": {
+   "cierra": false,
+   "seg": 14.6,
+   "area": "geometry",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Shakarchi|exercise_1_19c": {
+   "cierra": false,
+   "seg": 31.8,
+   "area": "analysis",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_8_3_5a": {
+   "cierra": false,
+   "seg": 19.0,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_7_14": {
+   "cierra": false,
+   "seg": 19.2,
+   "area": "category-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_3_3": {
+   "cierra": false,
+   "seg": 11.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_31_3": {
+   "cierra": false,
+   "seg": 14.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_2_4_16c": {
+   "cierra": false,
+   "seg": 9.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_5_24": {
+   "cierra": false,
+   "seg": 15.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Ireland-Rosen|exercise_4_11": {
+   "cierra": false,
+   "seg": 19.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_2_14": {
+   "cierra": false,
+   "seg": 12.2,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_9_4_2d": {
+   "cierra": false,
+   "seg": 11.1,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_13_4a2": {
+   "cierra": false,
+   "seg": 29.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_8_15": {
+   "cierra": false,
+   "seg": 9.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_11_4_8": {
+   "cierra": false,
+   "seg": 9.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_5_11": {
+   "cierra": false,
+   "seg": 35.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_32_2b": {
+   "cierra": false,
+   "seg": 8.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_13_6": {
+   "cierra": false,
+   "seg": 12.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_4_2_5": {
+   "cierra": false,
+   "seg": 15.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_5_52": {
+   "cierra": false,
+   "seg": 10.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_4_5a": {
+   "cierra": false,
+   "seg": 11.9,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Ireland-Rosen|exercise_4_4": {
+   "cierra": false,
+   "seg": 31.4,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Putnam|exercise_2018_b4": {
+   "cierra": false,
+   "seg": 20.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Pugh|exercise_4_15a": {
+   "cierra": false,
+   "seg": 10.2,
+   "area": "analysis",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_32_2c": {
+   "cierra": false,
+   "seg": 14.4,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Shakarchi|exercise_2_9": {
+   "cierra": false,
+   "seg": 15.1,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_8_3_6b": {
+   "cierra": false,
+   "seg": 27.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_2_6c": {
+   "cierra": false,
+   "seg": 16.2,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Ireland-Rosen|exercise_4_6": {
+   "cierra": false,
+   "seg": 20.1,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_11_4_6b": {
+   "cierra": false,
+   "seg": 11.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Ireland-Rosen|exercise_2_21": {
+   "cierra": false,
+   "seg": 25.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_10_1": {
+   "cierra": false,
+   "seg": 35.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 2 sorry."
+  },
+  "b:Munkres|exercise_18_13": {
+   "cierra": false,
+   "seg": 15.1,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_7_2_2": {
+   "cierra": false,
+   "seg": 32.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Putnam|exercise_2001_a5": {
+   "cierra": false,
+   "seg": 13.0,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_3_4_4": {
+   "cierra": false,
+   "seg": 8.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_7_5": {
+   "cierra": false,
+   "seg": 21.9,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_2_5": {
+   "cierra": false,
+   "seg": 11.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_21": {
+   "cierra": false,
+   "seg": 8.8,
+   "area": "lean-tactics",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_15": {
+   "cierra": false,
+   "seg": 17.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_23_11": {
+   "cierra": false,
+   "seg": 7.4,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_3_3_3": {
+   "cierra": false,
+   "seg": 9.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_1_6_23": {
+   "cierra": false,
+   "seg": 21.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_32_2a": {
+   "cierra": false,
+   "seg": 7.4,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_11_4_1b": {
+   "cierra": false,
+   "seg": 8.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_1_1_22b": {
+   "cierra": false,
+   "seg": 26.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_13_6_10": {
+   "cierra": false,
+   "seg": 7.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_23_4": {
+   "cierra": false,
+   "seg": 7.0,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_3_8": {
+   "cierra": false,
+   "seg": 17.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_6_4_2": {
+   "cierra": false,
+   "seg": 7.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_3_5": {
+   "cierra": false,
+   "seg": 30.1,
+   "area": "analysis",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_11_22": {
+   "cierra": false,
+   "seg": 18.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_9_1_6": {
+   "cierra": false,
+   "seg": 9.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_5_2_20": {
+   "cierra": false,
+   "seg": 27.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_2_27a": {
+   "cierra": false,
+   "seg": 23.7,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_8_12": {
+   "cierra": false,
+   "seg": 9.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_1_21": {
+   "cierra": false,
+   "seg": 4.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Shakarchi|exercise_3_14": {
+   "cierra": false,
+   "seg": 32.4,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Shakarchi|exercise_1_26": {
+   "cierra": false,
+   "seg": 22.6,
+   "area": "lean-tactics",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_5_31": {
+   "cierra": false,
+   "seg": 8.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_16": {
+   "cierra": false,
+   "seg": 11.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_3_5_6": {
+   "cierra": false,
+   "seg": 13.5,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Ireland-Rosen|exercise_5_13": {
+   "cierra": false,
+   "seg": 16.8,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_1_19": {
+   "cierra": false,
+   "seg": 19.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_4_4": {
+   "cierra": false,
+   "seg": 31.1,
+   "area": "analysis",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_13_8a": {
+   "cierra": false,
+   "seg": 9.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_28_4": {
+   "cierra": false,
+   "seg": 6.5,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_4_6": {
+   "cierra": false,
+   "seg": 17.9,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_4_4_9": {
+   "cierra": false,
+   "seg": 30.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_3_2_21a": {
+   "cierra": false,
+   "seg": 8.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_2_1_13": {
+   "cierra": false,
+   "seg": 17.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Putnam|exercise_2018_a5": {
+   "cierra": false,
+   "seg": 30.9,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_5_2": {
+   "cierra": false,
+   "seg": 12.0,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_4_24": {
+   "cierra": false,
+   "seg": 21.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_3_4_11": {
+   "cierra": false,
+   "seg": 14.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Putnam|exercise_2010_a4": {
+   "cierra": false,
+   "seg": 7.6,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Ireland-Rosen|exercise_2_27a": {
+   "cierra": false,
+   "seg": 35.5,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_11_4_6a": {
+   "cierra": false,
+   "seg": 11.4,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_5_4": {
+   "cierra": false,
+   "seg": 28.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_8_3_6a": {
+   "cierra": false,
+   "seg": 31.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_18": {
+   "cierra": false,
+   "seg": 11.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_23": {
+   "cierra": false,
+   "seg": 0.8,
+   "area": "lean-tactics",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_2_9a": {
+   "cierra": false,
+   "seg": 7.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_4_3_25": {
+   "cierra": false,
+   "seg": 24.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_5_20": {
+   "cierra": false,
+   "seg": 24.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_19": {
+   "cierra": false,
+   "seg": 8.7,
+   "area": "lean-tactics",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Putnam|exercise_2020_b5": {
+   "cierra": false,
+   "seg": 30.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_11_1_13": {
+   "cierra": false,
+   "seg": 67.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_11_13_3": {
+   "cierra": false,
+   "seg": 8.5,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_6_4_12": {
+   "cierra": false,
+   "seg": 16.6,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_9_3_2": {
+   "cierra": false,
+   "seg": 10.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Putnam|exercise_1998_a3": {
+   "cierra": false,
+   "seg": 14.6,
+   "area": "analysis",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_2_3": {
+   "cierra": false,
+   "seg": 17.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_5_13": {
+   "cierra": false,
+   "seg": 16.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_8_2_4": {
+   "cierra": false,
+   "seg": 25.1,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_9_4_9": {
+   "cierra": false,
+   "seg": 22.8,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_2_29": {
+   "cierra": false,
+   "seg": 10.5,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_21_6a": {
+   "cierra": false,
+   "seg": 10.4,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_31_2": {
+   "cierra": false,
+   "seg": 22.3,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_5_30": {
+   "cierra": false,
+   "seg": 8.4,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_1_1_15": {
+   "cierra": false,
+   "seg": 7.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_13_5a": {
+   "cierra": false,
+   "seg": 30.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_24_2": {
+   "cierra": false,
+   "seg": 13.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_22": {
+   "cierra": false,
+   "seg": 10.8,
+   "area": "lean-tactics",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_2_4_16b": {
+   "cierra": false,
+   "seg": 106.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 4 sorry."
+  },
+  "b:Putnam|exercise_2000_a2": {
+   "cierra": false,
+   "seg": 26.5,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_13": {
+   "cierra": false,
+   "seg": 11.5,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_2_4_16a": {
+   "cierra": false,
+   "seg": 22.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_4_6b": {
+   "cierra": false,
+   "seg": 27.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_5_5_2": {
+   "cierra": false,
+   "seg": 9.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_6_15": {
+   "cierra": false,
+   "seg": 20.3,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_2_11_6": {
+   "cierra": false,
+   "seg": 8.6,
+   "area": "geometry",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_34_9": {
+   "cierra": false,
+   "seg": 10.7,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_5_15": {
+   "cierra": false,
+   "seg": 33.3,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Ireland-Rosen|exercise_5_28": {
+   "cierra": false,
+   "seg": 17.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_14": {
+   "cierra": false,
+   "seg": 10.2,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_2_28": {
+   "cierra": false,
+   "seg": 31.4,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_29_10": {
+   "cierra": false,
+   "seg": 8.1,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_1a": {
+   "cierra": false,
+   "seg": 11.7,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Munkres|exercise_29_4": {
+   "cierra": false,
+   "seg": 20.8,
+   "area": "topology",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_9_4_2a": {
+   "cierra": false,
+   "seg": 9.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_3_26": {
+   "cierra": false,
+   "seg": 24.3,
+   "area": "combinatorics",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Herstein|exercise_4_6_2": {
+   "cierra": false,
+   "seg": 16.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Artin|exercise_10_6_7": {
+   "cierra": false,
+   "seg": 19.1,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Axler|exercise_6_13": {
+   "cierra": false,
+   "seg": 27.9,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Ireland-Rosen|exercise_4_8": {
+   "cierra": false,
+   "seg": 33.7,
+   "area": "number-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Rudin|exercise_4_8a": {
+   "cierra": false,
+   "seg": 10.2,
+   "area": "set-theory",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  },
+  "b:Dummit-Foote|exercise_4_5_28": {
+   "cierra": false,
+   "seg": 11.0,
+   "area": "algebra",
+   "por_estado": true,
+   "mensaje": "No se pudo resolver automaticamente 1 sorry."
+  }
+ },
+ "B": {},
+ "C": {},
+ "terminado": false,
+ "resumen": {
+  "A": {
+   "n": 191,
+   "cierra": 3,
+   "cierra_prueba_entera_sorry": 3,
+   "refuta": 0,
+   "sin_confirmar": 0,
+   "seg_medio": 18.4
+  }
+ },
+ "gasto_api_usd": 0.0,
+ "llamadas_api": 0
+}

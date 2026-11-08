@@ -656,7 +656,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
     <h3>Los 22 nodos de área de Mathlib — la base</h3>
 
     <p>Son la puerta de entrada por rama y el codominio de la proyección
-    π&nbsp;:&nbsp;Skills&nbsp;→&nbsp;Áreas. Cada uno abre 9,5 miembros directos
+    π&nbsp;:&nbsp;Conceptos&nbsp;→&nbsp;Áreas. Cada uno abre 9,5 miembros directos
     de mediana; su cono entero, 15.</p>
 
     <pre>area-algebra          40 hijos · 15 kwarea-measuretheory       9 · 11
@@ -749,7 +749,7 @@ probability    simp <b>52 %</b> · rewrite 28 % · aesop     11 %</pre>
 
     <p>Son las flechas que hacen que la capa de tácticas sea alcanzable: sin
     ellas el grafo tiene tácticas y nadie llega a ellas, porque el buscador de
-    contexto mira los vecinos de las skills que casan con la consulta.</p>
+    contexto mira los vecinos de los conceptos que casan con la consulta.</p>
 
     <h3>Seis flechas llevan un teorema Lean que las demuestra</h3>
 
@@ -950,7 +950,7 @@ tactic-omega         7                area-categorytheory 21</pre>
           <tr><td><strong>Composición asociativa</strong><span class="sub">por transitividad</span></td><td class="mono"><span class="pill v">se cumple</span></td><td><code>preorder_comp_trans</code></td></tr>
           <tr><td><strong>Delgadez</strong><span class="sub">≤ 1 flecha por par, en la subcategoría de orden</span></td><td class="mono"><span class="pill v">se cumple</span></td><td><code>JoinColimit.lean</code></td></tr>
           <tr><td><strong>Colímites</strong><span class="sub">propiedad universal y unicidad del mediador</span></td><td class="mono"><span class="pill v">verificado</span></td><td><code>ColimitVerifier</code> · <code>JoinColimit</code> · <code>IsColimitBridge</code></td></tr>
-          <tr><td><strong>Funtor π : Skills → Áreas</strong></td><td class="mono"><span class="pill v">cumple las dos leyes</span></td><td><code>QuotientFunctor.lean</code></td></tr>
+          <tr><td><strong>Funtor π : Conceptos → Áreas</strong></td><td class="mono"><span class="pill v">cumple las dos leyes</span></td><td><code>QuotientFunctor.lean</code></td></tr>
           <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">24 de 7032 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
           <tr><td><strong>Denotación F : grafo → Lean, en las flechas</strong><span class="sub">la verdad de cada dependencia: alguna constante de b extiende o usa a alguna de a · +29: 3 a otro grano, 26 por un teorema de b</span></td><td class="mono">78 de 203 · +29 <span class="pill v">certificadas</span></td><td><code>Verdad/Relaciones.lean</code> · <code>Certificados.lean</code></td></tr>
           <tr><td><strong>Denotación F, en la jerarquía algebraica</strong><span class="sub">tanda 3: 32 clases en cuatro conceptos nuevos, 30 como anclas · sus siete flechas, verdaderas por extends</span></td><td class="mono">70 de 70 clases <span class="pill v">con concepto</span></td><td><code>tanda_3.py</code> · <code>Certificados.lean</code></td></tr>
@@ -976,7 +976,7 @@ tactic-omega         7                area-categorytheory 21</pre>
       <p>La causa no es la formalización, que está completa y sin
       <code>sorry</code>. De los <strong>729 morfismos de orden</strong> sólo
       <strong>116 cruzan de área</strong> —434 se quedan dentro y 179 van al
-      fundacional— y en el 90 % de los pares no hay ni un skill del área de
+      fundacional— y en el 90 % de los pares no hay ni un concepto del área de
       abajo por debajo.</p>
       <p><strong>Pero añadir morfismos no puede arreglarlo, y eso está
       demostrado.</strong> Este documento llegó a concluir «faltan morfismos que
@@ -1043,13 +1043,13 @@ tactic-omega         7                area-categorytheory 21</pre>
       arithmetic-geometry—, pero ningún emergente.</p>
     </div>
 
-    <h3>La metacategoría: su sintaxis, su transcripción y el mapa de Lean</h3>
+    <h3>El grafo de conceptos, su transcripción y el mapa de Lean</h3>
 
-    <p>El grafo es una <strong>metacategoría de conceptos</strong>: una teoría
-    escrita en el lenguaje de ETCC —la teoría elemental de la categoría de las
-    categorías—, en la que cada concepto es una categoría y cada flecha un
-    funtor, con ET2CC como extensión cuando las flechas paralelas lleven
-    2-celdas. Su sintaxis es un carcaj, y de él trata esta sección.</p>
+    <p>Como objeto matemático, el grafo es un carcaj, y de él trata esta
+    sección. Leído en <code>Cat</code> de Mathlib, cada concepto es una
+    categoría y cada flecha pide un funtor: esa lectura es la
+    <strong>metacategoría de conceptos</strong>, y Lean comprueba qué flechas
+    lo tienen.</p>
 
     <p>Un <strong>carcaj</strong> (en inglés, <em>quiver</em>) es lo mínimo
     que hace falta para hablar de flechas: unos objetos, y unas flechas entre
@@ -1423,8 +1423,8 @@ tactic-omega         7                area-categorytheory 21</pre>
         <thead><tr><th>qué se mide del grafo</th><th class="mono">resultado</th><th class="mono">modelo nulo</th><th>veredicto</th></tr></thead>
         <tbody>
           <tr><td><strong>El vocabulario que inyecta</strong><span class="sub">371 ejercicios de ProofNet con formalización de oro, k=2</span></td><td class="mono">21,5 % precisión<br>18,3 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">14,8× · aporta</span></td></tr>
-          <tr><td><strong>Sus flechas <em>curadas</em></strong><span class="sub">179 aristas <code>skill→skill</code> medibles · nulo emparejado · las de Lean 1,84×, las de estudio 1,63×</span></td><td class="mono">139 confirmadas<br>77,7 %</td><td class="mono">40,1 %</td><td><span class="pill v">1,94× · aporta</span></td></tr>
-          <tr><td><strong>Su costura de <em>cobertura</em></strong><span class="sub">10 aristas <code>skill→módulo</code> medibles contra el mismo DAG</span></td><td class="mono">10 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
+          <tr><td><strong>Sus flechas <em>curadas</em></strong><span class="sub">179 aristas <code>concepto→concepto</code> medibles · nulo emparejado · las de Lean 1,84×, las de estudio 1,63×</span></td><td class="mono">139 confirmadas<br>77,7 %</td><td class="mono">40,1 %</td><td><span class="pill v">1,94× · aporta</span></td></tr>
+          <tr><td><strong>Su costura de <em>cobertura</em></strong><span class="sub">10 aristas <code>concepto→módulo</code> medibles contra el mismo DAG</span></td><td class="mono">10 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
           <tr><td><strong>El vocabulario, sobre Mathlib entero</strong><span class="sub">53 613 docstrings limpios — dónde el grafo tiene nodo y dónde no</span></td><td class="mono">5,0 % precisión<br>2,4 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,1× · aporta</span></td></tr>
           <tr><td><strong>El vocabulario, contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control independiente</span></td><td class="mono">10,7 % precisión<br>7,6 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,1× · aporta</span></td></tr>
           <tr><td><strong>El área que acierta</strong><span class="sub">3 000 consultas etiquetadas · exactitud equilibrada · desde el 28-10, sin módulos</span></td><td class="mono">32,5 %</td><td class="mono">33,3 %</td><td><span class="pill a">−0,9 · por debajo del azar</span></td></tr>

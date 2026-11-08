@@ -44,7 +44,7 @@ def frase():
     y el decisor dice por qué en cada caso; {w(len(por_guarda))} {s(len(por_guarda), 'depende', 'dependen')} de
     la consulta, porque su guarda sólo aplica a algunas; y {w(len(sin_evidencia))}
     no tienen medición contra un nulo —entre ellas <code>lazo_por_pasos</code>, el
-    paso 3 del lazo (<a href="#lazo">§18</a>), cuya puerta con modelo no se ha
+    paso 3 del lazo (<a href="#lazo">§19</a>), cuya puerta con modelo no se ha
     corrido—.</p>
 
     <p>Que ninguna capacidad esté hoy apagada <em>por medición</em> no es que la
@@ -52,14 +52,16 @@ def frase():
     código el 21 de septiembre de 2026. <strong>Un candidato evaluado y
     descartado es información</strong>, así que no desaparece: queda en
     <code>data/descartado.json</code> —qué hacía, su cifra, su nulo y el commit
-    donde se puede leer entero— y en <a href="#negativos">§16</a>.</p>""")
+    donde se puede leer entero— y en <a href="#negativos">§17</a>.</p>""")
 
 
 def main():
     f = os.path.join(RAIZ, "docs", "arquitectura_nle.html")
     t = io.open(f, encoding="utf-8").read()
-    patron = re.compile(r"    <p>El catálogo tiene [\s\S]*?§16</a>\.</p>|"
-                        r"    <p>El catálogo tiene [\s\S]*?</p>")
+    # La frase y el párrafo que la sigue, las veces que esté repetido: una
+    # pasada vieja dejó dos copias del segundo, con §16 y con §17 (07-11-2026).
+    patron = re.compile(r"    <p>El catálogo tiene [\s\S]*?</p>"
+                        r"(?:\s*<p>Que ninguna capacidad esté hoy apagada[\s\S]*?</p>)*")
     if len(patron.findall(t)) != 1:
         print("no se encuentra exactamente una frase del catálogo")
         return 1

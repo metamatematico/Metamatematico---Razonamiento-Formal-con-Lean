@@ -60,7 +60,7 @@ if _cq:
         del st.session_state["current_query"]
         st.rerun()
 else:
-    st.caption("Grafo de skills · Espacio de embeddings · Arquitectura MES · Pipeline de razonamiento")
+    st.caption("Grafo de conceptos · Espacio de embeddings · Arquitectura MES · Pipeline de razonamiento")
 
 # ─── DATOS DEL SISTEMA ────────────────────────────────────────────────────────
 # Copia ESTATICA de reserva: 75 skills. Solo se usa si el Nucleo aun no
@@ -723,7 +723,7 @@ def fig_skill_graph(filter_cat=None, query=None):
     # Leyenda
     if query:
         legend_h = [
-            mpatches.Patch(color="#fbbf24", label=f"Skills activados ({len(matched_set)})"),
+            mpatches.Patch(color="#fbbf24", label=f"Conceptos activados ({len(matched_set)})"),
             mpatches.Patch(color="#818cf8", label=f"Dependencias ({len(dep_set)})"),
             mpatches.Patch(color="#4ade80", label=f"Tácticas/Estrategias ({len(tactic_set)})"),
             mpatches.Patch(color="#1c2333", label="No involucrados"),
@@ -744,7 +744,7 @@ def fig_skill_graph(filter_cat=None, query=None):
     _capas = _capas_jerarquia(G)
     _nc = (max(_capas.values()) + 1) if _capas else 0
     ax.set_title(
-        f"Grafo Categórico de Skills — Núcleo Lógico Evolutivo  "
+        f"Grafo de conceptos — Núcleo Lógico Evolutivo  "
         f"({len(subG.nodes)} nodos){suffix}" + chr(10) +
         f"altura = profundidad en el orden ({_nc} capas) · color = categoría · "
         f"las flechas tenues son traducciones a tácticas Lean",
@@ -814,7 +814,7 @@ def fig_tsne(method="tsne", query=None):
         proj = TSNE(n_components=2, random_state=42, perplexity=perp,
                     n_iter=1000, init="pca").fit_transform(all_embs)
         xlabel, ylabel = "t-SNE 1", "t-SNE 2"
-        n_label = f"{n_skills} skills"
+        n_label = f"{n_skills} conceptos"
         if q_embs is not None and len(q_embs) > 0:
             n_label += f" + {len(q_embs)} quer{'y' if len(q_embs)==1 else 'ies'}"
         title = f"Espacio de Embeddings — t-SNE ({n_label})"
@@ -824,7 +824,7 @@ def fig_tsne(method="tsne", query=None):
         proj = pca.fit_transform(all_embs)
         xlabel = f"PC1 ({pca.explained_variance_ratio_[0]:.0%} varianza)"
         ylabel = f"PC2 ({pca.explained_variance_ratio_[1]:.0%} varianza)"
-        n_label = f"{n_skills} skills"
+        n_label = f"{n_skills} conceptos"
         if q_embs is not None and len(q_embs) > 0:
             n_label += f" + {len(q_embs)} quer{'y' if len(q_embs)==1 else 'ies'}"
         title  = f"Espacio de Embeddings — PCA ({n_label})"
@@ -917,7 +917,7 @@ def fig_tsne(method="tsne", query=None):
     # Leyenda
     if query:
         handles = [
-            mpatches.Patch(color="#fbbf24", label=f"Skills activados ({len(matched_set)})"),
+            mpatches.Patch(color="#fbbf24", label=f"Conceptos activados ({len(matched_set)})"),
             mpatches.Patch(color="#818cf8", label=f"Dependencias ({len(dep_set)})"),
             mpatches.Patch(color="#4ade80", label=f"Tácticas ({len(tactic_set)})"),
             mpatches.Patch(color="#3d444d", label="No involucrados"),
@@ -1900,8 +1900,8 @@ def fig_distribution():
     for bar, count in zip(bars, counts[::-1]):
         ax1.text(bar.get_width() + 0.1, bar.get_y() + bar.get_height()/2,
                  str(count), va="center", fontsize=8, color=FG)
-    ax1.set_xlabel("Número de skills", color=FG)
-    ax1.set_title("Skills por categoría matemática", color=FG, fontsize=10)
+    ax1.set_xlabel("Número de conceptos", color=FG)
+    ax1.set_title("Conceptos por categoría matemática", color=FG, fontsize=10)
     ax1.tick_params(colors=FG, labelsize=8)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
@@ -2256,7 +2256,7 @@ def fig_proof_trace(query: str):
     ax.legend(
         handles=[
             mpatches.Patch(color=COLOR_SUBRED["nodo_activado"],
-                           label=f"Skills activados ({len(matched)})"),
+                           label=f"Conceptos activados ({len(matched)})"),
             mpatches.Patch(color=COLOR_SUBRED["nodo_dependencia"],
                            label=f"Dependencias ({n_deps})"),
             mpatches.Patch(color=COLOR_SUBRED["nodo_tactica"],
@@ -2363,14 +2363,14 @@ _MEDICIONES = [
      "Rasgos del árbol donde el léxico falla (cobertura)",
      ("estrato_sin_lexico", "resultados", "ESTRUCTURA", 0),
      ("estrato_sin_lexico", "resultados", "nulo", 0), True),
-    ("fibracion_del_grafo.json", "Fibración π : Skills → Áreas (levantados)",
+    ("fibracion_del_grafo.json", "Fibración π : Conceptos → Áreas (levantados)",
      ("tasa",), ("nulo_media",), True),
 ]
 
 
 (tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9,
  tab10, tab11) = st.tabs([
-    "⬡ Grafo de Skills",
+    "⬡ Grafo de conceptos",
     "◎ Espacio de Embeddings",
     "⚙ Arquitectura · 5 capas",
     "◈ Extensión del Grafo",
@@ -2397,7 +2397,7 @@ with tab1:
         st.pyplot(fig, width="stretch")
         plt.close(fig)
     except Exception as _e:
-        st.error(f"Error al renderizar grafo de skills: {_e}")
+        st.error(f"Error al renderizar el grafo de conceptos: {_e}")
     st.caption("◆ Nivel 0 (fundamentos)  ●  Nivel 1 (dominios)  ▲ Nivel 2 (estrategias) · Aristas: gris=dependencia, azul=traducción, verde=analogía")
 
 with tab2:
@@ -2407,13 +2407,13 @@ with tab2:
     # Explicación del espacio
     with st.expander("¿Qué es este espacio y cómo se construye?", expanded=False):
         st.markdown("""
-**Cada skill es un vector de 320 dimensiones** con tres partes:
+**Cada concepto es un vector de 320 dimensiones** con tres partes:
 
 | Dims | Contenido | Qué captura |
 |---|---|---|
-| 0–63 | BOW sobre 64 términos matemáticos | Qué vocabulario técnico usa el skill |
+| 0–63 | BOW sobre 64 términos matemáticos | Qué vocabulario técnico usa el concepto |
 | 64–77 | Señal de categoría × 5.0 | A qué dominio pertenece (álgebra, análisis…) |
-| 78–80 | Nivel del skill | Fundamento (L0), dominio (L1) o estrategia (L2) |
+| 78–80 | Nivel del concepto | Fundamento (L0), dominio (L1) o estrategia (L2) |
 | 81–319 | Estructura del grafo | Grado de entrada/salida en el grafo categórico |
 
 **Las queries del chat** usan el mismo espacio (dims 0–63 y 64–77). Por eso puedes ver dónde "cae" cada consulta — si preguntas sobre grupos, la estrella aparecerá cerca del cluster de Álgebra.
@@ -2452,12 +2452,12 @@ La reducción **t-SNE / PCA** proyecta estos 320 dims a 2D manteniendo la proxim
         st.caption(
             "★ Estrellas naranjas = queries del historial del chat. "
             "La query activa (si la hay) aparece más grande con borde blanco. "
-            "Proximidad = vocabulario matemático compartido entre skill y consulta."
+            "Proximidad = vocabulario matemático compartido entre concepto y consulta."
         )
     else:
         st.caption(
-            "Cada punto = 1 skill. Agrupaciones por color = mismo dominio matemático. "
-            "Los skills de una misma categoría se agrupan porque comparten vocabulario técnico."
+            "Cada punto = 1 concepto. Agrupaciones por color = mismo dominio matemático. "
+            "Los conceptos de una misma categoría se agrupan porque comparten vocabulario técnico."
         )
 
 with tab3:
@@ -2562,7 +2562,7 @@ with tab5:
         except Exception as _e:
             st.error(f"Error al renderizar heatmap: {_e}")
     with col2:
-        st.markdown("**Distribución de skills**")
+        st.markdown("**Distribución de conceptos**")
         try:
             with st.spinner("Generando distribución..."):
                 fig = fig_distribution()
@@ -2593,7 +2593,7 @@ with tab6:
         pass
     if _n_skills6 is None:
         _n_skills6 = len(_vd6["graph_nodes"]) if _vd6 and _vd6.get("graph_nodes") else 0
-    col1.metric("Skills totales", str(_n_skills6), _sub6 or None)
+    col1.metric("Nodos del grafo", str(_n_skills6), _sub6 or None)
     try:
         from nucleo.decisor import CAPACIDADES as _CAPS6
         col2.metric("Capacidades en el decisor", str(len(_CAPS6)),
@@ -2605,12 +2605,12 @@ with tab6:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1593", "85 suites")
+    col3.metric("Tests", "1613", "86 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
 with tab7:
-    st.markdown("**Traza de prueba interactiva** — ingresa un teorema o problema y ve qué skills, dependencias y tácticas activa el sistema.")
+    st.markdown("**Traza de prueba interactiva** — ingresa un teorema o problema y ve qué conceptos, dependencias y tácticas activa el sistema.")
 
     # ── Precargar textarea y detectar auto-ejecución ───────────────────────────
     _auto_run = False
@@ -2654,14 +2654,14 @@ with tab7:
                           disabled=not (query_input and query_input.strip()))
 
     if (run_trace or _auto_run) and query_input and query_input.strip():
-        with st.spinner("Calculando subred de skills activada..."):
+        with st.spinner("Calculando la subred de conceptos activada..."):
             fig, n_act, n_total, procedencia = fig_proof_trace(
                 query_input.strip())
         st.pyplot(fig, width="stretch")
         plt.close(fig)
 
         st.caption(
-            f"**{n_act}** skills directamente activados · "
+            f"**{n_act}** conceptos directamente activados · "
             f"**{n_total}** nodos en la subred total (dependencias + tácticas) · "
             f"Aristas: gris=dependencia, azul=traducción, salmón=analogía"
         )
@@ -2692,7 +2692,7 @@ with tab7:
             )
 
         st.info(
-            "🟡 nodo dorado = skill que enganchó tu consulta · "
+            "🟡 nodo dorado = concepto que enganchó tu consulta · "
             "🟣 nodo índigo = dependencia que hace falta debajo · "
             "🟢 nodo verde = táctica / estrategia Lean"
         )
@@ -3205,7 +3205,7 @@ with tab11:
     # ── la fibracion ───────────────────────────────────────────────────
     st.markdown("#### El funtor existe; la fibración no")
     st.caption(
-        "Que π : Skills → Áreas sea funtor dice que está bien definida, no "
+        "Que π : Conceptos → Áreas sea funtor dice que está bien definida, no "
         "que la base sirva: un funtor constante también cumple las dos leyes. "
         "La condición que sí lo dice es la de **fibración**, demostrada en "
         "`MetamathProver/CategoryFoundations/Fibracion.lean` (0 sorry)."
@@ -3228,7 +3228,7 @@ with tab11:
             f"{_fb['morfismos_que_cruzan']} morfismos generan "
             f"{_fb['relaciones_entre_areas_por_clausura']} relaciones entre "
             "áreas al cerrar transitivamente. La base **afirma de más**, y el "
-            "93 % de los objetos no tiene ni un skill del área de abajo por "
+            "93 % de los objetos no tiene ni un concepto del área de abajo por "
             "debajo.")
         # ESTA LINEA DECIA «faltan morfismos que crucen», Y EL PROPIO REPO LO
         # REFUTA. `scripts/base_no_es_un_orden.py` demuestra que la clausura

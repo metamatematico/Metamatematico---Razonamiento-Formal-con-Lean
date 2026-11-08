@@ -67,10 +67,38 @@ class CierrePorEstado:
     #: el bloque que se probó en ESTE sorry; es lo que se escribe si cerró
     #: sin marca, porque entonces no se sabe qué rama ganó
     bloque: str = ""
+    #: si ganó una búsqueda (`exact?`, `apply?`), lo que Lean encontró: «exact
+    #: complete_of_compact». Es lo que se escribe en la prueba compuesta; la
+    #: búsqueda literal queda como respaldo (ver `resolver`)
+    sugerencia: str = ""
 
     @property
     def cerrado(self) -> bool:
         return self.motivo in ("cierra", "sin_marca")
+
+
+#: «Try this: [apply] exact complete_of_compact». El término puede venir partido
+#: en varias líneas; se junta en una, que dentro de un término Lean lee igual.
+_SUGERENCIA = re.compile(r"Try this:\s*(?:\[\w+\]\s*)?((?:exact|refine|apply)\s[\s\S]+)")
+#: las búsquedas cuya ganancia es lo que encontraron, no ellas mismas
+_BUSQUEDAS = ("exact?", "apply?")
+
+
+def sugerencia_de(mensajes, ganadora: str) -> str:
+    """Lo que encontró la búsqueda que ganó, en una línea; "" si no hay.
+
+    POR QUÉ (07-11-2026): la prueba compuesta llevaba `exact?` literal. Lean la
+    acepta —la búsqueda vuelve a correr y vuelve a encontrar—, pero al alumno
+    se le enseñaba una prueba que no dice qué lema la cierra, y cada
+    verificación repetía la búsqueda.
+    """
+    if ganadora not in _BUSQUEDAS:
+        return ""
+    for m in mensajes or []:
+        mm = _SUGERENCIA.search(str((m or {}).get("data") or ""))
+        if mm:
+            return " ".join(mm.group(1).split())
+    return ""
 
 
 def ganadora_de(mensajes) -> str:
@@ -110,7 +138,8 @@ def cerrar_sorries(sesion, codigo: str, orden, env=None,
         t = sesion.tactica(bloque, s["proofState"], **kw)
         if t.clase == "cierra":
             g = ganadora_de(t.mensajes)
-            c = CierrePorEstado("cierra" if g else "sin_marca", ganadora=g)
+            c = CierrePorEstado("cierra" if g else "sin_marca", ganadora=g,
+                                sugerencia=sugerencia_de(t.mensajes, g))
         elif "TIMEOUT" in t.error:
             # la sesión queda inservible tras un timeout: ver SesionLean._pide
             c = CierrePorEstado("agotada", error=t.error)
@@ -128,7 +157,7 @@ _SORRY = re.compile(r"\bsorry\b")
 
 
 def ensamblar(codigo: str, cierres, bloque: str = "",
-              parcial: bool = False) -> Optional[str]:
+              parcial: bool = False, con_sugerencias: bool = True) -> Optional[str]:
     """El código con cada sorry sustituido por la táctica que lo cerró.
 
     None si algún sorry no se cerró: una prueba parcial no se manda a
@@ -137,7 +166,8 @@ def ensamblar(codigo: str, cierres, bloque: str = "",
     SORRY por los demás—, y hace falta al menos uno cerrado.
 
     Si la sesión cerró sin marca —no se sabe qué rama ganó— se escribe el
-    bloque entero, que es lo que cerró.
+    bloque entero, que es lo que cerró. Si ganó una búsqueda (`exact?`), se
+    escribe lo que encontró, salvo con `con_sugerencias=False`.
 
     La posición la da el REPL (línea 1-indexada, columna 0-indexada) y se
     comprueba que ahí haya de verdad un `sorry`: si no casa, None, en vez de
@@ -151,7 +181,8 @@ def ensamblar(codigo: str, cierres, bloque: str = "",
     # de atrás hacia delante, para que sustituir no mueva las posiciones
     for c in sorted((c for c in cierres if c.cerrado),
                     key=lambda c: (c.linea or 0, c.columna or 0), reverse=True):
-        tac = c.ganadora or c.bloque or bloque
+        tac = ((c.sugerencia if con_sugerencias else "")
+               or c.ganadora or c.bloque or bloque)
         if not tac or not _sustituye(lineas, c.linea, c.columna, tac):
             return None
     return "\n".join(lineas)
@@ -217,7 +248,8 @@ def cerrar_sorries_por_comando(sesion, codigo: str, orden, env=None,
                     # duro costaría un compilado de confirmación para nada.
                     c = CierrePorEstado("no_cierra", error="%s admitió con sorry" % g)
                 else:
-                    c = CierrePorEstado("cierra" if g else "sin_marca", ganadora=g)
+                    c = CierrePorEstado("cierra" if g else "sin_marca", ganadora=g,
+                                        sugerencia=sugerencia_de(t.mensajes, g))
             c.segundos = t.segundos
         c.linea, c.columna, c.bloque = pos.get("line"), pos.get("column"), bloque
         cierres.append(c)
@@ -344,6 +376,13 @@ async def resolver(codigo: str, cliente, orden_de) -> Optional[dict]:
     from nucleo.lean.client import LeanResultStatus
     texto = cliente._normalize_code(codigo)
     cab, cuerpo, lineas_cab = partir(texto)
+    if cab.strip() == "import Mathlib":
+        # MATHLIB ENTERO NO VA A LA SESIÓN (07-11-2026). La consulta compila
+        # con Mathlib entero (ver `client.con_mathlib_entero`), y ese entorno
+        # en el REPL se come la memoria que `SesionCompartida` reserva para
+        # las cabeceras recortadas. Es un camino raro —solo tras un ERROR que
+        # la cabecera recortada no podía resolver—: que lo haga el fichero.
+        return None
     comp = compartida()
     with comp.cerrojo:
         try:
@@ -368,18 +407,33 @@ async def resolver(codigo: str, cliente, orden_de) -> Optional[dict]:
     if err or not cierres:
         return None
     ganadoras = [c.ganadora or "first|" for c in cierres if c.cerrado]
+    compuesto = None
     if ganadoras:
-        ens = ensamblar(cuerpo, cierres, parcial=True)
-        if ens is None:
-            return None
-        r = await cliente.check_code("\n".join(lineas_cab) + "\n" + ens)
         todos = len(ganadoras) == len(cierres)
-        confirma = r.is_success if todos else (
-            r.status == LeanResultStatus.SORRY and not r.get_first_error())
+        confirma = False
+        # Primero con lo que ENCONTRARON las búsquedas (`exact complete_of_
+        # compact` en vez de `exact?`); si el fichero no lo confirma —el texto
+        # sugerido no siempre se vuelve a leer igual—, con las búsquedas
+        # literales, que es lo que cerró en la sesión.
+        intentos = (True, False) if any(c.sugerencia for c in cierres) else (True,)
+        for con_sug in intentos:
+            ens = ensamblar(cuerpo, cierres, parcial=True, con_sugerencias=con_sug)
+            if ens is None:
+                return None
+            compuesto = "\n".join(lineas_cab) + "\n" + ens
+            r = await cliente.check_code(compuesto)
+            confirma = r.is_success if todos else (
+                r.status == LeanResultStatus.SORRY and not r.get_first_error())
+            if confirma:
+                break
         if not confirma:
             logger.warning("cascada por estado: la sesión cerró %d sorry y el "
                            "fichero no lo confirma; decide el fichero",
                            len(ganadoras))
             return None
+        if not todos:
+            compuesto = None
+    # `codigo`: si se cerraron TODOS, la prueba entera con cada cierre en su
+    # sitio, tal como el fichero la verificó (check_code en modo estricto).
     return {"cerrados": len(ganadoras), "total": len(cierres),
-            "ganadoras": ganadoras}
+            "ganadoras": ganadoras, "codigo": compuesto}

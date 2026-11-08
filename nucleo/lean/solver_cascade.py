@@ -414,6 +414,9 @@ class CascadeResult:
     replacement_code: Optional[str] = None
     solvers_tried: int = 0
     lean_result: Optional[LeanResult] = None
+    #: el fichero ENTERO que Lean compiló con éxito: con un solo `sorry`, es la
+    #: prueba completa. `replacement_code` es solo la táctica.
+    codigo: Optional[str] = None
 
 
 class SolverCascade:
@@ -515,6 +518,7 @@ class SolverCascade:
                     replacement_code=solver,
                     solvers_tried=solvers_tried,
                     lean_result=result,
+                    codigo=modified_code,
                 )
 
             # Sin esto la cascada agotada es indistinguible entre "el enunciado
@@ -577,12 +581,13 @@ class SolverCascade:
                 logger.debug("cascada de un tiro: cerro sin marca ELEGIDA")
                 return CascadeResult(
                     success=True, solver="first|", replacement_code="first|",
-                    solvers_tried=len(orden), lean_result=result)
+                    solvers_tried=len(orden), lean_result=result,
+                    codigo=modified_code)
             pos = orden.index(ganadora) + 1 if ganadora in orden else len(orden)
             logger.info("Solver cascade (un compilado): %s cerro", ganadora)
             return CascadeResult(
                 success=True, solver=ganadora, replacement_code=ganadora,
-                solvers_tried=pos, lean_result=result)
+                solvers_tried=pos, lean_result=result, codigo=modified_code)
 
         err = " ".join((result.get_first_error() or "").split())[:200]
         logger.debug(
