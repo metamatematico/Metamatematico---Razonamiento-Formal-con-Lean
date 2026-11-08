@@ -172,7 +172,7 @@ flechas a mano                        %(tot)3d pares
     navegación                        %(ev)3d     ni definición, ni grano, ni teorema
     narrativa conjuntista             %(en)3d     salen de zfc-axioms o de sets: se muestran
     enseñanza contra Lean             %(ens)3d     %(enss)s
-pertenencias área→concepto            %(np)3d     todas verdaderas · nulo %(pn)s
+%(fila_econf)spertenencias área→concepto            %(np)3d     todas verdaderas · nulo %(pn)s
 área → módulo                         %(nk)3d     todas contenidas · nulo %(kn)s
 ```
 
@@ -224,6 +224,13 @@ decide ejecutándola en la categoría de estados de prueba.
         fila_lnv=("    navegación: Lean no la ve         %3d     pendientes de curación (abajo)\n"
                   % lean["navegación"]) if lean.get("navegación") else "",
         ev=est.get("navegación", 0), en=est.get("narrativa", 0),
+        # Las flechas de estudio que Lean confirma. Sin esta fila el bloque
+        # del orden de estudio no sumaba su total: el 31-10 se escribió a mano
+        # en el README, y se perdía en cuanto el README se regeneraba.
+        fila_econf=("    verdaderas                        %3d     certificadas: afirma (%s)\n"
+                    % (est["verdadera"], ", ".join("%s ⇒ %s" % (a, b) for a, b, _c
+                                                   in le["estudio_que_lean_confirma"]))
+                    if est.get("verdadera") else ""),
         pok=sum(1 for x in v["proyeccion"].values() if x["coincide"] is True),
         pmal=sum(1 for x in v["proyeccion"].values() if x["coincide"] is False),
         fuera=v["fuera_de_esta_pasada"].get("traducción a táctica o estrategia", 0),
@@ -676,17 +683,16 @@ def carcaj() -> str:
     else:
         frase += ", y no falta ninguna."
     return rellenar("""
-### La metacategoría: su sintaxis, su transcripción y el mapa de Lean
+### El grafo de conceptos, su transcripción y el mapa de Lean
 
 Lean no decide aquí la estructura entera, y es a propósito. Lo que
-construimos es una **metacategoría de conceptos**: una teoría escrita en el
-lenguaje de ETCC, la teoría elemental de la categoría de las categorías de
-Lawvere, en la que cada concepto es una categoría y cada flecha un funtor, con
-ET2CC —su versión 2-categórica— como extensión cuando las flechas paralelas
-lleven 2-celdas. Su sintaxis es un **carcaj de conceptos**, que presenta tres
-categorías de conceptos; su semántica es la traducción a `Cat` de Mathlib
-(`CategoryFoundations/CarcajEnCat.lean`). Los conceptos, el orden de estudio y
-la narrativa son nuestros. Lean y Mathlib son los mapas que la robustecen:
+construimos es un **grafo de conceptos**. Como objeto matemático es un carcaj
+—conceptos y flechas entre ellos— que presenta tres categorías de conceptos.
+Leído en `Cat` de Mathlib, cada concepto es una categoría y cada flecha pide
+un funtor: esa lectura es la **metacategoría de conceptos**, y Lean comprueba
+qué flechas lo tienen (`CategoryFoundations/CarcajEnCat.lean` y
+`Verdad/CarcajEnCatCertificado.lean`). Los conceptos, el orden de estudio y la
+narrativa son nuestros. Lean y Mathlib son los mapas que lo robustecen:
 arbitran si lo que afirma de la matemática es verdad, señalan lo que le falta y
 dejan ver lo que es solo suyo.
 

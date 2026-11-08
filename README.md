@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1593_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1613_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -84,7 +84,7 @@ directo.
 
 ```
                             antes    después
-activan alguna skill         9/24      11/24     ← 24 consultas reales
+activan algún concepto       9/24      11/24     ← 24 consultas reales
 abren alguna área            3/24       9/24
 ```
 
@@ -393,7 +393,7 @@ Lo que dice, más allá del recuento:
   perdido, `homological-algebra ⇒ homological-algebra-cat`: Lean construye al
   revés, y en el orden de estudio manda ella. Dos guardas vigilan la
   separación: que ninguna dependencia de Lean sea navegación, y que ninguna
-  flecha de estudio la confirme Lean (1). La primera se cumple.
+  flecha de estudio la confirme Lean (2). La primera se cumple.
 - **La narrativa conjuntista se muestra, y Lean la respalda por dentro.**
   `sets → monoids` o `zfc-axioms → area-algebra` no son dependencias que Lean
   vea: Mathlib construye sobre tipos, y los axiomas de ZFC no son su suelo
@@ -409,7 +409,7 @@ Lo que dice, más allá del recuento:
   `schemes` resultan ser dos nodos para un solo objeto de Lean, `Scheme`.
 - **Ampliar la definición de verdad por otro lado gana poco.** Admitir «b es
   instancia de a» añadiría 6 flechas (nulo 2,7 %); «de a se construye b»,
-  10 (nulo 2,9 %); las dos juntas, 14, con un nulo del 4,3 %. Las tres
+  10 (nulo 2,9 %); las dos juntas, 14, con un nulo del 4,2 %. Las tres
   pasarían la puerta, y ninguna se adopta: están medidas en `data/verdad.json` y
   no certifican nada.
 - **La proyección a la base, vista por Lean**: en 106 conceptos el área
@@ -477,7 +477,7 @@ grano, un escalón                        39,9 %      2,5 %     15,6   pasa
 grano, toda la jerarquía                 41,9 %      5,4 %      7,7   no pasa   
 teorema, en el tipo                      76,3 %     20,8 %      3,7   no pasa   
 teorema, fuera de las instancias         69,0 %     15,7 %      4,4   no pasa   
-teorema, como conclusión                 53,2 %      6,3 %      8,5   no pasa   
+teorema, como conclusión                 53,2 %      6,3 %      8,4   no pasa   
 teorema, como conclusión, de b           51,2 %      2,9 %     17,9   pasa   nulo nuevo
 teorema, como conclusión, del directorio   46,8 %      2,0 %     23,1   pasa   nulo nuevo
 ```
@@ -517,7 +517,7 @@ grano y 6 de teorema —certificadas desde el 02-10, y con ellas sobreviven
 | `homological-algebra → derived-category` | navegación | no | 3 | 17 teoremas los mencionan; ninguno concluye uno desde el otro |
 | `probability-theory → ergodic-theory` | navegación | no | 2 | ningún teorema menciona a los dos |
 | `algebraic-number-theory → number-fields` | navegación | no | 1 | 327 teoremas los mencionan, uno solo como instancia |
-| `complex-analysis → complex-geometry` | navegación | no | 1 | 6 teoremas los mencionan, uno solo como instancia |
+| `complex-analysis → complex-geometry` | navegación | no | 1 | 1 teorema los menciona; no concluye uno desde el otro |
 | `differential-geometry → complex-geometry` | navegación | no | 1 | 44 teoremas los mencionan, uno solo como instancia |
 | `functional-analysis → operator-theory` | navegación | no | 1 | 1 teorema los menciona, uno solo como instancia |
 | `functors → algebraic-geometry` | navegación | no | 1 | 200 teoremas los mencionan; ninguno concluye uno desde el otro |
@@ -692,17 +692,16 @@ que pasan por él son infinitos: `multiplicidad_declarada.py` corta las firmas
 en 4 construcciones. Las filas «los colímites de cada orden» y «predecesores
 en cada lectura» valen hasta ahí y no están certificadas.
 
-### La metacategoría: su sintaxis, su transcripción y el mapa de Lean
+### El grafo de conceptos, su transcripción y el mapa de Lean
 
 Lean no decide aquí la estructura entera, y es a propósito. Lo que construimos
-es una **metacategoría de conceptos**: una teoría escrita en el lenguaje de
-ETCC, la teoría elemental de la categoría de las categorías de Lawvere, en la
-que cada concepto es una categoría y cada flecha un funtor, con ET2CC —su
-versión 2-categórica— como extensión cuando las flechas paralelas lleven
-2-celdas. Su sintaxis es un **carcaj de conceptos**, que presenta tres
-categorías de conceptos; su semántica es la traducción a `Cat` de Mathlib
-(`CategoryFoundations/CarcajEnCat.lean`). Los conceptos, el orden de estudio y
-la narrativa son nuestros. Lean y Mathlib son los mapas que la robustecen:
+es un **grafo de conceptos**. Como objeto matemático es un carcaj —conceptos y
+flechas entre ellos— que presenta tres categorías de conceptos. Leído en `Cat`
+de Mathlib, cada concepto es una categoría y cada flecha pide un funtor: esa
+lectura es la **metacategoría de conceptos**, y Lean comprueba qué flechas lo
+tienen (`CategoryFoundations/CarcajEnCat.lean` y
+`Verdad/CarcajEnCatCertificado.lean`). Los conceptos, el orden de estudio y la
+narrativa son nuestros. Lean y Mathlib son los mapas que lo robustecen:
 arbitran si lo que afirma de la matemática es verdad, señalan lo que le falta
 y dejan ver lo que es solo suyo.
 
@@ -905,9 +904,9 @@ docstrings de su zona       3,57 %    →     3,57 %
 Herald de su zona           0,00 %    →     0,00 %
 ```
 
-Lo que **la puerta no mide** se midió aparte, y obligó a una corrección. Las
-cuatro primeras skills eligen los módulos que importa Lean, y las cinco
-primeras van de contexto al prompt. El concepto de los monoides con cero se
+Lo que **la puerta no mide** se midió aparte, y obligó a una corrección. Los
+cuatro primeros conceptos eligen los módulos que importa Lean, y los cinco
+primeros van de contexto al prompt. El concepto de los monoides con cero se
 llamaba `groups-with-zero`, y el token «groups» lo metía entre las cuatro
 primeras en 7 de los 371 ejercicios de ProofNet, todos de grupos: ganaba los
 empates porque es de nivel 1, y el cargador ordena por nivel. Se llama
@@ -1040,28 +1039,37 @@ de empatar con un prior de frecuencia (9,4 % contra 9,2 %) a superarlo
 
 ---
 
-## 5. Lean: cuatro caminos, ocho veredictos
+## 5. Lean: cinco caminos, ocho veredictos
 
-Hay que separar dos cosas que se confundían. Lo que Lean dice abre **cuatro
-caminos**, y tres de ellos siguen trabajando; sólo al final hay un veredicto.
+Hay que separar dos cosas que se confundían. Lo que Lean dice abre **cinco
+caminos**, y cuatro de ellos siguen trabajando; sólo al final hay un veredicto.
 
 | lo que dice Lean | qué pasa después |
 |---|---|
-| falta un módulo | se repara el encabezado y se reintenta **una vez** |
-| error semántico | el error vuelve al LLM, **máximo 2 rondas** |
-| queda un `sorry` | entra la cascada de 12 tácticas, sobre la sesión viva de Lean |
+| falta un módulo | se repara el encabezado y se reintenta, **hasta tres rondas** |
+| un error que sigue | se compila otra vez con `import Mathlib` **entero**, antes de gastar en la revisión; si así compila, la consulta sigue con Mathlib entero |
+| error semántico | el error vuelve al LLM, **máximo 2 rondas**; si lo que escribe da error, otra vez con Mathlib entero |
+| queda un `sorry` | entra la cascada de 12 tácticas, sobre la sesión viva de Lean; si cierra **todos**, la prueba compuesta se compila entera y el veredicto sale de ella |
 | acepta el archivo | pasa directo al veredicto |
 
-Los dos reintentos **sólo se aceptan si mejoran**: nunca se sustituye un
+Los reintentos **sólo se aceptan si mejoran**: nunca se sustituye un
 resultado por otro peor.
+
+El reintento con Mathlib entero existe porque la cabecera recortada —la que
+hace compilar en ~15 s en vez de ~61 s— no trae todo, y lo que falta no
+siempre da un error que lo nombre: una instancia (`UniformSpace ℝ`) da «failed
+to synthesize», una notación (`∫`) da «expected token». Medido el 07-11-2026
+sobre los 40 ERROR de la campaña del 29-10
+(`data/reintento_con_mathlib_entero_2026-11-07.json`); lo gobierna el decisor
+como `mathlib_entero_ante_error`.
 
 Y que Lean compile no significa que haya demostrado lo que se preguntó. El
 veredicto final tiene ocho estados, y va **delante** del texto.
 
 | veredicto | qué significa |
 |---|---|
-| **`verificado`** | hay teorema, lo prueba, y es el que se preguntó |
-| **`parcial`** | la estructura compila; la cascada intentó cerrar el `sorry` |
+| **`verificado`** | hay teorema, lo prueba, y es el que se preguntó; vale igual si los `sorry` del modelo los cerró la cascada y Lean compiló la prueba completa |
+| **`parcial`** | la estructura compila y queda algún `sorry` que la cascada no pudo cerrar |
 | **`refutado`** | Lean verificó la **negación** del enunciado |
 | **`sin_teorema`** | Lean aceptó el archivo, pero no contiene ningún teorema |
 | **`vacuo`** | hay teorema y compila, pero su conclusión es `True`: no dice nada |
@@ -1089,8 +1097,8 @@ lo mismo acierta el 79 %.
 | Vocabulario contra ProofNet<br><sub>371 ejercicios con formalización de oro · `concepto`, k=2</sub> | 21,5 % precisión<br>18,3 % cobertura | 1,45 %<br>3,3 % | **14,8× · aporta** |
 | El sistema entero contra el modelo solo<br><sub>392 consultas en castellano · las dos ramas compiladas igual · verificado y fiel, con juez (Claude Haiku 5.5)</sub> | 153 de 392<br><sub>39,0 %</sub> | 122 de 392<br><sub>el modelo solo, un intento</sub> | **+7,9 puntos · p = 0,001 · aporta** |
 | El vocabulario del grafo dentro del sistema<br><sub>las 285 consultas donde el grafo ofrece nombres · con frente a sin</sub> | 107 de 285 | 107 de 285<br><sub>sin el vocabulario</sub> | **p = 1,0 · no se distingue** |
-| Flechas **curadas** contra el DAG real<br><sub>179 aristas `skill→skill` medibles · DAG de 24 209 aristas · por lectura, cada una con su nulo: las de Lean 92,2 % contra 50,1 % (1,84×), las de estudio 58,4 % contra 35,8 % (1,63×)</sub> | 77,7 % confirmadas<br><sub>139/179</sub> | 40,1 %<br><sub>nulo emparejado</sub> | **1,94× · aporta** |
-| Costura de **cobertura** contra el DAG<br><sub>9 aristas `skill→módulo` medibles</sub> | 100 % confirmadas<br><sub>9/9</sub> | **100 %** | **1,00× · no dice nada** |
+| Flechas **curadas** contra el DAG real<br><sub>179 aristas `concepto→concepto` medibles · DAG de 24 209 aristas · por lectura, cada una con su nulo: las de Lean 92,2 % contra 50,1 % (1,84×), las de estudio 58,4 % contra 35,8 % (1,63×)</sub> | 77,7 % confirmadas<br><sub>139/179</sub> | 40,1 %<br><sub>nulo emparejado</sub> | **1,94× · aporta** |
+| Costura de **cobertura** contra el DAG<br><sub>10 aristas `concepto→módulo` medibles</sub> | 100 % confirmadas<br><sub>10/10</sub> | **100 %** | **1,00× · no dice nada** |
 | Orden de la cascada — el TacticRanker<br><sub>1 530 casos que no vio · n-gramas + 74 rasgos del estado</sub> | 1,57 posiciones | **2,44** | **aporta · 3,7× menos compilados** |
 | La cascada sobre la sesión de Lean<br><sub>30 casos · los 21 que no cierran</sub> | 40,4 s | 276 s | **aporta · mismos cierres** |
 | Selección de premisas<br><sub>sin los `@[simp]`, que simp ya tiene</sub> | 14,0 % cobertura | 11,7 % | mejora pequeña |
@@ -1098,7 +1106,7 @@ lo mismo acierta el 79 %.
 | Nombres de los nodos generados<br><sub>447 identificadores, preguntados al entorno de Lean</sub> | 221 existen | — | **226 no son un término** |
 | Revisión de sintaxis de la consulta<br><sub>23 243 enunciados de LeanWorkbook, todos correctos</sub> | 3,6 % falsos positivos<br>60,8 % de caza | 3,6 % (moneda) | **+57,3 puntos · aporta** |
 | N-gramas **+** rasgos del árbol → premisas<br><sub>22 117 enunciados · el 80,9 % es de LAS DOS juntas: los 68 rasgos añaden +4,1 puntos sobre los n-gramas solos (76,8 %)</sub> | 80,9 % cobertura | 56,6 % (los 6 más citados) | **1,43× · aporta** |
-| Fibración π : Skills → Áreas<br><sub>7032 pares (objeto, área debajo)</sub> | 0,3 % se levanta | 4,0 % (áreas al azar) | **peor que el azar** |
+| Fibración π : Conceptos → Áreas<br><sub>7032 pares (objeto, área debajo)</sub> | 0,3 % se levanta | 4,0 % (áreas al azar) | **peor que el azar** |
 
 ```bash
 python scripts/recuperacion_contra_proofnet.py    # vocabulario
@@ -1257,7 +1265,7 @@ tienes no es medirlo. La de ahora es la de ProofNet, que sí trae
 formalizaciones de oro.
 
 **Lo que queda gobernado.** El decisor sigue decidiendo qué corre —hoy, con
-Lean disponible, siete capacidades de trece— y sigue dejando fuera lo que no
+Lean disponible, nueve capacidades de quince— y sigue dejando fuera lo que no
 tiene evidencia y cuesta: el lazo por pasos, φ, el bloque estructural del
 prompt. Que ninguna fila diga ya «no bate al nulo» no es que la regla se haya
 relajado: es que lo que perdía se quitó.
@@ -1294,7 +1302,7 @@ el sello de «verificado» sobre un enunciado que nadie pidió. Nunca bloquea.
 
 ### 6quater. La fibración: el funtor existe, la fibración no
 
-Que π : Skills → Áreas sea funtor está verificado y **no basta**: un funtor
+Que π : Conceptos → Áreas sea funtor está verificado y **no basta**: un funtor
 que manda todo a un punto también cumple las dos leyes. La condición que dice
 que la base *sirve* es la de fibración, demostrada en
 `MetamathProver/CategoryFoundations/Fibracion.lean` (0 sorry).
@@ -1377,7 +1385,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1593 tests en 85 suites.** Los que más valen no comprueban que el código
+**1613 tests en 86 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1448,7 +1456,7 @@ cobertura es del 14 %, o sea una de cada siete, y una prueba las necesita
 **Tres emparejadores fallaron, y la causa no era el emparejador.** Búsqueda
 plana 43,9 %, descenso anclado en pilares 11,8 %, embeddings 11,9 % — los tres
 por debajo del 79,4 % de decir siempre «álgebra». Para `(a+b)² = a²+2ab+b²`
-**no existía el nodo**: las 35 skills de álgebra eran todas álgebra abstracta.
+**no existía el nodo**: los 35 conceptos de álgebra eran todos de álgebra abstracta.
 
 **Podar por área tampoco sirve, ni acertando el área.** Con localización
 *perfecta* la cobertura sube de 6,0 % a 6,8 %; el modelo nulo da 9,8 %. Afinar
@@ -1661,7 +1669,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           438 teoremas Lean · 40 archivos
-tests/                    1593 tests en 85 suites
+tests/                    1613 tests en 86 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```
@@ -1678,10 +1686,10 @@ efecto techo, no concluyente.
 
 **Identificado y sin arreglar.**
 
-- ~~El emparejamiento consulta→concepto: 15 de 24 consultas reales no activan
-  ninguna skill.~~ **Arreglado** — el silencio pasó del 27,1 % al 5,8 % sobre
-  3 000 consultas. Lo que queda: no hay lematización, así que `primos` sigue sin
-  casar con `primo`.
+- **El emparejamiento consulta→concepto deja sin concepto el 37 %** de 3 000
+  consultas etiquetadas, con 2,22 conceptos por consulta de media, desde que el
+  28-10-2026 dejó de elegir módulos; antes, el 7,7 % y 6,95. Y no hay
+  lematización, así que `primos` sigue sin casar con `primo`.
 - **Los pasos 1 y 3 no son independientes.** El 3 reusa el `context` del 1
   (`core.py:2513`), así que si el emparejamiento falla, el 3 hereda el fallo. Se
   venían describiendo como tres actuaciones separadas y son dos más una.

@@ -70,7 +70,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--grafo); outline-of
 h1,h2,h3,h4{font-family:var(--display); font-weight:600; text-wrap:balance;
             color:var(--text); margin:0}
 code,.mono{font-family:var(--mono)}
-code{font-size:.88em}
+code{font-size:.88em; overflow-wrap:anywhere}
 
 .shell{display:grid; grid-template-columns:262px minmax(0,1fr);
        max-width:1240px; margin:0 auto}
@@ -247,7 +247,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     <li><a href="#arquitectura">La arquitectura por capas</a></li>
     <li><a href="#capas">Las dos capas de conocimiento</a></li>
     <li><a href="#grafo">El grafo: anatomía</a></li>
-    <li><a href="#categorias">La metacategoría: sintaxis, transcripción y el mapa de Lean</a></li>
+    <li><a href="#categorias">El grafo de conceptos, su transcripción y el mapa de Lean</a></li>
     <li><a href="#fibra">La base y las fibras</a></li>
     <li><a href="#lista">La lista y los índices</a></li>
     <li><a href="#lean">Lean: caminos y veredictos</a></li>
@@ -260,13 +260,14 @@ svg .sLine{stroke:var(--muted); fill:none}
     <li><a href="#tests">Tests y guardianes</a></li>
     <li><a href="#lazo">El lazo por pasos</a></li>
     <li><a href="#limites">Límites y trabajo abierto</a></li>
+    <li><a href="#deepseek">Lo que se tomó de DeepSeek-Prover V2</a></li>
   </ol>
   <p class="toc-foot">
     367 nodos · 1 687 morfismos<br>
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
     438 teoremas Lean · 0 sorry<br>
-    1593 tests · 85 suites
+    1613 tests · 86 suites
   </p>
 </nav>
 
@@ -310,7 +311,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
       <div><div class="n">438</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">1593</div><div class="l">tests en verde</div></div>
+      <div><div class="n">1613</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -998,7 +999,7 @@ svg .sLine{stroke:var(--muted); fill:none}
   <text class="sTxt sDim" x="698" y="150" font-size="10.5">al fichero</text>
 
   <rect x="16" y="170" width="310" height="62" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-  <text class="sTxt" x="30" y="192" font-size="12.5" font-weight="600">el decisor · 14 capacidades</text>
+  <text class="sTxt" x="30" y="192" font-size="12.5" font-weight="600">el decisor · 15 capacidades</text>
   <text class="sMono sDim" x="30" y="210" font-size="10.5">lee data/ · corre lo que bate a su nulo</text>
   <text class="sMono sDim" x="30" y="225" font-size="10.5">gobierna las dos mitades</text>
 
@@ -1065,7 +1066,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     <div class="nota">
       <b>Lo que sigue fuera, y por qué</b>
       <p>El bloque estructural —prerrequisitos, tácticas sugeridas, concepto
-      compuesto y skills que suelen acompañar, que es lo que el grafo sabe por
+      compuesto y conceptos que suelen acompañar, que es lo que el grafo sabe por
       sus <em>aristas</em>— está escrito y <strong>apagado</strong>. Su efecto
       sólo se ve en lo que el modelo escribe, y eso cuesta una llamada. Este
       repositorio ya ha medido <strong>dos veces</strong> que añadir contenido
@@ -2561,19 +2562,17 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
   </section>
 
   <section id="categorias">
-    <div class="head"><span class="num">08</span><h2>La <span class="g">metacategoría</span>: su sintaxis, su transcripción y el mapa de <span class="v">Lean</span></h2></div>
+    <div class="head"><span class="num">08</span><h2>El <span class="g">grafo de conceptos</span>, su transcripción y el mapa de <span class="v">Lean</span></h2></div>
 
-    <p>Lo que este proyecto construye es una <strong>metacategoría de
-    conceptos</strong>: una teoría escrita en el lenguaje de ETCC, la teoría
-    elemental de la categoría de las categorías de Lawvere, en la que cada
-    concepto es una categoría y cada flecha un funtor, con ET2CC —su versión
-    2-categórica— como extensión cuando las flechas paralelas lleven 2-celdas.
-    Su sintaxis es un <strong>carcaj de conceptos</strong> —el grafo de §7, con
-    sus 367 objetos y sus flechas— y las categorías que presenta; su semántica,
-    la traducción a <code>Cat</code> de Mathlib. Lean y Mathlib no la
-    sustituyen. Son <strong>mapas que la robustecen</strong>: la contrastan con una matemática formalizada que una
-    máquina comprueba, y así le dicen qué de lo que afirma es verdad, qué le
-    falta y qué es solo suyo.</p>
+    <p>Lo que este proyecto construye es un <strong>grafo de conceptos</strong>
+    —el de §7, con sus 367 objetos y sus flechas—. Como objeto matemático es un
+    <strong>carcaj</strong>, y presenta tres categorías de conceptos. Leído en
+    <code>Cat</code> de Mathlib, cada concepto es una categoría y cada flecha
+    pide un funtor: esa lectura es la <strong>metacategoría de
+    conceptos</strong>, y Lean comprueba qué flechas lo tienen. Lean y Mathlib
+    no sustituyen al grafo. Son <strong>mapas que lo robustecen</strong>: lo
+    contrastan con una matemática formalizada que una máquina comprueba, y así
+    le dicen qué de lo que afirma es verdad, qué le falta y qué es solo suyo.</p>
 
     <h3>Qué es un carcaj</h3>
     <p>Un <strong>carcaj</strong> (en inglés, <em>quiver</em>) es lo mínimo que
@@ -3174,7 +3173,7 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
   <text class="sMono" x="752" y="138" font-size="10.5" fill="var(--lean)">`no goals` es el objeto terminal</text>
   <text class="sTxt sDim" x="734" y="192" font-size="12" font-style="italic">Aquí la táctica ES la flecha, y</text>
   <text class="sTxt sDim" x="734" y="210" font-size="12" font-style="italic">compone: el 46,4 % de ellas lo</text>
-  <text class="sTxt sDim" x="734" y="228" font-size="12" font-style="italic">hace. En el grafo de skills no.</text>
+  <text class="sTxt sDim" x="734" y="228" font-size="12" font-style="italic">hace. En el grafo de conceptos no.</text>
   <text class="sMono sDim" x="734" y="256" font-size="10">16 pares paralelos · 72 ramifican</text>
   <text class="sMono sDim" x="734" y="271" font-size="10">13 511 flechas al terminal (53,6 %)</text>
   <text class="sMono sDim" x="734" y="286" font-size="10">no enseña a ELEGIR — ver §19</text>
@@ -3188,7 +3187,7 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
   <text class="sMono" x="34" y="488" font-size="10.5" fill="var(--alerta)" letter-spacing="1.2">MEDIDO SOBRE EL GRAFO REAL — NO ES UNA FIBRACIÓN</text>
   <text class="sTxt sDim" x="34" y="509" font-size="11">24 de 7032 pares admiten levantamiento cartesiano: <tspan font-weight="600">0,3 %</tspan>, frente al <tspan font-weight="600">4,0 %</tspan> que da barajar las áreas al azar. Peor que el azar.</text>
   <text class="sTxt sDim" x="34" y="527" font-size="11">La causa está medida: sólo <tspan font-weight="600">116 de 729</tspan> morfismos de orden cruzan de área, y esos 116 generan <tspan font-weight="600">462</tspan> relaciones entre áreas al cerrar</text>
-  <text class="sTxt sDim" x="34" y="543" font-size="11">transitivamente. La base afirma de más: el <tspan font-weight="600">93 %</tspan> de los objetos no tiene ni un skill del área de abajo por debajo.</text>
+  <text class="sTxt sDim" x="34" y="543" font-size="11">transitivamente. La base afirma de más: el <tspan font-weight="600">93 %</tspan> de los objetos no tiene ni un concepto del área de abajo por debajo.</text>
 </svg>
       </div>
       <figcaption><b>Fig. 8 —</b> La estructura fibrada. La definición de
@@ -3332,19 +3331,20 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
   </section>
 
   <section id="lean">
-    <div class="head"><span class="num">11</span><h2><span class="v">Lean</span>: cuatro caminos, ocho veredictos</h2></div>
+    <div class="head"><span class="num">11</span><h2><span class="v">Lean</span>: cinco caminos, ocho veredictos</h2></div>
 
     <p>Hay dos cosas que conviene no mezclar. Lo que Lean <em>dice</em> abre
-    <strong>cuatro caminos</strong>, y tres de ellos siguen trabajando. El
+    <strong>cinco caminos</strong>, y cuatro de ellos siguen trabajando. El
     <em>veredicto</em> viene después, y no coincide con «compiló».</p>
 
     <div class="tabla">
       <table>
         <thead><tr><th>lo que dice Lean</th><th>qué pasa después</th></tr></thead>
         <tbody>
-          <tr><td><span class="pill">falta un módulo</span></td><td>se repara el encabezado y se reintenta <strong>una vez</strong></td></tr>
-          <tr><td><span class="pill">error semántico</span></td><td>el error estructurado vuelve al modelo, <strong>máximo 2 rondas</strong></td></tr>
-          <tr><td><span class="pill">queda un <code>sorry</code></span></td><td>entra la cascada de 12 tácticas</td></tr>
+          <tr><td><span class="pill">falta un módulo</span></td><td>se repara el encabezado y se reintenta, <strong>hasta tres rondas</strong></td></tr>
+          <tr><td><span class="pill">un error que sigue</span></td><td>se compila otra vez con <code>import Mathlib</code> <strong>entero</strong>, antes de gastar en la revisión; si así compila, la consulta sigue con Mathlib entero, cascada incluida</td></tr>
+          <tr><td><span class="pill">error semántico</span></td><td>el error estructurado vuelve al modelo, <strong>máximo 2 rondas</strong>; si lo que escribe el modelo da error, se prueba otra vez con Mathlib entero</td></tr>
+          <tr><td><span class="pill">queda un <code>sorry</code></span></td><td>entra la cascada de 12 tácticas; si cierra <strong>todos</strong>, la prueba compuesta se compila entera y el veredicto sale de ella</td></tr>
           <tr><td><span class="pill v">acepta el archivo</span></td><td>pasa directo al árbol de veredicto</td></tr>
         </tbody>
       </table>
@@ -3451,8 +3451,8 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
       <table>
         <thead><tr><th>veredicto</th><th>qué significa exactamente</th></tr></thead>
         <tbody>
-          <tr><td><span class="pill v">verificado</span></td><td>hay teorema, Lean lo prueba, no es vacuo y no es la negación de lo pedido</td></tr>
-          <tr><td><span class="pill l">parcial</span></td><td>la estructura compila y queda un <code>sorry</code>; la cascada intentó cerrarlo</td></tr>
+          <tr><td><span class="pill v">verificado</span></td><td>hay teorema, Lean lo prueba, no es vacuo y no es la negación de lo pedido; vale igual si los <code>sorry</code> del modelo los cerró la cascada y Lean compiló la prueba completa</td></tr>
+          <tr><td><span class="pill l">parcial</span></td><td>la estructura compila y queda algún <code>sorry</code> que la cascada no pudo cerrar</td></tr>
           <tr><td><span class="pill g">refutado</span></td><td>Lean verificó la <strong>negación</strong> del enunciado — el enunciado pedido es falso</td></tr>
           <tr><td><span class="pill g">sin_teorema</span></td><td>Lean aceptó el archivo, pero no contiene ningún teorema</td></tr>
           <tr><td><span class="pill g">vacuo</span></td><td>hay teorema y compila, pero su conclusión es exactamente <code>True</code>: no afirma nada</td></tr>
@@ -3509,9 +3509,23 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
       norma gana 4 y pierde 1 (<code>data/normas_en_la_cabecera.json</code>);
       el campo no cambia nada en los bancos y arregla la consulta que lo
       destapó (<code>data/campos_en_la_reparacion.json</code>). Cada notación
-      que falta es un caso nuevo —la que pierde la norma es <code>∑'</code>—,
-      y la salida general, reintentar con Mathlib entera cuando el error no
-      nombra nada, sigue pendiente de decidir.</p>
+      que falta es un caso nuevo —la que pierde la norma es <code>∑'</code>—.</p>
+      <p><strong>La salida general se decidió el 07-11-2026: reintentar con
+      Mathlib entero.</strong> Al medir los 40 ERROR de la campaña del 29-10
+      por el camino servido, con el reintento <strong>17 pasan a compilar sin
+      errores</strong>: 5 como prueba completa —4 fieles según el juez— y 12
+      como <code>sorry</code> con el enunciado ya bien; sin él, 3
+      (<code>data/reintento_con_mathlib_entero_2026-11-07.json</code>). Eran
+      instancias que la cabecera recortada no trae —<code>UniformSpace ℝ</code>,
+      <code>Star</code>, <code>BaireSpace</code>— y notaciones como
+      <code>∫</code>, que Lean rechaza con «expected token». Ni la reparación ni
+      el modelo podían arreglarlo, porque el mensaje no nombra lo que falta. Por
+      eso el reintento va <em>antes</em> de la revisión con el modelo, y solo
+      se queda con el resultado si compila sin errores. Cuesta unos 61&nbsp;s
+      más en este disco, y solo en las consultas que fallan. Lo gobierna el
+      decisor, como capacidad <code>mathlib_entero_ante_error</code>, con la
+      medición del código servido
+      (<code>data/reintento_con_mathlib_entero_2026-11-07.json</code>).</p>
       <p>La detección de <code>vacuo</code> es deliberadamente estrecha: sólo
       dispara cuando la conclusión es exactamente <code>True</code> tras el
       último <code>:</code> de profundidad cero, de manera que
@@ -3593,6 +3607,42 @@ linarith 3s   nlinarith 4s   omega 3s   exact? 5s   apply? 5s   aesop 8s</pre>
       ganó — sin eso, la ganancia costaría saber cuál fue, que es justo lo que
       la cascada tiene que devolver.</figcaption>
     </figure>
+
+    <div class="nota a">
+      <b>Del 02-09 al 07-11-2026, una táctica mal escrita tumbaba el bloque entero</b>
+      <p>Detrás de las doce tácticas, la cascada añade las mismas con lemas
+      entre corchetes —<code>simp [lema, …]</code>— cuando el objetivo
+      coincide con el catálogo de premisas. Una de ellas era
+      <code>aesop [lema, …]</code>, y esa forma no existe en Aesop. Dentro de
+      <code>first | … | …</code> un error de <em>lectura</em> no hace fallar
+      una rama: hace fallar el bloque, y no se probaba ninguna táctica, ni
+      siquiera <code>simp</code> o <code>exact?</code>. El síntoma era el
+      mismo que «ninguna táctica cierra», y por eso no se vio.</p>
+      <p>Lo destapó el lazo (<a href="#lazo">§19</a>): cerraba con
+      <code>exact?</code> sola tres consultas que la cascada servida, que
+      también tiene <code>exact?</code>, no cerraba. Sobre los 191 SORRY de la
+      campaña del 29-10, la cascada servida pasa de 0 a 3 cierres con el
+      arreglo: los mismos tres que el lazo, que ya no le añade nada
+      (<code>data/cerrar_los_sorry_grabados_tras_aesop_2026-11-07.json</code>).
+      Un test compila contra Lean el bloque con las tácticas que llevan lemas,
+      y se pone rojo si alguna no se lee. Esas tácticas con lemas no han
+      cerrado ninguna prueba en ninguna medición (0 de 21 el 02-09, y 0 en las
+      del 07-11); quitarlas es una decisión pendiente.</p>
+    </div>
+
+    <div class="nota v">
+      <b>La prueba compuesta es una prueba verificada</b>
+      <p>Si la cascada cierra todos los <code>sorry</code>, la sesión pone cada
+      táctica ganadora en su sitio y el fichero compila la prueba completa en
+      modo estricto. Desde el 07-11-2026 esa prueba es el resultado: el
+      veredicto sale de ella y el alumno ve el código que Lean compiló. Antes
+      se quedaba en «parcial», con un mensaje que decía que la prueba entera no
+      se había verificado, y sí se había verificado. Si ganó una búsqueda, se
+      escribe lo que encontró —<code>exact complete_of_compact</code>— y no
+      <code>exact?</code>; si el fichero no acepta ese texto, se vuelve a la
+      búsqueda literal, que es lo que cerró. Es la parte de DeepSeek-Prover V2
+      que quedó en el sistema (<a href="#deepseek">§21</a>).</p>
+    </div>
 
     <div class="nota a">
       <b>El orden que proponía el grafo no batía a su modelo nulo, y se quitó</b>
@@ -3704,21 +3754,14 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       resolver.</figcaption>
     </figure>
 
-    <p>El catálogo tiene catorce capacidades. Ante una consulta matemática
-    con Lean disponible corren ocho; 0 están apagadas
+    <p>El catálogo tiene quince capacidades. Ante una consulta matemática
+    con Lean disponible corren nueve; 0 están apagadas
     porque no baten a su nulo; una bate al suyo y no está cableada,
     y el decisor dice por qué en cada caso; dos dependen de
     la consulta, porque su guarda sólo aplica a algunas; y tres
     no tienen medición contra un nulo —entre ellas <code>lazo_por_pasos</code>, el
-    paso 3 del lazo (<a href="#lazo">§18</a>), cuya puerta con modelo no se ha
+    paso 3 del lazo (<a href="#lazo">§19</a>), cuya puerta con modelo no se ha
     corrido—.</p>
-
-    <p>Que ninguna capacidad esté hoy apagada <em>por medición</em> no es que la
-    regla se haya relajado: las diez que no batieron a su nulo se quitaron del
-    código el 21 de septiembre de 2026. <strong>Un candidato evaluado y
-    descartado es información</strong>, así que no desaparece: queda en
-    <code>data/descartado.json</code> —qué hacía, su cifra, su nulo y el commit
-    donde se puede leer entero— y en <a href="#negativos">§16</a>.</p>
 
     <p>Que ninguna capacidad esté hoy apagada <em>por medición</em> no es que la
     regla se haya relajado: las diez que no batieron a su nulo se quitaron del
@@ -3740,7 +3783,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Mapa del corpus formal en Lean. A la izquierda, veinte archivos de fundamentos categóricos que suman 230 teoremas: la complexificación con treinta y dos, los enlaces de Ehresmann con veinticinco, el orden de complejidad con veinticuatro, la multiplicidad del grafo con veintitrés, los enlaces simples y complejos con doce, la evolución con doce, el funtor cociente con once, el colímite como join con diez, los morfismos de grupo y anillo con diez, el carcaj dentro de Cat con nueve, el verificador de colímites con diez, las flechas como objetos con ocho, la cascada de tácticas con siete, el puente con IsColimit de Mathlib con seis, la multiplicidad declarada con ocho, la fibración con cinco, la complexificación libre con cinco, las dos categorías con diez, la categoría de skills con uno y las construcciones nombradas con dos. A la derecha, ocho archivos de teoremas matemáticos clásicos que suman ciento setenta y siete: los tres teoremas de isomorfía y el teorema del retículo, tanto para grupos como para anillos. Al pie, el resultado de la auditoría: de sesenta y tres operaciones del Python auditadas, sesenta y dos tienen un teorema Lean que las respalda, lo que da un noventa y ocho por ciento, con cero mapeos rotos y cero operaciones fantasma." viewBox="0 0 1000 490" style="min-width:660px">
+<svg role="img" aria-label="Mapa del corpus formal en Lean. A la izquierda, veinte archivos de fundamentos categóricos que suman 230 teoremas: la complexificación con treinta y dos, los enlaces de Ehresmann con veinticinco, el orden de complejidad con veinticuatro, la multiplicidad del grafo con veintitrés, los enlaces simples y complejos con doce, la evolución con doce, el funtor cociente con once, el colímite como join con diez, los morfismos de grupo y anillo con diez, el carcaj dentro de Cat con nueve, el verificador de colímites con diez, las flechas como objetos con ocho, la cascada de tácticas con siete, el puente con IsColimit de Mathlib con seis, la multiplicidad declarada con ocho, la fibración con cinco, la complexificación libre con cinco, las dos categorías con diez, la categoría de conceptos con uno y las construcciones nombradas con dos. A la derecha, ocho archivos de teoremas matemáticos clásicos que suman ciento setenta y siete: los tres teoremas de isomorfía y el teorema del retículo, tanto para grupos como para anillos. Al pie, el resultado de la auditoría: de sesenta y tres operaciones del Python auditadas, sesenta y dos tienen un teorema Lean que las respalda, lo que da un noventa y ocho por ciento, con cero mapeos rotos y cero operaciones fantasma." viewBox="0 0 1000 490" style="min-width:660px">
   <text class="sMono sDim" x="16" y="18" font-size="10.5" letter-spacing="1.3">CATEGORYFOUNDATIONS · 20 ARCHIVOS · 230 TEOREMAS</text>
 
   <rect x="16" y="30" width="470" height="358" rx="10" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
@@ -3895,8 +3938,8 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       predecesores— hay 9 enlaces complejos, ningún emergente, y no bate a su
       nulo.</p>
       <p>Lean no decide la estructura entera, y es a propósito: lo que
-      construimos es la metacategoría de conceptos (§8), y Lean y Mathlib son los
-      mapas que la robustecen. Ninguna
+      construimos es el grafo de conceptos (§8), y Lean y Mathlib son los
+      mapas que lo robustecen. Ninguna
       librería de teoría de categorías en Python: la maquinaria es del
       proyecto, y lo que afirma está demostrado en Lean, donde sí se usa
       Mathlib y el kernel verifica cada paso.</p>
@@ -4158,11 +4201,11 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
         <thead><tr><th>qué se mide</th><th class="mono">resultado</th><th class="mono">modelo nulo</th><th>veredicto</th></tr></thead>
         <tbody>
           <tr><td><strong>Vocabulario contra ProofNet</strong><span class="sub">371 ejercicios con formalización de oro · k=2, el valor de producción</span></td><td class="mono">21,5 % precisión<br>18,3 % cobertura</td><td class="mono">1,45 %<br>3,3 %</td><td><span class="pill v">14,8× · aporta</span></td></tr>
-          <tr><td><strong>Flechas <em>curadas</em> contra el DAG real</strong><span class="sub">179 aristas <code>skill→skill</code> medibles · nulo emparejado · las de Lean 1,84×, las de estudio 1,63×</span></td><td class="mono">139 confirmadas<br>77,7 %</td><td class="mono">40,1 %</td><td><span class="pill v">1,94× · aporta</span></td></tr>
+          <tr><td><strong>Flechas <em>curadas</em> contra el DAG real</strong><span class="sub">179 aristas <code>concepto→concepto</code> medibles · nulo emparejado · las de Lean 1,84×, las de estudio 1,63×</span></td><td class="mono">139 confirmadas<br>77,7 %</td><td class="mono">40,1 %</td><td><span class="pill v">1,94× · aporta</span></td></tr>
           <tr><td><strong>Verdad de las dependencias, decidida por Lean</strong><span class="sub">203 pares con los dos extremos denotados · nulo: 588 pares que el grafo no une</span></td><td class="mono">78 verdaderas<br>38,4 %</td><td class="mono">1,2 %</td><td><span class="pill v">32,3× · discrimina</span></td></tr>
           <tr><td><strong>Grano: la dependencia a otra estructura de la jerarquía</strong><span class="sub">un escalón de <code>extends</code> · relación ampliada, mismos pares</span></td><td class="mono">39,9 %</td><td class="mono">2,5 %</td><td><span class="pill v">15,6× · certifica</span></td></tr>
           <tr><td><strong>Teorema: un enunciado de b que une los dos</strong><span class="sub">conclusión sobre uno, mención del otro, del territorio de b · contra un nulo nuevo</span></td><td class="mono">51,2 %</td><td class="mono">2,9 %</td><td><span class="pill v">17,9× · certifica</span></td></tr>
-          <tr><td><strong>Costura de <em>cobertura</em> contra el DAG</strong><span class="sub">10 aristas <code>skill→módulo</code> medibles</span></td><td class="mono">10 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
+          <tr><td><strong>Costura de <em>cobertura</em> contra el DAG</strong><span class="sub">10 aristas <code>concepto→módulo</code> medibles</span></td><td class="mono">10 confirmadas<br>100 %</td><td class="mono">100 %</td><td><span class="pill">1,00× · no dice nada</span></td></tr>
           <tr><td><strong>Vocabulario sobre <em>Mathlib entero</em></strong><span class="sub">53 613 docstrings limpios · cubre todos los módulos, no sólo los de grado</span></td><td class="mono">5,0 % precisión<br>2,4 % cobertura</td><td class="mono">0,3 %<br>0,5 %</td><td><span class="pill v">19,1× · aporta</span></td></tr>
           <tr><td><strong>Vocabulario contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control</span></td><td class="mono">10,7 % precisión<br>7,6 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,1× · aporta</span></td></tr>
           <tr><td><strong>La tanda de curación, en su barrio</strong><span class="sub">384 y 691 filas de los temas que trajo · sin ella contra con ella</span></td><td class="mono">3,9 → 16,9 %<br>4,0 → 20,6 %</td><td class="mono">0,5 %<br>0,2 %</td><td><span class="pill v">×4,3 y ×5,2</span></td></tr>
@@ -4257,7 +4300,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
     <div class="ficha">
       <header><h3>Tres emparejadores fallaron, y la causa no era el emparejador</h3></header>
       <div class="paso"><div class="et">medido</div><p>Búsqueda plana 43,9 %, descenso anclado en pilares 11,8 %, embeddings 11,9 % — los tres por debajo del 79,4 % de decir siempre «álgebra».</p></div>
-      <div class="paso"><div class="et">la causa</div><p>Para <code>(a+b)² = a²+2ab+b²</code> <strong>no existía el nodo</strong>: las 35 skills de álgebra eran todas álgebra abstracta. Ningún emparejador recupera lo que no está.</p></div>
+      <div class="paso"><div class="et">la causa</div><p>Para <code>(a+b)² = a²+2ab+b²</code> <strong>no existía el nodo</strong>: los 35 conceptos de álgebra eran todos de álgebra abstracta. Ningún emparejador recupera lo que no está.</p></div>
       <div class="paso"><div class="et">y el juez</div><p>MATH es 79 % álgebra escolar contra una ontología de investigación. La conclusión útil no es sobre el emparejador, es sobre <strong>qué conceptos faltan en el grafo</strong>.</p></div>
     </div>
 
@@ -4316,12 +4359,34 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       <div class="paso"><div class="et">la trampa<br>que casi cuela</div><p>Los embeddings publicados son una matriz sin nombres. Con el modelo que enlaza el artículo, cada premisa se parecía a su propia fila casi lo mismo que a la vecina —0,33 contra 0,26—: era otro modelo. Sin comprobarlo, el experimento habría medido premisas equivocadas con toda la seguridad del mundo.</p></div>
     </div>
 
+
+    <div class="ficha">
+      <header><h3>El esqueleto de la prueba no sube la tasa — sin el demostrador entrenado</h3></header>
+      <div class="paso"><div class="et">la idea</div><p>La de DeepSeek-Prover V2, sin entrenar nada: pedir al modelo la prueba como cadena de pasos <code>have</code>, con <code>sorry</code> solo en el paso que no sepa, y que la cascada cierre cada paso. Contada entera en <a href="#deepseek">§21</a>.</p></div>
+      <div class="paso"><div class="et">medido</div><p>40 consultas «Demuestra…» cuya prueba había quedado entera en <code>sorry</code>. El modelo obedece —0 pruebas enteras en <code>sorry</code> frente a 32, y 4,5 pasos por prueba—, pero <strong>verifican 3 contra 3</strong> (2 contra 2 sin la negación del enunciado que verifican las dos), y la cascada cierra <strong>2 de 88 pasos</strong> y ninguna prueba completa (<code>data/piloto_esqueleto_2026-11-06.json</code>, <code>data/pasos_del_piloto_tras_aesop_2026-11-07.json</code>).</p></div>
+      <div class="paso"><div class="et">por qué</div><p>El modelo escribe los pasos fáciles y deja en <code>sorry</code> justo el paso matemático central, que ninguna táctica fija alcanza. En DeepSeek ese paso lo cierra un modelo entrenado para eso; aquí no lo hay.</p></div>
+    </div>
+
+    <div class="ficha">
+      <header><h3>Los teoremas del grafo no ayudan con los <code>sorry</code>: el grafo, solo, no sabe elegirlos</h3></header>
+      <div class="paso"><div class="et">la idea</div><p>Que el SORRY de Lean vuelva al grafo y que el grafo ofrezca al modelo los teoremas de los conceptos del objetivo. El grafo liga 249&nbsp;996 teoremas de Mathlib a sus conceptos.</p></div>
+      <div class="paso"><div class="et">medido</div><p>Sobre 133 pruebas verificadas que usan teoremas: lo que usaron está en las fibras del grafo en el 69&nbsp;%, pero entre unos 63&nbsp;500 teoremas por enunciado. Sus 20 primeros aciertan en <strong>1 de 133</strong>; los 20 más usados por las demás consultas, en <strong>29</strong> (p&nbsp;&lt;&nbsp;0,001). Con otros órdenes, de 1 a 6 (<code>data/techo_del_lazo_con_el_grafo_2026-11-07.json</code>).</p></div>
+      <div class="paso"><div class="et">con el mismo<br>montón</div><p>La comparación no era del todo justa: el control elige entre los unos 370 teoremas que usan las otras consultas, y el grafo entre 63&nbsp;500. Si el grafo elige dentro del mismo montón, acierta en <strong>20</strong>, frente a 29 del control y unos 8 al azar. Ordena mejor que el azar y peor que contar; y solo, sin ese montón, no sabe elegir.</p></div>
+      <div class="paso"><div class="et">y lo que sí salió</div><p>Al mirar los ERROR con la misma idea apareció la cabecera: la mitad no eran del modelo. Es el reintento con Mathlib entero de <a href="#lean">§11</a>.</p></div>
+    </div>
+
+    <div class="ficha">
+      <header><h3>Los vecinos de estado no añaden nada en ejercicios de libro</h3></header>
+      <div class="paso"><div class="et">medido</div><p>El lazo, con y sin los vecinos de LeanWorkbook, sobre los 191 SORRY de la campaña del 29-10: <strong>3 contra 3</strong>, los mismos casos, y los mismos que cierra la cascada servida arreglada (<code>data/cerrar_los_sorry_grabados_2026-11-06.json</code>).</p></div>
+      <div class="paso"><div class="et">cómo leerlo</div><p>En problemas de competición los vecinos ganaron (48 contra 41 de 60). En ejercicios de libro, donde el modelo deja la prueba entera en <code>sorry</code>, no hay estado intermedio del que tirar.</p></div>
+    </div>
+
   </section>
 
   <section id="tests">
     <div class="head"><span class="num">18</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>1 593 tests en 85 suites</strong>, verdes en los dos intérpretes
+    <p><strong>1 613 tests en 86 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>
@@ -4761,7 +4826,192 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       <code>Class</code> se define como <code>Set ZFSet</code>. Como
       inclusiones son correctas; como prerrequisitos, que es como el grafo lee
       sus dependencias desde el 28-09, no.</li>
+      <li><strong>Que el grafo recuerde qué módulos necesitó cada concepto.</strong>
+      El reintento con Mathlib entero (<a href="#lean">§11</a>) cuesta unos
+      61&nbsp;s en las consultas que fallan. Si el grafo apuntara, por
+      concepto, qué faltaba cuando el reintento acertó, la consulta siguiente
+      sobre ese concepto empezaría con la cabecera buena. Es la forma útil de
+      devolver el ERROR al grafo; está sin medir.</li>
     </ul>
+  </section>
+
+  <section id="deepseek">
+    <div class="head"><span class="num">21</span><h2>Lo que se tomó de <span class="v">DeepSeek-Prover V2</span></h2></div>
+
+    <p>El 06-11-2026 se comparó el sistema con ocho arquitecturas que juntan un
+    modelo de lenguaje con Lean. De todas, la única idea que se podía adaptar
+    <em>sin entrenar un modelo propio</em> era la de DeepSeek-Prover V2. Esta
+    sección cuenta qué hace esa arquitectura, qué parte se tomó y por qué, cómo
+    se adaptó, qué pasó al medirla y qué quedó en el sistema.</p>
+
+    <h3>Qué hace DeepSeek-Prover V2</h3>
+
+    <p>Trabaja con dos modelos. Un modelo grande y general, DeepSeek-V3, no
+    intenta la prueba de una vez: la parte en <strong>pasos intermedios</strong>.
+    Cada paso es un <code>have</code> de Lean con su propio enunciado y, de
+    momento, <code>sorry</code> como prueba. A eso se le llama el
+    <strong>esqueleto</strong> de la prueba. Un modelo pequeño, de 7&nbsp;000
+    millones de parámetros y <strong>entrenado para demostrar</strong>, cierra
+    cada paso por separado. Después las piezas se juntan en una prueba
+    completa, y Lean la verifica. Las pruebas completas que salen así, junto
+    con el razonamiento del modelo grande, sirven para entrenar: primero con
+    ejemplos y después con aprendizaje por refuerzo, con Lean como juez de la
+    recompensa.</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>pieza</th><th>en DeepSeek-Prover V2</th><th>aquí</th><th>¿se tomó?</th></tr></thead>
+        <tbody>
+          <tr><td>quién escribe el esqueleto</td><td>DeepSeek-V3, un modelo grande</td><td>Haiku 5.5, el modelo que ya formaliza</td><td><span class="pill v">sí</span></td></tr>
+          <tr><td>quién cierra cada paso</td><td>un demostrador de 7&nbsp;000 millones de parámetros, entrenado para eso</td><td>la cascada de 12 tácticas fijas (<a href="#cascada">§12</a>)</td><td><span class="pill l">adaptado</span></td></tr>
+          <tr><td>juntar y verificar</td><td>se juntan los pasos y Lean comprueba la prueba completa</td><td>la sesión pone cada táctica en su sitio y el fichero compila la prueba completa en modo estricto</td><td><span class="pill v">sí</span></td></tr>
+          <tr><td>entrenar</td><td>con ejemplos y con refuerzo, Lean como juez</td><td>—</td><td><span class="pill a">no</span></td></tr>
+          <tr><td>escala</td><td>miles de intentos por problema</td><td>uno por consulta, unos 0,004&nbsp;$</td><td><span class="pill a">no</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Por qué esa parte</h3>
+
+    <p>Por un dato de la campaña del 29-10. De 394 consultas, 191 acabaron en
+    SORRY: el 82&nbsp;% de los fallos. Y en <strong>182 de esas 191 la prueba
+    entera era <code>sorry</code></strong>: el modelo escribía el enunciado y no
+    intentaba ni un paso. La causa estaba a la vista, en las instrucciones de
+    formalización: «si no sabes la prueba completa, pon <code>sorry</code>». El
+    esqueleto atacaba justo eso, y adaptarlo costaba cambiar una línea.</p>
+
+    <h3>Qué se dejó fuera, y por qué</h3>
+
+    <ul>
+      <li><strong>El entrenamiento.</strong> Cambia los pesos del modelo. Aquí
+      el modelo es Haiku, por API, sin acceso a sus pesos, y la máquina tiene
+      una RTX&nbsp;3050. Además, una recompensa de «compila» empuja a cambiar
+      el enunciado hasta que compile: ya pasó en este sistema, y por eso el
+      verificador exige teorema y audita los axiomas.</li>
+      <li><strong>El demostrador entrenado.</strong> No hay uno equivalente; su
+      papel lo hace la cascada, que es una lista fija de tácticas.</li>
+      <li><strong>La escala.</strong> Miles de intentos por problema no caben
+      en un presupuesto casi nulo.</li>
+      <li><strong>Partir otra vez los pasos que no cierran.</strong> No se
+      intentó: el primer nivel ya no funcionó.</li>
+    </ul>
+
+    <h3>Cómo se adaptó, y dónde entra</h3>
+
+    <p>Se cambió una línea de las instrucciones. Donde decía «si no sabes la
+    prueba, pon <code>sorry</code>», el esqueleto dice: «escribe la prueba
+    como una cadena de pasos pequeños; cada paso es un <code>have</code> con
+    su enunciado y el argumento del libro en un comentario; si no sabes probar
+    un paso, pon <code>sorry</code> solo en ese paso; nunca dejes la prueba
+    entera en <code>sorry</code>; si Mathlib ya tiene el resultado o un paso,
+    usa su lema». Todo lo demás del camino servido quedó igual. El esqueleto
+    se siembra en las instrucciones, pero se juega en la cascada:</p>
+
+    <div class="ficha">
+      <header><h3>Dónde entra, paso a paso</h3></header>
+      <div class="paso"><div class="et">instrucciones</div><p><strong>Aquí entra el esqueleto</strong>: cambia una línea, y es lo único que se añade.</p></div>
+      <div class="paso"><div class="et">Haiku</div><p>Escribe la prueba en pasos <code>have</code>, con <code>sorry</code> solo donde no sabe.</p></div>
+      <div class="paso"><div class="et">Lean</div><p>Compila. Si el enunciado y los pasos están bien escritos, queda SORRY.</p></div>
+      <div class="paso"><div class="et">cascada</div><p>Prueba sus tácticas en cada <code>sorry</code> por separado. <strong>Aquí se cobra la apuesta, o no.</strong></p></div>
+      <div class="paso"><div class="et">juntar</div><p>Si los cierra todos, la sesión pone cada táctica en su sitio y el fichero compila la prueba completa. Si pasa, es una prueba verificada.</p></div>
+    </div>
+
+    <h3>Qué pasó al medirlo</h3>
+
+    <p>Un piloto sobre 40 consultas «Demuestra…», elegidas al azar entre las
+    179 cuya prueba había quedado entera en <code>sorry</code>, con el mismo
+    modelo y las mismas consultas en cada rama. El control se corrió otra vez
+    el mismo día, para no comparar con «lo que hubiera».</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th></th><th>control (las instrucciones de hoy)</th><th>esqueleto</th></tr></thead>
+        <tbody>
+          <tr><td>prueba entera en <code>sorry</code></td><td>32 de 40</td><td><strong>0 de 40</strong></td></tr>
+          <tr><td>pasos <code>have</code> por prueba</td><td>0,47</td><td><strong>4,47</strong></td></tr>
+          <tr><td>verificadas directamente por Lean</td><td>3 (una es la negación del enunciado)</td><td>3 (la misma negación)</td></tr>
+          <tr><td>con error tras la reparación</td><td>4</td><td>6</td></tr>
+          <tr><td><code>sorry</code> que cierra la cascada</td><td>0 de 32</td><td>2 de 82</td></tr>
+          <tr><td>pruebas que completa la cascada</td><td>0</td><td>0</td></tr>
+          <tr><td>gasto</td><td>0,113&nbsp;$</td><td>0,155&nbsp;$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>El modelo obedece: ya no deja la prueba entera en <code>sorry</code> y
+    escribe unos cuatro pasos. Pero <strong>la tasa no se mueve</strong>:
+    verifican 3 en cada rama —2 y 2 si no se cuenta la negación del enunciado
+    que verifican las dos—, y cada rama gana un caso que la otra pierde. Con
+    40 pares y un caso de diferencia por lado, no se distingue nada. Hay
+    algo más de errores, porque al escribir más Lean hay más sitios donde
+    equivocarse. Una tercera rama, el esqueleto sin los nombres del grafo, se
+    paró a 4 de 40: iba a pasarse del gasto aprobado, y su pregunta solo tenía
+    sentido si el esqueleto ganaba al control. El piloto entero costó
+    0,283&nbsp;$.</p>
+
+    <h3>Por qué no funcionó aquí</h3>
+
+    <p>Porque el modelo hace él mismo los pasos fáciles y deja el
+    <code>sorry</code> justo en el paso matemático central. Herstein 2.9.2
+    (<em>G</em>₁ × <em>G</em>₂ es cíclico si y solo si los órdenes son
+    coprimos), tal como lo escribió:</p>
+
+    <pre>-- este paso lo hizo él:
+have hprod : Nat.card (G₁ × G₂) = m * n := by
+  rw [Nat.card_prod, hm, hn]
+constructor
+· intro h
+  -- el paso central, en sorry:
+  have key : Nat.Coprime m n := by sorry
+  exact key
+· intro h
+  -- el otro paso central, en sorry:
+  have key : IsCyclic (G₁ × G₂) := by sorry
+  exact key</pre>
+
+    <p>Una lista fija de tácticas —<code>simp</code>, <code>linarith</code>,
+    <code>exact?</code>…— no llega a esos pasos. En DeepSeek los cierra el
+    demostrador entrenado, que es justo la pieza que aquí falta. Sin ella,
+    partir la prueba solo cambia el aspecto del código.</p>
+
+    <p>La regla, escrita antes de correr, decía que el esqueleto entraba si
+    daba más pruebas verificadas y fieles que el control. No las dio, y
+    <strong>no entró</strong>: las instrucciones servidas siguen diciendo «si
+    no sabes la prueba, pon <code>sorry</code>». Queda registrado, con sus
+    cifras, en <code>data/descartado.json</code>.</p>
+
+    <h3>Lo que sí quedó en el sistema</h3>
+
+    <ol>
+      <li><strong>Juntar y verificar.</strong> Es el último paso de DeepSeek,
+      sin la descomposición: cuando la cascada cierra todos los
+      <code>sorry</code>, la prueba compuesta se compila entera y, desde el
+      07-11-2026, cuenta como verificada (<a href="#cascada">§12</a>). Antes
+      se quedaba en «parcial» con un mensaje que decía lo contrario de lo que
+      había pasado.</li>
+      <li><strong>El lema en lugar de la búsqueda.</strong> Si el paso lo cerró
+      <code>exact?</code>, la prueba lleva el lema que encontró.</li>
+      <li><strong>Un fallo de dos meses, encontrado por el camino.</strong>
+      Medir el esqueleto obligó a mirar qué cerraba la cascada, y así salió
+      <code>aesop [ … ]</code>, que tumbaba el bloque entero desde el 02-09
+      (<a href="#cascada">§12</a>).</li>
+      <li><strong>La cabecera.</strong> La pregunta siguiente —¿y si el ERROR y
+      el SORRY volvieran al grafo?— llevó a medir los ERROR, y la mitad eran
+      de la cabecera recortada: de ahí el reintento con Mathlib entero
+      (<a href="#lean">§11</a>).</li>
+    </ol>
+
+    <div class="nota">
+      <b>Dónde está cada cosa</b>
+      <p>El piloto: <code>scripts/piloto_esqueleto.py</code> y
+      <code>scripts/campana_de_grabacion.py</code>, ramas
+      <code>esqueleto</code> y <code>esqueleto-sin-vocabulario</code>, con las
+      filas en <code>data/piloto_esqueleto_2026-11-06.json</code>. Los
+      <code>sorry</code> que cierra la cascada en cada rama:
+      <code>data/pasos_del_piloto_tras_aesop_2026-11-07.json</code>. La
+      cascada y el lazo sobre los 191 SORRY:
+      <code>scripts/cerrar_los_sorry_grabados.py</code>.</p>
+    </div>
   </section>
 
   <footer>

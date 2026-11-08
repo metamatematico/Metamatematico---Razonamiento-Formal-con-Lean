@@ -6,6 +6,7 @@ El NLE la analiza, intenta formalizarla en Lean 4 y reporta si es correcta.
 """
 from __future__ import annotations
 
+import logging
 import os
 import re
 import sys
@@ -13,6 +14,23 @@ import time
 from pathlib import Path
 
 import streamlit as st
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def _cifras_del_grafo() -> dict:
+    """El pie de la barra lateral, contado del grafo como en app.py.
+
+    Iba escrito a mano —«76 skills matemáticos · 14 categorías», «GNN + PPO»—:
+    la GNN se quitó del código el 21-09-2026 y el grafo dejó de ser ese mucho
+    antes. Si no se puede contar, el pie no da cifra: mejor un hueco que una
+    cifra vieja."""
+    try:
+        from nucleo.cifras import cifras_del_grafo, con_miles
+        return {k: con_miles(v) for k, v in cifras_del_grafo().items()}
+    except Exception as e:
+        logging.getLogger(__name__).warning(
+            "No se pudieron contar las cifras del grafo: %s", e)
+        return {}
 
 # ─── Estilo ───────────────────────────────────────────────────────────────────
 st.markdown("""
@@ -157,11 +175,12 @@ with st.sidebar:
             st.rerun()
 
     st.divider()
+    _cg = _cifras_del_grafo()
     st.markdown(
         '<div style="font-size:0.64rem;color:#5858a0;line-height:1.7">'
-        '76 skills matemáticos · 14 categorías<br>'
-        'GNN + PPO · Lean 4 · Mathlib'
-        '</div>',
+        + (f'{_cg["conceptos"]} conceptos · {_cg["objetos"]} objetos en el grafo<br>'
+           if _cg else '')
+        + 'Lean 4 · Mathlib</div>',
         unsafe_allow_html=True,
     )
 
@@ -602,7 +621,7 @@ except Exception:
 st.divider()
 col_v1, col_v2 = st.columns(2)
 with col_v1:
-    if st.button("📊 Ver grafo de skills activados →", width="stretch"):
+    if st.button("📊 Ver el grafo de conceptos activados →", width="stretch"):
         st.switch_page("pages/1_Visualizaciones.py")
 with col_v2:
     if st.button("💬 Continuar en el chat →", width="stretch"):

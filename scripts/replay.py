@@ -156,11 +156,16 @@ async def reproduce(nucleo, fila, cfg):
             # `_fill_sorries` ya no existía: este paso fallaba en silencio
             # dentro del `try` y el replay nunca contaba un cierre de la
             # cascada. Es la llamada del camino servido.
-            msg, _conf, _ok = await nucleo._try_solve_sorries(
+            # Contaba un cierre si el mensaje empezaba por «Todos los sorry
+            # resueltos». El 06-11-2026 el mensaje cambió y desde entonces no
+            # contaba ninguno, sin fallar: el instrumento roto que no protesta.
+            # Ahora no se mira el texto: verifica si hay prueba compuesta, que
+            # es la que Lean compiló entera en modo estricto.
+            _msg, _conf, _ok, compuesta = await nucleo._try_solve_sorries(
                 codigo, result,
                 area_premisas=(area if cfg["premisas"] else ""),
                 por_estado=True)
-            if msg.startswith("Todos los sorry resueltos"):
+            if compuesta:
                 verifica = True
         except Exception:
             pass

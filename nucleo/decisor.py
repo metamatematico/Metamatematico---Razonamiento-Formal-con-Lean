@@ -407,6 +407,25 @@ CAPACIDADES: list[Capacidad] = [
             contra="la cascada en fichero, un compilado por sorry"),
     ),
     Capacidad(
+        nombre="mathlib_entero_ante_error",
+        que_hace="si la cabecera recortada da ERROR, vuelve a compilar con"
+                 " `import Mathlib` entero antes de revisar con el modelo, y se"
+                 " queda con eso si compila sin errores",
+        coste=COMPILADO,
+        donde="nucleo/core.py::_mathlib_entero_si_compila",
+        guarda=lambda ctx: ctx.hay_lean,
+        # Lo que se cuenta son los ERROR de la campaña del 29-10 que, por el
+        # camino servido, terminan compilando sin errores (SUCCESS o SORRY):
+        # con el reintento contra sin él, sobre los mismos códigos. Lo mide
+        # `scripts/reintento_con_mathlib_entero.py` con el código de verdad.
+        evidencia=Evidencia(
+            fichero="reintento_con_mathlib_entero_2026-11-07.json",
+            metrica="ERROR del 29-10 que compilan sin errores",
+            ruta_real=("resumen", "sin_errores_con_reintento"),
+            ruta_nulo=("resumen", "sin_errores_sin_reintento"),
+            contra="la cabecera recortada sola"),
+    ),
+    Capacidad(
         nombre="vecinos_en_el_lazo",
         que_hace="los vecinos de estado como FUENTE AÑADIDA del lazo (D1v),"
                  " detrás de la cascada: sus tácticas enteras se prueban cuando"

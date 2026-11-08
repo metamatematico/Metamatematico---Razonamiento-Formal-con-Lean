@@ -344,7 +344,7 @@ de los aciertos dentro de cada área— donde el nulo se hunde al 33,3 % y
 
 <div class="nota rojo">
 <strong>Y el 52,1 % que este documento publicaba era además un artefacto.</strong>
-Tres skills copaban la mitad del banco —<code>eigen-theory</code>,
+Tres conceptos copaban la mitad del banco —<code>eigen-theory</code>,
 <code>bilinear-forms</code>, <code>subgroups-cosets</code>— y entraban al top‑3
 por la palabra <code>and</code> de su propio nombre: «Eigenvalues <em>and</em>
 Eigenvectors». Las tres son de área <code>algebra</code>, así que acertaban por
@@ -633,14 +633,14 @@ no es una tarea: es qué base <em>sí</em> ordenaría la matemática.
 
 <h3>El mapa de módulos conocía 76 de los 321 nodos</h3>
 <p>
-Se construye resolviendo los <em>nombres verificados</em> de cada skill al
+Se construye resolviendo los <em>nombres verificados</em> de cada concepto al
 fichero donde se declaran, y los 125 nodos <code>MODULO</code> y los 22
 <code>AREA</code> no tienen nombres: los 147 se quedaban fuera. No era
 cosmético — <code>_modulos_mathlib</code>, quien elige qué importa Lean,
-devolvía vacío en cuanto las primeras skills eran generadas.
+devolvía vacío en cuanto los primeros conceptos eran generados.
 </p>
 
-<pre>skills en el mapa          76  →  <b>293</b>
+<pre>nodos en el mapa           76  →  <b>293</b>
 cobertura de Mathlib     32,7 % →  <b>79,2 %</b> de los teoremas
 conceptos cubiertos        80  →  <b>210</b> de 1 139</pre>
 
@@ -755,7 +755,7 @@ se lee como otra cosa.
 </div>
 <div class="fallo">
   <div class="t">Una conjunción inglesa como evidencia</div>
-  <div class="d"><code>tokens(mínimo=3)</code> corta las palabras de una y dos letras, pero <code>and</code> tiene tres justas. Tres skills copaban la mitad del banco por la <code>and</code> de su propio nombre, sin que ninguna de sus keywords apareciera en la consulta.</div>
+  <div class="d"><code>tokens(mínimo=3)</code> corta las palabras de una y dos letras, pero <code>and</code> tiene tres justas. Tres conceptos copaban la mitad del banco por la <code>and</code> de su propio nombre, sin que ninguna de sus keywords apareciera en la consulta.</div>
 </div>
 <div class="fallo">
   <div class="t">Dos medidores midiendo una configuración que nadie ejecuta</div>
@@ -800,7 +800,7 @@ avisa al cargarlo con 1.7.2.
 
 <h2><span class="n">11</span>Lo siguiente, por orden de valor</h2>
 <ol>
-<li><strong>Decidir si se reintenta con Mathlib entera cuando falla la cabecera estrecha.</strong> Con la cabecera arreglada siguen fallando 31 de las 66 formalizaciones grabadas; compiladas con <code>import Mathlib</code> elaboran 4 —3 consultas distintas, sobre todo instancias que la estrecha no trae, como <code>IsPrincipalIdealRing K[X]</code>—, a unos 22&nbsp;s más por consulta que falla (<code>data/restos_con_mathlib_entera.json</code>). Las otras 27 fallan igual con Mathlib entera: son del modelo, y las arregla la revisión o nadie.</li>
+<li><strong>Hecho el 07-11-2026: se reintenta con Mathlib entero cuando falla la cabecera estrecha.</strong> Con la cabecera arreglada seguían fallando 31 de las 66 formalizaciones grabadas; compiladas con <code>import Mathlib</code> elaboraban 4 —sobre todo instancias que la estrecha no trae, como <code>IsPrincipalIdealRing K[X]</code>— (<code>data/restos_con_mathlib_entera.json</code>). Sobre los 40 ERROR de la campaña del 29-10 la cuenta salió mayor: por el camino servido, con el reintento compilan sin errores 20 y sin él 3; 5 pasan a prueba completa, 4 fieles según el juez (<code>data/reintento_con_mathlib_entero_2026-11-07.json</code>). El reintento va antes de la revisión con el modelo, cuesta unos 61&nbsp;s más en este disco solo en las consultas que fallan, y lo gobierna el decisor (<code>mathlib_entero_ante_error</code>).</li>
 <li><strong>Correr la puerta del lazo por pasos con un modelo barato.</strong> Es lo único que falta para saber si el lazo entra en el camino servido: las 20 consultas grabadas, pareadas contra lo servido, con <code>claude-haiku-4-5</code> —unos 1,65 USD—. Y, gratis pero a mano, revisar los 38 estados de <code>data/phi_muestra_para_revisar.json</code>, sin los que la exactitud de φ no está medida.</li>
 <li><strong>Rehacer el banco de fidelidad, los 24 casos.</strong> Es la única afirmación que de verdad importa —que la respuesta responde a lo que se preguntó— y la única pendiente que necesita gastar. La muestra rápida ya reparte 4/2/2 entre los tres grupos, así que iterar es barato. La campaña de la §1 mide si Lean <em>verifica</em>; este banco mide si lo verificado es <em>lo que se preguntaba</em>, que no es lo mismo.</li>
 <li><strong>Pasar los rasgos del árbol a <code>premisas_para</code>.</strong> Miden 1,43× sobre su nulo prediciendo qué lemas harán falta, y hoy llegan al decisor como guarda en vez de al selector de premisas. Cambio de firma pequeño; la medición ya está escrita.</li>

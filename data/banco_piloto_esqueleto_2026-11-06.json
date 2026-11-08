@@ -1,0 +1,167 @@
+{
+ "consultas": [
+  {
+   "id": "b:Rudin|exercise_3_3",
+   "es": "Si $s_{1}=\\sqrt{2}$ y $s_{n+1}=\\sqrt{2+\\sqrt{s_{n}}} \\quad(n=1,2,3, \\ldots)$, demuestra que $\\left\\{s_{n}\\right\\}$ converge y que $s_{n}<2$ para $n=1,2,3, \\ldots$."
+  },
+  {
+   "id": "a:Dummit-Foote|exercise_8_3_4",
+   "es": "Demuestra que si un entero es suma de dos cuadrados racionales, entonces es suma de dos cuadrados enteros."
+  },
+  {
+   "id": "a:Herstein|exercise_2_9_2",
+   "es": "Si $G_1$ y $G_2$ son grupos cíclicos de órdenes $m$ y $n$, respectivamente, demuestra que $G_1 \\times G_2$ es cíclico si y sólo si $m$ y $n$ son primos relativos."
+  },
+  {
+   "id": "a:Munkres|exercise_26_11",
+   "es": "Sea $X$ un espacio compacto de Hausdorff. Sea $\\mathcal{A}$ una colección de subconjuntos cerrados y conexos de $X$ que está simplemente ordenada por inclusión propia. Demuestra que $Y=\\bigcap_{A \\in \\mathcal{A}} A$ es conexo."
+  },
+  {
+   "id": "b:Artin|exercise_11_4_6a",
+   "es": "Demuestra que $x^2+x+1$ es irreducible en el cuerpo $\\mathbb{F}_2$."
+  },
+  {
+   "id": "a:Artin|exercise_13_4_10",
+   "es": "Demuestra que si un entero primo $p$ tiene la forma $2^r+1$, entonces en realidad tiene la forma $2^{2^k}+1$."
+  },
+  {
+   "id": "b:Putnam|exercise_2010_a4",
+   "es": "Demuestra que para cada entero positivo $n$, el número $10^{10^{10^n}}+10^{10^n}+10^n-1$ no es primo."
+  },
+  {
+   "id": "b:Dummit-Foote|exercise_3_2_21a",
+   "es": "Demuestra que $\\mathbb{Q}$ no tiene subgrupos propios de índice finito."
+  },
+  {
+   "id": "b:Dummit-Foote|exercise_8_3_5a",
+   "es": "Sea $R=\\mathbb{Z}[\\sqrt{-n}]$ donde $n$ es un entero libre de cuadrados mayor que 3. Demuestra que $2$, $\\sqrt{-n}$ y $1+\\sqrt{-n}$ son irreducibles en $R$."
+  },
+  {
+   "id": "b:Axler|exercise_5_24",
+   "es": "Supón que $V$ es un espacio vectorial real y que $T \\in \\mathcal{L}(V)$ no tiene autovalores. Demuestra que todo subespacio de $V$ invariante bajo $T$ tiene dimensión par."
+  },
+  {
+   "id": "a:Artin|exercise_3_7_2",
+   "es": "Sea $V$ un espacio vectorial sobre un cuerpo infinito $F$. Demuestra que $V$ no es la unión de una cantidad finita de subespacios propios."
+  },
+  {
+   "id": "b:Shakarchi|exercise_3_14",
+   "es": "Demuestra que toda función entera e inyectiva tiene la forma $f(z) = az + b$, con $a, b \\in \\mathbb{C}$ y $a \\neq 0$."
+  },
+  {
+   "id": "a:Dummit-Foote|exercise_3_4_1",
+   "es": "Demuestra que si $G$ es un grupo simple abeliano, entonces $G \\cong Z_{p}$ para algún primo $p$ (no supongas que $G$ es un grupo finito)."
+  },
+  {
+   "id": "a:Herstein|exercise_5_3_10",
+   "es": "Demuestra que $\\cos 1^{\\circ}$ es algebraico sobre $\\mathbb{Q}$."
+  },
+  {
+   "id": "a:caso-15",
+   "es": "Demuestra que un espacio métrico compacto es completo"
+  },
+  {
+   "id": "b:Axler|exercise_5_13",
+   "es": "Supón que $T \\in \\mathcal{L}(V)$ es tal que todo subespacio de $V$ de dimensión $\\operatorname{dim} V-1$ es invariante bajo $T$. Demuestra que $T$ es un múltiplo escalar de la identidad."
+  },
+  {
+   "id": "a:Munkres|exercise_28_5",
+   "es": "Demuestra que X es numerablemente compacto si y sólo si toda sucesión encajada $C_1 \\supset C_2 \\supset \\cdots$ de conjuntos cerrados no vacíos de X tiene intersección no vacía."
+  },
+  {
+   "id": "a:Pugh|exercise_3_63b",
+   "es": "Demuestra que $\\sum 1/k(\\log(k))^p$ diverge cuando $p \\leq 1$."
+  },
+  {
+   "id": "b:Dummit-Foote|exercise_2_1_13",
+   "es": "Sea $H$ un subgrupo del grupo aditivo de los números racionales con la propiedad de que $1 / x \\in H$ para todo elemento no nulo $x$ de $H$. Demuestra que $H=0$ o $\\mathbb{Q}$."
+  },
+  {
+   "id": "b:Munkres|exercise_31_2",
+   "es": "Sea $X$ normal. Demuestra que todo par de conjuntos cerrados disjuntos tienen entornos cuyas clausuras son disjuntas."
+  },
+  {
+   "id": "b:Shakarchi|exercise_1_19c",
+   "es": "Demuestra que la serie de potencias $\\sum zn/n$ converge en todos los puntos de la circunferencia unitaria excepto en $z = 1$."
+  },
+  {
+   "id": "b:Dummit-Foote|exercise_4_2_14",
+   "es": "Sea $G$ un grupo finito de orden compuesto $n$ con la propiedad de que $G$ tiene un subgrupo de orden $k$ para cada entero positivo $k$ que divide a $n$. Demuestra que $G$ no es simple."
+  },
+  {
+   "id": "a:Artin|exercise_11_4_6c",
+   "es": "Demuestra que $x^3 - 9$ es irreducible en $\\mathbb{F}_{31}$."
+  },
+  {
+   "id": "b:Artin|exercise_11_4_6b",
+   "es": "Demuestra que $x^2+1$ es irreducible en $\\mathbb{F}_7$."
+  },
+  {
+   "id": "b:Herstein|exercise_5_5_2",
+   "es": "Demuestra que $x^3 - 3x - 1$ es irreducible sobre $\\mathbb{Q}$."
+  },
+  {
+   "id": "b:Rudin|exercise_5_2",
+   "es": "Supongamos que $f^{\\prime}(x)>0$ en $(a, b)$. Demuestra que $f$ es estrictamente creciente en $(a, b)$, y sea $g$ su función inversa. Demuestra que $g$ es derivable, y que $g^{\\prime}(f(x))=\\frac{1}{f^{\\prime}(x)} \\quad(a<x<b)$."
+  },
+  {
+   "id": "a:Herstein|exercise_2_5_37",
+   "es": "Si $G$ es un grupo no abeliano de orden 6, demuestra que $G \\simeq S_3$."
+  },
+  {
+   "id": "b:Munkres|exercise_29_10",
+   "es": "Demuestra que si $X$ es un espacio de Hausdorff que es localmente compacto en el punto $x$, entonces para cada entorno $U$ de $x$ existe un entorno $V$ de $x$ tal que $\\bar{V}$ es compacto y $\\bar{V} \\subset U$."
+  },
+  {
+   "id": "b:Herstein|exercise_5_4_3",
+   "es": "Si $a \\in C$ es tal que $p(a) = 0$, donde $p(x) = x^5 + \\sqrt{2}x^3 + \\sqrt{5}x^2 + \\sqrt{7}x + \\sqrt{11}$, muestra que $a$ es algebraico sobre $\\mathbb{Q}$ de grado a lo sumo $80$."
+  },
+  {
+   "id": "b:Herstein|exercise_4_2_5",
+   "es": "Sea $R$ un anillo en el que $x^3 = x$ para todo $x \\in R$. Demuestra que $R$ es conmutativo."
+  },
+  {
+   "id": "b:Ireland-Rosen|exercise_4_11",
+   "es": "Demuestra que $1^{k}+2^{k}+\\cdots+(p-1)^{k} \\equiv 0(p)$ si $p-1 \\nmid k$, y que $\\equiv -1(p)$ si $p-1 \\mid k$."
+  },
+  {
+   "id": "b:Artin|exercise_11_4_1b",
+   "es": "Demuestra que $x^3 + 6x + 12$ es irreducible en $\\mathbb{Q}$."
+  },
+  {
+   "id": "a:Shakarchi|exercise_2_13",
+   "es": "Supón que $f$ es una función analítica definida en todo $\\mathbb{C}$ y tal que para cada $z_0 \\in \\mathbb{C}$ al menos un coeficiente del desarrollo $f(z) = \\sum_{n=0}^\\infty c_n(z - z_0)^n$ es igual a 0. Demuestra que $f$ es un polinomio."
+  },
+  {
+   "id": "a:Herstein|exercise_2_3_17",
+   "es": "Si $G$ es un grupo y $a, x \\in G$, demuestra que $C\\left(x^{-1} a x\\right)=x^{-1} C(a) x$"
+  },
+  {
+   "id": "b:Dummit-Foote|exercise_4_5_16",
+   "es": "Sea $|G|=p q r$, donde $p, q$ y $r$ son primos con $p<q<r$. Demuestra que $G$ tiene un subgrupo de Sylow normal para alguno de los primos $p$, $q$ o $r$."
+  },
+  {
+   "id": "b:Dummit-Foote|exercise_9_1_6",
+   "es": "Demuestra que $(x, y)$ no es un ideal principal en $\\mathbb{Q}[x, y]$."
+  },
+  {
+   "id": "b:Munkres|exercise_13_6",
+   "es": "Muestra que la topología del límite inferior $\\mathbb{R}_l$ y la $K$-topología $\\mathbb{R}_K$ no son comparables."
+  },
+  {
+   "id": "b:Dummit-Foote|exercise_9_4_9",
+   "es": "Demuestra que el polinomio $x^{2}-\\sqrt{2}$ es irreducible sobre $\\mathbb{Z}[\\sqrt{2}]$. Puedes suponer que $\\mathbb{Z}[\\sqrt{2}]$ es un D.F.U."
+  },
+  {
+   "id": "b:Munkres|exercise_32_2c",
+   "es": "Demuestra que si $\\prod X_\\alpha$ es normal, entonces también lo es cada $X_\\alpha$. Supón que cada $X_\\alpha$ es no vacío."
+  },
+  {
+   "id": "a:Munkres|exercise_33_7",
+   "es": "Demuestra que todo espacio de Hausdorff localmente compacto es completamente regular."
+  }
+ ],
+ "poblacion": 179,
+ "semilla": 20261106,
+ "origen": "campana_banco_curado_{a,b}_2026-10-29: SORRY con la prueba entera en sorry y la consulta pide demostrar"
+}

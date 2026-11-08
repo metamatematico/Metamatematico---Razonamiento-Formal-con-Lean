@@ -1,0 +1,206 @@
+{
+ "esqueleto|a:Dummit-Foote|exercise_8_3_4": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 25.9
+ },
+ "esqueleto|a:Herstein|exercise_2_9_2": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 13.5
+ },
+ "esqueleto|a:Munkres|exercise_26_11": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 29.5
+ },
+ "esqueleto|b:Putnam|exercise_2010_a4": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 32.3
+ },
+ "esqueleto|b:Dummit-Foote|exercise_3_2_21a": {
+  "cerrados": 0,
+  "total": 1,
+  "ganadoras": [],
+  "seg": 7.9
+ },
+ "esqueleto|b:Dummit-Foote|exercise_8_3_5a": {
+  "cerrados": 0,
+  "total": 5,
+  "ganadoras": [],
+  "seg": 40.9
+ },
+ "esqueleto|b:Axler|exercise_5_24": {
+  "cerrados": 0,
+  "total": 1,
+  "ganadoras": [],
+  "seg": 25.5
+ },
+ "esqueleto|a:Artin|exercise_3_7_2": {
+  "cerrados": 0,
+  "total": 1,
+  "ganadoras": [],
+  "seg": 19.4
+ },
+ "esqueleto|b:Shakarchi|exercise_3_14": {
+  "cerrados": 0,
+  "total": 5,
+  "ganadoras": [],
+  "seg": 31.0
+ },
+ "esqueleto|a:Dummit-Foote|exercise_3_4_1": {
+  "cerrados": 0,
+  "total": 3,
+  "ganadoras": [],
+  "seg": 23.6
+ },
+ "esqueleto|a:Herstein|exercise_5_3_10": {
+  "cerrados": 0,
+  "total": 4,
+  "ganadoras": [],
+  "seg": 28.2
+ },
+ "esqueleto|a:caso-15": {
+  "cerrados": 0,
+  "total": 1,
+  "ganadoras": [],
+  "seg": 8.9
+ },
+ "esqueleto|b:Axler|exercise_5_13": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 24.6
+ },
+ "esqueleto|a:Pugh|exercise_3_63b": {
+  "cerrados": 0,
+  "total": 1,
+  "ganadoras": [],
+  "seg": 42.2
+ },
+ "esqueleto|b:Shakarchi|exercise_1_19c": {
+  "cerrados": 0,
+  "total": 3,
+  "ganadoras": [],
+  "seg": 43.2
+ },
+ "esqueleto|b:Dummit-Foote|exercise_4_2_14": {
+  "cerrados": 0,
+  "total": 6,
+  "ganadoras": [],
+  "seg": 80.6
+ },
+ "esqueleto|b:Artin|exercise_11_4_6b": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 27.5
+ },
+ "esqueleto|b:Herstein|exercise_5_5_2": {
+  "cerrados": 0,
+  "total": 1,
+  "ganadoras": [],
+  "seg": 36.4
+ },
+ "esqueleto|b:Rudin|exercise_5_2": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 29.3
+ },
+ "esqueleto|a:Herstein|exercise_2_5_37": {
+  "cerrados": 0,
+  "total": 6,
+  "ganadoras": [],
+  "seg": 56.0
+ },
+ "esqueleto|b:Herstein|exercise_5_4_3": {
+  "cerrados": 0,
+  "total": 5,
+  "ganadoras": [],
+  "seg": 163.4
+ },
+ "esqueleto|b:Herstein|exercise_4_2_5": {
+  "cerrados": 0,
+  "total": 4,
+  "ganadoras": [],
+  "seg": 22.8
+ },
+ "esqueleto|b:Ireland-Rosen|exercise_4_11": {
+  "cerrados": 0,
+  "total": 1,
+  "ganadoras": [],
+  "seg": 30.3
+ },
+ "esqueleto|b:Artin|exercise_11_4_1b": {
+  "cerrados": 0,
+  "total": 3,
+  "ganadoras": [],
+  "seg": 47.0
+ },
+ "esqueleto|a:Shakarchi|exercise_2_13": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 36.5
+ },
+ "esqueleto|b:Dummit-Foote|exercise_4_5_16": {
+  "cerrados": 0,
+  "total": 5,
+  "ganadoras": [],
+  "seg": 35.9
+ },
+ "esqueleto|b:Dummit-Foote|exercise_9_1_6": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 21.5
+ },
+ "esqueleto|b:Munkres|exercise_13_6": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 16.6
+ },
+ "esqueleto|b:Dummit-Foote|exercise_9_4_9": {
+  "cerrados": 0,
+  "total": 1,
+  "ganadoras": [],
+  "seg": 22.9
+ },
+ "esqueleto|b:Munkres|exercise_32_2c": {
+  "cerrados": 0,
+  "total": 3,
+  "ganadoras": [],
+  "seg": 12.7
+ },
+ "esqueleto|a:Munkres|exercise_33_7": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 21.8
+ },
+ "esqueleto-sin-vocabulario|a:Dummit-Foote|exercise_8_3_4": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 17.8
+ },
+ "esqueleto-sin-vocabulario|a:Herstein|exercise_2_9_2": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 10.4
+ },
+ "esqueleto-sin-vocabulario|a:Munkres|exercise_26_11": {
+  "cerrados": 0,
+  "total": 2,
+  "ganadoras": [],
+  "seg": 36.8
+ }
+}

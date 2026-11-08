@@ -186,3 +186,35 @@ def test_las_que_admiten_con_sorry_van_al_final():
     assert b.index(_MARCA + "ring") < b.index(_MARCA + "apply?")
     ramas = b.replace("first | ", "").split(" | ")
     assert all(t in ramas[-1] for t in _ADMITEN_CON_SORRY)
+
+
+def test_aesop_no_recibe_premisas():
+    """`aesop [x, y]` no es sintaxis de Aesop, y dentro del `first` tumbaba el
+    bloque ENTERO: estuvo en la cascada servida del 02-09 al 07-11-2026."""
+    from nucleo.lean.premisas import _ADMITEN_PREMISAS
+    assert "aesop" not in _ADMITEN_PREMISAS
+
+
+@pytest.mark.skipif(not _hay_lean(), reason="sin lake: no hay Lean contra el que compilar")
+def test_el_bloque_con_premisas_compila_contra_lean():
+    """El mismo guardián, con las tácticas que llevan lemas entre corchetes.
+
+    Un error de LECTURA en una rama tumba el `first` entero, así que basta con
+    que el bloque cierre `a + b = b + a` para saber que todas se leen.
+    """
+    import asyncio
+    from nucleo.lean.client import LeanClient
+    from nucleo.lean.premisas import _ADMITEN_PREMISAS
+    from nucleo.lean.solver_cascade import SolverCascade
+    from nucleo.rutas import RAIZ
+
+    con = [("%s [add_comm, mul_comm]" % t, 4) for t in _ADMITEN_PREMISAS]
+    casc = SolverCascade(LeanClient(project_path=RAIZ),
+                         solvers=list(SOLVER_CASCADE) + con)
+    bucle = asyncio.new_event_loop()
+    try:
+        r = bucle.run_until_complete(casc.try_fill_sorry(
+            "theorem _t (a b : ℝ) : a + b = b + a := by\n  sorry\n", 2))
+    finally:
+        bucle.close()
+    assert r.success, "una táctica con premisas no se lee y tumba el bloque"

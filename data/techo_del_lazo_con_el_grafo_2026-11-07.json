@@ -1,0 +1,6339 @@
+{
+ "error": {
+  "a:caso-02": {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "nombre",
+   "categorias": [
+    "nombre",
+    "otro"
+   ],
+   "primer_error": "Unknown identifier `exists_prime_orderOf_dvd_card`",
+   "nombres": [
+    {
+     "nombre": "exists_prime_orderOf_dvd_card",
+     "existe": true
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 18.3,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "prueba",
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Fintype.card G\nin the target expression\n  p = Nat.card G\n\nG : Type\ninst✝¹ : Group G\ninst✝ : Fintype G\np : ℕ\nhp : Fact (Nat.Prime p)\nh : Fintype.card G = p\nx : G\nhx : order",
+    "seg": 45.4
+   }
+  },
+  "a:caso-10": {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  UniformSpace ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "TopologicalSpace",
+     "en_grafo": true
+    },
+    {
+     "clase": "UniformSpace",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  UniformSpace ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 6.8,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": false,
+    "estado": "LeanResultStatus.SUCCESS",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 58.3
+   }
+  },
+  "a:caso-20": {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "reproduce": false,
+   "n_errores": 0,
+   "primera": null,
+   "categorias": [],
+   "primer_error": "",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 10.7,
+   "verificador": {
+    "estado": "LeanResultStatus.SUCCESS",
+    "mensajes": []
+   }
+  },
+  "a:caso-22": {
+   "consulta": "Demuestra que la cohomología de un complejo es un objeto graduado",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "sintaxis",
+   "categorias": [
+    "sintaxis"
+   ],
+   "primer_error": "expected token",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "sintaxis",
+   "primer_error_del_enunciado": "expected token",
+   "seg": 18.5,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "nombre",
+    "primer_error": "Unknown identifier `Iso.refl`",
+    "enunciado_elabora": true,
+    "seg": 58.1
+   }
+  },
+  "a:Artin|exercise_6_4_3": {
+   "consulta": "Demuestra que ningún grupo de orden $p^2 q$, donde $p$ y $q$ son primos, es simple.",
+   "reproduce": false,
+   "n_errores": 0,
+   "primera": null,
+   "categorias": [],
+   "primer_error": "",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 8.1,
+   "verificador": {
+    "estado": "LeanResultStatus.SORRY",
+    "mensajes": []
+   }
+  },
+  "a:Rudin|exercise_1_1b": {
+   "consulta": "Si $r$ es racional ($r \\neq 0$) y $x$ es irracional, demuestra que $rx$ es irracional.",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "nombre",
+   "categorias": [
+    "nombre"
+   ],
+   "primer_error": "Invalid field `rat_mul`: The environment does not contain `Function.rat_mul`, so it is not possible to project the field `rat_mul` from an expression\n  hx\nof type `x ∈ Set.range Rat.cast → False`",
+   "nombres": [
+    {
+     "nombre": "Function.rat_mul",
+     "existe": false
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 24.4,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "nombre",
+    "primer_error": "Invalid field `rat_mul`: The environment does not contain `Function.rat_mul`, so it is not possible to project the field `rat_mul` from an expression\n  hx\nof type `x ∈ Set.range Rat.cast → False`",
+    "seg": 29.0
+   }
+  },
+  "a:Herstein|exercise_2_1_18": {
+   "consulta": "Si $G$ es un grupo finito de orden par, demuestra que debe existir un elemento $a \\neq e$ tal que $a=a^{-1}$.",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "nombre",
+   "categorias": [
+    "nombre",
+    "otro"
+   ],
+   "primer_error": "Unknown identifier `exists_prime_orderOf_dvd_card`",
+   "nombres": [
+    {
+     "nombre": "exists_prime_orderOf_dvd_card",
+     "existe": true
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 6.4,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": false,
+    "estado": "LeanResultStatus.SUCCESS",
+    "primera": null,
+    "primer_error": "",
+    "seg": 29.6
+   }
+  },
+  "a:Axler|exercise_7_10": {
+   "consulta": "Supón que $V$ es un espacio con producto interno complejo y que $T \\in \\mathcal{L}(V)$ es un operador normal tal que $T^",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  Star (V →L[ℂ] V)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "Star",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  Star (V →L[ℂ] V)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 10.1,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 58.8
+   }
+  },
+  "a:Munkres|exercise_23_2": {
+   "consulta": "Sea $\\left\\{A_{n}\\right\\}$ una sucesión de subespacios conexos de $X$ tal que $A_{n} \\cap A_{n+1} \\neq \\varnothing$ para",
+   "reproduce": false,
+   "n_errores": 0,
+   "primera": null,
+   "categorias": [],
+   "primer_error": "",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": null,
+   "seg": 15.2,
+   "verificador": {
+    "estado": "LeanResultStatus.ERROR",
+    "mensajes": [
+     "El código no enuncia ningún `theorem`, `lemma` ni `example`: no hay nada que verificar."
+    ]
+   }
+  },
+  "a:Pugh|exercise_2_12a": {
+   "consulta": "Sea $(p_n)$ una sucesión y sea $f:\\mathbb{N}\\to\\mathbb{N}$. La sucesión $(q_k)_{k\\in\\mathbb{N}}$ con $q_k=p_{f(k)}$ se l",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  TopologicalSpace ?m.14\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "TopologicalSpace",
+     "en_grafo": true
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  TopologicalSpace ?m.14\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 7.4,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": false,
+    "estado": "LeanResultStatus.SUCCESS",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 58.4
+   }
+  },
+  "a:Munkres|exercise_21_6b": {
+   "consulta": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ mediante la ecuación $f_{n}(x)=x^{n}$. Demuestra que la sucesión $\\left(f_{n",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "nombre",
+   "categorias": [
+    "nombre"
+   ],
+   "primer_error": "Unknown identifier `TendstoUniformly`",
+   "nombres": [
+    {
+     "nombre": "TendstoUniformly",
+     "existe": true
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": null,
+   "seg": 6.0,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": false,
+    "estado": "LeanResultStatus.SUCCESS",
+    "primera": null,
+    "primer_error": "",
+    "seg": 29.3
+   }
+  },
+  "a:Munkres|exercise_13_5b": {
+   "consulta": "Demuestra que si $\\mathcal{A}$ es una subbase para una topología sobre $X$, entonces la topología generada por $\\mathcal",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "nombre",
+   "categorias": [
+    "nombre"
+   ],
+   "primer_error": "Unknown identifier `generateFrom_le`",
+   "nombres": [
+    {
+     "nombre": "generateFrom_le",
+     "existe": true
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 16.2,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "nombre",
+    "primer_error": "Unknown identifier `generateFrom_le`",
+    "seg": 29.1
+   }
+  },
+  "a:Axler|exercise_3_1": {
+   "consulta": "Demuestra que toda aplicación lineal de un espacio vectorial de dimensión uno en sí mismo es la multiplicación por algún",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "nombre",
+   "categorias": [
+    "nombre",
+    "otro"
+   ],
+   "primer_error": "Unknown identifier `finrank_eq_one_iff'.mp`",
+   "nombres": [
+    {
+     "nombre": "finrank_eq_one_iff",
+     "existe": true
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 7.1,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "prueba",
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  a • v\nin the target expression\n  d • T v = a • d • v\n\nF : Type u_1\nV : Type u_2\ninst✝² : Field F\ninst✝¹ : AddCommGroup V\ninst✝ : Module F V\nhV : Module.finrank F V = 1\nT :",
+    "seg": 29.8
+   }
+  },
+  "a:Munkres|exercise_13_8b": {
+   "consulta": "Demuestra que la colección $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ es una base que genera una topologí",
+   "reproduce": true,
+   "n_errores": 3,
+   "primera": "instancia",
+   "categorias": [
+    "instancia",
+    "prueba",
+    "tipos"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  GetElem (Set ?m.29 → Prop) (TopologicalSpace ℝ) ?m.26 ?m.27\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "GetElem",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": true,
+   "seg": 6.7,
+   "con_mathlib": {
+    "errores": 3,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "instancia",
+    "primer_error": "failed to synthesize instance of type class\n  GetElem (Set ?m.29 → Prop) (TopologicalSpace ℝ) ?m.26 ?m.27\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "seg": 29.6
+   }
+  },
+  "a:Rudin|exercise_4_8b": {
+   "consulta": "Sea $E$ un conjunto acotado en $R^{1}$. Demuestra que existe una función real $f$ tal que $f$ es uniformemente continua ",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "nombre",
+   "categorias": [
+    "nombre",
+    "otro"
+   ],
+   "primer_error": "Invalid field `exists_bound_of_continuousOn`: The environment does not contain `Function.exists_bound_of_continuousOn`, so it is not possible to project the field `exists_bound_of_continuousOn` from an expression\n  isCompact_Icc\nof type\n  ?",
+   "nombres": [
+    {
+     "nombre": "Function.exists_bound_of_continuousOn",
+     "existe": false
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 15.7,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": false,
+    "estado": "LeanResultStatus.SUCCESS",
+    "primera": null,
+    "primer_error": "",
+    "seg": 28.8
+   }
+  },
+  "a:Rudin|exercise_5_17": {
+   "consulta": "Supón que $f$ es una función real tres veces derivable en $[-1,1]$, tal que $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad ",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "sintaxis",
+   "categorias": [
+    "sintaxis"
+   ],
+   "primer_error": "expected token",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "sintaxis",
+   "primer_error_del_enunciado": "expected token",
+   "seg": 7.5,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "sintaxis",
+    "primer_error": "unexpected token '₋'; expected ')'",
+    "enunciado_elabora": false,
+    "error_del_enunciado": "sintaxis",
+    "seg": 58.1
+   }
+  },
+  "b:Munkres|exercise_16_6": {
+   "consulta": "Demuestra que la colección numerable \\[\\{(a, b) \\times (c, d) \\mid a < b \\text{ y } c < d, \\text{ con } a, b, c, d \\text",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  Countable (ℚ × ℚ × ℚ × ℚ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "Countable",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "sintaxis",
+   "primer_error_del_enunciado": "unexpected end of input",
+   "seg": 22.8,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": false,
+    "error_del_enunciado": "sintaxis",
+    "seg": 57.2
+   }
+  },
+  "b:Rudin|exercise_2_25": {
+   "consulta": "Demuestra que todo espacio métrico compacto $K$ tiene una base numerable.",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "nombre",
+   "categorias": [
+    "nombre"
+   ],
+   "primer_error": "Unknown constant `TopologicalSpace.SecondCountableTopology`",
+   "nombres": [
+    {
+     "nombre": "TopologicalSpace.SecondCountableTopology",
+     "existe": false
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "nombre",
+   "primer_error_del_enunciado": "Unknown constant `TopologicalSpace.SecondCountableTopology`",
+   "seg": 6.3,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "nombre",
+    "primer_error": "Unknown constant `TopologicalSpace.SecondCountableTopology`",
+    "enunciado_elabora": false,
+    "error_del_enunciado": "nombre",
+    "seg": 56.4
+   }
+  },
+  "b:Shakarchi|exercise_3_3": {
+   "consulta": "Demuestra que $ \\int_{-\\infty}^{\\infty} \\frac{\\cos x}{x^2 + a^2} dx = \\pi \\frac{e^{-a}}{a}$ para $a > 0$.",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "sintaxis",
+   "categorias": [
+    "sintaxis"
+   ],
+   "primer_error": "expected token",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "sintaxis",
+   "primer_error_del_enunciado": "expected token",
+   "seg": 8.0,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 56.2
+   }
+  },
+  "b:Munkres|exercise_23_9": {
+   "consulta": "Sea $A$ un subconjunto propio de $X$, y sea $B$ un subconjunto propio de $Y$. Si $X$ e $Y$ son conexos, muestra que $(X ",
+   "reproduce": false,
+   "n_errores": 0,
+   "primera": null,
+   "categorias": [],
+   "primer_error": "",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": null,
+   "seg": 13.7,
+   "verificador": {
+    "estado": "LeanResultStatus.ERROR",
+    "mensajes": [
+     "El código no enuncia ningún `theorem`, `lemma` ni `example`: no hay nada que verificar."
+    ]
+   }
+  },
+  "b:Artin|exercise_10_4_7a": {
+   "consulta": "Sean $I, J$ ideales de un anillo $R$ tales que $I+J=R$. Demuestra que $I J=I \\cap J$.",
+   "reproduce": true,
+   "n_errores": 3,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  Max (Ideal R)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "HMul",
+     "en_grafo": false
+    },
+    {
+     "clase": "Max",
+     "en_grafo": false
+    },
+    {
+     "clase": "Min",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  Max (Ideal R)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 5.9,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "tipos",
+    "primer_error": "Type mismatch\n  hm\nhas type\n  a * x ∈ I * J\nbut is expected to have type\n  x * a ∈ J * I",
+    "enunciado_elabora": true,
+    "seg": 57.5
+   }
+  },
+  "b:Dummit-Foote|exercise_4_2_8": {
+   "consulta": "Demuestra que si $H$ tiene índice finito $n$ en $G$, entonces existe un subgrupo normal $K$ de $G$ con $K \\leq H$ y $|G:",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "sintaxis",
+   "categorias": [
+    "sintaxis"
+   ],
+   "primer_error": "unexpected token ':='; expected term",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "sintaxis",
+   "primer_error_del_enunciado": "unexpected token ':='; expected term",
+   "seg": 6.2,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "sintaxis",
+    "primer_error": "unexpected token ':='; expected no space before or term",
+    "enunciado_elabora": false,
+    "error_del_enunciado": "sintaxis",
+    "seg": 58.6
+   }
+  },
+  "b:Rudin|exercise_2_27b": {
+   "consulta": "Supón que $E\\subset\\mathbb{R}^k$ es no numerable, y sea $P$ el conjunto de los puntos de condensación de $E$. Demuestra ",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "tipos",
+   "categorias": [
+    "tipos"
+   ],
+   "primer_error": "Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 18.3,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "tipos",
+    "primer_error": "Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+    "seg": 29.0
+   }
+  },
+  "b:Axler|exercise_7_9": {
+   "consulta": "Demuestra que un operador normal en un espacio con producto interno complejo es autoadjunto si y solo si todos sus autov",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  Star (E →L[ℂ] E)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "Star",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  Star (E →L[ℂ] E)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 8.9,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 59.6
+   }
+  },
+  "b:Rudin|exercise_5_7": {
+   "consulta": "Supón que existen $f^{\\prime}(x)$ y $g^{\\prime}(x)$, que $g^{\\prime}(x) \\neq 0$, y que $f(x)=g(x)=0$. Demuestra que $\\li",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "prueba",
+   "categorias": [
+    "prueba"
+   ],
+   "primer_error": "`simp` made no progress",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 25.7,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "prueba",
+    "primer_error": "`simp` made no progress",
+    "seg": 29.5
+   }
+  },
+  "b:Shakarchi|exercise_2_2": {
+   "consulta": "Demuestra que $\\int_{0}^{\\infty} \\frac{\\sin x}{x} d x=\\frac{\\pi}{2}$.",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "sintaxis",
+   "categorias": [
+    "sintaxis"
+   ],
+   "primer_error": "expected token",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "sintaxis",
+   "primer_error_del_enunciado": "expected token",
+   "seg": 8.0,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 59.2
+   }
+  },
+  "b:Artin|exercise_6_1_14": {
+   "consulta": "Sea $Z$ el centro de un grupo $G$. Demuestra que si $G / Z$ es un grupo cíclico, entonces $G$ es abeliano y, por tanto, ",
+   "reproduce": false,
+   "n_errores": 0,
+   "primera": null,
+   "categorias": [],
+   "primer_error": "",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": null,
+   "seg": 5.9,
+   "verificador": {
+    "estado": "LeanResultStatus.ERROR",
+    "mensajes": [
+     "El código no enuncia ningún `theorem`, `lemma` ni `example`: no hay nada que verificar."
+    ]
+   }
+  },
+  "b:Dummit-Foote|exercise_7_2_12": {
+   "consulta": "Sea $G=\\left\\{g_{1}, \\ldots, g_{n}\\right\\}$ un grupo finito. Demuestra que el elemento $N=g_{1}+g_{2}+\\ldots+g_{n}$ está",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "prueba",
+   "categorias": [
+    "prueba"
+   ],
+   "primer_error": "failed to elaborate eliminator, unused named arguments: [p]",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 13.9,
+   "con_mathlib": {
+    "errores": 2,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "prueba",
+    "primer_error": "failed to elaborate eliminator, unused named arguments: [p]",
+    "seg": 29.2
+   }
+  },
+  "b:Rudin|exercise_1_2": {
+   "consulta": "Demuestra que no existe ningún número racional cuyo cuadrado sea $12$.",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "prueba",
+   "categorias": [
+    "prueba"
+   ],
+   "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Irrational √↑?m.39\nin the target expression\n  Irrational √12\n\nq : ℚ\nhq : q ^ 2 = 12\n⊢ Irrational √12",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 8.6,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "prueba",
+    "primer_error": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Irrational √↑?m.39\nin the target expression\n  Irrational √12\n\nq : ℚ\nhq : q ^ 2 = 12\n⊢ Irrational √12",
+    "seg": 29.4
+   }
+  },
+  "b:Rudin|exercise_3_22": {
+   "consulta": "Sea $X$ un espacio métrico completo no vacío, y $\\left\\{G_{n}\\right\\}$ una sucesión de conjuntos abiertos densos en $X$.",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  BaireSpace X\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "BaireSpace",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": true,
+   "seg": 8.7,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": false,
+    "estado": "LeanResultStatus.SUCCESS",
+    "primera": null,
+    "primer_error": "",
+    "seg": 29.3
+   }
+  },
+  "b:Rudin|exercise_4_15": {
+   "consulta": "Demuestra que toda aplicación abierta continua de $R^{1}$ en $R^{1}$ es monótona.",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  TopologicalSpace ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "TopologicalSpace",
+     "en_grafo": true
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  TopologicalSpace ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 14.7,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 61.9
+   }
+  },
+  "b:Pugh|exercise_2_57": {
+   "consulta": "Demuestra que si $S$ es conexo, en general no es cierto que su interior sea conexo.",
+   "reproduce": true,
+   "n_errores": 3,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  TopologicalSpace (ℝ × ℝ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "TopologicalSpace",
+     "en_grafo": true
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  TopologicalSpace (ℝ × ℝ)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 7.0,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 58.3
+   }
+  },
+  "b:Dummit-Foote|exercise_9_1_10": {
+   "consulta": "Demuestra que el anillo $\\mathbb{Z}\\left[x_{1}, x_{2}, x_{3}, \\ldots\\right] /\\left(x_{1} x_{2}, x_{3} x_{4}, x_{5} x_{6}",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  HasQuotient (MvPolynomial ℕ ℤ) (Ideal (MvPolynomial ℕ ℤ))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "HasQuotient",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  HasQuotient (MvPolynomial ℕ ℤ) (Ideal (MvPolynomial ℕ ℤ))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 7.2,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 59.2
+   }
+  },
+  "b:Munkres|exercise_33_8": {
+   "consulta": "Sea $X$ completamente regular, y sean $A$ y $B$ subconjuntos cerrados disjuntos de $X$. Demuestra que si $A$ es compacto",
+   "reproduce": true,
+   "n_errores": 2,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  TopologicalSpace ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "TopologicalSpace",
+     "en_grafo": true
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  TopologicalSpace ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 13.5,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 58.3
+   }
+  },
+  "b:Munkres|exercise_29_1": {
+   "consulta": "Demuestra que los racionales $\\mathbb{Q}$ no son localmente compactos.",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  TopologicalSpace ℚ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "TopologicalSpace",
+     "en_grafo": true
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  TopologicalSpace ℚ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 5.6,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 64.9
+   }
+  },
+  "b:Shakarchi|exercise_3_4": {
+   "consulta": "Demuestra que $\\int_{-\\infty}^{\\infty} \\frac{x \\sin x}{x^2 + a^2} dx = \\pi e^{-a}$ para $a > 0$.",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "sintaxis",
+   "categorias": [
+    "sintaxis"
+   ],
+   "primer_error": "expected token",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "sintaxis",
+   "primer_error_del_enunciado": "expected token",
+   "seg": 8.3,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 58.3
+   }
+  },
+  "b:Munkres|exercise_13_4a1": {
+   "consulta": "Si $\\mathcal{T}_\\alpha$ es una familia de topologías sobre $X$, muestra que $\\bigcap \\mathcal{T}_\\alpha$ es una topologí",
+   "reproduce": true,
+   "n_errores": 4,
+   "primera": "instancia",
+   "categorias": [
+    "instancia",
+    "prueba"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  GetElem (Set ?m.13 → Prop) (TopologicalSpace X) ?m.10 ?m.11\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "GetElem",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  GetElem (Set ?m.13 → Prop) (TopologicalSpace X) ?m.10 ?m.11\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 16.3,
+   "con_mathlib": {
+    "errores": 4,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "instancia",
+    "primer_error": "failed to synthesize instance of type class\n  GetElem (Set ?m.13 → Prop) (TopologicalSpace X) ?m.10 ?m.11\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "enunciado_elabora": false,
+    "error_del_enunciado": "instancia",
+    "seg": 58.0
+   }
+  },
+  "b:Ireland-Rosen|exercise_1_30": {
+   "consulta": "Demuestra que $\\frac{1}{2}+\\frac{1}{3}+\\cdots+\\frac{1}{n}$ no es un número entero.",
+   "reproduce": false,
+   "n_errores": 0,
+   "primera": null,
+   "categorias": [],
+   "primer_error": "",
+   "nombres": [],
+   "clases": [],
+   "enunciado_elabora": true,
+   "seg": 6.0,
+   "verificador": {
+    "estado": "LeanResultStatus.SORRY",
+    "mensajes": []
+   }
+  },
+  "b:Munkres|exercise_38_6": {
+   "consulta": "Sea $X$ completamente regular. Demuestra que $X$ es conexo si y sólo si la compactificación de Stone-Čech de $X$ es cone",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "nombre",
+   "categorias": [
+    "nombre"
+   ],
+   "primer_error": "Unknown identifier `TychonoffSpace`\n\nNote: It is not possible to treat `TychonoffSpace` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+   "nombres": [
+    {
+     "nombre": "TychonoffSpace",
+     "existe": false
+    }
+   ],
+   "clases": [],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "nombre",
+   "primer_error_del_enunciado": "Unknown identifier `TychonoffSpace`\n\nNote: It is not possible to treat `TychonoffSpace` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+   "seg": 5.8,
+   "con_mathlib": {
+    "errores": 1,
+    "sorry": false,
+    "estado": "LeanResultStatus.ERROR",
+    "primera": "nombre",
+    "primer_error": "Unknown identifier `TychonoffSpace`\n\nNote: It is not possible to treat `TychonoffSpace` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.",
+    "enunciado_elabora": false,
+    "error_del_enunciado": "nombre",
+    "seg": 58.0
+   }
+  },
+  "b:Axler|exercise_7_11": {
+   "consulta": "Supón que $V$ es un espacio con producto interno complejo. Demuestra que todo operador normal en $V$ tiene una raíz cuad",
+   "reproduce": true,
+   "n_errores": 1,
+   "primera": "instancia",
+   "categorias": [
+    "instancia"
+   ],
+   "primer_error": "failed to synthesize instance of type class\n  Star (V →L[ℂ] V)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "nombres": [],
+   "clases": [
+    {
+     "clase": "Star",
+     "en_grafo": false
+    }
+   ],
+   "enunciado_elabora": false,
+   "error_del_enunciado": "instancia",
+   "primer_error_del_enunciado": "failed to synthesize instance of type class\n  Star (V →L[ℂ] V)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+   "seg": 18.5,
+   "con_mathlib": {
+    "errores": 0,
+    "sorry": true,
+    "estado": "LeanResultStatus.SORRY",
+    "primera": null,
+    "primer_error": "",
+    "enunciado_elabora": true,
+    "seg": 58.6
+   }
+  }
+ },
+ "exact": {
+  "a:caso-15": {
+   "try_this": [
+    "Try this:\n  [apply] exact complete_of_compact"
+   ],
+   "lema": "complete_of_compact",
+   "errores": [],
+   "enunciado": "theorem compact_metric_is_complete (X : Type*) [MetricSpace X] [CompactSpace X] :\n    CompleteSpace X ",
+   "abiertos": [
+    "Real",
+    "Real",
+    "Real"
+   ]
+  },
+  "a:caso-23": {
+   "try_this": [
+    "Try this:\n  [apply] exact NumberField.RingOfIntegers.instIsDedekindDomain K"
+   ],
+   "lema": "NumberField.RingOfIntegers.instIsDedekindDomain",
+   "errores": [],
+   "enunciado": "theorem ringOfIntegers_isDedekindDomain (K : Type) [Field K] [NumberField K] :\n    IsDedekindDomain (NumberField.RingOfIntegers K) ",
+   "abiertos": [
+    "Real",
+    "Real",
+    "Real"
+   ]
+  },
+  "a:Munkres|exercise_32_3": {
+   "try_this": [
+    "Try this:\n  [apply] exact instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space"
+   ],
+   "lema": "instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space",
+   "errores": [],
+   "enunciado": "theorem locally_compact_hausdorff_regular (X : Type*) [TopologicalSpace X]\n    [T2Space X] [LocallyCompactSpace X] : RegularSpace X ",
+   "abiertos": [
+    "Real",
+    "Real",
+    "Real"
+   ]
+  }
+ },
+ "resumen_a": {
+  "n": 40,
+  "fallos_del_instrumento": 0,
+  "no_reproduce": 6,
+  "enunciado_elabora": 15,
+  "enunciado_no_elabora": 21,
+  "sin_variante": 4,
+  "si_elabora_primer_error": {
+   "nombre": 6,
+   "null": 3,
+   "instancia": 2,
+   "tipos": 1,
+   "prueba": 3
+  },
+  "si_no_elabora_error_del_enunciado": {
+   "instancia": 12,
+   "sintaxis": 7,
+   "nombre": 2
+  },
+  "con_error_de_nombre": 9,
+  "nombres_que_existen": 5,
+  "nombres_que_no_existen": 4,
+  "con_error_de_instancia": 15,
+  "clases_en_el_grafo": 6,
+  "clases": [
+   "BaireSpace",
+   "Countable",
+   "GetElem",
+   "HMul",
+   "HasQuotient",
+   "Max",
+   "Min",
+   "Star",
+   "TopologicalSpace",
+   "UniformSpace"
+  ],
+  "con_mathlib_entero": {
+   "medidos": 34,
+   "sin_errores": 18,
+   "sin_errores_y_sin_sorry": 6,
+   "estados": {
+    "LeanResultStatus.ERROR": 16,
+    "LeanResultStatus.SUCCESS": 6,
+    "LeanResultStatus.SORRY": 12
+   },
+   "enunciado_que_pasa_a_elaborar": 15,
+   "enunciado_que_sigue_sin_elaborar": {
+    "sintaxis": 3,
+    "nombre": 2,
+    "instancia": 1
+   },
+   "primer_error_que_queda": {
+    "prueba": 5,
+    "nombre": 5,
+    "instancia": 2,
+    "sintaxis": 2,
+    "tipos": 2
+   }
+  },
+  "verificador": {
+   "a:caso-20": "LeanResultStatus.SUCCESS",
+   "a:Artin|exercise_6_4_3": "LeanResultStatus.SORRY",
+   "a:Munkres|exercise_23_2": "LeanResultStatus.ERROR",
+   "b:Munkres|exercise_23_9": "LeanResultStatus.ERROR",
+   "b:Artin|exercise_6_1_14": "LeanResultStatus.ERROR",
+   "b:Ireland-Rosen|exercise_1_30": "LeanResultStatus.SORRY"
+  }
+ },
+ "parte_b": {
+  "pruebas": {
+   "pruebas_verificadas_unicas": 162,
+   "con_al_menos_un_teorema_usado": 133,
+   "teoremas_usados": 462,
+   "teoremas_usados_en_las_fibras": 317,
+   "pruebas_con_conceptos": 159,
+   "monton_mediana": 63527,
+   "rango_mediano_de_lo_usado": 8357,
+   "por_K": {
+    "10": {
+     "grafo_acierta": 0,
+     "control_acierta": 24,
+     "grafo_recall": 0.0,
+     "control_recall": 0.057
+    },
+    "20": {
+     "grafo_acierta": 1,
+     "control_acierta": 29,
+     "grafo_recall": 0.001,
+     "control_recall": 0.081
+    },
+    "50": {
+     "grafo_acierta": 2,
+     "control_acierta": 37,
+     "grafo_recall": 0.002,
+     "control_recall": 0.121
+    }
+   },
+   "decision_K20": {
+    "solo_grafo": 0,
+    "solo_control": 28,
+    "p": 0.0
+   },
+   "en_el_mismo_monton_K20": {
+    "grafo": 20,
+    "control": 29,
+    "azar": 8.4,
+    "monton_mediana": 368
+   },
+   "mas_usados": [
+    [
+     "Real.sq_sqrt",
+     5
+    ],
+    [
+     "pow_two",
+     5
+    ],
+    [
+     "mul_assoc",
+     5
+    ],
+    [
+     "abs_pos",
+     4
+    ],
+    [
+     "continuous_const",
+     4
+    ],
+    [
+     "le_antisymm",
+     4
+    ],
+    [
+     "one_mul",
+     4
+    ],
+    [
+     "sub_zero",
+     3
+    ],
+    [
+     "Set.mem_setOf_eq",
+     3
+    ],
+    [
+     "sub_ne_zero",
+     3
+    ],
+    [
+     "Subgroup.closure_le",
+     3
+    ],
+    [
+     "pow_succ",
+     3
+    ],
+    [
+     "map_pow",
+     3
+    ],
+    [
+     "inv_inv",
+     3
+    ],
+    [
+     "MulAut.conj_apply",
+     3
+    ]
+   ]
+  },
+  "filas_pruebas": [
+   {
+    "clave": "a:caso-01",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     706
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-03",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 61237,
+    "rangos_en_el_grafo": [
+     18021
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-04",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 40445,
+    "rangos_en_el_grafo": [
+     145
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-06",
+    "n_conceptos": 1,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 25886,
+    "rangos_en_el_grafo": [
+     1008
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-08",
+    "n_conceptos": 1,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 76869,
+    "rangos_en_el_grafo": [
+     3562,
+     35145,
+     49949
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-09",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 118795,
+    "rangos_en_el_grafo": [
+     11488,
+     72244
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-11",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 1,
+    "monton": 94787,
+    "rangos_en_el_grafo": [
+     -1,
+     1701
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.045,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-12",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 26748,
+    "rangos_en_el_grafo": [
+     7285
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-17",
+    "n_conceptos": 4,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 34835,
+    "rangos_en_el_grafo": [
+     313
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:caso-18",
+    "n_conceptos": 4,
+    "n_usados": 3,
+    "en_fibras": 2,
+    "monton": 71485,
+    "rangos_en_el_grafo": [
+     -1,
+     1049,
+     1544
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Axler|exercise_5_1",
+    "n_conceptos": 5,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 110390,
+    "rangos_en_el_grafo": [
+     28528,
+     62430
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_3_1_22b",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 61237,
+    "rangos_en_el_grafo": [
+     159
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Rudin|exercise_4_1a",
+    "n_conceptos": 3,
+    "n_usados": 10,
+    "en_fibras": 7,
+    "monton": 51444,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     2024,
+     2121,
+     15373,
+     16737,
+     19322,
+     20182,
+     21146
+    ],
+    "monton_del_control": 365,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.275,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.1,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.1,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.1
+   },
+   {
+    "clave": "a:Rudin|exercise_1_14",
+    "n_conceptos": 1,
+    "n_usados": 8,
+    "en_fibras": 8,
+    "monton": 5594,
+    "rangos_en_el_grafo": [
+     1602,
+     1605,
+     1615,
+     1621,
+     1639,
+     1649,
+     1671,
+     2360
+    ],
+    "monton_del_control": 362,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Axler|exercise_1_4",
+    "n_conceptos": 4,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 43665,
+    "rangos_en_el_grafo": [
+     23426
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Herstein|exercise_4_1_19",
+    "n_conceptos": 2,
+    "n_usados": 7,
+    "en_fibras": 6,
+    "monton": 66975,
+    "rangos_en_el_grafo": [
+     -1,
+     8406,
+     18579,
+     19991,
+     23053,
+     23985,
+     32141
+    ],
+    "monton_del_control": 365,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.145,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.14285714285714285
+   },
+   {
+    "clave": "a:Artin|exercise_2_11_3",
+    "n_conceptos": 3,
+    "n_usados": 3,
+    "en_fibras": 1,
+    "monton": 40445,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     57
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.065,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Artin|exercise_10_2_4",
+    "n_conceptos": 5,
+    "n_usados": 7,
+    "en_fibras": 4,
+    "monton": 104478,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     2524,
+     3378,
+     9340,
+     9708
+    ],
+    "monton_del_control": 365,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.11,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Rudin|exercise_5_3",
+    "n_conceptos": 3,
+    "n_usados": 12,
+    "en_fibras": 2,
+    "monton": 26922,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     209,
+     9085
+    ],
+    "monton_del_control": 364,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.3,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.08333333333333333,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.08333333333333333,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.08333333333333333
+   },
+   {
+    "clave": "a:Pugh|exercise_3_1",
+    "n_conceptos": 1,
+    "n_usados": 12,
+    "en_fibras": 2,
+    "monton": 25886,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     955,
+     8395
+    ],
+    "monton_del_control": 365,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.29,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.08333333333333333,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.08333333333333333,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.08333333333333333
+   },
+   {
+    "clave": "a:Ireland-Rosen|exercise_1_27",
+    "n_conceptos": 1,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 76869,
+    "rangos_en_el_grafo": [
+     13036
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Rudin|exercise_3_2a",
+    "n_conceptos": 3,
+    "n_usados": 10,
+    "en_fibras": 9,
+    "monton": 96759,
+    "rangos_en_el_grafo": [
+     -1,
+     3448,
+     3451,
+     7280,
+     22737,
+     22979,
+     31867,
+     35818,
+     38462,
+     52566
+    ],
+    "monton_del_control": 362,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.11,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.1,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.1,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.1
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_7_1_11",
+    "n_conceptos": 1,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 22099,
+    "rangos_en_el_grafo": [
+     -1
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.08,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Rudin|exercise_4_5b",
+    "n_conceptos": 3,
+    "n_usados": 8,
+    "en_fibras": 5,
+    "monton": 81584,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     5730,
+     6504,
+     29236,
+     61782,
+     68599
+    ],
+    "monton_del_control": 365,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.165,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Ireland-Rosen|exercise_1_31",
+    "n_conceptos": 0,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 0,
+    "rangos_en_el_grafo": [],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.04,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 1.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 1.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 1.0
+   },
+   {
+    "clave": "a:Munkres|exercise_25_9",
+    "n_conceptos": 4,
+    "n_usados": 3,
+    "en_fibras": 2,
+    "monton": 75816,
+    "rangos_en_el_grafo": [
+     -1,
+     27953,
+     31216
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.11,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.3333333333333333,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.3333333333333333,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.3333333333333333
+   },
+   {
+    "clave": "a:Rudin|exercise_4_4a",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 64590,
+    "rangos_en_el_grafo": [
+     3443
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_2_4_4",
+    "n_conceptos": 3,
+    "n_usados": 4,
+    "en_fibras": 3,
+    "monton": 61237,
+    "rangos_en_el_grafo": [
+     -1,
+     57,
+     63,
+     878
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.22,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.25,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.25,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.5
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_3_2_8",
+    "n_conceptos": 3,
+    "n_usados": 5,
+    "en_fibras": 5,
+    "monton": 89847,
+    "rangos_en_el_grafo": [
+     401,
+     483,
+     16592,
+     16668,
+     37007
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.065,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Herstein|exercise_4_5_25",
+    "n_conceptos": 5,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 110042,
+    "rangos_en_el_grafo": [
+     520,
+     659
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Herstein|exercise_2_1_27",
+    "n_conceptos": 4,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 106849,
+    "rangos_en_el_grafo": [
+     75,
+     1173
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Axler|exercise_6_3",
+    "n_conceptos": 5,
+    "n_usados": 9,
+    "en_fibras": 7,
+    "monton": 108725,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     482,
+     6451,
+     7140,
+     28547,
+     28572,
+     30351,
+     31345
+    ],
+    "monton_del_control": 364,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.17,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.1111111111111111,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.1111111111111111,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.1111111111111111
+   },
+   {
+    "clave": "a:Artin|exercise_10_7_10",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 35335,
+    "rangos_en_el_grafo": [
+     -1
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.065,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Axler|exercise_1_2",
+    "n_conceptos": 2,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 28010,
+    "rangos_en_el_grafo": [
+     1316,
+     9824,
+     9896
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.025,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.3333333333333333,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.3333333333333333,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.3333333333333333
+   },
+   {
+    "clave": "a:Rudin|exercise_4_11a",
+    "n_conceptos": 3,
+    "n_usados": 2,
+    "en_fibras": 1,
+    "monton": 80549,
+    "rangos_en_el_grafo": [
+     -1,
+     4034
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.075,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "a:Artin|exercise_6_8_1",
+    "n_conceptos": 3,
+    "n_usados": 11,
+    "en_fibras": 6,
+    "monton": 61237,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     57,
+     63,
+     875,
+     877,
+     22513,
+     26523
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.385,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.09090909090909091,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.18181818181818182,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.2727272727272727
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_17",
+    "n_conceptos": 2,
+    "n_usados": 4,
+    "en_fibras": 4,
+    "monton": 89847,
+    "rangos_en_el_grafo": [
+     942,
+     13891,
+     23227,
+     42173
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.13,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Axler|exercise_6_16",
+    "n_conceptos": 4,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 54634,
+    "rangos_en_el_grafo": [
+     673,
+     1945,
+     1968
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_4_8a",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     -1
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.045,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 1.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 1.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 1.0
+   },
+   {
+    "clave": "b:Artin|exercise_10_4_6",
+    "n_conceptos": 3,
+    "n_usados": 5,
+    "en_fibras": 2,
+    "monton": 35335,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     898,
+     2113
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.12,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.2,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.2,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.4
+   },
+   {
+    "clave": "b:Rudin|exercise_1_12",
+    "n_conceptos": 4,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 93459,
+    "rangos_en_el_grafo": [
+     3527
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_3_6a",
+    "n_conceptos": 5,
+    "n_usados": 6,
+    "en_fibras": 4,
+    "monton": 108868,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     8466,
+     9326,
+     22573,
+     37269
+    ],
+    "monton_del_control": 364,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_7_1_15",
+    "n_conceptos": 1,
+    "n_usados": 3,
+    "en_fibras": 0,
+    "monton": 20648,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.03,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_7_3_37",
+    "n_conceptos": 5,
+    "n_usados": 4,
+    "en_fibras": 4,
+    "monton": 103284,
+    "rangos_en_el_grafo": [
+     382,
+     2807,
+     7492,
+     27041
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Artin|exercise_2_2_9",
+    "n_conceptos": 3,
+    "n_usados": 7,
+    "en_fibras": 3,
+    "monton": 61237,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1,
+     67,
+     22513,
+     26523
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.155,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_4_7",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 89847,
+    "rangos_en_el_grafo": [
+     19484
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_3_13",
+    "n_conceptos": 4,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 107014,
+    "rangos_en_el_grafo": [
+     1790
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Pugh|exercise_2_32a",
+    "n_conceptos": 3,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 133615,
+    "rangos_en_el_grafo": [
+     4970,
+     5373
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Pugh|exercise_2_29",
+    "n_conceptos": 3,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 64590,
+    "rangos_en_el_grafo": [
+     3300,
+     3703
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Artin|exercise_2_3_2",
+    "n_conceptos": 1,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     2250,
+     2446,
+     4453
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.06,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.3333333333333333
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_18",
+    "n_conceptos": 1,
+    "n_usados": 5,
+    "en_fibras": 2,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     2855,
+     4449
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.155,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.2,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.4,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.4
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_4",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 76873,
+    "rangos_en_el_grafo": [
+     -1
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.035,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 1.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 1.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 1.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_7_4_27",
+    "n_conceptos": 1,
+    "n_usados": 4,
+    "en_fibras": 0,
+    "monton": 22099,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.09,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_5_4_2",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     147,
+     7364
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.095,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.5
+   },
+   {
+    "clave": "b:Rudin|exercise_5_5",
+    "n_conceptos": 3,
+    "n_usados": 5,
+    "en_fibras": 2,
+    "monton": 29503,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     214,
+     1064
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.055,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_3_20",
+    "n_conceptos": 3,
+    "n_usados": 6,
+    "en_fibras": 3,
+    "monton": 80549,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     4034,
+     11642,
+     24733
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.295,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Herstein|exercise_5_3_7",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 22945,
+    "rangos_en_el_grafo": [
+     11369
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_3_1a",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 96759,
+    "rangos_en_el_grafo": [
+     -1
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.065,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_22a",
+    "n_conceptos": 1,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     527,
+     2250,
+     3730
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.15,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.3333333333333333,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.6666666666666666
+   },
+   {
+    "clave": "b:Rudin|exercise_4_2a",
+    "n_conceptos": 3,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 64590,
+    "rangos_en_el_grafo": [
+     3213,
+     23449
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_20",
+    "n_conceptos": 1,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     2547
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Axler|exercise_5_4",
+    "n_conceptos": 5,
+    "n_usados": 6,
+    "en_fibras": 4,
+    "monton": 43710,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     6829,
+     24750,
+     25100,
+     26125
+    ],
+    "monton_del_control": 365,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.05,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_22_2b",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     5043,
+     30416
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Herstein|exercise_5_6_14",
+    "n_conceptos": 4,
+    "n_usados": 7,
+    "en_fibras": 5,
+    "monton": 90146,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     7454,
+     22245,
+     32563,
+     32760,
+     44694
+    ],
+    "monton_del_control": 363,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_1_18a",
+    "n_conceptos": 4,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 107014,
+    "rangos_en_el_grafo": [
+     7428,
+     28374
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_16_1",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     22124
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_6_17",
+    "n_conceptos": 1,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     2250,
+     2534
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.065,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.5
+   },
+   {
+    "clave": "b:Artin|exercise_10_1_13",
+    "n_conceptos": 1,
+    "n_usados": 4,
+    "en_fibras": 2,
+    "monton": 20648,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     3986,
+     3994
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.05,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Herstein|exercise_4_3_1",
+    "n_conceptos": 4,
+    "n_usados": 3,
+    "en_fibras": 1,
+    "monton": 79062,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     26247
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.18,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.3333333333333333,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.3333333333333333,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.6666666666666666
+   },
+   {
+    "clave": "b:Herstein|exercise_5_1_8",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 87363,
+    "rangos_en_el_grafo": [
+     24405
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_21_8",
+    "n_conceptos": 4,
+    "n_usados": 4,
+    "en_fibras": 1,
+    "monton": 104005,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     30740
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.05,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_5_6",
+    "n_conceptos": 4,
+    "n_usados": 7,
+    "en_fibras": 5,
+    "monton": 69138,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     23,
+     12029,
+     21875,
+     21961,
+     22189
+    ],
+    "monton_del_control": 364,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.05,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": true,
+    "grafo_recall@50": 0.14285714285714285,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Pugh|exercise_2_41",
+    "n_conceptos": 6,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 124298,
+    "rangos_en_el_grafo": [
+     13905
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_3_7",
+    "n_conceptos": 2,
+    "n_usados": 8,
+    "en_fibras": 8,
+    "monton": 94787,
+    "rangos_en_el_grafo": [
+     819,
+     2585,
+     11274,
+     18937,
+     19359,
+     20444,
+     20468,
+     35013
+    ],
+    "monton_del_control": 365,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.175,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.125,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.125,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.125
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_2_16",
+    "n_conceptos": 1,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 76869,
+    "rangos_en_el_grafo": [
+     1001,
+     39081
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Axler|exercise_1_8",
+    "n_conceptos": 4,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 87296,
+    "rangos_en_el_grafo": [
+     8357
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Axler|exercise_1_7",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 66975,
+    "rangos_en_el_grafo": [
+     23053
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.04,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 1.0
+   },
+   {
+    "clave": "b:Munkres|exercise_23_6",
+    "n_conceptos": 2,
+    "n_usados": 7,
+    "en_fibras": 7,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     2737,
+     2858,
+     2883,
+     14371,
+     20182,
+     23945,
+     31670
+    ],
+    "monton_del_control": 364,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.095,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Shakarchi|exercise_1_19b",
+    "n_conceptos": 2,
+    "n_usados": 4,
+    "en_fibras": 2,
+    "monton": 80269,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     6437,
+     11657
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.16,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Pugh|exercise_2_126",
+    "n_conceptos": 2,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 66975,
+    "rangos_en_el_grafo": [
+     13652,
+     18953,
+     20942
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.045,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Herstein|exercise_2_1_26",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 89847,
+    "rangos_en_el_grafo": [
+     137,
+     942
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.055,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Shakarchi|exercise_1_19a",
+    "n_conceptos": 2,
+    "n_usados": 7,
+    "en_fibras": 1,
+    "monton": 80269,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     11657
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.23,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_25",
+    "n_conceptos": 1,
+    "n_usados": 3,
+    "en_fibras": 2,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     -1,
+     2534,
+     5170
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.09,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.3333333333333333,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.3333333333333333,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.3333333333333333
+   },
+   {
+    "clave": "b:Axler|exercise_3_8",
+    "n_conceptos": 4,
+    "n_usados": 6,
+    "en_fibras": 6,
+    "monton": 43665,
+    "rangos_en_el_grafo": [
+     8574,
+     24400,
+     24423,
+     24495,
+     24552,
+     25153
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.14,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Shakarchi|exercise_1_13b",
+    "n_conceptos": 4,
+    "n_usados": 5,
+    "en_fibras": 4,
+    "monton": 83092,
+    "rangos_en_el_grafo": [
+     -1,
+     836,
+     31364,
+     36454,
+     45329
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.155,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.2,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.2,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.2
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_1_22a",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     629
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_4_6a",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     6674
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.04,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 1.0
+   },
+   {
+    "clave": "b:Munkres|exercise_13_4b1",
+    "n_conceptos": 1,
+    "n_usados": 2,
+    "en_fibras": 0,
+    "monton": 26346,
+    "rangos_en_el_grafo": [
+     -1,
+     -1
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.045,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.5,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.5
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_3",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 76873,
+    "rangos_en_el_grafo": [
+     -1
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Pugh|exercise_2_92",
+    "n_conceptos": 5,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 133852,
+    "rangos_en_el_grafo": [
+     94
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_1_5",
+    "n_conceptos": 2,
+    "n_usados": 4,
+    "en_fibras": 4,
+    "monton": 66975,
+    "rangos_en_el_grafo": [
+     18005,
+     18016,
+     18017,
+     18018
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Artin|exercise_2_8_6",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     670,
+     1110
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.085,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_2_11",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 1,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     -1,
+     1595
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.075,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Axler|exercise_1_9",
+    "n_conceptos": 5,
+    "n_usados": 4,
+    "en_fibras": 4,
+    "monton": 84673,
+    "rangos_en_el_grafo": [
+     35501,
+     37627,
+     39967,
+     45999
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.06,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_25_4",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     7844
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Shakarchi|exercise_3_22",
+    "n_conceptos": 1,
+    "n_usados": 7,
+    "en_fibras": 4,
+    "monton": 5594,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     109,
+     1140,
+     1966,
+     3704
+    ],
+    "monton_del_control": 363,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_2_1_5",
+    "n_conceptos": 3,
+    "n_usados": 5,
+    "en_fibras": 4,
+    "monton": 89847,
+    "rangos_en_el_grafo": [
+     -1,
+     88,
+     16592,
+     24587,
+     25644
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.05,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_16_4",
+    "n_conceptos": 1,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 26346,
+    "rangos_en_el_grafo": [
+     834,
+     840
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_18_8a",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 38962,
+    "rangos_en_el_grafo": [
+     8863
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Artin|exercise_2_4_19",
+    "n_conceptos": 2,
+    "n_usados": 5,
+    "en_fibras": 5,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     1110,
+     4059,
+     6674,
+     8081,
+     8936
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.155,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.2
+   },
+   {
+    "clave": "b:Munkres|exercise_19_6a",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 103348,
+    "rangos_en_el_grafo": [
+     1394
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_4_5b",
+    "n_conceptos": 3,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 16545,
+    "rangos_en_el_grafo": [
+     1040,
+     1562
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Axler|exercise_1_3",
+    "n_conceptos": 4,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 43665,
+    "rangos_en_el_grafo": [
+     -1
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_30_13",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     1681
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_1_17",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 94904,
+    "rangos_en_el_grafo": [
+     4874
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_13_1",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     3548,
+     30962
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_22_5",
+    "n_conceptos": 2,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     3431,
+     27518
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_1_3a",
+    "n_conceptos": 3,
+    "n_usados": 3,
+    "en_fibras": 2,
+    "monton": 30021,
+    "rangos_en_el_grafo": [
+     -1,
+     1062,
+     1798
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.06,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_4_21a",
+    "n_conceptos": 3,
+    "n_usados": 8,
+    "en_fibras": 6,
+    "monton": 49508,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     3618,
+     4945,
+     5189,
+     6581,
+     10862,
+     14384
+    ],
+    "monton_del_control": 365,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.17,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Shakarchi|exercise_1_13a",
+    "n_conceptos": 4,
+    "n_usados": 6,
+    "en_fibras": 5,
+    "monton": 83092,
+    "rangos_en_el_grafo": [
+     -1,
+     744,
+     7178,
+     7669,
+     21653,
+     40745
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.09,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_2_19a",
+    "n_conceptos": 2,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 48865,
+    "rangos_en_el_grafo": [
+     31439
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Pugh|exercise_2_26",
+    "n_conceptos": 2,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     2781,
+     2901,
+     2955
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_3_5",
+    "n_conceptos": 1,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 76869,
+    "rangos_en_el_grafo": [
+     9288,
+     10494
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.1,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_3_4",
+    "n_conceptos": 1,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 76869,
+    "rangos_en_el_grafo": [
+     840,
+     10435,
+     10494
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.1,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.3333333333333333,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.3333333333333333,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.3333333333333333
+   },
+   {
+    "clave": "b:Axler|exercise_1_6",
+    "n_conceptos": 3,
+    "n_usados": 1,
+    "en_fibras": 1,
+    "monton": 90546,
+    "rangos_en_el_grafo": [
+     28404
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.045,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_23_3",
+    "n_conceptos": 2,
+    "n_usados": 6,
+    "en_fibras": 6,
+    "monton": 63527,
+    "rangos_en_el_grafo": [
+     593,
+     3733,
+     20854,
+     20862,
+     21543,
+     21616
+    ],
+    "monton_del_control": 364,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_24_3a",
+    "n_conceptos": 3,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 67357,
+    "rangos_en_el_grafo": [
+     1165,
+     22788
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.05,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Rudin|exercise_4_3",
+    "n_conceptos": 3,
+    "n_usados": 2,
+    "en_fibras": 2,
+    "monton": 50104,
+    "rangos_en_el_grafo": [
+     13739,
+     16606
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.09,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.5,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.5,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.5
+   },
+   {
+    "clave": "b:Munkres|exercise_13_4b2",
+    "n_conceptos": 1,
+    "n_usados": 2,
+    "en_fibras": 0,
+    "monton": 26346,
+    "rangos_en_el_grafo": [
+     -1,
+     -1
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.055,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.5,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.5
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_6_4",
+    "n_conceptos": 2,
+    "n_usados": 6,
+    "en_fibras": 1,
+    "monton": 28010,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     17581
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.145,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.16666666666666666
+   },
+   {
+    "clave": "b:Rudin|exercise_5_1",
+    "n_conceptos": 1,
+    "n_usados": 7,
+    "en_fibras": 0,
+    "monton": 25886,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.14,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.14285714285714285,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.14285714285714285,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.2857142857142857
+   },
+   {
+    "clave": "b:Herstein|exercise_4_2_6",
+    "n_conceptos": 1,
+    "n_usados": 4,
+    "en_fibras": 0,
+    "monton": 20648,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.19,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.5,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.5,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.5
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_3_14",
+    "n_conceptos": 1,
+    "n_usados": 8,
+    "en_fibras": 6,
+    "monton": 76869,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     2148,
+     9247,
+     16821,
+     19427,
+     42985,
+     49409
+    ],
+    "monton_del_control": 364,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.1,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Herstein|exercise_2_5_23",
+    "n_conceptos": 3,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 89847,
+    "rangos_en_el_grafo": [
+     438,
+     2469,
+     29790
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.055,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_12_12",
+    "n_conceptos": 2,
+    "n_usados": 9,
+    "en_fibras": 4,
+    "monton": 25886,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     18,
+     253,
+     395,
+     7433
+    ],
+    "monton_del_control": 364,
+    "grafo_en_el_mismo_monton_acierta@20": true,
+    "azar_en_el_mismo_monton@20": 0.165,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.1111111111111111,
+    "grafo_acierta@20": true,
+    "grafo_recall@20": 0.1111111111111111,
+    "control_acierta@20": true,
+    "control_recall@20": 0.1111111111111111,
+    "grafo_acierta@50": true,
+    "grafo_recall@50": 0.1111111111111111,
+    "control_acierta@50": true,
+    "control_recall@50": 0.2222222222222222
+   },
+   {
+    "clave": "b:Shakarchi|exercise_1_13c",
+    "n_conceptos": 4,
+    "n_usados": 7,
+    "en_fibras": 5,
+    "monton": 83092,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     8827,
+     31364,
+     32797,
+     36454,
+     45329
+    ],
+    "monton_del_control": 367,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.21,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": true,
+    "control_recall@10": 0.14285714285714285,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.14285714285714285,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.14285714285714285
+   },
+   {
+    "clave": "b:Rudin|exercise_1_8",
+    "n_conceptos": 1,
+    "n_usados": 2,
+    "en_fibras": 1,
+    "monton": 5594,
+    "rangos_en_el_grafo": [
+     -1,
+     1745
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.055,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 0.5,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 0.5
+   },
+   {
+    "clave": "b:Herstein|exercise_3_2_21",
+    "n_conceptos": 0,
+    "n_usados": 1,
+    "en_fibras": 0,
+    "monton": 0,
+    "rangos_en_el_grafo": [],
+    "monton_del_control": 370,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.06,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": true,
+    "control_recall@20": 1.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": true,
+    "control_recall@50": 1.0
+   },
+   {
+    "clave": "b:Rudin|exercise_1_11a",
+    "n_conceptos": 2,
+    "n_usados": 3,
+    "en_fibras": 3,
+    "monton": 28010,
+    "rangos_en_el_grafo": [
+     9473,
+     9698,
+     11136
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.06,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Pugh|exercise_2_46",
+    "n_conceptos": 3,
+    "n_usados": 2,
+    "en_fibras": 1,
+    "monton": 49508,
+    "rangos_en_el_grafo": [
+     -1,
+     10862
+    ],
+    "monton_del_control": 369,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.035,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Munkres|exercise_26_12",
+    "n_conceptos": 2,
+    "n_usados": 4,
+    "en_fibras": 3,
+    "monton": 26630,
+    "rangos_en_el_grafo": [
+     -1,
+     388,
+     533,
+     569
+    ],
+    "monton_del_control": 366,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.0,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_34",
+    "n_conceptos": 3,
+    "n_usados": 9,
+    "en_fibras": 9,
+    "monton": 89987,
+    "rangos_en_el_grafo": [
+     622,
+     629,
+     698,
+     1072,
+     14269,
+     14456,
+     16240,
+     16676,
+     16997
+    ],
+    "monton_del_control": 362,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.035,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_16",
+    "n_conceptos": 1,
+    "n_usados": 3,
+    "en_fibras": 1,
+    "monton": 16525,
+    "rangos_en_el_grafo": [
+     -1,
+     -1,
+     7496
+    ],
+    "monton_del_control": 368,
+    "grafo_en_el_mismo_monton_acierta@20": false,
+    "azar_en_el_mismo_monton@20": 0.065,
+    "grafo_acierta@10": false,
+    "grafo_recall@10": 0.0,
+    "control_acierta@10": false,
+    "control_recall@10": 0.0,
+    "grafo_acierta@20": false,
+    "grafo_recall@20": 0.0,
+    "control_acierta@20": false,
+    "control_recall@20": 0.0,
+    "grafo_acierta@50": false,
+    "grafo_recall@50": 0.0,
+    "control_acierta@50": false,
+    "control_recall@50": 0.0
+   }
+  ],
+  "sorry": {
+   "n": 191,
+   "con_algun_concepto": 191,
+   "conceptos_mediana": 3,
+   "monton_cuartiles": [
+    43665,
+    80275,
+    94787
+   ],
+   "monton_de_mas_de_1000": 191
+  },
+  "filas_sorry": [
+   {
+    "clave": "a:caso-05",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 104900,
+    "destacados_en_el_monton": 1543
+   },
+   {
+    "clave": "a:caso-15",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 17557,
+    "destacados_en_el_monton": 841
+   },
+   {
+    "clave": "a:caso-19",
+    "entera": false,
+    "n_conceptos": 5,
+    "monton": 104478,
+    "destacados_en_el_monton": 1278
+   },
+   {
+    "clave": "a:caso-23",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 14907,
+    "destacados_en_el_monton": 602
+   },
+   {
+    "clave": "a:Artin|exercise_3_7_2",
+    "entera": true,
+    "n_conceptos": 6,
+    "monton": 93373,
+    "destacados_en_el_monton": 1965
+   },
+   {
+    "clave": "a:Herstein|exercise_4_5_23",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 8394,
+    "destacados_en_el_monton": 56
+   },
+   {
+    "clave": "a:Shakarchi|exercise_5_1",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 28010,
+    "destacados_en_el_monton": 702
+   },
+   {
+    "clave": "a:Munkres|exercise_32_3",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 26503,
+    "destacados_en_el_monton": 793
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_8_3_4",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 94787,
+    "destacados_en_el_monton": 1220
+   },
+   {
+    "clave": "a:Artin|exercise_11_4_6c",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 8394,
+    "destacados_en_el_monton": 56
+   },
+   {
+    "clave": "a:Munkres|exercise_27_4",
+    "entera": false,
+    "n_conceptos": 2,
+    "monton": 1667,
+    "destacados_en_el_monton": 220
+   },
+   {
+    "clave": "a:Rudin|exercise_2_24",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 64590,
+    "destacados_en_el_monton": 1580
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_4_5_20",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "a:Putnam|exercise_1998_b6",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_4_4_2",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 100806,
+    "destacados_en_el_monton": 1457
+   },
+   {
+    "clave": "a:Munkres|exercise_13_3b",
+    "entera": false,
+    "n_conceptos": 2,
+    "monton": 118795,
+    "destacados_en_el_monton": 1690
+   },
+   {
+    "clave": "a:Herstein|exercise_2_3_17",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 61237,
+    "destacados_en_el_monton": 1319
+   },
+   {
+    "clave": "a:Munkres|exercise_20_2",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 49879,
+    "destacados_en_el_monton": 1270
+   },
+   {
+    "clave": "a:Herstein|exercise_2_5_44",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 106849,
+    "destacados_en_el_monton": 1485
+   },
+   {
+    "clave": "a:Artin|exercise_13_4_10",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "a:Rudin|exercise_1_16a",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 94904,
+    "destacados_en_el_monton": 1221
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_8_1_12",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "a:Munkres|exercise_33_7",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 81707,
+    "destacados_en_el_monton": 1746
+   },
+   {
+    "clave": "a:Herstein|exercise_2_4_36",
+    "entera": false,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "a:Putnam|exercise_2017_b3",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 108868,
+    "destacados_en_el_monton": 1497
+   },
+   {
+    "clave": "a:Herstein|exercise_4_5_16",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 80279,
+    "destacados_en_el_monton": 863
+   },
+   {
+    "clave": "a:Ireland-Rosen|exercise_3_10",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "a:Shakarchi|exercise_2_13",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 83629,
+    "destacados_en_el_monton": 965
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_9_4_2b",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 80275,
+    "destacados_en_el_monton": 863
+   },
+   {
+    "clave": "a:Putnam|exercise_2018_b2",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 93459,
+    "destacados_en_el_monton": 1149
+   },
+   {
+    "clave": "a:Putnam|exercise_1999_b4",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 26748,
+    "destacados_en_el_monton": 655
+   },
+   {
+    "clave": "a:Ireland-Rosen|exercise_5_37",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "a:Herstein|exercise_2_9_2",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "a:Rudin|exercise_4_19",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 81584,
+    "destacados_en_el_monton": 1741
+   },
+   {
+    "clave": "a:Shakarchi|exercise_3_9",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 25897,
+    "destacados_en_el_monton": 635
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_9_4_11",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 33107,
+    "destacados_en_el_monton": 672
+   },
+   {
+    "clave": "a:Pugh|exercise_3_63a",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 94792,
+    "destacados_en_el_monton": 1220
+   },
+   {
+    "clave": "a:Axler|exercise_7_6",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 38172,
+    "destacados_en_el_monton": 1057
+   },
+   {
+    "clave": "a:Rudin|exercise_3_21",
+    "entera": true,
+    "n_conceptos": 6,
+    "monton": 128572,
+    "destacados_en_el_monton": 2037
+   },
+   {
+    "clave": "a:Herstein|exercise_4_1_34",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 30329,
+    "destacados_en_el_monton": 670
+   },
+   {
+    "clave": "a:Munkres|exercise_26_11",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 63788,
+    "destacados_en_el_monton": 1452
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_4_5_33",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 89853,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_3_4_1",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 88318,
+    "destacados_en_el_monton": 1181
+   },
+   {
+    "clave": "a:Pugh|exercise_3_63b",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 94792,
+    "destacados_en_el_monton": 1220
+   },
+   {
+    "clave": "a:Axler|exercise_6_7",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 30082,
+    "destacados_en_el_monton": 768
+   },
+   {
+    "clave": "a:Munkres|exercise_31_1",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 63527,
+    "destacados_en_el_monton": 1437
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_4_5_17",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 89853,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "a:Munkres|exercise_32_1",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 63527,
+    "destacados_en_el_monton": 1437
+   },
+   {
+    "clave": "a:Herstein|exercise_5_3_10",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 25886,
+    "destacados_en_el_monton": 635
+   },
+   {
+    "clave": "a:Munkres|exercise_28_5",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 144427,
+    "destacados_en_el_monton": 2194
+   },
+   {
+    "clave": "a:Herstein|exercise_2_5_43",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "a:Herstein|exercise_2_11_7",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "a:Munkres|exercise_28_6",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 3296,
+    "destacados_en_el_monton": 370
+   },
+   {
+    "clave": "a:Munkres|exercise_43_2",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 58104,
+    "destacados_en_el_monton": 1411
+   },
+   {
+    "clave": "a:Herstein|exercise_2_5_37",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "a:Herstein|exercise_2_3_16",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "a:Axler|exercise_5_12",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 43665,
+    "destacados_en_el_monton": 1156
+   },
+   {
+    "clave": "a:Herstein|exercise_4_6_3",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 131459,
+    "destacados_en_el_monton": 1896
+   },
+   {
+    "clave": "a:Dummit-Foote|exercise_9_4_2c",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "a:Pugh|exercise_3_4",
+    "entera": false,
+    "n_conceptos": 3,
+    "monton": 96759,
+    "destacados_en_el_monton": 1339
+   },
+   {
+    "clave": "a:Ireland-Rosen|exercise_3_1",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 118795,
+    "destacados_en_el_monton": 1690
+   },
+   {
+    "clave": "a:Herstein|exercise_4_2_9",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 108725,
+    "destacados_en_el_monton": 1412
+   },
+   {
+    "clave": "a:Ireland-Rosen|exercise_4_5",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89848,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Herstein|exercise_5_4_3",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 35212,
+    "destacados_en_el_monton": 739
+   },
+   {
+    "clave": "b:Axler|exercise_6_2",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 5293,
+    "destacados_en_el_monton": 348
+   },
+   {
+    "clave": "b:Shakarchi|exercise_1_19c",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 95935,
+    "destacados_en_el_monton": 1284
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_8_3_5a",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Axler|exercise_7_14",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 54691,
+    "destacados_en_el_monton": 1310
+   },
+   {
+    "clave": "b:Rudin|exercise_3_3",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 96759,
+    "destacados_en_el_monton": 1339
+   },
+   {
+    "clave": "b:Munkres|exercise_31_3",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 38962,
+    "destacados_en_el_monton": 1060
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_2_4_16c",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Axler|exercise_5_24",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 57176,
+    "destacados_en_el_monton": 1299
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_4_11",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 92527,
+    "destacados_en_el_monton": 1099
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_2_14",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 106849,
+    "destacados_en_el_monton": 1485
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_9_4_2d",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 90165,
+    "destacados_en_el_monton": 1047
+   },
+   {
+    "clave": "b:Munkres|exercise_13_4a2",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 47669,
+    "destacados_en_el_monton": 1032
+   },
+   {
+    "clave": "b:Herstein|exercise_2_8_15",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 106849,
+    "destacados_en_el_monton": 1485
+   },
+   {
+    "clave": "b:Artin|exercise_11_4_8",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 98120,
+    "destacados_en_el_monton": 1243
+   },
+   {
+    "clave": "b:Axler|exercise_5_11",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 43710,
+    "destacados_en_el_monton": 1158
+   },
+   {
+    "clave": "b:Munkres|exercise_32_2b",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 26346,
+    "destacados_en_el_monton": 778
+   },
+   {
+    "clave": "b:Munkres|exercise_13_6",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 66975,
+    "destacados_en_el_monton": 1407
+   },
+   {
+    "clave": "b:Herstein|exercise_4_2_5",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 20648,
+    "destacados_en_el_monton": 400
+   },
+   {
+    "clave": "b:Herstein|exercise_2_5_52",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 40445,
+    "destacados_en_el_monton": 1021
+   },
+   {
+    "clave": "b:Rudin|exercise_4_5a",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 81584,
+    "destacados_en_el_monton": 1741
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_4_4",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 76873,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Putnam|exercise_2018_b4",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 94787,
+    "destacados_en_el_monton": 1220
+   },
+   {
+    "clave": "b:Pugh|exercise_4_15a",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 30564,
+    "destacados_en_el_monton": 799
+   },
+   {
+    "clave": "b:Munkres|exercise_32_2c",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 26346,
+    "destacados_en_el_monton": 778
+   },
+   {
+    "clave": "b:Shakarchi|exercise_2_9",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 68613,
+    "destacados_en_el_monton": 1465
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_8_3_6b",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 103280,
+    "destacados_en_el_monton": 1269
+   },
+   {
+    "clave": "b:Herstein|exercise_2_2_6c",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_4_6",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 76873,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Artin|exercise_11_4_6b",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 8394,
+    "destacados_en_el_monton": 56
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_2_21",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 107019,
+    "destacados_en_el_monton": 1379
+   },
+   {
+    "clave": "b:Herstein|exercise_2_10_1",
+    "entera": false,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Munkres|exercise_18_13",
+    "entera": false,
+    "n_conceptos": 3,
+    "monton": 63652,
+    "destacados_en_el_monton": 1442
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_7_2_2",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 26881,
+    "destacados_en_el_monton": 306
+   },
+   {
+    "clave": "b:Putnam|exercise_2001_a5",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_4_4",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 100806,
+    "destacados_en_el_monton": 1457
+   },
+   {
+    "clave": "b:Axler|exercise_7_5",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 140925,
+    "destacados_en_el_monton": 2043
+   },
+   {
+    "clave": "b:Herstein|exercise_2_2_5",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 16525,
+    "destacados_en_el_monton": 415
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_21",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_15",
+    "entera": true,
+    "n_conceptos": 6,
+    "monton": 106849,
+    "destacados_en_el_monton": 1485
+   },
+   {
+    "clave": "b:Munkres|exercise_23_11",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 26346,
+    "destacados_en_el_monton": 778
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_3_3",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_6_23",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 16525,
+    "destacados_en_el_monton": 415
+   },
+   {
+    "clave": "b:Munkres|exercise_32_2a",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 26503,
+    "destacados_en_el_monton": 793
+   },
+   {
+    "clave": "b:Artin|exercise_11_4_1b",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 25886,
+    "destacados_en_el_monton": 635
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_22b",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 16525,
+    "destacados_en_el_monton": 415
+   },
+   {
+    "clave": "b:Artin|exercise_13_6_10",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 27461,
+    "destacados_en_el_monton": 765
+   },
+   {
+    "clave": "b:Munkres|exercise_23_4",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 63527,
+    "destacados_en_el_monton": 1437
+   },
+   {
+    "clave": "b:Rudin|exercise_3_8",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 108868,
+    "destacados_en_el_monton": 1497
+   },
+   {
+    "clave": "b:Artin|exercise_6_4_2",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Rudin|exercise_3_5",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 96759,
+    "destacados_en_el_monton": 1339
+   },
+   {
+    "clave": "b:Herstein|exercise_2_11_22",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_9_1_6",
+    "entera": true,
+    "n_conceptos": 6,
+    "monton": 100157,
+    "destacados_en_el_monton": 1844
+   },
+   {
+    "clave": "b:Herstein|exercise_5_2_20",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 53830,
+    "destacados_en_el_monton": 1248
+   },
+   {
+    "clave": "b:Rudin|exercise_2_27a",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 131566,
+    "destacados_en_el_monton": 1897
+   },
+   {
+    "clave": "b:Herstein|exercise_2_8_12",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Herstein|exercise_2_1_21",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Shakarchi|exercise_3_14",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 5768,
+    "destacados_en_el_monton": 137
+   },
+   {
+    "clave": "b:Shakarchi|exercise_1_26",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 68613,
+    "destacados_en_el_monton": 1465
+   },
+   {
+    "clave": "b:Herstein|exercise_2_5_31",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 100806,
+    "destacados_en_el_monton": 1457
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_16",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 129189,
+    "destacados_en_el_monton": 1878
+   },
+   {
+    "clave": "b:Artin|exercise_3_5_6",
+    "entera": true,
+    "n_conceptos": 6,
+    "monton": 85321,
+    "destacados_en_el_monton": 1931
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_5_13",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Rudin|exercise_1_19",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 94904,
+    "destacados_en_el_monton": 1221
+   },
+   {
+    "clave": "b:Axler|exercise_4_4",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 83629,
+    "destacados_en_el_monton": 965
+   },
+   {
+    "clave": "b:Munkres|exercise_13_8a",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 67357,
+    "destacados_en_el_monton": 1413
+   },
+   {
+    "clave": "b:Munkres|exercise_28_4",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 144427,
+    "destacados_en_el_monton": 2194
+   },
+   {
+    "clave": "b:Rudin|exercise_4_6",
+    "entera": false,
+    "n_conceptos": 3,
+    "monton": 67551,
+    "destacados_en_el_monton": 1447
+   },
+   {
+    "clave": "b:Herstein|exercise_4_4_9",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 76873,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_2_21a",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 25886,
+    "destacados_en_el_monton": 635
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_2_1_13",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 25886,
+    "destacados_en_el_monton": 635
+   },
+   {
+    "clave": "b:Putnam|exercise_2018_a5",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 94787,
+    "destacados_en_el_monton": 1220
+   },
+   {
+    "clave": "b:Rudin|exercise_5_2",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 68054,
+    "destacados_en_el_monton": 1420
+   },
+   {
+    "clave": "b:Rudin|exercise_4_24",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 67399,
+    "destacados_en_el_monton": 1414
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_3_4_11",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 16545,
+    "destacados_en_el_monton": 415
+   },
+   {
+    "clave": "b:Putnam|exercise_2010_a4",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_2_27a",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 94787,
+    "destacados_en_el_monton": 1220
+   },
+   {
+    "clave": "b:Artin|exercise_11_4_6a",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 8394,
+    "destacados_en_el_monton": 56
+   },
+   {
+    "clave": "b:Rudin|exercise_5_4",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 107014,
+    "destacados_en_el_monton": 1379
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_8_3_6a",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 103280,
+    "destacados_en_el_monton": 1269
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_18",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_23",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 40445,
+    "destacados_en_el_monton": 1021
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_2_9a",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 106849,
+    "destacados_en_el_monton": 1485
+   },
+   {
+    "clave": "b:Herstein|exercise_4_3_25",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 53208,
+    "destacados_en_el_monton": 1244
+   },
+   {
+    "clave": "b:Axler|exercise_5_20",
+    "entera": true,
+    "n_conceptos": 7,
+    "monton": 44534,
+    "destacados_en_el_monton": 1202
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_19",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Putnam|exercise_2020_b5",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 5594,
+    "destacados_en_el_monton": 127
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_11_1_13",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 94787,
+    "destacados_en_el_monton": 1220
+   },
+   {
+    "clave": "b:Artin|exercise_11_13_3",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 118795,
+    "destacados_en_el_monton": 1690
+   },
+   {
+    "clave": "b:Artin|exercise_6_4_12",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_9_3_2",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 98120,
+    "destacados_en_el_monton": 1243
+   },
+   {
+    "clave": "b:Putnam|exercise_1998_a3",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 26748,
+    "destacados_en_el_monton": 655
+   },
+   {
+    "clave": "b:Herstein|exercise_2_2_3",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Axler|exercise_5_13",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 44416,
+    "destacados_en_el_monton": 1200
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_8_2_4",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 103280,
+    "destacados_en_el_monton": 1269
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_9_4_9",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 7437,
+    "destacados_en_el_monton": 40
+   },
+   {
+    "clave": "b:Rudin|exercise_2_29",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 81814,
+    "destacados_en_el_monton": 1741
+   },
+   {
+    "clave": "b:Munkres|exercise_21_6a",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 133270,
+    "destacados_en_el_monton": 2000
+   },
+   {
+    "clave": "b:Munkres|exercise_31_2",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 63527,
+    "destacados_en_el_monton": 1437
+   },
+   {
+    "clave": "b:Herstein|exercise_2_5_30",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 106849,
+    "destacados_en_el_monton": 1485
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_1_1_15",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Munkres|exercise_13_5a",
+    "entera": false,
+    "n_conceptos": 2,
+    "monton": 63527,
+    "destacados_en_el_monton": 1437
+   },
+   {
+    "clave": "b:Munkres|exercise_24_2",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 51875,
+    "destacados_en_el_monton": 1322
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_22",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_2_4_16b",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Putnam|exercise_2000_a2",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 118795,
+    "destacados_en_el_monton": 1690
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_13",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 89847,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_2_4_16a",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 16525,
+    "destacados_en_el_monton": 415
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_4_6b",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 16525,
+    "destacados_en_el_monton": 415
+   },
+   {
+    "clave": "b:Herstein|exercise_5_5_2",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 33107,
+    "destacados_en_el_monton": 672
+   },
+   {
+    "clave": "b:Herstein|exercise_2_6_15",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 100806,
+    "destacados_en_el_monton": 1457
+   },
+   {
+    "clave": "b:Herstein|exercise_2_11_6",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 89853,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Munkres|exercise_34_9",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 63788,
+    "destacados_en_el_monton": 1452
+   },
+   {
+    "clave": "b:Rudin|exercise_5_15",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 26748,
+    "destacados_en_el_monton": 655
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_5_28",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 76873,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_14",
+    "entera": true,
+    "n_conceptos": 6,
+    "monton": 106849,
+    "destacados_en_el_monton": 1485
+   },
+   {
+    "clave": "b:Rudin|exercise_2_28",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 64590,
+    "destacados_en_el_monton": 1580
+   },
+   {
+    "clave": "b:Munkres|exercise_29_10",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 63788,
+    "destacados_en_el_monton": 1452
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_1a",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 89853,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Munkres|exercise_29_4",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 132354,
+    "destacados_en_el_monton": 1940
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_9_4_2a",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 76869,
+    "destacados_en_el_monton": 838
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_3_26",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 40445,
+    "destacados_en_el_monton": 1021
+   },
+   {
+    "clave": "b:Herstein|exercise_4_6_2",
+    "entera": true,
+    "n_conceptos": 1,
+    "monton": 25886,
+    "destacados_en_el_monton": 635
+   },
+   {
+    "clave": "b:Artin|exercise_10_6_7",
+    "entera": true,
+    "n_conceptos": 4,
+    "monton": 103280,
+    "destacados_en_el_monton": 1269
+   },
+   {
+    "clave": "b:Axler|exercise_6_13",
+    "entera": true,
+    "n_conceptos": 7,
+    "monton": 149067,
+    "destacados_en_el_monton": 2238
+   },
+   {
+    "clave": "b:Ireland-Rosen|exercise_4_8",
+    "entera": true,
+    "n_conceptos": 3,
+    "monton": 89848,
+    "destacados_en_el_monton": 1118
+   },
+   {
+    "clave": "b:Rudin|exercise_4_8a",
+    "entera": true,
+    "n_conceptos": 2,
+    "monton": 66975,
+    "destacados_en_el_monton": 1407
+   },
+   {
+    "clave": "b:Dummit-Foote|exercise_4_5_28",
+    "entera": true,
+    "n_conceptos": 5,
+    "monton": 106849,
+    "destacados_en_el_monton": 1485
+   }
+  ],
+  "exact": {
+   "a:caso-15": {
+    "lema": "complete_of_compact",
+    "conceptos": [
+     "banach-spaces",
+     "compactness",
+     "hilbert-spaces",
+     "metric-spaces"
+    ],
+    "monton": 17557,
+    "en_fibras": true,
+    "posicion_en_el_grafo": 24
+   },
+   "a:caso-23": {
+    "lema": "NumberField.RingOfIntegers.instIsDedekindDomain",
+    "conceptos": [
+     "algebraic-number-theory",
+     "field-theory",
+     "finite-fields",
+     "number-fields"
+    ],
+    "monton": 14907,
+    "en_fibras": true,
+    "posicion_en_el_grafo": 378
+   },
+   "a:Munkres|exercise_32_3": {
+    "lema": "instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space",
+    "conceptos": [
+     "point-set-topology",
+     "separation-axioms"
+    ],
+    "monton": 26503,
+    "en_fibras": true,
+    "posicion_en_el_grafo": 5401
+   }
+  }
+ },
+ "juez": {
+  "a:caso-10": {
+   "fiel": true,
+   "motivo": "El teorema afirma que toda sucesión u : ℕ → ℝ de Cauchy converge a un límite real, que es exactamente la completitud de ℝ pedida en la pregunta."
+  },
+  "a:Herstein|exercise_2_1_18": {
+   "fiel": true,
+   "motivo": "El teorema afirma que un grupo finito de orden par tiene un elemento a distinto de la identidad con a = a⁻¹, que es exactamente lo que pide la pregunta."
+  },
+  "a:Pugh|exercise_2_12a": {
+   "fiel": true,
+   "motivo": "El teorema afirma que si p_n → L y f es inyectiva, entonces p_{f(k)} → L, que es exactamente que el límite no cambia por reordenamiento; la especialización a su"
+  },
+  "a:Munkres|exercise_21_6b": {
+   "fiel": true,
+   "motivo": "La definición afirma que no existe ninguna función límite g con convergencia uniforme de x^n en [0,1], que es exactamente lo que pide la pregunta, aunque el cód"
+  },
+  "a:Rudin|exercise_4_8b": {
+   "fiel": false,
+   "motivo": "La pregunta afirma que para todo E acotado existe f uniformemente continua y no acotada en E, pero el teorema formaliza otra cosa: existe un E acotado tal que t"
+  },
+  "b:Rudin|exercise_3_22": {
+   "fiel": true,
+   "motivo": "El teorema formaliza exactamente el de Baire: en un espacio métrico completo no vacío, la intersección numerable de abiertos densos es no vacía."
+  }
+ }
+}

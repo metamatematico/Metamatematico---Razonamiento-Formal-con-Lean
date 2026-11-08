@@ -14,6 +14,8 @@ Flujo:
 from __future__ import annotations
 
 import asyncio
+import contextlib
+import contextvars
 import json
 import os
 import re
@@ -78,6 +80,51 @@ SIN_AUDITAR = ("La auditoría de axiomas no llegó al final (un `#exit`, o un er
 #: auditar, Lean aceptó y quien rechaza es la auditoría.
 RECHAZOS_DEL_VERIFICADOR = (SIN_TEOREMA[:40], AXIOMA_PROPIO[:40], SIN_AUDITAR[:40],
                             "La prueba depende de axiomas que no son los de Lean")
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# MATHLIB ENTERO (07-11-2026)
+# ═══════════════════════════════════════════════════════════════════════════
+#: Para compilar en ~15 s y no en ~61 s (en el disco USB), `_normalize_code`
+#: cambia `import Mathlib` por una cabecera recortada. Lo que se queda fuera no
+#: siempre da un error que lo nombre: una instancia que falta (`UniformSpace ℝ`)
+#: da «failed to synthesize», y una notación sin su módulo (`∫`) da «expected
+#: token». Ni la reparación de imports ni el modelo pueden arreglar lo que el
+#: mensaje no nombra. Medido el 07-11-2026 sobre los 40 ERROR de la campaña del
+#: 29-10, por el camino servido: con el reintento, 17 pasan a compilar sin
+#: errores —5 pruebas completas, 4 fieles según el juez, y 12 SORRY con el
+#: enunciado ya bien— (scripts/reintento_con_mathlib_entero.py).
+#:
+#: El modo vale para TODA la consulta una vez elegido: la cascada que viene
+#: después compila con la misma cabecera que el enunciado. Es una variable de
+#: contexto, y no un atributo del cliente, porque la interfaz puede atender dos
+#: consultas a la vez con el mismo cliente.
+_MATHLIB_ENTERO: contextvars.ContextVar = contextvars.ContextVar("mathlib_entero", default=False)
+
+
+@contextlib.contextmanager
+def con_mathlib_entero(activo: bool = True):
+    """Dentro de este bloque, `_normalize_code` deja `import Mathlib` entero."""
+    token = _MATHLIB_ENTERO.set(bool(activo))
+    try:
+        yield
+    finally:
+        _MATHLIB_ENTERO.reset(token)
+
+
+def mathlib_entero() -> bool:
+    """¿Está la consulta en curso compilando con Mathlib entero?"""
+    return bool(_MATHLIB_ENTERO.get())
+
+
+def cabecera_entera(code: str) -> str:
+    """Los `import` del principio, cambiados por un solo `import Mathlib`."""
+    lineas = code.split("\n")
+    i = 0
+    while i < len(lineas) and (lineas[i].strip().startswith("import ")
+                               or not lineas[i].strip()):
+        i += 1
+    return "\n".join(["import Mathlib"] + lineas[i:])
 
 
 def _sin_comentarios(codigo: str) -> str:
@@ -1220,9 +1267,15 @@ class LeanClient:
                 code = code.replace(old, new)
                 logger.debug(f"Lean: reemplazado '{old}' → '{new}'")
 
+        # con Mathlib entero, la cabecera recortada se cambia por `import
+        # Mathlib`; lo demás de la normalización (aperturas, opciones,
+        # nombres obsoletos) sigue igual (ver `con_mathlib_entero`)
+        if _MATHLIB_ENTERO.get():
+            code = cabecera_entera(code)
         return code
 
-    async def check_code(self, code: str, exigir_teorema: bool = True) -> LeanResult:
+    async def check_code(self, code: str, exigir_teorema: bool = True,
+                         mathlib_entero: bool = False) -> LeanResult:
         """
         Verificar codigo Lean arbitrario.
 
@@ -1232,10 +1285,15 @@ class LeanClient:
                 `axiom` propio, ERROR sin llamar a Lean. Lo apagan quienes
                 compilan definiciones y no pruebas: el código que pega el
                 usuario y el hueco conceptual
+            mathlib_entero: compilar con `import Mathlib` entero en vez de la
+                cabecera recortada (ver `con_mathlib_entero`)
 
         Returns:
             LeanResult con el estado de verificacion
         """
+        if mathlib_entero and not _MATHLIB_ENTERO.get():
+            with con_mathlib_entero():
+                return await self.check_code(code, exigir_teorema=exigir_teorema)
         import time
         start = time.perf_counter()
 

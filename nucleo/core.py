@@ -225,6 +225,12 @@ def enunciado_vacuo(code: str) -> bool:
 #:
 #: No se eliminan del texto —«prime number theorem» tiene que seguir casando
 #: entero—, solo se les niega el poder de abrir la puerta ellas solas.
+#: Lo que el prompt de formalización dice sobre `sorry`. Es una constante para
+#: que el piloto del esqueleto (06-11-2026) la cambie en una rama sin tocar el
+#: resto del prompt. Con esta frase, en 182 de los 191 SORRY de la campaña del
+#: 29-10 la prueba ENTERA era `sorry`: el modelo no intentaba ni un paso.
+_INSTRUCCION_SORRY = "- If you do not know the full proof, use `sorry` as a placeholder.\n"
+
 #: Las capacidades cuyo `if` mira de verdad al decisor.
 #:
 #: Existe para que el respaldo —cuando el decisor no esta disponible— pueda
@@ -237,6 +243,7 @@ _TODAS_LAS_GOBERNADAS = frozenset({
     "modelo_de_orden_de_cascada",
     "cascada_por_estado",
     "mapas_de_mathlib_en_el_prompt",
+    "mathlib_entero_ante_error",
 })
 
 
@@ -1462,16 +1469,44 @@ class Nucleo:
         # respuesta (los axiomas de sus teoremas se auditan igual)
         result = await self._lean.check_code(code, exigir_teorema=False)
 
+        # El código del alumno también puede necesitar algo que la cabecera
+        # recortada no trae (paso 2b' de `_math_via_lean`): con su
+        # `import Mathlib` entero puede que compile.
+        _entero_b = False
+        if (not result.is_success
+                and getattr(result, "status", None) == LeanResultStatus.ERROR
+                and self._gobernada_activa("mathlib_entero_ante_error", code)):
+            code_b, result_b, _entero_b = await self._mathlib_entero_si_compila(code, result)
+            if _entero_b:
+                # lo que se explica es lo que Lean compiló
+                code, result = code_b, result_b
+
         if result.is_success:
             verification_line = "✓ **Verificado** — Lean 4 aceptó la prueba sin errores."
             confidence    = 0.95
             success_value = 1.0
             error_section = ""
         elif result.status == LeanResultStatus.SORRY:
-            sorry_content, confidence, success_value = await self._try_solve_sorries(
-                code, result
-            )
-            verification_line = f"⚠ **Sorry detectado** — {sorry_content}"
+            from nucleo.lean.client import con_mathlib_entero as _entero_ctx
+            with _entero_ctx(_entero_b):
+                sorry_content, confidence, success_value, _compuesta = await self._try_solve_sorries(
+                    code, result
+                )
+                _r_comp = (await self._lean.check_code(_compuesta, exigir_teorema=False)
+                           if _compuesta else None)
+            if _r_comp is not None and _r_comp.is_success:
+                # la prueba completa, con los cierres de la cascada, es lo que
+                # se explica: es lo que Lean verificó
+                code = _r_comp.codigo_verificado or _compuesta
+                verification_line = ("✓ **Verificado** — la cascada de tácticas cerró "
+                                     "cada `sorry` y Lean 4 aceptó la prueba completa.")
+                confidence, success_value = 0.95, 1.0
+            elif _compuesta:
+                verification_line = ("⚠ **Sorry detectado** — la cascada cerró cada "
+                                     "`sorry`, pero la prueba completa no pasó la "
+                                     "verificación.")
+            else:
+                verification_line = f"⚠ **Sorry detectado** — {sorry_content}"
             error_section = ""
         else:
             error_info = self._analyze_lean_errors(result)
@@ -1488,6 +1523,9 @@ class Nucleo:
             )
             confidence    = 0.5
             success_value = -0.5
+
+        if _entero_b:
+            verification_line += " (compilado con `import Mathlib` entero)"
 
         # El LLM genera SOLO la explicación didáctica (sin repetir el código)
         explain_prompt = (
@@ -2316,7 +2354,7 @@ class Nucleo:
                 "- Write ONLY ONE Lean 4 code block. Nothing else.\n"
                 "- The code must be self-contained (with the required imports).\n"
                 "- If it is a claim, write it as a `theorem` or `lemma`.\n"
-                "- If you do not know the full proof, use `sorry` as a placeholder.\n"
+                + _INSTRUCCION_SORRY
                 + _solo_enunciar_hint
                 + "- FORBIDDEN: taking the main claim as a hypothesis and concluding it trivially.\n"
                 "  FORBIDDEN EXAMPLE: `(h : a^2+b^2=c^2) : c^2=a^2+b^2 := h.symm` — a tautology.\n"
@@ -2666,6 +2704,23 @@ class Nucleo:
         lean_code, result, _reparacion_hecha = await self._reparar_imports(
             lean_code, result, _nombres_intentados)
 
+        # ── Paso 2b': Mathlib entero, antes de gastar en la revisión ───────
+        # La cabecera recortada no trae todo: una instancia (`UniformSpace ℝ`)
+        # o una notación (`∫`) que falta da un error que no nombra nada, así
+        # que ni la reparación de imports ni el modelo pueden arreglarlo, y la
+        # revisión gastaba llamadas en balde. Si con `import Mathlib` entero el
+        # código compila sin errores (SUCCESS o SORRY), se queda eso, y la
+        # consulta sigue —cascada incluida— con Mathlib entero. Medido el
+        # 07-11-2026 sobre los 40 ERROR de la campaña del 29-10: compilan sin
+        # errores 20 con el reintento y 3 sin él; 5 pasan a prueba completa
+        # (ver `client.con_mathlib_entero`). Lo gobierna el decisor
+        # (`mathlib_entero_ante_error`).
+        _mathlib_entero = False
+        _con_entero = "mathlib_entero_ante_error" in _corre
+        if _con_entero and result.status == LeanResultStatus.ERROR:
+            lean_code, result, _mathlib_entero = await self._mathlib_entero_si_compila(
+                lean_code, result)
+
         # ── Paso 2c: revision con el veredicto de Lean como realimentacion ──
         # Triaje por severidad. repair_imports solo arregla errores MECANICOS
         # (modulo que falta). Si el error es SEMANTICO —type mismatch, tactic
@@ -2691,9 +2746,47 @@ class Nucleo:
                             ", ".join(sorted(_sin_resolver)))
                 _es_mecanico = False
             if not _es_mecanico:
+                _antes_de_revisar = lean_code
                 lean_code, result, _rondas_revision = await self._revisar_con_lean(
                     lean_code, result, formalize_prompt, lean_system, context
                 )
+                # lo que la revisión escribió puede necesitar, a su vez, algo
+                # que la cabecera recortada no trae
+                if (_con_entero and result.status == LeanResultStatus.ERROR
+                        and lean_code != _antes_de_revisar):
+                    lean_code, result, _mathlib_entero = await self._mathlib_entero_si_compila(
+                        lean_code, result)
+
+        # ── Paso 3: la cascada sobre los sorry, ANTES del veredicto ─────────
+        # domain_tactic: táctica por defecto del ColimitAgent del área
+        # detectada, colocada primera en la cascada (paper §3.5).
+        #
+        # Si la cascada cierra todos, la prueba compuesta se compila otra vez
+        # ENTERA en modo estricto (I2) y, si pasa, ES el resultado: el
+        # veredicto de abajo la clasifica como a cualquier prueba —vacua,
+        # refutación o verificada—. Hasta el 07-11-2026 se quedaba en
+        # «parcial», con un mensaje que decía que la prueba entera no se había
+        # verificado, cuando la sesión sí la había verificado.
+        _compuesta = None
+        _por_la_cascada = False
+        _sorry_msg, _conf_sorry, _val_sorry = "", 0.3, -0.3
+        if result.status == LeanResultStatus.SORRY:
+            from nucleo.lean.client import con_mathlib_entero as _entero_ctx
+            with _entero_ctx(_mathlib_entero):
+                _sorry_msg, _conf_sorry, _val_sorry, _compuesta = await self._try_solve_sorries(
+                    lean_code, result, domain_tactic=_tactica_aprendida,
+                    area_premisas=_area,
+                    por_estado="cascada_por_estado" in _corre,
+                )
+                _r_comp = (await self._lean.check_code(_compuesta)
+                           if _compuesta else None)
+            if _r_comp is not None and _r_comp.is_success:
+                lean_code = _r_comp.codigo_verificado or _compuesta
+                result, _por_la_cascada = _r_comp, True
+            elif _compuesta:
+                _compuesta = None
+                _sorry_msg = ("La cascada cerró cada `sorry`, pero la prueba "
+                              "completa no pasó la verificación.")
 
         if result.status == LeanResultStatus.NOT_AVAILABLE:
             # lake no instalado (despliegue en la nube) — no es un error de lógica
@@ -2764,23 +2857,20 @@ class Nucleo:
             verification_status = "verificado"
             verification_note = (
                 "La prueba fue verificada formalmente por Lean 4 sin errores."
+                if not _por_la_cascada else
+                "El modelo dejó pasos en `sorry`; la cascada de tácticas los "
+                "cerró y Lean 4 verificó la prueba completa sin errores."
             )
             confidence    = 0.95
             success_value = 1.0
 
         elif result.status == LeanResultStatus.SORRY:
-            # ── Paso 3: Solver cascade intenta llenar los sorry ───────────
-            # domain_tactic: táctica por defecto del ColimitAgent del área
-            # detectada, colocada primera en la cascada (paper §3.5).
-            sorry_msg, confidence, success_value = await self._try_solve_sorries(
-                lean_code, result, domain_tactic=_tactica_aprendida,
-                area_premisas=_area,
-                por_estado="cascada_por_estado" in _corre,
-            )
+            # la cascada ya corrió arriba (paso 3) y no los cerró todos
             verification_status = "parcial"
             verification_note = (
-                f"Lean 4 aceptó la estructura de la prueba. {sorry_msg}"
+                f"Lean 4 aceptó la estructura de la prueba. {_sorry_msg}"
             )
+            confidence, success_value = _conf_sorry, _val_sorry
 
         elif result.status == LeanResultStatus.TIMEOUT:
             verification_status = "timeout"
@@ -2820,6 +2910,13 @@ class Nucleo:
             )
             confidence    = 0.6
             success_value = 0.2
+
+        if _mathlib_entero:
+            # que el alumno sepa con qué se compiló lo que ve
+            verification_note += (
+                " Se compiló con `import Mathlib` entero: la cabecera recortada "
+                "que el sistema usa para ir más rápido no traía algo que el "
+                "código necesita.")
 
         # Cerrar el ciclo con el sistema multi-agente: sin esto, report_lean_result
         # existia pero nunca se llamaba, la memoria procedimental por categoria
@@ -3150,6 +3247,13 @@ class Nucleo:
             confidence=confidence,
             metadata={
                 "verification_status": verification_status,
+                # La prueba ENTERA que Lean compiló en modo estricto con los
+                # cierres de la cascada, o None. Desde el 07-11-2026, si existe,
+                # es el código verificado y el estado sale de ella.
+                "prueba_compuesta": _compuesta,
+                "por_la_cascada": _por_la_cascada,
+                # Si se compiló con `import Mathlib` entero (paso 2b').
+                "mathlib_entero": _mathlib_entero,
                 # La revisión de la notación: qué tramos se reconocieron, cuál
                 # es la relación principal, y si algo estaba mal escrito. Se
                 # guarda siempre, se enseña casi nunca (ver nucleo/sintaxis).
@@ -3295,8 +3399,15 @@ class Nucleo:
         self, code: str, result: LeanResult, domain_tactic: str = "",
         domain_order: Optional[list[str]] = None, area_premisas: str = "",
         por_estado: bool = False,
-    ) -> tuple[str, float, float]:
+    ) -> tuple[str, float, float, Optional[str]]:
         """Try solver cascade on sorry-containing code.
+
+        Devuelve (mensaje, confianza, valor, compuesta). `compuesta` es la
+        prueba ENTERA con cada cierre en su sitio, tal como Lean la compiló en
+        modo estricto, o None si no la hay: la sesión la arma y la verifica
+        (`cascada_sesion.resolver`), y en fichero, con un solo `sorry`, el
+        fichero que compiló ya es la prueba entera. Con varios `sorry` en
+        fichero cada uno se compila por separado, y entonces no hay compuesta.
 
         Args:
             code: Lean source with sorries
@@ -3311,7 +3422,7 @@ class Nucleo:
         if not sorries and self._solver_cascade:
             return (
                 "Prueba contiene sorry pero no se pudo localizar.",
-                0.4, -0.2
+                0.4, -0.2, None
             )
 
         # ── PASO 2 DEL LAZO: la cascada en la sesión, no en un fichero ─────
@@ -3343,15 +3454,17 @@ class Nucleo:
                 logger.info("cascada por estado no disponible (%s)", e)
                 r = None
             if r is not None and r["total"] and r["cerrados"] == r["total"]:
-                return ("Cada sorry se cerró por separado (%s), pero la prueba entera, "
-                        "con todos a la vez, no se volvió a verificar."
-                        % ", ".join(r["ganadoras"]),
-                        0.95, 0.9)
+                # `resolver` ya compiló la prueba compuesta en modo estricto:
+                # hasta el 07-11-2026 este mensaje decía lo contrario
+                return ("La cascada cerró cada `sorry` (%s) y Lean verificó la "
+                        "prueba completa." % ", ".join(r["ganadoras"]),
+                        0.95, 0.9, r.get("codigo"))
             if r is not None and r["cerrados"] == 0:
                 cascada_ya_en_sesion = True
 
         solved = []
         failed = []
+        compuesta = None
         for sorry in sorries:
             ctx = SorryContext(
                 file_path=sorry.file,
@@ -3379,6 +3492,8 @@ class Nucleo:
                 if cascade_result.success:
                     solved.append(cascade_result.replacement_code or "")
                     filled = True
+                    if len(sorries) == 1:
+                        compuesta = cascade_result.codigo
             if not filled and self._sorry_filler:
                 # skip_cascade=True avoids re-running the same N solvers
                 # in original order after smart cascade already tried them all
@@ -3387,25 +3502,33 @@ class Nucleo:
                 )
                 if fill_result.chosen_solution:
                     solved.append(fill_result.chosen_solution.code)
+                    _cr = getattr(fill_result, "cascade_result", None)
+                    if len(sorries) == 1 and _cr is not None:
+                        compuesta = getattr(_cr, "codigo", None)
                 else:
                     failed.append(sorry.line)
             elif not filled:
                 failed.append(sorry.line)
 
         if solved and not failed:
-            content = (f"Cada sorry se cerró por separado ({', '.join(solved)}), "
+            # Con un solo sorry, el fichero que compiló ya era la prueba
+            # entera; con varios, cada uno se compiló por separado y la prueba
+            # con todos a la vez NO se compiló: entonces el mensaje lo dice.
+            content = (f"La cascada cerró el `sorry` ({', '.join(solved)}) y Lean "
+                       "verificó la prueba completa." if compuesta else
+                       f"Cada sorry se cerró por separado ({', '.join(solved)}), "
                        "pero la prueba entera, con todos a la vez, no se volvió "
                        "a verificar.")
-            return content, 0.95, 0.9
+            return content, 0.95, 0.9, compuesta
         elif solved:
             content = (
                 f"Resueltos {len(solved)}/{len(sorries)} sorry. "
                 f"Lineas pendientes: {failed}"
             )
-            return content, 0.6, 0.3
+            return content, 0.6, 0.3, None
         else:
             content = f"No se pudo resolver automaticamente {len(sorries)} sorry."
-            return content, 0.3, -0.3
+            return content, 0.3, -0.3, None
 
     def _analyze_lean_errors(self, result: LeanResult) -> dict:
         """Analyze Lean errors using structured parser."""
@@ -3596,6 +3719,46 @@ class Nucleo:
             hecho = "; ".join(x for x in (hecho, porque) if x)
             lean_code, result = reparado, r2
         return lean_code, result, hecho
+
+    def _gobernada_activa(self, nombre: str, consulta: str = "") -> bool:
+        """¿Deja correr el decisor la capacidad `nombre` en esta consulta?
+
+        Para los caminos que no calculan el plan entero (el código que pega el
+        alumno). Sin decisor, sí: la misma regla conservadora que
+        `_TODAS_LAS_GOBERNADAS`.
+        """
+        try:
+            from nucleo.decisor import Contexto as _Ctx, decidir as _decidir
+            plan = _decidir(_Ctx(consulta=consulta, es_matematica=True))
+            return any(c.nombre == nombre for c in plan.activas)
+        except Exception as e:                                  # noqa: BLE001
+            logger.warning("decisor no disponible, se ejecuta todo: %s", e)
+            return nombre in _TODAS_LAS_GOBERNADAS
+
+    async def _mathlib_entero_si_compila(self, code: str, result):
+        """(código, resultado, si se quedó con Mathlib entero).
+
+        Compila `code` con `import Mathlib` entero y se queda con eso SOLO si
+        no hay errores (SUCCESS o SORRY). Si sigue habiendo errores, o se agota
+        el tiempo, devuelve lo que tenía: el error es del código, no de la
+        cabecera, y sigue su camino de siempre. Lo que rechaza el verificador
+        (sin teorema, `axiom` propio) no se reintenta: no es de la cabecera.
+        """
+        from nucleo.lean.client import RECHAZOS_DEL_VERIFICADOR as _RV
+        primero = result.get_first_error() or ""
+        if any(primero.startswith(p) for p in _RV):
+            return code, result, False
+        try:
+            r = await self._lean.check_code(code, mathlib_entero=True)
+        except Exception as e:                                  # noqa: BLE001
+            logger.info("Lean: el reintento con Mathlib entero falló (%s)", e)
+            return code, result, False
+        if (r.status in (LeanResultStatus.SUCCESS, LeanResultStatus.SORRY)
+                and not r.has_errors):
+            logger.info("Lean: con `import Mathlib` entero compila (%s); la "
+                        "cabecera recortada no traía lo necesario", r.status.name)
+            return (r.codigo_verificado or code), r, True
+        return code, result, False
 
     def _es_error_mecanico(self, result) -> bool:
         """¿El fallo es de MODULO y no de matematicas?

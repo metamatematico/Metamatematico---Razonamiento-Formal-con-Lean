@@ -1,0 +1,431 @@
+{
+ "fecha": "2026-11-07",
+ "campana": [
+  "campana_banco_curado_a_2026-10-29.json",
+  "campana_banco_curado_b_2026-10-29.json"
+ ],
+ "casos": {
+  "a:caso-02": {
+   "consulta": "Demuestra que un grupo de orden primo es cíclico",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 102.7
+  },
+  "a:caso-10": {
+   "consulta": "Demuestra que toda sucesión de Cauchy en R converge",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SUCCESS",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "seg": 72.3
+  },
+  "a:caso-20": {
+   "consulta": "Demuestra que todo anillo finito sin divisores de cero es un cuerpo",
+   "sin_reintento": "SUCCESS",
+   "sin_errores_sin": true,
+   "con_reintento": "SUCCESS",
+   "mathlib_entero": false,
+   "sin_errores_con": true,
+   "seg": 21.2
+  },
+  "a:caso-22": {
+   "consulta": "Demuestra que la cohomología de un complejo es un objeto graduado",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 73.5
+  },
+  "a:Artin|exercise_6_4_3": {
+   "consulta": "Demuestra que ningún grupo de orden $p^2 q$, donde $p$ y $q$ son primos, es simple.",
+   "sin_reintento": "SORRY",
+   "sin_errores_sin": true,
+   "con_reintento": "SORRY",
+   "mathlib_entero": false,
+   "sin_errores_con": true,
+   "seg": 20.9
+  },
+  "a:Rudin|exercise_1_1b": {
+   "consulta": "Si $r$ es racional ($r \\neq 0$) y $x$ es irracional, demuestra que $rx$ es irracional.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 70.7
+  },
+  "a:Herstein|exercise_2_1_18": {
+   "consulta": "Si $G$ es un grupo finito de orden par, demuestra que debe existir un elemento $a \\neq e$ tal que $a=a^{-1}$.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SUCCESS",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "seg": 52.3
+  },
+  "a:Axler|exercise_7_10": {
+   "consulta": "Supón que $V$ es un espacio con producto interno complejo y que $T \\in \\mathcal{L}(V)$ es un operador normal tal que $T^",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 125.1
+  },
+  "a:Munkres|exercise_23_2": {
+   "consulta": "Sea $\\left\\{A_{n}\\right\\}$ una sucesión de subespacios conexos de $X$ tal que $A_{n} \\cap A_{n+1} \\neq \\varnothing$ para",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 0.0
+  },
+  "a:Pugh|exercise_2_12a": {
+   "consulta": "Sea $(p_n)$ una sucesión y sea $f:\\mathbb{N}\\to\\mathbb{N}$. La sucesión $(q_k)_{k\\in\\mathbb{N}}$ con $q_k=p_{f(k)}$ se l",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SUCCESS",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "seg": 52.4
+  },
+  "a:Munkres|exercise_21_6b": {
+   "consulta": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ mediante la ecuación $f_{n}(x)=x^{n}$. Demuestra que la sucesión $\\left(f_{n",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 0.0
+  },
+  "a:Munkres|exercise_13_5b": {
+   "consulta": "Demuestra que si $\\mathcal{A}$ es una subbase para una topología sobre $X$, entonces la topología generada por $\\mathcal",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 112.5
+  },
+  "a:Axler|exercise_3_1": {
+   "consulta": "Demuestra que toda aplicación lineal de un espacio vectorial de dimensión uno en sí mismo es la multiplicación por algún",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 234.8
+  },
+  "a:Munkres|exercise_13_8b": {
+   "consulta": "Demuestra que la colección $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ es una base que genera una topologí",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 127.5
+  },
+  "a:Rudin|exercise_4_8b": {
+   "consulta": "Sea $E$ un conjunto acotado en $R^{1}$. Demuestra que existe una función real $f$ tal que $f$ es uniformemente continua ",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SUCCESS",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "seg": 70.9
+  },
+  "a:Rudin|exercise_5_17": {
+   "consulta": "Supón que $f$ es una función real tres veces derivable en $[-1,1]$, tal que $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad ",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 65.9
+  },
+  "b:Munkres|exercise_16_6": {
+   "consulta": "Demuestra que la colección numerable \\[\\{(a, b) \\times (c, d) \\mid a < b \\text{ y } c < d, \\text{ con } a, b, c, d \\text",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 119.8
+  },
+  "b:Rudin|exercise_2_25": {
+   "consulta": "Demuestra que todo espacio métrico compacto $K$ tiene una base numerable.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 67.4
+  },
+  "b:Shakarchi|exercise_3_3": {
+   "consulta": "Demuestra que $ \\int_{-\\infty}^{\\infty} \\frac{\\cos x}{x^2 + a^2} dx = \\pi \\frac{e^{-a}}{a}$ para $a > 0$.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 127.9
+  },
+  "b:Munkres|exercise_23_9": {
+   "consulta": "Sea $A$ un subconjunto propio de $X$, y sea $B$ un subconjunto propio de $Y$. Si $X$ e $Y$ son conexos, muestra que $(X ",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 0.0
+  },
+  "b:Artin|exercise_10_4_7a": {
+   "consulta": "Sean $I, J$ ideales de un anillo $R$ tales que $I+J=R$. Demuestra que $I J=I \\cap J$.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 49.9
+  },
+  "b:Dummit-Foote|exercise_4_2_8": {
+   "consulta": "Demuestra que si $H$ tiene índice finito $n$ en $G$, entonces existe un subgrupo normal $K$ de $G$ con $K \\leq H$ y $|G:",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 50.6
+  },
+  "b:Rudin|exercise_2_27b": {
+   "consulta": "Supón que $E\\subset\\mathbb{R}^k$ es no numerable, y sea $P$ el conjunto de los puntos de condensación de $E$. Demuestra ",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 207.4
+  },
+  "b:Axler|exercise_7_9": {
+   "consulta": "Demuestra que un operador normal en un espacio con producto interno complejo es autoadjunto si y solo si todos sus autov",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 135.8
+  },
+  "b:Rudin|exercise_5_7": {
+   "consulta": "Supón que existen $f^{\\prime}(x)$ y $g^{\\prime}(x)$, que $g^{\\prime}(x) \\neq 0$, y que $f(x)=g(x)=0$. Demuestra que $\\li",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 47.2
+  },
+  "b:Shakarchi|exercise_2_2": {
+   "consulta": "Demuestra que $\\int_{0}^{\\infty} \\frac{\\sin x}{x} d x=\\frac{\\pi}{2}$.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 115.8
+  },
+  "b:Artin|exercise_6_1_14": {
+   "consulta": "Sea $Z$ el centro de un grupo $G$. Demuestra que si $G / Z$ es un grupo cíclico, entonces $G$ es abeliano y, por tanto, ",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 0.0
+  },
+  "b:Dummit-Foote|exercise_7_2_12": {
+   "consulta": "Sea $G=\\left\\{g_{1}, \\ldots, g_{n}\\right\\}$ un grupo finito. Demuestra que el elemento $N=g_{1}+g_{2}+\\ldots+g_{n}$ está",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 42.9
+  },
+  "b:Rudin|exercise_1_2": {
+   "consulta": "Demuestra que no existe ningún número racional cuyo cuadrado sea $12$.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 45.9
+  },
+  "b:Rudin|exercise_3_22": {
+   "consulta": "Sea $X$ un espacio métrico completo no vacío, y $\\left\\{G_{n}\\right\\}$ una sucesión de conjuntos abiertos densos en $X$.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SUCCESS",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "seg": 46.5
+  },
+  "b:Rudin|exercise_4_15": {
+   "consulta": "Demuestra que toda aplicación abierta continua de $R^{1}$ en $R^{1}$ es monótona.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 93.5
+  },
+  "b:Pugh|exercise_2_57": {
+   "consulta": "Demuestra que si $S$ es conexo, en general no es cierto que su interior sea conexo.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 100.2
+  },
+  "b:Dummit-Foote|exercise_9_1_10": {
+   "consulta": "Demuestra que el anillo $\\mathbb{Z}\\left[x_{1}, x_{2}, x_{3}, \\ldots\\right] /\\left(x_{1} x_{2}, x_{3} x_{4}, x_{5} x_{6}",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 91.5
+  },
+  "b:Munkres|exercise_33_8": {
+   "consulta": "Sea $X$ completamente regular, y sean $A$ y $B$ subconjuntos cerrados disjuntos de $X$. Demuestra que si $A$ es compacto",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 98.2
+  },
+  "b:Munkres|exercise_29_1": {
+   "consulta": "Demuestra que los racionales $\\mathbb{Q}$ no son localmente compactos.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 91.4
+  },
+  "b:Shakarchi|exercise_3_4": {
+   "consulta": "Demuestra que $\\int_{-\\infty}^{\\infty} \\frac{x \\sin x}{x^2 + a^2} dx = \\pi e^{-a}$ para $a > 0$.",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 113.9
+  },
+  "b:Munkres|exercise_13_4a1": {
+   "consulta": "Si $\\mathcal{T}_\\alpha$ es una familia de topologías sobre $X$, muestra que $\\bigcap \\mathcal{T}_\\alpha$ es una topologí",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 45.7
+  },
+  "b:Ireland-Rosen|exercise_1_30": {
+   "consulta": "Demuestra que $\\frac{1}{2}+\\frac{1}{3}+\\cdots+\\frac{1}{n}$ no es un número entero.",
+   "sin_reintento": "SORRY",
+   "sin_errores_sin": true,
+   "con_reintento": "SORRY",
+   "mathlib_entero": false,
+   "sin_errores_con": true,
+   "seg": 13.7
+  },
+  "b:Munkres|exercise_38_6": {
+   "consulta": "Sea $X$ completamente regular. Demuestra que $X$ es conexo si y sólo si la compactificación de Stone-Čech de $X$ es cone",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "ERROR",
+   "mathlib_entero": false,
+   "sin_errores_con": false,
+   "seg": 48.3
+  },
+  "b:Axler|exercise_7_11": {
+   "consulta": "Supón que $V$ es un espacio con producto interno complejo. Demuestra que todo operador normal en $V$ tiene una raíz cuad",
+   "sin_reintento": "ERROR",
+   "sin_errores_sin": false,
+   "con_reintento": "SORRY",
+   "mathlib_entero": true,
+   "sin_errores_con": true,
+   "cascada": {
+    "mensaje": "No se pudo resolver automaticamente 1 sorry.",
+    "compuesta_verificada": false
+   },
+   "seg": 114.1
+  }
+ },
+ "resumen": {
+  "n": 40,
+  "sin_errores_sin_reintento": 3,
+  "sin_errores_con_reintento": 20,
+  "verificados_sin_reintento": 1,
+  "verificados_con_reintento": 6,
+  "pasan_por_el_reintento": 17,
+  "de_ellos_SUCCESS": 5,
+  "de_ellos_SORRY": 12,
+  "de_ellos_fieles_segun_el_juez": 4,
+  "de_ellos_infieles_segun_el_juez": 1,
+  "sorry_que_la_cascada_completa": 0,
+  "segundos_medios_del_reintento": 95.4
+ }
+}
