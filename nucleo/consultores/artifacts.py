@@ -41,20 +41,35 @@ class Candidate:
     lean_verified: Optional[bool] = None
     lean_errors: list[str] = field(default_factory=list)
     sorry_count: int = 0
+    #: lo que contestó Lean: SUCCESS, SORRY, ERROR, TIMEOUT o NOT_AVAILABLE.
+    #: `lean_verified` solo dice si fue SUCCESS, y con eso un candidato que
+    #: compila con `sorry` salía como «error de Lean» (15-11-2026).
+    lean_status: str = ""
+    #: lo que Lean dijo que usó el candidato (`constantes_usadas.leer`), para
+    #: llevarlo al grafo y a Mathlib igual que en el chat
+    lean_constantes: dict = field(default_factory=dict)
 
     @property
     def has_solver(self) -> bool:
         return bool(self.solver_script.strip())
 
     @property
+    def compila_con_sorry(self) -> bool:
+        return self.lean_status == "SORRY"
+
+    @property
     def verification_badge(self) -> str:
-        if self.lean_verified is None:
+        if self.lean_verified is None and not self.lean_status:
             return "⏳ pendiente"
-        if self.lean_verified and self.sorry_count == 0:
-            return "✅ verificado"
-        if self.lean_verified:
-            return f"⚠️ verificado ({self.sorry_count} sorry)"
-        return "❌ error Lean"
+        if self.lean_status == "SUCCESS" or (self.lean_verified and not self.lean_status):
+            return "✅ Lean lo aceptó"
+        if self.lean_status == "SORRY":
+            return "⚠️ compila con %d sorry" % max(1, self.sorry_count)
+        if self.lean_status == "NOT_AVAILABLE":
+            return "☁️ sin Lean"
+        if self.lean_status == "TIMEOUT":
+            return "⏱ Lean no terminó"
+        return "❌ Lean lo rechazó"
 
 
 @dataclass
@@ -101,7 +116,13 @@ class CandidateMetrics:
             )
             m.completeness = max(0.0, 1.0 - candidate.sorry_count / total)
 
-        if candidate.lean_verified is True and candidate.sorry_count == 0:
+        # «1.0 = sin sorry, 0.5 = con sorry, 0 = error», como dice el campo.
+        # Hasta el 15-11-2026 el 0,5 no se daba nunca: `lean_verified` es
+        # falso cuando Lean contesta SORRY, y un candidato que compilaba con
+        # un hueco puntuaba lo mismo que uno que no compilaba.
+        if candidate.lean_status == "SORRY":
+            m.lean_score = 0.5
+        elif candidate.lean_verified is True and candidate.sorry_count == 0:
             m.lean_score = 1.0
         elif candidate.lean_verified is True:
             m.lean_score = 0.5

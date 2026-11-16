@@ -2,15 +2,19 @@
   "consulta": "Demuestra que (a+b)^2 = a^2 + 2ab + b^2",
   "activas": [
     "revision_de_sintaxis",
-    "rasgos_de_sintaxis_para_lemas",
     "clasificacion_por_palabras_clave",
     "nombres_de_mathlib_en_el_prompt",
+    "mapas_de_mathlib_en_el_prompt",
+    "contexto_del_grafo_en_el_sistema",
     "premisas_hibridas",
     "cascada_por_estado",
+    "mathlib_entero_ante_error",
     "modelo_de_orden_de_cascada",
+    "lo_que_lean_uso_en_el_grafo",
     "verificacion_con_lean"
   ],
   "apagadas": [
+    "rasgos_de_sintaxis_para_lemas",
     "rasgos_de_sintaxis_cuando_el_lexico_calla",
     "contexto_estructural_en_el_prompt",
     "vecinos_en_el_lazo",
@@ -19,18 +23,22 @@
   ],
   "motivos": {
     "revision_de_sintaxis": "caza de roturas (%) 0,608 contra 0,036 (una moneda que rechaza a la misma tasa)",
-    "rasgos_de_sintaxis_para_lemas": "cobertura de lemas (%) 79,19 contra 78,41 (los n-gramas solos, que es lo que ya había)",
-    "rasgos_de_sintaxis_cuando_el_lexico_calla": "su guarda no aplica a esta consulta",
-    "clasificacion_por_palabras_clave": "acierto de area, equilibrado 62,07 contra 33,33 (responder siempre «algebra», que es la clase mayoritaria)",
-    "nombres_de_mathlib_en_el_prompt": "precisión de los nombres (%) 23,884 contra 1,452 (ofrecer los nombres más frecuentes de Mathlib)",
-    "contexto_estructural_en_el_prompt": "Estos campos se calculaban en `_find_relevant_context` y NO LOS LEÍA NADIE: se escribían en el dict y morían ahí. O sea que el único uso que el sistema hacía de sus 1029 aristas no llegaba a ningún sitio. Ya están cableados, y apagados, porque su efecto sólo se ve en lo que el modelo escribe y eso cuesta una llamada: añadir texto correcto al prompt puede empeorar, y en este repositorio está medido dos veces (los 12 nodos de interpretacion.py, y los nodos de cobertura). La medición está preparada: `scripts/campana_de_grabacion.py` graba con y sin este bloque, y a partir de ahí `replay.py` la repite gratis",
+    "rasgos_de_sintaxis_para_lemas": "NO está cableada: los rasgos del árbol se calculan, pero ningún paso del camino servido ofrece lemas con ellos; está medida fuera de línea (data/sintaxis_de_consulta_contra_lemas.json)",
+    "rasgos_de_sintaxis_cuando_el_lexico_calla": "NO está cableada: ningún paso del camino servido ofrece lemas a partir del árbol; está medida fuera de línea (data/sintaxis_de_consulta_contra_lemas.json)",
+    "clasificacion_por_palabras_clave": "acierto de área, equilibrado (%) 62,07 contra 33,33 (responder siempre «algebra», que es la clase mayoritaria)",
+    "nombres_de_mathlib_en_el_prompt": "precisión de los nombres (%) 21,531 contra 1,452 (ofrecer los nombres más frecuentes de Mathlib)",
+    "mapas_de_mathlib_en_el_prompt": "precisión de los nombres de los mapas (%) 28,87 contra 1,45 (ofrecer los nombres más frecuentes del grafo)",
+    "contexto_del_grafo_en_el_sistema": "gratis y sin contraindicación",
+    "contexto_estructural_en_el_prompt": "está apagado: su efecto solo se ve en lo que el modelo escribe, eso cuesta una llamada, y añadir texto correcto al prompt puede empeorar —se midió dos veces—. Los mismos datos ya le llegan al modelo por el prompt de sistema (`contexto_del_grafo_en_el_sistema`)",
     "premisas_hibridas": "precisión de premisas 1,243 contra 1,04 (las premisas más frecuentes)",
     "cascada_por_estado": "segundos de la cascada, sin perder ningún cierre 372,7 contra 380,6 (la cascada en fichero, un compilado por sorry)",
-    "vecinos_en_el_lazo": "NO esta cableada: bate a su nulo dentro del lazo, pero el lazo no está en el camino servido: su puerta con modelo no se ha corrido",
-    "etiquetado_phi": "NO esta cableada: explica los caminos del lazo, que no está en el camino servido",
-    "lazo_por_pasos": "NO esta cableada: construido y probado contra Lean (paso 3), pero la puerta con modelo no se ha corrido: un lazo que gasta llamadas no entra en el camino servido por estar construido",
-    "modelo_de_orden_de_cascada": "acierto de la tactica 0,621 contra 0,318 (responder siempre la tactica mayoritaria (nlinarith))",
-    "verificacion_con_lean": "es el proposito del sistema, no un extra"
+    "mathlib_entero_ante_error": "ERROR del 29-10 que compilan sin errores 20 contra 3 (la cabecera recortada sola)",
+    "vecinos_en_el_lazo": "NO está cableada: bate a su nulo dentro de la búsqueda paso a paso, pero esa búsqueda no está en el camino que responde: falta medirla con el modelo",
+    "etiquetado_phi": "NO está cableada: explica las pruebas de la búsqueda paso a paso, que no está en el camino que responde",
+    "lazo_por_pasos": "NO está cableada: está construido y probado contra Lean, pero falta medirlo con el modelo, y algo que gasta llamadas no entra en el camino que responde solo por estar construido",
+    "modelo_de_orden_de_cascada": "acierto de la táctica 0,621 contra 0,318 (responder siempre la táctica mayoritaria, nlinarith)",
+    "lo_que_lean_uso_en_el_grafo": "gratis y sin contraindicación",
+    "verificacion_con_lean": "es el propósito del sistema, no un extra"
   },
   "veredictos": {
     "revision_de_sintaxis": {
@@ -49,19 +57,31 @@
       "real": 12.95,
       "nulo": 3.36,
       "gana": true,
-      "motivo": "cobertura donde el lexico no acierta nada (%) 12,95 contra 3,36 (los lemas mas frecuentes, en ese mismo estrato)"
+      "motivo": "cobertura donde el léxico no acierta nada (%) 12,95 contra 3,36 (los lemas más frecuentes, en ese mismo estrato)"
     },
     "clasificacion_por_palabras_clave": {
       "real": 62.07,
       "nulo": 33.33,
       "gana": true,
-      "motivo": "acierto de area, equilibrado 62,07 contra 33,33 (responder siempre «algebra», que es la clase mayoritaria)"
+      "motivo": "acierto de área, equilibrado (%) 62,07 contra 33,33 (responder siempre «algebra», que es la clase mayoritaria)"
     },
     "nombres_de_mathlib_en_el_prompt": {
-      "real": 23.883696780893043,
+      "real": 21.530698065601346,
       "nulo": 1.452020202020202,
       "gana": true,
-      "motivo": "precisión de los nombres (%) 23,884 contra 1,452 (ofrecer los nombres más frecuentes de Mathlib)"
+      "motivo": "precisión de los nombres (%) 21,531 contra 1,452 (ofrecer los nombres más frecuentes de Mathlib)"
+    },
+    "mapas_de_mathlib_en_el_prompt": {
+      "real": 28.87,
+      "nulo": 1.45,
+      "gana": true,
+      "motivo": "precisión de los nombres de los mapas (%) 28,87 contra 1,45 (ofrecer los nombres más frecuentes del grafo)"
+    },
+    "contexto_del_grafo_en_el_sistema": {
+      "real": null,
+      "nulo": null,
+      "gana": null,
+      "motivo": "sin evidencia con modelo nulo"
     },
     "contexto_estructural_en_el_prompt": {
       "real": null,
@@ -80,6 +100,12 @@
       "nulo": 380.6,
       "gana": true,
       "motivo": "segundos de la cascada, sin perder ningún cierre 372,7 contra 380,6 (la cascada en fichero, un compilado por sorry)"
+    },
+    "mathlib_entero_ante_error": {
+      "real": 20.0,
+      "nulo": 3.0,
+      "gana": true,
+      "motivo": "ERROR del 29-10 que compilan sin errores 20 contra 3 (la cabecera recortada sola)"
     },
     "vecinos_en_el_lazo": {
       "real": 48.0,
@@ -103,7 +129,13 @@
       "real": 0.6207,
       "nulo": 0.3181,
       "gana": true,
-      "motivo": "acierto de la tactica 0,621 contra 0,318 (responder siempre la tactica mayoritaria (nlinarith))"
+      "motivo": "acierto de la táctica 0,621 contra 0,318 (responder siempre la táctica mayoritaria, nlinarith)"
+    },
+    "lo_que_lean_uso_en_el_grafo": {
+      "real": null,
+      "nulo": null,
+      "gana": null,
+      "motivo": "sin evidencia con modelo nulo"
     },
     "verificacion_con_lean": {
       "real": null,
@@ -114,12 +146,12 @@
   },
   "coste_decisor": {
     "llamada al modelo": 0,
-    "compilado de Lean": 2,
-    "local": 6
+    "compilado de Lean": 3,
+    "local": 8
   },
   "coste_nulo": {
     "llamada al modelo": 2,
-    "compilado de Lean": 2,
-    "local": 9
+    "compilado de Lean": 3,
+    "local": 12
   }
 }

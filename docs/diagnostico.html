@@ -49,7 +49,7 @@ p{margin:.85em 0}
 .entrada{font-size:1.12rem; color:var(--suave); margin:0 0 2.4em; max-width:62ch}
 .sub{color:var(--suave); font-size:.94rem; margin:.1em 0 1.6em}
 code,.m{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.87em}
-code{background:var(--caja); padding:.1em .35em; border-radius:3px}
+code{background:var(--caja); padding:.1em .35em; border-radius:3px; overflow-wrap:anywhere}
 strong{font-weight:600}
 em{font-style:italic; color:var(--suave)}
 a{color:var(--azul)}
@@ -169,6 +169,41 @@ Mathlib son mapas que robustecen el grafo; no lo sustituyen, y nada de Mathlib
 se copia a él. La ficha, las cifras de área (§02, §04) y las de la base
 (§06) están al día; el resto conserva las del 18. El estado vivo está en <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>.
 </div>
+<div class="nota ambar">
+<strong>Revisado el 10-11-2026: el grafo y los modelos, la ida y la vuelta.</strong>
+Se miró si el grafo de conceptos apoya a los modelos del sistema dentro de un
+lazo. <strong>La ida existe; la vuelta hacia los modelos, no.</strong> El grafo entrega nombres
+comprobados (en 292 de 394 consultas), los módulos de esos nombres a la
+cabecera de Lean y —esto no estaba en el catálogo— sus conceptos,
+prerrequisitos, tácticas y estrategias vecinas al prompt de sistema de cada
+llamada al modelo, en 337 de 394 y sin medir. Tras el veredicto el sistema
+escribe una memoria de experiencias que nadie lee ni se guarda en disco (es la
+de la §07), una «táctica aprendida» que es la táctica por defecto del área y
+el 👍 o 👎 del alumno, que cambia un registro de esa memoria. Nada de eso
+llega a un modelo ni cambia el grafo curado. El detalle, con sus cifras, en la
+§22 de
+<a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>
+y en <code>data/lazos_del_carcaj_2026-11-10.json</code>.
+</div>
+<div class="nota ambar">
+<strong>Construido el 10-11-2026: lo que el alumno ve del grafo sale de Lean.</strong>
+Los conceptos que el panel enseñaba salían de las palabras de la consulta,
+antes de que Lean corriera. En 162 pruebas verificadas, de 463 conceptos
+enseñados Lean había usado 118 —de los 316 que tienen denotación en Lean, el
+37&nbsp;%—, y en 53 de 134 no había ninguno en común.
+Ahora hay dos flechas entre el grafo y Lean. <strong>Codificar</strong>: cada
+nodo con denotación tiene sus constantes de Lean (172 nodos, 368 constantes).
+<strong>Decodificar</strong>: Lean dice qué constantes usó el enunciado y en
+qué lemas de Mathlib se apoyó la prueba, y eso se lleva a los nodos que esas
+constantes denotan. La ida y vuelta se comprobó pasando por Lean: conoce las
+368 constantes con su nombre, 363 vuelven a su nodo y las otras 5 son tipos de
+número, que por regla no encienden nada. El alumno ve lo que Lean usó, comparado con lo que activaron
+sus palabras, y lo que ningún nodo nombra queda dicho como cola de curación.
+Ningún modelo lee esa traza: hacia los modelos sigue sin haber vuelta. El
+decisor tiene hoy 17 capacidades. El detalle, en la §23 de
+<a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>
+y en <code>data/lo_que_lean_uso_2026-11-10.json</code>.
+</div>
 <p class="entrada">
 <strong>Metamatemático</strong> traduce una pregunta de matemáticas a un
 enunciado de Lean&nbsp;4 y deja que el kernel decida si es cierta; está
@@ -184,7 +219,7 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
 </p>
 
 <div class="ficha">
-  <div><div class="v">1593</div><div class="e">tests en verde, 85 suites</div></div>
+  <div><div class="v">1654</div><div class="e">tests en verde, 88 suites</div></div>
   <div><div class="v">62/63</div><div class="e">operaciones con respaldo formal en Lean</div></div>
   <div><div class="v">438</div><div class="e">teoremas Lean en 40 archivos, 0 <code>sorry</code></div></div>
   <div><div class="v">42 004</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
@@ -192,8 +227,8 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
   <div><div class="v">79,8 %</div><div class="e">de los teoremas de Mathlib bajo algún concepto</div></div>
 </div>
 <p class="sub">
-367 nodos · 1 687 morfismos · 23 áreas en la base · 135 scripts ·
-116 ficheros JSON en <code>data/</code> · 14 capacidades en el decisor
+367 nodos · 1 687 morfismos · 23 áreas en la base · 155 scripts ·
+172 ficheros JSON en <code>data/</code> · 17 capacidades en el decisor
 </p>
 
 
@@ -784,6 +819,7 @@ autoridad de la que tiene.
 <li><strong>La calidad extremo a extremo del decisor</strong> contra «ejecútalo todo». Se mide el coste, no la calidad.</li>
 <li><strong>El banco de fidelidad completo.</strong> Los 24 casos están escritos y la corrida registrada es la muestra rápida: <strong>8 medidos, 8 correctos, 0 infieles</strong> (7 con juicio de fidelidad y un control sin código; juzgados por el modelo del sistema, no por el juez calibrado). Es la única medida de si la respuesta responde a la pregunta, y necesita presupuesto de API y de Lean.</li>
 <li><strong>El efecto de los prompts en inglés.</strong> La instrucción se cumple y hay guardián; que mejore la calidad no está medido.</li>
+<li><strong>El grafo entero, contra nada del grafo</strong> (10-11-2026). Las ramas medidas quitan los nombres y dejan lo que el grafo pone en el prompt de sistema, así que el «107 contra 107» aísla los nombres y no el grafo. La rama <code>sin-grafo</code> de la campaña lo quita todo; está preparada y no se ha corrido, porque gasta API.</li>
 <li><strike>El GNN no tiene estudio ablativo.</strike> <strong>Ya lo tiene, y sale degenerado.</strong> La sonda le da cuatro entradas deliberadamente heterogéneas —un teorema, un saludo, un hecho no matemático y un fragmento de Lean— y responde <code>ASSIST</code> a las cuatro: <strong>1 acción distinta, que es exactamente lo que da la política constante</strong>. El 100 % del informe de entrenamiento no era un logro sino un modelo nulo con otro nombre, porque el objetivo «todo problema → ASSIST» se satisface con una constante. El runtime ya lo detectaba y lo ignoraba; el 21-09 se quitó el código y la cifra quedó en <code>data/descartado.json</code>.</li>
 <li><strong>Las palabras clave de los diez fundacionales.</strong> Riesgo cero medido, beneficio no medible: ningún banco disponible contiene consultas de fundamentos.</li>
 <li><strike>Los co-reguladores siguen siendo analogías en Python.</strike> <strong>Se quitaron el 22-10-2026.</strong> Medida sobre 96 consultas, la red no cambió ninguna decisión ni el grafo: la acción la decidía una lista de palabras —que se equivocaba en las dos direcciones— y lo demás proponía cosas que se tiraban. La acción la decide ahora la forma del texto (0 errores sobre 3 828 textos) y la cifra quedó en <code>data/descartado.json</code>. La E‑equivalencia de la memoria sigue, y es otra pieza.</li>

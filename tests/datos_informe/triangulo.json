@@ -1,0 +1,474 @@
+{
+"consulta": "Demuestra la desigualdad del triángulo",
+"respuesta": "ℹ️ **La pregunta admitía varias lecturas.** Se ha tomado ésta: la desigualdad triangular para la distancia en el plano euclídeo. Otras lecturas posibles: la desigualdad triangular del valor absoluto en ℝ\n\n---\n\n## La demostración\n\nSean $x$, $y$, $z$ tres puntos del plano $\\mathbb{R}^2$ con la distancia euclídea\n$$d(x, z) = \\|x - z\\| = \\sqrt{(x_1 - z_1)^2 + (x_2 - z_2)^2}.$$\nQueremos ver que ir de $x$ a $z$ directamente nunca es más largo que pasar por $y$:\n$$d(x, z) \\le d(x, y) + d(y, z).$$\n\n1. **Se escribe la diferencia como una suma.** Como $x - z = (x - y) + (y - z)$, basta probar que $\\|u + v\\| \\le \\|u\\| + \\|v\\|$ para $u = x - y$ y $v = y - z$.\n2. **Se elevan al cuadrado los dos lados.** Los dos son $\\ge 0$, así que la desigualdad equivale a\n   $$\\|u + v\\|^2 \\le \\left(\\|u\\| + \\|v\\|\\right)^2.$$\n3. **Se desarrolla con el producto escalar.** $\\|u + v\\|^2 = \\|u\\|^2 + 2\\langle u, v\\rangle + \\|v\\|^2$, y el lado derecho es $\\|u\\|^2 + 2\\|u\\|\\|v\\| + \\|v\\|^2$.\n4. **Se usa Cauchy–Schwarz.** Lo único que queda por comparar es $\\langle u, v\\rangle \\le \\|u\\|\\,\\|v\\|$, que es la desigualdad de Cauchy–Schwarz.\n\nCon eso, $\\|u + v\\|^2 \\le (\\|u\\| + \\|v\\|)^2$ y, al tomar raíces, la desigualdad triangular.\n\n## Qué queda demostrado, exactamente\n\nPara **todo** $x, y, z \\in \\mathbb{R}^2$ —el `∀` del enunciado cuantifica sobre los tres puntos— se cumple $d(x,z) \\le d(x,y) + d(y,z)$. Es la lectura métrica de «la desigualdad del triángulo»; no se demuestra la versión con los lados de un triángulo dibujado, que es la misma afirmación dicha con longitudes.\n\n## Cómo lo comprueba Lean\n\nEl espacio `EuclideanSpace ℝ (Fin 2)` es un espacio métrico, y en todo espacio métrico vale el lema `dist_triangle` de Mathlib. El código lo aplica a $x$, $y$, $z$: no hay tácticas, es una sola línea.\n\n---\n\n**Lean 4 ✓ — prueba verificada formalmente** · área: `geometry`\n\n```lean\nimport Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic\nimport Mathlib.Analysis.InnerProductSpace.PiL2\n\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: la desigualdad triangular para la distancia en el plano euclídeo | also: la desigualdad triangular del valor absoluto en ℝ\ntheorem triangle_inequality_plane (x y z : EuclideanSpace ℝ (Fin 2)) :\n    dist x z ≤ dist x y + dist y z :=\n  dist_triangle x y z\n```",
+"veredicto": "verificado",
+"area": "geometry",
+"explic": {
+"pasos": [
+{
+"clave": "idioma",
+"titulo": "Lo primero: tu pregunta se tradujo al inglés",
+"detalle": "todo el aparato es inglés —las palabras clave del grafo, los 183 433 hechos de Mathlib y el propio Lean—, así que la consulta se traduce **una sola vez, al entrar**, con un modelo local que no cuesta nada por consulta. La notación matemática se extrae antes y se vuelve a poner después, porque un traductor general convierte `\\sin x` en `\\without x`.",
+"items": [
+"escribiste: Demuestra la desigualdad del triángulo",
+"el sistema leyó: Shows the inequality of the triangle"
+],
+"respaldo": "sobre 200 enunciados con notación se protegieron 15 014 caracteres y se expusieron 653, con hueco en 21 de los 200: la protección no es perfecta y por eso se dice"
+},
+{
+"clave": "entendi",
+"titulo": "Qué entendí de tu consulta",
+"detalle": "la coloqué en **geometría**; y de las lecturas posibles el formalizador declaró «la desigualdad triangular para la distancia en el plano euclídeo» (también cabía: la desigualdad triangular del valor absoluto en ℝ).",
+"items": [],
+"respaldo": "el área se acierta el 62,1 % de las veces con exactitud equilibrada, frente al 33,3 % de responder siempre la clase mayoritaria"
+},
+{
+"clave": "grafo",
+"titulo": "Qué activaron tus palabras en el grafo de conceptos",
+"detalle": "2 conceptos, por coincidencia de palabras sobre los nodos del grafo. Es lo que se le pasó al modelo antes de que Lean dijera nada.",
+"items": [
+"Geometría del triángulo",
+"Área · Geometría"
+],
+"respaldo": ""
+},
+{
+"clave": "vocabulario",
+"titulo": "Qué nombres de Mathlib se le pasaron al modelo",
+"detalle": "comprobados uno a uno con `#check` antes de ofrecerlos.",
+"items": [
+"Affine.Triangle, EuclideanGeometry.angle"
+],
+"respaldo": "de lo que el grafo ofrece contra ProofNet se usa de verdad el 23,9 %, frente al 1,45 % de ofrecer los identificadores más frecuentes sin mirar la consulta"
+},
+{
+"clave": "modulos",
+"titulo": "Qué trozos de Mathlib se le dieron a Lean",
+"detalle": "`import Mathlib` entero cuesta unos 24 segundos por prueba; importando sólo lo que hace falta baja a unos 11. Por eso Lean no ve Mathlib entera.",
+"items": [
+"Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic"
+],
+"respaldo": "son los módulos de los nombres que el grafo ofreció, y van siempre: sin ellos, 282 de las 284 consultas que reciben un nombre reciben alguno que Lean no puede resolver. Proponer además módulos vecinos del grafo se midió —18 de 20, los mismos que un conjunto fijo de tres— y se quitó"
+},
+{
+"clave": "decisor",
+"titulo": "Qué capacidades corrieron",
+"detalle": "cada una corre sólo si su evidencia gana a su modelo nulo; las que midieron peor que no hacer nada se quitaron del código, y queda su cifra.",
+"items": [
+"revision_de_sintaxis — mira si la notación de la consulta está bien escrita y avisa de delimitadores descasados antes de formalizar",
+"clasificacion_por_palabras_clave — asigna un area contando palabras clave, para elegir agente",
+"nombres_de_mathlib_en_el_prompt — inyecta nombres de Mathlib verificados en el prompt de formalización",
+"mapas_de_mathlib_en_el_prompt — añade al prompt de formalización los nombres de los mapas curados de Mathlib cuyos temas nombra la pregunta",
+"contexto_del_grafo_en_el_sistema — pone en el prompt de sistema de cada llamada al modelo lo que el grafo saca de la consulta: los conceptos emparejados, sus prerrequisitos, las tácticas y estrategias vecinas y el pilar",
+"premisas_hibridas — elige qué premisas de Mathlib ofrecer combinando léxico y frecuencia",
+"cascada_por_estado — aplica la cascada al estado de cada sorry en una sesión de Lean viva, en vez de compilar un fichero por sorry; el fichero sigue confirmando cada cierre",
+"mathlib_entero_ante_error — si la cabecera recortada da ERROR, vuelve a compilar con `import Mathlib` entero antes de revisar con el modelo, y se queda con eso si compila sin errores",
+"modelo_de_orden_de_cascada — ordena las tácticas con el modelo entrenado sobre 9 488 pares state_before->tactic de LeanWorkbook",
+"lo_que_lean_uso_en_el_grafo — decodifica al grafo lo que Lean dice que usó: las constantes del enunciado y de la prueba ya elaborada se llevan a los nodos que denotan, y eso —no las palabras de la consulta— es lo que el alumno ve como «qué usó Lean»; queda apuntado en la traza",
+"verificacion_con_lean — formaliza el enunciado y lo verifica con Mathlib"
+],
+"respaldo": ""
+},
+{
+"clave": "lean",
+"titulo": "Qué dijo el verificador",
+"detalle": "el veredicto es **verificado**: Lean compiló la formalización contra Mathlib y la aceptó, y además el enunciado no era vacío ni era la negación de lo que preguntaste. Por eso la respuesta no es una opinión.",
+"items": [
+"-- READING: la desigualdad triangular para la distancia en el plano euclídeo | also: la desigualdad triangular del valor absoluto en ℝ",
+"theorem triangle_inequality_plane (x y z : EuclideanSpace ℝ (Fin 2)) :",
+"    dist x z ≤ dist x y + dist y z :=",
+"  dist_triangle x y z"
+],
+"respaldo": "hay ocho veredictos y no dos porque compilar no es demostrar: tres de ellos —`vacuo`, `sin_teorema` y `refutado`— nombran casos en que Lean acepta el archivo y aun así no se demostró lo que preguntaste"
+},
+{
+"clave": "decodificado",
+"titulo": "Qué usó Lean de verdad, en el grafo",
+"detalle": "esto no sale de tus palabras: se le preguntó a Lean qué constantes usa el enunciado que aceptó y en qué lemas de Mathlib se apoya la prueba, y eso se llevó a los nodos del grafo que esas constantes denotan. El enunciado habla de **Geometría euclidiana**.",
+"items": [
+"de lo que activaron tus palabras, Lean no usó nada",
+"lo activaron tus palabras y Lean no lo usó: Geometría del triángulo",
+"el enunciado que Lean aceptó habla de esto, y tus palabras no lo habían activado: Geometría euclidiana",
+"fuera del grafo —Lean lo usó y ningún nodo lo nombra todavía—: `dist_triangle`",
+"qué constante del enunciado encendió cada nodo: Geometría euclidiana por `EuclideanSpace`",
+"no tienen denotación en Lean, así que no pueden confirmarse ni desmentirse: Área · Geometría",
+"vive en: ℝ≥0∞, ℕ, ℝ"
+],
+"respaldo": "la ida y vuelta —de cada nodo a sus constantes de Lean y de ellas otra vez al nodo— vale para los 172 nodos con denotación en Lean (368 constantes); los demás nodos del grafo no pueden encenderse desde Lean, y un tipo de número suelto (ℝ, ℕ) no enciende ninguno"
+},
+{
+"clave": "salida",
+"titulo": "Cómo sale la respuesta",
+"detalle": "la respuesta vuelve a tu idioma, y lo que se le enseña como «pregunta original» es la tuya, no la traducción.",
+"items": [],
+"respaldo": ""
+}
+],
+"apagadas": [
+{
+"nombre": "rasgos_de_sintaxis_para_lemas",
+"que_hace": "añade los rasgos del árbol de la consulta a los n-gramas para elegir qué lemas ofrecer",
+"por_que": "NO esta cableada: los rasgos del árbol se calculan, pero ningún paso del camino servido ofrece lemas con ellos; está medida fuera de línea (data/sintaxis_de_consulta_contra_lemas.json)"
+},
+{
+"nombre": "rasgos_de_sintaxis_cuando_el_lexico_calla",
+"que_hace": "ofrece lemas a partir del arbol SOLO en las consultas donde el emparejador lexico no encuentra nada",
+"por_que": "NO esta cableada: ningún paso del camino servido ofrece lemas a partir del árbol; está medida fuera de línea (data/sintaxis_de_consulta_contra_lemas.json)"
+},
+{
+"nombre": "contexto_estructural_en_el_prompt",
+"que_hace": "repite en el prompt de formalización, en inglés y con su rótulo, lo que el grafo sabe por sus ARISTAS: prerrequisitos, tácticas conectadas y el concepto compuesto con los conceptos que lo acompañan",
+"por_que": "Este bloque está apagado: su efecto solo se ve en lo que el modelo escribe y eso cuesta una llamada, y añadir texto correcto al prompt puede empeorar (medido dos veces: los 12 nodos de interpretacion.py y los nodos de cobertura). Los mismos campos sí llegan al modelo por el prompt de sistema (`contexto_del_grafo_en_el_sistema`); hasta el 10-11-2026 aquí decía que no los leía nadie. La medición está preparada: la rama `con-estructura` de `scripts/campana_de_grabacion.py`"
+},
+{
+"nombre": "vecinos_en_el_lazo",
+"que_hace": "los vecinos de estado como FUENTE AÑADIDA del lazo (D1v), detrás de la cascada: sus tácticas enteras se prueban cuando D0 no cierra el estado",
+"por_que": "NO esta cableada: bate a su nulo dentro del lazo, pero el lazo no está en el camino servido: su puerta con modelo no se ha corrido"
+},
+{
+"nombre": "etiquetado_phi",
+"que_hace": "φ: etiqueta cada estado de un camino del lazo con los conceptos del grafo cuyas constantes usa, para explicar al alumno qué cambió en cada paso",
+"por_que": "NO esta cableada: explica los caminos del lazo, que no está en el camino servido"
+},
+{
+"nombre": "lazo_por_pasos",
+"que_hace": "cuando el camino servido no verifica, busca la prueba paso a paso sobre la categoría de estados: D0 y el modelo proponen, la sesión de Lean evalúa cada táctica, y el fichero da el veredicto de la prueba ensamblada",
+"por_que": "NO esta cableada: construido y probado contra Lean (paso 3), pero la puerta con modelo no se ha corrido: un lazo que gasta llamadas no entra en el camino servido por estar construido"
+}
+],
+"coste": {
+"compilado de Lean": 3,
+"local": 8
+},
+"dibujo": "digraph lo_que_lean_uso {\n  rankdir=LR; bgcolor=transparent;\n  node [shape=box, style=\"rounded,filled\", fontname=\"Helvetica\", fontsize=11, fontcolor=white, penwidth=0];\n  edge [color=\"#8a8f98\", arrowsize=0.7];\n  \"euclidean-geometry\" [label=\"Geometría euclidiana\", fillcolor=\"#2f6fd0\"];\n  \"area-geometry\" [label=\"Área · Geometría\", fillcolor=\"#8a9099\", style=\"rounded,filled,dashed\", penwidth=1.6, color=\"#d0d4da\"];\n  \"triangle-geometry\" [label=\"Geometría del triángulo\", fillcolor=\"#8a9099\"];\n  \"euclidean-geometry\" -> \"triangle-geometry\";\n}",
+"grafos": {
+"busqueda": {
+"nodos": [
+{
+"id": "triangle-geometry",
+"nombre": "Triangle Geometry",
+"es": "Geometría del triángulo",
+"clase": "CONCEPTO",
+"area": "Geometry",
+"papel": "activado",
+"nombres": [
+"Affine.Triangle",
+"EuclideanGeometry.angle"
+]
+},
+{
+"id": "area-geometry",
+"nombre": "Área · Geometry",
+"es": "Área · Geometría",
+"clase": "AREA",
+"area": "Geometry",
+"papel": "activado",
+"nombres": []
+},
+{
+"id": "area-linearalgebra",
+"nombre": "Área · LinearAlgebra",
+"es": "Área · Álgebra lineal",
+"clase": "AREA",
+"area": "LinearAlgebra",
+"papel": "requisito"
+},
+{
+"id": "zfc-axioms",
+"nombre": "ZFC Axioms",
+"es": "Axiomas de ZFC",
+"clase": "AREA",
+"area": "",
+"papel": "requisito"
+}
+],
+"flechas": [
+{
+"de": "zfc-axioms",
+"a": "area-geometry",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "zfc-axioms",
+"a": "area-linearalgebra",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "area-linearalgebra",
+"a": "triangle-geometry",
+"tipo": "DEPENDENCY"
+}
+],
+"omitidos": [],
+"temas": {},
+"procedencia": ""
+},
+"tacticas": {
+"nodos": [
+{
+"id": "triangle-geometry",
+"nombre": "Triangle Geometry",
+"es": "Geometría del triángulo",
+"clase": "CONCEPTO",
+"area": "Geometry",
+"papel": "activado"
+},
+{
+"id": "tactic-simp",
+"nombre": "Simplification",
+"es": "Simplificación (simp)",
+"clase": "TACTICA",
+"area": "",
+"papel": "tactica"
+},
+{
+"id": "tactic-rewrite",
+"nombre": "Rewriting",
+"es": "Reescritura (rw)",
+"clase": "TACTICA",
+"area": "",
+"papel": "tactica"
+},
+{
+"id": "tactic-aesop",
+"nombre": "Automation",
+"es": "Automatización (aesop)",
+"clase": "TACTICA",
+"area": "",
+"papel": "tactica"
+},
+{
+"id": "strategy-cases",
+"nombre": "Case Analysis",
+"es": "Análisis por casos",
+"clase": "ESTRATEGIA",
+"area": "",
+"papel": "estrategia"
+},
+{
+"id": "strategy-inductive",
+"nombre": "Inductive Proof",
+"es": "Prueba por inducción",
+"clase": "ESTRATEGIA",
+"area": "",
+"papel": "estrategia"
+},
+{
+"id": "strategy-forward",
+"nombre": "Forward Reasoning",
+"es": "Razonamiento hacia delante",
+"clase": "ESTRATEGIA",
+"area": "",
+"papel": "estrategia"
+}
+],
+"flechas": [
+{
+"de": "tactic-rewrite",
+"a": "strategy-forward",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "tactic-simp",
+"a": "strategy-cases",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "tactic-simp",
+"a": "strategy-inductive",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "triangle-geometry",
+"a": "tactic-simp",
+"tipo": "TRANSLATION"
+},
+{
+"de": "triangle-geometry",
+"a": "tactic-rewrite",
+"tipo": "TRANSLATION"
+},
+{
+"de": "triangle-geometry",
+"a": "tactic-aesop",
+"tipo": "TRANSLATION"
+}
+],
+"omitidos": []
+},
+"lean": {
+"nodos": [
+{
+"id": "euclidean-geometry",
+"nombre": "Euclidean Geometry",
+"es": "Geometría euclidiana",
+"clase": "CONCEPTO",
+"area": "Geometry",
+"papel": "enunciado",
+"por": [
+"EuclideanSpace"
+],
+"tambien": []
+}
+],
+"flechas": [],
+"omitidos": [],
+"declaraciones": [
+"triangle_inequality_plane"
+],
+"lemas": [
+{
+"nombre": "dist_triangle",
+"nodos": []
+}
+],
+"portadores": [
+"ENNReal",
+"Nat",
+"Real"
+],
+"fuera": {
+"definiciones": [],
+"lemas": [
+"dist_triangle"
+]
+},
+"maquinaria": 20,
+"con_sorry": false
+},
+"comparacion": {
+"nodos": [
+{
+"id": "euclidean-geometry",
+"nombre": "Euclidean Geometry",
+"es": "Geometría euclidiana",
+"clase": "CONCEPTO",
+"area": "Geometry",
+"papel": "lean",
+"sin_denotacion": false
+},
+{
+"id": "area-geometry",
+"nombre": "Área · Geometry",
+"es": "Área · Geometría",
+"clase": "AREA",
+"area": "Geometry",
+"papel": "palabras",
+"sin_denotacion": true
+},
+{
+"id": "triangle-geometry",
+"nombre": "Triangle Geometry",
+"es": "Geometría del triángulo",
+"clase": "CONCEPTO",
+"area": "Geometry",
+"papel": "palabras",
+"sin_denotacion": false
+}
+],
+"flechas": [
+{
+"de": "euclidean-geometry",
+"a": "triangle-geometry",
+"tipo": "STUDY"
+}
+],
+"omitidos": [],
+"cuenta": {
+"confirmados": 0,
+"solo_palabras": 1,
+"sin_denotacion": 1,
+"solo_lean": 1,
+"solo_lean_enunciado": 1,
+"solo_lean_prueba": 0
+}
+},
+"mathlib": {
+"constantes": [
+{
+"nombre": "EuclideanSpace",
+"modulo": "Mathlib.Analysis.InnerProductSpace.PiL2",
+"tipo": "ancla del enunciado",
+"area": "area-analysis",
+"carpeta": "",
+"nodos": [
+"euclidean-geometry"
+]
+},
+{
+"nombre": "dist_triangle",
+"modulo": "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+"tipo": "lema de la prueba",
+"area": "area-topology",
+"carpeta": "",
+"nodos": []
+}
+],
+"arbol": [
+{
+"ruta": "Mathlib",
+"rotulo": "Mathlib",
+"hondura": 0,
+"constantes": [],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Analysis",
+"rotulo": "Analysis",
+"hondura": 1,
+"constantes": [],
+"nodo": "",
+"area": "area-analysis"
+},
+{
+"ruta": "Mathlib.Analysis.InnerProductSpace.PiL2",
+"rotulo": "InnerProductSpace.PiL2",
+"hondura": 2,
+"constantes": [
+"EuclideanSpace"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Topology",
+"rotulo": "Topology",
+"hondura": 1,
+"constantes": [],
+"nodo": "",
+"area": "area-topology"
+},
+{
+"ruta": "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+"rotulo": "MetricSpace.Pseudo.Defs",
+"hondura": 2,
+"constantes": [
+"dist_triangle"
+],
+"nodo": "",
+"area": ""
+}
+],
+"areas": [
+"area-analysis",
+"area-topology"
+],
+"carpetas": []
+},
+"grafo": {
+"nodos": 367,
+"flechas": 1320,
+"modulos": 124
+}
+},
+"entrada": {
+"original": "Demuestra la desigualdad del triángulo",
+"leida": "Shows the inequality of the triangle",
+"traducida": true,
+"lectura": "la desigualdad triangular para la distancia en el plano euclídeo | also: la desigualdad triangular del valor absoluto en ℝ",
+"area": "geometry"
+}
+},
+"segundos": 26.4
+}

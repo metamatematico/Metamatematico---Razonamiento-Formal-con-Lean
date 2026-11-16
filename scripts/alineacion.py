@@ -429,6 +429,17 @@ MEDICIONES = (
     # rehace con `python -m scripts.forma_sobre_verdad` (unos 15 min de
     # Lean, sin Mathlib), nunca junto a una tanda
     "forma_sobre_verdad.json",
+    # el grafo y los modelos (10-11-2026): la ida por cuatro canales, la vuelta
+    # y el techo de una memoria por concepto. Sin API ni Lean; la traducción
+    # local de las 394 consultas tarda unos 20 min si no está guardada. Se
+    # rehace con `python -m scripts.lazos_del_carcaj`
+    "lazos_del_carcaj_2026-11-10.json",
+    # lo que Lean usó, decodificado al grafo (10-11-2026): la ida y vuelta de
+    # las anclas por Lean, y lo que el alumno veía contra lo que Lean usó en
+    # las 162 pruebas verificadas del 29-10. Compila Lean (unos 3 min, con
+    # Mathlib entero): `python -m scripts.lo_que_lean_uso --ida-y-vuelta --pruebas`,
+    # nunca junto a una tanda
+    "lo_que_lean_uso_2026-11-10.json",
 )
 
 #: Mediciones del grafo de ANTES de la curación del 29-10-2026 (huella

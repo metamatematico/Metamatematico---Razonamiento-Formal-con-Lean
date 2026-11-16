@@ -245,9 +245,18 @@ def _cifras_del_sistema() -> dict:
     reiniciar. Si no se pueden contar sale «—», nunca una cifra vieja.
     """
     try:
-        from nucleo.cifras import cifras_del_grafo, con_miles, corpus_lean
-        return {k: con_miles(v)
-                for k, v in {**cifras_del_grafo(), **corpus_lean()}.items()}
+        from nucleo.cifras import (cifras_del_grafo, con_miles, corpus_lean,
+                                   medida, porcentaje)
+        fuera = {k: con_miles(v)
+                 for k, v in {**cifras_del_grafo(), **corpus_lean()}.items()}
+        # las de las capas, leídas de su medición: decía «21,6 % vs 1,45 %»
+        # escrito a mano y el fichero dice 21,5 (15-11-2026)
+        for clave, capacidad in (("l0", "clasificacion_por_palabras_clave"),
+                                 ("l1", "nombres_de_mathlib_en_el_prompt")):
+            real, nulo = medida(capacidad)
+            if real is not None:
+                fuera[clave] = "%s vs %s" % (porcentaje(real), porcentaje(nulo))
+        return fuera
     except Exception as e:
         log.warning("No se pudieron contar las cifras del grafo: %s", e)
         return {}
@@ -505,7 +514,13 @@ _arranca_warmup_lean()
 
 PROVIDERS = {
     "Anthropic": {
+        # EL PRIMERO ES EL QUE SALE ELEGIDO, y es `claude-haiku-5-5` porque es
+        # el modelo con el que está medido el sistema desde el 25-10-2026 (las
+        # campañas, el piloto, el juez) y el que fijó el usuario por coste.
+        # Hasta el 13-11-2026 la lista no lo traía: la app salía con Sonnet 5,
+        # y lo que se probaba aquí no era lo que se había medido.
         "models": [
+            "claude-haiku-5-5",
             "claude-sonnet-5",
             "claude-opus-5",
             "claude-haiku-4-5-20251001",
@@ -572,6 +587,17 @@ INTEGRIDAD MATEMATICA — CRITICO:
   El exponencial siempre lleva el nombre del CODOMINIO como base, no del parametro C.
 
 Responde de forma concisa y estructurada."""
+
+# ── El informe en PDF ─────────────────────────────────────────────────────────
+
+def _boton_pdf(**kw):
+    """El botón del informe en PDF: el mismo para el chat, el Verificador y
+    Consultores Avanzados (`nucleo/utils/panel_app.py::boton_pdf`). Antes se
+    generaba un PDF por cada respuesta del historial en cada redibujado; ahora
+    LaTeX lo compone al pulsar."""
+    from nucleo.utils.panel_app import boton_pdf
+    boton_pdf(**kw)
+
 
 # ── Clasificacion ligera ──────────────────────────────────────────────────────
 
@@ -1369,7 +1395,7 @@ div[data-testid="stCaption"] { color: var(--text-3) !important; }
             if st.button("Limpiar historial", width="stretch"):
                 st.session_state.history = []
                 st.session_state.pop("current_query", None)
-                st.session_state.pop("viz_data", None)
+                st.session_state.pop("ultima_explicacion", None)
                 st.rerun()
 
         # ── Estado de Lean 4 (warmup) ─────────────────────────────────────────
@@ -1422,9 +1448,10 @@ div[data-testid="stCaption"] { color: var(--text-3) !important; }
         with st.expander("¿Qué es el NLE?"):
             st.markdown(f"""
 **Metamatemático toma una pregunta de matemáticas en castellano o en inglés,
-la traduce a un enunciado de Lean 4 y deja que el kernel decida si es cierta.**
+la formaliza en Lean 4 y deja que Lean compruebe la prueba.**
 No responde: verifica. Y cuando no puede verificar, dice cuál de ocho cosas
-pasó — «compiló» no es «demostró lo que se preguntó».
+pasó — «compiló» no es «demostró lo que se preguntó» —, y te enseña qué usó
+Lean, en el grafo de conceptos y en Mathlib (también en el informe en PDF).
 
 Lo organiza una sola distinción, la **frontera de formalización**, que es el
 momento en que ese enunciado existe. No se eligió: apareció al medir cada
@@ -1432,8 +1459,8 @@ capacidad contra su modelo nulo.
 
 | | Capa | Qué hace | Mide |
 |---|---|---|---|
-| **antes** | L0 Lengua | palabras clave ES/EN → concepto | 62,1 % vs 33,3 % |
-| | L1 Concepto | {_c.get('conceptos', '—')} conceptos · vocabulario con `#check` | 21,6 % vs 1,45 % |
+| **antes** | L0 Lengua | palabras clave ES/EN → concepto | {_c.get('l0', '—')} |
+| | L1 Concepto | {_c.get('conceptos', '—')} conceptos · vocabulario con `#check` | {_c.get('l1', '—')} |
 | | L2 Territorio | {_c.get('generados', '—')} generados · alcance temático | no transfiere |
 | ⎯ | **Lean verifica** | la decisión sale del modelo | el veredicto |
 | **después** | L3 Evidencia | forma del objetivo → qué la cierra | 1,57 vs 2,44 posiciones |
@@ -1441,9 +1468,9 @@ capacidad contra su modelo nulo.
 
 Cada capacidad corre **si y sólo si** su medición gana a un modelo nulo
 explícito, y el veredicto se lee del fichero de medición en tiempo de
-ejecución: volver a medir cambia la conducta sin tocar código. Las diez que
-perdieron contra su nulo se quitaron del código el 21-09-2026, y su cifra
-queda en `data/descartado.json`.
+ejecución: volver a medir cambia la conducta sin tocar código. Las que
+perdieron contra su nulo, o no llegaban a actuar, se quitaron del código, cada
+una en su fecha, y su cifra queda en `data/descartado.json`.
 """)
         st.markdown(
             '<div style="font-size:0.64rem;color:#5858a0;line-height:1.7;margin-top:.5rem">'
@@ -1546,19 +1573,12 @@ queda en `data/descartado.json`.
             # demostracion; el proceso es lo segundo. Pero tiene que ESTAR, y
             # a un clic: hasta ahora este rastro solo existia en la pagina de
             # analisis, que nadie abre despues de preguntar.
-            _ex = item.get("explic") or {}
-            if _ex.get("pasos"):
-                with st.expander("🔍 Cómo se llegó a esta respuesta"):
-                    try:
-                        from nucleo.explicabilidad import (Explicacion, Paso,
-                                                           en_markdown)
-                        _e = Explicacion(
-                            pasos=[Paso(**d) for d in _ex.get("pasos", [])],
-                            apagadas=_ex.get("apagadas", []),
-                            coste=_ex.get("coste", {}))
-                        st.markdown(en_markdown(_e), unsafe_allow_html=True)
-                    except Exception as _ex_err:
-                        st.caption("no se pudo montar el panel: %s" % _ex_err)
+            # EL PANEL Y SU GRAFO salen de `nucleo/utils/panel_app.py`, el mismo
+            # para el chat, el Verificador y Consultores Avanzados: lo que
+            # activaron las palabras frente a lo que Lean usó, y dónde vive en
+            # Mathlib (15-11-2026).
+            from nucleo.utils.panel_app import pinta_explicacion
+            pinta_explicacion(item.get("explic") or {})
             tok_str = (f' · {item["in_tok"]}→{item["out_tok"]} tok'
                        if item.get("in_tok") else "")
             _cap_c, _pdf_c = st.columns([8, 2])
@@ -1566,33 +1586,24 @@ queda en `data/descartado.json`.
                 st.caption(f'◆ {item["model"]} · {item["t"]}s{tok_str}')
             with _pdf_c:
                 try:
-                    from nucleo.utils.pdf_export import generate_pdf
-                    import re as _re2
-                    _lm = _re2.search(r'```lean\n(.*?)```', item["a"], _re2.DOTALL)
-                    _pdf_h = generate_pdf(
-                        query=item["q"],
-                        response=item["a"],
-                        lean_code=_lm.group(1).strip() if _lm else "",
-                        timestamp=datetime.strptime(
+                    _boton_pdf(
+                        consulta=item["q"], respuesta=item["a"],
+                        explic=item.get("explic") or {},
+                        veredicto=item.get("vstatus", ""), area=item.get("area", ""),
+                        modelo=item.get("modelo", ""), lean_code=item.get("lean", ""),
+                        momento=datetime.strptime(
                             datetime.now().strftime(f"%Y%m%d {item.get('ts','00:00')}"),
-                            "%Y%m%d %H:%M"
-                        ),
-                    )
-                    st.download_button(
-                        "⬇️ PDF",
-                        data=_pdf_h,
-                        file_name=f"metamat_hist_{_hist_idx}.pdf",
-                        mime="application/pdf",
-                        key=f"_pdf_hist_{_hist_idx}",
-                        help="Descargar esta respuesta como PDF",
-                    )
+                            "%Y%m%d %H:%M"),
+                        segundos=item.get("t"),
+                        clave=f"_pdf_hist_{_hist_idx}",
+                        fichero=f"metamat_hist_{_hist_idx}.pdf")
                 except Exception:
                     pass
 
     # Botón de visualizaciones (si hay consulta activa)
     if st.session_state.get("current_query"):
         st.markdown('<div class="viz-btn">', unsafe_allow_html=True)
-        if st.button("📊  Ver grafo · embeddings · traza categórica →",
+        if st.button("📊  Ver la última consulta en el grafo de conceptos →",
                      width="stretch", key="_viz_btn"):
             st.switch_page("pages/1_Visualizaciones.py")
         st.markdown('</div>', unsafe_allow_html=True)
@@ -1748,19 +1759,12 @@ queda en `data/descartado.json`.
                     nr = nucleo.process_sync(prompt)
                     elapsed = time.time() - t0
 
-                try:
-                    vd = nucleo.get_viz_data(prompt)
-                    st.session_state["viz_data"] = vd
-                    # Acumular historial de query embeddings para la visualización
-                    qe = vd.get("query_embedding")
-                    if qe:
-                        history = st.session_state.get("query_embeddings", [])
-                        history.append({"text": prompt, "embedding": qe})
-                        if len(history) > 20:          # máximo 20 queries
-                            history = history[-20:]
-                        st.session_state["query_embeddings"] = history
-                except Exception:
-                    st.session_state.pop("viz_data", None)
+                # YA NO SE CALCULAN LOS EMBEDDINGS DE LA VISUALIZACIÓN (15-11-2026).
+                # `get_viz_data` los calculaba para los 367 nodos tras cada
+                # consulta, para una pestaña que enseñaba un espacio de
+                # embeddings que el sistema no usa al responder (el emparejador
+                # semántico se midió y se descartó). La página de visualizaciones
+                # lee ahora lo que la consulta dejó en `ultima_explicacion`.
 
                 # Modo demo: la respuesta es una plantilla escrita a mano, no
                 # la genero ningun modelo. Mostrar "claude-sonnet-5 · 70%" ahi
@@ -1886,30 +1890,24 @@ queda en `data/descartado.json`.
                         st.session_state["_pending_feedback"] = -0.5
                 with pdf_col:
                     try:
-                        from nucleo.utils.pdf_export import generate_pdf
-                        _pdf_bytes = generate_pdf(
-                            query=prompt,
-                            response=res["content"],
-                            lean_code=res.get("_lean_code", ""),
-                            confidence=res.get("_conf", 0.0),
-                            area=res.get("_area", ""),
-                            status=res.get("_vstatus", ""),
-                        )
-                        _fn = f"metamat_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
-                        st.download_button(
-                            "⬇️ PDF",
-                            data=_pdf_bytes,
-                            file_name=_fn,
-                            mime="application/pdf",
-                            key=f"_pdf_{_fb_key}",
-                            help="Descargar resultado como PDF",
-                        )
+                        _boton_pdf(
+                            consulta=_display_query, respuesta=res["content"],
+                            explic=res.get("_explic") or {},
+                            veredicto=res.get("_vstatus", ""), area=res.get("_area", ""),
+                            modelo=model, lean_code=res.get("_lean_code", ""),
+                            confianza=res.get("_conf", 0.0), segundos=elapsed,
+                            clave=f"_pdf_{_fb_key}",
+                            fichero=f"metamat_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf")
                     except Exception as _pdf_err:
                         st.caption(f"PDF: {_pdf_err}")
 
             if not res.get("error"):
                 st.session_state["current_query"]    = prompt
                 st.session_state["current_response"] = res["content"]
+                # lo que la pestaña «Tu consulta en el grafo» dibuja entero:
+                # la búsqueda, las tácticas, lo que usó Lean y dónde vive en
+                # Mathlib, tal como pasó en ESTA consulta
+                st.session_state["ultima_explicacion"] = res.get("_explic") or {}
 
                 # Guardar en historial para persistir al navegar
                 st.session_state.history.insert(0, {
@@ -1921,12 +1919,19 @@ queda en `data/descartado.json`.
                     "out_tok":res.get("out_tok", 0),
                     "t":      round(elapsed, 1),
                     "explic": res.get("_explic", {}),
+                    # Lo que el informe en PDF necesita y antes solo tenía la
+                    # respuesta recién dada: desde el historial el PDF salía
+                    # sin veredicto, sin área y sin el código aparte.
+                    "vstatus": res.get("_vstatus", ""),
+                    "area":    res.get("_area", ""),
+                    "modelo":  model,
+                    "lean":    res.get("_lean_code", ""),
                 })
 
         # Botón de visualizaciones tras la nueva respuesta
         if not res.get("error"):
             st.markdown('<div class="viz-btn" style="margin-top:.5rem">', unsafe_allow_html=True)
-            if st.button("📊  Ver grafo · embeddings · traza categórica de esta consulta →",
+            if st.button("📊  Ver esta consulta en el grafo de conceptos →",
                          width="stretch", key="_viz_btn_new"):
                 st.switch_page("pages/1_Visualizaciones.py")
             st.markdown('</div>', unsafe_allow_html=True)

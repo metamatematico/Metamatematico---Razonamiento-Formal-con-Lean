@@ -1,0 +1,989 @@
+{
+ "consulta": "Demuestra el teorema espectral del álgebra lineal",
+ "respuesta": "ℹ️ **La pregunta admitía varias lecturas.** Se ha tomado ésta: Teorema espectral para operadores autoadjuntos (simétricos) sobre un espacio de Hilbert real de dimensión finita: existe una base ortonormal formada por vectores propios. Otras lecturas posibles: versión matricial (matrices reales simétricas diagonalizables por una matriz ortogonal), o versión compleja con operadores normales\n\n---\n\n## La demostración\n\n**Qué lema hay detrás.** El código no demuestra el teorema directamente: delega en la construcción de Mathlib para operadores simétricos, `LinearMap.IsSymmetric`, a través de `eigenvectorBasis` y `eigenvalues`. El contenido matemático es el teorema espectral para operadores autoadjuntos en un espacio euclídeo de dimensión finita. Lo demuestro a continuación.\n\n**Enunciado.** Sea $E$ un espacio de producto interno real de dimensión finita $n$ y $T : E \\to E$ lineal y simétrica, es decir, $\\langle Tx, y\\rangle = \\langle x, Ty\\rangle$ para todos $x, y$. Entonces existe una base ortonormal $\\{v_1, \\dots, v_n\\}$ de $E$ y números reales $\\mu_1, \\dots, \\mu_n$ tales que $T v_i = \\mu_i v_i$.\n\n**Paso 1: existe un vector propio.** Si $\\dim E = 0$ no hay nada que probar. Supongamos $\\dim E \\geq 1$. La esfera unidad $S = \\{x : \\|x\\| = 1\\}$ es compacta, porque $E$ tiene dimensión finita. La función $f(x) = \\langle Tx, x\\rangle$ es continua, así que alcanza un máximo $\\lambda$ en algún $v \\in S$.\n\nSea $w \\in E$ arbitrario. Para $t \\in \\mathbb{R}$ pequeño, consideremos el cociente de Rayleigh\n$$g(t) = \\frac{\\langle T(v + tw), v + tw\\rangle}{\\|v + tw\\|^2}.$$\nComo $v$ maximiza el cociente, $g$ tiene un máximo en $t = 0$, así que $g'(0) = 0$. Por simetría, $\\langle Tv, w\\rangle + \\langle Tw, v\\rangle = 2\\langle Tv, w\\rangle$. Un cálculo directo da\n$$g'(0) = 2\\left(\\langle Tv, w\\rangle - \\lambda\\langle v, w\\rangle\\right) = 0.$$\nComo $w$ es arbitrario, $Tv - \\lambda v$ es ortogonal a todo $E$, luego $Tv = \\lambda v$. Así, $v$ es un vector propio de norma $1$ con valor propio real $\\lambda$.\n\n**Paso 2: el complemento ortogonal es invariante.** Sea $W = \\langle v\\rangle^{\\perp}$. Si $u \\in W$, entonces\n$$\\langle Tu, v\\rangle = \\langle u, Tv\\rangle = \\lambda\\langle u, v\\rangle = 0,$$\nasí que $Tu \\in W$. Por tanto $T|_W : W \\to W$ sigue siendo simétrica, y $\\dim W = n - 1$.\n\n**Paso 3: inducción sobre la dimensión.** Por hipótesis de inducción, $W$ tiene una base ortonormal $\\{v_2, \\dots, v_n\\}$ de vectores propios de $T|_W$ con valores propios reales $\\mu_2, \\dots, \\mu_n$. Tomando $v_1 = v$ y $\\mu_1 = \\lambda$, la familia $\\{v_1, \\dots, v_n\\}$ es ortonormal, porque $v_1 \\perp W$ y $\\|v_1\\| = 1$. Como tiene $n$ elementos, es base de $E$. Cada $v_i$ cumple $T v_i = \\mu_i v_i$.\n\nEsto completa la prueba: todo operador simétrico sobre un espacio euclídeo de dimensión finita es diagonalizable en una base ortonormal, con valores propios reales.\n\n## Qué queda demostrado, exactamente\n\nEl enunciado de Lean es:\n$$\\forall T \\text{ simétrica},\\quad \\exists n \\in \\mathbb{N},\\ \\exists b : \\text{base ortonormal indexada por } \\mathrm{Fin}\\, n,\\ \\exists \\mu : \\mathrm{Fin}\\, n \\to \\mathbb{R},\\ \\forall i,\\ T(b_i) = \\mu_i\\, b_i.$$\n\n- El primer $\\exists$ (sobre $n$) es redundante: la prueba toma $n = \\mathrm{finrank}_\\mathbb{R} E$, y cualquier base ortonormal tiene exactamente esa cardinalidad.\n- El $\\exists$ sobre $b$ afirma la existencia de una base ortonormal de $E$ formada por vectores propios de $T$.\n- El $\\exists$ sobre $\\mu$ afirma que los valores propios asociados son reales. En este caso no aparecen como hipótesis sino como conclusión.\n- El $\\forall i$ afirma que cada $b_i$ es vector propio con valor propio $\\mu_i$.\n\nNo se afirma que los $\\mu_i$ sean distintos ni se da la unicidad de la base. Es el teorema espectral real en su forma de existencia, no una versión trivial: la hipótesis `hT : T.IsSymmetric` es la que hace falta y no está presupuesta la conclusión. La versión matricial (matrices reales simétricas diagonalizables por matrices ortogonales) se sigue de este enunciado al escribir $T$ en una base ortonormal.\n\nEl comentario `READING` del código menciona también la versión matricial y la versión compleja con operadores normales. Esas variantes no están formalizadas en el teorema que Lean verifica.\n\n## Cómo lo comprueba Lean\n\nEl `refine` construye el testigo con `hT.eigenvectorBasis rfl` (la base ortonormal de vectores propios de Mathlib) y `hT.eigenvalues rfl` (sus valores propios), donde `rfl` establece que el índice coincide con `finrank`. El `exact` con `hT.apply_eigenvectorBasis rfl i` cierra la igualdad $T(b_i) = \\mu_i b_i$ por el lema correspondiente de Mathlib.\n\n---\n\n**Lean 4 ✓ — prueba verificada formalmente** · área: `algebra`\n\n```lean\nimport Mathlib.Algebra.Module.Defs\nimport Mathlib.Algebra.Module.LinearMap.Defs\nimport Mathlib.LinearAlgebra.Matrix.Defs\nimport Mathlib.Algebra.Algebra.Spectrum.Basic\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital\nimport Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Analysis.InnerProductSpace.Spectrum\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Topology.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Analysis.SpecialFunctions.Complex.Circle\nimport Mathlib.GroupTheory.QuotientGroup.Basic\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Teorema espectral para operadores autoadjuntos (simétricos) sobre un espacio de Hilbert real de dimensión finita: existe una base ortonormal formada por vectores propios | also: versión matricial (matrices reales simétricas diagonalizables por una matriz ortogonal), o versión compleja con operadores normales\n\nopen InnerProductSpace\n\ntheorem spectral_theorem_selfadjoint {E : Type*} [NormedAddCommGroup E]\n    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (T : E →ₗ[ℝ] E) (hT : T.IsSymmetric) :\n    ∃ (n : ℕ) (b : OrthonormalBasis (Fin n) ℝ E) (μ : Fin n → ℝ),\n      ∀ i, T (b i) = μ i • b i := by\n  refine ⟨Module.finrank ℝ E, hT.eigenvectorBasis rfl, hT.eigenvalues rfl, ?_⟩\n  intro i\n  exact hT.apply_eigenvectorBasis rfl i\n```",
+ "veredicto": "verificado",
+ "area": "algebra",
+ "explic": {
+  "pasos": [
+   {
+    "clave": "idioma",
+    "titulo": "Lo primero: tu pregunta se tradujo al inglés",
+    "detalle": "todo el aparato es inglés —las palabras clave del grafo, los 183 433 hechos de Mathlib y el propio Lean—, así que la consulta se traduce **una sola vez, al entrar**, con un modelo local que no cuesta nada por consulta. La notación matemática se extrae antes y se vuelve a poner después, porque un traductor general convierte `\\sin x` en `\\without x`.",
+    "items": [
+     "escribiste: Demuestra el teorema espectral del álgebra lineal",
+     "el sistema leyó: Prove the Spectral theorem of linear algebra",
+     "tu pregunta no traía notación, así que no hubo nada que proteger"
+    ],
+    "respaldo": ""
+   },
+   {
+    "clave": "entendi",
+    "titulo": "Qué entendí de tu consulta",
+    "detalle": "la coloqué en **álgebra**; y de las lecturas posibles el formalizador declaró «Teorema espectral para operadores autoadjuntos (simétricos) sobre un espacio de Hilbert real de dimensión finita: existe una base ortonormal formada por vectores propios» (también cabía: versión matricial (matrices reales simétricas diagonalizables por una matriz ortogonal), o versión compleja con operadores normales).",
+    "items": [],
+    "respaldo": "el área se acierta el 62,1 % de las veces con exactitud equilibrada, frente al 33,3 % de responder siempre la clase mayoritaria"
+   },
+   {
+    "clave": "grafo",
+    "titulo": "Qué activaron tus palabras en el grafo de conceptos",
+    "detalle": "5 nodos (4 conceptos y 1 táctica), por coincidencia de palabras sobre los nodos del grafo. Es lo que se le pasó al modelo antes de que Lean dijera nada.",
+    "items": [
+     "Álgebra lineal",
+     "Teoría espectral",
+     "Álgebra conmutativa",
+     "Álgebra de anillos (ring)",
+     "Álgebra homológica"
+    ],
+    "respaldo": ""
+   },
+   {
+    "clave": "vocabulario",
+    "titulo": "Qué nombres de Mathlib se le pasaron al modelo",
+    "detalle": "comprobados uno a uno con `#check` antes de ofrecerlos.",
+    "items": [
+     "Submodule, Module, LinearMap",
+     "spectrum, ContinuousFunctionalCalculus"
+    ],
+    "respaldo": "de los nombres que el grafo ofrece contra ProofNet, la formalización de referencia usa de verdad el 21,5 %, frente al 1,45 % de ofrecer los identificadores más frecuentes sin mirar la consulta"
+   },
+   {
+    "clave": "modulos",
+    "titulo": "Qué trozos de Mathlib se le dieron a Lean",
+    "detalle": "`import Mathlib` entero cuesta unos 24 segundos por prueba; importando sólo lo que hace falta baja a unos 11. Por eso Lean no ve Mathlib entera: ve 20 módulos, con lo que cada uno importa a su vez, y esto es de dónde salió cada uno.",
+    "items": [
+     "**por los nombres que ofreció el grafo** (5): `Mathlib.Algebra.Module.Defs`, `Mathlib.Algebra.Module.LinearMap.Defs`, `Mathlib.LinearAlgebra.Matrix.Defs`, `Mathlib.Algebra.Algebra.Spectrum.Basic`, `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`",
+     "**los añadió la reparación, porque Lean no encontraba un nombre** (2): `Mathlib.Analysis.Matrix.Spectrum`, `Mathlib.Analysis.InnerProductSpace.Spectrum`",
+     "**la cabecera fija, que va siempre: tácticas básicas y los reales** (7): `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.FieldSimp`, `Mathlib.Algebra.Order.Field.Basic`, `Mathlib.Data.Real.Basic`",
+     "**por palabras que aparecen en el código** (6): `Mathlib.Analysis.InnerProductSpace.Basic` (por «InnerProductSpace»), `Mathlib.Analysis.InnerProductSpace.PiL2` (por «InnerProductSpace»), `Mathlib.Topology.Basic` (por «Continuous», en el `import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`), `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` (por «LinearMap», en el `import Mathlib.Algebra.Module.LinearMap.Defs`, y por «Matrix», en el `import Mathlib.LinearAlgebra.Matrix.Defs`), `Mathlib.Analysis.SpecialFunctions.Complex.Circle` (por «re», dentro de «sobre»), `Mathlib.GroupTheory.QuotientGroup.Basic` (por «Group», dentro de «NormedAddCommGroup»)"
+    ],
+    "respaldo": "los del grafo son los módulos de los nombres que el grafo ofreció, y van siempre: sin ellos, 282 de las 284 consultas que reciben un nombre reciben alguno que Lean no puede resolver. Proponer además módulos vecinos del grafo se midió —18 de 20, los mismos que un conjunto fijo de tres— y se quitó"
+   },
+   {
+    "clave": "reparacion",
+    "titulo": "Qué se arregló antes de darlo por malo",
+    "detalle": "Lean no encontraba `apply_eigenvectorBasis`, `eigenvalues` ni `eigenvectorBasis` con la cabecera recortada; se buscó en Mathlib dónde se declaran y se añadieron sus módulos, `Mathlib.Analysis.Matrix.Spectrum` y `Mathlib.Analysis.InnerProductSpace.Spectrum`. Antes Lean lo rechazaba; con ellos, lo aceptó.",
+    "items": [],
+    "respaldo": "el reparador es deliberadamente conservador: sobre las 241 pruebas de miniF2F que ya compilaban no modifica ninguna. Sólo actúa donde hay algo roto"
+   },
+   {
+    "clave": "decisor",
+    "titulo": "Qué capacidades actuaron",
+    "detalle": "corre lo que aplica a tu consulta y mide mejor que no hacerlo; lo que nunca se ha medido solo corre si es gratis, y verificar con Lean corre siempre, porque es el propósito del sistema. Lo que se midió peor que no hacer nada ya no está en el código: se quitó, y queda su cifra. Encendidas, pero tu consulta no les dio trabajo: `revision_de_sintaxis` (tu pregunta no traía notación que revisar); `mapas_de_mathlib_en_el_prompt` (ningún tema de los mapas de Mathlib coincidió con tu pregunta); `premisas_hibridas` (la prueba no dejó ningún `sorry` que cerrar); `cascada_por_estado` (la prueba no dejó ningún `sorry` que cerrar); `mathlib_entero_ante_error` (la reparación de imports ya había resuelto el error de la cabecera recortada); `modelo_de_orden_de_cascada` (la prueba no dejó ningún `sorry` que cerrar).",
+    "items": [
+     "clasificacion_por_palabras_clave — asigna un área contando palabras clave, y con ella el agente de esa área. *Por qué corre:* acierto de área, equilibrado: 62,1 %, frente a 33,3 % de responder siempre «algebra», que es la clase mayoritaria",
+     "nombres_de_mathlib_en_el_prompt — inyecta nombres de Mathlib verificados en el prompt de formalización. *Por qué corre:* precisión de los nombres: 21,5 %, frente a 1,45 % de ofrecer los nombres más frecuentes de Mathlib",
+     "contexto_del_grafo_en_el_sistema — pone en el prompt de sistema de cada llamada al modelo lo que el grafo saca de la consulta: los conceptos emparejados, sus prerrequisitos, las tácticas y estrategias vecinas y el pilar. *Por qué corre:* no se ha medido contra no hacerlo; corre porque es gratis",
+     "lo_que_lean_uso_en_el_grafo — decodifica al grafo lo que Lean dice que usó: las constantes del enunciado y de la prueba ya elaborada se llevan a los nodos que denotan, y eso —no las palabras de la consulta— es lo que el alumno ve como «qué usó Lean»; queda apuntado en la traza. *Por qué corre:* no se ha medido contra no hacerlo; corre porque es gratis",
+     "verificacion_con_lean — formaliza el enunciado y lo verifica con Mathlib. *Por qué corre:* es el propósito del sistema, no un extra"
+    ],
+    "respaldo": ""
+   },
+   {
+    "clave": "lean",
+    "titulo": "Qué dijo el verificador",
+    "detalle": "el veredicto es **verificado**: Lean compiló la formalización contra Mathlib y la aceptó: el teorema del código está demostrado, sin `sorry` y sin axiomas propios. Además su conclusión no es `True` y el formalizador no lo marcó como la negación de lo que preguntaste. Lo que Lean no puede comprobar es que ese teorema diga exactamente lo que preguntaste: eso lo decidió el modelo al formalizar, y por eso el enunciado está a la vista para que lo leas.",
+    "items": [
+     "-- READING: Teorema espectral para operadores autoadjuntos (simétricos) sobre un espacio de Hilbert real de dimensión finita: existe una base ortonormal formada por vectores propios | also: versión matricial (matrices reales simétricas diagonalizables por una matriz ortogonal), o versión compleja con operadores normales",
+     "theorem spectral_theorem_selfadjoint {E : Type*} [NormedAddCommGroup E]",
+     "    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]",
+     "    (T : E →ₗ[ℝ] E) (hT : T.IsSymmetric) :",
+     "    ∃ (n : ℕ) (b : OrthonormalBasis (Fin n) ℝ E) (μ : Fin n → ℝ),",
+     "      ∀ i, T (b i) = μ i • b i := by"
+    ],
+    "respaldo": "hay ocho veredictos y no dos porque compilar no es demostrar: tres de ellos —`vacuo`, `sin_teorema` y `refutado`— nombran casos en que Lean acepta el archivo y aun así no se demostró lo que preguntaste"
+   },
+   {
+    "clave": "decodificado",
+    "titulo": "Qué usó Lean de verdad, en el grafo",
+    "detalle": "esto no sale de tus palabras: se le preguntó a Lean qué constantes usa el enunciado que aceptó y en qué lemas de Mathlib se apoya la prueba, y eso se llevó a los nodos del grafo que esas constantes denotan. El enunciado habla de **Espacios de Hilbert, Espacios con producto interno, Álgebra lineal**. La prueba se apoya además en lemas de **Bases y dimensión**.",
+    "items": [
+     "de lo que activaron tus palabras, Lean confirmó: Álgebra lineal",
+     "lo activaron tus palabras y Lean no lo usó: Teoría espectral, Álgebra conmutativa, Álgebra homológica",
+     "el enunciado que Lean aceptó habla de esto, y tus palabras no lo habían activado: Espacios de Hilbert, Espacios con producto interno",
+     "la prueba se apoya en los lemas de Mathlib `LinearMap.IsSymmetric.apply_eigenvectorBasis` (habla de Bases y dimensión, Espacios de Hilbert, Espacios con producto interno, Álgebra lineal)",
+     "fuera del grafo —Lean lo usó y ningún nodo lo nombra todavía—: `FiniteDimensional`, `LinearMap.IsSymmetric`, `NormedAddCommGroup`, `OrthonormalBasis`, `RingHom.id`, `LinearMap.IsSymmetric.eigenvalues`, `LinearMap.IsSymmetric.eigenvectorBasis`",
+     "qué constante del enunciado encendió cada nodo: Espacios de Hilbert por `InnerProductSpace`; Espacios con producto interno por `InnerProductSpace`; Álgebra lineal por `LinearMap`",
+     "no tiene denotación en Lean, así que no puede confirmarse ni desmentirse: Álgebra de anillos (ring)",
+     "vive en: ℕ, ℝ"
+    ],
+    "respaldo": "la ida y vuelta —de cada nodo a sus constantes de Lean y de ellas otra vez al nodo— se comprobó pasando por Lean: los 172 nodos con denotación vuelven a sí mismos, y de sus 368 constantes vuelven 363; las 5 que no vuelven son los tipos de número (ℂ, ℤ, ℕ, ℚ, ℝ), que a propósito no encienden ningún nodo. Los demás nodos del grafo no pueden encenderse desde Lean"
+   },
+   {
+    "clave": "salida",
+    "titulo": "Cómo sale la respuesta",
+    "detalle": "la explicación la escribe el modelo directamente en tu idioma, a partir del código que Lean aceptó, y la pregunta que tiene delante es la tuya, no la traducción.",
+    "items": [],
+    "respaldo": ""
+   }
+  ],
+  "apagadas": [
+   {
+    "nombre": "rasgos_de_sintaxis_para_lemas",
+    "que_hace": "añade los rasgos del árbol de la consulta a los n-gramas para elegir qué lemas ofrecer",
+    "por_que": "NO está cableada: los rasgos del árbol se calculan, pero ningún paso del camino servido ofrece lemas con ellos; está medida fuera de línea (data/sintaxis_de_consulta_contra_lemas.json)"
+   },
+   {
+    "nombre": "rasgos_de_sintaxis_cuando_el_lexico_calla",
+    "que_hace": "ofrece lemas a partir del árbol SOLO en las consultas donde el emparejador léxico no encuentra nada",
+    "por_que": "NO está cableada: ningún paso del camino servido ofrece lemas a partir del árbol; está medida fuera de línea (data/sintaxis_de_consulta_contra_lemas.json)"
+   },
+   {
+    "nombre": "contexto_estructural_en_el_prompt",
+    "que_hace": "repite en el prompt de formalización, en inglés y con su rótulo, lo que el grafo sabe por sus ARISTAS: prerrequisitos, tácticas conectadas y el concepto compuesto con los conceptos que lo acompañan",
+    "por_que": "está apagado: su efecto solo se ve en lo que el modelo escribe, eso cuesta una llamada, y añadir texto correcto al prompt puede empeorar —se midió dos veces—. Los mismos datos ya le llegan al modelo por el prompt de sistema (`contexto_del_grafo_en_el_sistema`)"
+   },
+   {
+    "nombre": "vecinos_en_el_lazo",
+    "que_hace": "en la búsqueda paso a paso, cuando la cascada de tácticas no cierra un estado de la prueba, prueba las tácticas enteras que cerraron estados parecidos",
+    "por_que": "NO está cableada: bate a su nulo dentro de la búsqueda paso a paso, pero esa búsqueda no está en el camino que responde: falta medirla con el modelo"
+   },
+   {
+    "nombre": "etiquetado_phi",
+    "que_hace": "etiqueta cada estado de una prueba hecha paso a paso con los conceptos del grafo cuyas constantes usa, para explicar al alumno qué cambió en cada paso",
+    "por_que": "NO está cableada: explica las pruebas de la búsqueda paso a paso, que no está en el camino que responde"
+   },
+   {
+    "nombre": "lazo_por_pasos",
+    "que_hace": "cuando la primera formalización no verifica, busca la prueba paso a paso: la cascada de tácticas y el modelo proponen, una sesión de Lean prueba cada táctica y el fichero entero da el veredicto",
+    "por_que": "NO está cableada: está construido y probado contra Lean, pero falta medirlo con el modelo, y algo que gasta llamadas no entra en el camino que responde solo por estar construido"
+   }
+  ],
+  "coste": {
+   "medido": true,
+   "llamadas": 2,
+   "entrada": 2135,
+   "salida": 1251,
+   "dolares": 0.0,
+   "modelos": {
+    "modelo-fingido": 2
+   },
+   "compilados": 2,
+   "segundos_lean": 32.1
+  },
+  "dibujo": "digraph lo_que_lean_uso {\n  rankdir=LR; bgcolor=transparent;\n  node [shape=box, style=\"rounded,filled\", fontname=\"Helvetica\", fontsize=11, fontcolor=white, penwidth=0];\n  edge [color=\"#8a8f98\", arrowsize=0.7];\n  \"linear-algebra\" [label=\"Álgebra lineal\", fillcolor=\"#2e9e6b\"];\n  \"hilbert-spaces\" [label=\"Espacios de Hilbert\", fillcolor=\"#2f6fd0\"];\n  \"inner-product-spaces\" [label=\"Espacios con producto interno\", fillcolor=\"#2f6fd0\"];\n  \"commutative-algebra\" [label=\"Álgebra conmutativa\", fillcolor=\"#8a9099\"];\n  \"homological-algebra\" [label=\"Álgebra homológica\", fillcolor=\"#8a9099\"];\n  \"spectral-theory\" [label=\"Teoría espectral\", fillcolor=\"#8a9099\"];\n  \"tactic-ring\" [label=\"Álgebra de anillos (ring)\", fillcolor=\"#8a9099\", style=\"rounded,filled,dashed\", penwidth=1.6, color=\"#d0d4da\"];\n  \"bases-and-dimension\" [label=\"Bases y dimensión\", fillcolor=\"#6f84ad\"];\n  \"linear-algebra\" -> \"bases-and-dimension\";\n  \"linear-algebra\" -> \"inner-product-spaces\";\n  \"hilbert-spaces\" -> \"spectral-theory\";\n}",
+  "grafos": {
+   "busqueda": {
+    "nodos": [
+     {
+      "id": "linear-algebra",
+      "nombre": "Linear Algebra",
+      "es": "Álgebra lineal",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "activado",
+      "nombres": [
+       "Submodule",
+       "Module",
+       "LinearMap"
+      ]
+     },
+     {
+      "id": "spectral-theory",
+      "nombre": "Spectral Theory",
+      "es": "Teoría espectral",
+      "clase": "CONCEPTO",
+      "area": "Analysis",
+      "papel": "activado",
+      "nombres": [
+       "spectrum",
+       "ContinuousFunctionalCalculus"
+      ]
+     },
+     {
+      "id": "commutative-algebra",
+      "nombre": "Commutative Algebra",
+      "es": "Álgebra conmutativa",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "activado",
+      "nombres": []
+     },
+     {
+      "id": "tactic-ring",
+      "nombre": "Ring Algebra",
+      "es": "Álgebra de anillos (ring)",
+      "clase": "TACTICA",
+      "area": "",
+      "papel": "activado",
+      "nombres": []
+     },
+     {
+      "id": "homological-algebra",
+      "nombre": "Homological Algebra",
+      "es": "Álgebra homológica",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "activado",
+      "nombres": []
+     },
+     {
+      "id": "area-algebra",
+      "nombre": "Área · Algebra",
+      "es": "Área · Álgebra",
+      "clase": "AREA",
+      "area": "Algebra",
+      "papel": "requisito"
+     },
+     {
+      "id": "ring-theory",
+      "nombre": "Ring Theory",
+      "es": "Teoría de anillos",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "requisito"
+     },
+     {
+      "id": "cic",
+      "nombre": "CIC",
+      "es": "Cálculo de construcciones inductivas",
+      "clase": "CONCEPTO",
+      "area": "",
+      "papel": "requisito"
+     },
+     {
+      "id": "lean-kernel",
+      "nombre": "Lean 4 Kernel",
+      "es": "Núcleo de Lean 4",
+      "clase": "AREA",
+      "area": "",
+      "papel": "requisito"
+     },
+     {
+      "id": "exact-sequences",
+      "nombre": "Exact Sequences",
+      "es": "Sucesiones exactas",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "requisito"
+     }
+    ],
+    "flechas": [
+     {
+      "de": "cic",
+      "a": "lean-kernel",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "ring-theory",
+      "a": "commutative-algebra",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "cic",
+      "a": "tactic-ring",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "lean-kernel",
+      "a": "tactic-ring",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "exact-sequences",
+      "a": "homological-algebra",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "area-algebra",
+      "a": "commutative-algebra",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "area-algebra",
+      "a": "exact-sequences",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "area-algebra",
+      "a": "homological-algebra",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "area-algebra",
+      "a": "linear-algebra",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "area-algebra",
+      "a": "ring-theory",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "area-algebra",
+      "a": "spectral-theory",
+      "tipo": "DEPENDENCY"
+     }
+    ],
+    "omitidos": [],
+    "temas": {},
+    "procedencia": ""
+   },
+   "tacticas": {
+    "nodos": [
+     {
+      "id": "linear-algebra",
+      "nombre": "Linear Algebra",
+      "es": "Álgebra lineal",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "activado"
+     },
+     {
+      "id": "spectral-theory",
+      "nombre": "Spectral Theory",
+      "es": "Teoría espectral",
+      "clase": "CONCEPTO",
+      "area": "Analysis",
+      "papel": "activado"
+     },
+     {
+      "id": "commutative-algebra",
+      "nombre": "Commutative Algebra",
+      "es": "Álgebra conmutativa",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "activado"
+     },
+     {
+      "id": "homological-algebra",
+      "nombre": "Homological Algebra",
+      "es": "Álgebra homológica",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "activado"
+     },
+     {
+      "id": "tactic-simp",
+      "nombre": "Simplification",
+      "es": "Simplificación (simp)",
+      "clase": "TACTICA",
+      "area": "",
+      "papel": "tactica"
+     },
+     {
+      "id": "tactic-rewrite",
+      "nombre": "Rewriting",
+      "es": "Reescritura (rw)",
+      "clase": "TACTICA",
+      "area": "",
+      "papel": "tactica"
+     },
+     {
+      "id": "tactic-aesop",
+      "nombre": "Automation",
+      "es": "Automatización (aesop)",
+      "clase": "TACTICA",
+      "area": "",
+      "papel": "tactica"
+     },
+     {
+      "id": "strategy-cases",
+      "nombre": "Case Analysis",
+      "es": "Análisis por casos",
+      "clase": "ESTRATEGIA",
+      "area": "",
+      "papel": "estrategia"
+     },
+     {
+      "id": "strategy-inductive",
+      "nombre": "Inductive Proof",
+      "es": "Prueba por inducción",
+      "clase": "ESTRATEGIA",
+      "area": "",
+      "papel": "estrategia"
+     },
+     {
+      "id": "strategy-forward",
+      "nombre": "Forward Reasoning",
+      "es": "Razonamiento hacia delante",
+      "clase": "ESTRATEGIA",
+      "area": "",
+      "papel": "estrategia"
+     }
+    ],
+    "flechas": [
+     {
+      "de": "tactic-rewrite",
+      "a": "strategy-forward",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "tactic-simp",
+      "a": "strategy-cases",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "tactic-simp",
+      "a": "strategy-inductive",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "commutative-algebra",
+      "a": "tactic-simp",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "commutative-algebra",
+      "a": "tactic-rewrite",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "commutative-algebra",
+      "a": "tactic-aesop",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "homological-algebra",
+      "a": "tactic-simp",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "homological-algebra",
+      "a": "tactic-rewrite",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "homological-algebra",
+      "a": "tactic-aesop",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "linear-algebra",
+      "a": "tactic-simp",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "linear-algebra",
+      "a": "tactic-rewrite",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "linear-algebra",
+      "a": "tactic-aesop",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "spectral-theory",
+      "a": "tactic-simp",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "spectral-theory",
+      "a": "tactic-rewrite",
+      "tipo": "TRANSLATION"
+     },
+     {
+      "de": "spectral-theory",
+      "a": "tactic-aesop",
+      "tipo": "TRANSLATION"
+     }
+    ],
+    "omitidos": [],
+    "comunes": [
+     {
+      "tacticas": [
+       "tactic-aesop",
+       "tactic-rewrite",
+       "tactic-simp"
+      ],
+      "conceptos": 144,
+      "de": 204,
+      "activados": [
+       "linear-algebra",
+       "spectral-theory",
+       "commutative-algebra",
+       "homological-algebra"
+      ]
+     }
+    ]
+   },
+   "lean": {
+    "nodos": [
+     {
+      "id": "hilbert-spaces",
+      "nombre": "Hilbert Spaces",
+      "es": "Espacios de Hilbert",
+      "clase": "CONCEPTO",
+      "area": "Analysis",
+      "papel": "enunciado",
+      "por": [
+       "InnerProductSpace"
+      ],
+      "tambien": [
+       "LinearMap.IsSymmetric.apply_eigenvectorBasis"
+      ]
+     },
+     {
+      "id": "inner-product-spaces",
+      "nombre": "Inner Product Spaces",
+      "es": "Espacios con producto interno",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "enunciado",
+      "por": [
+       "InnerProductSpace"
+      ],
+      "tambien": [
+       "LinearMap.IsSymmetric.apply_eigenvectorBasis"
+      ]
+     },
+     {
+      "id": "linear-algebra",
+      "nombre": "Linear Algebra",
+      "es": "Álgebra lineal",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "enunciado",
+      "por": [
+       "LinearMap"
+      ],
+      "tambien": [
+       "LinearMap.IsSymmetric.apply_eigenvectorBasis"
+      ]
+     },
+     {
+      "id": "bases-and-dimension",
+      "nombre": "Bases and Dimension",
+      "es": "Bases y dimensión",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "prueba",
+      "por": [
+       "LinearMap.IsSymmetric.apply_eigenvectorBasis",
+       "Module.finrank"
+      ],
+      "tambien": []
+     }
+    ],
+    "flechas": [
+     {
+      "de": "linear-algebra",
+      "a": "bases-and-dimension",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "linear-algebra",
+      "a": "inner-product-spaces",
+      "tipo": "DEPENDENCY"
+     }
+    ],
+    "omitidos": [],
+    "declaraciones": [
+     "spectral_theorem_selfadjoint"
+    ],
+    "lemas": [
+     {
+      "nombre": "LinearMap.IsSymmetric.apply_eigenvectorBasis",
+      "nodos": [
+       "bases-and-dimension",
+       "hilbert-spaces",
+       "inner-product-spaces",
+       "linear-algebra"
+      ]
+     }
+    ],
+    "portadores": [
+     "Nat",
+     "Real"
+    ],
+    "fuera": {
+     "definiciones": [
+      "FiniteDimensional",
+      "LinearMap.IsSymmetric",
+      "NormedAddCommGroup",
+      "OrthonormalBasis",
+      "RingHom.id",
+      "LinearMap.IsSymmetric.eigenvalues",
+      "LinearMap.IsSymmetric.eigenvectorBasis"
+     ],
+     "lemas": []
+    },
+    "maquinaria": 42,
+    "con_sorry": false
+   },
+   "comparacion": {
+    "nodos": [
+     {
+      "id": "linear-algebra",
+      "nombre": "Linear Algebra",
+      "es": "Álgebra lineal",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "confirmado",
+      "sin_denotacion": false
+     },
+     {
+      "id": "hilbert-spaces",
+      "nombre": "Hilbert Spaces",
+      "es": "Espacios de Hilbert",
+      "clase": "CONCEPTO",
+      "area": "Analysis",
+      "papel": "lean",
+      "sin_denotacion": false
+     },
+     {
+      "id": "inner-product-spaces",
+      "nombre": "Inner Product Spaces",
+      "es": "Espacios con producto interno",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "lean",
+      "sin_denotacion": false
+     },
+     {
+      "id": "commutative-algebra",
+      "nombre": "Commutative Algebra",
+      "es": "Álgebra conmutativa",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "palabras",
+      "sin_denotacion": false
+     },
+     {
+      "id": "homological-algebra",
+      "nombre": "Homological Algebra",
+      "es": "Álgebra homológica",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "palabras",
+      "sin_denotacion": false
+     },
+     {
+      "id": "spectral-theory",
+      "nombre": "Spectral Theory",
+      "es": "Teoría espectral",
+      "clase": "CONCEPTO",
+      "area": "Analysis",
+      "papel": "palabras",
+      "sin_denotacion": false
+     },
+     {
+      "id": "tactic-ring",
+      "nombre": "Ring Algebra",
+      "es": "Álgebra de anillos (ring)",
+      "clase": "TACTICA",
+      "area": "",
+      "papel": "palabras",
+      "sin_denotacion": true
+     },
+     {
+      "id": "bases-and-dimension",
+      "nombre": "Bases and Dimension",
+      "es": "Bases y dimensión",
+      "clase": "CONCEPTO",
+      "area": "Algebra",
+      "papel": "prueba",
+      "sin_denotacion": false
+     }
+    ],
+    "flechas": [
+     {
+      "de": "linear-algebra",
+      "a": "bases-and-dimension",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "linear-algebra",
+      "a": "inner-product-spaces",
+      "tipo": "DEPENDENCY"
+     },
+     {
+      "de": "hilbert-spaces",
+      "a": "spectral-theory",
+      "tipo": "STUDY"
+     }
+    ],
+    "omitidos": [],
+    "cuenta": {
+     "confirmados": 1,
+     "solo_palabras": 3,
+     "sin_denotacion": 1,
+     "solo_lean": 3,
+     "solo_lean_enunciado": 2,
+     "solo_lean_prueba": 1
+    }
+   },
+   "mathlib": {
+    "constantes": [
+     {
+      "nombre": "LinearMap",
+      "modulo": "Mathlib.Algebra.Module.LinearMap.Defs",
+      "tipo": "ancla del enunciado",
+      "area": "area-algebra",
+      "carpeta": "",
+      "nodos": [
+       "linear-algebra"
+      ]
+     },
+     {
+      "nombre": "RingHom.id",
+      "modulo": "Mathlib.Algebra.Ring.Hom.Defs",
+      "tipo": "definición",
+      "area": "area-algebra",
+      "carpeta": "",
+      "nodos": []
+     },
+     {
+      "nombre": "InnerProductSpace",
+      "modulo": "Mathlib.Analysis.InnerProductSpace.Defs",
+      "tipo": "ancla del enunciado",
+      "area": "area-analysis",
+      "carpeta": "",
+      "nodos": [
+       "hilbert-spaces",
+       "inner-product-spaces"
+      ]
+     },
+     {
+      "nombre": "OrthonormalBasis",
+      "modulo": "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "tipo": "definición",
+      "area": "area-analysis",
+      "carpeta": "",
+      "nodos": []
+     },
+     {
+      "nombre": "LinearMap.IsSymmetric.apply_eigenvectorBasis",
+      "modulo": "Mathlib.Analysis.InnerProductSpace.Spectrum",
+      "tipo": "lema de la prueba",
+      "area": "area-analysis",
+      "carpeta": "",
+      "nodos": [
+       "bases-and-dimension",
+       "hilbert-spaces",
+       "inner-product-spaces",
+       "linear-algebra"
+      ]
+     },
+     {
+      "nombre": "LinearMap.IsSymmetric.eigenvalues",
+      "modulo": "Mathlib.Analysis.InnerProductSpace.Spectrum",
+      "tipo": "definición",
+      "area": "area-analysis",
+      "carpeta": "",
+      "nodos": []
+     },
+     {
+      "nombre": "LinearMap.IsSymmetric.eigenvectorBasis",
+      "modulo": "Mathlib.Analysis.InnerProductSpace.Spectrum",
+      "tipo": "definición",
+      "area": "area-analysis",
+      "carpeta": "",
+      "nodos": []
+     },
+     {
+      "nombre": "LinearMap.IsSymmetric",
+      "modulo": "Mathlib.Analysis.InnerProductSpace.Symmetric",
+      "tipo": "definición",
+      "area": "area-analysis",
+      "carpeta": "",
+      "nodos": []
+     },
+     {
+      "nombre": "NormedAddCommGroup",
+      "modulo": "Mathlib.Analysis.Normed.Group.Defs",
+      "tipo": "definición",
+      "area": "area-analysis",
+      "carpeta": "",
+      "nodos": []
+     },
+     {
+      "nombre": "Module.finrank",
+      "modulo": "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "tipo": "constante de la prueba",
+      "area": "area-linearalgebra",
+      "carpeta": "mathlib-linearalgebra-dimension",
+      "nodos": [
+       "bases-and-dimension"
+      ]
+     },
+     {
+      "nombre": "FiniteDimensional",
+      "modulo": "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+      "tipo": "definición",
+      "area": "area-linearalgebra",
+      "carpeta": "",
+      "nodos": []
+     }
+    ],
+    "arbol": [
+     {
+      "ruta": "Mathlib",
+      "rotulo": "Mathlib",
+      "hondura": 0,
+      "constantes": [],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.Algebra",
+      "rotulo": "Algebra",
+      "hondura": 1,
+      "constantes": [],
+      "nodo": "",
+      "area": "area-algebra"
+     },
+     {
+      "ruta": "Mathlib.Algebra.Module.LinearMap.Defs",
+      "rotulo": "Module.LinearMap.Defs",
+      "hondura": 2,
+      "constantes": [
+       "LinearMap"
+      ],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.Algebra.Ring.Hom.Defs",
+      "rotulo": "Ring.Hom.Defs",
+      "hondura": 2,
+      "constantes": [
+       "RingHom.id"
+      ],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.Analysis",
+      "rotulo": "Analysis",
+      "hondura": 1,
+      "constantes": [],
+      "nodo": "",
+      "area": "area-analysis"
+     },
+     {
+      "ruta": "Mathlib.Analysis.InnerProductSpace",
+      "rotulo": "InnerProductSpace",
+      "hondura": 2,
+      "constantes": [],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.Analysis.InnerProductSpace.Defs",
+      "rotulo": "Defs",
+      "hondura": 3,
+      "constantes": [
+       "InnerProductSpace"
+      ],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "rotulo": "PiL2",
+      "hondura": 3,
+      "constantes": [
+       "OrthonormalBasis"
+      ],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.Analysis.InnerProductSpace.Spectrum",
+      "rotulo": "Spectrum",
+      "hondura": 3,
+      "constantes": [
+       "LinearMap.IsSymmetric.apply_eigenvectorBasis",
+       "LinearMap.IsSymmetric.eigenvalues",
+       "LinearMap.IsSymmetric.eigenvectorBasis"
+      ],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.Analysis.InnerProductSpace.Symmetric",
+      "rotulo": "Symmetric",
+      "hondura": 3,
+      "constantes": [
+       "LinearMap.IsSymmetric"
+      ],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.Analysis.Normed.Group.Defs",
+      "rotulo": "Normed.Group.Defs",
+      "hondura": 2,
+      "constantes": [
+       "NormedAddCommGroup"
+      ],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.LinearAlgebra",
+      "rotulo": "LinearAlgebra",
+      "hondura": 1,
+      "constantes": [],
+      "nodo": "",
+      "area": "area-linearalgebra"
+     },
+     {
+      "ruta": "Mathlib.LinearAlgebra.Dimension",
+      "rotulo": "Dimension",
+      "hondura": 2,
+      "constantes": [],
+      "nodo": "mathlib-linearalgebra-dimension",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "rotulo": "Finrank",
+      "hondura": 3,
+      "constantes": [
+       "Module.finrank"
+      ],
+      "nodo": "",
+      "area": ""
+     },
+     {
+      "ruta": "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+      "rotulo": "FiniteDimensional.Defs",
+      "hondura": 2,
+      "constantes": [
+       "FiniteDimensional"
+      ],
+      "nodo": "",
+      "area": ""
+     }
+    ],
+    "areas": [
+     "area-algebra",
+     "area-analysis",
+     "area-linearalgebra"
+    ],
+    "carpetas": [
+     "mathlib-linearalgebra-dimension"
+    ]
+   },
+   "grafo": {
+    "nodos": 367,
+    "flechas": 1320,
+    "modulos": 124,
+    "areas_de_mathlib": 22
+   }
+  },
+  "entrada": {
+   "original": "Demuestra el teorema espectral del álgebra lineal",
+   "leida": "Prove the Spectral theorem of linear algebra",
+   "traducida": true,
+   "lectura": "Teorema espectral para operadores autoadjuntos (simétricos) sobre un espacio de Hilbert real de dimensión finita: existe una base ortonormal formada por vectores propios | also: versión matricial (matrices reales simétricas diagonalizables por una matriz ortogonal), o versión compleja con operadores normales",
+   "area": "algebra"
+  }
+ },
+ "segundos": 52.0,
+ "modelo": "modelo-fingido",
+ "gasto": {
+  "medido": true,
+  "llamadas": 2,
+  "entrada": 2135,
+  "salida": 1251,
+  "dolares": 0.0,
+  "modelos": {
+   "modelo-fingido": 2
+  },
+  "compilados": 2,
+  "segundos_lean": 32.1
+ }
+}

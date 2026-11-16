@@ -33,8 +33,9 @@ Dos cosas que un panel de explicabilidad hace mal por omisión y aquí no:
     quitó, con su cifra guardada (`data/descartado.json`).
 
   · Una cifra va con su modelo nulo o no va. Decir «el vocabulario acierta el
-    23,9 %» sin decir que el azar acierta el 1,45 % no explica nada: no se
-    sabe si 23,9 es mucho o poco.
+    21,5 %» sin decir que el azar acierta el 1,45 % no explica nada: no se
+    sabe si 21,5 es mucho o poco. Y las dos se leen de su medición
+    (`nucleo/cifras.py::medida`), no se escriben a mano.
 
 Si una parte del rastro no está disponible, el paso lo dice —«no consta»— en
 vez de desaparecer. Un panel que oculta sus huecos enseña un sistema que no
@@ -77,6 +78,18 @@ class Explicacion:
     apagadas: list = field(default_factory=list)
     #: llamadas al modelo y compilaciones de Lean que costó esta consulta
     coste: dict = field(default_factory=dict)
+    #: el trozo del grafo que tocó la consulta, en DOT: lo que activaron las
+    #: palabras y lo que usó Lean (`nucleo/graph/codificacion.py::dibujo`)
+    dibujo: str = ""
+    #: los subcarcajes de la consulta COMO DATOS (`nucleo/graph/subcarcaj.py`):
+    #: el de la búsqueda, el de las tácticas, el que salió de Lean y los dos
+    #: comparados. El informe en PDF los dibuja con LaTeX y los cuenta en tablas
+    #: (`nucleo/utils/informe_pdf.py`); la pantalla sigue pintando `dibujo`.
+    grafos: dict = field(default_factory=dict)
+    #: la pregunta tal como se escribió y tal como el sistema la leyó, ENTERAS.
+    #: El paso «idioma» las recorta a 160 caracteres para que quepan en el
+    #: panel; en el informe el alumno tiene que poder leer su propia pregunta.
+    entrada: dict = field(default_factory=dict)
 
     def a_dict(self) -> dict:
         return {
@@ -86,11 +99,59 @@ class Explicacion:
                       for p in self.pasos if p],
             "apagadas": self.apagadas,
             "coste": self.coste,
+            "dibujo": self.dibujo,
+            "grafos": self.grafos,
+            "entrada": self.entrada,
         }
 
 
 def _nombre_legible(sid: str) -> str:
-    return sid.replace("-", " ")
+    """El nombre de un nodo como lo lee el alumno: en español.
+
+    El grafo guarda los nombres en inglés («Triangle Geometry»), que es el
+    idioma del aparato, y hasta el 14-11-2026 el panel enseñaba el
+    identificador sin guiones: «triangle geometry» en medio de una frase en
+    español. Los rótulos están en `nucleo/graph/nombres_es.py`; un nodo que no
+    esté allí —un módulo de Mathlib— se sigue diciendo por su identificador.
+    """
+    try:
+        from nucleo.graph.nombres_es import NOMBRES
+        if sid in NOMBRES:
+            return NOMBRES[sid]
+    except Exception:                                           # noqa: BLE001
+        pass
+    return (sid or "").replace("-", " ")
+
+
+#: las áreas del clasificador de consultas, dichas en español
+AREA_ES = {
+    "algebra": "álgebra", "analysis": "análisis", "category-theory": "teoría de categorías",
+    "combinatorics": "combinatoria", "computation": "computación", "geometry": "geometría",
+    "lean-tactics": "tácticas de Lean", "logic": "lógica", "number-theory": "teoría de números",
+    "optimization": "optimización", "probability": "probabilidad",
+    "proof-strategies": "estrategias de prueba", "set-theory": "teoría de conjuntos",
+    "topology": "topología",
+}
+
+
+def partes_de_la_lectura(lectura: str) -> tuple:
+    """`"X | also: Y"` -> `("X", "Y")`.
+
+    El formalizador declara la lectura que tomó en un comentario con ese
+    formato, que es para la máquina. Al alumno se le dice con palabras.
+    """
+    import re
+    tomada, _, otras = (lectura or "").partition("|")
+    otras = re.sub(r"^\s*also\s*:\s*", "", otras.strip(), flags=re.I)
+    return tomada.strip().rstrip("."), otras.strip().rstrip(".")
+
+
+def lectura_legible(lectura: str) -> str:
+    """La lectura declarada, en una frase: «X. Otras lecturas posibles: Y»."""
+    tomada, otras = partes_de_la_lectura(lectura)
+    if not otras:
+        return tomada
+    return "%s. Otras lecturas posibles: %s" % (tomada, otras)
 
 
 def _lineas_que_importan(codigo: str, tope: int = 6) -> list:
@@ -108,17 +169,445 @@ def _lineas_que_importan(codigo: str, tope: int = 6) -> list:
     return (cuerpo or lineas)[:tope]
 
 
+def _imports_por_origen(codigo: str, del_grafo: list, reparados: list) -> list:
+    """De dónde salió cada `import` del fichero que Lean compiló.
+
+    [(origen, [(módulo, por qué)])], en el orden en que se cuentan. Hasta el
+    15-11-2026 el paso enseñaba solo los del grafo: 5 de los 20 que Lean vio
+    en la consulta del teorema espectral. Los demás los ponen la cabecera
+    fija, la reparación y las palabras del código (`LeanClient._normalize_code`),
+    y se leen de las mismas tablas que usa el cliente para que no puedan
+    decir otra cosa.
+    """
+    imports = list(dict.fromkeys(
+        l.strip()[len("import "):].strip() for l in (codigo or "").splitlines()
+        if l.strip().startswith("import ")))
+    if not imports:
+        return []
+    try:
+        from nucleo.lean.client import LeanClient
+        fija = [l[len("import "):].strip() for l in LeanClient._SAFE_HEADER.splitlines()
+                if l.startswith("import ")]
+        temas: dict = {}
+        for claves, imp in LeanClient._TOPIC_IMPORTS:
+            temas.setdefault(imp[len("import "):].strip(), []).extend(claves)
+    except Exception:                                           # noqa: BLE001
+        fija, temas = [], {}
+    grafo, reparados = set(del_grafo or []), set(reparados or [])
+    # las palabras clave se buscan donde las buscó el cliente: en el código
+    # ANTES de ponerle la cabecera fija y la de temas
+    sin_cabecera = "\n".join(
+        l for l in (codigo or "").splitlines()
+        if not (l.strip().startswith("import ")
+                and l.strip()[len("import "):].strip() in set(fija) | set(temas)
+                and l.strip()[len("import "):].strip() not in grafo | reparados))
+
+    def _de_palabra(c: str) -> bool:
+        return c.isalnum() or c == "_"
+
+    def _linea_de(i: int) -> str:
+        ini = sin_cabecera.rfind("\n", 0, i) + 1
+        fin = sin_cabecera.find("\n", i)
+        return sin_cabecera[ini:fin if fin >= 0 else len(sin_cabecera)].strip()
+
+    def _por_que(m: str) -> str:
+        """La palabra clave que lo trajo, y dónde estaba: «Group» llega dentro
+        de «NormedAddCommGroup», y «Matrix» dentro de un `import` que puso el
+        grafo, no del teorema. Eso el alumno no lo adivinaría."""
+        vistas = []
+        for k in temas.get(m, []):
+            nucleo = k.strip()
+            if not nucleo:
+                continue
+            sitios, i = [], sin_cabecera.find(k)
+            while i >= 0:
+                sitios.append(i)
+                i = sin_cabecera.find(k, i + 1)
+            if not sitios:
+                continue
+            # mejor donde lo dice el código que donde lo dice un `import`
+            i = next((x for x in sitios if not _linea_de(x).startswith("import ")),
+                     sitios[0])
+            linea = _linea_de(i)
+            if linea.startswith("import "):
+                vistas.append("«%s», en el `import %s`" % (nucleo, linea[len("import "):].strip()))
+            else:
+                j = i + k.index(nucleo)
+                ini, fin = j, j + len(nucleo)
+                while ini > 0 and _de_palabra(sin_cabecera[ini - 1]):
+                    ini -= 1
+                while fin < len(sin_cabecera) and _de_palabra(sin_cabecera[fin]):
+                    fin += 1
+                palabra = sin_cabecera[ini:fin]
+                vistas.append("«%s»" % nucleo if palabra == nucleo
+                              else "«%s», dentro de «%s»" % (nucleo, palabra))
+            if len(vistas) == 2:
+                break
+        return ", y por ".join(vistas)
+
+    grupos = {"grafo": [], "reparacion": [], "fija": [], "temas": [], "modelo": []}
+    for m in imports:
+        if m == "Mathlib":
+            grupos["modelo"].append((m, ""))
+        elif m in grafo:
+            grupos["grafo"].append((m, ""))
+        elif m in reparados:
+            grupos["reparacion"].append((m, ""))
+        elif m in fija:
+            grupos["fija"].append((m, ""))
+        elif m in temas:
+            grupos["temas"].append((m, _por_que(m)))
+        else:
+            grupos["modelo"].append((m, ""))
+    return [(k, v) for k, v in grupos.items() if v]
+
+
+#: cómo se dice cada origen de un `import`
+_ORIGEN_DEL_IMPORT = {
+    "grafo": "por los nombres que ofreció el grafo",
+    "reparacion": "los añadió la reparación, porque Lean no encontraba un nombre",
+    "fija": "la cabecera fija, que va siempre: tácticas básicas y los reales",
+    "temas": "por palabras que aparecen en el código",
+    "modelo": "los escribió el modelo",
+}
+
+#: lo que dijo Lean, en palabras
+_ESTADO_ES = {"ERROR": "lo rechazaba", "SUCCESS": "lo aceptó",
+              "SORRY": "lo aceptó con huecos (`sorry`)", "TIMEOUT": "no terminó"}
+
+
+def _enumera(xs: list, conj: str = "y", codigo: bool = False) -> str:
+    """«a, b y c» —o «a, b ni c»—, con los nombres de Lean como código."""
+    xs = ["`%s`" % x if codigo else str(x) for x in xs]
+    if len(xs) <= 1:
+        return "".join(xs)
+    return "%s %s %s" % (", ".join(xs[:-1]), conj, xs[-1])
+
+
+def _reparacion_en_palabras(rondas: list) -> tuple:
+    """(frase, módulos añadidos) de lo que hizo la reparación de imports."""
+    frases, modulos = [], []
+    for r in rondas or []:
+        faltaban = [n for n in r.get("faltaban") or [] if n]
+        mods = [m for m in r.get("modulos") or [] if m]
+        modulos += [m for m in mods if m not in modulos]
+        f = ("Lean no encontraba %s con la cabecera recortada"
+             % _enumera(faltaban[:6], "ni", codigo=True) if faltaban
+             else "Lean no encontraba un nombre con la cabecera recortada")
+        f += ("; se buscó en Mathlib dónde se %s y se %s %s"
+              % (_plural(len(faltaban), "declara", "declaran"),
+                 _plural(len(mods), "añadió su módulo,", "añadieron sus módulos,"),
+                 _enumera(mods, "y", codigo=True)) if mods else "")
+        antes = _ESTADO_ES.get(r.get("antes", ""), r.get("antes", ""))
+        despues = _ESTADO_ES.get(r.get("despues", ""), r.get("despues", ""))
+        f += ". Antes Lean %s; con %s, %s" % (antes, _plural(len(mods), "él", "ellos"),
+                                               despues)
+        frases.append(f)
+    return ". ".join(frases), modulos
+
+
+def _si_actuo(nombre: str, *, hechos: dict, contexto: dict, con_notacion,
+              area: str, estado_lean: str, lo_que_lean_uso) -> tuple:
+    """(«actuo» | «sin_trabajo» | None, por qué) de una capacidad ENCENDIDA.
+
+    Cada regla mira el rastro de lo que pasó en la consulta, no el catálogo.
+    None quiere decir que el rastro no lo dice: se nombra sin acreditarle
+    nada (ver el paso «decisor» de `explicar`).
+    """
+    ofrecidos = (contexto or {}).get("mathlib_verificado") or {}
+    cascada = bool(hechos.get("cascada"))
+    sin_sorry = "la prueba no dejó ningún `sorry` que cerrar"
+    if nombre == "revision_de_sintaxis":
+        if con_notacion is False:
+            return "sin_trabajo", "tu pregunta no traía notación que revisar"
+        return ("actuo", "") if con_notacion else (None, "")
+    if nombre == "clasificacion_por_palabras_clave":
+        return ("actuo", "") if area else (None, "")
+    if nombre == "nombres_de_mathlib_en_el_prompt":
+        if any(not str(k).startswith("Mathlib · ") for k in ofrecidos):
+            return "actuo", ""
+        return "sin_trabajo", "el grafo no tenía nombres comprobados para lo que activaste"
+    if nombre == "mapas_de_mathlib_en_el_prompt":
+        if any(str(k).startswith("Mathlib · ") for k in ofrecidos):
+            return "actuo", ""
+        return "sin_trabajo", "ningún tema de los mapas de Mathlib coincidió con tu pregunta"
+    if nombre == "contexto_del_grafo_en_el_sistema":
+        if (contexto or {}).get("relevant_skills"):
+            return "actuo", ""
+        return "sin_trabajo", "tus palabras no activaron ningún nodo"
+    if nombre in ("cascada_por_estado", "modelo_de_orden_de_cascada", "premisas_hibridas"):
+        if cascada:
+            return "actuo", ""
+        if "cascada" not in hechos:
+            return None, ""
+        return "sin_trabajo", {
+            "SUCCESS": sin_sorry,
+            "ERROR": "Lean rechazó el código, así que no hubo `sorry` que cerrar",
+        }.get(estado_lean, "la cascada no llegó a correr")
+    if nombre == "mathlib_entero_ante_error":
+        if hechos.get("entero_probado"):
+            return "actuo", ""
+        if "entero_probado" not in hechos:
+            return None, ""
+        if hechos.get("reparacion"):
+            return "sin_trabajo", ("la reparación de imports ya había resuelto el "
+                                   "error de la cabecera recortada")
+        return "sin_trabajo", "Lean no dio ningún error con la cabecera recortada"
+    if nombre == "lo_que_lean_uso_en_el_grafo":
+        if (lo_que_lean_uso or {}).get("disponible"):
+            return "actuo", ""
+        return ("sin_trabajo", "Lean no llegó a decir qué usó") if estado_lean else (None, "")
+    if nombre == "verificacion_con_lean":
+        return ("actuo", "") if estado_lean else (None, "")
+    return None, ""
+
+
+def _motivo_medido(cap, veredicto) -> str:
+    """«precisión de los nombres: 21,5 %, frente a 1,45 % de ofrecer los
+    nombres más frecuentes de Mathlib», con las cifras que leyó el decisor.
+
+    El motivo que el decisor escribe para sí —«precisión de los nombres (%)
+    21,531 contra 1,452 (…)»— llegaba así al alumno, con tres decimales y el
+    «(%)» suelto (15-11-2026)."""
+    ev = getattr(cap, "evidencia", None)
+    real = getattr(veredicto, "real", None)
+    nulo = getattr(veredicto, "nulo", None)
+    if ev is None or real is None or nulo is None:
+        return ""
+    from nucleo.cifras import porcentaje
+    from nucleo.decisor import _cifra
+    es_pct = "(%)" in ev.metrica
+    metrica = ev.metrica.replace("(%)", "").strip().rstrip(",")
+    fmt = porcentaje if es_pct else _cifra
+    return "%s: %s, frente a %s de %s" % (metrica, fmt(real), fmt(nulo), ev.contra)
+
+
+def _motivo_legible(motivo: str) -> str:
+    """El motivo del decisor, dicho para el alumno."""
+    m = (motivo or "").strip()
+    if not m:
+        return ""
+    if m.startswith(("gratis y sin contraindicaci", "gratis y sin contra")):
+        return "no se ha medido contra no hacerlo; corre porque es gratis"
+    if m.startswith(("es el proposito", "es el propósito")):
+        return "es el propósito del sistema, no un extra"
+    return m
+
+
+#: los tipos de número, como los escribe quien pregunta
+_PORTADOR = {"Real": "ℝ", "Nat": "ℕ", "Int": "ℤ", "Rat": "ℚ", "Complex": "ℂ",
+             "NNReal": "ℝ≥0", "ENNReal": "ℝ≥0∞", "EReal": "ℝ ∪ {±∞}", "PNat": "ℕ⁺"}
+
+
+def _lista(nombres, tope: int = 6, codigo: bool = False) -> str:
+    """«a, b, c y 3 más», con los nombres de Lean entre acentos graves.
+
+    Nunca «y 1 más»: el que sobra cabe en el sitio de la frase que lo cuenta,
+    y en el informe en PDF el alumno se quedaba sin saber cuál era."""
+    nombres = list(nombres)
+    pinta = (lambda n: "`%s`" % n) if codigo else _nombre_legible
+    if len(nombres) == tope + 1:
+        tope += 1
+    texto = ", ".join(pinta(n) for n in nombres[:tope])
+    if len(nombres) > tope:
+        texto += " y %d más" % (len(nombres) - tope)
+    return texto
+
+
+def _plural(n: int, uno: str, varios: str) -> str:
+    return uno if n == 1 else varios
+
+
+def _miles(n) -> str:
+    """12345 -> «12 345», con espacio duro: así se escriben los millares."""
+    try:
+        return "{:,}".format(int(n)).replace(",", "\u00a0")
+    except Exception:                                           # noqa: BLE001
+        return str(n)
+
+
+#: la clase de un nodo, en singular y en plural
+_CLASE_ES = {"CONCEPTO": ("concepto", "conceptos"), "TACTICA": ("táctica", "tácticas"),
+             "ESTRATEGIA": ("estrategia", "estrategias"), "AREA": ("área", "áreas"),
+             "MODULO": ("módulo de Mathlib", "módulos de Mathlib")}
+
+
+def _por_clases(nodos: list) -> str:
+    """«4 conceptos y 1 táctica»: cuántos nodos hay de cada clase."""
+    cuenta: dict = {}
+    for n in nodos:
+        c = (n or {}).get("clase") or "CONCEPTO"
+        cuenta[c] = cuenta.get(c, 0) + 1
+    partes = ["%d %s" % (k, _plural(k, *_CLASE_ES.get(c, (c.lower(), c.lower()))))
+              for c, k in cuenta.items()]
+    if len(partes) <= 1:
+        return partes[0] if partes else ""
+    return ", ".join(partes[:-1]) + " y " + partes[-1]
+
+
+_IDA_Y_VUELTA: Optional[dict] = None
+
+
+def _ida_y_vuelta() -> dict:
+    """La comprobación de la ida y vuelta que se hizo con Lean
+    (`scripts/lo_que_lean_uso.py`), leída de su fichero. Vacía si no está."""
+    global _IDA_Y_VUELTA
+    if _IDA_Y_VUELTA is None:
+        _IDA_Y_VUELTA = {}
+        try:
+            import io
+            import json
+            import pathlib
+            from nucleo.rutas import dato
+            rutas = sorted(pathlib.Path(dato("lo_que_lean_uso.json")).parent
+                           .glob("lo_que_lean_uso_*.json"))
+            if rutas:
+                with io.open(rutas[-1], encoding="utf-8") as f:
+                    _IDA_Y_VUELTA = json.load(f).get("ida_y_vuelta") or {}
+        except Exception:                                       # noqa: BLE001
+            _IDA_Y_VUELTA = {}
+    return _IDA_Y_VUELTA
+
+
+def _paso_decodificado(deco: dict, mostrado: list) -> Paso:
+    """El paso «qué usó Lean de verdad», con lo que `decodificar` devolvió.
+
+    Todo lo que dice sale de Lean o de la tabla de anclas; aquí solo se
+    redacta. Las cifras del respaldo se calculan al vuelo —cuántos nodos
+    tienen denotación— para que no se queden viejas escritas a mano."""
+    titulo = "Qué usó Lean de verdad, en el grafo"
+    if not deco.get("disponible"):
+        return Paso("decodificado", titulo,
+                    detalle="no consta: %s. Lo de arriba sigue siendo solo lo "
+                            "que activaron tus palabras."
+                            % (deco.get("motivo") or "Lean no lo dijo"))
+    from nucleo.graph import codificacion as _cod
+    cmp_ = _cod.comparar(mostrado, deco)
+    del_enunciado = deco.get("enunciado") or {}
+    de_la_prueba = {k: v for k, v in (deco.get("prueba") or {}).items()
+                    if k not in del_enunciado}
+    partes = ["esto no sale de tus palabras: se le preguntó a Lean qué "
+              "constantes usa el enunciado que aceptó y en qué lemas de "
+              "Mathlib se apoya la prueba, y eso se llevó a los nodos del "
+              "grafo que esas constantes denotan"]
+    if del_enunciado:
+        partes.append("El enunciado habla de **%s**" % _lista(del_enunciado))
+    else:
+        partes.append("Ningún nodo del grafo nombra lo que dice el enunciado")
+    if de_la_prueba:
+        partes.append("La prueba se apoya además en lemas de **%s**"
+                      % _lista(de_la_prueba))
+    # EL ORDEN ES EL DE LO QUE MÁS IMPORTA, porque el panel breve corta en
+    # cinco: primero la comparación con lo que se creyó, luego los lemas, y
+    # al final el detalle de qué constante encendió qué nodo.
+    items = []
+    if mostrado:
+        if cmp_["confirmados"]:
+            items.append("de lo que activaron tus palabras, Lean confirmó: %s"
+                         % _lista(cmp_["confirmados"]))
+        else:
+            items.append("de lo que activaron tus palabras, Lean no usó nada")
+        if cmp_["solo_palabras"]:
+            items.append("lo activaron tus palabras y Lean no lo usó: %s"
+                         % _lista(cmp_["solo_palabras"]))
+    if cmp_["solo_lean_enunciado"]:
+        items.append("el enunciado que Lean aceptó habla de esto, y tus palabras "
+                     "no lo habían activado: %s" % _lista(cmp_["solo_lean_enunciado"]))
+    con_nodo = [l for l in (deco.get("lemas") or []) if l.get("nodos")]
+    if con_nodo:
+        texto = "; ".join("`%s` (habla de %s)" % (l["nombre"], _lista(l["nodos"], 3))
+                          for l in con_nodo[:4])
+        if len(con_nodo) > 4:
+            texto += "; y %d más" % (len(con_nodo) - 4)
+        items.append("la prueba se apoya en los lemas de Mathlib %s" % texto)
+    fuera = deco.get("fuera") or {}
+    ajenos = list(fuera.get("definiciones") or []) + list(fuera.get("lemas") or [])
+    if ajenos:
+        items.append("fuera del grafo —Lean lo usó y ningún nodo lo nombra "
+                     "todavía—: %s" % _lista(ajenos, 10, codigo=True))
+    if del_enunciado:
+        items.append("qué constante del enunciado encendió cada nodo: %s"
+                     % "; ".join("%s por %s" % (_nombre_legible(n),
+                                                _lista(a, 3, codigo=True))
+                                 for n, a in list(del_enunciado.items())[:6]))
+    if cmp_["sin_denotacion"]:
+        sin = cmp_["sin_denotacion"]
+        items.append("%s, así que no %s confirmarse ni desmentirse: %s"
+                     % (_plural(len(sin), "no tiene denotación en Lean",
+                                "no tienen denotación en Lean"),
+                        _plural(len(sin), "puede", "pueden"), _lista(sin)))
+    if deco.get("portadores"):
+        items.append("vive en: %s" % ", ".join(
+            _PORTADOR.get(p, p) for p in deco["portadores"]))
+    if deco.get("con_sorry"):
+        items.append("la prueba quedó con un hueco (`sorry`): lo de arriba es "
+                     "del enunciado y de lo que sí se llegó a escribir")
+    return Paso("decodificado", titulo, detalle=". ".join(partes) + ".",
+                items=items, respaldo=_respaldo_de_la_ida_y_vuelta(_cod))
+
+
+def _respaldo_de_la_ida_y_vuelta(_cod) -> str:
+    """La cifra de la ida y vuelta, tal como se midió con Lean.
+
+    Decía «vale para los 172 nodos con denotación (368 constantes)», y de
+    esas 368 vuelven 363: las otras cinco son los tipos de número, que a
+    propósito no encienden nada. Ahora se lee del fichero de la medición
+    (`data/lo_que_lean_uso_*.json`) y se dice entera."""
+    iv = _ida_y_vuelta()
+    try:
+        nodos = int(iv.get("nodos_con_denotacion") or len(_cod.conceptos_denotados()))
+        anclas = int(iv.get("anclas") or len(_cod.tabla()))
+    except Exception:                                           # noqa: BLE001
+        return ""
+    vuelven = iv.get("vuelven_a_su_nodo")
+    tipos = list(iv.get("son_tipos_de_numero") or [])
+    if vuelven is None:
+        return ("cada uno de los %d nodos con denotación en Lean tiene sus "
+                "constantes (%d en total); los demás nodos del grafo no pueden "
+                "encenderse desde Lean, y un tipo de número suelto (ℝ, ℕ) no "
+                "enciende ninguno" % (nodos, anclas))
+    nodos_vuelven = iv.get("nodos_que_vuelven_por_alguna_ancla")
+    if nodos_vuelven is None or int(nodos_vuelven) == nodos:
+        de_los_nodos = "los %d nodos con denotación vuelven a sí mismos" % nodos
+    else:
+        de_los_nodos = ("de los %d nodos con denotación vuelven a sí mismos %d"
+                        % (nodos, int(nodos_vuelven)))
+    frase = ("la ida y vuelta —de cada nodo a sus constantes de Lean y de ellas "
+             "otra vez al nodo— se comprobó pasando por Lean: %s, y de sus %d "
+             "constantes vuelven %d" % (de_los_nodos, anclas, int(vuelven)))
+    if tipos and anclas - int(vuelven) == len(tipos):
+        frase += ("; las %d que no vuelven son los tipos de número (%s), que a "
+                  "propósito no encienden ningún nodo"
+                  % (len(tipos), ", ".join(_PORTADOR.get(t, t) for t in tipos)))
+    return frase + ". Los demás nodos del grafo no pueden encenderse desde Lean"
+
+
 #: los ocho veredictos, dichos para quien pregunta y no para quien programa
+#:
+#: LO QUE SE COMPRUEBA Y LO QUE NO (15-11-2026). «Verificado» decía que el
+#: enunciado «no era la negación de lo que preguntaste» y que por eso «la
+#: respuesta no es una opinión». Lo primero solo se sabe si el formalizador
+#: marca su enunciado como refutación (`-- REFUTATION:`), y lo segundo no lo
+#: comprueba nadie: que el teorema de Lean sea la pregunta del alumno lo
+#: decide el modelo al formalizar, y en el camino servido no hay juez de
+#: fidelidad. Se dice lo que Lean garantiza y lo que deja en manos del modelo.
 VEREDICTO = {
-    "verificado": ("Lean compiló la formalización contra Mathlib y la aceptó, "
-                   "y además el enunciado no era vacío ni era la negación de "
-                   "lo que preguntaste. Por eso la respuesta no es una "
-                   "opinión."),
+    "verificado": ("Lean compiló la formalización contra Mathlib y la aceptó: "
+                   "el teorema del código está demostrado, sin `sorry` y sin "
+                   "axiomas propios. Además su conclusión no es `True` y el "
+                   "formalizador no lo marcó como la negación de lo que "
+                   "preguntaste. Lo que Lean no puede comprobar es que ese "
+                   "teorema diga exactamente lo que preguntaste: eso lo "
+                   "decidió el modelo al formalizar, y por eso el enunciado "
+                   "está a la vista para que lo leas."),
     "parcial": ("la estructura de la prueba compila, pero quedó un `sorry` "
                 "—un hueco— que la cascada de tácticas no pudo cerrar. Lo que "
                 "se demostró es menos de lo que se enunció."),
-    "refutado": ("Lean verificó la NEGACIÓN del enunciado: lo que preguntaste "
-                 "es falso, y eso está demostrado, no supuesto."),
+    "refutado": ("el formalizador juzgó que lo que preguntaste es falso, "
+                 "escribió su NEGACIÓN y Lean la verificó: la negación del "
+                 "enunciado tal como quedó formalizado está demostrada. Que "
+                 "ese enunciado sea tu pregunta lo decidió el modelo; léelo "
+                 "en el código."),
     "sin_teorema": ("Lean aceptó el archivo, pero el archivo no contiene "
                     "ningún teorema. Compilar no es demostrar: un fichero que "
                     "sólo comprueba tipos también compila."),
@@ -144,7 +633,11 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
              modulos: Optional[list] = None,
              reparacion: str = "", nombres_dudosos: Optional[list] = None,
              nombres_desmentidos: Optional[list] = None,
-             codigo: str = "", nota_veredicto: str = "") -> Explicacion:
+             codigo: str = "", nota_veredicto: str = "",
+             lo_que_lean_uso: Optional[dict] = None,
+             dibujo: str = "", grafos: Optional[dict] = None,
+             actuaron: Optional[dict] = None,
+             mathlib_entero: bool = False) -> Explicacion:
     """Monta la explicación del proceso con lo que el pipeline ya tiene.
 
     Todos los argumentos son opcionales a propósito: este módulo se llama
@@ -160,7 +653,21 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
     seguir el hilo de la propia pregunta de principio a fin.
     """
     ctx = contexto or {}
+    hechos = actuaron or {}
+    rasgos = getattr(revision, "rasgos", None) or {}
+    #: ¿traía notación la pregunta? None si no se sabe (no hubo revisión)
+    con_notacion = (None if revision is None else
+                    bool(getattr(revision, "tramos", None)) or not rasgos.get("sin_notacion", 1))
     e = Explicacion()
+    # Lo que no cabe en los pasos y el informe en PDF necesita entero.
+    e.grafos = grafos or {}
+    e.entrada = {
+        "original": (consulta_original or consulta or "").strip(),
+        "leida": (consulta or "").strip(),
+        "traducida": bool(traducida and consulta_original),
+        "lectura": lectura or "",
+        "area": area or "",
+    }
 
     # ── 0 · la frontera del idioma, a la entrada ────────────────────────
     #
@@ -179,10 +686,16 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
                      "después, porque un traductor general convierte `\\sin x` "
                      "en `\\without x`."),
             items=(["escribiste: %s" % consulta_original.strip()[:160],
-                    "el sistema leyó: %s" % (consulta or "").strip()[:160]]),
+                    "el sistema leyó: %s" % (consulta or "").strip()[:160]]
+                   + (["tu pregunta no traía notación, así que no hubo nada que "
+                       "proteger"] if con_notacion is False else [])),
+            # LA CIFRA DE LA PROTECCIÓN, SOLO SI HUBO QUÉ PROTEGER. Salía en
+            # una pregunta sin una sola fórmula, dos veces en el mismo
+            # informe, respaldando un paso que no había ocurrido (15-11-2026).
             respaldo=("sobre 200 enunciados con notación se protegieron 15 014 "
                       "caracteres y se expusieron 653, con hueco en 21 de los "
-                      "200: la protección no es perfecta y por eso se dice"),
+                      "200: la protección no es perfecta y por eso se dice"
+                      if con_notacion is not False else ""),
         ))
     elif consulta_original:
         e.pasos.append(Paso(
@@ -194,22 +707,28 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
     # ── 1 · qué entendí de tu consulta ──────────────────────────────────
     partes = []
     if area:
-        partes.append("la coloqué en **%s**" % area)
+        partes.append("la coloqué en **%s**" % AREA_ES.get(area, area))
     if lectura:
+        _tomada, _otras = partes_de_la_lectura(lectura)
         partes.append("y de las lecturas posibles el formalizador declaró "
-                      "«%s»" % lectura)
-    rasgos = getattr(revision, "rasgos", None) or {}
+                      "«%s»%s" % (_tomada, " (también cabía: %s)" % _otras
+                                  if _otras else ""))
     if rasgos.get("relacion"):
         partes.append("la relación principal del enunciado es `%s`"
                       % rasgos["relacion"])
+    # LAS CIFRAS DE LOS RESPALDOS SE LEEN DE SU MEDICIÓN (15-11-2026): el
+    # del vocabulario decía «23,9 %» escrito a mano y el fichero dice 21,5.
+    from nucleo.cifras import medida, porcentaje
+    a_real, a_nulo = medida("clasificacion_por_palabras_clave") if area else (None, None)
     e.pasos.append(Paso(
         "entendi", "Qué entendí de tu consulta",
         detalle=("; ".join(partes) + "." if partes
                  else "no consta el área ni la lectura: la consulta entró "
                       "por un camino que no las calcula."),
-        respaldo=("el área se acierta el 62,1 % de las veces con exactitud "
-                  "equilibrada, frente al 33,3 % de responder siempre la clase "
-                  "mayoritaria" if area else ""),
+        respaldo=("el área se acierta el %s de las veces con exactitud "
+                  "equilibrada, frente al %s de responder siempre la clase "
+                  "mayoritaria" % (porcentaje(a_real), porcentaje(a_nulo))
+                  if area and a_real is not None else ""),
     ))
 
     # ── 1b · si la notación estaba mal escrita, se avisa ────────────────
@@ -232,16 +751,31 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
                       "fallan el 2,3 % y sólo cazan la mitad"),
         ))
 
-    # ── 2 · qué se activó del grafo ─────────────────────────────────────
+    # ── 2 · qué activaron las palabras de la consulta en el grafo ───────
+    #
+    # ESTO ES ANTES DE LEAN, y el título lo dice. Son los conceptos que el
+    # emparejador sacó de las palabras; lo que Lean usó de verdad va en el
+    # paso «decodificado», más abajo, y los dos se comparan allí.
     skills = list(ctx.get("relevant_skills") or [])
     proc = ctx.get("procedencia") or ""
+    # NODOS, NO «CONCEPTOS»: una táctica activada no es un concepto. El
+    # informe decía «5 conceptos» y el quinto era la táctica `ring`.
+    clases = {n.get("id"): n for n in
+              ((e.grafos.get("busqueda") or {}).get("nodos") or [])}
+    de_clase = [clases[s] for s in skills if s in clases]
+    if skills and len(de_clase) == len(skills) and any(
+            (n.get("clase") or "CONCEPTO") != "CONCEPTO" for n in de_clase):
+        cuantos = "%d %s (%s)" % (len(skills), _plural(len(skills), "nodo", "nodos"),
+                                  _por_clases(de_clase))
+    else:
+        cuantos = "%d %s" % (len(skills), _plural(len(skills), "concepto", "conceptos"))
     e.pasos.append(Paso(
-        "grafo", "Qué activó el grafo de conocimiento",
-        detalle=("%d %s, %s."
-                 % (len(skills),
-                    "concepto" if len(skills) == 1 else "conceptos",
+        "grafo", "Qué activaron tus palabras en el grafo de conceptos",
+        detalle=("%s, %s. Es lo que se le pasó al modelo antes de que "
+                 "Lean dijera nada."
+                 % (cuantos,
                     PROCEDENCIA.get(proc, "por coincidencia de "
-                                    "palabras sobre los 353 nodos"))
+                                    "palabras sobre los nodos del grafo"))
                  if skills else
                  "ningún concepto se activó: el emparejador no encontró "
                  "coincidencia, y el modelo trabajó sin vocabulario del grafo."),
@@ -251,20 +785,23 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
     # ── 3 · qué vocabulario se le ofreció al modelo ─────────────────────
     #
     # ES LA CAPACIDAD QUE MEJOR MIDE DE TODO EL SISTEMA, y por eso lleva su
-    # respaldo pegado: sin el nulo, un 23,9 % no significa nada.
+    # respaldo pegado: sin el nulo, su precisión no significa nada.
     ofrecidos = ctx.get("mathlib_verificado") or {}
     planos = []
     for _sid, v in ofrecidos.items():
         planos.extend(v if isinstance(v, (list, tuple)) else [v])
+    v_real, v_nulo = medida("nombres_de_mathlib_en_el_prompt") if planos else (None, None)
     e.pasos.append(Paso(
         "vocabulario", "Qué nombres de Mathlib se le pasaron al modelo",
         detalle=("comprobados uno a uno con `#check` antes de ofrecerlos."
                  if planos else
                  "ninguno: el prompt salió sin vocabulario del grafo."),
         items=[str(x) for x in planos[:8]],
-        respaldo=("de lo que el grafo ofrece contra ProofNet se usa de verdad "
-                  "el 23,9 %, frente al 1,45 % de ofrecer los identificadores "
-                  "más frecuentes sin mirar la consulta" if planos else ""),
+        respaldo=("de los nombres que el grafo ofrece contra ProofNet, la "
+                  "formalización de referencia usa de verdad el %s, frente al "
+                  "%s de ofrecer los identificadores más frecuentes sin mirar "
+                  "la consulta" % (porcentaje(v_real), porcentaje(v_nulo))
+                  if planos and v_real is not None else ""),
     ))
 
     # ── 3b · qué módulos de Mathlib vio Lean ────────────────────────────
@@ -274,27 +811,63 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
     # no puede resolver. Proponer ADEMAS modulos vecinos del grafo se midio
     # —18 de 20, los mismos que un conjunto fijo de tres— y se quito.
     mods = [m for m in (modulos or []) if m]
-    if mods:
+    frase_rep, reparados = _reparacion_en_palabras(hechos.get("reparacion"))
+    por_origen = _imports_por_origen(codigo, mods, reparados)
+    if mods or por_origen:
+        # TODO LO QUE VIO LEAN, Y DE DÓNDE SALIÓ CADA COSA (15-11-2026). El
+        # paso enseñaba los módulos del grafo y nada más: en la consulta del
+        # teorema espectral, 5 de los 20 `import` del fichero. Los demás los
+        # ponen la cabecera fija, la reparación y las palabras del código.
+        total = sum(len(v) for _, v in por_origen)
+        if mathlib_entero:
+            detalle = ("la cabecera recortada no bastó: con ella Lean daba un "
+                       "error que no nombra nada que importar, y se compiló con "
+                       "`import Mathlib` entero, que cuesta unos 24 segundos por "
+                       "prueba en vez de unos 11.")
+        else:
+            detalle = ("`import Mathlib` entero cuesta unos 24 segundos por "
+                       "prueba; importando sólo lo que hace falta baja a unos "
+                       "11. Por eso Lean no ve Mathlib entera%s."
+                       % (": ve %d %s, con lo que cada uno importa a su vez, y "
+                          "esto es de dónde salió cada uno"
+                          % (total, _plural(total, "módulo", "módulos"))
+                          if por_origen else ""))
+        items = []
+        for origen, lista in por_origen:
+            if origen == "modelo" and [m for m, _ in lista] == ["Mathlib"]:
+                continue
+            nombres = ", ".join("`%s`%s" % (m, " (por %s)" % pq if pq else "")
+                                for m, pq in lista)
+            items.append("**%s** (%d): %s" % (_ORIGEN_DEL_IMPORT[origen], len(lista), nombres))
+        if not por_origen:
+            items = ["`%s`" % m for m in mods]
         e.pasos.append(Paso(
             "modulos", "Qué trozos de Mathlib se le dieron a Lean",
-            detalle=("`import Mathlib` entero cuesta unos 24 segundos por "
-                     "prueba; importando sólo lo que hace falta baja a unos "
-                     "11. Por eso Lean no ve Mathlib entera."),
-            items=[str(m) for m in mods[:8]],
-            respaldo=("son los módulos de los nombres que el grafo ofreció, y "
-                      "van siempre: sin ellos, 282 de las 284 consultas que "
-                      "reciben un nombre reciben alguno que Lean no puede "
+            detalle=detalle,
+            items=items,
+            respaldo=("los del grafo son los módulos de los nombres que el grafo "
+                      "ofreció, y van siempre: sin ellos, 282 de las 284 consultas "
+                      "que reciben un nombre reciben alguno que Lean no puede "
                       "resolver. Proponer además módulos vecinos del grafo se "
                       "midió —18 de 20, los mismos que un conjunto fijo de "
-                      "tres— y se quitó"),
+                      "tres— y se quitó" if mods else ""),
         ))
 
     # ── 3c · qué se arregló antes de compilar ───────────────────────────
     dudosos = [n for n in (nombres_dudosos or []) if n]
-    if reparacion or dudosos:
+    if reparacion or dudosos or frase_rep:
         det = []
-        if reparacion:
-            det.append("se corrigió el encabezado y se volvió a compilar: %s"
+        if frase_rep:
+            det.append(frase_rep)
+        elif reparacion:
+            # un rastro de antes del 15-11-2026: solo trae los estados
+            import re as _re
+            m = _re.fullmatch(r"\s*(\w+)\s*->\s*(\w+)\s*", reparacion)
+            det.append("Lean %s; se corrigió el encabezado y, al volver a "
+                       "compilar, %s" % (_ESTADO_ES.get(m.group(1), m.group(1)),
+                                         _ESTADO_ES.get(m.group(2), m.group(2)))
+                       if m else
+                       "se corrigió el encabezado y se volvió a compilar: %s"
                        % reparacion)
         if dudosos:
             det.append("estos identificadores no aparecen en el índice de "
@@ -310,18 +883,52 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
         ))
 
     # ── 4 · qué decidió el sistema, y qué dejó fuera ────────────────────
+    #
+    # ENCENDIDA NO ES LO MISMO QUE «ACTUÓ» (15-11-2026). El paso se llamaba
+    # «Qué capacidades corrieron» y listaba todo lo encendido: en una prueba
+    # sin un solo `sorry` decía que corrieron la cascada, el orden de sus
+    # tácticas y sus premisas, que ni empezaron. Y la regla que lo encabezaba
+    # —«cada una corre sólo si su evidencia gana a su modelo nulo»— no es la
+    # del decisor: lo que no tiene medida también corre si es gratis, y
+    # verificar con Lean corre siempre. Ahora se dice la regla entera, el
+    # motivo de cada una y cuáles hicieron algo en esta consulta.
     if plan is not None:
         activas = getattr(plan, "activas", []) or []
         apagadas = getattr(plan, "apagadas", []) or []
         motivos = getattr(plan, "motivos", {}) or {}
+        actuaron_, sin_trabajo, sin_dato = [], [], []
+        for c in activas:
+            nombre = getattr(c, "nombre", "?")
+            estado, porque = _si_actuo(nombre, hechos=hechos, contexto=ctx,
+                                       con_notacion=con_notacion, area=area,
+                                       estado_lean=estado_lean,
+                                       lo_que_lean_uso=lo_que_lean_uso)
+            motivo = (_motivo_medido(c, (getattr(plan, "veredictos", {}) or {}).get(nombre))
+                      or _motivo_legible(motivos.get(nombre, "")))
+            linea = "%s — %s" % (nombre, getattr(c, "que_hace", ""))
+            if estado == "actuo":
+                actuaron_.append(linea + (". *Por qué corre:* %s" % motivo if motivo else ""))
+            elif estado == "sin_trabajo":
+                sin_trabajo.append("`%s` (%s)" % (nombre, porque))
+            else:
+                sin_dato.append("`%s`" % nombre)
+        detalle = ("corre lo que aplica a tu consulta y mide mejor que no "
+                   "hacerlo; lo que nunca se ha medido solo corre si es gratis, "
+                   "y verificar con Lean corre siempre, porque es el propósito "
+                   "del sistema. Lo que se midió peor que no hacer nada ya no "
+                   "está en el código: se quitó, y queda su cifra.")
+        if sin_trabajo:
+            detalle += (" Encendidas, pero tu consulta no les dio trabajo: %s."
+                        % "; ".join(sin_trabajo))
+        if sin_dato:
+            # una capacidad nueva cuyo rastro aún no dice si hizo algo: se
+            # nombra, sin acreditarle nada
+            detalle += (" Encendidas, sin registro de si hicieron algo: %s."
+                        % ", ".join(sin_dato))
         e.pasos.append(Paso(
-            "decisor", "Qué capacidades corrieron",
-            detalle=("cada una corre sólo si su evidencia gana a su modelo "
-                     "nulo; las que midieron peor que no hacer nada se "
-                     "quitaron del código, y queda su cifra."),
-            items=["%s — %s" % (getattr(c, "nombre", "?"),
-                                getattr(c, "que_hace", ""))
-                   for c in activas],
+            "decisor", "Qué capacidades actuaron",
+            detalle=detalle,
+            items=actuaron_,
         ))
         # LAS APAGADAS SE ENSEÑAN. Es la parte que más dice de este sistema:
         # que una capacidad exista y NO se use porque se midió y perdió.
@@ -331,11 +938,11 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
              "por_que": motivos.get(getattr(c, "nombre", ""), "")}
             for c in apagadas
         ]
-        try:
-            coste = plan.coste
-            e.coste = {str(k): v for k, v in coste.items() if v}
-        except Exception:                                       # noqa: BLE001
-            e.coste = {}
+        # LO QUE COSTÓ NO SALE DEL PLAN. `plan.coste` suma lo que el catálogo
+        # dice que cuesta cada capacidad encendida, y el informe lo daba como
+        # gasto: «3 compilados de Lean, 8 pasos locales» en una consulta de
+        # dos llamadas al modelo y dos compilados. Lo medido lo pone el núcleo
+        # al terminar (`Nucleo._apuntar_el_gasto`, `nucleo/llm/contador.py`).
 
     # ── 5 · qué dijo Lean, y cuál de los ocho veredictos salió ──────────
     #
@@ -354,9 +961,10 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
             det += " Lo que dijo exactamente: «%s»." % error_lean[:200]
         if rondas:
             det += (" Antes de darlo por bueno o por malo, el sistema cerró "
-                    "el lazo %d vez/veces: le devolvió a quien escribió el "
+                    "el lazo %d %s: le devolvió a quien escribió el "
                     "código el error de Lean, y sólo aceptó el reintento si "
-                    "**mejoraba** el resultado anterior." % rondas)
+                    "**mejoraba** el resultado anterior."
+                    % (rondas, _plural(rondas, "vez", "veces")))
         e.pasos.append(Paso(
             "lean", "Qué dijo el verificador",
             detalle=det,
@@ -371,6 +979,17 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
                       "y aun así no se demostró lo que preguntaste"),
         ))
 
+    # ── 5b · qué usó Lean de verdad, decodificado al grafo ──────────────
+    #
+    # EL PASO 2 ES LO QUE SE CREYÓ; ESTE ES LO QUE PASÓ. Los conceptos de
+    # arriba salen de las palabras de la consulta. Estos salen de Lean: las
+    # constantes del enunciado que aceptó y de la prueba ya elaborada,
+    # llevadas a los nodos que denotan. Y se dice la diferencia entre los
+    # dos, que es justo lo que el panel no podía decir.
+    if lo_que_lean_uso is not None:
+        e.pasos.append(_paso_decodificado(lo_que_lean_uso, skills))
+        e.dibujo = dibujo or ""
+
     # ── 6 · la frontera del idioma, a la salida ─────────────────────────
     #
     # Cierra el recorrido por donde lo abrio. Y hay una razon para decirlo
@@ -382,9 +1001,12 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
     if traducida or desmentidos:
         det = []
         if traducida:
-            det.append("la respuesta vuelve a tu idioma, y lo que se le "
-                       "enseña como «pregunta original» es la tuya, no la "
-                       "traducción")
+            # NO SE TRADUCE DE VUELTA: el modelo escribe la explicación en
+            # castellano desde el principio, con el código que Lean aceptó y
+            # la pregunta tal como la escribió el alumno delante.
+            det.append("la explicación la escribe el modelo directamente en tu "
+                       "idioma, a partir del código que Lean aceptó, y la "
+                       "pregunta que tiene delante es la tuya, no la traducción")
         if desmentidos:
             det.append("además se desmintió al traductor en %d nombre(s): "
                        "dijo que no existían y el índice dice que sí"
@@ -478,11 +1100,70 @@ COSTE = {
 }
 
 
-def coste_en_palabras(coste: dict) -> str:
-    """«1 compilado de Lean, 6 pasos locales, que no cuestan nada»."""
+def _dolares(x: float) -> str:
+    """0.002463 -> «0,0025»: con coma, y sin redondear a cero lo que no es cero."""
+    x = float(x or 0.0)
+    if x <= 0:
+        return "0"
+    if x < 0.0001:
+        return "menos de 0,0001"
+    return (("%.4f" % x) if x < 0.1 else ("%.2f" % x)).replace(".", ",")
+
+
+def _gasto_medido(g: dict) -> str:
+    """Lo medido de un tramo: llamadas con sus tokens y su precio, y compilados.
+
+    «2 llamadas al modelo claude-haiku-5-5, con 9 812 tokens de entrada y
+    3 140 de salida, que costaron 0,0026 dólares, y 2 compilados de Lean, que
+    tardaron 61 s»."""
     partes = []
-    for clave, n in (coste or {}).items():
-        if not n:
+    n = int(g.get("llamadas") or 0)
+    if n:
+        modelos = _enumera(sorted(g.get("modelos") or {}))
+        t = "%d %s al modelo%s" % (n, _plural(n, "llamada", "llamadas"),
+                                   " %s" % modelos if modelos else "")
+        t += (", con %s tokens de entrada y %s de salida"
+              % (_miles(g.get("entrada") or 0), _miles(g.get("salida") or 0)))
+        if g.get("dolares"):
+            t += ", que %s %s dólares" % (_plural(n, "costó", "costaron"),
+                                         _dolares(g["dolares"]))
+        partes.append(t)
+    c = int(g.get("compilados") or 0)
+    if c:
+        s = float(g.get("segundos_lean") or 0.0)
+        partes.append("%d %s de Lean%s" % (c, _plural(c, "compilado", "compilados"),
+                                           ", que %s %.0f s" % (_plural(c, "tardó", "tardaron"), s)
+                                           if s >= 1 else ""))
+    return ", y ".join(partes)
+
+
+def coste_en_palabras(coste: dict) -> str:
+    """Lo que costó la consulta, en una frase.
+
+    Con el gasto MEDIDO (`"medido": True`, de `nucleo/llm/contador.py::Gasto`):
+    «2 llamadas al modelo (claude-haiku-5-5), con 9 812 tokens de entrada y
+    3 140 de salida: 0,0025 dólares y 2 compilados de Lean (61 s en total)».
+
+    Un rastro de antes del 15-11-2026 trae la suma del catálogo
+    («1 compilado de Lean, 6 pasos locales, que no cuestan nada»), y se sigue
+    diciendo así para que una respuesta guardada no pierda su panel.
+    """
+    coste = coste or {}
+    if coste.get("medido"):
+        texto = _gasto_medido(coste)
+        if not texto:
+            texto = "nada que se pague: ni llamadas al modelo ni compilados de Lean"
+        elif not int(coste.get("llamadas") or 0):
+            texto += ", y ninguna llamada al modelo"
+        despues = coste.get("despues") or {}
+        if despues.get("llamadas") or despues.get("compilados"):
+            texto += (". Después de responder, el sistema aprovechó para intentar "
+                      "llenar un hueco del grafo de conceptos, y eso gastó además %s"
+                      % _gasto_medido(despues))
+        return texto
+    partes = []
+    for clave, n in coste.items():
+        if not n or not isinstance(n, (int, float)):
             continue
         uno, varios = COSTE.get(clave, ("1 %s" % clave, "%%d %s" % clave))
         partes.append(uno if n == 1 else varios % n)

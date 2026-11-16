@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1613_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-1753_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -32,7 +32,7 @@ decide la verdad — eso es Lean, siempre.
 2. [Las dos capas](#2-las-dos-capas)
 3. [El grafo: de qué consta](#3-el-grafo-de-qué-consta)
 4. [La lista: 183 433 hechos](#4-la-lista-183-433-hechos)
-5. [Lean: cuatro caminos, ocho veredictos](#5-lean-cuatro-caminos-ocho-veredictos)
+5. [Lean: cinco caminos, ocho veredictos](#5-lean-cinco-caminos-ocho-veredictos)
 6. [Lo que está medido](#6-lo-que-está-medido)
 7. [El lazo por pasos](#7-el-lazo-por-pasos)
 8. [Tests y guardianes](#8-tests-y-guardianes)
@@ -1265,13 +1265,24 @@ tienes no es medirlo. La de ahora es la de ProofNet, que sí trae
 formalizaciones de oro.
 
 **Lo que queda gobernado.** El decisor sigue decidiendo qué corre —hoy, con
-Lean disponible, nueve capacidades de quince— y sigue dejando fuera lo que no
+Lean disponible, once capacidades de diecisiete— y sigue dejando fuera lo que no
 tiene evidencia y cuesta: el lazo por pasos, φ, el bloque estructural del
 prompt. Que ninguna fila diga ya «no bate al nulo» no es que la regla se haya
 relajado: es que lo que perdía se quitó.
 
+La decimosexta entró el 10-11-2026 y no es nueva: es el contexto que el grafo
+pone en el prompt de sistema de cada llamada al modelo —conceptos,
+prerrequisitos, tácticas y estrategias vecinas—, que corría desde siempre sin
+estar en el catálogo. Corre porque es gratis y no está medido; ver
+[el grafo y los modelos](#6quinquies-el-grafo-y-los-modelos-la-ida-y-la-vuelta).
+
+La decimoséptima sí es nueva, del mismo día: decodifica al grafo lo que Lean
+dice que usó (`lo_que_lean_uso_en_el_grafo`). No compite por verificar más,
+así que no tiene nulo: decide qué se le enseña al alumno, y su comprobación es
+que Lean conoce cada ancla y la devuelve con su nombre.
+
 Su propio modelo nulo es «ejecutarlo todo», y está implementado. Coste por
-consulta: el decisor **0 llamadas al modelo**, el nulo 2; los dos, 2 compilados
+consulta: el decisor **0 llamadas al modelo**, el nulo 2; los dos, 3 compilados
 de Lean.
 
 Verificar con Lean **no** pasa por esta regla, y se dice por qué: el nulo de
@@ -1346,6 +1357,122 @@ base que ordene la matemática, y el área no la ordena.
 python -m scripts.base_no_es_un_orden      # el diagnóstico, con su prueba
 ```
 
+### 6quinquies. El grafo y los modelos: la ida y la vuelta
+
+El grafo de conceptos explica al alumno lo que pasó. La pregunta del
+10-11-2026 era si además apoya a los modelos del sistema, y si lo hace dentro
+de un lazo: que lo que Lean decide vuelva y cambie la consulta siguiente. Se
+miraron la ida y la vuelta con el código servido y con lo grabado el 29-10,
+sin API y sin Lean.
+
+**La ida existe, por cuatro canales.**
+
+| canal | a quién llega | consultas | qué se sabe |
+|---|---|---|---|
+| nombres comprobados, en el prompt | el formalizador | 292 de 394 | el modelo ya los sabía: usa 316 de 970 si se le ofrecen y 311 si no; verificadas y fieles, 107 contra 107 |
+| módulos de esos nombres, en la cabecera | Lean | 290 de 292 | sin separar del de los nombres: las ramas grabadas quitan las dos cosas a la vez |
+| contexto en el prompt de sistema | el formalizador, el que repara y el que explica | 337 de 394 | **sin medir**: va en todas las ramas de todas las campañas, y no estaba en el catálogo |
+| tácticas vecinas, en la cascada | la cascada | 191 de 191 | no decide nada: con el rankeador, la primera táctica cambia en 0 de 191 |
+
+Mirando los ERROR en vez de las pruebas hay una señal, y no es concluyente. Con
+el vocabulario hay menos: en lo servido aquel día, con la cabecera recortada,
+30 consultas dan ERROR solo sin él y 14 solo con él (*p* = 0,023); con las dos
+ramas compiladas con Mathlib entero, 20 y 9 (*p* = 0,061). Es una lectura hecha
+después, no la regla de la campaña, y los errores que se evitan no se vuelven
+pruebas: 23 contra 16 en lo servido (*p* = 0,34), y 107 contra 107 en la cifra
+que decide.
+
+El tercero es el hallazgo. El cliente del modelo añade al prompt de sistema
+todo lo que el grafo saca de la consulta —conceptos, prerrequisitos, tácticas
+y estrategias vecinas, pilar—, y el catálogo decía que esos campos «no los
+leía nadie». Por eso el «107 contra 107» aísla los nombres y no el grafo. Lo
+servido no se ha cambiado: el canal tiene ahora nombre
+(`contexto_del_grafo_en_el_sistema`), lo gobierna el decisor, y la campaña
+tiene una rama `sin-grafo` que quita todo lo que viene del grafo. No se ha
+corrido: gasta API.
+
+**La vuelta hacia los modelos no existe.** Tras el veredicto el sistema
+escribía tres cosas, y ninguna cierra un lazo: un registro de experiencia que
+nadie lee y que no se guarda en disco; una «táctica aprendida» que es la
+táctica por defecto del área, no la que cerró la prueba; y el 👍 o 👎 del
+alumno, que cambia un registro de esa misma memoria. El único camino cerrado
+es el del decisor, y lo lanza una persona: se graba una campaña, se mide, y el
+decisor lee la cifra. Nada de lo que Lean decide cambia el grafo curado.
+
+**La vuelta hacia el alumno sí, desde el 10-11-2026: lo que Lean usó,
+decodificado al grafo.** Los conceptos que el panel enseñaba salían de las
+*palabras* de la consulta, antes de que Lean corriera, y nadie los corregía con
+lo que Lean aceptó después. Ahora hay dos flechas:
+
+- **Codificar**, del grafo a Lean: cada nodo con denotación tiene sus *anclas*,
+  las constantes de Lean que lo denotan (`data/teorias.json`). Hoy son 172
+  nodos de 367 y 368 constantes; 22 de ellas denotan más de un nodo.
+- **Decodificar**, de Lean al grafo: una orden al final del fichero hace que
+  Lean diga, de cada enunciado que aceptó, qué constantes usa, y de cada
+  teorema de Mathlib en que se apoya la prueba ya elaborada, de qué habla. Dos
+  reglas, las dos exactas: una constante que es ancla enciende su nodo; un
+  teorema usado en la prueba enciende los nodos cuyas anclas aparecen en su
+  enunciado. No se lee el texto del código ni se adivina por el nombre.
+
+Lo que no enciende nada se dice aparte: los tipos de número (ℝ, ℕ), que salen
+en casi todo; la maquinaria —instancias, notación, lógica y los lemas internos
+de las tácticas—; y lo que Lean usó y ningún nodo nombra, que es la cola de
+curación.
+
+La comprobación es la ida y vuelta, pasando por Lean: cada una de las 368
+anclas se declara en un fichero, Lean las conoce todas con ese mismo nombre, y
+la orden las devuelve. Que cada una vuelva entonces a su nodo es por
+construcción —decodificar es la tabla de las anclas leída al revés—: lo hacen
+363, y las otras 5 son los tipos de número, que por regla no encienden nada.
+Los 195 nodos sin denotación no pueden encenderse desde Lean, y el panel lo
+dice.
+
+Medido sobre las 162 pruebas que Lean verificó en la campaña del 29-10, una por
+consulta, vueltas a compilar con la orden y con Mathlib entero. Una de ellas
+(Pugh 2.26) no compila así y cuenta solo por su enunciado. Los conceptos «de
+las palabras» son los que saca el emparejador de hoy, que coinciden con los
+grabados aquel día en 159 de 161.
+
+| | cuenta |
+|---|---|
+| conceptos que activaron las palabras (lo que veía el alumno) | 463 |
+| de ellos, sin denotación en Lean: no pueden confirmarse (129 son nodos de área) | 147 |
+| de los otros 316, Lean los usó en el enunciado o en la prueba | 118 (37 %) |
+| …contando solo el enunciado | 108 |
+| pruebas con conceptos de las palabras y nodos de Lean | 134 |
+| de ellas, sin ninguno en común (solo con el enunciado: 45 de 122) | 53 |
+| nodos que enciende Lean: del enunciado, y los que añade la prueba | 296 + 320 |
+| pruebas donde algún lema de Mathlib usado tiene nodo en el grafo | 141 |
+| definiciones y lemas que Lean usó y ningún nodo nombra | 170 y 127 |
+
+La prueba enciende más nodos que el enunciado, y la mayoría (264 de los 320
+que añade) llega solo por la regla de los lemas: un `mul_one` enciende
+«semigrupos». Es verdad y no es de lo que trata el ejercicio, así que el panel
+separa lo que dice el enunciado de aquello en lo que se apoya la prueba. Para
+la cifra que importa apenas cuenta: de las 118 confirmaciones, 108 vienen del
+enunciado, y sin la regla de los lemas serían 113.
+
+Lo decodificado es lo que el alumno ve en el paso «qué usó Lean de verdad, en
+el grafo», con el dibujo del trozo del grafo que tocó su consulta, y queda
+apuntado en `data/grabaciones/lo_que_lean_uso.jsonl`. Esa traza la lee el
+informe de curación. **Ningún modelo la lee**: es el sustrato de la memoria por
+concepto, que sigue sin construirse.
+
+**El lazo que sí pasaría por el grafo no pasó su regla.** Una memoria por
+concepto —guardar cada prueba verificada bajo los conceptos de su enunciado y
+ofrecer a una consulta nueva lo que usaron las de sus mismos conceptos— se
+midió antes de construirla, sobre las 133 pruebas verificadas que usan algún
+teorema. Con los conceptos del enunciado como llave acierta en 40, contra 29
+de una memoria sin llave (*p* = 0,052; la regla pedía menos de 0,05) y 17,8 de
+una llave barajada. Con los conceptos de la consulta, 34 (*p* = 0,47). No se
+construye.
+
+```bash
+python -m scripts.lazos_del_carcaj                          # la ida, la vuelta y el techo
+python -m scripts.lo_que_lean_uso --ida-y-vuelta --pruebas  # compila Lean
+python -m scripts.lo_que_lean_uso --traza                   # la cola de curación
+```
+
 
 ## 7. El lazo por pasos
 
@@ -1385,7 +1512,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1613 tests en 86 suites.** Los que más valen no comprueban que el código
+**1753 tests en 89 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1669,7 +1796,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           438 teoremas Lean · 40 archivos
-tests/                    1613 tests en 86 suites
+tests/                    1753 tests en 89 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```

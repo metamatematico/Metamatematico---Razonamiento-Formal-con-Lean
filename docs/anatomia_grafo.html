@@ -216,6 +216,7 @@ svg .ln{stroke:var(--muted);fill:none}
     <li><a href="#defectos">Los defectos conocidos</a></li>
     <li><a href="#construir">Cómo se construye</a></li>
     <li><a href="#lazo">El grafo en el lazo por pasos</a></li>
+    <li><a href="#decodificacion">De Lean al grafo: qué nodos enciende una prueba</a></li>
   </ol>
   <p class="toc-f">
     367 objetos · 1687 morfismos<br>
@@ -1450,6 +1451,20 @@ tactic-omega         7                area-categorytheory 21</pre>
       verdad a la vez. (La primera medida, con veinte casos, decía que el sistema
       triplicaba al modelo; pero el modelo solo compilaba con la cabecera estrecha
       del sistema y sin su reparación.)</p>
+      <p><strong>Y ese «107 contra 107» mide los nombres, no el grafo
+      entero</strong> (10-11-2026). El grafo llega a los modelos por dos
+      caminos más. Los nombres arrastran sus módulos a la cabecera de Lean. Y
+      los conceptos emparejados, sus prerrequisitos y las tácticas y
+      estrategias vecinas van al prompt de sistema de cada llamada, en 337 de
+      las 394 consultas del banco: ese camino corría sin estar en el catálogo
+      del decisor y no se ha medido nunca, porque va igual en todas las ramas.
+      En sentido contrario, hacia los modelos, no hay nada, y el grafo curado
+      solo cambia cuando se cura a mano. Lo que sí vuelve, desde ese mismo
+      día, es para el alumno: lo que Lean dice que usó enciende nodos de este
+      grafo (<a href="#decodificacion">§16</a>). El detalle está en las §22 y
+      §23 de
+      <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático
+      por dentro</a>.</p>
     </div>
 
     <p>Además, en 3 000 consultas reales el grafo <strong>guarda silencio total
@@ -1617,6 +1632,76 @@ python scripts/auditar_respaldo_lean.py   # comprueba el mapeo Python ↔ teorem
     enunciado, y el cálculo de L4 los puede sumar, con la misma regla y sin
     repetir el mismo teorema. Es la misma clase de material: enunciados que el
     fichero aceptó.</p>
+  </section>
+
+  <section id="decodificacion">
+    <div class="head"><span class="num">16</span><h2>De Lean al grafo: qué nodos <span class="g">enciende</span> una prueba</h2></div>
+
+    <p>Desde el 10-11-2026 el grafo tiene dos flechas con Lean, y las dos
+    pasan por las anclas. <strong>Codificar</strong> va del nodo a las
+    constantes de Lean que lo denotan. <strong>Decodificar</strong> va de lo
+    que Lean dice que usó una prueba a los nodos. Con la segunda, lo que el
+    alumno ve de este grafo ya no son las palabras de su consulta: es lo que
+    Lean usó. El camino entero está en la §23 de
+    <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático
+    por dentro</a>; aquí va lo que toca al grafo.</p>
+
+    <h3>Qué nodos puede encender Lean</h3>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>de los 367 nodos</th><th class="mono">cuenta</th></tr></thead>
+        <tbody>
+          <tr><td><strong>tienen denotación</strong>: Lean puede encenderlos<span class="sub">por 368 constantes; Lean las conoce todas con ese nombre</span></td><td class="mono"><strong>172</strong></td></tr>
+          <tr><td>no la tienen: Lean no puede encenderlos<span class="sub">entre ellos los nodos de área, que denotan prefijos de módulo y no constantes</span></td><td class="mono">195</td></tr>
+          <tr><td>constantes que denotan más de un nodo<span class="sub">ahí Lean no distingue: enciende todos los que la comparten</span></td><td class="mono">22</td></tr>
+          <tr><td>constantes que son un tipo de número<span class="sub"><code>Real</code>, <code>Nat</code>, <code>Int</code>, <code>Rat</code>, <code>Complex</code>: no encienden nada; ningún nodo depende solo de ellas</span></td><td class="mono">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Las dos reglas</h3>
+
+    <ul>
+      <li><strong>Una constante que es ancla enciende su nodo.</strong>
+      <code>Subgroup</code> en un enunciado enciende
+      <code>subgroups-cosets</code> y <code>group-theory</code>.</li>
+      <li><strong>Un teorema de Mathlib usado en la prueba enciende los nodos
+      cuyas anclas aparecen en su enunciado.</strong> Es la fibra de cada
+      concepto, la misma de su teoría, calculada por Lean en el momento.</li>
+    </ul>
+
+    <p>Las dos son exactas: no se expande al espacio de nombres ni se adivina
+    por palabras. Es la regla de φ (<a href="#lazo">§15</a>), con la misma
+    exclusión de los tipos de número, y con dos diferencias. φ etiqueta
+    estados de prueba del lazo, que no está en el camino servido; esto lee el
+    fichero que Lean verificó, en cada consulta. Y aquí la prueba cuenta: lo
+    que un <code>simp</code> usó por dentro también vuelve.</p>
+
+    <h3>Qué enciende, medido</h3>
+
+    <p>Sobre las 162 pruebas que Lean verificó en la campaña del 29-10, Lean
+    enciende 49 nodos distintos. Los enunciados encienden 296 veces; las
+    pruebas añaden 320, la mayoría por lemas generales. De los 463 conceptos
+    que las palabras de la consulta habían activado, 147 no tienen
+    denotación; de los otros 316, Lean usó 118.</p>
+
+    <div class="nota a">
+      <b>Lo que Lean usa y este grafo no nombra</b>
+      <p>La decodificación deja a la vista lo que falta. Las definiciones que
+      más pruebas usan y ningún nodo tiene por ancla: <code>nhds</code> (15),
+      <code>Set.Nonempty</code> (13), <code>setOf</code> (12),
+      <code>Subgroup.Normal</code> (9), <code>AddMonoidWithOne</code> (9),
+      <code>abs</code> (8), <code>Real.sqrt</code> (7),
+      <code>IsClosed</code> (7), <code>MulEquiv</code> (6),
+      <code>ContinuousOn</code> (6) y <code>closure</code> (6). En total, 170
+      definiciones y 127 lemas distintos. Es una cola de curación, no un
+      cambio: qué entra en el grafo se decide a mano.</p>
+    </div>
+
+    <p>La medición está en <code>data/lo_que_lean_uso_2026-11-10.json</code>
+    y la corre <code>scripts/lo_que_lean_uso.py</code>; las dos flechas, en
+    <code>nucleo/graph/codificacion.py</code>.</p>
   </section>
 
   <footer>

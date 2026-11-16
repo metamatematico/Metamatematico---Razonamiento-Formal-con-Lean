@@ -40,6 +40,10 @@ comparación queda hecha para siempre y `replay.py` la repite gratis.
     con-estructura    completo MÁS el bloque estructural que hoy está apagado
                       (prerrequisitos, tácticas y concepto compuesto), que
                       es la otra capacidad sin evidencia
+    sin-grafo         nada del carcaj llega a un modelo: ni los nombres ni sus
+                      módulos, ni el contexto que va al prompt de sistema, ni
+                      el grafo de la cascada. Es la única rama que mide el
+                      carcaj entero; no está entre las que corren por defecto
 
 Con tres configuraciones el mismo gasto contesta DOS preguntas: si el
 vocabulario paga, y si las aristas pagan.
@@ -156,6 +160,50 @@ def _apagar(n, config):
 
         n._find_relevant_context = sin_nombres
         return lambda: setattr(n, "_find_relevant_context", orig)
+
+    if config == "sin-grafo":
+        # NADA DEL CARCAJ LLEGA A UN MODELO (10-11-2026).
+        #
+        # `sin-vocabulario` quita los nombres y deja lo demás: los conceptos,
+        # los prerrequisitos, las tácticas y las estrategias siguen yendo al
+        # prompt de sistema (`contexto_del_grafo_en_el_sistema`), y los nombres
+        # arrastran sus módulos a la cabecera. Así que ninguna rama de las que
+        # había mide el carcaj ENTERO. Esta sí: fuera los nombres —y con ellos
+        # sus módulos—, fuera el contexto de sistema, y la cascada sin grafo.
+        # Los mapas de Mathlib se quedan: no son del carcaj.
+        from nucleo import decisor as _d
+        orig_ctx = n._find_relevant_context
+        orig_dec = _d.decidir
+        cascada = getattr(n, "_solver_cascade", None)
+        grafo_cascada = getattr(cascada, "_graph", None)
+
+        def sin_nombres(*a, **k):
+            ctx = orig_ctx(*a, **k)
+            if isinstance(ctx, dict):
+                ctx.pop("mathlib_verificado", None)
+            return ctx
+
+        def sin_sistema(ctx, *a, **k):
+            plan = orig_dec(ctx, *a, **k)
+            for cap in list(plan.activas):
+                if cap.nombre == "contexto_del_grafo_en_el_sistema":
+                    plan.activas.remove(cap)
+                    plan.apagadas.append(cap)
+                    plan.motivos[cap.nombre] = "apagada por la campaña"
+            return plan
+
+        n._find_relevant_context = sin_nombres
+        _d.decidir = sin_sistema
+        if cascada is not None:
+            cascada._graph = None
+
+        def restaurar():
+            n._find_relevant_context = orig_ctx
+            _d.decidir = orig_dec
+            if cascada is not None:
+                cascada._graph = grafo_cascada
+
+        return restaurar
 
     if config == "con-estructura":
         # La capacidad la gobierna el decisor y está apagada por falta de

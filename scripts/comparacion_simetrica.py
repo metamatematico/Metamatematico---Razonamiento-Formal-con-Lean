@@ -66,7 +66,8 @@ JUICIOS = dato("juicios_de_fidelidad.json")
 SALIDA = dato("comparacion_simetrica_banco_a_2026-10-27.json")
 RAMAS = ("completo", "modelo-solo")
 #: El otro lado: el suelo, o una rama de campaña contra la que medir completo.
-CONTRAS = ("modelo-solo", "sin-vocabulario", "sin-reparacion", "con-estructura")
+CONTRAS = ("modelo-solo", "sin-vocabulario", "sin-reparacion", "con-estructura",
+           "sin-grafo")
 TOPE = 0.05
 
 

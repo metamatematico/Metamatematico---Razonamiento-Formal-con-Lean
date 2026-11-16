@@ -1,5 +1,13 @@
 # La arquitectura de Metamatemático
 
+> **Nota del 10-11-2026.** Este documento conserva cifras de septiembre y
+> octubre que ya no son las del sistema: el grafo tiene 367 nodos y no 321; la
+> §5 («el aparato triplica al modelo aislado») se midió contra un suelo dañado
+> por la cabecera recortada, y la cifra de hoy es 153 contra 122 de 392, +7,9
+> puntos; L4 no está conectada desde el 22-10; y el efecto del vocabulario es
+> 107 contra 107. La descripción al día es `docs/arquitectura_nle.html`, y lo
+> que el grafo entrega a los modelos y lo que vuelve de ellos está en su §22.
+
 **Qué es este documento.** La descripción de cómo está organizado el sistema,
 por qué está organizado así, y qué muestra cada pieza. Cada afirmación lleva su
 medición o dice explícitamente que no la tiene.

@@ -2,7 +2,9 @@
 Verificador de Demostraciones y Conjeturas
 ==========================================
 Carga un archivo .txt, .tex o .pdf con una demostración o conjetura matemática.
-El NLE la analiza, intenta formalizarla en Lean 4 y reporta si es correcta.
+El NLE la formaliza en Lean 4 y dice qué contestó Lean sobre esa formalización.
+Que la formalización diga lo mismo que el texto no lo garantiza Lean: por eso
+se enseña el enunciado que se comprobó, el rastro en el grafo y el informe.
 """
 from __future__ import annotations
 
@@ -61,8 +63,12 @@ section[data-testid="stSidebar"] .stTextInput label {
 
 _PROVIDERS = {
     "Anthropic": {
+        # `claude-haiku-5-5` se ofrece desde el 13-11-2026 (es el modelo barato
+        # con el que está medido el sistema); va al final para no cambiar el
+        # que sale elegido en esta página.
         "models": ["claude-opus-5", "claude-sonnet-5",
-                   "claude-haiku-4-5-20251001", "claude-sonnet-4-6"],
+                   "claude-haiku-4-5-20251001", "claude-sonnet-4-6",
+                   "claude-haiku-5-5"],
         "key_label": "Anthropic API Key",
         "key_placeholder": "sk-ant-...",
         "key_help": "Obtener en console.anthropic.com",
@@ -147,11 +153,23 @@ with st.sidebar:
             key="_v_api_key_input",
         )
 
-    v_model = st.selectbox("Modelo", v_cfg["models"])
+    # EL MODELO DEL CHAT, O EL BARATO (15-11-2026). Salía el primero de la
+    # lista —Opus 5, unas cincuenta veces el precio de Haiku 5.5— aunque en el
+    # chat se hubiera elegido otro. El proyecto trabaja con presupuesto casi
+    # nulo y está medido con Haiku 5.5.
+    _modelos_v = v_cfg["models"]
+    _pref_v = st.session_state.get("_model")
+    _idx_v = (_modelos_v.index(_pref_v) if _pref_v in _modelos_v
+              else _modelos_v.index("claude-haiku-5-5") if "claude-haiku-5-5" in _modelos_v
+              else 0)
+    v_model = st.selectbox("Modelo", _modelos_v, index=_idx_v)
+    # EL MISMO TOPE QUE EL CHAT. Iba de 256 a 4096 con 1024 por defecto, y los
+    # modelos actuales gastan ese tope en razonar y en responder juntos: con
+    # 1024 la formalización salía cortada (ver el comentario en `app.py`).
     v_max_tokens = st.slider(
-        "Tokens máx.", 256, 4096,
-        st.session_state.get("_max_tokens", 1024),
-        128,
+        "Tokens máx.", 256, 16000,
+        max(256, min(16000, int(st.session_state.get("_max_tokens", 8192)))),
+        256,
     )
     # Sincronizar API key en env var y session_state para que persista entre páginas
     if v_api_key:
@@ -190,8 +208,11 @@ with st.sidebar:
 st.title("🔬 Verificador de Demostraciones")
 st.markdown(
     "Carga un archivo **`.txt`**, **`.tex`** (LaTeX) o **`.pdf`** con una demostración "
-    "o conjetura matemática. El Núcleo Lógico Evolutivo la leerá, intentará formalizarla "
-    "en **Lean 4** y reportará si es matemáticamente correcta."
+    "o conjetura matemática. El sistema la formaliza en **Lean 4** y te dice qué "
+    "contestó Lean sobre esa formalización. Lean comprueba el código, no tu texto: "
+    "que el enunciado formal diga lo mismo que el tuyo lo tienes que mirar tú, y "
+    "por eso se te enseña, junto con el rastro de la consulta en el grafo de "
+    "conceptos, en Lean y en Mathlib. Todo eso va también en el informe en PDF."
 )
 st.divider()
 
@@ -458,70 +479,97 @@ with col_hint:
         unsafe_allow_html=True,
     )
 
-if not run:
+# EL RESULTADO SE GUARDA EN LA SESIÓN (15-11-2026). Antes solo existía en la
+# ejecución en que se pulsaba «Verificar»: cualquier botón de debajo —ver la
+# consulta en el grafo, seguir en el chat— volvía a ejecutar la página, `run`
+# valía False y la página se paraba aquí, así que esos botones no hacían nada.
+# Ahora el resultado sigue a la vista mientras el texto, el encargo y el modelo
+# sean los mismos, y se vuelve a verificar solo si se pulsa otra vez.
+_clave_verif = (fname, mode, v_model, content_to_verify)
+_guardado = st.session_state.get("_verificacion")
+if not run and not (_guardado and _guardado.get("clave") == _clave_verif):
     st.stop()
 
-# ─── Ejecutar verificación ────────────────────────────────────────────────────
+if run:
+    # ─── Ejecutar verificación ────────────────────────────────────────────────
+    prompt = _build_verify_prompt(content_to_verify, fname, mode, content_type)
 
-prompt = _build_verify_prompt(content_to_verify, fname, mode, content_type)
+    nucleo = _get_nucleo()
+    if nucleo is None:
+        st.error("El Núcleo no está disponible. Recarga la aplicación.")
+        st.stop()
 
-nucleo = _get_nucleo()
-if nucleo is None:
-    st.error("El Núcleo no está disponible. Recarga la aplicación.")
-    st.stop()
+    # Configurar el LLM con los valores del sidebar de esta página
+    try:
+        nucleo.reconfigure_llm(
+            _PROVIDER_MAP.get(v_provider, "demo"),
+            v_model,
+            v_api_key,
+            v_max_tokens,
+        )
+    except Exception as _recfg_err:
+        st.warning(f"No se pudo reconfigurar el LLM: {_recfg_err}")
 
-# Configurar el LLM con los valores del sidebar de esta página
-try:
-    nucleo.reconfigure_llm(
-        _PROVIDER_MAP.get(v_provider, "demo"),
-        v_model,
-        v_api_key,
-        v_max_tokens,
+    t0 = time.time()
+    _lean_info = st.info(
+        "⏳ El NLE está formalizando en Lean 4… "
+        "La **primera verificación del día** puede tardar hasta ~2 minutos "
+        "mientras Mathlib carga sus módulos compilados (.olean). "
+        "Las verificaciones siguientes serán rápidas (~10 s).",
+        icon=None,
     )
-except Exception as _recfg_err:
-    st.warning(f"No se pudo reconfigurar el LLM: {_recfg_err}")
 
-t0 = time.time()
-_lean_info = st.info(
-    "⏳ El NLE está formalizando en Lean 4… "
-    "La **primera verificación del día** puede tardar hasta ~2 minutos "
-    "mientras Mathlib carga sus módulos compilados (.olean). "
-    "Las verificaciones siguientes serán rápidas (~10 s).",
-    icon=None,
-)
-
-try:
-    with st.spinner("Verificando con Lean 4 + Mathlib…"):
-        nr = nucleo.process_sync(prompt)
-    elapsed = time.time() - t0
-    _lean_info.empty()
-except Exception as e:
-    import traceback, logging
-    logging.getLogger(__name__).error(
-        f"Error verificador: {e}\n{traceback.format_exc()}"
-    )
-    _lean_info.empty()
-    st.error(f"Error durante la verificación: {e}")
-    with st.expander("🔍 Traceback completo"):
-        st.code(traceback.format_exc())
-    st.stop()
+    try:
+        with st.spinner("Verificando con Lean 4 + Mathlib…"):
+            nr = nucleo.process_sync(prompt)
+        elapsed = time.time() - t0
+        _lean_info.empty()
+    except Exception as e:
+        import traceback, logging
+        logging.getLogger(__name__).error(
+            f"Error verificador: {e}\n{traceback.format_exc()}"
+        )
+        _lean_info.empty()
+        st.error(f"Error durante la verificación: {e}")
+        with st.expander("🔍 Traceback completo"):
+            st.code(traceback.format_exc())
+        st.stop()
+    st.session_state["_verificacion"] = {"clave": _clave_verif, "nr": nr,
+                                         "elapsed": elapsed}
+else:
+    nr, elapsed = _guardado["nr"], _guardado["elapsed"]
 
 # ─── Mostrar resultado ────────────────────────────────────────────────────────
 
 conf     = getattr(nr, "confidence", 0.5)
 lean_res = getattr(nr, "lean_result", None)
+_meta_v  = getattr(nr, "metadata", None) or {}
+_vstatus = _meta_v.get("verification_status", "")
 
-if conf >= 0.9:
-    st.success(f"✅ **Verificado formalmente por Lean 4** — confianza: {conf:.0%}")
-elif conf >= 0.7:
-    st.warning(f"⚠️ **Verificación parcial** — confianza: {conf:.0%}")
-elif conf >= 0.5:
-    st.warning(f"⚠️ **Formalizado con huecos (sorry)** — confianza: {conf:.0%}")
+# EL VEREDICTO ES EL DE LEAN, NO UN UMBRAL DE «CONFIANZA» (15-11-2026).
+#
+# Esto decía «Verificado formalmente» si la confianza pasaba de 0,9. La
+# confianza es una cifra fija que el código pone según el veredicto, no una
+# probabilidad medida, y el umbral no distinguía los ocho veredictos: una
+# negación verificada —el enunciado es FALSO— podía salir como «verificado».
+# Ahora se nombra el veredicto que dio el camino, con las mismas palabras que
+# el panel y el informe.
+from nucleo.explicabilidad import VEREDICTO as _VEREDICTO
+from nucleo.utils.informe_pdf import VEREDICTOS as _TITULOS
+_titulo_v = _TITULOS.get(_vstatus, ("Respuesta sin verificación formal", "gris"))[0]
+_texto_v = _VEREDICTO.get(_vstatus, "esta respuesta no pasó por Lean.")
+_texto_v = _texto_v[:1].upper() + _texto_v[1:]
+if _vstatus == "verificado":
+    st.success(f"✅ **{_titulo_v}.** {_texto_v}")
+elif _vstatus == "refutado":
+    st.info(f"🔍 **{_titulo_v}.** {_texto_v}")
+elif _vstatus in ("parcial", "timeout", "sin_entorno"):
+    st.warning(f"⚠️ **{_titulo_v}.** {_texto_v}")
 else:
-    st.error(f"❌ **No verificado** — confianza: {conf:.0%}")
+    st.error(f"❌ **{_titulo_v}.** {_texto_v}")
 
 mc1, mc2, mc3 = st.columns(3)
-mc1.metric("Confianza NLE", f"{conf:.0%}")
+mc1.metric("Veredicto", _vstatus or "—")
 mc2.metric("Tiempo", f"{elapsed:.1f} s")
 if lean_res:
     status_label = {
@@ -567,67 +615,56 @@ if lean_res and hasattr(lean_res, "status") and lean_res.status.name == "ERROR":
         else:
             st.code(getattr(lean_res, "output", "sin output"), language="text")
         st.caption(
-            "💡 Este error proviene del código Lean 4 generado por el LLM. "
-            "Intenta reformular tu pregunta con más detalle, o usa el **Verificador** "
-            "para pegar y editar el código Lean directamente."
+            "💡 Este error es del código Lean que escribió el modelo, no de tu texto. "
+            "Puedes reformular el texto con más detalle, o pegar tú el código Lean "
+            "en el chat: un mensaje que trae código Lean se verifica tal cual, sin "
+            "pasar por el modelo."
         )
 
-# ─── Descarga PDF ─────────────────────────────────────────────────────────────
+# ─── El rastro de la consulta y el informe ───────────────────────────────────
+#
+# LO MISMO QUE EN EL CHAT (15-11-2026). La verificación pasa por el mismo
+# camino y deja el mismo rastro —qué activó el texto en el grafo, qué se le
+# pasó al modelo, qué dijo Lean, qué usó Lean de verdad y dónde vive en
+# Mathlib—, pero esta página no lo enseñaba, y su PDF era el sencillo, sin un
+# solo grafo. Ahora el panel y el informe son los del chat.
+_explic_v = _meta_v.get("explicabilidad") or {}
 try:
-    import re as _re
-    from nucleo.utils.pdf_export import generate_pdf
+    from nucleo.utils.panel_app import boton_pdf, pinta_explicacion
     from datetime import datetime as _dt
-    # La etiqueta se consume ENTERA: `lean`, `lean4`, `Lean 4`… Mismo criterio
-    # que `_extract_lean_code`; buscar «```lean\n» a pelo no reconoce «lean4».
-    _lean_match = _re.search(r'```[ \t]*lean[ \t]*[0-9]*[^\n]*\n(.*?)```',
-                             nr.content, _re.DOTALL | _re.IGNORECASE)
-    _lean_code  = _lean_match.group(1).strip() if _lean_match else ""
-    _pdf_bytes  = generate_pdf(
-        query=content_to_verify[:600],
-        response=nr.content,
-        lean_code=_lean_code,
-        confidence=conf,
-        area=getattr(nr, "metadata", {}).get("area", "") if hasattr(nr, "metadata") else "",
-        status=getattr(nr, "metadata", {}).get("verification_status", "") if hasattr(nr, "metadata") else "",
-        title=f"Verificación: {fname}",
-    )
-    _fn = f"verificacion_{fname.replace('.','_')}_{_dt.now().strftime('%Y%m%d_%H%M%S')}.pdf"
-    st.download_button(
-        "⬇️ Descargar resultado como PDF",
-        data=_pdf_bytes,
-        file_name=_fn,
-        mime="application/pdf",
-        width="stretch",
-    )
+    pinta_explicacion(_explic_v)
+    _lean_code = ""
+    try:
+        from nucleo.utils.informe_pdf import separar_codigo
+        _lean_code = separar_codigo(nr.content)[1]
+    except Exception:
+        pass
+    boton_pdf(
+        consulta=content_to_verify, respuesta=nr.content, explic=_explic_v,
+        veredicto=_vstatus, area=_meta_v.get("area", ""), modelo=v_model,
+        lean_code=_lean_code, confianza=conf, segundos=elapsed,
+        origen="verificador", encargo=mode, adjunto=fname,
+        clave="_pdf_verificador",
+        fichero=f"verificacion_{fname.replace('.', '_')}_{_dt.now().strftime('%Y%m%d_%H%M%S')}.pdf",
+        etiqueta="⬇️ Descargar el informe en PDF", ancho="stretch")
 except Exception as _pdf_err:
-    st.caption(f"PDF no disponible: {_pdf_err}")
+    st.caption(f"Informe no disponible: {_pdf_err}")
 
-# ─── Guardar para visualizaciones ────────────────────────────────────────────
-try:
-    short_prompt = content_to_verify[:300]
-    vd = nucleo.get_viz_data(short_prompt)
-    st.session_state["viz_data"]      = vd
-    st.session_state["current_query"] = short_prompt
-    qe = vd.get("query_embedding")
-    if qe:
-        hist = st.session_state.get("query_embeddings", [])
-        hist.append({"text": f"[ARCHIVO] {fname}: {short_prompt[:60]}", "embedding": qe})
-        if len(hist) > 20:
-            hist = hist[-20:]
-        st.session_state["query_embeddings"] = hist
-except Exception:
-    pass
+# ─── Para la página de visualizaciones ───────────────────────────────────────
+# Lo que «Tu consulta en el grafo» dibuja entero: el rastro de ESTA consulta.
+st.session_state["current_query"] = content_to_verify
+st.session_state["ultima_explicacion"] = _explic_v
 
 st.divider()
 col_v1, col_v2 = st.columns(2)
 with col_v1:
-    if st.button("📊 Ver el grafo de conceptos activados →", width="stretch"):
+    if st.button("📊 Ver esta consulta en el grafo de conceptos →", width="stretch"):
         st.switch_page("pages/1_Visualizaciones.py")
 with col_v2:
     if st.button("💬 Continuar en el chat →", width="stretch"):
         st.session_state["_pending_query"] = (
-            f"Analiza y explica la verificación del archivo `{fname}` "
-            f"que arrojó confianza {conf:.0%}"
+            f"Analiza y explica la verificación del archivo `{fname}`, "
+            f"cuyo veredicto fue «{_vstatus or 'sin verificar'}»"
         )
         home = st.session_state.get("_home_page")
         if home:
