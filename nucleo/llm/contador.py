@@ -24,12 +24,14 @@ contar tokens.
 from __future__ import annotations
 
 import contextlib
+import contextvars
 import io
 import json
 import os
 import threading
 import time
 from dataclasses import dataclass, field
+from typing import Optional
 
 #: Precio por millon de tokens, (entrada, salida). Los de pensamiento van en
 #: salida. Fuente: tarifas de la API de Anthropic.
@@ -79,6 +81,78 @@ class _Uso:
     entrada: int = 0
     salida: int = 0
     dolares: float = 0.0
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# LO QUE GASTA UNA CONSULTA
+# ═══════════════════════════════════════════════════════════════════════════
+@dataclass
+class Gasto:
+    """Lo que gastó UNA consulta, medido mientras corría.
+
+    POR QUÉ EXISTE (15-11-2026). El informe del alumno decía «Lo que costó: 3
+    compilados de Lean, 8 pasos locales» en una consulta que hizo DOS llamadas
+    a Haiku y dos compilados: la cifra era la suma del catálogo del decisor
+    —cuánto cuesta en teoría cada capacidad encendida—, no lo que se gastó. Las
+    llamadas al modelo no salían nunca, porque ninguna capacidad encendida
+    está catalogada como llamada: formalizar y explicar son el camino mismo.
+
+    Aquí se cuenta lo que pasa: cada llamada que el cliente del modelo
+    registra (`Contador.registrar`) y cada fichero que se le da a Lean
+    (`LeanClient.check_code`).
+    """
+    llamadas: int = 0
+    entrada: int = 0
+    salida: int = 0
+    dolares: float = 0.0
+    #: modelo -> llamadas
+    modelos: dict = field(default_factory=dict)
+    compilados: int = 0
+    segundos_lean: float = 0.0
+
+    def a_dict(self) -> dict:
+        return {"medido": True, "llamadas": self.llamadas, "entrada": self.entrada,
+                "salida": self.salida, "dolares": round(self.dolares, 6),
+                "modelos": dict(self.modelos), "compilados": self.compilados,
+                "segundos_lean": round(self.segundos_lean, 1)}
+
+
+#: Lo que gasta la consulta en curso. Una variable de contexto y no un contador
+#: del proceso: la app atiende a varias sesiones a la vez, y cada consulta
+#: corre en su propia tarea, que ve solo su valor. Una consulta que corre sin
+#: `gasto_de_la_consulta` (un script, un test) no cuenta nada aquí: el libro
+#: de gasto del proceso (`Contador`) sigue sumando igual.
+_DE_LA_CONSULTA: contextvars.ContextVar = contextvars.ContextVar(
+    "gasto_de_la_consulta", default=None)
+
+
+@contextlib.contextmanager
+def gasto_de_la_consulta():
+    """Cuenta lo que se gasta dentro del bloque:
+
+        with gasto_de_la_consulta() as g:
+            respuesta = await nucleo._execute_action(...)
+        g.llamadas, g.compilados
+    """
+    g = Gasto()
+    marca = _DE_LA_CONSULTA.set(g)
+    try:
+        yield g
+    finally:
+        _DE_LA_CONSULTA.reset(marca)
+
+
+def gasto_en_curso() -> Optional[Gasto]:
+    """El gasto de la consulta en curso, o None si nadie lo está contando."""
+    return _DE_LA_CONSULTA.get()
+
+
+def apuntar_compilado(segundos: float = 0.0) -> None:
+    """Un fichero que Lean compiló, en la cuenta de la consulta en curso."""
+    g = _DE_LA_CONSULTA.get()
+    if g is not None:
+        g.compilados += 1
+        g.segundos_lean += max(0.0, float(segundos or 0.0))
 
 
 @contextlib.contextmanager
@@ -174,6 +248,14 @@ class Contador:
         """Suma una llamada. Devuelve lo que costo, en dolares."""
         pe, ps = precio_de(modelo)
         coste = entrada / 1e6 * pe + salida / 1e6 * ps
+        # y en la cuenta de la consulta en curso, si alguien la lleva
+        g = _DE_LA_CONSULTA.get()
+        if g is not None:
+            g.llamadas += 1
+            g.entrada += int(entrada or 0)
+            g.salida += int(salida or 0)
+            g.dolares += coste
+            g.modelos[modelo] = g.modelos.get(modelo, 0) + 1
         with cls._lock:
             cls._cargar()
             for u in (cls._por_modelo.setdefault(modelo, _Uso()),

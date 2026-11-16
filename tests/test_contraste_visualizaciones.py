@@ -1,61 +1,33 @@
 # -*- coding: utf-8 -*-
-"""Que la subred del alumno se VEA sobre el fondo oscuro.
+"""Que los grafos de la pantalla se VEAN, sobre el fondo oscuro y sobre blanco.
 
 POR QUE ESTO ES UN TEST Y NO UNA NOTA DE ESTILO
 -----------------------------------------------
-La pagina de visualizaciones dibuja sobre `#0d1117`, casi negro. Un color
-oscuro ahi no queda feo: DESAPARECE. Y lo que estaba desapareciendo era lo mas
-importante del dibujo — las aristas de dependencia iban en `#4a5568`, que da
-2,51:1 contra el fondo, y son las mas numerosas de las tres clases: la
-estructura entera del subgrafo era lo que peor se veia.
+La app dibuja sobre `#080c12`, casi negro. Un color oscuro ahí no queda feo:
+DESAPARECE. Ya pasó: las aristas de dependencia de la subred iban en
+`#4a5568`, que da 2,51:1 contra el fondo, y eran las más numerosas.
 
-No lo caza ningun test de los otros porque la figura se genera sin error y el
-`.png` sale. Solo se nota mirandolo, y solo si uno sabe que tenia que haber
-algo ahi.
+Desde el 15-11-2026 los grafos de la pantalla —el grafo de conceptos por
+partes, la traza de la consulta y el panel del chat— salen de
+`nucleo/utils/grafo_dot.py`, con la misma paleta que el informe en PDF:
+rellenos claros, texto oscuro y bordes saturados. Este fichero comprueba esa
+paleta, que es la que se dibuja; antes comprobaba la de una figura de
+matplotlib que ya no existe.
 
-Ademas las aristas de analogia usaban el MISMO verde que los nodos-tactica.
-Dos cosas distintas con el mismo significado visual es peor que un color feo:
-el alumno lee una relacion que no existe.
-
-EL UMBRAL. 3,0:1 es el minimo de WCAG 2.1 para elementos graficos —criterio
-1.4.11, «Non-text Contrast»—. Para texto pide 4,5:1; aqui se aplica el de
-graficos porque son nodos y aristas, no parrafos.
+LOS UMBRALES. 3,0:1 es el mínimo de WCAG 2.1 para elementos gráficos
+—criterio 1.4.11— y se aplica a bordes y flechas. Para texto pide 4,5:1, y se
+aplica al texto de los nodos sobre su relleno.
 """
-import ast
-import io
-import os
+import re
 
 import pytest
 
-_PAGINA = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "pages", "1_Visualizaciones.py")
+from nucleo.utils import grafo_dot as gd
 
-
-def _paleta_declarada():
-    """`BG` y `COLOR_SUBRED` leidos del fuente, sin importar la pagina.
-
-    Importarla ejecutaria Streamlit entero —y el Nucleo detras—, que es caro y
-    ademas convierte un test de color en un test de arranque. Se lee con `ast`,
-    que da exactamente los literales declarados.
-    """
-    arbol = ast.parse(io.open(_PAGINA, encoding="utf-8").read())
-    fuera = {}
-    for nodo in arbol.body:
-        if not isinstance(nodo, ast.Assign):
-            continue
-        for t in nodo.targets:
-            if isinstance(t, ast.Name) and t.id in ("BG", "COLOR_SUBRED"):
-                fuera[t.id] = ast.literal_eval(nodo.value)
-    assert "BG" in fuera and "COLOR_SUBRED" in fuera, (
-        "no se encontraron `BG` y `COLOR_SUBRED` en %s" % _PAGINA)
-    return fuera["BG"], fuera["COLOR_SUBRED"]
-
-
-BG, COLOR_SUBRED = _paleta_declarada()
-
-#: Minimo de WCAG 2.1 para elementos graficos (criterio 1.4.11).
-MINIMO = 3.0
+#: el fondo de la app (`.streamlit/config.toml`) y el de un tema claro
+FONDOS = {"oscuro": "#080c12", "claro": "#ffffff"}
+GRAFICO = 3.0
+TEXTO = 4.5
 
 
 def _luminancia(hexcol: str) -> float:
@@ -71,89 +43,77 @@ def contraste(a: str, b: str) -> float:
     return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
 
-def test_el_calculo_de_contraste_es_el_de_wcag():
-    """Que el instrumento sepa medir antes de creerle.
+def _color_de(atributos: str) -> str:
+    m = re.search(r'color="(#[0-9A-Fa-f]{6})"', atributos)
+    assert m, "la flecha no declara su color: %s" % atributos
+    return m.group(1)
 
-    Sin esto, un error en la formula dejaria pasar cualquier color y el test
-    diria que todo esta bien — que es justo el fallo que este fichero existe
-    para impedir, un nivel mas abajo.
-    """
+
+def test_el_calculo_de_contraste_es_el_de_wcag():
+    """Que el instrumento sepa medir antes de creerle."""
     assert contraste("#ffffff", "#000000") == pytest.approx(21.0, abs=0.01)
     assert contraste("#000000", "#000000") == pytest.approx(1.0, abs=0.01)
-    assert contraste("#ffffff", "#ffffff") == pytest.approx(1.0, abs=0.01)
 
 
-@pytest.mark.parametrize("papel", sorted(COLOR_SUBRED))
-def test_cada_color_se_ve_sobre_el_fondo(papel):
-    color = COLOR_SUBRED[papel]
-    r = contraste(color, BG)
-    assert r >= MINIMO, (
-        "`%s` es %s y da %.2f:1 contra el fondo %s, por debajo del minimo de "
-        "%.1f:1. Sobre un fondo casi negro un color oscuro no queda feo: no "
-        "se dibuja." % (papel, color, r, BG, MINIMO))
+def test_la_app_dibuja_sobre_el_fondo_que_se_comprueba():
+    """Si alguien cambia el fondo de la app, este test tiene que enterarse."""
+    import pathlib
+    cfg = (pathlib.Path(__file__).resolve().parent.parent / ".streamlit" / "config.toml")
+    if not cfg.exists():
+        pytest.skip("sin .streamlit/config.toml")
+    m = re.search(r'backgroundColor\s*=\s*"(#[0-9A-Fa-f]{6})"', cfg.read_text(encoding="utf-8"))
+    assert m and m.group(1).lower() == FONDOS["oscuro"], (
+        "el fondo de la app es %s y aquí se comprueba %s" % (m and m.group(1), FONDOS["oscuro"]))
 
 
-def test_ningun_color_es_mas_oscuro_que_el_fondo():
-    """Un color por debajo del fondo no es un color: es un agujero."""
-    fondo = _luminancia(BG)
-    oscuros = {k: v for k, v in COLOR_SUBRED.items()
-               if _luminancia(v) <= fondo}
-    assert not oscuros, "mas oscuros que el fondo: %s" % oscuros
+@pytest.mark.parametrize("papel", sorted(gd.PAPELES))
+@pytest.mark.parametrize("fondo", sorted(FONDOS))
+def test_el_borde_de_cada_nodo_se_ve(papel, fondo):
+    _, borde, _ = gd.PAPELES[papel]
+    r = contraste(borde, FONDOS[fondo])
+    assert r >= GRAFICO or contraste(gd.PAPELES[papel][0], FONDOS[fondo]) >= GRAFICO, (
+        "el nodo `%s` no se distingue del fondo %s: borde %s a %.2f:1"
+        % (papel, fondo, borde, r))
 
 
-def test_ninguna_arista_repite_el_color_de_un_nodo():
-    """Dos cosas distintas con el mismo color dicen que son la misma.
-
-    Las aristas de analogia iban en `#4ade80`, el verde de los nodos-tactica.
-    Quien mira el dibujo concluye que una analogia «es» una tactica, y no es
-    un fallo de estetica sino de lectura.
-    """
-    nodos = {k: v for k, v in COLOR_SUBRED.items() if k.startswith("nodo_")}
-    aristas = {k: v for k, v in COLOR_SUBRED.items() if k.startswith("arista_")}
-    choques = [(na, nn) for na, ca in aristas.items()
-               for nn, cn in nodos.items() if ca == cn]
-    assert not choques, "arista y nodo con el mismo color: %s" % choques
+@pytest.mark.parametrize("papel", sorted(gd.PAPELES))
+def test_el_texto_de_cada_nodo_se_lee(papel):
+    relleno = gd.PAPELES[papel][0]
+    r = contraste(gd._TEXTO, relleno)
+    assert r >= TEXTO, "texto %s sobre %s: %.2f:1" % (gd._TEXTO, relleno, r)
+    r2 = contraste(gd._TENUE, relleno)
+    assert r2 >= TEXTO, "identificador %s sobre %s: %.2f:1" % (gd._TENUE, relleno, r2)
 
 
-def test_los_papeles_de_la_paleta_estan_todos():
-    """Si alguien añade una clase de nodo o arista, que declare su color aqui
-    y no lo escriba suelto en la figura — que es como se colo `#4a5568`."""
-    faltan = {"nodo_activado", "nodo_dependencia", "nodo_tactica",
-              "arista_dependencia", "arista_traduccion", "arista_analogia",
-              "texto"} - set(COLOR_SUBRED)
-    assert not faltan, "papeles sin color declarado: %s" % faltan
+@pytest.mark.parametrize("tipo", sorted(gd.FLECHAS))
+@pytest.mark.parametrize("fondo", sorted(FONDOS))
+def test_cada_flecha_se_ve(tipo, fondo):
+    color = _color_de(gd.FLECHAS[tipo][0])
+    r = contraste(color, FONDOS[fondo])
+    assert r >= GRAFICO, "flecha %s %s sobre %s: %.2f:1" % (tipo, color, fondo, r)
 
 
-def test_la_figura_no_escribe_colores_sueltos():
-    """La paleta solo sirve si la figura la usa.
+def test_flechas_distintas_se_dibujan_distinto():
+    """Dos tipos de flecha con el mismo trazo dicen que son la misma relación.
 
-    Un `#rrggbb` a mano dentro del dibujo de nodos o aristas se escapa de
-    todos los tests de arriba, porque estos miran la paleta y no el lienzo.
-    """
-    import re
+    Es el fallo que tuvo la figura vieja: las analogías iban en el mismo verde
+    que los nodos de táctica. Aquí se exige que cada tipo con un significado
+    distinto tenga un trazo distinto (el caso particular se dibuja como el
+    requisito a propósito: es un requisito)."""
+    trazos = {t: a for t, a in gd.FLECHAS.items() if t != "SPECIALIZATION"}
+    vistos = {}
+    for t, a in trazos.items():
+        assert a not in vistos, "%s y %s se dibujan igual: %s" % (t, vistos.get(a), a)
+        vistos[a] = t
 
-    # CON `ast`, NO CON TEXTO. La primera version quitaba los comentarios con
-    # `linea.split("#")[0]` — y un color hexadecimal EMPIEZA POR `#`, asi que
-    # se borraba justo lo que venia a buscar. Encontraba cero colores siempre
-    # y pasaba siempre: un guardian que no puede disparar.
-    arbol = ast.parse(io.open(_PAGINA, encoding="utf-8").read())
-    cuerpo = None
-    for nodo in ast.walk(arbol):
-        if (isinstance(nodo, ast.FunctionDef)
-                and nodo.name == "fig_proof_trace"):
-            cuerpo = nodo
-    assert cuerpo is not None, "no se encontro `fig_proof_trace`"
 
-    hexa = re.compile(r"^#[0-9a-fA-F]{6}$")
-    declarados = set(COLOR_SUBRED.values()) | {BG, "#ffffff"}
-    # el marco de la leyenda es decoracion, no contenido: va aparte
-    declarados |= {"#161b22", "#30363d"}
-    # las lineas divisorias de nivel son guias a alpha 0,12
-    declarados |= {"#ef5350", "#42a5f5", "#f48fb1", "#80cbc4"}
-    sueltos = sorted({
-        n.value for n in ast.walk(cuerpo)
-        if isinstance(n, ast.Constant) and isinstance(n.value, str)
-        and hexa.match(n.value) and n.value not in declarados})
-    assert not sueltos, (
-        "colores escritos a mano en `fig_proof_trace`: %s. Declararlos en "
-        "`COLOR_SUBRED` para que el contraste se compruebe." % sueltos)
+def test_la_leyenda_nombra_lo_que_se_dibuja():
+    sub = {"nodos": [{"id": "a", "es": "A", "papel": "activado"},
+                     {"id": "b", "es": "B", "papel": "requisito", "sin_denotacion": True}],
+           "flechas": [{"de": "b", "a": "a", "tipo": "DEPENDENCY"}]}
+    ley = gd.leyenda(sub)
+    assert "lo activaron tus palabras" in ley and "requisito" in ley
+    assert "borde a rayas" in ley
+    assert "flecha continua" in ley
+    dot = gd.dot_de_subcarcaj(sub)
+    assert '"b" -> "a"' in dot and "dashed" in dot

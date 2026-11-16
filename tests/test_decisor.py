@@ -80,7 +80,7 @@ def test_el_nucleo_no_lo_decide_el_decisor(tmp_path):
     cap = Capacidad(nombre="lean", que_hace="", coste=COMPILADO, nucleo=True)
     d = decidir(Contexto(), [cap], datos=tmp_path)
     assert cap in d.activas
-    assert "proposito del sistema" in d.motivos["lean"]
+    assert "propósito del sistema" in d.motivos["lean"]
 
 
 def test_la_guarda_solo_decide_entre_las_que_ganan(tmp_path):
@@ -189,13 +189,33 @@ def test_la_guarda_del_estrato_parte_el_promedio():
     justifica dejaría de aplicar: está medido en un estrato, no en el todo.
     """
     n = "rasgos_de_sintaxis_cuando_el_lexico_calla"
-    con_ruta = decidir(Contexto(rasgos={"sin_notacion": 0}, lexico_mudo=False))
-    mudo = decidir(Contexto(rasgos={"sin_notacion": 0}, lexico_mudo=True))
-    assert n not in [c.nombre for c in con_ruta.activas]
-    assert n in [c.nombre for c in mudo.activas]
+    cap = next(c for c in CAPACIDADES if c.nombre == n)
+    # LA GUARDA, que es lo que parte el estrato. Se mira la guarda y no la
+    # decisión: desde el 14-11-2026 la capacidad no se acredita porque ningún
+    # paso del camino servido ofrece lemas con el árbol (`fuera_del_camino`),
+    # así que el decisor la apaga antes de llegar a la guarda.
+    assert not cap.guarda(Contexto(rasgos={"sin_notacion": 0}, lexico_mudo=False))
+    assert cap.guarda(Contexto(rasgos={"sin_notacion": 0}, lexico_mudo=True))
     # y sin notación no entra ni aunque el léxico calle: no habría de qué hablar
-    sin_notacion = decidir(Contexto(rasgos={"sin_notacion": 1}, lexico_mudo=True))
-    assert n not in [c.nombre for c in sin_notacion.activas]
+    assert not cap.guarda(Contexto(rasgos={"sin_notacion": 1}, lexico_mudo=True))
+
+
+def test_no_se_acredita_lo_que_ningun_paso_hace():
+    """Los rasgos del árbol se calculan y nadie ofrece lemas con ellos.
+
+    Con notación en la consulta el decisor daba las dos capacidades del árbol
+    por «corrió», y el panel del alumno lo decía. Ningún paso del camino
+    servido las usa: si algún día se cablean, este test obliga a quitar
+    `fuera_del_camino` a la vez que se cablean.
+    """
+    for n in ("rasgos_de_sintaxis_para_lemas", "rasgos_de_sintaxis_cuando_el_lexico_calla"):
+        d = decidir(Contexto(rasgos={"sin_notacion": 0}, lexico_mudo=True))
+        assert n not in [c.nombre for c in d.activas], n
+        assert d.motivos[n].startswith("NO está cableada"), d.motivos[n]
+    fuente = (RAIZ / "nucleo" / "core.py").read_text(encoding="utf-8")
+    assert '"rasgos_de_sintaxis' not in fuente, (
+        "core.py ya mira una capacidad del árbol: entonces está cableada y "
+        "hay que quitarle `fuera_del_camino` en el decisor")
 
 
 def test_la_etiqueta_de_la_memoria_no_se_vacia():

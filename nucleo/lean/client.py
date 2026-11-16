@@ -26,6 +26,8 @@ from pathlib import Path
 from typing import Optional, Any
 import logging
 
+from nucleo.lean import constantes_usadas as _constantes_usadas
+
 logger = logging.getLogger(__name__)
 
 
@@ -145,6 +147,7 @@ def _auditar_axiomas(result: "LeanResult", desde: int,
         linea = (m.get("pos") or {}).get("line", 0)
         (auditoria if linea >= desde else propios).append(m)
     completa = False
+    de_la_orden = []
     for m in auditoria:
         texto = " ".join((m.get("data") or "").split())
         a = _AXIOMAS_DE.match(texto)
@@ -152,6 +155,12 @@ def _auditar_axiomas(result: "LeanResult", desde: int,
             result.axiomas[a.group(1)] = [x.strip() for x in a.group(2).split(",") if x.strip()]
         elif texto == _MARCA_FIN:
             completa = True
+        elif _constantes_usadas.es_de_la_orden(texto):
+            de_la_orden.append(texto)
+    # Lo que Lean usó, para decodificarlo al grafo. No toca el veredicto: si
+    # la orden falla, el alumno pierde ese paso del panel y nada más.
+    if de_la_orden:
+        result.constantes = _constantes_usadas.leer(de_la_orden)
     result.messages = propios
     errores_propios = any(m.get("severity") == "error" for m in propios)
     if (result.status == LeanResultStatus.ERROR and not errores_propios
@@ -228,6 +237,11 @@ class LeanResult:
     #: teorema -> los axiomas de los que depende, de `#print axioms`
     #: (27-10-2026; ver `_auditar_axiomas`)
     axiomas: dict[str, list[str]] = field(default_factory=dict)
+    #: lo que Lean dice que usó cada declaración del fichero —las constantes
+    #: de su enunciado y las de su prueba elaborada—, sin interpretar
+    #: (10-11-2026; ver `nucleo/lean/constantes_usadas.py`). Lo decodifica al
+    #: grafo `nucleo/graph/codificacion.py`. Vacío si la orden no corrió.
+    constantes: dict[str, Any] = field(default_factory=dict)
 
     @property
     def is_success(self) -> bool:
@@ -1320,7 +1334,10 @@ class LeanClient:
                 return "%stheorem _nle_ejemplo_%d" % (m.group(1), k[0])
             compilado = _EJEMPLO.sub(_con_nombre, code)
         desde = compilado.count("\n") + 2
-        texto = compilado + "\n" + _AUDITORIA
+        # Detrás de la auditoría, la orden que dice qué constantes usó cada
+        # declaración. Va DESPUÉS a propósito: si fallara, la marca final de
+        # la auditoría ya ha llegado y el veredicto no depende de ella.
+        texto = compilado + "\n" + _AUDITORIA + "\n" + _constantes_usadas.ORDEN
 
         # Crear archivo temporal con el codigo
         with tempfile.NamedTemporaryFile(
@@ -1334,7 +1351,16 @@ class LeanClient:
             temp_file = Path(f.name)
 
         try:
+            t_lean = time.perf_counter()
             result = await self._run_lean_check(temp_file)
+            # en la cuenta de la consulta en curso: el informe dice lo que se
+            # gastó, no lo que el catálogo dice que cuesta (15-11-2026)
+            try:
+                from nucleo.llm.contador import apuntar_compilado
+                if result.status != LeanResultStatus.NOT_AVAILABLE:
+                    apuntar_compilado(time.perf_counter() - t_lean)
+            except Exception:                                   # noqa: BLE001
+                pass
             result = _auditar_axiomas(result, desde, exigir=exigir_teorema)
             if result.codigo_verificado:
                 result.codigo_verificado = code

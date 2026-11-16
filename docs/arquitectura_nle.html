@@ -261,13 +261,15 @@ svg .sLine{stroke:var(--muted); fill:none}
     <li><a href="#lazo">El lazo por pasos</a></li>
     <li><a href="#limites">Límites y trabajo abierto</a></li>
     <li><a href="#deepseek">Lo que se tomó de DeepSeek-Prover V2</a></li>
+    <li><a href="#lazos">El grafo y los modelos: la ida y la vuelta</a></li>
+    <li><a href="#decodificacion">Del grafo a Lean y de Lean al grafo</a></li>
   </ol>
   <p class="toc-foot">
     367 nodos · 1 687 morfismos<br>
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
     438 teoremas Lean · 0 sorry<br>
-    1613 tests · 86 suites
+    1753 tests · 89 suites
   </p>
 </nav>
 
@@ -311,7 +313,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
       <div><div class="n">438</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">1613</div><div class="l">tests en verde</div></div>
+      <div><div class="n">1753</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -941,7 +943,9 @@ svg .sLine{stroke:var(--muted); fill:none}
           <tr><td><strong>Lean</strong></td><td><span class="pill v">sí</span></td><td><code>verificacion_con_lean</code><span class="sub">la excepción declarada: no pasa por la regla</span></td><td>el veredicto</td></tr>
           <tr><td><strong>L3</strong> evidencia</td><td><span class="pill v">sí · desde el 10-09</span></td><td><code>modelo_de_orden_de_cascada</code></td><td class="mono">0,621 vs 0,318<br>1,57 vs 2,44 posiciones</td></tr>
           <tr><td><strong>L4</strong> ligadura</td><td><span class="pill a">no · desde el 22-10</span></td><td>sin lector<span class="sub">sembraba un co-regulador que no cambiaba el grafo: 0 de 10</span></td><td class="mono">exceso hasta +6,74</td></tr>
-          <tr><td>bloque estructural<span class="sub">la explicabilidad en el prompt</span></td><td><span class="pill a">no</span></td><td><code>contexto_estructural_en_el_prompt</code></td><td>sin evidencia — el decisor lo deja fuera</td></tr>
+          <tr><td>contexto del grafo<span class="sub">conceptos, prerrequisitos, tácticas y estrategias vecinas, en el prompt de sistema</span></td><td><span class="pill l">sí · sin medir</span></td><td><code>contexto_del_grafo_en_el_sistema</code><span class="sub">en el catálogo desde el 10-11; corría desde siempre</span></td><td>ninguna comparación lo aísla (<a href="#lazos">§22</a>)</td></tr>
+          <tr><td>bloque estructural<span class="sub">los mismos campos, rotulados, en el prompt de formalización</span></td><td><span class="pill a">no</span></td><td><code>contexto_estructural_en_el_prompt</code></td><td>sin evidencia — el decisor lo deja fuera</td></tr>
+          <tr><td>lo que Lean usó, en el grafo<span class="sub">las constantes del enunciado y de la prueba, llevadas a los nodos que denotan: es lo que ve el alumno</span></td><td><span class="pill v">sí · desde el 10-11</span></td><td><code>lo_que_lean_uso_en_el_grafo</code><span class="sub">no compite por verificar más: decide qué se enseña</span></td><td>Lean conoce las 368 anclas con su nombre: 363 vuelven a su nodo y 5 son tipos de número (<a href="#decodificacion">§23</a>)</td></tr>
           <tr><td><strong>sesión de Lean</strong><span class="sub">la cascada, sobre la sesión viva</span></td><td><span class="pill v">sí · desde el 21-09</span></td><td><code>cascada_por_estado</code></td><td class="mono">mismos 9 cierres<br>fallos: 276 s → 40,4 s</td></tr>
           <tr><td><strong>lazo por pasos</strong><span class="sub">mediador, proponentes, φ</span></td><td><span class="pill a">no</span></td><td><code>lazo_por_pasos</code></td><td>construido; su puerta con modelo no se ha corrido (<a href="#lazo">§19</a>)</td></tr>
         </tbody>
@@ -950,7 +954,7 @@ svg .sLine{stroke:var(--muted); fill:none}
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="La arquitectura de hoy. Arriba, el camino servido, de izquierda a derecha: la consulta en español o inglés entra en el grafo, capas L0 a L2, que da nombres comprobados con check y los módulos; el formalizador, un modelo de lenguaje, escribe el enunciado y la prueba; se cruza la frontera de formalización; Lean compila el fichero, con hasta dos rondas de reparación; sale un veredicto de ocho estados y la respuesta en el idioma de la pregunta. Debajo de Lean, si queda un sorry, la cascada de doce tácticas corre en la sesión viva de Lean, encendida desde el paso 2, y la táctica ganadora vuelve al fichero, que confirma. A la izquierda, el decisor, con catorce capacidades, lee los ficheros de medición y sólo deja correr lo que bate a su modelo nulo. Abajo, en una banda discontinua, el lazo por pasos, construido y apagado hasta su puerta con modelo: cinco proponentes, D0 la cascada, D1v los vecinos de estado que entran con más ocho menos cero, D3 el modelo sin medir, D2 apply como sonda y D1d el encoder denso, los dos medidos y quitados del código; el mediador busca primero lo mejor y guarda los fallos de cada estado; la sesión de Lean evalúa cada táctica en centésimas de segundo; el fichero decide sobre la prueba ensamblada. Cada intento va al registro, y φ etiqueta cada estado para la explicación por paso, con la exactitud sin revisar." viewBox="0 0 1000 560" style="min-width:760px">
+<svg role="img" aria-label="La arquitectura de hoy. Arriba, el camino servido, de izquierda a derecha: la consulta en español o inglés entra en el grafo, capas L0 a L2, que da nombres comprobados con check y los módulos; el formalizador, un modelo de lenguaje, escribe el enunciado y la prueba; se cruza la frontera de formalización; Lean compila el fichero, con hasta dos rondas de reparación; sale un veredicto de ocho estados y la respuesta en el idioma de la pregunta. Debajo de Lean, si queda un sorry, la cascada de doce tácticas corre en la sesión viva de Lean, encendida desde el paso 2, y la táctica ganadora vuelve al fichero, que confirma. A la izquierda, el decisor, con diecisiete capacidades, lee los ficheros de medición y sólo deja correr lo que bate a su modelo nulo. Abajo, en una banda discontinua, el lazo por pasos, construido y apagado hasta su puerta con modelo: cinco proponentes, D0 la cascada, D1v los vecinos de estado que entran con más ocho menos cero, D3 el modelo sin medir, D2 apply como sonda y D1d el encoder denso, los dos medidos y quitados del código; el mediador busca primero lo mejor y guarda los fallos de cada estado; la sesión de Lean evalúa cada táctica en centésimas de segundo; el fichero decide sobre la prueba ensamblada. Cada intento va al registro, y φ etiqueta cada estado para la explicación por paso, con la exactitud sin revisar." viewBox="0 0 1000 560" style="min-width:760px">
   <defs>
     <marker id="aHoy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
   </defs>
@@ -999,7 +1003,7 @@ svg .sLine{stroke:var(--muted); fill:none}
   <text class="sTxt sDim" x="698" y="150" font-size="10.5">al fichero</text>
 
   <rect x="16" y="170" width="310" height="62" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-  <text class="sTxt" x="30" y="192" font-size="12.5" font-weight="600">el decisor · 15 capacidades</text>
+  <text class="sTxt" x="30" y="192" font-size="12.5" font-weight="600">el decisor · 17 capacidades</text>
   <text class="sMono sDim" x="30" y="210" font-size="10.5">lee data/ · corre lo que bate a su nulo</text>
   <text class="sMono sDim" x="30" y="225" font-size="10.5">gobierna las dos mitades</text>
 
@@ -3754,8 +3758,8 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       resolver.</figcaption>
     </figure>
 
-    <p>El catálogo tiene quince capacidades. Ante una consulta matemática
-    con Lean disponible corren nueve; 0 están apagadas
+    <p>El catálogo tiene diecisiete capacidades. Ante una consulta matemática
+    con Lean disponible corren once; 0 están apagadas
     porque no baten a su nulo; una bate al suyo y no está cableada,
     y el decisor dice por qué en cada caso; dos dependen de
     la consulta, porque su guarda sólo aplica a algunas; y tres
@@ -4386,7 +4390,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <section id="tests">
     <div class="head"><span class="num">18</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>1 613 tests en 86 suites</strong>, verdes en los dos intérpretes
+    <p><strong>1 753 tests en 89 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>
@@ -4779,6 +4783,10 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       vez, con un solo modelo y un intento del suelo, y volver a correrla cambia
       cerca del 12 % de las consultas. La reparación sigue medida solo sobre 15
       pares de la campaña de veinte.</li>
+      <li><strong>El grafo entero, contra nada del grafo.</strong> Las ramas
+      medidas quitan una pieza —los nombres— y dejan el contexto que el grafo
+      pone en el prompt de sistema. La rama <code>sin-grafo</code> lo quita
+      todo y está preparada; no se ha corrido (<a href="#lazos">§22</a>).</li>
     </ul>
 
     <h3>Identificado, con el camino claro</h3>
@@ -5011,6 +5019,576 @@ constructor
       <code>data/pasos_del_piloto_tras_aesop_2026-11-07.json</code>. La
       cascada y el lazo sobre los 191 SORRY:
       <code>scripts/cerrar_los_sorry_grabados.py</code>.</p>
+    </div>
+  </section>
+
+  <section id="lazos">
+    <div class="head"><span class="num">22</span><h2>El <span class="g">grafo</span> y los modelos: la ida y la <span class="a">vuelta</span></h2></div>
+
+    <p>El 10-11-2026 se revisó una pregunta concreta: el grafo de conceptos
+    curado a mano —el carcaj—, ¿sirve solo para explicarle al alumno lo que
+    pasó, o apoya también a los modelos que el sistema lleva dentro? Y si los
+    apoya, ¿lo hace dentro de un lazo, de modo que lo que Lean decide vuelva y
+    cambie la consulta siguiente?</p>
+
+    <p>Un lazo tiene ida y vuelta. Se miraron las dos con el código que se
+    sirve y con lo que quedó grabado en la campaña del 29-10: las 394
+    consultas, sus códigos y sus veredictos. No se gastó API ni se compiló
+    Lean. La respuesta corta de aquella revisión: <strong>la ida existe, por
+    cuatro canales, y uno no estaba en el catálogo; la vuelta no
+    existía</strong>. Nada de lo que Lean decidía volvía al grafo.</p>
+
+    <p>Ese mismo día se construyó la primera vuelta, la que va al alumno: lo
+    que Lean dice que usó se decodifica al grafo, y eso es lo que el panel
+    enseña (<a href="#decodificacion">§23</a>). Hacia los modelos sigue sin
+    haber ninguna.</p>
+
+    <figure>
+      <div class="marco">
+<svg role="img" aria-label="La ida y la vuelta entre el grafo de conceptos y los modelos. A la izquierda, el grafo de conceptos. De él salen cuatro flechas hacia la derecha. Dos van al modelo de lenguaje, que formaliza, repara y explica: los nombres comprobados, en 292 de 394 consultas, y el contexto en el prompt de sistema, en 337 de 394 y sin medir. Una va a la cabecera de Lean: los módulos de esos nombres, en 290 de 292. Una, discontinua, va a la cascada: las tácticas vecinas, que cambian la primera táctica en 0 de 191. Las tres piezas desembocan en el veredicto de Lean, a la derecha. Del veredicto salen tres flechas de vuelta. Una, por arriba, vuelve al grafo de conceptos: lo que Lean dice que usó se decodifica a nodos y es lo que ve el alumno; no cambia el grafo curado. Otra, continua, va a los ficheros de medición, que lee el decisor, que gobierna los canales del grafo: lo lanza una persona. La tercera, discontinua, va a la memoria de experiencias, que se escribe y nadie lee. Ninguna flecha vuelve a los modelos." viewBox="0 -38 1000 490" style="min-width:760px">
+  <defs>
+    <marker id="aLzL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--lean)"/></marker>
+    <marker id="aLz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+    <marker id="aLzG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--grafo)"/></marker>
+    <marker id="aLzA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--alerta)"/></marker>
+  </defs>
+  <text class="sMono sDim" x="16" y="24" font-size="10.5" letter-spacing="1.2">LA IDA</text>
+
+  <path d="M888 112 L888 -14 L104 -14 L104 110" fill="none" stroke="var(--lean)" stroke-width="1.4" marker-end="url(#aLzL)"/>
+  <text class="sMono" x="250" y="-21" font-size="10.5">vuelve al alumno: lo que Lean usó, decodificado al grafo (§23)</text>
+
+  <rect x="16" y="112" width="176" height="76" rx="8" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
+  <text class="sTxt" x="30" y="140" font-size="12.5" font-weight="600">el grafo de conceptos</text>
+  <text class="sMono sDim" x="30" y="158" font-size="10.5">367 nodos</text>
+  <text class="sMono sDim" x="30" y="174" font-size="10.5">curado a mano</text>
+
+  <rect x="540" y="40" width="216" height="64" rx="8" fill="var(--llm-soft)" stroke="var(--llm)" stroke-width="1.4"/>
+  <text class="sTxt" x="554" y="65" font-size="12.5" font-weight="600">el modelo de lenguaje</text>
+  <text class="sMono sDim" x="554" y="84" font-size="10.5">formaliza · repara · explica</text>
+
+  <rect x="540" y="122" width="216" height="56" rx="8" fill="var(--lean-soft)" stroke="var(--lean)" stroke-width="1.4"/>
+  <text class="sTxt" x="554" y="146" font-size="12.5" font-weight="600">la cabecera de Lean</text>
+  <text class="sMono sDim" x="554" y="164" font-size="10.5">qué módulos se importan</text>
+
+  <rect x="540" y="196" width="216" height="56" rx="8" fill="var(--lean-soft)" stroke="var(--lean)" stroke-width="1.4"/>
+  <text class="sTxt" x="554" y="220" font-size="12.5" font-weight="600">la cascada</text>
+  <text class="sMono sDim" x="554" y="238" font-size="10.5">el orden lo pone el rankeador</text>
+
+  <path d="M192 128 L226 128 L226 58 L538 58" fill="none" stroke="var(--grafo)" stroke-width="1.4" marker-end="url(#aLzG)"/>
+  <text class="sMono" x="236" y="51" font-size="10.5">nombres comprobados · 292 de 394</text>
+  <path d="M192 142 L250 142 L250 88 L538 88" fill="none" stroke="var(--grafo)" stroke-width="1.4" marker-end="url(#aLzG)"/>
+  <text class="sMono" x="260" y="81" font-size="10.5">contexto en el prompt de sistema · 337</text>
+  <text class="sMono sDim" x="260" y="104" font-size="10.5">sin medir · no estaba en el catálogo</text>
+  <line x1="192" y1="156" x2="538" y2="156" stroke="var(--grafo)" stroke-width="1.4" marker-end="url(#aLzG)"/>
+  <text class="sMono" x="262" y="149" font-size="10.5">módulos de los nombres · 290 de 292</text>
+  <path d="M192 172 L226 172 L226 224 L538 224" fill="none" stroke="var(--alerta)" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#aLzA)"/>
+  <text class="sMono" x="236" y="217" font-size="10.5">tácticas vecinas</text>
+  <text class="sMono sDim" x="236" y="240" font-size="10.5">cambia la primera en 0 de 191</text>
+
+  <rect x="792" y="112" width="192" height="76" rx="8" fill="var(--lean)"/>
+  <text x="804" y="141" font-size="12.5" font-weight="600" fill="var(--surface)" font-family="'IBM Plex Sans',sans-serif">el veredicto de Lean</text>
+  <text x="804" y="160" font-size="10" fill="var(--surface)" font-family="'IBM Plex Mono',monospace">verificado · sorry · error</text>
+  <path d="M756 72 L774 72 L774 132 L790 132" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aLz)"/>
+  <line x1="756" y1="150" x2="790" y2="150" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aLz)"/>
+  <path d="M756 224 L774 224 L774 168 L790 168" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aLz)"/>
+
+  <line x1="16" y1="282" x2="984" y2="282" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <text class="sMono sDim" x="16" y="304" font-size="10.5" letter-spacing="1.2">LA VUELTA</text>
+  <text class="sMono sDim" x="216" y="304" font-size="10.5">a los modelos no vuelve nada; al alumno, la flecha de arriba</text>
+
+  <rect x="540" y="328" width="216" height="64" rx="8" fill="var(--surface)" stroke="var(--alerta)" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text class="sTxt" x="554" y="353" font-size="12.5" font-weight="600">la memoria de experiencias</text>
+  <text class="sMono sDim" x="554" y="372" font-size="10.5">se escribe · nadie la lee</text>
+  <path d="M940 188 L940 372 L758 372" fill="none" stroke="var(--alerta)" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#aLzA)"/>
+
+  <rect x="262" y="328" width="232" height="64" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text class="sTxt" x="276" y="353" font-size="12.5" font-weight="600">los ficheros de medición</text>
+  <text class="sMono sDim" x="276" y="372" font-size="10.5">los lanza una persona</text>
+  <path d="M862 188 L862 418 L378 418 L378 394" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aLz)"/>
+
+  <rect x="16" y="328" width="200" height="64" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text class="sTxt" x="30" y="353" font-size="12.5" font-weight="600">el decisor</text>
+  <text class="sMono sDim" x="30" y="372" font-size="10.5">enciende o apaga cada canal</text>
+  <line x1="262" y1="360" x2="218" y2="360" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aLz)"/>
+  <line x1="104" y1="328" x2="104" y2="190" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aLz)"/>
+  <text class="sMono sDim" x="114" y="262" font-size="10.5">gobierna los canales,</text>
+  <text class="sMono sDim" x="114" y="276" font-size="10.5">no cambia el grafo</text>
+</svg>
+      </div>
+      <figcaption><b>La ida y la vuelta.</b> Arriba, lo que el grafo entrega a
+      cada pieza, con el número de consultas en que entrega algo. Abajo, lo
+      que se escribe después del veredicto. La flecha de arriba es del mismo
+      10-11: lo que Lean dice que usó vuelve al grafo como nodos encendidos,
+      para el alumno. De lo demás, el único camino cerrado pasa por una
+      persona: alguien lanza una medición, el decisor lee su cifra y enciende
+      o apaga un canal. El grafo curado cambia solo cuando se cura a
+      mano.</figcaption>
+    </figure>
+
+    <h3>La ida: cuatro canales</h3>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>canal</th><th>a quién llega</th><th>en cuántas consultas</th><th>qué se sabe de su efecto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>nombres comprobados</strong><span class="sub">en el prompt de formalización</span></td><td>el formalizador</td><td class="mono">292 de 394</td><td>Acierta los nombres: 21,5&nbsp;% contra 1,45&nbsp;% del nulo. Pero el modelo ya los sabía: de 970 nombres ofrecidos, usa 316 cuando se le ofrecen y 311 cuando no. Pruebas verificadas y fieles: 107 con ellos y 107 sin ellos (<a href="#medido">§16</a>).</td></tr>
+          <tr><td><strong>módulos de esos nombres</strong><span class="sub">en la cabecera del fichero</span></td><td>Lean</td><td class="mono">290 de 292</td><td>En 290 de las 292 consultas en que el grafo ofrece nombres, añade algún módulo que la cabecera fija no alcanza. Su efecto no está separado del de los nombres: las ramas grabadas quitan las dos cosas a la vez (ver abajo).</td></tr>
+          <tr><td><strong>contexto en el prompt de sistema</strong><span class="sub">conceptos, prerrequisitos, tácticas y estrategias vecinas, pilar</span></td><td>el formalizador, el que repara y el que explica</td><td class="mono">337 de 394</td><td><strong>Sin medir.</strong> Va en todas las ramas de todas las campañas, así que ninguna comparación lo aísla. No estaba en el catálogo del decisor.</td></tr>
+          <tr><td><strong>tácticas vecinas</strong><span class="sub">en el orden de la cascada</span></td><td>la cascada</td><td class="mono">191 de 191</td><td>No decide nada. El rankeador reordena después: sobre los 191 enunciados que quedaron en SORRY, la primera táctica cambia en 0 y el conjunto de tácticas en 0. Además, en fichero se dispara por una palabra: en 190 de los 191 entra porque la declaración dice <code>theorem</code> y hay un concepto que se llama <code>residue-theorem</code>. Sin esa palabra propone en 160, y la primera táctica sigue sin cambiar en ninguno.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Una señal en los errores, que no llega a las pruebas.</strong>
+    Las 285 consultas grabadas con y sin el vocabulario dejan ver algo más que
+    el 107 contra 107, si se miran los ERROR en vez de las pruebas:</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>cómo se compiló</th><th>ERROR con el vocabulario</th><th>ERROR sin él</th><th>solo sin · solo con</th><th><em>p</em></th></tr></thead>
+        <tbody>
+          <tr><td>lo servido aquel día: la cabecera recortada<span class="sub">las ramas difieren en los nombres y en sus módulos</span></td><td class="mono">28</td><td class="mono">44</td><td class="mono">30 · 14</td><td class="mono">0,023</td></tr>
+          <tr><td>las dos ramas con Mathlib entero<span class="sub">solo difieren en los nombres</span></td><td class="mono">13</td><td class="mono">24</td><td class="mono">20 · 9</td><td class="mono">0,061</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Con el vocabulario hay menos errores de compilación en las dos
+    lecturas. Pero es una lectura hecha después, una entre varias, y no la
+    regla de la campaña; donde la cabecera no interviene no pasa de
+    <em>p</em>&nbsp;=&nbsp;0,061; y repetir la campaña cambia cerca del
+    12&nbsp;% de las consultas. Y los errores que se evitan no se vuelven
+    pruebas: de los 30 de lo servido, con el vocabulario 17 quedan en SORRY y
+    13 verifican; y en sentido contrario, 7 consultas que verifican sin el
+    vocabulario dan ERROR con él. En pruebas verificadas, 23 contra
+    16 en lo servido (<em>p</em>&nbsp;=&nbsp;0,34) y 107 contra 107 con
+    Mathlib entero y el juez de fidelidad, que es la cifra que decide
+    (<a href="#medido">§16</a>). Desde el 07-11, además, el reintento con
+    Mathlib entero (<a href="#lean">§11</a>) recoge los errores de cabecera en
+    cualquier consulta, hable o no el grafo.</p>
+
+    <h3>El canal que no estaba en el catálogo</h3>
+
+    <p>Cada vez que el camino de formalización llama al modelo, el cliente
+    añade al prompt de sistema, bajo «Contexto actual», todo lo que el grafo
+    sacó de la consulta. Para «todo subgrupo de un grupo cíclico es cíclico»,
+    el modelo lee esto:</p>
+
+    <pre>Contexto actual:
+- relevant_skills: group-theory, subgroups-cosets, area-grouptheory
+- prerequisites: monoids, area-algebra, group-theory, zfc-axioms
+- suggested_tactics: tactic-simp, tactic-rewrite, tactic-aesop
+- proof_strategies: strategy-cases, strategy-inductive, strategy-forward
+- pillar: SET
+- mathlib_verificado: {'group-theory': 'Group, orderOf, IsCyclic', …}
+- task: lean_formalization</pre>
+
+    <p>El catálogo decía de esos campos que «no los leía nadie» y que las
+    aristas del grafo «morían en el diccionario». No era así: llegan al modelo
+    en cada llamada, con los identificadores en crudo y sin rótulo. Lo que sí
+    está apagado es otra cosa, el bloque que los repetiría en el prompt de
+    formalización, en inglés y diciendo qué son. Tres consecuencias:</p>
+
+    <ul>
+      <li><strong>El «107 contra 107» aísla los nombres, no el grafo.</strong>
+      La rama sin vocabulario quita los nombres y deja este contexto.</li>
+      <li><strong>El «+7,9 puntos» del sistema frente al modelo solo lo
+      incluye.</strong> Nadie sabe qué parte es suya, si alguna.</li>
+      <li><strong>Parte de lo que lleva es casi constante.</strong> Las
+      estrategias son el mismo trío en 321 de las 394 consultas, y las
+      tácticas el mismo conjunto en 183.</li>
+    </ul>
+
+    <p>Lo que se sirve no se ha cambiado: quitar el contexto sin medir sería
+    cambiar el sistema a ciegas. Se hizo lo que faltaba para poder medirlo. El
+    canal tiene ahora nombre en el catálogo,
+    <code>contexto_del_grafo_en_el_sistema</code>; lo gobierna el decisor, de
+    modo que el panel del alumno dice que corre; y la campaña tiene una rama
+    nueva, <code>sin-grafo</code>, que quita del camino todo lo que viene del
+    grafo: los nombres con sus módulos, este contexto y las tácticas vecinas.
+    Es la primera rama que mediría el grafo entero. No se ha corrido, porque
+    gasta API.</p>
+
+    <h3>La vuelta: qué se escribe tras el veredicto, y quién lo lee</h3>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>qué se escribe</th><th>quién lo lee</th><th>¿cierra un lazo?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>un registro de experiencia</strong><span class="sub">éxito o fracaso de cada consulta, en la memoria</span></td><td>Nadie. El camino servido no la consulta, y no se guarda en disco: el fichero de memoria es del 10-09.</td><td><span class="pill a">no</span></td></tr>
+          <tr><td><strong>la «táctica aprendida» del área</strong><span class="sub">la memoria de cada especialista</span></td><td>La cascada, como primera táctica. Pero lo que se apunta tras un éxito es la táctica por defecto del área, no la que cerró la prueba. Probado: antes de apuntar no devuelve nada; después devuelve <code>simp</code>, que es la de por defecto. Se pierde al reiniciar, y con el rankeador no cambia el orden en ninguno de los 191.</td><td><span class="pill a">no</span></td></tr>
+          <tr><td><strong>el 👍 o 👎 del alumno</strong></td><td>Cambia un registro de la primera memoria, que nadie lee.</td><td><span class="pill a">no</span></td></tr>
+          <tr><td><strong>la grabación de una campaña</strong><span class="sub">códigos y veredictos, en <code>data/</code></span></td><td>Las mediciones, y de ellas el decisor, en cada consulta (<a href="#decisor">§13</a>).</td><td><span class="pill v">sí</span><span class="sub">lo lanza una persona</span></td></tr>
+          <tr><td><strong>lo que Lean usó, decodificado al grafo</strong><span class="sub">desde el 10-11: los nodos del enunciado y de la prueba, en la traza de cada consulta</span></td><td>El alumno, en el panel y en el dibujo de su consulta. La traza la lee el informe de curación. Ningún modelo (<a href="#decodificacion">§23</a>).</td><td><span class="pill v">sí</span><span class="sub">para el alumno; no para los modelos</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Dentro de una misma consulta sí hay vueltas, y funcionan: el error de
+    Lean vuelve al modelo para que repare, hasta dos veces; el nombre que no
+    existe vuelve con su pista del índice de Mathlib; el ERROR de la cabecera
+    recortada vuelve como reintento con Mathlib entero; el SORRY va a la
+    cascada (<a href="#lean">§11</a>, <a href="#cascada">§12</a>). Ninguna de
+    esas vueltas pasa por el grafo, y ninguna deja nada para la consulta
+    siguiente.</p>
+
+    <h3>El lazo que sí pasaría por el grafo, medido antes de construirlo</h3>
+
+    <p>El candidato natural es una <strong>memoria por concepto</strong>: cada
+    prueba que Lean verifica se guarda bajo los conceptos de su enunciado, y a
+    una consulta nueva se le ofrece lo que usaron las pruebas verificadas de
+    sus mismos conceptos. Ahí el grafo haría de llave de la experiencia del
+    propio sistema. Antes de construirlo se midió su techo con las 133
+    pruebas verificadas el 29-10 que usan algún teorema de Mathlib, dejando
+    fuera cada vez la que se evalúa: ¿está alguno de los teoremas que usó
+    entre los 20 que la memoria le habría ofrecido?</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>qué 20 teoremas se ofrecen</th><th>pruebas en que acierta, de 133</th><th>solo esta · solo el control</th><th><em>p</em></th></tr></thead>
+        <tbody>
+          <tr><td><strong>control</strong>: los más usados por las otras pruebas, sin llave</td><td class="mono">29</td><td>—</td><td>—</td></tr>
+          <tr><td>llave: los conceptos que el emparejador saca de la <strong>consulta</strong></td><td class="mono">34</td><td class="mono">18 · 13</td><td class="mono">0,47</td></tr>
+          <tr><td>llave: los conceptos que anclan el <strong>enunciado formal</strong></td><td class="mono">40</td><td class="mono">19 · 8</td><td class="mono">0,052</td></tr>
+          <tr><td>la misma llave, barajada entre las otras pruebas<span class="sub">lo que da tener una llave cualquiera</span></td><td class="mono">17,8</td><td>—</td><td>—</td></tr>
+          <tr><td>llave: el libro del ejercicio<span class="sub">no es del grafo, y el alumno no lo dice</span></td><td class="mono">31</td><td class="mono">11 · 9</td><td class="mono">0,82</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>La regla, escrita antes de correr, pedía que alguna llave del grafo
+    acertara en más pruebas que el control con <em>p</em>&nbsp;&lt;&nbsp;0,05.
+    <strong>No se cumple</strong>: la llave de la consulta no se separa del
+    control, y la del enunciado se queda en el borde, 40 contra 29 con
+    <em>p</em>&nbsp;=&nbsp;0,052. Los conceptos del enunciado sí dicen algo de
+    qué teoremas se usan —mucho más que una llave barajada, 40 contra 17,8, y
+    más que el libro—, pero no lo bastante sobre una memoria sin llave para
+    pasar la regla. Así que <strong>no se construye</strong>. Y aunque la
+    hubiera pasado, acertar el teorema no es verificar más: es la lección de
+    los nombres, que el modelo ya sabía.</p>
+
+    <h3>Qué contesta esto</h3>
+
+    <ul>
+      <li><strong>Para explicar al alumno, el grafo funciona</strong>: qué
+      conceptos se vieron, qué nombres se ofrecieron y con qué garantía, qué
+      hace falta saber antes (<a href="#arquitectura">§5</a>). Y desde el
+      10-11 lo que se le enseña ya no son solo sus palabras: es lo que Lean
+      usó (<a href="#decodificacion">§23</a>).</li>
+      <li><strong>A los modelos les llega por tres canales vivos</strong>, y
+      lo medido es esto: una señal de menos errores de compilación, que no
+      es concluyente, y ninguna prueba verificada de más. Uno de los tres, el
+      contexto en el prompt de sistema, no se ha medido nunca.</li>
+      <li><strong>Hacia los modelos no hay retroalimentación que pase por el
+      grafo.</strong> Los tres retornos que el código tenía no actúan, y el
+      lazo que se podía construir no pasó su regla. La vuelta que sí hay es
+      la del alumno.</li>
+      <li><strong>Lo que falta para cerrar la pregunta</strong> es una
+      medición: el sistema completo contra la rama <code>sin-grafo</code>.</li>
+    </ul>
+
+    <div class="nota">
+      <b>Dónde está cada cosa</b>
+      <p>La medición: <code>scripts/lazos_del_carcaj.py</code>, con su regla en
+      la cabecera, y <code>data/lazos_del_carcaj_2026-11-10.json</code>. Lo
+      que se afirma del código lo vuelve a leer
+      <code>tests/test_lazos_del_carcaj.py</code>: si alguien conecta la
+      memoria o cambia lo que se apunta, el test falla y esta sección hay que
+      rehacerla. La rama <code>sin-grafo</code> está en
+      <code>scripts/campana_de_grabacion.py</code>.</p>
+    </div>
+  </section>
+
+  <section id="decodificacion">
+    <div class="head"><span class="num">23</span><h2>Del <span class="g">grafo</span> a Lean y de <span class="v">Lean</span> al grafo</h2></div>
+
+    <p>El panel del alumno tiene un paso que dice qué conceptos del grafo
+    tocó su consulta. Hasta el 10-11-2026 ese paso salía de las
+    <em>palabras</em> de la consulta: el emparejador las buscaba en el grafo
+    antes de que Lean corriera, y nadie lo corregía después con lo que Lean
+    había aceptado. El alumno veía lo que el sistema creyó al empezar, no lo
+    que pasó.</p>
+
+    <p>Para que vea lo que pasó hacen falta dos flechas entre el grafo y
+    Lean. <strong>Codificar</strong>: de cada nodo, las constantes de Lean que
+    lo denotan. <strong>Decodificar</strong>: de lo que Lean dice que usó una
+    prueba, los nodos del grafo. La primera ya existía. La segunda es de ese
+    día, y con ella lo que se enseña, se dibuja y se guarda es lo que Lean
+    usó de verdad.</p>
+
+    <figure>
+      <div class="marco">
+<svg role="img" aria-label="Las dos flechas entre el grafo y Lean. Arriba, codificar: del nodo subgroups-cosets sale una flecha hacia su ancla, la constante Subgroup; del nodo group-theory, hacia las suyas, Group, Subgroup, orderOf, IsCyclic y otras. Son 172 nodos con denotación y 368 constantes; 22 denotan más de un nodo, y 195 nodos no tienen denotación y Lean no puede encenderlos. Abajo, decodificar, con el teorema de Lagrange ya verificado: Lean dice qué constantes usa el enunciado y cuáles la prueba. Group y Subgroup, del enunciado, son anclas y encienden group-theory y subgroups-cosets: es la regla 1. El lema Subgroup.card_subgroup_dvd_card, de la prueba, enciende los mismos nodos porque su enunciado menciona Group y Subgroup: es la regla 2. Nat.card no la nombra ningún nodo: queda fuera del grafo, en la cola de curación. Nat es un tipo de número: se dice dónde vive y no enciende nada. La divisibilidad, las instancias y la lógica son maquinaria." viewBox="0 0 1000 424" style="min-width:760px">
+  <defs>
+    <marker id="aDc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+    <marker id="aDcG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--grafo)"/></marker>
+    <marker id="aDcL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--lean)"/></marker>
+    <marker id="aDcA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--alerta)"/></marker>
+  </defs>
+
+  <text class="sMono sDim" x="16" y="22" font-size="10.5" letter-spacing="1.2">CODIFICAR · DEL GRAFO A LEAN</text>
+
+  <rect x="16" y="38" width="196" height="40" rx="8" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
+  <text class="sMono" x="30" y="63" font-size="11.5">subgroups-cosets</text>
+  <line x1="212" y1="58" x2="398" y2="58" stroke="var(--grafo)" stroke-width="1.4" marker-end="url(#aDcG)"/>
+  <text class="sMono sDim" x="262" y="51" font-size="10.5">sus anclas</text>
+  <rect x="400" y="38" width="130" height="40" rx="8" fill="var(--lean-soft)" stroke="var(--lean)" stroke-width="1.4"/>
+  <text class="sMono" x="414" y="63" font-size="11.5">Subgroup</text>
+
+  <rect x="16" y="92" width="196" height="40" rx="8" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
+  <text class="sMono" x="30" y="117" font-size="11.5">group-theory</text>
+  <line x1="212" y1="112" x2="398" y2="112" stroke="var(--grafo)" stroke-width="1.4" marker-end="url(#aDcG)"/>
+  <rect x="400" y="92" width="330" height="40" rx="8" fill="var(--lean-soft)" stroke="var(--lean)" stroke-width="1.4"/>
+  <text class="sMono" x="414" y="117" font-size="11.5">Group · Subgroup · orderOf · IsCyclic · …</text>
+
+  <text class="sMono" x="760" y="50" font-size="10.5">172 nodos con denotación</text>
+  <text class="sMono" x="760" y="67" font-size="10.5">368 constantes de Lean</text>
+  <text class="sMono sDim" x="760" y="84" font-size="10.5">22 denotan más de un nodo</text>
+  <text class="sMono sDim" x="760" y="108" font-size="10.5">195 nodos sin denotación:</text>
+  <text class="sMono sDim" x="760" y="125" font-size="10.5">Lean no puede encenderlos</text>
+
+  <line x1="16" y1="152" x2="984" y2="152" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <text class="sMono sDim" x="16" y="176" font-size="10.5" letter-spacing="1.2">DECODIFICAR · DE LEAN AL GRAFO</text>
+
+  <rect x="16" y="192" width="300" height="104" rx="8" fill="var(--lean-soft)" stroke="var(--lean)" stroke-width="1.4"/>
+  <text class="sMono" x="28" y="216" font-size="10.5">theorem lagrange (H : Subgroup G) :</text>
+  <text class="sMono" x="28" y="234" font-size="10.5">    Nat.card H ∣ Nat.card G :=</text>
+  <text class="sMono" x="28" y="252" font-size="10.5">  Subgroup.card_subgroup_dvd_card H</text>
+  <text class="sMono sDim" x="28" y="280" font-size="10.5">verificado por Lean</text>
+  <text class="sMono sDim" x="16" y="318" font-size="10.5">una orden al final del fichero: Lean dice</text>
+  <text class="sMono sDim" x="16" y="334" font-size="10.5">qué constantes usa el enunciado</text>
+  <text class="sMono sDim" x="16" y="350" font-size="10.5">y cuáles la prueba ya elaborada</text>
+
+  <text class="sMono sDim" x="352" y="204" font-size="10">del enunciado</text>
+  <text class="sMono" x="352" y="222" font-size="11.5">Group · Subgroup</text>
+  <line x1="486" y1="218" x2="756" y2="218" stroke="var(--lean)" stroke-width="1.4" marker-end="url(#aDcL)"/>
+  <text class="sMono sDim" x="536" y="211" font-size="10.5">regla 1 · son anclas</text>
+
+  <text class="sMono sDim" x="352" y="252" font-size="10">de la prueba</text>
+  <text class="sMono" x="352" y="270" font-size="11.5">Subgroup.card_subgroup_dvd_card</text>
+  <text class="sMono sDim" x="352" y="287" font-size="10.5">regla 2 · su enunciado menciona Group y Subgroup</text>
+  <path d="M592 266 L720 266 L720 240 L756 240" fill="none" stroke="var(--lean)" stroke-width="1.4" marker-end="url(#aDcL)"/>
+
+  <rect x="758" y="196" width="226" height="62" rx="8" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
+  <text class="sMono" x="772" y="221" font-size="11.5">group-theory</text>
+  <text class="sMono" x="772" y="243" font-size="11.5">subgroups-cosets</text>
+
+  <text class="sMono" x="352" y="328" font-size="11.5">Nat.card</text>
+  <line x1="420" y1="324" x2="756" y2="324" stroke="var(--alerta)" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#aDcA)"/>
+  <text class="sMono sDim" x="470" y="317" font-size="10.5">ningún nodo la nombra</text>
+  <rect x="758" y="306" width="226" height="36" rx="8" fill="var(--surface)" stroke="var(--alerta)" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text class="sMono" x="772" y="329" font-size="10.5">fuera del grafo · a curar</text>
+
+  <text class="sMono" x="352" y="376" font-size="11.5">Nat</text>
+  <line x1="384" y1="372" x2="756" y2="372" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#aDc)"/>
+  <text class="sMono sDim" x="470" y="365" font-size="10.5">un tipo de número</text>
+  <rect x="758" y="354" width="226" height="36" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text class="sMono" x="772" y="377" font-size="10.5">vive en ℕ · no enciende nodo</text>
+
+  <text class="sMono sDim" x="352" y="412" font-size="10.5">∣, las instancias y la lógica son maquinaria: se cuentan y no se listan</text>
+</svg>
+      </div>
+      <figcaption><b>Las dos flechas, con el teorema de Lagrange.</b> Arriba,
+      lo que ya había: cada nodo con denotación tiene sus anclas. Abajo, lo
+      nuevo: Lean dice qué usó, y dos reglas exactas lo llevan a los nodos. Lo
+      que ningún nodo nombra no se esconde: se dice, y es la cola de
+      curación.</figcaption>
+    </figure>
+
+    <h3>Quién lee el Lean: Lean</h3>
+
+    <p>Decodificar leyendo el texto del código pierde dos cosas. Una es lo
+    que la notación esconde: <code>ℝ</code>, <code>∑</code> o
+    <code>‖x‖</code> no son <code>Real</code>, <code>Finset.sum</code> ni
+    <code>Norm.norm</code>. La otra es lo que una táctica usó por dentro: de
+    un <code>simp</code> el texto no dice qué lemas cerraron la prueba. La
+    prueba ya elaborada sí lo dice, y esa solo la tiene Lean.</p>
+
+    <p>Por eso no se lee el texto. Al final de cada fichero que se compila,
+    detrás de la auditoría de axiomas (<a href="#lean">§11</a>), va una
+    orden que recorre todo lo que el fichero dejó declarado. De cada
+    declaración dice las constantes de su enunciado y las de su prueba. De
+    cada teorema de Mathlib que la prueba usa, las constantes de <em>su</em>
+    enunciado. Si esa orden fallara, el veredicto no cambia: la marca de la
+    auditoría ya ha llegado, y el alumno pierde ese paso del panel y nada
+    más.</p>
+
+    <h3>Las dos reglas</h3>
+
+    <ul>
+      <li><strong>Regla 1.</strong> Una constante que es ancla de un nodo
+      enciende ese nodo.</li>
+      <li><strong>Regla 2.</strong> Un teorema de Mathlib usado en la prueba
+      enciende los nodos cuyas anclas aparecen en su enunciado. Es la misma
+      definición de fibra que ya usa la teoría de cada concepto
+      (<a href="https://claude.ai/artifact/Ey61pBuj6qham2pFf8G8DK">anatomía
+      del grafo</a>), calculada por Lean en el momento.</li>
+    </ul>
+
+    <p>Las dos son exactas, y no hay tercera. <code>Subgroup.index</code> no
+    enciende nada por llamarse así, y no se adivina por palabras. Tres cosas
+    no encienden ningún nodo, y cada una se dice aparte:</p>
+
+    <ul>
+      <li><strong>Los tipos de número</strong> (ℝ, ℕ, ℤ, ℚ, ℂ). Dicen dónde
+      viven los números y salen en casi todo: con ellos, 145 de 150 estados
+      se etiquetaban solo con el tipo de número (<a href="#lazo">§19</a>). El
+      panel los da como «vive en».</li>
+      <li><strong>La maquinaria</strong>: instancias de clases, la notación
+      (<code>+</code>, <code>≤</code>), la lógica y los lemas internos de las
+      tácticas. Un <code>ring</code> sobre ℕ usa lemas que mencionan
+      <code>CommSemiring</code>; decir por eso que la prueba habla de anillos
+      sería contar cómo está hecha la táctica, no la prueba.</li>
+      <li><strong>Lo que está fuera del grafo</strong>: definiciones y lemas
+      de Mathlib que Lean usó y ningún nodo nombra. Se listan tal cual.</li>
+    </ul>
+
+    <h3>La comprobación: la ida y vuelta, pasando por Lean</h3>
+
+    <p>Codificar un nodo y decodificar lo que sale tiene que devolver el
+    nodo. Eso, por sí solo, es por construcción: decodificar es la tabla de
+    las anclas leída al revés. Lo que hay que comprobar es lo que pasa por
+    Lean: que Lean conoce cada ancla con ese mismo nombre, y que la orden la
+    devuelve. Para eso cada ancla se declara en un fichero, se compila, y lo
+    que Lean dice se decodifica. Los tests repiten la vuelta ancla por ancla,
+    sin Lean.</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>la ida y vuelta por Lean</th><th>cuenta</th></tr></thead>
+        <tbody>
+          <tr><td>nodos con denotación, de los 367 del grafo</td><td class="mono">172</td></tr>
+          <tr><td>anclas distintas<span class="sub">22 denotan más de un nodo: ahí Lean no distingue entre ellos</span></td><td class="mono">368</td></tr>
+          <tr><td><strong>anclas que Lean conoce con ese nombre</strong></td><td class="mono">368</td></tr>
+          <tr><td>vuelven a su nodo</td><td class="mono">363</td></tr>
+          <tr><td>son tipos de número, y por regla no encienden nada<span class="sub"><code>Real</code>, <code>Nat</code>, <code>Int</code>, <code>Rat</code>, <code>Complex</code>; ningún nodo depende solo de ellas</span></td><td class="mono">5</td></tr>
+          <tr><td>no vuelven</td><td class="mono">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Quedan fuera 195 nodos: no tienen denotación, así que Lean no puede
+    encenderlos. Cuando las palabras del alumno activan uno de esos, el
+    panel dice que no puede confirmarse ni desmentirse. Uno más,
+    <code>brownian-motion</code>, tiene un ancla que el Mathlib fijado
+    todavía no trae.</p>
+
+    <h3>Lo que ve el alumno</h3>
+
+    <p>El paso de antes se llama ahora «qué activaron tus palabras», y dice
+    que es anterior a Lean. Detrás del veredicto hay un paso nuevo, «qué usó
+    Lean de verdad, en el grafo», que compara los dos. Para el teorema de
+    Lagrange, con una consulta cuyas palabras activaron tres conceptos:</p>
+
+    <pre>Qué usó Lean de verdad, en el grafo
+El enunciado habla de group theory, subgroups cosets.
+  - de lo que activaron tus palabras, Lean confirmó: subgroups cosets
+  - lo activaron tus palabras y Lean no lo usó: cardinals, quotient groups
+  - el enunciado que Lean aceptó habla de esto, y tus palabras no lo
+    habían activado: group theory
+  - la prueba se apoya en los lemas de Mathlib
+    Subgroup.card_subgroup_dvd_card (habla de group theory, subgroups cosets)
+  - fuera del grafo —Lean lo usó y ningún nodo lo nombra todavía—: Nat.card
+  - vive en: ℕ</pre>
+
+    <p>Debajo va el dibujo: el trozo del grafo que tocó la consulta, con las
+    flechas curadas que hay entre esos nodos. En verde, lo que activaron las
+    palabras y Lean usó. En azul, lo que dice el enunciado que Lean aceptó.
+    En azul apagado, a lo que solo llega la prueba por un lema. En gris, lo
+    que solo activaron las palabras. Si Lean no aceptó ningún enunciado, el
+    paso dice que no consta, y lo de arriba sigue siendo solo las
+    palabras.</p>
+
+    <h3>Cuánto se parecía lo que se enseñaba a lo que Lean usó</h3>
+
+    <p>Se midió sobre las 162 pruebas que Lean verificó en la campaña del
+    29-10, una por consulta, vueltas a compilar con la orden y con Mathlib
+    entero. Lean las decodifica todas; una, el ejercicio 2.26 de Pugh, no
+    compila así y cuenta solo por su enunciado. Los conceptos «de las
+    palabras» son los que saca el emparejador de hoy, que coinciden con los
+    grabados aquel día en 159 de 161.</p>
+
+    <div class="tabla">
+      <table>
+        <thead><tr><th>sobre 162 pruebas verificadas</th><th>cuenta</th></tr></thead>
+        <tbody>
+          <tr><td>conceptos que activaron las palabras: lo que veía el alumno</td><td class="mono">463</td></tr>
+          <tr><td>de ellos, sin denotación en Lean<span class="sub">no pueden confirmarse nunca; 129 son nodos de área</span></td><td class="mono">147</td></tr>
+          <tr><td><strong>de los otros 316, Lean los usó</strong><span class="sub">en el enunciado o en la prueba: el 37&nbsp;%; solo en el enunciado, 108</span></td><td class="mono">118</td></tr>
+          <tr><td>pruebas con conceptos de las palabras y nodos de Lean</td><td class="mono">134</td></tr>
+          <tr><td>de ellas, sin ningún concepto en común<span class="sub">coinciden en alguno 81; exactamente, 1; contando solo el enunciado, 45 de 122</span></td><td class="mono">53</td></tr>
+          <tr><td>nodos que enciende Lean<span class="sub">296 por el enunciado; la prueba añade 320</span></td><td class="mono">616</td></tr>
+          <tr><td>pruebas donde algún lema de Mathlib usado tiene nodo<span class="sub">853 lemas usados; 675 con nodo</span></td><td class="mono">141</td></tr>
+          <tr><td>fuera del grafo: definiciones y lemas distintos</td><td class="mono">170 · 127</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>De cada cuatro conceptos que el panel enseñaba, Lean había usado uno.
+    La cuenta justa quita los 147 que no tienen denotación, casi todos nodos
+    de área: de los 316 que Lean sí podía confirmar, usó 118, algo más de un
+    tercio. Un ejemplo de los 53: en un ejercicio de Munkres sobre
+    aplicaciones cociente, las palabras activaron «grupos cociente» y
+    «anillos cociente», y Lean usó topología y conjuntos. Leyendo el texto
+    del código en vez de preguntar a Lean salían cifras parecidas, 129
+    confirmados y 50 pruebas sin nada en común; esa lectura es más generosa,
+    porque cuenta prefijos de nombre y tipos de número.</p>
+
+    <div class="nota a">
+      <b>Lo que hay que leer con cuidado</b>
+      <p>La prueba enciende más nodos que el enunciado, y la mayoría, 264 de
+      los 320 que añade, llega solo por la regla 2, muchos por lemas
+      generales. Los más
+      encendidos son teoría de grupos (70 pruebas), conjuntos (56) y
+      topología (50), pero también monoides (38) y semigrupos (37), que no
+      salen de ningún enunciado: <code>mul_one</code>, usado en 18 pruebas,
+      enciende «semigrupos». Es verdad, y no es de lo que trata el
+      ejercicio. Por eso el panel separa lo que dice el enunciado de aquello
+      en lo que se apoya la prueba, y el dibujo lo pinta más apagado.</p>
+      <p>Para la cifra que importa apenas cuenta: de las 118 confirmaciones,
+      108 vienen del enunciado. Sin la regla 2 serían 113, y las pruebas sin
+      nada en común, 48 de 128.</p>
+    </div>
+
+    <h3>La cola de curación</h3>
+
+    <p>Lo que queda fuera del grafo dice qué le falta. Las definiciones que
+    más pruebas usan y ningún nodo nombra: <code>nhds</code> (15),
+    <code>Set.Nonempty</code> (13), <code>setOf</code> (12),
+    <code>Subgroup.Normal</code> (9), <code>AddMonoidWithOne</code> (9),
+    <code>abs</code> (8),
+    <code>Real.sqrt</code> (7), <code>IsClosed</code> (7),
+    <code>MulEquiv</code> (6), <code>ContinuousOn</code> (6) y
+    <code>closure</code> (6). Es una propuesta, no un cambio: el grafo se
+    cura a mano, y qué entra lo decide quien lo cura.</p>
+
+    <h3>Lo que esto no hace</h3>
+
+    <ul>
+      <li><strong>No apoya a los modelos.</strong> Lo decodificado queda en
+      una traza por consulta, y esa traza la lee el informe de curación.
+      Ningún modelo la lee. Es el sustrato de la memoria por concepto de la
+      <a href="#lazos">§22</a>, que sigue sin construirse.</li>
+      <li><strong>No cambia el grafo curado.</strong> Enciende nodos para una
+      consulta; no añade ni quita nada.</li>
+      <li><strong>No está medido con alumnos.</strong> La ida y vuelta dice
+      que cada nodo encendido está respaldado por una constante que Lean
+      usó. No dice que esa explicación le sirva a quien pregunta.</li>
+      <li><strong>Si Lean rechaza el enunciado, no hay lectura.</strong> Con
+      un <code>sorry</code> en la prueba sí la hay: del enunciado y de lo que
+      se llegó a escribir.</li>
+    </ul>
+
+    <div class="nota">
+      <b>Dónde está cada cosa</b>
+      <p>La orden que le pregunta a Lean:
+      <code>nucleo/lean/constantes_usadas.py</code>. Las dos flechas, el
+      dibujo y la traza: <code>nucleo/graph/codificacion.py</code>. El paso
+      del panel: <code>nucleo/explicabilidad.py</code>. La medición, con la
+      ida y vuelta por Lean: <code>scripts/lo_que_lean_uso.py</code> y
+      <code>data/lo_que_lean_uso_2026-11-10.json</code>. Lo vigila
+      <code>tests/test_codificacion.py</code>. En el catálogo del decisor es
+      <code>lo_que_lean_uso_en_el_grafo</code>.</p>
     </div>
   </section>
 

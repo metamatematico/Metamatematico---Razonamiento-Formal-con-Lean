@@ -1,9 +1,11 @@
 """
 Consultores Avanzados
 =====================
-Módulo para matemáticos expertos. Genera artefactos verificables:
-archivos .lean, scripts Python, trazas de auditoría, con verificación
-automática en Lean 4.
+Una llamada al modelo escribe N candidatos —su .lean, su estrategia y, si el
+problema lo pide, un script de Python—; Lean compila cada .lean y una fórmula
+fija los ordena. Los scripts solo se ejecutan si se pulsa «Ejecutar solver».
+Este camino no usa el grafo de conceptos para escribir; lo que Lean usó de
+cada candidato sí se lleva al grafo y a Mathlib, en el panel y en el informe.
 """
 from __future__ import annotations
 
@@ -35,9 +37,14 @@ h1, h2, h3 { color: #c9d1d9; }
 # ─── Botón volver ─────────────────────────────────────────────────────────────
 st.title("🔭 Consultores Avanzados")
 st.markdown(
-    "Genera **N artefactos matemáticos verificables**: archivos `.lean` autocontenidos, "
-    "skeletons de demostración, scripts Python para verificación numérica, y trazas de "
-    "auditoría completas. Cada candidato se verifica automáticamente en **Lean 4**."
+    "**Una sola llamada al modelo** escribe **N candidatos**: cada uno con su archivo "
+    "`.lean`, una estrategia de prueba en palabras y, si el problema lo pide, un script "
+    "de Python. **Lean compila cada `.lean`**; los scripts de Python solo se ejecutan "
+    "si pulsas «Ejecutar solver». Los candidatos se ordenan con una fórmula fija.\n\n"
+    "A diferencia del chat, aquí el modelo escribe **sin el grafo de conceptos**, sin "
+    "traducir la pregunta y sin rondas de reparación con el error de Lean. Lo que Lean "
+    "usó de cada candidato sí se lleva al grafo y a Mathlib: lo ves en el panel de cada "
+    "candidato y en su informe en PDF."
 )
 
 # ─── Nucleo — compartido con app.py ───────────────────────────────────────────
@@ -88,8 +95,11 @@ import os as _os
 
 _PROVIDERS_CA = {
     "Anthropic": {
+        # `claude-haiku-5-5` se ofrece desde el 13-11-2026; va al final para no
+        # cambiar el que sale elegido en esta página.
         "models": ["claude-opus-5", "claude-sonnet-5",
-                   "claude-haiku-4-5-20251001", "claude-sonnet-4-6"],
+                   "claude-haiku-4-5-20251001", "claude-sonnet-4-6",
+                   "claude-haiku-5-5"],
         "key_label": "Anthropic API Key",
         "key_placeholder": "sk-ant-...",
         "key_help": "Obtener en console.anthropic.com",
@@ -175,7 +185,13 @@ with st.sidebar:
             key="_ca_api_key_input",
         )
 
-    ca_model = st.selectbox("Modelo", ca_cfg["models"], key="_ca_model")
+    # el modelo del chat, o el barato: ver la nota en `pages/2_Verificador.py`
+    _modelos_ca = ca_cfg["models"]
+    _pref_ca = st.session_state.get("_model")
+    _idx_ca = (_modelos_ca.index(_pref_ca) if _pref_ca in _modelos_ca
+               else _modelos_ca.index("claude-haiku-5-5") if "claude-haiku-5-5" in _modelos_ca
+               else 0)
+    ca_model = st.selectbox("Modelo", _modelos_ca, index=_idx_ca, key="_ca_model")
     ca_max_tokens = st.slider(
         "Tokens máx.", 512, 8192,
         st.session_state.get("_max_tokens", 4096),
@@ -303,7 +319,8 @@ col_type.metric("Tipo de petición", result.request_type.value.capitalize())
 n_verified = sum(
     1 for rc in result.ranked_candidates if rc.candidate.lean_verified is True
 )
-col_verified.metric("Candidatos verificados en Lean", f"{n_verified}/{len(result.ranked_candidates)}")
+col_verified.metric("Aceptados por Lean, sin sorry",
+                    f"{n_verified}/{len(result.ranked_candidates)}")
 best_score = result.best.metrics.total_score if result.best else 0.0
 col_total.metric("Puntuación del mejor", f"{best_score:.2f}")
 
@@ -342,10 +359,12 @@ for tab, rc in zip(tabs, result.ranked_candidates):
         mc1.metric("Puntuación total", f"{m.total_score:.2f}")
         mc2.metric("Completitud", f"{m.completeness:.0%}")
         mc3.metric("Lean score", f"{m.lean_score:.2f}")
+        # por lo que CONTESTÓ Lean: un candidato que compila con `sorry` salía
+        # en rojo, como si no compilara (15-11-2026)
         badge_color = (
-            "badge-ok" if cand.lean_verified and cand.sorry_count == 0
-            else "badge-warn" if cand.lean_verified
-            else "badge-err" if cand.lean_verified is False
+            "badge-ok" if cand.lean_status == "SUCCESS" or (cand.lean_verified and not cand.lean_status)
+            else "badge-warn" if cand.lean_status in ("SORRY", "TIMEOUT", "NOT_AVAILABLE")
+            else "badge-err" if cand.lean_status or cand.lean_verified is False
             else "badge-pend"
         )
         mc4.markdown(
@@ -492,6 +511,31 @@ for tab, rc in zip(tabs, result.ranked_candidates):
             _download_files[f"solver_{rc.rank}.py"] = cand.solver_script.encode()
         if cand.verification_bridge:
             _download_files[f"bridge_{rc.rank}.py"] = cand.verification_bridge.encode()
+
+        # EL RASTRO DE ESTE CANDIDATO Y SU INFORME (15-11-2026): lo que Lean
+        # dijo que usó, llevado al grafo y a Mathlib con las mismas reglas que
+        # en el chat, y el proceso dicho entero —una llamada, sin grafo—.
+        try:
+            from nucleo.consultores.explicacion import explicacion_del_candidato
+            from nucleo.utils.panel_app import boton_pdf, pinta_explicacion
+            _ex_c = explicacion_del_candidato(nucleo, result, rc)
+            pinta_explicacion(_ex_c, titulo="🔍 El rastro de este candidato")
+            _respuesta_c = "\n\n".join(x for x in (
+                result.executive_summary,
+                ("## Estrategia de este candidato\n\n" + cand.proof_skeleton)
+                if cand.proof_skeleton else "",
+            ) if x)
+            boton_pdf(
+                consulta=result.query, respuesta=_respuesta_c, explic=_ex_c,
+                veredicto=_ex_c.get("veredicto", ""), modelo=ca_model,
+                lean_code=cand.lean_file,
+                origen="consultores",
+                encargo="candidato %d de %d" % (rc.rank, len(result.ranked_candidates)),
+                clave=f"_pdf_cand_{rc.rank}",
+                fichero=f"consultores_candidato_{rc.rank}.pdf",
+                etiqueta=f"⬇️ Informe en PDF (candidato #{rc.rank})")
+        except Exception as _ex_err:
+            st.caption(f"Informe no disponible: {_ex_err}")
 
         if _download_files:
             buf = io.BytesIO()

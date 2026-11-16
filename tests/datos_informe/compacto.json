@@ -1,0 +1,919 @@
+{
+"consulta": "Demuestra que un espacio métrico compacto es completo",
+"respuesta": "## La demostración\n\nSea $(X, d)$ un espacio métrico compacto y sea $(u_n)$ una sucesión de Cauchy en $X$. Hay que encontrar un punto $a \\in X$ con $u_n \\to a$.\n\n- **Paso 1: una subsucesión convergente.** En un espacio métrico compacto toda sucesión tiene una subsucesión convergente: existen $a \\in X$ y $\\varphi : \\mathbb{N} \\to \\mathbb{N}$ estrictamente creciente con $u_{\\varphi(n)} \\to a$.\n- **Paso 2: una sucesión de Cauchy con una subsucesión convergente converge.** Dado $\\varepsilon > 0$, tomamos $N$ tal que $d(u_m, u_n) < \\varepsilon/2$ si $m, n \\ge N$, y $k \\ge N$ con $d(u_{\\varphi(k)}, a) < \\varepsilon/2$. Como $\\varphi(k) \\ge k \\ge N$, para todo $n \\ge N$\n  $$d(u_n, a) \\le d(u_n, u_{\\varphi(k)}) + d(u_{\\varphi(k)}, a) < \\frac{\\varepsilon}{2} + \\frac{\\varepsilon}{2} = \\varepsilon.$$\n\nLuego $u_n \\to a$, y $X$ es completo.\n\n## Qué queda demostrado, exactamente\n\nPara todo tipo $X$ con una estructura de espacio métrico y compacto, $X$ es completo: toda sucesión de Cauchy converge. La compacidad se usa una sola vez, en el paso 1.\n\n## Cómo lo comprueba Lean\n\n`Metric.complete_of_cauchySeq_tendsto` reduce la completitud a las sucesiones de Cauchy; `CompactSpace.tendsto_subseq` da la subsucesión, y `tendsto_nhds_of_cauchySeq_of_subseq` cierra el paso 2.\n\n---\n\n**Lean 4 ✓ — prueba verificada formalmente** · área: `topology`\n\n```lean\nimport Mathlib.Topology.MetricSpace.Defs\nimport Mathlib.Topology.Defs.Filter\nimport Mathlib.Topology.MetricSpace.Basic\nimport Mathlib.Topology.Sequences\nimport Mathlib.Topology.MetricSpace.Cauchy\n\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Algebra.Order.Field.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Topology.Basic\nopen Real\nset_option relaxedAutoImplicit false\nopen Filter Topology\n\ntheorem compact_metric_space_is_complete {X : Type*} [MetricSpace X] [CompactSpace X] :\n    CompleteSpace X := by\n  apply Metric.complete_of_cauchySeq_tendsto\n  intro u hu\n  obtain ⟨a, φ, hφ, hlim⟩ := CompactSpace.tendsto_subseq u\n  exact ⟨a, tendsto_nhds_of_cauchySeq_of_subseq hu hφ.tendsto_atTop hlim⟩\n```",
+"veredicto": "verificado",
+"area": "topology",
+"explic": {
+"pasos": [
+{
+"clave": "idioma",
+"titulo": "Lo primero: tu pregunta se tradujo al inglés",
+"detalle": "todo el aparato es inglés —las palabras clave del grafo, los 183 433 hechos de Mathlib y el propio Lean—, así que la consulta se traduce **una sola vez, al entrar**, con un modelo local que no cuesta nada por consulta. La notación matemática se extrae antes y se vuelve a poner después, porque un traductor general convierte `\\sin x` en `\\without x`.",
+"items": [
+"escribiste: Demuestra que un espacio métrico compacto es completo",
+"el sistema leyó: Proves that a compact metric space is complete"
+],
+"respaldo": "sobre 200 enunciados con notación se protegieron 15 014 caracteres y se expusieron 653, con hueco en 21 de los 200: la protección no es perfecta y por eso se dice"
+},
+{
+"clave": "entendi",
+"titulo": "Qué entendí de tu consulta",
+"detalle": "la coloqué en **topología**.",
+"items": [],
+"respaldo": "el área se acierta el 62,1 % de las veces con exactitud equilibrada, frente al 33,3 % de responder siempre la clase mayoritaria"
+},
+{
+"clave": "grafo",
+"titulo": "Qué activaron tus palabras en el grafo de conceptos",
+"detalle": "3 conceptos, por coincidencia de palabras sobre los nodos del grafo. Es lo que se le pasó al modelo antes de que Lean dijera nada.",
+"items": [
+"Espacios métricos",
+"Compacidad",
+"Área · Topología"
+],
+"respaldo": ""
+},
+{
+"clave": "vocabulario",
+"titulo": "Qué nombres de Mathlib se le pasaron al modelo",
+"detalle": "comprobados uno a uno con `#check` antes de ofrecerlos.",
+"items": [
+"MetricSpace",
+"CompactSpace, IsCompact",
+"Metric.complete_of_cauchySeq_tendsto",
+"MetricSpace"
+],
+"respaldo": "de lo que el grafo ofrece contra ProofNet se usa de verdad el 23,9 %, frente al 1,45 % de ofrecer los identificadores más frecuentes sin mirar la consulta"
+},
+{
+"clave": "modulos",
+"titulo": "Qué trozos de Mathlib se le dieron a Lean",
+"detalle": "`import Mathlib` entero cuesta unos 24 segundos por prueba; importando sólo lo que hace falta baja a unos 11. Por eso Lean no ve Mathlib entera.",
+"items": [
+"Mathlib.Topology.MetricSpace.Defs",
+"Mathlib.Topology.Defs.Filter",
+"Mathlib.Topology.MetricSpace.Cauchy"
+],
+"respaldo": "son los módulos de los nombres que el grafo ofreció, y van siempre: sin ellos, 282 de las 284 consultas que reciben un nombre reciben alguno que Lean no puede resolver. Proponer además módulos vecinos del grafo se midió —18 de 20, los mismos que un conjunto fijo de tres— y se quitó"
+},
+{
+"clave": "decisor",
+"titulo": "Qué capacidades corrieron",
+"detalle": "cada una corre sólo si su evidencia gana a su modelo nulo; las que midieron peor que no hacer nada se quitaron del código, y queda su cifra.",
+"items": [
+"revision_de_sintaxis — mira si la notación de la consulta está bien escrita y avisa de delimitadores descasados antes de formalizar",
+"clasificacion_por_palabras_clave — asigna un area contando palabras clave, para elegir agente",
+"nombres_de_mathlib_en_el_prompt — inyecta nombres de Mathlib verificados en el prompt de formalización",
+"mapas_de_mathlib_en_el_prompt — añade al prompt de formalización los nombres de los mapas curados de Mathlib cuyos temas nombra la pregunta",
+"contexto_del_grafo_en_el_sistema — pone en el prompt de sistema de cada llamada al modelo lo que el grafo saca de la consulta: los conceptos emparejados, sus prerrequisitos, las tácticas y estrategias vecinas y el pilar",
+"premisas_hibridas — elige qué premisas de Mathlib ofrecer combinando léxico y frecuencia",
+"cascada_por_estado — aplica la cascada al estado de cada sorry en una sesión de Lean viva, en vez de compilar un fichero por sorry; el fichero sigue confirmando cada cierre",
+"mathlib_entero_ante_error — si la cabecera recortada da ERROR, vuelve a compilar con `import Mathlib` entero antes de revisar con el modelo, y se queda con eso si compila sin errores",
+"modelo_de_orden_de_cascada — ordena las tácticas con el modelo entrenado sobre 9 488 pares state_before->tactic de LeanWorkbook",
+"lo_que_lean_uso_en_el_grafo — decodifica al grafo lo que Lean dice que usó: las constantes del enunciado y de la prueba ya elaborada se llevan a los nodos que denotan, y eso —no las palabras de la consulta— es lo que el alumno ve como «qué usó Lean»; queda apuntado en la traza",
+"verificacion_con_lean — formaliza el enunciado y lo verifica con Mathlib"
+],
+"respaldo": ""
+},
+{
+"clave": "lean",
+"titulo": "Qué dijo el verificador",
+"detalle": "el veredicto es **verificado**: Lean compiló la formalización contra Mathlib y la aceptó, y además el enunciado no era vacío ni era la negación de lo que preguntaste. Por eso la respuesta no es una opinión.",
+"items": [
+"theorem compact_metric_space_is_complete {X : Type*} [MetricSpace X] [CompactSpace X] :",
+"    CompleteSpace X := by",
+"  apply Metric.complete_of_cauchySeq_tendsto",
+"  intro u hu",
+"  obtain ⟨a, φ, hφ, hlim⟩ := CompactSpace.tendsto_subseq u",
+"  exact ⟨a, tendsto_nhds_of_cauchySeq_of_subseq hu hφ.tendsto_atTop hlim⟩"
+],
+"respaldo": "hay ocho veredictos y no dos porque compilar no es demostrar: tres de ellos —`vacuo`, `sin_teorema` y `refutado`— nombran casos en que Lean acepta el archivo y aun así no se demostró lo que preguntaste"
+},
+{
+"clave": "decodificado",
+"titulo": "Qué usó Lean de verdad, en el grafo",
+"detalle": "esto no sale de tus palabras: se le preguntó a Lean qué constantes usa el enunciado que aceptó y en qué lemas de Mathlib se apoya la prueba, y eso se llevó a los nodos del grafo que esas constantes denotan. El enunciado habla de **Espacios de Banach, Compacidad, Espacios de Hilbert, Espacios métricos**. La prueba se apoya además en lemas de **Topología general, Sucesiones y series**.",
+"items": [
+"de lo que activaron tus palabras, Lean confirmó: Espacios métricos, Compacidad",
+"el enunciado que Lean aceptó habla de esto, y tus palabras no lo habían activado: Espacios de Banach, Espacios de Hilbert",
+"la prueba se apoya en los lemas de Mathlib `CompactSpace.tendsto_subseq` (habla de Compacidad, Topología general, Sucesiones y series); `Metric.complete_of_cauchySeq_tendsto` (habla de Espacios de Banach, Espacios de Hilbert, Sucesiones y series); `StrictMono.tendsto_atTop` (habla de Sucesiones y series); `tendsto_nhds_of_cauchySeq_of_subseq` (habla de Sucesiones y series)",
+"fuera del grafo —Lean lo usó y ningún nodo lo nombra todavía—: `StrictMono`, `nhds`",
+"qué constante del enunciado encendió cada nodo: Espacios de Banach por `CompleteSpace`; Compacidad por `CompactSpace`; Espacios de Hilbert por `CompleteSpace`; Espacios métricos por `MetricSpace`",
+"no tienen denotación en Lean, así que no pueden confirmarse ni desmentirse: Área · Topología",
+"vive en: ℕ"
+],
+"respaldo": "la ida y vuelta —de cada nodo a sus constantes de Lean y de ellas otra vez al nodo— vale para los 172 nodos con denotación en Lean (368 constantes); los demás nodos del grafo no pueden encenderse desde Lean, y un tipo de número suelto (ℝ, ℕ) no enciende ninguno"
+},
+{
+"clave": "salida",
+"titulo": "Cómo sale la respuesta",
+"detalle": "la respuesta vuelve a tu idioma, y lo que se le enseña como «pregunta original» es la tuya, no la traducción.",
+"items": [],
+"respaldo": ""
+}
+],
+"apagadas": [
+{
+"nombre": "rasgos_de_sintaxis_para_lemas",
+"que_hace": "añade los rasgos del árbol de la consulta a los n-gramas para elegir qué lemas ofrecer",
+"por_que": "NO esta cableada: los rasgos del árbol se calculan, pero ningún paso del camino servido ofrece lemas con ellos; está medida fuera de línea (data/sintaxis_de_consulta_contra_lemas.json)"
+},
+{
+"nombre": "rasgos_de_sintaxis_cuando_el_lexico_calla",
+"que_hace": "ofrece lemas a partir del arbol SOLO en las consultas donde el emparejador lexico no encuentra nada",
+"por_que": "NO esta cableada: ningún paso del camino servido ofrece lemas a partir del árbol; está medida fuera de línea (data/sintaxis_de_consulta_contra_lemas.json)"
+},
+{
+"nombre": "contexto_estructural_en_el_prompt",
+"que_hace": "repite en el prompt de formalización, en inglés y con su rótulo, lo que el grafo sabe por sus ARISTAS: prerrequisitos, tácticas conectadas y el concepto compuesto con los conceptos que lo acompañan",
+"por_que": "Este bloque está apagado: su efecto solo se ve en lo que el modelo escribe y eso cuesta una llamada, y añadir texto correcto al prompt puede empeorar (medido dos veces: los 12 nodos de interpretacion.py y los nodos de cobertura). Los mismos campos sí llegan al modelo por el prompt de sistema (`contexto_del_grafo_en_el_sistema`); hasta el 10-11-2026 aquí decía que no los leía nadie. La medición está preparada: la rama `con-estructura` de `scripts/campana_de_grabacion.py`"
+},
+{
+"nombre": "vecinos_en_el_lazo",
+"que_hace": "los vecinos de estado como FUENTE AÑADIDA del lazo (D1v), detrás de la cascada: sus tácticas enteras se prueban cuando D0 no cierra el estado",
+"por_que": "NO esta cableada: bate a su nulo dentro del lazo, pero el lazo no está en el camino servido: su puerta con modelo no se ha corrido"
+},
+{
+"nombre": "etiquetado_phi",
+"que_hace": "φ: etiqueta cada estado de un camino del lazo con los conceptos del grafo cuyas constantes usa, para explicar al alumno qué cambió en cada paso",
+"por_que": "NO esta cableada: explica los caminos del lazo, que no está en el camino servido"
+},
+{
+"nombre": "lazo_por_pasos",
+"que_hace": "cuando el camino servido no verifica, busca la prueba paso a paso sobre la categoría de estados: D0 y el modelo proponen, la sesión de Lean evalúa cada táctica, y el fichero da el veredicto de la prueba ensamblada",
+"por_que": "NO esta cableada: construido y probado contra Lean (paso 3), pero la puerta con modelo no se ha corrido: un lazo que gasta llamadas no entra en el camino servido por estar construido"
+}
+],
+"coste": {
+"compilado de Lean": 3,
+"local": 8
+},
+"dibujo": "digraph lo_que_lean_uso {\n  rankdir=LR; bgcolor=transparent;\n  node [shape=box, style=\"rounded,filled\", fontname=\"Helvetica\", fontsize=11, fontcolor=white, penwidth=0];\n  edge [color=\"#8a8f98\", arrowsize=0.7];\n  \"compactness\" [label=\"Compacidad\", fillcolor=\"#2e9e6b\"];\n  \"metric-spaces\" [label=\"Espacios métricos\", fillcolor=\"#2e9e6b\"];\n  \"banach-spaces\" [label=\"Espacios de Banach\", fillcolor=\"#2f6fd0\"];\n  \"hilbert-spaces\" [label=\"Espacios de Hilbert\", fillcolor=\"#2f6fd0\"];\n  \"area-topology\" [label=\"Área · Topología\", fillcolor=\"#8a9099\", style=\"rounded,filled,dashed\", penwidth=1.6, color=\"#d0d4da\"];\n  \"point-set-topology\" [label=\"Topología general\", fillcolor=\"#6f84ad\"];\n  \"sequences-series\" [label=\"Sucesiones y series\", fillcolor=\"#6f84ad\"];\n  \"point-set-topology\" -> \"compactness\";\n  \"area-topology\" -> \"compactness\";\n  \"area-topology\" -> \"metric-spaces\";\n  \"area-topology\" -> \"point-set-topology\";\n}",
+"grafos": {
+"busqueda": {
+"nodos": [
+{
+"id": "metric-spaces",
+"nombre": "Metric Spaces",
+"es": "Espacios métricos",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "activado",
+"nombres": [
+"MetricSpace"
+]
+},
+{
+"id": "compactness",
+"nombre": "Compactness",
+"es": "Compacidad",
+"clase": "CONCEPTO",
+"area": "Topology",
+"papel": "activado",
+"nombres": [
+"CompactSpace",
+"IsCompact"
+]
+},
+{
+"id": "area-topology",
+"nombre": "Área · Topology",
+"es": "Área · Topología",
+"clase": "AREA",
+"area": "Topology",
+"papel": "activado",
+"nombres": []
+},
+{
+"id": "real-analysis",
+"nombre": "Real Analysis",
+"es": "Análisis real",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "requisito"
+},
+{
+"id": "point-set-topology",
+"nombre": "Point-Set Topology",
+"es": "Topología general",
+"clase": "CONCEPTO",
+"area": "Topology",
+"papel": "requisito"
+},
+{
+"id": "zfc-axioms",
+"nombre": "ZFC Axioms",
+"es": "Axiomas de ZFC",
+"clase": "AREA",
+"area": "",
+"papel": "requisito"
+}
+],
+"flechas": [
+{
+"de": "zfc-axioms",
+"a": "real-analysis",
+"tipo": "STUDY"
+},
+{
+"de": "zfc-axioms",
+"a": "point-set-topology",
+"tipo": "STUDY"
+},
+{
+"de": "real-analysis",
+"a": "metric-spaces",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "point-set-topology",
+"a": "compactness",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "zfc-axioms",
+"a": "area-topology",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "area-topology",
+"a": "compactness",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "area-topology",
+"a": "metric-spaces",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "area-topology",
+"a": "point-set-topology",
+"tipo": "DEPENDENCY"
+}
+],
+"omitidos": [],
+"temas": {
+"Mathlib · complete metric spaces": [
+"Metric.complete_of_cauchySeq_tendsto"
+],
+"Mathlib · metric space": [
+"MetricSpace"
+]
+},
+"procedencia": ""
+},
+"tacticas": {
+"nodos": [
+{
+"id": "metric-spaces",
+"nombre": "Metric Spaces",
+"es": "Espacios métricos",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "activado"
+},
+{
+"id": "compactness",
+"nombre": "Compactness",
+"es": "Compacidad",
+"clase": "CONCEPTO",
+"area": "Topology",
+"papel": "activado"
+},
+{
+"id": "tactic-simp",
+"nombre": "Simplification",
+"es": "Simplificación (simp)",
+"clase": "TACTICA",
+"area": "",
+"papel": "tactica"
+},
+{
+"id": "tactic-rewrite",
+"nombre": "Rewriting",
+"es": "Reescritura (rw)",
+"clase": "TACTICA",
+"area": "",
+"papel": "tactica"
+},
+{
+"id": "tactic-aesop",
+"nombre": "Automation",
+"es": "Automatización (aesop)",
+"clase": "TACTICA",
+"area": "",
+"papel": "tactica"
+},
+{
+"id": "strategy-cases",
+"nombre": "Case Analysis",
+"es": "Análisis por casos",
+"clase": "ESTRATEGIA",
+"area": "",
+"papel": "estrategia"
+},
+{
+"id": "strategy-inductive",
+"nombre": "Inductive Proof",
+"es": "Prueba por inducción",
+"clase": "ESTRATEGIA",
+"area": "",
+"papel": "estrategia"
+},
+{
+"id": "strategy-forward",
+"nombre": "Forward Reasoning",
+"es": "Razonamiento hacia delante",
+"clase": "ESTRATEGIA",
+"area": "",
+"papel": "estrategia"
+}
+],
+"flechas": [
+{
+"de": "tactic-rewrite",
+"a": "strategy-forward",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "tactic-simp",
+"a": "strategy-cases",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "tactic-simp",
+"a": "strategy-inductive",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "metric-spaces",
+"a": "tactic-simp",
+"tipo": "TRANSLATION"
+},
+{
+"de": "metric-spaces",
+"a": "tactic-rewrite",
+"tipo": "TRANSLATION"
+},
+{
+"de": "metric-spaces",
+"a": "tactic-aesop",
+"tipo": "TRANSLATION"
+},
+{
+"de": "compactness",
+"a": "tactic-simp",
+"tipo": "TRANSLATION"
+},
+{
+"de": "compactness",
+"a": "tactic-rewrite",
+"tipo": "TRANSLATION"
+},
+{
+"de": "compactness",
+"a": "tactic-aesop",
+"tipo": "TRANSLATION"
+}
+],
+"omitidos": []
+},
+"lean": {
+"nodos": [
+{
+"id": "banach-spaces",
+"nombre": "Banach Spaces",
+"es": "Espacios de Banach",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "enunciado",
+"por": [
+"CompleteSpace"
+],
+"tambien": [
+"Metric.complete_of_cauchySeq_tendsto"
+]
+},
+{
+"id": "compactness",
+"nombre": "Compactness",
+"es": "Compacidad",
+"clase": "CONCEPTO",
+"area": "Topology",
+"papel": "enunciado",
+"por": [
+"CompactSpace"
+],
+"tambien": [
+"CompactSpace.tendsto_subseq"
+]
+},
+{
+"id": "hilbert-spaces",
+"nombre": "Hilbert Spaces",
+"es": "Espacios de Hilbert",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "enunciado",
+"por": [
+"CompleteSpace"
+],
+"tambien": [
+"Metric.complete_of_cauchySeq_tendsto"
+]
+},
+{
+"id": "metric-spaces",
+"nombre": "Metric Spaces",
+"es": "Espacios métricos",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "enunciado",
+"por": [
+"MetricSpace"
+],
+"tambien": []
+},
+{
+"id": "point-set-topology",
+"nombre": "Point-Set Topology",
+"es": "Topología general",
+"clase": "CONCEPTO",
+"area": "Topology",
+"papel": "prueba",
+"por": [
+"CompactSpace.tendsto_subseq"
+],
+"tambien": []
+},
+{
+"id": "sequences-series",
+"nombre": "Sequences and Series",
+"es": "Sucesiones y series",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "prueba",
+"por": [
+"CauchySeq",
+"CompactSpace.tendsto_subseq",
+"Filter.Tendsto",
+"Filter.atTop",
+"Metric.complete_of_cauchySeq_tendsto",
+"StrictMono.tendsto_atTop",
+"tendsto_nhds_of_cauchySeq_of_subseq"
+],
+"tambien": []
+}
+],
+"flechas": [
+{
+"de": "point-set-topology",
+"a": "compactness",
+"tipo": "DEPENDENCY"
+}
+],
+"omitidos": [],
+"declaraciones": [
+"compact_metric_space_is_complete"
+],
+"lemas": [
+{
+"nombre": "CompactSpace.tendsto_subseq",
+"nodos": [
+"compactness",
+"point-set-topology",
+"sequences-series"
+]
+},
+{
+"nombre": "Metric.complete_of_cauchySeq_tendsto",
+"nodos": [
+"banach-spaces",
+"hilbert-spaces",
+"sequences-series"
+]
+},
+{
+"nombre": "StrictMono.tendsto_atTop",
+"nodos": [
+"sequences-series"
+]
+},
+{
+"nombre": "tendsto_nhds_of_cauchySeq_of_subseq",
+"nodos": [
+"sequences-series"
+]
+}
+],
+"portadores": [
+"Nat"
+],
+"fuera": {
+"definiciones": [
+"StrictMono",
+"nhds"
+],
+"lemas": []
+},
+"maquinaria": 24,
+"con_sorry": false
+},
+"comparacion": {
+"nodos": [
+{
+"id": "compactness",
+"nombre": "Compactness",
+"es": "Compacidad",
+"clase": "CONCEPTO",
+"area": "Topology",
+"papel": "confirmado",
+"sin_denotacion": false
+},
+{
+"id": "metric-spaces",
+"nombre": "Metric Spaces",
+"es": "Espacios métricos",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "confirmado",
+"sin_denotacion": false
+},
+{
+"id": "banach-spaces",
+"nombre": "Banach Spaces",
+"es": "Espacios de Banach",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "lean",
+"sin_denotacion": false
+},
+{
+"id": "hilbert-spaces",
+"nombre": "Hilbert Spaces",
+"es": "Espacios de Hilbert",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "lean",
+"sin_denotacion": false
+},
+{
+"id": "area-topology",
+"nombre": "Área · Topology",
+"es": "Área · Topología",
+"clase": "AREA",
+"area": "Topology",
+"papel": "palabras",
+"sin_denotacion": true
+},
+{
+"id": "point-set-topology",
+"nombre": "Point-Set Topology",
+"es": "Topología general",
+"clase": "CONCEPTO",
+"area": "Topology",
+"papel": "prueba",
+"sin_denotacion": false
+},
+{
+"id": "sequences-series",
+"nombre": "Sequences and Series",
+"es": "Sucesiones y series",
+"clase": "CONCEPTO",
+"area": "Analysis",
+"papel": "prueba",
+"sin_denotacion": false
+}
+],
+"flechas": [
+{
+"de": "point-set-topology",
+"a": "compactness",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "area-topology",
+"a": "compactness",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "area-topology",
+"a": "metric-spaces",
+"tipo": "DEPENDENCY"
+},
+{
+"de": "area-topology",
+"a": "point-set-topology",
+"tipo": "DEPENDENCY"
+}
+],
+"omitidos": [],
+"cuenta": {
+"confirmados": 2,
+"solo_palabras": 0,
+"sin_denotacion": 1,
+"solo_lean": 4,
+"solo_lean_enunciado": 2,
+"solo_lean_prueba": 2
+}
+},
+"mathlib": {
+"constantes": [
+{
+"nombre": "Filter.atTop",
+"modulo": "Mathlib.Order.Filter.AtTopBot.Defs",
+"tipo": "constante de la prueba",
+"area": "area-ordertheory",
+"carpeta": "mathlib-order-filter",
+"nodos": [
+"sequences-series"
+]
+},
+{
+"nombre": "StrictMono.tendsto_atTop",
+"modulo": "Mathlib.Order.Filter.AtTopBot.Tendsto",
+"tipo": "lema de la prueba",
+"area": "area-ordertheory",
+"carpeta": "mathlib-order-filter",
+"nodos": [
+"sequences-series"
+]
+},
+{
+"nombre": "Filter.Tendsto",
+"modulo": "Mathlib.Order.Filter.Defs",
+"tipo": "constante de la prueba",
+"area": "area-ordertheory",
+"carpeta": "mathlib-order-filter",
+"nodos": [
+"sequences-series"
+]
+},
+{
+"nombre": "StrictMono",
+"modulo": "Mathlib.Order.Monotone.Defs",
+"tipo": "definición",
+"area": "area-ordertheory",
+"carpeta": "mathlib-order-monotone",
+"nodos": []
+},
+{
+"nombre": "CompactSpace",
+"modulo": "Mathlib.Topology.Defs.Filter",
+"tipo": "ancla del enunciado",
+"area": "area-topology",
+"carpeta": "",
+"nodos": [
+"compactness"
+]
+},
+{
+"nombre": "nhds",
+"modulo": "Mathlib.Topology.Defs.Filter",
+"tipo": "definición",
+"area": "area-topology",
+"carpeta": "",
+"nodos": []
+},
+{
+"nombre": "Metric.complete_of_cauchySeq_tendsto",
+"modulo": "Mathlib.Topology.MetricSpace.Cauchy",
+"tipo": "lema de la prueba",
+"area": "area-topology",
+"carpeta": "",
+"nodos": [
+"banach-spaces",
+"hilbert-spaces",
+"sequences-series"
+]
+},
+{
+"nombre": "MetricSpace",
+"modulo": "Mathlib.Topology.MetricSpace.Defs",
+"tipo": "ancla del enunciado",
+"area": "area-topology",
+"carpeta": "",
+"nodos": [
+"metric-spaces"
+]
+},
+{
+"nombre": "CompactSpace.tendsto_subseq",
+"modulo": "Mathlib.Topology.Sequences",
+"tipo": "lema de la prueba",
+"area": "area-topology",
+"carpeta": "",
+"nodos": [
+"compactness",
+"point-set-topology",
+"sequences-series"
+]
+},
+{
+"nombre": "CauchySeq",
+"modulo": "Mathlib.Topology.UniformSpace.Cauchy",
+"tipo": "constante de la prueba",
+"area": "area-topology",
+"carpeta": "",
+"nodos": [
+"sequences-series"
+]
+},
+{
+"nombre": "CompleteSpace",
+"modulo": "Mathlib.Topology.UniformSpace.Cauchy",
+"tipo": "ancla del enunciado",
+"area": "area-topology",
+"carpeta": "",
+"nodos": [
+"banach-spaces",
+"hilbert-spaces"
+]
+},
+{
+"nombre": "tendsto_nhds_of_cauchySeq_of_subseq",
+"modulo": "Mathlib.Topology.UniformSpace.Cauchy",
+"tipo": "lema de la prueba",
+"area": "area-topology",
+"carpeta": "",
+"nodos": [
+"sequences-series"
+]
+}
+],
+"arbol": [
+{
+"ruta": "Mathlib",
+"rotulo": "Mathlib",
+"hondura": 0,
+"constantes": [],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Order",
+"rotulo": "Order",
+"hondura": 1,
+"constantes": [],
+"nodo": "",
+"area": "area-ordertheory"
+},
+{
+"ruta": "Mathlib.Order.Filter",
+"rotulo": "Filter",
+"hondura": 2,
+"constantes": [],
+"nodo": "mathlib-order-filter",
+"area": ""
+},
+{
+"ruta": "Mathlib.Order.Filter.AtTopBot",
+"rotulo": "AtTopBot",
+"hondura": 3,
+"constantes": [],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Order.Filter.AtTopBot.Defs",
+"rotulo": "Defs",
+"hondura": 4,
+"constantes": [
+"Filter.atTop"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Order.Filter.AtTopBot.Tendsto",
+"rotulo": "Tendsto",
+"hondura": 4,
+"constantes": [
+"StrictMono.tendsto_atTop"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Order.Filter.Defs",
+"rotulo": "Defs",
+"hondura": 3,
+"constantes": [
+"Filter.Tendsto"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Order.Monotone",
+"rotulo": "Monotone",
+"hondura": 2,
+"constantes": [],
+"nodo": "mathlib-order-monotone",
+"area": ""
+},
+{
+"ruta": "Mathlib.Order.Monotone.Defs",
+"rotulo": "Defs",
+"hondura": 3,
+"constantes": [
+"StrictMono"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Topology",
+"rotulo": "Topology",
+"hondura": 1,
+"constantes": [],
+"nodo": "",
+"area": "area-topology"
+},
+{
+"ruta": "Mathlib.Topology.Defs.Filter",
+"rotulo": "Defs.Filter",
+"hondura": 2,
+"constantes": [
+"CompactSpace",
+"nhds"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Topology.MetricSpace",
+"rotulo": "MetricSpace",
+"hondura": 2,
+"constantes": [],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Topology.MetricSpace.Cauchy",
+"rotulo": "Cauchy",
+"hondura": 3,
+"constantes": [
+"Metric.complete_of_cauchySeq_tendsto"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Topology.MetricSpace.Defs",
+"rotulo": "Defs",
+"hondura": 3,
+"constantes": [
+"MetricSpace"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Topology.Sequences",
+"rotulo": "Sequences",
+"hondura": 2,
+"constantes": [
+"CompactSpace.tendsto_subseq"
+],
+"nodo": "",
+"area": ""
+},
+{
+"ruta": "Mathlib.Topology.UniformSpace.Cauchy",
+"rotulo": "UniformSpace.Cauchy",
+"hondura": 2,
+"constantes": [
+"CauchySeq",
+"CompleteSpace",
+"tendsto_nhds_of_cauchySeq_of_subseq"
+],
+"nodo": "",
+"area": ""
+}
+],
+"areas": [
+"area-ordertheory",
+"area-topology"
+],
+"carpetas": [
+"mathlib-order-filter",
+"mathlib-order-monotone"
+]
+},
+"grafo": {
+"nodos": 367,
+"flechas": 1320,
+"modulos": 124
+}
+},
+"entrada": {
+"original": "Demuestra que un espacio métrico compacto es completo",
+"leida": "Proves that a compact metric space is complete",
+"traducida": true,
+"lectura": "",
+"area": "topology"
+}
+},
+"segundos": 88.7
+}

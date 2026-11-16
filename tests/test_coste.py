@@ -109,6 +109,73 @@ class TestContador:
         assert "except Exception" in fuente[i:i + 400]
 
 
+class TestElGastoDeUnaConsulta:
+    """15-11-2026: el informe del alumno decía «Lo que costó: 3 compilados de
+    Lean, 8 pasos locales» en una consulta que hizo dos llamadas a Haiku y dos
+    compilados. Era la suma del catálogo del decisor, no lo gastado, y callaba
+    las llamadas al modelo. Ahora se cuenta mientras la consulta corre."""
+
+    def test_cuenta_las_llamadas_y_los_compilados_de_su_consulta(self):
+        from nucleo.llm.contador import apuntar_compilado, gasto_de_la_consulta
+        with gasto_de_la_consulta() as g:
+            Contador.registrar("claude-haiku-5-5", 1_000_000, 1_000_000)
+            apuntar_compilado(12.0)
+            apuntar_compilado(8.0)
+        d = g.a_dict()
+        assert d["medido"] and d["llamadas"] == 1 and d["compilados"] == 2
+        assert d["dolares"] == pytest.approx(0.60)       # 0,10 + 0,50
+        assert d["segundos_lean"] == pytest.approx(20.0)
+        assert d["modelos"] == {"claude-haiku-5-5": 1}
+
+    def test_dos_consultas_a_la_vez_no_se_mezclan(self):
+        """La app atiende varias sesiones: cada consulta ve solo lo suyo."""
+        import asyncio
+        from nucleo.llm.contador import gasto_de_la_consulta
+
+        async def una(n):
+            with gasto_de_la_consulta() as g:
+                for _ in range(n):
+                    await asyncio.sleep(0)
+                    Contador.registrar("claude-haiku-5-5", 10, 10)
+            return g.llamadas
+
+        async def dos():
+            return await asyncio.gather(una(3), una(1))
+
+        assert asyncio.run(dos()) == [3, 1]
+
+    def test_fuera_de_una_consulta_no_cuenta_nada_ni_falla(self):
+        from nucleo.llm.contador import apuntar_compilado, gasto_en_curso
+        apuntar_compilado(1.0)
+        Contador.registrar("claude-haiku-5-5", 10, 10)
+        assert gasto_en_curso() is None
+
+    def test_el_nucleo_mide_la_respuesta_y_aparte_lo_de_despues(self):
+        """`process` cuenta la respuesta y, por separado, el llenado de huecos,
+        que gasta DESPUÉS de responder; y el cliente de Lean apunta cada
+        fichero que compila."""
+        import inspect
+        from nucleo.core import Nucleo
+        from nucleo.lean.client import LeanClient
+        fuente = inspect.getsource(Nucleo.process)
+        assert fuente.count("gasto_de_la_consulta()") == 2
+        assert "_apuntar_el_gasto" in fuente
+        assert "apuntar_compilado" in inspect.getsource(LeanClient.check_code)
+
+    def test_lo_medido_llega_al_rastro_del_alumno(self):
+        import types
+        from nucleo.core import Nucleo
+        from nucleo.llm.contador import Gasto
+        r = types.SimpleNamespace(metadata={"explicabilidad": {"pasos": [{"clave": "x"}],
+                                                                "coste": {"local": 8}}})
+        Nucleo._apuntar_el_gasto(r, Gasto(llamadas=2, compilados=2),
+                                 Gasto(llamadas=1, compilados=1))
+        coste = r.metadata["explicabilidad"]["coste"]
+        assert coste["medido"] and coste["llamadas"] == 2 and "local" not in coste
+        assert coste["despues"]["llamadas"] == 1
+        assert r.metadata["gasto"] == coste
+
+
 class TestElEsfuerzoEsUnaPalanca:
     """Los modelos actuales traen pensamiento adaptativo ACTIVO y esfuerzo
     `high` por defecto, y los tokens de pensamiento se facturan como salida.

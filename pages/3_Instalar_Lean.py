@@ -104,20 +104,23 @@ st.divider()
 with st.expander("¿Por qué necesito instalar Lean en mi computadora?", expanded=True):
     col1, col2 = st.columns(2)
     with col1:
+        # La red GNN+PPO se quitó del código el 21-09-2026, y sin Lean la
+        # respuesta sale marcada «sin verificar», no «formalización pendiente»
+        # (15-11-2026).
         st.markdown("""
 **Sin Lean local:**
-- ❌ Las demostraciones no se verifican formalmente
-- ❌ El sistema responde "formalización pendiente"
-- ❌ No hay garantía matemática de corrección
-- ✅ El chat y GNN+PPO siguen funcionando
+- ❌ Nada se verifica: el modelo escribe el código y nadie lo comprueba
+- ❌ La respuesta sale marcada «sin verificar»
+- ❌ No se puede decir qué usó la prueba, ni en el grafo ni en Mathlib
+- ✅ El chat sigue respondiendo, como explicación
         """)
     with col2:
         st.markdown("""
 **Con Lean local:**
-- ✅ Cada prueba se verifica formalmente
-- ✅ El sistema confirma si una demostración es correcta
-- ✅ Acceso completo a Mathlib (200,000+ teoremas)
-- ✅ Tu PC amplía el poder del sistema
+- ✅ Lean compila cada formalización contra Mathlib y la acepta o la rechaza
+- ✅ Lean dice qué constantes y qué lemas usó, y eso se lleva al grafo
+- ✅ Acceso a Mathlib entera, la biblioteca de matemáticas de Lean
+- ⚠️ Lean comprueba el código, no tu pregunta: que el enunciado formal diga lo mismo que tú lo tienes que mirar en la respuesta
         """)
 
 st.divider()

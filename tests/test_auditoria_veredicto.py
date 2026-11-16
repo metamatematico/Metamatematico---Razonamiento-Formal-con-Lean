@@ -250,10 +250,13 @@ class TestLoQueNoPuedeSerVerificado:
         privados. Ahora una orden recorre todo lo declarado en el fichero, y los
         `example`, que no dejan nada en el entorno, se compilan con nombre."""
         from nucleo.lean.client import _AUDITORIA
+        from nucleo.lean.constantes_usadas import ORDEN
         codigo = ("namespace Foo\nprivate theorem p : True := trivial\nend Foo\n"
                   "example : True := trivial\n@[simp] example : 1 = 1 := rfl")
         r, visto = self._verificar(monkeypatch, codigo, [self.FIN])
-        assert visto.endswith(_AUDITORIA) and "#print axioms" not in visto
+        # la auditoría, y DETRÁS la orden que dice qué usó cada declaración
+        # (10-11-2026): si esa fallara, la marca de la auditoría ya ha llegado
+        assert visto.endswith(_AUDITORIA + "\n" + ORDEN) and "#print axioms" not in visto
         assert "\ntheorem _nle_ejemplo_1 : True" in visto
         assert "@[simp] theorem _nle_ejemplo_2 : 1 = 1" in visto
         # el alumno ve su código, sin la auditoría ni los nombres puestos

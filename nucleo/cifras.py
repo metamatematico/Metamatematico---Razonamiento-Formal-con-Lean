@@ -92,6 +92,41 @@ def cifras_del_grafo() -> dict:
     }
 
 
+def medida(capacidad: str) -> tuple:
+    """(real, nulo) de una capacidad del decisor, releídos de su fichero de
+    medición con la misma ruta que usa el decisor; (None, None) si no se
+    pueden leer.
+
+    POR QUÉ (15-11-2026). El informe del alumno decía que del vocabulario del
+    grafo «se usa de verdad el 23,9 %»; el fichero de la medición dice 21,5, y
+    el propio informe, dos páginas más abajo, citaba el 21,531 del decisor. Y
+    la app escribía «21,6 % vs 1,45 % (14,9x)». Cifras escritas a mano que
+    nadie vigilaba: ahora se leen de donde las lee el decisor.
+    """
+    try:
+        from nucleo.decisor import CAPACIDADES, leer_veredicto
+        cap = next(c for c in CAPACIDADES if c.nombre == capacidad)
+        v = leer_veredicto(cap)
+        return v.real, v.nulo
+    except Exception:                                           # noqa: BLE001
+        return None, None
+
+
+def porcentaje(x) -> str:
+    """21.5307 -> «21,5 %»; 1.452 -> «1,45 %»: una cifra decimal por encima de
+    10 y dos por debajo, que es como lo publican los documentos vigilados."""
+    if x is None:
+        return "—"
+    return ("%.*f" % (1 if x >= 10 else 2, x)).replace(".", ",") + " %"
+
+
+def factor(real, nulo) -> str:
+    """El cociente, sacado de las cifras sin redondear: «14,8x»."""
+    if real is None or not nulo:
+        return "—"
+    return ("%.1fx" % (real / nulo)).replace(".", ",")
+
+
 def con_miles(n) -> str:
     """`1687` -> `1 687`, con espacio que no parte la cifra al final de linea.
     Lo que no es un entero se escribe como «—»: mejor un hueco que una cifra

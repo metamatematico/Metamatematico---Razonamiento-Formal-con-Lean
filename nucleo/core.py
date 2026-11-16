@@ -239,11 +239,13 @@ _INSTRUCCION_SORRY = "- If you do not know the full proof, use `sorry` as a plac
 #: `test_decisor_gobierna_lo_que_dice` comprueba que esta lista coincide con
 #: los `in _corre` que hay en el codigo.
 _TODAS_LAS_GOBERNADAS = frozenset({
+    "contexto_del_grafo_en_el_sistema",
     "contexto_estructural_en_el_prompt",
     "modelo_de_orden_de_cascada",
     "cascada_por_estado",
     "mapas_de_mathlib_en_el_prompt",
     "mathlib_entero_ante_error",
+    "lo_que_lean_uso_en_el_grafo",
 })
 
 
@@ -794,12 +796,16 @@ class Nucleo:
     def _bloque_estructural(context) -> str:
         """Lo que el grafo sabe por sus ARISTAS, en el prompt. En ingles.
 
-        HASTA AQUI NO LLEGABA NADA. `_find_relevant_context` recorre el grafo
-        para producir `prerequisites`, `suggested_tactics`, `proof_strategies`
-        y —desde que los conceptos compuestos se marcan en los nodos—
-        `concepto_compuesto` y `skills_que_suelen_acompanar`. Ninguno se leia: eran el
-        UNICO uso de los 1029 morfismos no triviales del grafo, y morian en el
-        dict.
+        `_find_relevant_context` recorre el grafo para producir
+        `prerequisites`, `suggested_tactics`, `proof_strategies` y —desde que
+        los conceptos compuestos se marcan en los nodos— `concepto_compuesto` y
+        `skills_que_suelen_acompanar`. Aqui decia que ninguno se leia y que
+        morian en el dict. NO ERA ASI (10-11-2026): `LLMClient.generate` pone
+        el dict entero en el prompt de sistema, bajo «Contexto actual», asi que
+        esos campos llegan al modelo en cada llamada, sin rotulo y con los ids
+        en crudo (`contexto_del_grafo_en_el_sistema`). Este bloque es otra
+        cosa: los repite en el prompt de formalizacion, en ingles y diciendo
+        que son.
 
         Va en INGLES porque el prompt de formalizacion lo esta: mezclar
         idiomas dentro de un mismo prompt es una via conocida de degradacion.
@@ -836,7 +842,8 @@ class Nucleo:
         #
         # Se sigue calculando en `_find_relevant_context` —lo usa el camino
         # demo y cuesta un recorrido que ya se hace— pero no se le paga sitio
-        # en el prompt hasta que alguien lo haga discriminar.
+        # en ESTE bloque hasta que alguien lo haga discriminar. Por el prompt
+        # de sistema si llega (`contexto_del_grafo_en_el_sistema`).
         #
         # Para comparar, en el mismo banco:
         #     prerequisites        221 conjuntos distintos, el mayor 3 %
@@ -1341,7 +1348,12 @@ class Nucleo:
         if self._on_action:
             self._on_action(accion)
 
-        response = await self._execute_action(Action(action_type=accion), input_text)
+        # LO QUE GASTA ESTA CONSULTA, MEDIDO (15-11-2026). El informe decía
+        # «Lo que costó» con la suma del catálogo del decisor y callaba las
+        # llamadas al modelo; ver `nucleo/llm/contador.py::Gasto`.
+        from nucleo.llm.contador import gasto_de_la_consulta
+        with gasto_de_la_consulta() as _gasto:
+            response = await self._execute_action(Action(action_type=accion), input_text)
 
         # Actualizar historial
         self._state.history.append({
@@ -1362,9 +1374,30 @@ class Nucleo:
 
         # Llenado de un hueco conceptual: donde a un patron le falta el
         # concepto que lo unifica, el LLM lo propone y Lean lo verifica.
-        await self._intentar_llenar_hueco()
+        # Gasta DESPUÉS de responder, y se cuenta aparte: no es parte de la
+        # respuesta, pero sí de lo que costó atender esta consulta.
+        with gasto_de_la_consulta() as _gasto_despues:
+            await self._intentar_llenar_hueco()
 
+        self._apuntar_el_gasto(response, _gasto, _gasto_despues)
         return response
+
+    @staticmethod
+    def _apuntar_el_gasto(response, gasto, despues) -> None:
+        """Lo medido, en el rastro que ven el panel y el informe en PDF."""
+        try:
+            md = getattr(response, "metadata", None)
+            if md is None:
+                return
+            coste = gasto.a_dict()
+            if despues.llamadas or despues.compilados:
+                coste["despues"] = despues.a_dict()
+            md["gasto"] = coste
+            explic = md.get("explicabilidad")
+            if isinstance(explic, dict) and explic.get("pasos"):
+                explic["coste"] = coste
+        except Exception:                                       # noqa: BLE001
+            logger.debug("no se pudo apuntar el gasto", exc_info=True)
 
     async def _execute_action(
         self,
@@ -2165,6 +2198,22 @@ class Nucleo:
             logger.warning("decisor no disponible, se ejecuta todo: %s", e)
             _plan, _corre = None, _TODAS_LAS_GOBERNADAS
 
+        # LO QUE EL GRAFO PONE EN EL PROMPT DE SISTEMA (10-11-2026).
+        #
+        # `LLMClient.generate` añade al prompt de sistema, bajo «Contexto
+        # actual», el dict de `_find_relevant_context` ENTERO: los conceptos
+        # emparejados, sus prerrequisitos, las tácticas y estrategias vecinas,
+        # el pilar y los nombres. Así ha sido siempre, en cada llamada de este
+        # camino —formalizar, reintentar, revisar y explicar—, y el catálogo
+        # decía que las aristas «morían en el dict». No morían: iban aquí, sin
+        # decisor y sin medir (`scripts/lazos_del_carcaj.py`).
+        #
+        # No se cambia lo que se sirve. Se le pone nombre y se deja en manos
+        # del decisor, para que el panel diga lo que corre y una campaña pueda
+        # quitarlo. Si no corre, al modelo solo le llega la tarea.
+        _ctx_modelo = (context if "contexto_del_grafo_en_el_sistema" in _corre
+                       else {"task": context.get("task", "lean_formalization")})
+
         # L3 EN EL CAMINO. Se conecta o se desconecta por consulta, segun el
         # veredicto de `modelo_de_orden_de_cascada` (0,621 de acierto contra
         # 0,318 de responder siempre `nlinarith`).
@@ -2195,14 +2244,7 @@ class Nucleo:
         # —«Mathlib · <tema>» -> nombres— y `_modulos_de_los_nombres` trae su
         # modulo igual.
         if "mapas_de_mathlib_en_el_prompt" in _corre:
-            try:
-                from nucleo.lean import mapas as _mapas
-                for _titulo, _decls in _mapas.temas_para(input_text, PLAZAS_CON_NOMBRES):
-                    context.setdefault("mathlib_verificado", {})[
-                        "Mathlib · " + _titulo] = ", ".join(
-                            d["nombre"] for d in _decls[:3])
-            except Exception:                                   # noqa: BLE001
-                logger.debug("mapas de Mathlib no disponibles", exc_info=True)
+            self._con_mapas_de_mathlib(context, input_text)
 
         # `_domain_tactic` NO llega a la cascada —ahí va `_tactica_aprendida`,
         # ver la llamada a `_try_solve_sorries`—: es la etiqueta con que se
@@ -2425,7 +2467,7 @@ class Nucleo:
                 "- Do not put explanations outside the code block."
             )
         lean_gen = await self._llm.generate(
-            formalize_prompt, system=lean_system, context=context
+            formalize_prompt, system=lean_system, context=_ctx_modelo
         , sin_historial=True)
         # Si DemoLLMClient fue usado (race condition con reconfigure()),
         # la respuesta no contiene código Lean — abortar el pipeline aquí.
@@ -2557,7 +2599,7 @@ class Nucleo:
                 "write the correct statement and close with `sorry`."
             )
             lean_gen2 = await self._llm.generate(
-                retry_prompt, system=lean_system, context=context
+                retry_prompt, system=lean_system, context=_ctx_modelo
             , sin_historial=True)
             lean_code2 = self._extract_lean_code(lean_gen2.content) or lean_gen2.content.strip()
             if not _is_trivial_lean(lean_code2):
@@ -2596,6 +2638,7 @@ class Nucleo:
         # y va siempre. Proponer modulos ADEMAS de esos, por vecindad en el
         # grafo, se midio —18 de 20 enunciados elaboran, los mismos que con un
         # conjunto fijo de tres modulos— y se quito.
+        mods: list = []
         try:
             mods = self._modulos_de_los_nombres(context)
             if mods:
@@ -2701,8 +2744,15 @@ class Nucleo:
         # que se intentaron se apuntan: si Lean sigue sin resolverlos, el error
         # deja de ser «mecanico» y va a revision (paso 2c).
         _nombres_intentados: set = set()
+        #: QUÉ ACTUÓ DE VERDAD EN ESTA CONSULTA (15-11-2026). El decisor dice
+        #: qué está ENCENDIDO; esto dice qué HIZO algo. El panel listaba la
+        #: cascada y el orden de sus tácticas como «corrieron» en una prueba
+        #: sin un solo `sorry`, donde la cascada no llega a empezar.
+        _actuaron: dict = {"reparacion": [], "entero_probado": False,
+                           "cascada": False}
         lean_code, result, _reparacion_hecha = await self._reparar_imports(
-            lean_code, result, _nombres_intentados)
+            lean_code, result, _nombres_intentados,
+            registro=_actuaron["reparacion"])
 
         # ── Paso 2b': Mathlib entero, antes de gastar en la revisión ───────
         # La cabecera recortada no trae todo: una instancia (`UniformSpace ℝ`)
@@ -2718,6 +2768,7 @@ class Nucleo:
         _mathlib_entero = False
         _con_entero = "mathlib_entero_ante_error" in _corre
         if _con_entero and result.status == LeanResultStatus.ERROR:
+            _actuaron["entero_probado"] = True
             lean_code, result, _mathlib_entero = await self._mathlib_entero_si_compila(
                 lean_code, result)
 
@@ -2748,12 +2799,13 @@ class Nucleo:
             if not _es_mecanico:
                 _antes_de_revisar = lean_code
                 lean_code, result, _rondas_revision = await self._revisar_con_lean(
-                    lean_code, result, formalize_prompt, lean_system, context
+                    lean_code, result, formalize_prompt, lean_system, _ctx_modelo
                 )
                 # lo que la revisión escribió puede necesitar, a su vez, algo
                 # que la cabecera recortada no trae
                 if (_con_entero and result.status == LeanResultStatus.ERROR
                         and lean_code != _antes_de_revisar):
+                    _actuaron["entero_probado"] = True
                     lean_code, result, _mathlib_entero = await self._mathlib_entero_si_compila(
                         lean_code, result)
 
@@ -2771,6 +2823,7 @@ class Nucleo:
         _por_la_cascada = False
         _sorry_msg, _conf_sorry, _val_sorry = "", 0.3, -0.3
         if result.status == LeanResultStatus.SORRY:
+            _actuaron["cascada"] = True
             from nucleo.lean.client import con_mathlib_entero as _entero_ctx
             with _entero_ctx(_mathlib_entero):
                 _sorry_msg, _conf_sorry, _val_sorry, _compuesta = await self._try_solve_sorries(
@@ -3039,7 +3092,7 @@ class Nucleo:
             # Lean code only» — justo lo contrario de lo que toca aqui.
             translation = await self._llm.generate(
                 translate_prompt, system=LLMClient.EXPLICACION_SYSTEM_PROMPT,
-                context=context, sin_historial=True)
+                context=_ctx_modelo, sin_historial=True)
             _translation_text = (
                 translation.content
                 if "Modo demo activo" not in translation.content
@@ -3174,8 +3227,15 @@ class Nucleo:
             pass
         if _lectura:
             logger.info("lectura declarada: %s", _lectura[:120])
+            # Dicha con palabras: el comentario trae «X | also: Y», que es un
+            # formato para la máquina, y al alumno le llegaba tal cual.
+            try:
+                from nucleo.explicabilidad import lectura_legible as _legible
+                _lectura_dicha = _legible(_lectura) or _lectura
+            except Exception:                                   # noqa: BLE001
+                _lectura_dicha = _lectura
             content = ("ℹ️ **La pregunta admitía varias lecturas.** Se ha "
-                       "tomado ésta: %s\n\n---\n\n%s" % (_lectura, content))
+                       "tomado ésta: %s\n\n---\n\n%s" % (_lectura_dicha, content))
 
         # ── ¿La explicación contradice a Mathlib? ────────────────────────────
         #
@@ -3203,6 +3263,44 @@ class Nucleo:
                     _nom.aviso_de_correccion(_correcciones), content)
         except Exception as e:                                  # noqa: BLE001
             logger.debug(f"revision de nombres no disponible: {e}")
+
+        # LO QUE LEAN USÓ, DECODIFICADO AL GRAFO (10-11-2026).
+        #
+        # Los conceptos que el panel enseñaba salían de las PALABRAS de la
+        # consulta, antes de que Lean corriera, y nadie los corregía con lo
+        # que Lean aceptó: en 162 pruebas verificadas, de 463 conceptos
+        # enseñados el código confirmaba 129. Ahora es Lean quien dice qué
+        # constantes usó el enunciado y cuáles la prueba ya elaborada
+        # (`result.constantes`), y `codificacion.decodificar` las lleva a los
+        # nodos que denotan. Eso es lo que se enseña, se dibuja y se apunta.
+        _lo_que_lean_uso, _dibujo = None, ""
+        if ("lo_que_lean_uso_en_el_grafo" in _corre
+                and result.status != LeanResultStatus.NOT_AVAILABLE):
+            try:
+                from nucleo.graph import codificacion as _cod
+                _mostrado = list((context or {}).get("relevant_skills") or [])
+                _lo_que_lean_uso = _cod.decodificar(getattr(result, "constantes", None))
+                _dibujo = _cod.dibujo(self._graph, _mostrado, _lo_que_lean_uso)
+                _cod.apuntar(input_text, verification_status, _mostrado,
+                             _lo_que_lean_uso,
+                             extra={"area": _area or "",
+                                    "por_la_cascada": bool(_por_la_cascada),
+                                    "mathlib_entero": bool(_mathlib_entero),
+                                    "rondas": _rondas_revision})
+            except Exception as e:                              # noqa: BLE001
+                logger.debug("decodificacion no disponible: %s", e)
+                _lo_que_lean_uso, _dibujo = None, ""
+
+        # LOS SUBCARCAJES DE LA CONSULTA, COMO DATOS (14-11-2026).
+        #
+        # El informe en PDF dibuja con LaTeX lo que activaron las palabras, las
+        # tácticas, lo que salió de Lean y los dos comparados, y los cuenta en
+        # tablas. Para eso hace falta saber de cada nodo qué papel tiene y por
+        # qué entró, no la cadena DOT ya pintada de `_dibujo`. Aquí no se
+        # busca ni se decide nada: se lee el `context` que ya se calculó y lo
+        # que Lean ya dijo (`nucleo/graph/subcarcaj.py`). Si falla, el alumno
+        # pierde las figuras del PDF, no la respuesta.
+        _grafos = self.grafos_de_la_consulta(context, _lo_que_lean_uso)
 
         # EL RASTRO DEL PROCESO. Se monta con lo que ya hay en el alcance: el
         # plan del decisor, el contexto con los conceptos y los nombres, la
@@ -3235,6 +3333,11 @@ class Nucleo:
                 nombres_desmentidos=[c["nombre"] for c in _correcciones],
                 codigo=lean_code or "",
                 nota_veredicto=verification_note or "",
+                lo_que_lean_uso=_lo_que_lean_uso,
+                dibujo=_dibujo,
+                grafos=_grafos,
+                actuaron=_actuaron,
+                mathlib_entero=bool(_mathlib_entero),
             ).a_dict()
         except Exception as e:                                  # noqa: BLE001
             logger.debug("explicabilidad no disponible: %s", e)
@@ -3280,6 +3383,10 @@ class Nucleo:
                 "verificado": _verificado,
                 "area": _area,
                 "rondas_revision": _rondas_revision,
+                # Lo que Lean usó, decodificado al grafo: nodos del enunciado,
+                # nodos de la prueba con el lema que lleva a cada uno, y lo que
+                # ningún nodo nombra. None si Lean no corrió.
+                "lo_que_lean_uso": _lo_que_lean_uso,
                 # EL RASTRO DEL PROCESO, PARA EL ALUMNO.
                 #
                 # Todo esto ya se calculaba y moria en la pagina de ANALISIS o
@@ -3691,7 +3798,8 @@ class Nucleo:
     #: medirlo contra su ausencia (scripts/cabecera_de_los_nombres.py).
     _NOMBRES_NUEVOS_SON_AVANCE = True
 
-    async def _reparar_imports(self, lean_code, result, intentados=None):
+    async def _reparar_imports(self, lean_code, result, intentados=None,
+                               registro: Optional[list] = None):
         """Hasta tres rondas de `repair_imports`, cada una aceptada solo si
         mejora. `(codigo, resultado, que_se_reparo)`.
 
@@ -3700,14 +3808,20 @@ class Nucleo:
         reparar, y un nombre nuevo cuyo modulo faltaba tumbaba una revision que
         con su import compilaba (22-10-2026). `intentados` recoge los nombres
         que se intentaron resolver, para el triaje del paso 2c.
+
+        `registro`, si se da, recibe una entrada por ronda ACEPTADA: qué
+        nombres no encontraba Lean, qué módulos se añadieron y qué dijo Lean
+        antes y después. El alumno leía «se corrigió el encabezado: ERROR ->
+        SUCCESS» sin saber qué faltaba ni qué se puso (15-11-2026).
         """
         reparar = getattr(self._lean, "repair_imports", None)
         hecho = ""
         for _ in range(3):
             if result.status != LeanResultStatus.ERROR or reparar is None:
                 break
+            faltaban = self._nombres_desconocidos(result)
             if intentados is not None:
-                intentados |= self._nombres_desconocidos(result)
+                intentados |= faltaban
             reparado = reparar(lean_code, result.error_messages)
             if not reparado:
                 break
@@ -3717,6 +3831,15 @@ class Nucleo:
                 break
             logger.info(f"Lean: reparacion de imports efectiva ({porque})")
             hecho = "; ".join(x for x in (hecho, porque) if x)
+            if registro is not None:
+                ya = {l.strip() for l in (lean_code or "").splitlines()}
+                registro.append({
+                    "faltaban": sorted(n.lstrip(".") for n in faltaban),
+                    "modulos": [l.strip()[len("import "):].strip()
+                                for l in reparado.splitlines()
+                                if l.strip().startswith("import ") and l.strip() not in ya],
+                    "antes": result.status.name, "despues": r2.status.name,
+                })
             lean_code, result = reparado, r2
         return lean_code, result, hecho
 
@@ -4962,6 +5085,96 @@ class Nucleo:
     # =========================================================================
     # GRAPH-AWARE CONTEXT (Hierarchy → Reasoning connection)
     # =========================================================================
+
+    def _con_mapas_de_mathlib(self, context: dict, texto: str) -> dict:
+        """Los temas de los mapas curados de Mathlib, al lado de los nombres
+        del grafo (`mapas_de_mathlib_en_el_prompt`). Un solo sitio para el
+        camino servido y para la traza de la página de visualizaciones: si
+        cada uno lo hiciera a su manera, la página enseñaría otra búsqueda."""
+        try:
+            from nucleo.lean import mapas as _mapas
+            for _titulo, _decls in _mapas.temas_para(texto, PLAZAS_CON_NOMBRES):
+                context.setdefault("mathlib_verificado", {})[
+                    "Mathlib · " + _titulo] = ", ".join(
+                        d["nombre"] for d in _decls[:3])
+        except Exception:                                       # noqa: BLE001
+            logger.debug("mapas de Mathlib no disponibles", exc_info=True)
+        return context
+
+    def grafos_de_la_consulta(self, context: Optional[dict],
+                              lo_que_lean_uso: Optional[dict]) -> dict:
+        """Los subcarcajes de una consulta (`nucleo/graph/subcarcaj.py`) y las
+        cifras del grafo entero, para el panel, la página y el informe en PDF.
+        Nunca lanza: sin esto se pierden las figuras, no la respuesta."""
+        try:
+            from nucleo.graph import subcarcaj as _sc
+            g = _sc.subcarcajes(self._graph, context, lo_que_lean_uso)
+            g["grafo"] = {
+                "nodos": len(self._graph.skills),
+                # sin las identidades: son las flechas que se pueden dibujar
+                "flechas": sum(1 for _m in self._graph.morphisms
+                               if _m.source_id != _m.target_id),
+                "modulos": sum(1 for _s in self._graph.skills
+                               if (_s.metadata or {}).get("sort") == "MODULO"),
+                # las áreas que son carpetas de primer nivel de Mathlib
+                # (`math_domains.load_jerarquia_areas`); el núcleo de Lean y
+                # los axiomas de ZFC son áreas del grafo y no son carpetas
+                "areas_de_mathlib": sum(
+                    1 for _s in self._graph.skills
+                    if (_s.metadata or {}).get("sort") == "AREA"
+                    and _s.id.startswith("area-")),
+            }
+            return g
+        except Exception as e:                                  # noqa: BLE001
+            logger.debug("subcarcajes no disponibles: %s", e)
+            return {}
+
+    def traza_de_la_busqueda(self, texto: str) -> dict:
+        """Lo que la búsqueda en el grafo hace con un texto, SIN modelo y SIN Lean.
+
+        Son los pasos del camino servido antes de la primera llamada al
+        modelo, en el mismo orden y con las mismas funciones: la traducción de
+        entrada (`al_ingles`), el área (`classify_query`), la revisión de la
+        notación, el decisor, la búsqueda en el grafo (`_find_relevant_context`)
+        y, si el decisor la deja correr, los mapas de Mathlib. La página de
+        visualizaciones la usa para enseñar «qué haría el sistema con este
+        texto»: hasta el 14-11-2026 llamaba al emparejador con el texto SIN
+        traducir, así que enseñaba una búsqueda que el chat no hace.
+
+        Lo que viene después —la formalización, Lean y lo que Lean usó— no
+        está aquí, porque no ha pasado: eso solo lo tiene una consulta real.
+        """
+        original = (texto or "").strip()
+        leida, traducida = original, False
+        try:
+            from nucleo.graph.traductor import al_ingles
+            leida, traducida = al_ingles(original)
+        except Exception as e:                                  # noqa: BLE001
+            logger.debug("traductor no disponible: %s", e)
+        from nucleo.multi_agent.specialized_agent import classify_query
+        area = classify_query(leida)
+        revision = None
+        try:
+            from nucleo.sintaxis import revisar as _revisar_sintaxis
+            revision = _revisar_sintaxis(leida)
+        except Exception:                                       # noqa: BLE001
+            revision = None
+        corre: set = set()
+        try:
+            from nucleo.decisor import Contexto as _Ctx, decidir as _decidir
+            corre = {c.nombre for c in _decidir(_Ctx(
+                consulta=leida, es_matematica=True, area=area,
+                rasgos=(revision.rasgos if revision is not None else {}))).activas}
+        except Exception:                                       # noqa: BLE001
+            corre = set(_TODAS_LAS_GOBERNADAS)
+        context = self._find_relevant_context(leida, self._graph)
+        if "mapas_de_mathlib_en_el_prompt" in corre:
+            self._con_mapas_de_mathlib(context, leida)
+        return {
+            "original": original, "leida": leida, "traducida": bool(traducida),
+            "area": area, "contexto": context, "corre": sorted(corre),
+            "grafos": self.grafos_de_la_consulta(context, None),
+        }
 
     def _find_relevant_context(
         self, query: str, graph: SkillCategory

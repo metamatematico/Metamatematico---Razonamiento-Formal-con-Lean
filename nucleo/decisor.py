@@ -233,11 +233,21 @@ CAPACIDADES: list[Capacidad] = [
             ruta_real=("resultados", "las dos", 0),
             ruta_nulo=("resultados", "n-gramas", 0),
             contra="los n-gramas solos, que es lo que ya había"),
+        # SE ACREDITABA LO QUE NO HACE (14-11-2026). Con notación en la
+        # consulta el decisor la daba por «corrió» y el panel del alumno lo
+        # decía, pero ningún paso del camino servido ofrece lemas con estos
+        # rasgos: la revisión de la notación los calcula y solo los lee la
+        # guarda de aquí. Las premisas de la cascada salen del léxico y de la
+        # frecuencia (`nucleo/lean/premisas.py`). La medición es fuera de línea.
+        fuera_del_camino=(
+            "los rasgos del árbol se calculan, pero ningún paso del camino"
+            " servido ofrece lemas con ellos; está medida fuera de línea"
+            " (data/sintaxis_de_consulta_contra_lemas.json)"),
     ),
     Capacidad(
         nombre="rasgos_de_sintaxis_cuando_el_lexico_calla",
-        que_hace="ofrece lemas a partir del arbol SOLO en las consultas donde"
-                 " el emparejador lexico no encuentra nada",
+        que_hace="ofrece lemas a partir del árbol SOLO en las consultas donde"
+                 " el emparejador léxico no encuentra nada",
         coste=LOCAL,
         donde="nucleo/sintaxis/rasgos.py",
         guarda=_lexico_mudo_y_hay_notacion,
@@ -250,14 +260,21 @@ CAPACIDADES: list[Capacidad] = [
         # puesto: se reparten el trabajo, y el reparto solo se ve estratificando.
         evidencia=Evidencia(
             fichero="sintaxis_de_consulta_contra_lemas.json",
-            metrica="cobertura donde el lexico no acierta nada (%)",
+            metrica="cobertura donde el léxico no acierta nada (%)",
             ruta_real=("estrato_sin_lexico", "resultados", "ESTRUCTURA", 0),
             ruta_nulo=("estrato_sin_lexico", "resultados", "nulo", 0),
-            contra="los lemas mas frecuentes, en ese mismo estrato"),
+            contra="los lemas más frecuentes, en ese mismo estrato"),
+        # Igual que la de arriba (14-11-2026): no hay en el camino servido un
+        # paso que ofrezca lemas a partir del árbol, así que no se acredita.
+        fuera_del_camino=(
+            "ningún paso del camino servido ofrece lemas a partir del árbol;"
+            " está medida fuera de línea"
+            " (data/sintaxis_de_consulta_contra_lemas.json)"),
     ),
     Capacidad(
         nombre="clasificacion_por_palabras_clave",
-        que_hace="asigna un area contando palabras clave, para elegir agente",
+        que_hace="asigna un área contando palabras clave, y con ella el agente"
+                 " de esa área",
         coste=LOCAL,
         # ESTO ES LO QUE CORRE DE VERDAD, y no estaba en el catalogo. Antes
         # estaba en el sitio de `reconocedor_de_area`, que apuntaba aqui con
@@ -266,7 +283,7 @@ CAPACIDADES: list[Capacidad] = [
         donde="nucleo/multi_agent/specialized_agent.py::classify_query",
         evidencia=Evidencia(
             fichero="emparejamiento.json",
-            metrica="acierto de area, equilibrado",
+            metrica="acierto de área, equilibrado (%)",
             ruta_real=("area_equilibrada",),
             ruta_nulo=("nulo_mayoria_equilibrada",),
             contra="responder siempre «algebra», que es la clase mayoritaria"),
@@ -352,24 +369,50 @@ CAPACIDADES: list[Capacidad] = [
             ruta_nulo=("resultados", "proofnet_en", "nulo", "precision"),
             contra="ofrecer los nombres más frecuentes del grafo"),
     ),
+    # LO QUE EL GRAFO PONE EN EL PROMPT DE SISTEMA, QUE NO ESTABA EN EL CATALOGO.
+    #
+    # `LLMClient.generate` añade al prompt de sistema el dict de
+    # `_find_relevant_context` entero, bajo «Contexto actual»: los conceptos
+    # emparejados, sus prerrequisitos, las tácticas y estrategias vecinas y el
+    # pilar. Va en cada llamada del camino de formalización, y en todas las
+    # ramas de todas las campañas, también en `sin-vocabulario`, que solo quita
+    # los nombres. Por eso el «107 contra 107» aísla los nombres y no esto.
+    #
+    # Lo encontró `scripts/lazos_del_carcaj.py` el 10-11-2026. Corre porque es
+    # gratis y corría ya: quitarlo sin medir sería cambiar lo servido a
+    # ciegas. Su medición es la rama `sin-grafo` de la campaña.
+    Capacidad(
+        nombre="contexto_del_grafo_en_el_sistema",
+        que_hace="pone en el prompt de sistema de cada llamada al modelo lo que"
+                 " el grafo saca de la consulta: los conceptos emparejados, sus"
+                 " prerrequisitos, las tácticas y estrategias vecinas y el pilar",
+        coste=LOCAL,
+        donde="nucleo/llm/client.py::_format_context",
+        sin_evidencia_porque=(
+            "no se ha medido nunca por separado: va en todas las ramas de todas"
+            " las campañas, así que ninguna comparación lo aísla. Lo mide la"
+            " rama `sin-grafo` de `scripts/campana_de_grabacion.py`, que gasta"
+            " API"),
+    ),
     Capacidad(
         nombre="contexto_estructural_en_el_prompt",
-        que_hace="añade al prompt de formalización lo que el grafo sabe por sus"
-                 " ARISTAS: prerrequisitos, tácticas y estrategias conectadas,"
-                 " y el concepto compuesto con los skills que lo acompañan",
+        que_hace="repite en el prompt de formalización, en inglés y con su"
+                 " rótulo, lo que el grafo sabe por sus ARISTAS: prerrequisitos,"
+                 " tácticas conectadas y el concepto compuesto con los conceptos"
+                 " que lo acompañan",
         coste=LLAMADA,
-        donde="nucleo/core.py::_find_relevant_context",
+        donde="nucleo/core.py::_bloque_estructural",
+        # Hasta el 10-11-2026 este motivo decía que estos campos no los leía
+        # nadie; llegan por el prompt de sistema. La medición está preparada:
+        # la rama `con-estructura` de `scripts/campana_de_grabacion.py`. Lo
+        # medido que empeoró: los 12 nodos de `interpretacion.py` y los nodos
+        # de cobertura. El texto de abajo lo lee el alumno (15-11-2026).
         sin_evidencia_porque=(
-            "Estos campos se calculaban en `_find_relevant_context` y NO LOS"
-            " LEÍA NADIE: se escribían en el dict y morían ahí. O sea que el"
-            " único uso que el sistema hacía de sus 1029 aristas no llegaba a"
-            " ningún sitio. Ya están cableados, y apagados, porque su efecto"
-            " sólo se ve en lo que el modelo escribe y eso cuesta una llamada:"
-            " añadir texto correcto al prompt puede empeorar, y en este"
-            " repositorio está medido dos veces (los 12 nodos de"
-            " interpretacion.py, y los nodos de cobertura). La medición está"
-            " preparada: `scripts/campana_de_grabacion.py` graba con y sin"
-            " este bloque, y a partir de ahí `replay.py` la repite gratis"),
+            "está apagado: su efecto solo se ve en lo que el modelo escribe, eso"
+            " cuesta una llamada, y añadir texto correcto al prompt puede"
+            " empeorar —se midió dos veces—. Los mismos datos ya le llegan al"
+            " modelo por el prompt de sistema"
+            " (`contexto_del_grafo_en_el_sistema`)"),
     ),
     Capacidad(
         nombre="premisas_hibridas",
@@ -427,9 +470,10 @@ CAPACIDADES: list[Capacidad] = [
     ),
     Capacidad(
         nombre="vecinos_en_el_lazo",
-        que_hace="los vecinos de estado como FUENTE AÑADIDA del lazo (D1v),"
-                 " detrás de la cascada: sus tácticas enteras se prueban cuando"
-                 " D0 no cierra el estado",
+        # en el código: la fuente D1v, detrás de D0 (la cascada)
+        que_hace="en la búsqueda paso a paso, cuando la cascada de tácticas no"
+                 " cierra un estado de la prueba, prueba las tácticas enteras"
+                 " que cerraron estados parecidos",
         coste=LOCAL,
         donde="nucleo/lazo/proponentes.py::D1Vecinos",
         # Medido sin modelo en `scripts/fuentes_del_lazo.py`: 60 estados raíz
@@ -441,12 +485,13 @@ CAPACIDADES: list[Capacidad] = [
             ruta_real=("D0+D1v",), ruta_nulo=("D0",),
             contra="el lazo sólo con la cascada"),
         fuera_del_camino=(
-            "bate a su nulo dentro del lazo, pero el lazo no está en el camino"
-            " servido: su puerta con modelo no se ha corrido"),
+            "bate a su nulo dentro de la búsqueda paso a paso, pero esa búsqueda"
+            " no está en el camino que responde: falta medirla con el modelo"),
     ),
     Capacidad(
         nombre="etiquetado_phi",
-        que_hace="φ: etiqueta cada estado de un camino del lazo con los"
+        # en el código y en la tesis: φ
+        que_hace="etiqueta cada estado de una prueba hecha paso a paso con los"
                  " conceptos del grafo cuyas constantes usa, para explicar al"
                  " alumno qué cambió en cada paso",
         coste=LOCAL,
@@ -462,14 +507,17 @@ CAPACIDADES: list[Capacidad] = [
             "su exactitud la tiene que revisar alguien leyendo; la cobertura"
             " automática no dice si una etiqueta es pertinente"),
         fuera_del_camino=(
-            "explica los caminos del lazo, que no está en el camino servido"),
+            "explica las pruebas de la búsqueda paso a paso, que no está en el"
+            " camino que responde"),
     ),
     Capacidad(
         nombre="lazo_por_pasos",
-        que_hace="cuando el camino servido no verifica, busca la prueba paso a"
-                 " paso sobre la categoría de estados: D0 y el modelo proponen,"
-                 " la sesión de Lean evalúa cada táctica, y el fichero da el"
-                 " veredicto de la prueba ensamblada",
+        # en el código: D0 (la cascada) y D3 (el modelo) proponen sobre la
+        # categoría de estados; el fichero da el veredicto
+        que_hace="cuando la primera formalización no verifica, busca la prueba"
+                 " paso a paso: la cascada de tácticas y el modelo proponen, una"
+                 " sesión de Lean prueba cada táctica y el fichero entero da el"
+                 " veredicto",
         coste=LLAMADA,
         donde="nucleo/lazo/mediador.py::Mediador",
         # SIN EVIDENCIA TODAVÍA, y se dice. La evidencia será la puerta del
@@ -487,15 +535,17 @@ CAPACIDADES: list[Capacidad] = [
         sin_evidencia_porque=(
             "la puerta con modelo del paso 3 no se ha corrido todavía; el suelo"
             " sin API mide otra cosa"),
+        # (la «puerta con modelo» del paso 3: `scripts/lazo_por_pasos.py --con-api`)
         fuera_del_camino=(
-            "construido y probado contra Lean (paso 3), pero la puerta con modelo"
-            " no se ha corrido: un lazo que gasta llamadas no entra en el camino"
-            " servido por estar construido"),
+            "está construido y probado contra Lean, pero falta medirlo con el"
+            " modelo, y algo que gasta llamadas no entra en el camino que"
+            " responde solo por estar construido"),
     ),
     Capacidad(
         nombre="modelo_de_orden_de_cascada",
-        que_hace="ordena las tácticas con el modelo entrenado sobre 9 488"
-                 " pares state_before->tactic de LeanWorkbook",
+        que_hace="ordena las tácticas de la cascada con un modelo entrenado"
+                 " sobre 9 488 pares (estado de la prueba → táctica) de"
+                 " LeanWorkbook",
         coste=LOCAL,
         # OJO: la evidencia NO es `modelo_en_la_cascada.json`, aunque ahi haya
         # una columna que se llama «modelo». Ese modelo se entreno sobre
@@ -506,9 +556,30 @@ CAPACIDADES: list[Capacidad] = [
         donde="nucleo/lean/solver_cascade.py::TacticRanker",
         evidencia=Evidencia(
             fichero="tactic_ranker_report.json",
-            metrica="acierto de la tactica",
+            metrica="acierto de la táctica",
             ruta_real=("accuracy",), ruta_nulo=("baseline_mayoritaria",),
-            contra="responder siempre la tactica mayoritaria (nlinarith)"),
+            contra="responder siempre la táctica mayoritaria, nlinarith"),
+    ),
+    Capacidad(
+        nombre="lo_que_lean_uso_en_el_grafo",
+        que_hace="decodifica al grafo lo que Lean dice que usó: las constantes"
+                 " del enunciado y de la prueba ya elaborada se llevan a los"
+                 " nodos que denotan, y eso —no las palabras de la consulta— es"
+                 " lo que el alumno ve como «qué usó Lean»; queda apuntado en"
+                 " la traza",
+        coste=LOCAL,
+        donde="nucleo/graph/codificacion.py::decodificar",
+        # NO COMPITE POR SUBIR LA TASA: decide qué se enseña, y la orden que se
+        # añade al fichero va detrás de la auditoría, así que no toca el
+        # veredicto. Su comprobación no es un nulo sino la ida y vuelta
+        # —decodificar(codificar(nodo)) contiene al nodo—, en pytest y pasando
+        # por Lean (`scripts/lo_que_lean_uso.py`). NINGÚN MODELO LEE LA TRAZA:
+        # la vuelta hacia los modelos (memoria por concepto) no está construida.
+        evidencia=None,
+        sin_evidencia_porque=(
+            "no es una apuesta por verificar más: es una garantía de lo que se"
+            " enseña, y no se mide contra un nulo sino con la ida y vuelta por"
+            " Lean de cada ancla (`data/lo_que_lean_uso_2026-11-10.json`)"),
     ),
     Capacidad(
         nombre="verificacion_con_lean",
@@ -581,7 +652,7 @@ def decidir(ctx: Contexto, capacidades: Optional[list] = None,
             continue
         if cap.fuera_del_camino:
             d.apagadas.append(cap)
-            d.motivos[cap.nombre] = ("NO esta cableada: "
+            d.motivos[cap.nombre] = ("NO está cableada: "
                                      + cap.fuera_del_camino)
             continue
         if v.gana is None and cap.coste != LOCAL and not cap.nucleo:
@@ -599,7 +670,7 @@ def decidir(ctx: Contexto, capacidades: Optional[list] = None,
         if v.gana:
             d.motivos[cap.nombre] = v.motivo
         elif cap.nucleo:
-            d.motivos[cap.nombre] = "es el proposito del sistema, no un extra"
+            d.motivos[cap.nombre] = "es el propósito del sistema, no un extra"
         else:
             d.motivos[cap.nombre] = "gratis y sin contraindicación"
     return d

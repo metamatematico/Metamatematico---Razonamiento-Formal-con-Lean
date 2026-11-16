@@ -1,7 +1,9 @@
 """
 Núcleo Lógico Evolutivo — Visualizaciones del Sistema
 ======================================================
-Grafos, embeddings, arquitectura y diagramas explicativos.
+El grafo de conceptos por partes, la traza de una consulta en el grafo, el
+recorrido de una consulta, la arquitectura, los colímites, la sintaxis y las
+mediciones. Solo lo que el sistema hace hoy (15-11-2026).
 BIOMAT · Centro de Biomatemáticas
 """
 
@@ -16,12 +18,8 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-import matplotlib.patheffects as pe
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch
 import networkx as nx
-from sklearn.manifold import TSNE
-from sklearn.decomposition import PCA
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -52,7 +50,7 @@ if _cq:
         f'<span style="font-size:.72rem;color:#6e7681;text-transform:uppercase;'
         f'letter-spacing:.07em">Consulta activa</span><br>'
         f'<span style="font-size:.95rem;color:#c9d1d9;font-weight:500">{_cq}</span>'
-        f'<span style="float:right;font-size:.72rem;color:#484f58">Todas las pestañas adaptadas a esta consulta</span>'
+        f'<span style="float:right;font-size:.72rem;color:#484f58">La pestaña «Tu consulta en el grafo» la dibuja entera</span>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -60,7 +58,7 @@ if _cq:
         del st.session_state["current_query"]
         st.rerun()
 else:
-    st.caption("Grafo de conceptos · Espacio de embeddings · Arquitectura MES · Pipeline de razonamiento")
+    st.caption("Grafo de conceptos · Tu consulta en el grafo · Recorrido de una consulta · Arquitectura · Colímites · Sintaxis · Mediciones")
 
 # ─── DATOS DEL SISTEMA ────────────────────────────────────────────────────────
 # Copia ESTATICA de reserva: 75 skills. Solo se usa si el Nucleo aun no
@@ -211,7 +209,6 @@ EDGES = [
 ]
 
 # Índices
-id_to_idx = {s[0]: i for i, s in enumerate(SKILLS)}
 
 PALETTE = {
     "Fundamentos":   "#ef5350",
@@ -235,38 +232,6 @@ PALETTE = {
 BG = "#0d1117"
 FG = "#c9d1d9"
 
-#: LA PALETA DE LA SUBRED, EN UN SOLO SITIO Y MEDIDA.
-#:
-#: El fondo es casi negro, asi que cualquier color oscuro desaparece. Estaba
-#: pasando con lo mas importante del dibujo: las aristas de dependencia iban
-#: en `#4a5568` —2,51:1 contra el fondo, y con alpha 0,85 menos— y son las
-#: MAS numerosas, o sea que la estructura del subgrafo era lo que peor se
-#: veia. Y las de analogia iban en el mismo verde que los nodos-tactica, que
-#: es peor que un color feo: dos cosas distintas con el mismo significado
-#: visual.
-#:
-#: Las reglas, que comprueba `tests/test_contraste_visualizaciones.py`:
-#:
-#:   · contraste >= 3,0:1 contra el fondo (minimo de WCAG para graficos)
-#:   · ningun color de nodo repetido en una arista, ni al reves
-#:   · nada casi negro: un color mas oscuro que el fondo no se dibuja, se
-#:     esconde
-#:
-#: Los NODOS llevan los tres colores que significan algo —activado, de quien
-#: depende, tactica— y las ARISTAS van en hues que ningun nodo usa, con el
-#: gris para la dependencia porque es estructura y no debe competir.
-COLOR_SUBRED = {
-    "nodo_activado":     "#fbbf24",   # oro: lo que la consulta engancho
-    "nodo_dependencia":  "#818cf8",   # indigo: lo que hace falta debajo
-    "nodo_tactica":      "#4ade80",   # verde: tacticas y estrategias Lean
-    "arista_dependencia": "#8b949e",  # gris: estructura, no compite
-    "arista_traduccion":  "#58a6ff",  # azul: entre pilares
-    "arista_analogia":    "#ff7b72",  # salmon: no lo usa ningun nodo
-    "texto":              "#c9d1d9",
-    # el panel de texto de la derecha: tambien es contenido, tambien se mide
-    "texto_tactica":      "#f48fb1",   # rosa: tacticas Lean
-    "texto_estrategia":   "#fff59d",   # amarillo palido: estrategias
-}
 plt.rcParams.update({
     "figure.facecolor": BG, "axes.facecolor": BG,
     "text.color": FG, "axes.labelcolor": FG,
@@ -296,68 +261,11 @@ _LIVE_CMAP = {
 }
 
 
-def _vd():
-    """Return viz_data from session_state, or None."""
-    return st.session_state.get("viz_data")
-
-
 def _live_cat(category_key):
     return _LIVE_CMAP.get(category_key, category_key.title() if category_key else "Fundamentos")
 
 
-def _graph_live(vd):
-    """Build nx.DiGraph from live viz_data."""
-    G = nx.DiGraph()
-    for n in vd.get("graph_nodes", []):
-        cat = _live_cat(n.get("category", ""))
-        color = PALETTE.get(cat, "#42a5f5")
-        G.add_node(n["id"], name=n.get("name", n["id"]),
-                   level=n.get("level", 1), cat=cat, color=color)
-    for e in vd.get("graph_edges", []):
-        mt = e.get("morphism_type", "").upper()
-        if "DEPEND" in mt or "REQUIRES" in mt:
-            kind = "dep"
-        elif "ANALOG" in mt:
-            kind = "analogy"
-        elif "TRANSLAT" in mt:
-            kind = "trans"
-        else:
-            kind = "dep"
-        G.add_edge(e["source"], e["target"], kind=kind)
-    return G
 
-
-def _skill_sets_live(vd):
-    """Return (matched_set, dep_set, tactic_set) from viz_data."""
-    matched_set = set(vd.get("matched_skills", []))
-    dep_set     = set(vd.get("dependency_skills", []))
-    tactic_set  = set(vd.get("tactic_skills", []))
-    return matched_set, dep_set, tactic_set
-
-
-def _embeddings_live(vd):
-    """Return (embs_array, skill_ids, colors) from viz_data."""
-    skill_ids = vd.get("skill_ids_ordered", [])
-    raw = vd.get("embeddings", [])
-    if not raw or not skill_ids:
-        return None, [], []
-    embs = np.array(raw)
-    nodes_by_id = {n["id"]: n for n in vd.get("graph_nodes", [])}
-    colors = [PALETTE.get(_live_cat(nodes_by_id.get(sid, {}).get("category", "")), "#42a5f5")
-              for sid in skill_ids]
-    return embs, skill_ids, colors
-
-
-def _skill_list_live(vd):
-    """Return list of (id, name, level, cat_display, color) from viz_data."""
-    result = []
-    nodes_by_id = {n["id"]: n for n in vd.get("graph_nodes", [])}
-    for sid in vd.get("skill_ids_ordered", []):
-        nd = nodes_by_id.get(sid, {})
-        cat = _live_cat(nd.get("category", ""))
-        color = PALETTE.get(cat, "#42a5f5")
-        result.append((sid, nd.get("name", sid), nd.get("level", 1), cat, color))
-    return result
 
 @st.cache_data(ttl=120, show_spinner=False)
 def _grafo_vivo_datos():
@@ -408,6 +316,33 @@ def _grafo_vivo_datos():
         aristas.append({"source": mor.source_id, "target": mor.target_id,
                         "kind": kind})
     return {"nodos": nodos, "aristas": aristas}
+
+
+@st.cache_resource(show_spinner=False)
+def _grafo_de_ficheros():
+    """El grafo leído de sus ficheros, para cuando el núcleo aún no arrancó."""
+    try:
+        from nucleo.core import Nucleo
+        from nucleo.graph.category import SkillCategory
+        n = Nucleo.__new__(Nucleo)
+        n._graph = SkillCategory()
+        n._set_theory_pillar = None
+        Nucleo._load_foundational_skills(n)
+        return n._graph
+    except Exception:
+        return None
+
+
+def _grafo_para_dibujar():
+    """El grafo del núcleo que responde; si no ha arrancado, el de sus ficheros.
+    Son el mismo grafo: el núcleo lo carga de esos ficheros al arrancar."""
+    try:
+        n = _get_nucleo_viz()
+        if n is not None and getattr(n, "graph", None) is not None:
+            return n.graph
+    except Exception:
+        pass
+    return _grafo_de_ficheros()
 
 
 def build_graph():
@@ -461,485 +396,23 @@ def _skills_viz():
     ]
 
 
-def build_graph_live(vd: dict) -> nx.DiGraph:
-    """Construye el grafo desde datos en vivo de get_viz_data() del sistema real."""
-    G = nx.DiGraph()
-    for node in vd.get("graph_nodes", []):
-        cat_display = _live_cat(node.get("category", "foundations"))
-        color = PALETTE.get(cat_display, "#42a5f5")
-        G.add_node(node["id"],
-                   name=node.get("name", node["id"]),
-                   level=node.get("level", 1),
-                   cat=cat_display,
-                   color=color)
-    for edge in vd.get("graph_edges", []):
-        src, tgt = edge.get("source"), edge.get("target")
-        mt = edge.get("morphism_type", "DEPENDENCY")
-        kind = ("trans" if "TRANS" in mt else "analogy" if "ANALOG" in mt else "dep")
-        if src and tgt and G.has_node(src) and G.has_node(tgt):
-            G.add_edge(src, tgt, kind=kind)
-    return G
-
-
-@st.cache_data
-def make_layout(_G):
-    """
-    Layout jerarquico: cada CATEGORIA es una columna, cada NIVEL una banda.
-
-    La formula anterior (y = level*-3 + contador*0.28) estaba pensada para unas
-    5 skills por categoria: con 33 en Algebra los nodos se apilaban en una linea
-    vertical larguisima que se comia las bandas de nivel, y el grafo dejaba de
-    leerse como jerarquia. Ademas ignoraba el grafo recibido y colocaba los
-    nodos de la lista estatica SKILLS.
-
-    Ahora se agrupa por (categoria, nivel) y dentro de cada celda se reparte en
-    filas: la altura sigue significando nivel y la anchura, categoria.
-    """
-    cats = list(PALETTE.keys())
-    celdas: dict = {}
-    for sid, d in _G.nodes(data=True):
-        clave = (d.get("cat", "Fundamentos"), d.get("level", 0))
-        celdas.setdefault(clave, []).append(sid)
-
-    ANCHO_CAT, ALTO_NIVEL, POR_FILA = 2.7, 3.6, 5
-    pos = {}
-    for (cat, level), ids in celdas.items():
-        cx = cats.index(cat) if cat in cats else len(cats)
-        for k, sid in enumerate(sorted(ids)):
-            col, fila = k % POR_FILA, k // POR_FILA
-            pos[sid] = (
-                cx * ANCHO_CAT + (col - (POR_FILA - 1) / 2) * 0.62,
-                -level * ALTO_NIVEL - fila * 0.75,
-            )
-    return pos
 
 
 
-def _capas_jerarquia(G) -> dict:
-    """
-    Capa de cada nodo = camino MAS LARGO desde una fuente, siguiendo solo las
-    aristas de jerarquia (`dep`).
-
-    El camino mas largo y no el mas corto: si A depende de B y tambien de una
-    cadena B->C->D, A tiene que quedar por debajo de D, no de B. Con el mas
-    corto las aristas irian hacia arriba y el dibujo dejaria de leerse.
-    """
-    from collections import defaultdict, deque
-    hijos = defaultdict(list)
-    grado = defaultdict(int)
-    nodos = list(G.nodes)
-    for u, v, d in G.edges(data=True):
-        if d.get("kind") != "dep" or u == v:
-            continue
-        hijos[u].append(v)
-        grado[v] += 1
-
-    capa = {n: 0 for n in nodos}
-    pendiente = dict(grado)
-    cola = deque([n for n in nodos if grado[n] == 0])
-    while cola:
-        u = cola.popleft()
-        for v in hijos[u]:
-            capa[v] = max(capa[v], capa[u] + 1)
-            pendiente[v] -= 1
-            if pendiente[v] == 0:
-                cola.append(v)
-    return capa
 
 
-def make_layout_jerarquico(G) -> dict:
-    """
-    Layout en capas (Sugiyama simplificado): la altura es la PROFUNDIDAD en el
-    orden, y dentro de cada capa los nodos se ordenan por baricentro de sus
-    vecinos para reducir cruces.
-
-    Sustituye a la rejilla (categoria x nivel), que colocaba los nodos en filas
-    regulares sin que la posicion dijera nada sobre las dependencias: se leia
-    como una hoja de calculo, no como un grafo. El orden del sistema es un DAG
-    de 9 capas sin ciclos —comprobado— y eso es lo que se dibuja.
-    """
-    from collections import defaultdict
-
-    capa = _capas_jerarquia(G)
-    por_capa = defaultdict(list)
-    for n, c in capa.items():
-        por_capa[c].append(n)
-
-    # orden inicial: por categoria, para que los colores no queden barajados
-    cats = list(PALETTE.keys())
-
-    def clave_cat(n):
-        c = G.nodes[n].get("cat", "Fundamentos")
-        return cats.index(c) if c in cats else len(cats)
-
-    for c in por_capa:
-        por_capa[c].sort(key=lambda n: (clave_cat(n), G.nodes[n].get("name", n)))
-
-    idx = {n: i for c in por_capa for i, n in enumerate(por_capa[c])}
-
-    # baricentro: cada nodo se acerca a la media de sus vecinos de la capa
-    # anterior. Cuatro pasadas bastan; mas no mejora de forma apreciable.
-    entrantes = defaultdict(list)
-    for u, v, d in G.edges(data=True):
-        if d.get("kind") == "dep" and u != v:
-            entrantes[v].append(u)
-
-    for _ in range(4):
-        for c in sorted(por_capa):
-            if c == 0:
-                continue
-            def bar(n):
-                vs = [idx[u] for u in entrantes.get(n, []) if u in idx]
-                return sum(vs) / len(vs) if vs else idx[n]
-            por_capa[c].sort(key=bar)
-            for i, n in enumerate(por_capa[c]):
-                idx[n] = i
-
-    ancho = max((len(v) for v in por_capa.values()), default=1)
-    pos = {}
-    for c, ns in por_capa.items():
-        k = len(ns)
-        for i, n in enumerate(ns):
-            # cada capa se centra y se estira al ancho de la mayor
-            x = (i - (k - 1) / 2) * (ancho / max(k, 1)) * 0.55
-            pos[n] = (x, -c * 3.0)
-    return pos
 
 
-def make_layout_live(G: nx.DiGraph) -> dict:
-    """Layout jerárquico para grafo en vivo (datos del sistema real)."""
-    cats = list(PALETTE.keys())
-    pos = {}
-    cat_counts: dict = {}
-    for nid, d in G.nodes(data=True):
-        cat = d.get("cat", "Fundamentos")
-        level = d.get("level", 1)
-        cx = cats.index(cat) if cat in cats else 0
-        cy = cat_counts.get(cat, 0)
-        cat_counts[cat] = cy + 1
-        np.random.seed(hash(nid) % (2**31))
-        pos[nid] = (cx * 2.5 + np.random.uniform(-0.4, 0.4),
-                    level * -3.0 + cy * 0.28 + np.random.uniform(-0.05, 0.05))
-    return pos
 
 
-def fig_skill_graph(filter_cat=None, query=None):
-    # Usar grafo en vivo cuando hay datos del sistema real disponibles
-    vd = _vd()
-    if vd and vd.get("graph_nodes") and len(vd["graph_nodes"]) > 5:
-        G = build_graph_live(vd)
-        data_source = "vivo"
-    else:
-        G = build_graph()
-        data_source = "estático"
-    # Layout POR CAPAS, no la rejilla (categoria x nivel): la altura es la
-    # profundidad en el orden y dentro de cada capa se reduce el numero de
-    # cruces. La rejilla colocaba los nodos en filas regulares sin que la
-    # posicion dijera nada de las dependencias.
-    pos = make_layout_jerarquico(G)
-    _ = data_source  # usado para depuración
 
-    # Calcular nodos relevantes para la consulta
-    TACTIC_CATS = ("Tácticas Lean", "Estrategias")
-    matched_set, dep_set, tactic_set = set(), set(), set()
-    if query:
-        matched, _proc = match_skills(query)
-        needed  = proof_subgraph(G, matched)
-        matched_set = set(matched)
-        tactic_set  = {n for n in needed if G.nodes[n].get("cat") in TACTIC_CATS}
-        dep_set     = needed - matched_set - tactic_set
 
-    nodes = [n for n in G.nodes if filter_cat is None or G.nodes[n]["cat"] == filter_cat]
-    subG  = G.subgraph(nodes)
-
-    fig, ax = plt.subplots(figsize=(16, 8), facecolor=BG)
-    ax.set_facecolor(BG)
-
-    # Edges — más visibles cuando conectan nodos relevantes
-    for u, v, d in subG.edges(data=True):
-        if u not in pos or v not in pos:
-            continue
-        kind = d.get("kind", "dep")
-        active = query and (u in matched_set | dep_set | tactic_set or
-                            v in matched_set | dep_set | tactic_set)
-        # Sin consulta, las TRES clases se pintaban con #1c2333 —casi negro
-        # sobre el fondo #0d1117—, asi que ni se veian ni se distinguian entre
-        # si. El problema era el color, no la opacidad.
-        #
-        # Ahora la jerarquia (`dep`, 226 aristas) se ve, y la traduccion se
-        # deja muy tenue a proposito: 147 de sus 151 aristas apuntan al mismo
-        # sitio, `lean-tactics`, y dibujadas al mismo peso tapaban el orden.
-        col   = {"dep":     "#58a6ff" if active else "#3f6389",
-                 "trans":   "#818cf8" if active else "#26243f",
-                 "analogy": "#4ade80" if active else "#2b4a38"}.get(kind, "#3f6389")
-        lw    = 1.4 if active else (0.55 if kind == "dep" else 0.3)
-        alpha = 0.9 if active else (0.55 if kind == "dep" else 0.25)
-        ax.annotate("", xy=pos[v], xytext=pos[u],
-                    arrowprops=dict(arrowstyle="-|>", color=col, lw=lw, alpha=alpha,
-                                    connectionstyle="arc3,rad=0.05"))
-
-    # Nodes
-    for sid in subG.nodes:
-        x, y = pos[sid]
-        d    = G.nodes[sid]
-        if query:
-            if sid in matched_set:
-                color, size, alpha, ec, lw = "#fbbf24", 600, 1.0, "#ffffff", 1.5
-            elif sid in tactic_set:
-                color, size, alpha, ec, lw = "#4ade80", 350, 0.95, "#4ade80", 1.0
-            elif sid in dep_set:
-                color, size, alpha, ec, lw = "#818cf8", 280, 0.9, "#818cf8", 0.8
-            else:
-                color, size, alpha, ec, lw = "#1c2333", 60, 0.2, "#21262d", 0.3
-        else:
-            size  = 220 if d["level"] == 0 else (160 if d["level"] == 1 else 130)
-            color, alpha, ec, lw = d["color"], 0.92, "#21262d", 0.5
-
-        ax.scatter(x, y, s=size, c=[color], zorder=5, alpha=alpha,
-                   edgecolors=ec, linewidths=lw)
-
-        # Etiqueta: siempre en nodos relevantes, solo fundamentos en vista global
-        # Sin consulta se etiquetaban todos los level<=1 —43 nombres en dos
-        # bandas— y se solapaban. Solo los 10 fundacionales, que orientan
-        # la lectura del resto.
-        show_label = (query and sid in (matched_set | dep_set | tactic_set)) or \
-                     (not query and d["level"] == 0) or \
-                     (not query and filter_cat is not None)
-        if show_label:
-            fc = "#fbbf24" if sid in matched_set else \
-                 "#4ade80" if sid in tactic_set else \
-                 "#93c5fd" if sid in dep_set else FG
-            # Escalonado: etiquetas contiguas a distinta altura, y nombre
-            # recortado. Sin esto, en una fila de 4 nodos los nombres se
-            # superponen y no se lee ninguno.
-            # Cuatro alturas, no dos: con nombres largos —«Category Basics
-            # & Colimits», «Natural Transformations»— dos escalones no bastan
-            # y las etiquetas contiguas se tocan.
-            _dy = 0.26 + 0.34 * (int(round(x / 0.62)) % 4)
-            _txt = d["name"] if len(d["name"]) <= 13 else d["name"][:12] + "…"
-            ax.text(x, y - _dy, _txt, fontsize=5.6, ha="center", va="top",
-                    color=fc, zorder=6, fontweight="bold" if sid in matched_set else "normal")
-
-    # Leyenda
-    if query:
-        legend_h = [
-            mpatches.Patch(color="#fbbf24", label=f"Conceptos activados ({len(matched_set)})"),
-            mpatches.Patch(color="#818cf8", label=f"Dependencias ({len(dep_set)})"),
-            mpatches.Patch(color="#4ade80", label=f"Tácticas/Estrategias ({len(tactic_set)})"),
-            mpatches.Patch(color="#1c2333", label="No involucrados"),
-        ]
-    else:
-        legend_h = [mpatches.Patch(color=c, label=k) for k, c in PALETTE.items()] + [
-            mpatches.Patch(color="#30363d", label="Dependencia"),
-            mpatches.Patch(color="#58a6ff", label="Traducción"),
-            mpatches.Patch(color="#3fb950", label="Analogía"),
-        ]
-    ax.legend(handles=legend_h, loc="upper left", bbox_to_anchor=(1.005, 1.0), ncol=1, fontsize=7, framealpha=0.95, facecolor="#161b22", edgecolor="#30363d", labelcolor=FG)
-
-    ax.axis("off")
-    suffix = f' — consulta: "{query[:45]}…"' if query and len(query) > 45 \
-             else (f' — consulta: "{query}"' if query else "")
-    # La ALTURA ya significa algo —profundidad en el orden— y hay que decirlo:
-    # sin eso el lector no sabe si la posicion informa o es decorativa.
-    _capas = _capas_jerarquia(G)
-    _nc = (max(_capas.values()) + 1) if _capas else 0
-    ax.set_title(
-        f"Grafo de conceptos — Núcleo Lógico Evolutivo  "
-        f"({len(subG.nodes)} nodos){suffix}" + chr(10) +
-        f"altura = profundidad en el orden ({_nc} capas) · color = categoría · "
-        f"las flechas tenues son traducciones a tácticas Lean",
-        color=FG, fontsize=9.5, pad=12)
-    fig.tight_layout()
-    return fig
 
 
 # ─── ESPACIO DE EMBEDDINGS ────────────────────────────────────────────────────
 
-@st.cache_data
-def build_embeddings():
-    """
-    Embeddings semánticos de los skills usando el mismo BOW que el sistema real.
-    Skills del mismo dominio se agrupan porque comparten vocabulario matemático.
-    El espacio es compatible con los query embeddings generados por el chat.
-    """
-    from nucleo.graph.embeddings import semantic_embed
-    _cat_rev = {
-        "Fundamentos": "foundations",   "Álgebra": "algebra",
-        "Geometría": "geometry",        "Análisis": "analysis",
-        "Topología": "topology",        "Lógica": "logic",
-        "T. Números": "number-theory",  "Combinatoria": "combinatorics",
-        "Probabilidad": "probability",  "Categorías": "category-theory",
-        "Computación": "computation",   "Optimización": "optimization",
-        "Tácticas Lean": "lean-tactics","Estrategias": "proof-strategies",
-    }
-    embs = []
-    for sid, name, level, cat, _ in _skills_viz():
-        cat_key = _cat_rev.get(cat, cat.lower())
-        # Texto: nombre del skill + tokens del ID (ej. "group-theory" → "group theory")
-        text = f"{name} {sid.replace('-', ' ')}"
-        text_emb = semantic_embed(text, category=cat_key, level=level, dim=256)
-        struct_emb = np.zeros(64)   # sin grafo en contexto estático
-        embs.append(np.concatenate([text_emb, struct_emb]))
-    return np.array(embs, dtype=np.float32)
 
 
-def fig_tsne(method="tsne", query=None):
-    vd = _vd()
-    skill_list = list(SKILLS)
-    if vd and vd.get("embeddings") and vd.get("skill_ids_ordered"):
-        _le, _ids, _cols = _embeddings_live(vd)
-        if _le is not None and len(_le) > 1:
-            embs = _le
-            skill_list = _skill_list_live(vd)
-        else:
-            embs = build_embeddings()
-    else:
-        embs = build_embeddings()
-
-    n_skills = len(skill_list)
-
-    # ── Historial de query embeddings del chat ────────────────────────────────
-    query_history = st.session_state.get("query_embeddings", [])
-    q_embs = np.array([q["embedding"] for q in query_history]) if query_history else None
-    q_texts = [q["text"] for q in query_history] if query_history else []
-
-    # Combinar skills + queries para proyección conjunta
-    if q_embs is not None and len(q_embs) > 0:
-        all_embs = np.vstack([embs, q_embs])
-    else:
-        all_embs = embs
-
-    if method == "tsne":
-        perp = min(15, max(5, len(all_embs) // 3))
-        proj = TSNE(n_components=2, random_state=42, perplexity=perp,
-                    n_iter=1000, init="pca").fit_transform(all_embs)
-        xlabel, ylabel = "t-SNE 1", "t-SNE 2"
-        n_label = f"{n_skills} conceptos"
-        if q_embs is not None and len(q_embs) > 0:
-            n_label += f" + {len(q_embs)} quer{'y' if len(q_embs)==1 else 'ies'}"
-        title = f"Espacio de Embeddings — t-SNE ({n_label})"
-        subtitle = "Proximidad = vocabulario matemático compartido"
-    else:
-        pca = PCA(n_components=2, random_state=42)
-        proj = pca.fit_transform(all_embs)
-        xlabel = f"PC1 ({pca.explained_variance_ratio_[0]:.0%} varianza)"
-        ylabel = f"PC2 ({pca.explained_variance_ratio_[1]:.0%} varianza)"
-        n_label = f"{n_skills} conceptos"
-        if q_embs is not None and len(q_embs) > 0:
-            n_label += f" + {len(q_embs)} quer{'y' if len(q_embs)==1 else 'ies'}"
-        title  = f"Espacio de Embeddings — PCA ({n_label})"
-        subtitle = "PC1/PC2 capturan la mayor varianza entre los vectores BOW"
-
-    # Calcular nodos relevantes
-    TACTIC_CATS = ("Tácticas Lean", "Estrategias")
-    matched_set, dep_set, tactic_set = set(), set(), set()
-    if query:
-        G = build_graph()
-        matched, _proc = match_skills(query)
-        needed     = proof_subgraph(G, matched)
-        matched_set = set(matched)
-        tactic_set  = {n for n in needed if G.nodes[n].get("cat") in TACTIC_CATS}
-        dep_set     = needed - matched_set - tactic_set
-
-    fig, ax = plt.subplots(figsize=(11, 7), facecolor=BG)
-    ax.set_facecolor(BG)
-
-    # Nivel 3 = sub-ramas. Antes el diccionario llegaba solo a 2 y cualquier
-    # skill de nivel 3 reventaba la vista entera con "KeyError: 3".
-    markers = {0: "D", 1: "o", 2: "^", 3: "s"}
-    _MARK_DEF = "o"
-
-    # Dibuja primero los nodos no relevantes (fondo)
-    for i, (sid, name, level, cat, color) in enumerate(skill_list):
-        in_query = sid in (matched_set | dep_set | tactic_set)
-        if query and not in_query:
-            ax.scatter(proj[i, 0], proj[i, 1],
-                       c=[color], s=30, marker=markers.get(level, _MARK_DEF),
-                       edgecolors="#0d1117", linewidths=0.3, alpha=0.18, zorder=3)
-
-    # Luego los skills relevantes (encima)
-    for i, (sid, name, level, cat, color) in enumerate(skill_list):
-        in_matched = sid in matched_set
-        in_tactic  = sid in tactic_set
-        in_dep     = sid in dep_set
-        in_q       = in_matched or in_tactic or in_dep
-
-        if query and not in_q:
-            continue  # ya dibujados arriba
-
-        if in_matched:
-            clr, sz, ec, lw, zord = "#fbbf24", 320, "#ffffff", 2.0, 7
-        elif in_tactic:
-            clr, sz, ec, lw, zord = "#4ade80", 200, "#4ade80", 1.5, 6
-        elif in_dep:
-            clr, sz, ec, lw, zord = "#818cf8", 160, "#818cf8", 1.2, 6
-        else:
-            clr, sz, ec, lw, zord = color, 80 if level == 0 else 55, "#0d1117", 0.4, 5
-
-        ax.scatter(proj[i, 0], proj[i, 1],
-                   c=[clr], s=sz, marker=markers.get(level, _MARK_DEF),
-                   edgecolors=ec, linewidths=lw, alpha=0.95, zorder=zord)
-
-        # Etiquetas
-        show = in_q or (not query and level == 0)
-        if show:
-            fc = "#fbbf24" if in_matched else "#4ade80" if in_tactic else \
-                 "#93c5fd" if in_dep else color
-            ax.annotate(name, (proj[i, 0], proj[i, 1]),
-                        fontsize=6.5 if in_matched else 5.5,
-                        color=fc, fontweight="bold" if in_matched else "normal",
-                        xytext=(5, 5), textcoords="offset points",
-                        arrowprops=dict(arrowstyle="-", color=fc, lw=0.5, alpha=0.5)
-                        if in_matched else None)
-
-    # ── Query embeddings del historial del chat ───────────────────────────────
-    if q_embs is not None and len(q_embs) > 0:
-        QUERY_COLOR = "#f97316"   # naranja
-        for j, txt in enumerate(q_texts):
-            qi = n_skills + j
-            is_current = (txt == query)
-            sz  = 380 if is_current else 200
-            ec  = "#ffffff" if is_current else "#f97316"
-            lw  = 2.5 if is_current else 1.5
-            ax.scatter(proj[qi, 0], proj[qi, 1],
-                       c=[QUERY_COLOR], s=sz, marker="*",
-                       edgecolors=ec, linewidths=lw, alpha=0.95, zorder=9)
-            label = (txt[:40] + "…") if len(txt) > 40 else txt
-            ax.annotate(
-                label, (proj[qi, 0], proj[qi, 1]),
-                fontsize=6.8 if is_current else 5.8,
-                color=QUERY_COLOR,
-                fontweight="bold" if is_current else "normal",
-                xytext=(8, 6), textcoords="offset points",
-                arrowprops=dict(arrowstyle="-", color=QUERY_COLOR, lw=0.6, alpha=0.6),
-            )
-
-    # Leyenda
-    if query:
-        handles = [
-            mpatches.Patch(color="#fbbf24", label=f"Conceptos activados ({len(matched_set)})"),
-            mpatches.Patch(color="#818cf8", label=f"Dependencias ({len(dep_set)})"),
-            mpatches.Patch(color="#4ade80", label=f"Tácticas ({len(tactic_set)})"),
-            mpatches.Patch(color="#3d444d", label="No involucrados"),
-        ]
-        title += f'\n"{query[:55]}{"…" if len(query)>55 else ""}"'
-    else:
-        handles = [mpatches.Patch(color=c, label=k) for k, c in PALETTE.items()]
-    if q_embs is not None and len(q_embs) > 0:
-        handles.append(plt.Line2D([0], [0], marker="*", color="w",
-                                  markerfacecolor="#f97316", markersize=9,
-                                  label=f"Queries del chat ({len(q_embs)})"))
-    ax.legend(handles=handles, loc="upper left", ncol=1, fontsize=6.5,
-              framealpha=0.2, edgecolor="#21262d", labelcolor=FG)
-
-    ax.set_xlabel(xlabel, color=FG, fontsize=9)
-    ax.set_ylabel(ylabel, color=FG, fontsize=9)
-    ax.set_title(f"{title}\n{subtitle}", color=FG, fontsize=9, pad=10)
-    ax.tick_params(colors=FG, labelsize=7)
-    for spine in ax.spines.values():
-        spine.set_edgecolor("#21262d")
-    fig.tight_layout()
-    return fig
 
 
 # ─── ARQUITECTURA NLE ─────────────────────────────────────────────────────────
@@ -956,6 +429,18 @@ def _cifras_de_la_figura() -> dict:
         from nucleo.rutas import dato
         c["teoremas_l4"] = con_miles(json.loads(dato(
             "l4_coocurrencia_verificada.json").read_text(encoding="utf-8"))["teoremas"])
+    except Exception:
+        pass
+    # las de L0 y L1, leídas de su medición: decía «21,6 % vs 1,45 % (14,9x)»
+    # escrito a mano y el fichero dice 21,5 y 14,8 (15-11-2026)
+    try:
+        from nucleo.cifras import factor, medida, porcentaje
+        for clave, capacidad in (("l0", "clasificacion_por_palabras_clave"),
+                                 ("l1", "nombres_de_mathlib_en_el_prompt")):
+            real, nulo = medida(capacidad)
+            if real is not None:
+                c[clave] = "%s vs %s" % (porcentaje(real), porcentaje(nulo))
+                c[clave + "_factor"] = factor(real, nulo)
     except Exception:
         pass
     return c
@@ -1032,10 +517,10 @@ def fig_architecture():
     _c = _cifras_de_la_figura()
 
     box(2.3, 6.15, 2.5, 1.0, "L0  LENGUA",
-        f"{_c.get('palabras_clave', '—')} palabras clave ES/EN\n62,1 % vs 33,3 % del nulo",
+        f"{_c.get('palabras_clave', '—')} palabras clave ES/EN\n{_c.get('l0', '—')} del nulo",
         ANTES, "#818cf8")
     box(2.3, 4.75, 2.5, 1.0, "L1  CONCEPTO",
-        f"{_c.get('conceptos', '—')} curados · #check\n21,6 % vs 1,45 %  (14,9x)",
+        f"{_c.get('conceptos', '—')} curados · #check\n{_c.get('l1', '—')}  ({_c.get('l1_factor', '—')})",
         ANTES, "#818cf8", borde=VERDE)
     box(2.3, 3.35, 2.5, 1.0, "L2  TERRITORIO",
         f"{_c.get('generados', '—')} generados · alcance\nno transfiere (3 vías)",
@@ -1047,9 +532,21 @@ def fig_architecture():
         "#1f1107", "#fb923c")
 
     # El decisor gobierna las dos mitades: va abajo y cruza la frontera.
-    box(2.3, 1.15, 4.95, 0.95, "DECISOR  —  gobierno por evidencia",
-        "corre si y sólo si su medición gana a su nulo · 4 apagadas por perder · "
-        "el veredicto se LEE del fichero en ejecución",
+    #
+    # LAS CIFRAS DEL DECISOR SE LEEN DEL DECISOR. Decía «4 apagadas por
+    # perder» escrito a mano, y hoy ninguna se apaga por perder: las que
+    # perdieron contra su nulo se quitaron del código (`data/descartado.json`)
+    # y las apagadas lo están por no estar cableadas o por no tener medida.
+    try:
+        from nucleo.decisor import Contexto as _CtxA, decidir as _decA
+        _dA = _decA(_CtxA())
+        _sub_dec = ("corren %d de %d con Lean · %d apagadas, ninguna por perder\n"
+                    "lo que perdió se quitó del código · el veredicto se LEE del fichero"
+                    % (len(_dA.activas), len(_dA.activas) + len(_dA.apagadas),
+                       len(_dA.apagadas)))
+    except Exception:
+        _sub_dec = "corre si y sólo si su medición gana a su nulo · el veredicto se LEE del fichero"
+    box(2.3, 1.15, 4.95, 0.95, "DECISOR  —  gobierno por evidencia", _sub_dec,
         "#0b1f22", "#2dd4bf", fontsize=8)
 
     # ── DESPUÉS DE LA FRONTERA ──────────────────────────────────────────────
@@ -1126,7 +623,7 @@ def fig_architecture():
 
     # ── LO QUE SE MIDIÓ Y NO ESTÁ ───────────────────────────────────────────
     ax.text(0.2, 0.55,
-            "Apagado por su propia cifra:  enrutado neuronal (1 acción distinta "
+            "Quitado del código por su propia cifra:  enrutado neuronal (1 acción distinta "
             "contra un nulo constante de 1) · orden de cascada por área (1,262 vs 1,091) · "
             "poda por área (0,42 vs 0,93) · recuperación léxica de lemas (0,065 vs 7,78)",
             fontsize=6.4, color="#6b7280")
@@ -1144,283 +641,8 @@ def fig_architecture():
 
 # ─── MES: COMPLEXIFICACIÓN ────────────────────────────────────────────────────
 
-def _fan_positions(skill_ids, y, x_spread=1.6):
-    """Distribuye skill_ids uniformemente en y=y con separación x_spread."""
-    n = len(skill_ids)
-    if n == 0:
-        return {}
-    xs = [(i - (n - 1) / 2) * x_spread for i in range(n)]
-    return {sid: (xs[i], y) for i, sid in enumerate(skill_ids)}
 
 
-def fig_mes_complexification(query=None):
-    """Complexificación MES — estática (sin consulta) o dinámica (con consulta)."""
-
-    # ── VERSIÓN DINÁMICA ──────────────────────────────────────────────────────
-    if query:
-        from collections import Counter
-        TACTIC_CATS = ("Tácticas Lean", "Estrategias")
-        vd = _vd()
-        _vd_match = vd and vd.get("matched_skills") and             vd.get("query", "").strip() == query.strip()
-        if _vd_match:
-            G = _graph_live(vd)
-            _ms, _ds, _ts = _skill_sets_live(vd)
-            matched    = list(_ms)[:5]
-            dep_set    = _ds - set(matched)
-            tactic_set = _ts
-            needed     = set(matched) | dep_set | tactic_set
-        else:
-            G = build_graph()
-            matched   = match_skills(query)[0][:5]
-            needed    = proof_subgraph(G, matched)
-            tactic_set = {n for n in needed if G.nodes[n].get("cat") in TACTIC_CATS}
-            dep_set    = needed - set(matched) - tactic_set
-
-        # Dominio predominante → nombre del colímite
-        cats = [G.nodes[m].get("cat", "") for m in matched if m in G]
-        _ci = vd.get("colimit_info", {}) if _vd_match else {}
-        dom = _ci.get("dominant_category") or               (Counter(cats).most_common(1)[0][0] if cats else "Matemáticas")
-        q_short   = query[:34] + ("…" if len(query) > 34 else "")
-        cp_label  = f"cP — {dom}\n«{q_short}»"
-
-        fig, axes = plt.subplots(1, 3, figsize=(14, 5.2), facecolor=BG)
-
-        # ── Panel 1: Patrón P ─────────────────────────────────────────────────
-        ax = axes[0]
-        ax.set_facecolor(BG); ax.axis("off")
-        ax.set_xlim(-3.2, 3.2); ax.set_ylim(-2.8, 2.6)
-        ax.set_title(f"1. Patrón P ⊂ K\nSkills activados por la consulta",
-                     color=FG, fontsize=8.5, pad=6)
-
-        pat_pos = _fan_positions(matched, y=0.0, x_spread=min(2.0, 5.0 / max(len(matched), 1)))
-
-        # Edges entre skills del patrón que existen en EDGES
-        for src, tgt, kind in EDGES:
-            if src in pat_pos and tgt in pat_pos:
-                col = {"dep": "#4a5568", "trans": "#58a6ff", "analogy": "#4ade80"}.get(kind, "#4a5568")
-                ax.annotate("", xy=pat_pos[tgt], xytext=pat_pos[src],
-                            arrowprops=dict(arrowstyle="-|>", color=col, lw=1.0, alpha=0.7,
-                                            connectionstyle="arc3,rad=0.1"))
-
-        for i, sid in enumerate(matched):
-            x, y = pat_pos[sid]
-            c    = G.nodes[sid].get("color", "#42a5f5")
-            cat  = G.nodes[sid].get("cat", "")
-            ax.scatter(x, y, s=500, c=c, zorder=5, edgecolors="#fbbf24", lw=1.8)
-            ax.text(x, y + 0.28, f"P{i+1}", ha="center", fontsize=8,
-                    color="#fbbf24", fontweight="bold")
-            ax.text(x, y - 0.42, G.nodes[sid]["name"], ha="center", fontsize=6.5,
-                    color=FG, wrap=True)
-            ax.text(x, y - 0.72, f"({cat})", ha="center", fontsize=5.5, color="#6e7681")
-
-        ax.text(0, -1.9, f"Patrón P: I → K  ({len(matched)} skills)\nDominio: {dom}",
-                ha="center", fontsize=7, color="#9ca3af",
-                bbox=dict(boxstyle="round", facecolor="#161b22", edgecolor="#21262d"))
-
-        # ── Panel 2: Colímite cP ──────────────────────────────────────────────
-        ax = axes[1]
-        ax.set_facecolor(BG); ax.axis("off")
-        ax.set_xlim(-3.2, 3.2); ax.set_ylim(-2.8, 2.6)
-        ax.set_title("2. join[P]\n(cota superior mínima verificada por is_join())",
-                     color=FG, fontsize=8.5, pad=6)
-
-        # Pattern skills tenues
-        for sid in matched:
-            x, y = pat_pos[sid]
-            c    = G.nodes[sid].get("color", "#42a5f5")
-            ax.scatter(x, y, s=220, c=c, zorder=3, alpha=0.35,
-                       edgecolors="#21262d", lw=0.6)
-            ax.text(x, y - 0.38, G.nodes[sid]["name"], ha="center",
-                    fontsize=5.5, color="#484f58")
-
-        # Nodo cP
-        ax.scatter(0, 1.7, s=800, c="#f59e0b", zorder=6, edgecolors="#fbbf24", lw=2.5)
-        ax.text(0, 1.7, "cP", ha="center", va="center", fontsize=12,
-                color="black", fontweight="bold", zorder=7)
-        for ln in cp_label.split("\n"):
-            pass  # handled below
-        cp_lines = cp_label.split("\n")
-        ax.text(0, 2.25, cp_lines[0], ha="center", fontsize=7.5,
-                color="#fbbf24", fontweight="bold")
-        if len(cp_lines) > 1:
-            ax.text(0, 2.0, cp_lines[1], ha="center", fontsize=6.5, color="#fbbf24")
-
-        # Co-cono: Pᵢ → cP
-        for sid in matched:
-            x, y = pat_pos[sid]
-            ax.annotate("", xy=(0, 1.7), xytext=(x, y),
-                        arrowprops=dict(arrowstyle="-|>", color="#f59e0b",
-                                        lw=1.3, alpha=0.75,
-                                        connectionstyle="arc3,rad=0.05"))
-
-        ax.text(0, -1.9, f"cᵢ: Pᵢ → cP  (co-cono universal)\nPropiedad universal verificada formalmente",
-                ha="center", fontsize=6.5, color="#9ca3af",
-                bbox=dict(boxstyle="round", facecolor="#161b22", edgecolor="#21262d"))
-
-        # ── Panel 3: K' Complexificada ────────────────────────────────────────
-        ax = axes[2]
-        ax.set_facecolor(BG); ax.axis("off")
-        ax.set_xlim(-3.5, 3.5); ax.set_ylim(-2.8, 3.0)
-        n_total = len(needed) + 1  # +1 por cP
-        ax.set_title(f"3. K' Complexificada\n({n_total} nodos: {len(matched)} activados + "
-                     f"{len(dep_set)} deps + {len(tactic_set)} tácticas + cP)",
-                     color=FG, fontsize=8, pad=6)
-
-        dep_show   = sorted(dep_set)[:5]
-        tac_show   = sorted(tactic_set)[:4]
-        mat_show   = matched[:5]
-
-        pos3 = {}
-        pos3.update(_fan_positions(mat_show, y=1.1, x_spread=min(1.8, 6.0 / max(len(mat_show), 1))))
-        pos3.update(_fan_positions(dep_show, y=-0.2, x_spread=min(1.4, 6.0 / max(len(dep_show), 1))))
-        pos3.update(_fan_positions(tac_show, y=-1.5, x_spread=min(1.6, 6.0 / max(len(tac_show), 1))))
-        pos3["_cP"] = (0, 2.4)
-
-        # Edges del subgrafo
-        SG = G.subgraph(needed)
-        for src, tgt, d in SG.edges(data=True):
-            if src in pos3 and tgt in pos3:
-                kind = d.get("kind", "dep")
-                col  = {"dep": "#374151", "trans": "#58a6ff",
-                        "analogy": "#3fb950"}.get(kind, "#374151")
-                ax.annotate("", xy=pos3[tgt], xytext=pos3[src],
-                            arrowprops=dict(arrowstyle="-|>", color=col, lw=0.9,
-                                            alpha=0.7, connectionstyle="arc3,rad=0.08"))
-
-        # Nodos del subgrafo
-        for sid, (x, y) in pos3.items():
-            if sid == "_cP":
-                ax.scatter(x, y, s=650, c="#f59e0b", zorder=6,
-                           edgecolors="#fbbf24", lw=2.2)
-                ax.text(x, y, "cP", ha="center", va="center", fontsize=10,
-                        color="black", fontweight="bold", zorder=7)
-                ax.text(x, y + 0.42, "Síntesis ✦", ha="center",
-                        fontsize=6.5, color="#fbbf24")
-            else:
-                if sid in matched:
-                    c, ec, sz, fc = "#fbbf24", "#ffffff", 420, "#fbbf24"
-                elif sid in tactic_set:
-                    c, ec, sz, fc = "#4ade80", "#4ade80", 240, "#4ade80"
-                else:
-                    c, ec, sz, fc = "#818cf8", "#818cf8", 200, "#93c5fd"
-                ax.scatter(x, y, s=sz, c=c, zorder=5, edgecolors=ec, lw=1.2)
-                ax.text(x, y - 0.34, G.nodes[sid]["name"], ha="center",
-                        fontsize=6, color=fc)
-
-        # Co-conos hacia cP
-        for sid in mat_show:
-            if sid in pos3:
-                ax.annotate("", xy=pos3["_cP"], xytext=pos3[sid],
-                            arrowprops=dict(arrowstyle="-|>", color="#f59e0b",
-                                            lw=1.0, alpha=0.45,
-                                            connectionstyle="arc3,rad=0.0"))
-
-        # Líneas divisoras
-        for y_line, lbl, clr in [(-0.85, "↑ Deps / ↓ Activados", "#818cf8"),
-                                  (-1.05, "↑ Tácticas Lean", "#4ade80")]:
-            ax.axhline(y=y_line, color=clr, alpha=0.1, lw=0.7, linestyle="--")
-
-        ax.legend(
-            handles=[
-                mpatches.Patch(color="#fbbf24", label=f"Activados ({len(matched)})"),
-                mpatches.Patch(color="#818cf8", label=f"Dependencias ({len(dep_set)})"),
-                mpatches.Patch(color="#4ade80", label=f"Tácticas ({len(tactic_set)})"),
-                mpatches.Patch(color="#f59e0b", label="join[P] — cota sup. mínima verificada"),
-            ],
-            loc="lower right", fontsize=6,
-            facecolor="#161b22", edgecolor="#30363d", labelcolor=FG,
-        )
-
-        fig.suptitle(
-            f"MES — Extensión del grafo para «{q_short}»  "
-            f"(Axiomas 8.1–8.4 · Teoremas 8.5–8.7)",
-            color=FG, fontsize=10, y=1.01,
-        )
-        fig.tight_layout()
-        return fig
-
-    # ── VERSIÓN ESTÁTICA (ejemplo álgebra) ───────────────────────────────────
-    fig, axes = plt.subplots(1, 3, figsize=(14, 5), facecolor=BG)
-    titles = [
-        "1. Patrón P: I → K\n(colección de skills)",
-        "2. join[P]\n(cota superior mínima verificada)",
-        "3. Extensión K'\n(grafo extendido)",
-    ]
-
-    for idx, ax in enumerate(axes):
-        ax.set_facecolor(BG)
-        ax.set_xlim(-2.5, 2.5)
-        ax.set_ylim(-2.5, 2.5)
-        ax.axis("off")
-        ax.set_title(titles[idx], color=FG, fontsize=9, pad=6)
-
-    # Panel 1: Patrón
-    ax = axes[0]
-    nodes_pat = [(-1.5, -1, "P₁\nGrupos", "#42a5f5"),
-                 (0, -1,    "P₂\nAnillos", "#42a5f5"),
-                 (1.5, -1,  "P₃\nMódulos", "#42a5f5"),
-                 (-0.75, 0.5,"P₁₂", "#7c3aed"),
-                 (0.75, 0.5, "P₂₃", "#7c3aed")]
-    for x, y, lbl, c in nodes_pat:
-        ax.scatter(x, y, s=300, c=c, zorder=5, edgecolors="#21262d", lw=1)
-        ax.text(x, y - 0.35, lbl, ha="center", fontsize=7, color=FG)
-    ax.annotate("", xy=(-0.75, 0.5), xytext=(-1.5, -1),
-                arrowprops=dict(arrowstyle="-|>", color="#58a6ff", lw=1))
-    ax.annotate("", xy=(-0.75, 0.5), xytext=(0, -1),
-                arrowprops=dict(arrowstyle="-|>", color="#58a6ff", lw=1))
-    ax.annotate("", xy=(0.75, 0.5), xytext=(0, -1),
-                arrowprops=dict(arrowstyle="-|>", color="#58a6ff", lw=1))
-    ax.annotate("", xy=(0.75, 0.5), xytext=(1.5, -1),
-                arrowprops=dict(arrowstyle="-|>", color="#58a6ff", lw=1))
-    ax.text(0, -2, "Categoría índice I\n+ Skills en K", ha="center",
-            fontsize=7, color="#9ca3af",
-            bbox=dict(boxstyle="round", facecolor="#161b22", edgecolor="#21262d"))
-
-    # Panel 2: Colímite
-    ax = axes[1]
-    for x, y, lbl, _ in nodes_pat:
-        ax.scatter(x, y, s=150, c="#374151", zorder=3, alpha=0.5)
-    ax.scatter(0, 1.5, s=600, c="#f59e0b", zorder=6, edgecolors="#fbbf24", lw=2)
-    ax.text(0, 1.5, "cP", ha="center", va="center", fontsize=10,
-            color="black", fontweight="bold", zorder=7)
-    ax.text(0, 2.1, "Álgebra Abstracta\n(join del patrón)", ha="center",
-            fontsize=7.5, color="#fbbf24")
-    for x, y, _, _ in nodes_pat:
-        ax.annotate("", xy=(0, 1.5), xytext=(x, y),
-                    arrowprops=dict(arrowstyle="-|>", color="#f59e0b", lw=1, alpha=0.6))
-    ax.text(0, -1.8, "cᵢ: Pᵢ → cP\n(co-cono universal)", ha="center",
-            fontsize=7, color="#9ca3af",
-            bbox=dict(boxstyle="round", facecolor="#161b22", edgecolor="#21262d"))
-
-    # Panel 3: Grafo evolucionado
-    ax = axes[2]
-    old_nodes = [(-1.5, -1.2, "Grupos", "#42a5f5"),
-                 (0, -1.2,    "Anillos", "#42a5f5"),
-                 (1.5, -1.2,  "Módulos", "#42a5f5"),
-                 (-1, 0.3,    "Comutativa", "#66bb6a"),
-                 (1, 0.3,     "Homológica", "#66bb6a")]
-    new_node = (0, 1.8, "Álgebra\nAbstracta ✦", "#f59e0b")
-    for x, y, lbl, c in old_nodes:
-        ax.scatter(x, y, s=200, c=c, zorder=5, edgecolors="#21262d", lw=0.8)
-        ax.text(x, y - 0.35, lbl, ha="center", fontsize=6.5, color=FG)
-    ax.scatter(*new_node[:2], s=500, c=[new_node[3]], zorder=6, edgecolors="#fbbf24", lw=2)
-    ax.text(new_node[0], new_node[1] - 0.38, new_node[2], ha="center", fontsize=7, color="#fbbf24")
-    for x, y, _, _ in old_nodes:
-        ax.annotate("", xy=(0, 1.8), xytext=(x, y),
-                    arrowprops=dict(arrowstyle="-|>", color="#f59e0b", lw=0.8, alpha=0.6))
-    for (x1, y1, *_), (x2, y2, *_) in [
-        (old_nodes[0], old_nodes[1]), (old_nodes[1], old_nodes[2]),
-        (old_nodes[3], old_nodes[4])
-    ]:
-        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
-                    arrowprops=dict(arrowstyle="-|>", color="#30363d", lw=0.8))
-    ax.text(0, -2, "K' = K + cP + co-conos\n(grafo complexificado)", ha="center",
-            fontsize=7, color="#9ca3af",
-            bbox=dict(boxstyle="round", facecolor="#161b22", edgecolor="#21262d"))
-
-    fig.suptitle("Memory Evolutive Systems — Extensión del grafo por colímites", color=FG, fontsize=11, y=1.01)
-    fig.tight_layout()
-    return fig
 
 
 # ─── PIPELINE CR_TAC ─────────────────────────────────────────────────────────
@@ -1713,13 +935,14 @@ def fig_pipeline():
     ax.add_patch(FancyBboxPatch(
         (2.95, 8.55), 4.75, 1.60, boxstyle="round,pad=0.10",
         facecolor="#12151d", edgecolor=MORADO, linewidth=1.6, zorder=1))
-    etiqueta(5.32, 9.98, "② DINÁMICA GLOBAL — red de co-reguladores", MORADO, 8.2)
-    caja(3.12, 9.20, 2.20, 0.60, "CR_tac clasifica", MORADO, "#1a1a2e",
-         sub="heurística de palabras", fs=7.3, fs_sub=5.9)
-    caja(5.42, 9.20, 2.10, 0.60, "CR_int arbitra", MORADO, "#1a1a2e",
-         sub="solo REPAIR_FRACTURE manda", fs=7.3, fs_sub=5.5)
+    # LOS CO-REGULADORES YA NO ESTÁN (se quitaron el 22-10-2026: no cambiaban
+    # ninguna decisión en 96 consultas). El dibujo los siguió enseñando hasta
+    # el 14-11-2026. Lo que decide aquí es la forma del texto y las palabras.
+    etiqueta(5.32, 9.98, "② QUÉ CLASE DE TEXTO ES — lo decide su forma", MORADO, 8.2)
+    caja(3.12, 9.20, 4.40, 0.60, "el área, por palabras clave", MORADO, "#1a1a2e",
+         sub="sin llamar al modelo", fs=7.3, fs_sub=5.9)
     caja(3.12, 8.68, 4.40, 0.46,
-         "CR_org · CR_str → COMPLEXIFY sobre huecos", MORADO, "#1a1a2e", fs=7.1)
+         "el grafo: qué nodos activan tus palabras", MORADO, "#1a1a2e", fs=7.1)
     flecha((2.60, 9.48), (3.12, 9.50), MORADO)
 
     caja(8.05, 9.02, 1.80, 0.88, "¿es\nmatemática?", AZUL, "#132033", fs=7.9)
@@ -1771,9 +994,9 @@ def fig_pipeline():
             va="center", fontsize=6.6, color=VERDE, zorder=4)
     ax.text(3.80, 6.01, "va siempre — sin él, 282 de 284", ha="left",
             va="center", fontsize=5.9, color=GRIS, style="italic", zorder=4)
-    ax.text(3.74, 5.83, "b · módulos vecinos, además", ha="left", va="center",
+    ax.text(3.74, 5.83, "b · si da ERROR: Mathlib entero", ha="left", va="center",
             fontsize=6.6, color=GRIS, zorder=4)
-    ax.text(3.80, 5.68, "INERTE — apagado por el decisor", ha="left",
+    ax.text(3.80, 5.68, "antes de pedirle nada al modelo", ha="left",
             va="center", fontsize=5.9, color=GRIS, style="italic", zorder=4)
     flecha((3.50, 6.12), (3.62, 6.12), CIAN)
     # y la reparacion de nombres, que es OTRA cosa: cualifica identificadores
@@ -1842,25 +1065,26 @@ def fig_pipeline():
     flecha((3.55, 2.20), (4.15, 2.20), IDIOMA)
 
     caja(7.95, 1.80, 3.10, 0.80, "PANEL DE EXPLICABILIDAD", CIAN, "#0b1f22",
-         sub="los 9 pasos del recorrido", fs=7.8, fs_sub=6.0)
+         sub="los pasos del recorrido, y el informe", fs=7.8, fs_sub=6.0)
     flecha((7.35, 2.20), (7.95, 2.20), CIAN)
     caja(11.55, 1.80, 2.10, 0.80, "Respuesta", VERDE, "#0d2416", fs=8.2)
     flecha((11.05, 2.20), (11.55, 2.20), VERDE)
-    etiqueta(9.50, 1.58, "lo único de todo esto que el alumno llega a ver — y "
-                         "lo que NO se usó va con su motivo", GRIS, 6.2)
+    etiqueta(4.05, 1.10, "el panel y el informe son lo único de todo esto que el "
+                         "alumno llega a ver —\ny lo que NO se usó va con su motivo",
+             GRIS, 6.2)
 
-    # ── fases posteriores ────────────────────────────────────────────────────
-    caja(0.70, 0.55, 2.20, 0.62, "④ Evaluación", AZUL, "#132033", fs=7.6)
-    caja(3.25, 0.55, 2.70, 0.62, "⑤ Memoria MES", AZUL, "#132033", fs=7.6)
-    caja(6.30, 0.55, 2.85, 0.62, "⑥ Complexificación", MORADO, "#1a1a2e", fs=7.6)
-    flecha((1.80, 1.80), (1.80, 1.17), AZUL)
-    flecha((2.90, 0.86), (3.25, 0.86), AZUL)
-    flecha((5.95, 0.86), (6.30, 0.86), AZUL)
-    etiqueta(11.55, 0.86,
-             "⑥ va DESPUÉS de responder: esta consulta se resuelve sobre\n"
-             "un grafo estable; el que cambia es el de las SIGUIENTES",
-             MORADO, 6.4)
-    flecha((9.15, 0.86), (9.55, 0.86), MORADO, ls=(0, (4, 2)))
+    # ── lo que Lean dice que usó, y el informe ───────────────────────────────
+    #
+    # AQUÍ HABÍA TRES CAJAS —«Evaluación», «Memoria MES», «Complexificación»—
+    # de cosas que no le pasan a una consulta: la memoria se escribía y nadie
+    # la leía, y la complexificación está aparcada. Lo que sí pasa después de
+    # que Lean acepta es esto (desde el 10-11-2026): se le pregunta qué
+    # constantes usó y se llevan a los nodos del grafo.
+    caja(7.95, 0.55, 3.10, 0.62, "lo que usó Lean, al grafo", CIAN, "#0b1f22",
+         sub="constantes y lemas → nodos", fs=7.4, fs_sub=5.8)
+    flecha((9.50, 1.17), (9.50, 1.80), CIAN)
+    caja(11.55, 0.55, 2.10, 0.62, "Informe en PDF", VERDE, "#0d2416", fs=7.6)
+    flecha((12.60, 1.80), (12.60, 1.17), VERDE)
 
     # ── la nota honesta ──────────────────────────────────────────────────────
     ax.text(7.00, -0.42,
@@ -1940,44 +1164,6 @@ def fig_distribution():
 
 # ─── MAPA DE CALOR INTER-CATEGORÍAS ──────────────────────────────────────────
 
-def fig_heatmap():
-    embs = build_embeddings()
-
-    # Centroides por categoria, SOLO de las categorias que tienen skills.
-    # Recorrer PALETTE entera daba KeyError en cuanto una categoria quedaba
-    # vacia ('T. Conjuntos'), porque no habia centroide que promediar.
-    cat_embs = {}
-    for i, (sid, name, level, cat, _) in enumerate(_skills_viz()):
-        if i < len(embs):
-            cat_embs.setdefault(cat, []).append(embs[i])
-    centroids = {c: np.mean(v, axis=0) for c, v in cat_embs.items() if v}
-    cats = [c for c in PALETTE.keys() if c in centroids]
-    if len(cats) < 2:
-        cats = list(centroids.keys())
-
-    # Matriz de similitud coseno
-    n = len(cats)
-    sim = np.zeros((n, n))
-    for i, c1 in enumerate(cats):
-        for j, c2 in enumerate(cats):
-            v1, v2 = centroids[c1], centroids[c2]
-            sim[i, j] = np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2) + 1e-9)
-
-    fig, ax = plt.subplots(figsize=(9, 7), facecolor=BG)
-    ax.set_facecolor(BG)
-    im = ax.imshow(sim, cmap="Blues", vmin=0.2, vmax=1.0, aspect="auto")
-    plt.colorbar(im, ax=ax, fraction=0.046, pad=0.04).ax.yaxis.set_tick_params(color=FG)
-    ax.set_xticks(range(n))
-    ax.set_yticks(range(n))
-    ax.set_xticklabels(cats, rotation=45, ha="right", fontsize=7, color=FG)
-    ax.set_yticklabels(cats, fontsize=7, color=FG)
-    for i in range(n):
-        for j in range(n):
-            ax.text(j, i, f"{sim[i,j]:.2f}", ha="center", va="center",
-                    fontsize=5.5, color="white" if sim[i,j] > 0.7 else "#9ca3af")
-    ax.set_title("Similitud Semántica entre Categorías (embeddings NLE)", color=FG, fontsize=10, pad=10)
-    fig.tight_layout()
-    return fig
 
 
 # ─── TRAZA DE PRUEBA ─────────────────────────────────────────────────────────
@@ -2053,264 +1239,10 @@ _KW_MAP = {
 }
 
 
-def match_skills(query: str) -> tuple:
-    """Los skills que el sistema asigna a esta consulta, y de donde salen.
-
-    Devuelve `(ids, procedencia)`, donde `procedencia` es una de tres:
-
-        "chat"      son los de la consulta que el alumno acaba de hacer en el
-                    chat: exactamente los que el sistema uso para responderle
-        "emparejador" se ha vuelto a preguntar al emparejador REAL del nucleo
-                    con otro texto; es el mismo codigo que corre en el chat
-        "palabras"  el nucleo no esta arrancado y esto es un mapa de palabras
-                    clave de la propia pagina: una SIMULACION
-
-    LA PROCEDENCIA SE DEVUELVE PORQUE NO DA IGUAL. Antes esta funcion caia al
-    mapa de palabras en silencio, asi que el alumno podia estar viendo una
-    subred que el sistema no habia calculado nunca —y creyendo que si—. Un
-    dibujo que no distingue lo medido de lo simulado enseña lo contrario de lo
-    que este proyecto quiere enseñar.
-    """
-    q = (query or "").strip()
-
-    # 1 · la consulta del chat: lo que de verdad paso
-    vd = _vd()
-    if vd and vd.get("matched_skills") and vd.get("query", "").strip() == q:
-        return list(vd["matched_skills"]), "chat"
-
-    # 2 · otro texto: se le pregunta al emparejador de verdad
-    try:
-        nucleo = _get_nucleo_viz()
-        if nucleo is not None and getattr(nucleo, "_graph", None) is not None:
-            ids = nucleo._match_skills_to_query(q, nucleo._graph)
-            ids = [getattr(x, "id", x) for x in ids]
-            if ids:
-                return ids, "emparejador"
-    except Exception:
-        pass
-
-    # 3 · ultimo recurso: el mapa de palabras de esta pagina
-    ql = q.lower()
-    matched = set()
-    for kw, sids in _KW_MAP.items():
-        if kw in ql:
-            matched.update(sids)
-    if not matched:
-        matched.update(["zfc-axioms", "fol-deduction", "strat-forward"])
-    G = build_graph()
-    return [s for s in matched if s in G], "palabras"
 
 
-def proof_subgraph(G, matched: list) -> set:
-    """Calcula el conjunto de nodos: activados + dependencias + tácticas alcanzables."""
-    needed = set(s for s in matched if s in G)
-    for sk in list(needed):
-        needed.update(nx.ancestors(G, sk))
-    for sk in matched:
-        if sk in G:
-            for succ in G.successors(sk):
-                if G.nodes[succ].get("cat") in ("Tácticas Lean", "Estrategias"):
-                    needed.add(succ)
-    return needed
 
 
-def fig_proof_trace(query: str):
-    """Grafo jerárquico de la subred de skills activada para demostrar 'query'."""
-    G = build_graph()
-    matched, procedencia = match_skills(query)
-    needed = proof_subgraph(G, matched)
-    SG = G.subgraph(needed)
-
-    TACTIC_CATS = ("Tácticas Lean", "Estrategias")
-
-    # Layout jerárquico por nivel
-    from collections import defaultdict
-    level_of = {}
-    for n in SG.nodes():
-        cat = G.nodes[n].get("cat", "")
-        level_of[n] = 2 if cat in TACTIC_CATS else G.nodes[n].get("level", 1)
-
-    buckets = defaultdict(list)
-    for n in SG.nodes():
-        buckets[level_of[n]].append(n)
-
-    pos = {}
-    # Nivel 3 = sub-ramas; continua la escalera 4/2/0/-2 en vez de caer al
-    # -6.0 que daba el fallback generico y separaba la fila del resto.
-    y_of = {0: 4.0, 1: 2.0, 2: 0.0, 3: -2.0}
-    for lvl, nodes in buckets.items():
-        for i, nd in enumerate(nodes):
-            x = (i - (len(nodes) - 1) / 2) * 2.2
-            pos[nd] = (x, y_of.get(lvl, -lvl * 2.0))
-
-    fig, axes = plt.subplots(1, 2, figsize=(16, 8), facecolor=BG,
-                             gridspec_kw={"width_ratios": [3, 1]})
-
-    # ── Subgrafo izquierdo ──────────────────────────────────────────
-    ax = axes[0]
-    ax.set_facecolor(BG)
-    ax.axis("off")
-
-    node_colors, node_sizes, edge_colors_list = [], [], []
-    for n in SG.nodes():
-        cat = G.nodes[n].get("cat", "")
-        if n in matched:
-            node_colors.append(COLOR_SUBRED["nodo_activado"])
-            node_sizes.append(1124)
-        elif cat in TACTIC_CATS:
-            node_colors.append(COLOR_SUBRED["nodo_tactica"])
-            node_sizes.append(650)
-        else:
-            node_colors.append(COLOR_SUBRED["nodo_dependencia"])
-            node_sizes.append(480)
-
-    # LOS COLORES DE ARISTA, MEDIDOS CONTRA EL FONDO. Ver
-    # `tests/test_contraste_visualizaciones.py`, que los comprueba.
-    #
-    # `dep` era `#4a5568`: 2,51:1 contra `#0d1117`, y con alpha 0,85 menos
-    # todavia. Son las aristas MAS numerosas —la estructura del subgrafo
-    # entero— asi que lo que peor se veia era justo lo que hay que ver. Ahora
-    # es gris claro: neutro a proposito, para que la estructura se lea sin
-    # competir con los tres colores que si significan algo.
-    #
-    # `analogy` era `#4ade80`, el MISMO verde que los nodos-tactica. Una
-    # arista verde y un nodo verde que quieren decir cosas distintas es peor
-    # que un color feo. Pasa a salmon, que no lo usa ningun nodo.
-    for kind, color, alpha in [
-            ("dep", COLOR_SUBRED["arista_dependencia"], 0.9),
-            ("trans", COLOR_SUBRED["arista_traduccion"], 0.85),
-            ("analogy", COLOR_SUBRED["arista_analogia"], 0.9)]:
-        elist = [(u, v) for u, v, d in SG.edges(data=True)
-                 if d.get("kind") == kind and u in pos and v in pos]
-        if elist:
-            nx.draw_networkx_edges(
-                SG, pos, edgelist=elist, ax=ax,
-                edge_color=color, alpha=alpha, arrows=True,
-                arrowsize=18, width=1.6, node_size=700,
-                connectionstyle="arc3,rad=0.08",
-            )
-
-    nx.draw_networkx_nodes(SG, pos, ax=ax,
-                           node_color=node_colors, node_size=node_sizes,
-                           edgecolors=[
-                               "#ffffff"
-                               if c == COLOR_SUBRED["nodo_activado"] else c
-                               for c in node_colors],
-                           linewidths=1.8)
-
-    # LAS ETIQUETAS, DEBAJO DEL NODO Y SOBRE SU PROPIA CAJA.
-    #
-    # Iban CENTRADAS en el nodo y en gris claro, asi que sobre el nodo dorado
-    # —justo el mas importante, el que engancho la consulta— quedaban gris
-    # sobre amarillo: ilegibles. Es el mismo fallo de contraste que las
-    # aristas oscuras, del reves.
-    #
-    # Debajo y con caja: asi el texto va siempre claro sobre el fondo de la
-    # pagina y no depende del color del nodo, que cambia con su papel.
-    labels = {n: G.nodes[n]["name"] for n in SG.nodes() if n in pos}
-    pos_etq = {n: (x, y - 0.42) for n, (x, y) in pos.items()}
-    nx.draw_networkx_labels(
-        SG, pos_etq, labels, ax=ax, font_size=7,
-        font_color=COLOR_SUBRED["texto"],
-        bbox=dict(boxstyle="round,pad=0.22", facecolor=BG,
-                  edgecolor="none", alpha=0.82),
-    )
-
-    # Líneas divisoras de nivel
-    if pos:
-        x_min = min(p[0] for p in pos.values()) - 4.0
-        # LA FILA L3 NO TENIA ROTULO, y ahi caen las sub-ramas — los nodos
-        # mas especificos del grafo, que son justo los que mejor contestan a
-        # una consulta concreta. `Yoneda Lemma` aparecia solo, debajo de las
-        # tacticas, sin nada que dijera que fila era.
-        for lvl, lbl, clr in [(0, "L0 — Fundamentos", "#ef5350"),
-                               (1, "L1 — Dominios", "#42a5f5"),
-                               (2, "L2 — Tácticas / Estrategias", "#f48fb1"),
-                               (3, "L3 — Sub-ramas", "#80cbc4")]:
-            if not any(level_of.get(n) == lvl for n in SG.nodes()):
-                continue
-            y = y_of.get(lvl, -lvl * 2.0)
-            ax.axhline(y=y + 0.9, color=clr, alpha=0.12, lw=0.8, linestyle="--")
-            ax.text(x_min, y, lbl, color=clr, fontsize=7, alpha=0.75, va="center")
-
-    # LOS LIMITES, A MANO Y CON SITIO PARA LO QUE CUELGA DEL DIBUJO.
-    #
-    # Con el encuadre automatico de matplotlib se perdian dos cosas: las
-    # etiquetas de la fila de abajo —las tacticas— caian fuera del lienzo y
-    # salian nodos verdes SIN NOMBRE, y los rotulos de nivel de la izquierda
-    # aparecian cortados por la mitad («Fundamentos» en vez de «L0 —
-    # Fundamentos»). Las dos veces el dibujo se veia bien y faltaba
-    # informacion, que es la forma mas silenciosa de estar mal.
-    if pos:
-        xs = [p[0] for p in pos.values()]
-        ys = [p[1] for p in pos.values()]
-        ax.set_xlim(min(xs) - 4.2, max(xs) + 1.6)
-        ax.set_ylim(min(ys) - 1.3, max(ys) + 1.1)
-
-    q_short = query[:55] + ("…" if len(query) > 55 else "")
-    ax.set_title(f'Subred activada: "{q_short}"', color=FG, fontsize=10, pad=10)
-
-    n_deps = len([n for n in needed if n not in matched
-                  and G.nodes[n].get("cat") not in TACTIC_CATS])
-    n_tacs = len([n for n in needed if G.nodes[n].get("cat") in TACTIC_CATS])
-    ax.legend(
-        handles=[
-            mpatches.Patch(color=COLOR_SUBRED["nodo_activado"],
-                           label=f"Conceptos activados ({len(matched)})"),
-            mpatches.Patch(color=COLOR_SUBRED["nodo_dependencia"],
-                           label=f"Dependencias ({n_deps})"),
-            mpatches.Patch(color=COLOR_SUBRED["nodo_tactica"],
-                           label=f"Tácticas / Estrategias ({n_tacs})"),
-        ],
-        loc="upper left", fontsize=7, framealpha=0.92,
-        facecolor="#161b22", edgecolor="#30363d",
-        labelcolor=COLOR_SUBRED["texto"],
-    )
-
-    # ── Jerarquía textual derecha ───────────────────────────────────
-    ax2 = axes[1]
-    ax2.set_facecolor(BG)
-    ax2.axis("off")
-    ax2.set_title("Jerarquía activada", color=FG, fontsize=10, pad=10)
-
-    matched_names = {G.nodes[m]["name"] for m in matched if m in G}
-    y = 0.96
-    for lvl, title, clr in [(0, "L0 — Fundamentos", "#ef5350"),
-                             (1, "L1 — Dominios", "#42a5f5")]:
-        nodes_lvl = [n for n in SG.nodes()
-                     if level_of.get(n) == lvl
-                     and G.nodes[n].get("cat") not in TACTIC_CATS]
-        if not nodes_lvl:
-            continue
-        ax2.text(0.04, y, title, transform=ax2.transAxes,
-                 color=clr, fontsize=8.5, fontweight="bold")
-        y -= 0.05
-        for n in nodes_lvl:
-            name = G.nodes[n]["name"]
-            star = " ★" if name in matched_names else ""
-            c = "#fbbf24" if name in matched_names else FG
-            ax2.text(0.08, y, f"• {name}{star}",
-                     transform=ax2.transAxes, color=c, fontsize=7.5)
-            y -= 0.042
-        y -= 0.01
-
-    tac_nodes = [n for n in SG.nodes() if G.nodes[n].get("cat") in TACTIC_CATS]
-    if tac_nodes:
-        ax2.text(0.04, y, "Tácticas Lean 4", transform=ax2.transAxes,
-                 color="#f48fb1", fontsize=8.5, fontweight="bold")
-        y -= 0.05
-        for n in tac_nodes:
-            name = G.nodes[n]["name"]
-            cat  = G.nodes[n].get("cat", "")
-            pfx  = "▶" if cat == "Tácticas Lean" else "◆"
-            clr  = (COLOR_SUBRED["texto_tactica"] if cat == "Tácticas Lean"
-                    else COLOR_SUBRED["texto_estrategia"])
-            ax2.text(0.08, y, f"{pfx} {name}",
-                     transform=ax2.transAxes, color=clr, fontsize=7.5)
-            y -= 0.042
-
-    fig.tight_layout()
-    return fig, len(matched), len(needed), procedencia
 
 
 # ─── INTERFAZ STREAMLIT ───────────────────────────────────────────────────────
@@ -2368,99 +1300,120 @@ _MEDICIONES = [
 ]
 
 
-(tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9,
- tab10, tab11) = st.tabs([
+# LAS PESTAÑAS, LAS DE LO QUE EL SISTEMA HACE (15-11-2026). Se quitaron tres:
+# «Espacio de embeddings» (el sistema no busca por embeddings: el emparejador
+# semántico se midió y se descartó, `data/descartado.json`), «Extensión del
+# grafo» (la complexificación automática está apagada) y «Agentes» (dibujaba
+# una jerarquía con ids que ya no existen). Y el mapa de calor, que comparaba
+# esos embeddings.
+(tab_grafo, tab_consulta, tab_recorrido, tab_capas, tab_colim, tab_sintaxis,
+ tab_medic, tab_estado) = st.tabs([
     "⬡ Grafo de conceptos",
-    "◎ Espacio de Embeddings",
+    "🔍 Tu consulta en el grafo",
+    "→ Recorrido de una consulta",
     "⚙ Arquitectura · 5 capas",
-    "◈ Extensión del Grafo",
-    "→ Pipeline",
-    "⊛ Estado del sistema",
-    "🔍 Traza de Prueba",
-    "🤖 Agentes",
     "⧉ Colímites",
     "📐 Sintaxis",
     "📊 Mediciones",
+    "⊛ Estado del sistema",
 ])
 
-with tab1:
-    if _cq:
-        st.markdown(f"**Grafo completo** — nodos resaltados según la consulta activa. "
-                    f"🟡 activados · 🟣 dependencias · 🟢 tácticas · gris=no involucrados")
+with tab_grafo:
+    _gv = _grafo_para_dibujar()
+    if _gv is None:
+        st.warning("No se pudo leer el grafo de conceptos. Vuelve al chat, espera "
+                   "a que arranque el núcleo y regresa aquí.", icon="⚠️")
     else:
-        st.markdown("**Grafo categórico completo** — nodos por dominio, aristas por tipo de morfismo.")
-    cats_filter = ["Todos"] + list(PALETTE.keys())
-    sel = st.selectbox("Filtrar por categoría", cats_filter, key="cat_filter")
-    try:
-        with st.spinner("Generando grafo..."):
-            fig = fig_skill_graph(None if sel == "Todos" else sel, query=_cq or None)
-        st.pyplot(fig, width="stretch")
-        plt.close(fig)
-    except Exception as _e:
-        st.error(f"Error al renderizar el grafo de conceptos: {_e}")
-    st.caption("◆ Nivel 0 (fundamentos)  ●  Nivel 1 (dominios)  ▲ Nivel 2 (estrategias) · Aristas: gris=dependencia, azul=traducción, verde=analogía")
+        from nucleo.utils import grafo_dot as _gd
+        from nucleo.graph import subcarcaj as _sc
+        from nucleo.graph.nombres_es import NOMBRES as _NOM_ES
+        _meta = {s.id: (s.metadata or {}) for s in _gv.skills}
+        _n_flechas = sum(1 for m in _gv.morphisms if m.source_id != m.target_id)
+        st.markdown(
+            "**El grafo de conceptos, por partes.** Tiene %d nodos y %d flechas entre "
+            "nodos distintos: dibujados todos a la vez no se lee ninguno. Aquí se ve "
+            "por partes: las áreas, y después un área por dentro con **todas** las "
+            "flechas del grafo entre sus nodos, sin añadir ni quitar ninguna."
+            % (len(_meta), _n_flechas))
+        _vista = st.radio("Qué ver", ["Las áreas", "Un área por dentro"],
+                          horizontal=True, key="_vista_grafo")
+        _por_area = {}
+        for _sid, _md in _meta.items():
+            _por_area.setdefault(_md.get("area"), []).append(_sid)
+        _areas = sorted((s for s, md in _meta.items() if md.get("sort") == "AREA"),
+                        key=lambda s: _NOM_ES.get(s, s))
 
-with tab2:
-    _qh = st.session_state.get("query_embeddings", [])
-    st.markdown("### Espacio de embeddings del NLE")
+        def _cuenta(area_md):
+            ids = _por_area.get(area_md) or []
+            c = sum(1 for x in ids if (_meta[x].get("sort") or "CONCEPTO") == "CONCEPTO")
+            m = sum(1 for x in ids if _meta[x].get("sort") == "MODULO")
+            return c, m
 
-    # Explicación del espacio
-    with st.expander("¿Qué es este espacio y cómo se construye?", expanded=False):
-        st.markdown("""
-**Cada concepto es un vector de 320 dimensiones** con tres partes:
+        if _vista == "Las áreas":
+            _nodos = []
+            for _a in _areas:
+                _n = _sc._nodo(_gv, _a, "")
+                _c, _m = _cuenta(_meta[_a].get("area"))
+                _n["nota"] = "%d conceptos · %d módulos de Mathlib" % (_c, _m) if _meta[_a].get("area") else ""
+                _nodos.append(_n)
+            _sub = {"nodos": _nodos, "flechas": _sc.flechas_entre(_gv, _areas)}
+            st.graphviz_chart(_gd.dot_de_subcarcaj(_sub, "areas", rankdir="LR",
+                                                   papel_por_clase=True),
+                              use_container_width=False)
+            st.caption(
+                "Cada área es un nodo del grafo. Las flechas son las que el grafo "
+                "tiene entre áreas: los axiomas de ZFC sostienen las áreas de "
+                "Mathlib. Debajo de cada área, cuántos conceptos curados y cuántos "
+                "módulos de Mathlib cuelgan de ella. " + _gd.leyenda(_sub, True))
+        else:
+            # Solo las áreas de verdad: los axiomas de ZFC y el núcleo de Lean
+            # son nodos de área sin área, y contarles «sus» conceptos les
+            # atribuía los nodos que no tienen ninguna (las tácticas, el CIC).
+            _opciones = [a for a in _areas if _meta[a].get("area")
+                         and sum(_cuenta(_meta[a].get("area"))) > 0]
 
-| Dims | Contenido | Qué captura |
-|---|---|---|
-| 0–63 | BOW sobre 64 términos matemáticos | Qué vocabulario técnico usa el concepto |
-| 64–77 | Señal de categoría × 5.0 | A qué dominio pertenece (álgebra, análisis…) |
-| 78–80 | Nivel del concepto | Fundamento (L0), dominio (L1) o estrategia (L2) |
-| 81–319 | Estructura del grafo | Grado de entrada/salida en el grafo categórico |
+            def _rotulo_area(a):
+                c, m = _cuenta(_meta[a].get("area"))
+                return "%s — %d %s, %d %s" % (
+                    _NOM_ES.get(a, a).replace("Área · ", ""),
+                    c, "concepto" if c == 1 else "conceptos",
+                    m, "módulo" if m == 1 else "módulos")
 
-**Las queries del chat** usan el mismo espacio (dims 0–63 y 64–77). Por eso puedes ver dónde "cae" cada consulta — si preguntas sobre grupos, la estrella aparecerá cerca del cluster de Álgebra.
+            _sel = st.selectbox(
+                "Área", _opciones, format_func=_rotulo_area,
+                index=_opciones.index("area-algebra") if "area-algebra" in _opciones else 0,
+                key="_area_grafo")
+            _con_mod = st.checkbox("Incluir los módulos de Mathlib del área", value=False,
+                                   key="_area_con_modulos")
+            _ids = [x for x in (_por_area.get(_meta[_sel].get("area")) or [])
+                    if (_meta[x].get("sort") or "CONCEPTO") == "CONCEPTO"
+                    or (_con_mod and _meta[x].get("sort") == "MODULO")]
+            if not _ids:
+                st.info("Esta área no tiene conceptos curados: sus nodos son módulos de "
+                        "Mathlib. Marca la casilla de arriba para verlos.")
+            else:
+                _dot, _sub = _gd.dot_del_grafo(_gv, _ids, "area")
+                if len(_ids) > 20:
+                    _dot = _dot.replace("rankdir=TB", "rankdir=LR", 1)
+                st.graphviz_chart(_dot, use_container_width=False)
+                _dentro = set(_ids)
+                _fuera = sum(1 for m in _gv.morphisms
+                             if m.source_id != m.target_id
+                             and ((m.source_id in _dentro) != (m.target_id in _dentro))
+                             and m.morphism_type.name != "IDENTITY")
+                st.caption(
+                    "%d nodos y las %d flechas que el grafo tiene entre ellos. "
+                    "No se dibujan: el nodo del área (del que cuelgan todos), las %d "
+                    "flechas que salen hacia nodos de otras áreas o hacia tácticas. "
+                    % (len(_ids), len(_sub["flechas"]), _fuera) + _gd.leyenda(_sub, True))
+                with st.expander("Los nodos de esta vista, en lista"):
+                    st.dataframe([{"nodo": n["es"], "identificador": n["id"],
+                                   "clase": _gd.PAPELES.get(n["clase"], ("", "", n["clase"]))[2]}
+                                  for n in _sub["nodos"]], width="stretch", hide_index=True)
+        if _cq:
+            st.info("Lo que tocó tu consulta está en la pestaña **🔍 Tu consulta en el grafo**.")
 
-La reducción **t-SNE / PCA** proyecta estos 320 dims a 2D manteniendo la proximidad relativa.
-        """)
-
-    if _cq:
-        st.info(
-            f"🔎 Consulta activa resaltada. "
-            f"{'**' + str(len(_qh)) + ' quer' + ('y' if len(_qh)==1 else 'ies') + '** del historial proyectadas como ★' if _qh else 'Usa el chat para ver tus queries proyectadas como estrellas naranjas.'}"
-        )
-    elif _qh:
-        st.info(
-            f"**{len(_qh)} quer{'y' if len(_qh)==1 else 'ies'} del historial** "
-            "proyectadas como estrellas naranjas ★ — su posición indica qué dominio activaron."
-        )
-    else:
-        st.info(
-            "Aún no hay queries del chat. Escribe una pregunta matemática, "
-            "haz click en **'📊 Ver grafo · embeddings…'** y vuelve aquí para "
-            "ver dónde cae tu consulta en el espacio vectorial."
-        )
-
-    method = st.radio("Método de reducción", ["tsne", "pca"], horizontal=True,
-                      format_func=lambda x: "t-SNE — preserva agrupaciones locales" if x=="tsne" else "PCA — preserva varianza máxima")
-    try:
-        with st.spinner("Calculando proyección..."):
-            fig = fig_tsne(method, query=_cq or None)
-        st.pyplot(fig, width="stretch")
-        plt.close(fig)
-    except Exception as _e:
-        st.error(f"Error al renderizar embeddings: {_e}")
-
-    if _qh:
-        st.caption(
-            "★ Estrellas naranjas = queries del historial del chat. "
-            "La query activa (si la hay) aparece más grande con borde blanco. "
-            "Proximidad = vocabulario matemático compartido entre concepto y consulta."
-        )
-    else:
-        st.caption(
-            "Cada punto = 1 concepto. Agrupaciones por color = mismo dominio matemático. "
-            "Los conceptos de una misma categoría se agrupan porque comparten vocabulario técnico."
-        )
-
-with tab3:
+with tab_capas:
     st.markdown(
         "**Las cinco capas y la frontera de formalización.** La línea naranja "
         "del centro es lo que hay que mirar: a su izquierda el problema es de "
@@ -2476,102 +1429,28 @@ with tab3:
     except Exception as _e:
         st.error(f"Error al renderizar arquitectura: {_e}")
 
-with tab4:
-    col1, col2 = st.columns([2, 1])
-    with col1:
-        if _cq:
-            st.markdown(
-                f"**Extensión del grafo para la consulta activa** — los tres paneles muestran "
-                f"el patrón P, el join[P] (cota superior mínima verificada) y la estructura K' extendida."
-            )
-        else:
-            st.markdown("**Extensión del grafo** — cómo el sistema calcula el join del patrón —su colímite— en la categoría thin G (ejemplo: Álgebra Abstracta).")
-        try:
-            with st.spinner("Generando diagrama MES..."):
-                fig = fig_mes_complexification(query=_cq or None)
-            st.pyplot(fig, width="stretch")
-            plt.close(fig)
-        except Exception as _e:
-            st.error(f"Error al renderizar complexificación MES: {_e}")
-    with col2:
-        st.markdown("**¿Qué es la complexificación?**")
-        if _cq:
-            _vd4 = _vd()
-            _vd4_match = _vd4 and _vd4.get("matched_skills") and                 _vd4.get("query", "").strip() == _cq.strip()
-            if _vd4_match:
-                matched_info = list(_vd4["matched_skills"])
-                G_tmp = _graph_live(_vd4)
-            else:
-                matched_info, _proc = match_skills(_cq)
-                G_tmp = build_graph()
-            st.markdown(
-                f"Para la consulta activa, el sistema identificó **{len(matched_info)} skills** "
-                f"que forman el patrón P."
-            )
-            _ci4 = _vd4.get("colimit_info", {}) if _vd4_match else {}
-            if _ci4.get("dominant_category"):
-                st.caption(f"Dominio predominante: **{_ci4['dominant_category']}** "
-                           f"· deps: {_ci4.get('n_deps', '?')} "
-                           f"· tácticas: {_ci4.get('n_tactics', '?')}")
-            _acc4 = _vd4.get("accion", "") if _vd4_match else ""
-            if _acc4:
-                st.caption("Acción: " + ("verificar el código que trajiste"
-                                         if _acc4 == "ASSIST" else "responder"))
-            st.markdown("**Patrón activado:**")
-            for sid in matched_info:
-                if sid in G_tmp:
-                    name = G_tmp.nodes[sid]["name"]
-                    cat  = G_tmp.nodes[sid].get("cat", "")
-                    st.markdown(f"- **{name}** _{cat}_")
-            st.divider()
-        st.markdown("""
-Un **patrón** P es un funtor P: I → K que selecciona una colección de skills conectados.
-
-El **join[P]** es la cota superior mínima del patrón en la categoría thin G — el skill que todos los componentes de P alcanzan y que los integra. Verificado por `is_join()` (Principio 3.1).
-
-La **extensión del grafo** K' añade join[P] al grafo junto con los morfismos del co-cono, generando un nuevo nivel de abstracción. El reclamo matemático recae sobre el join (objeto del grafo), no sobre el agente-envoltorio.
-
-Este proceso modela cómo el sistema *aprende*: combina skills conocidos en competencias compuestas (Axiomas 8.1–8.4 del paper NLE v7.0). Un colímite no es emergencia: en Ehresmann, emergente es un objeto de orden ≥ 2 que un enlace complejo impide aplanar, y eso lo mide `scripts/emergencia_de_ehresmann.py`.
-
-**Verificado formalmente**: 519 tests confirman:
-- Propiedad universal del join (is_join)
-- Functorialidad de la extensión del grafo
-- Principio de multiplicidad
-- Conectividad del grafo
-        """)
-
-with tab5:
-    st.markdown("**Flujo de una consulta** — desde el texto del usuario hasta la respuesta con prueba Lean.")
+with tab_recorrido:
+    st.markdown("**Flujo de una consulta** — desde el texto del alumno hasta la "
+                "respuesta, el panel de explicabilidad y el informe en PDF. Cada caja "
+                "es un paso que el código da hoy.")
     try:
-        with st.spinner("Generando pipeline..."):
+        with st.spinner("Generando el recorrido..."):
             fig = fig_pipeline()
         st.pyplot(fig, width="stretch")
         plt.close(fig)
     except Exception as _e:
-        st.error(f"Error al renderizar pipeline: {_e}")
+        st.error(f"Error al dibujar el recorrido: {_e}")
     st.divider()
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown("**Mapa de calor inter-categorías**")
-        st.caption("Similitud coseno entre embeddings centroide de cada dominio matemático.")
-        try:
-            with st.spinner("Calculando similitudes..."):
-                fig = fig_heatmap()
-            st.pyplot(fig, width="stretch")
-            plt.close(fig)
-        except Exception as _e:
-            st.error(f"Error al renderizar heatmap: {_e}")
-    with col2:
-        st.markdown("**Distribución de conceptos**")
-        try:
-            with st.spinner("Generando distribución..."):
-                fig = fig_distribution()
-            st.pyplot(fig, width="stretch")
-            plt.close(fig)
-        except Exception as _e:
-            st.error(f"Error al renderizar distribución: {_e}")
+    st.markdown("**Cuántos nodos tiene cada categoría del grafo**")
+    try:
+        with st.spinner("Contando..."):
+            fig = fig_distribution()
+        st.pyplot(fig, width="stretch")
+        plt.close(fig)
+    except Exception as _e:
+        st.error(f"Error al dibujar la distribución: {_e}")
 
-with tab6:
+with tab_estado:
     st.markdown(
         "**El sistema de hoy, en cifras que se leen del repositorio.** La red "
         "GNN+PPO que tuvo esta pestaña se retiró: aprendió una constante —la "
@@ -2579,9 +1458,8 @@ with tab6:
         "en pie, y por qué, está en «📊 Mediciones»."
     )
     col1, col2, col3, col4 = st.columns(4)
-    _vd6 = _vd()
     # Cifras en vivo desde el grafo real; los literales quedaban obsoletos con
-    # cada ampliacion del dominio (decian 76 con 172 skills cargados).
+    # cada ampliacion del dominio (decian 76 con 172 nodos cargados).
     _n_skills6, _sub6 = None, ""
     try:
         _em6, _est6 = _colimites_data()
@@ -2592,7 +1470,8 @@ with tab6:
     except Exception:
         pass
     if _n_skills6 is None:
-        _n_skills6 = len(_vd6["graph_nodes"]) if _vd6 and _vd6.get("graph_nodes") else 0
+        _g6 = _grafo_para_dibujar()
+        _n_skills6 = len(_g6.skills) if _g6 is not None else 0
     col1.metric("Nodos del grafo", str(_n_skills6), _sub6 or None)
     try:
         from nucleo.decisor import CAPACIDADES as _CAPS6
@@ -2605,278 +1484,109 @@ with tab6:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1613", "86 suites")
+    col3.metric("Tests", "1753", "89 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
-with tab7:
-    st.markdown("**Traza de prueba interactiva** — ingresa un teorema o problema y ve qué conceptos, dependencias y tácticas activa el sistema.")
-
-    # ── Precargar textarea y detectar auto-ejecución ───────────────────────────
-    _auto_run = False
-    if "_trace_q" in st.session_state:
-        # Botón de ejemplo pulsado → forzar valor en el widget
-        st.session_state["_tab7_textarea"] = st.session_state.pop("_trace_q")
-    elif _cq and st.session_state.get("_tab7_last_cq") != _cq:
-        # Nueva consulta procedente del Demostrador → pre-llenar y auto-ejecutar
-        st.session_state["_tab7_textarea"] = _cq
-        st.session_state["_tab7_last_cq"] = _cq
-        _auto_run = True
-
-    col_a, col_b = st.columns([3, 1])
-    with col_a:
-        if _auto_run:
-            st.caption("↓ Trazando automáticamente la consulta que enviaste al Demostrador")
-        query_input = st.text_area(
-            "Teorema o problema",
-            key="_tab7_textarea",
-            placeholder="Ej: Demuestra que √2 es irracional\n     example (n : Nat) : n + 0 = n := by ?\n     Explica el Lema de Yoneda",
-            height=90,
-            label_visibility="collapsed",
-        )
-    with col_b:
-        st.markdown("**Ejemplos rápidos:**")
-        ejemplos = {
-            "√2 irracional":    "Demuestra que √2 es irracional",
-            "Lema de Yoneda":   "Explica el Lema de Yoneda con funtores y transformaciones naturales",
-            "Lean: n + 0 = n":  "example (n : Nat) : n + 0 = n := by ?",
-            "Curry-Howard":     "Qué es la correspondencia Curry-Howard entre pruebas y tipos",
-            "Colímites":        "Demuestra la propiedad universal del colímite en teoría de categorías",
-            "Anillos":          "Demuestra que todo campo es un anillo conmutativo",
-            "Inducción Nat":    "Prueba por inducción que la suma de los primeros n naturales es n(n+1)/2",
-        }
-        for label, ex in ejemplos.items():
-            if st.button(label, width="stretch", key=f"_ex_{label}"):
-                st.session_state["_trace_q"] = ex
-                st.rerun()
-
-    run_trace = st.button("Trazar subred →", type="primary",
-                          disabled=not (query_input and query_input.strip()))
-
-    if (run_trace or _auto_run) and query_input and query_input.strip():
-        with st.spinner("Calculando la subred de conceptos activada..."):
-            fig, n_act, n_total, procedencia = fig_proof_trace(
-                query_input.strip())
-        st.pyplot(fig, width="stretch")
-        plt.close(fig)
-
-        st.caption(
-            f"**{n_act}** conceptos directamente activados · "
-            f"**{n_total}** nodos en la subred total (dependencias + tácticas) · "
-            f"Aristas: gris=dependencia, azul=traducción, salmón=analogía"
-        )
-
-        # ── DE DONDE SALE ESTA SUBRED ────────────────────────────────────
-        #
-        # Lo primero que hay que decir, y antes iba sin decir: la pagina caia
-        # a un mapa de palabras clave propio cuando no reconocia la consulta,
-        # asi que el alumno podia estar viendo una subred que el sistema no
-        # calculo nunca — y creyendo que si.
-        if procedencia == "chat":
-            st.success(
-                "**Ésta es tu consulta del chat.** Son exactamente los nodos "
-                "que el sistema usó para responderte, no una reconstrucción."
-            )
-        elif procedencia == "emparejador":
-            st.info(
-                "**Consulta nueva.** Se la ha preguntado al emparejador real "
-                "del núcleo — el mismo código que corre en el chat— así que "
-                "esto es lo que el sistema haría con este texto."
-            )
-        else:
-            st.warning(
-                "**Simulación.** El núcleo no está arrancado, así que esta "
-                "subred sale de un mapa de palabras clave de esta página y "
-                "**no** de lo que el sistema haría. Sirve para ver la forma "
-                "del grafo, no para sacar conclusiones."
-            )
-
-        st.info(
-            "🟡 nodo dorado = concepto que enganchó tu consulta · "
-            "🟣 nodo índigo = dependencia que hace falta debajo · "
-            "🟢 nodo verde = táctica / estrategia Lean"
-        )
-
-        # ── LO QUE DE VERDAD LLEGO AL PROMPT ─────────────────────────────
-        #
-        # El dibujo enseña QUE SE ACTIVO. Esto enseña QUE SE OFRECIO, que es
-        # otra cosa y es donde el grafo se juega su medida: de los nodos
-        # enganchados, solo unos pocos ganan una de las plazas del prompt.
-        # Los demas enrutan y se callan — las 33 ramas, por ejemplo, no
-        # aportan ningun nombre por diseño.
-        _vdata = _vd()
-        _nombres = (_vdata or {}).get("nombres_ofrecidos") or {}
-        if procedencia == "chat" and _nombres:
-            st.markdown("#### Lo que el sistema le pasó al modelo")
-            st.caption(
-                "De los nodos de arriba, sólo éstos aportaron vocabulario de "
-                "Mathlib. Es la parte medible: contra ProofNet, estos nombres "
-                "dan 23,9 % de precisión frente al 1,5 % de ofrecer los más "
-                "comunes sin mirar la consulta."
-            )
-            _G_n = build_graph()
-            _filas = []
-            for _sid, _noms in sorted(_nombres.items()):
-                _filas.append({
-                    "nodo": (_G_n.nodes[_sid]["name"]
-                             if _sid in _G_n else _sid),
-                    "id": _sid,
-                    "nombres de Mathlib": _noms,
-                })
-            st.dataframe(_filas, width="stretch", hide_index=True)
-            _mudos = [m for m in match_skills(query_input.strip())[0]
-                      if m not in _nombres]
-            if _mudos:
-                st.caption(
-                    "Los otros **%d** nodos enganchados no aportaron nombre: "
-                    "enrutan la consulta hacia sus hijos y se callan. Que un "
-                    "nodo se active no significa que hable."
-                    % len(_mudos)
-                )
-        elif procedencia == "chat":
-            st.caption(
-                "En esta consulta **ningún** nodo aportó nombres de Mathlib: "
-                "el grafo enrutó, pero el prompt salió sin vocabulario suyo."
-            )
-
-# ── Tab 8: Agentes ─────────────────────────────────────────────────────────────
-with tab8:
-    import json as _json
-    from pathlib import Path as _Path
-
+with tab_consulta:
+    from nucleo.utils import grafo_dot as _gd7
     st.markdown(
-        "**Sistema multi-agente** — jerarquía L0→L1→L2→L3. Cada uno de los 14 "
-        "especialistas enruta su categoría (por palabras clave, contra el nulo "
-        "de responder siempre «algebra») y guarda la memoria procedimental de "
-        "lo que ya funcionó en ella. Tuvieron pesos GNN+PPO por categoría; se "
-        "retiraron con la red."
-    )
+        "**Tu consulta en el grafo.** Lo que la búsqueda hace con una pregunta: los "
+        "mismos pasos que el chat antes de llamar al modelo —traducir al inglés, "
+        "buscar en el grafo los nodos que nombran tus palabras, sus requisitos y "
+        "sus tácticas, y los nombres de Mathlib que se le pasan al modelo—. Con "
+        "una pregunta que ya hiciste en el chat se ve además lo que pasó después: "
+        "lo que Lean usó de verdad y dónde vive en Mathlib.")
+    _ult7 = st.session_state.get("ultima_explicacion") or {}
+    _ultq7 = (st.session_state.get("current_query") or "").strip()
+    with st.form("_form_traza", border=False):
+        _txt7 = st.text_area(
+            "Pregunta", value=_ultq7, height=90, label_visibility="collapsed",
+            placeholder="Ej: Demuestra que todo grupo de orden primo es cíclico")
+        _ok7 = st.form_submit_button("Trazar en el grafo →", type="primary")
+    if _ok7 and _txt7.strip():
+        _n7 = _get_nucleo_viz()
+        if _n7 is None or not hasattr(_n7, "traza_de_la_busqueda"):
+            st.warning("El núcleo no está listo. Vuelve al chat, espera a que arranque "
+                       "y regresa: sin él no se puede enseñar lo que el sistema haría.",
+                       icon="⚠️")
+        else:
+            with st.spinner("Traduciendo y buscando en el grafo..."):
+                st.session_state["_traza7"] = _n7.traza_de_la_busqueda(_txt7.strip())
+    _tr7 = st.session_state.get("_traza7")
+    # LO QUE PASÓ DE VERDAD MANDA SOBRE LO QUE PASARÍA. Si el texto es el de la
+    # última consulta del chat, se enseña lo que el chat guardó —con Lean—; si
+    # es otro, la búsqueda sin modelo.
+    if _ult7.get("grafos") and (_tr7 is None or _tr7.get("original", "") == _ultq7):
+        _graf7, _entr7, _completa7 = _ult7["grafos"], _ult7.get("entrada") or {}, True
+    elif _tr7:
+        _graf7 = _tr7.get("grafos") or {}
+        _entr7 = {"original": _tr7["original"], "leida": _tr7["leida"],
+                  "traducida": _tr7["traducida"]}
+        _completa7 = False
+    else:
+        _graf7 = None
 
-    # ── Grafo jerárquico de agentes ─────────────────────────────────────────────
-    st.markdown("### Jerarquía de joins verificados: Skills L0 → join-envoltorios L2 → Orchestrador L3")
+    def _dibuja7(sub, titulo, pie, con_motivo=False):
+        dot = _gd7.dot_de_subcarcaj(sub, "s", con_motivo=con_motivo)
+        if not dot:
+            return False
+        st.markdown("#### " + titulo)
+        st.graphviz_chart(dot, use_container_width=False)
+        st.caption(pie + " " + _gd7.leyenda(sub))
+        if sub.get("omitidos"):
+            st.caption("No caben en el dibujo %d nodos más: %s."
+                       % (len(sub["omitidos"]), ", ".join(sub["omitidos"][:10])))
+        return True
 
-    def _fig_agents():
-        import matplotlib.pyplot as plt
-        import matplotlib.patches as mpatches
-        import networkx as nx
-        import numpy as np
+    if not _graf7:
+        st.info("Escribe una pregunta y pulsa **Trazar en el grafo**, o haz una "
+                "consulta en el chat y vuelve aquí para verla entera.")
+    else:
+        if _entr7.get("traducida") and _entr7.get("leida"):
+            st.markdown("**Escribiste:** %s  \n**El sistema leyó:** %s"
+                        % (_entr7.get("original", ""), _entr7.get("leida", "")))
+        _b7 = _graf7.get("busqueda") or {}
+        if not _dibuja7(_b7, "1 · La búsqueda: lo que activaron tus palabras",
+                        "Los nodos que nombran tus palabras y los que el grafo les pone "
+                        "como requisito, con todas las flechas del grafo entre ellos."):
+            st.info("Ningún nodo del grafo se activó con estas palabras: el modelo "
+                    "trabajaría sin vocabulario del grafo.")
+        _filas7 = [{"nodo": n["es"], "identificador": n["id"],
+                    "nombres de Mathlib que se le pasan al modelo": ", ".join(n.get("nombres") or []) or "ninguno"}
+                   for n in _b7.get("nodos") or [] if n.get("papel") == "activado"]
+        if _filas7:
+            st.dataframe(_filas7, width="stretch", hide_index=True)
+        if _b7.get("temas"):
+            st.caption("Además, de los mapas temáticos de Mathlib: " + "; ".join(
+                "%s (%s)" % (k.replace("Mathlib · ", ""), ", ".join(v[:4]))
+                for k, v in _b7["temas"].items()))
+        _dibuja7(_graf7.get("tacticas"), "2 · De esos conceptos a las tácticas",
+                 "Las tácticas de Lean a las que el grafo une cada concepto, y las "
+                 "estrategias de prueba en las que entra cada táctica. Es una "
+                 "sugerencia: qué táctica cierra la prueba lo decide Lean.")
+        if not _completa7:
+            st.info("**Lo que usó Lean** solo existe para una pregunta que pasó por "
+                    "Lean. Hazla en el chat y vuelve: verás aquí lo que Lean usó de "
+                    "verdad, comparado con esto, y dónde vive en Mathlib.")
+        else:
+            if not _dibuja7(_graf7.get("lean"), "3 · El resultado: lo que usó Lean",
+                            "Los nodos que encienden las constantes del enunciado que "
+                            "Lean aceptó y los lemas de su prueba; debajo de cada uno, "
+                            "por qué.", con_motivo=True):
+                st.caption("Lean no llegó a decir qué usó en esta consulta, o ningún "
+                           "nodo del grafo nombra lo que usó.")
+            _dibuja7(_graf7.get("comparacion"), "4 · Lo que se creyó y lo que pasó",
+                     "Lo que activaron tus palabras frente a lo que Lean usó.")
+            _dm7 = _gd7.dot_de_mathlib(_graf7.get("mathlib"))
+            if _dm7:
+                st.markdown("#### 5 · En Mathlib: dónde vive lo que usó Lean")
+                st.graphviz_chart(_dm7, use_container_width=False)
+                st.caption("Las carpetas de Mathlib que tocó la prueba; el módulo de "
+                           "cada constante lo dice Lean. En verde, las carpetas que "
+                           "son nodos del grafo; en gris, las que son áreas.")
 
-        _CAT_COLORS = {
-            "algebra":         "#42a5f5", "analysis":       "#ab47bc",
-            "category-theory": "#ef5350", "combinatorics":  "#26c6da",
-            "computation":     "#ff7043", "geometry":       "#66bb6a",
-            "lean-tactics":    "#ffa726", "logic":          "#ec407a",
-            "number-theory":   "#8d6e63", "optimization":   "#29b6f6",
-            "probability":     "#9ccc65", "proof-strategies":"#78909c",
-            "set-theory":      "#ffee58", "topology":       "#26a69a",
-        }
-        # IDs coinciden exactamente con los de SKILLS (validados)
-        _CAT_SKILLS = {
-            "algebra":          ["group-theory","ring-theory","field-theory","module-theory","comm-algebra","homological-alg","repres-theory"],
-            "analysis":         ["real-analysis","complex-analysis","func-analysis","harmonic-anal","pde-techniques","operator-theory"],
-            "category-theory":  ["category-basics","functors","nat-trans","limits","higher-cat","homol-cat"],
-            "combinatorics":    ["graph-theory","enumerative","ramsey-theory","extremal-comb","alg-comb","prob-method"],
-            "computation":      ["computability","complexity","algo-analysis","formal-verif"],
-            "geometry":         ["euclidean-geo","projective-geo","diff-geo","alg-geo","symplectic-geo","complex-geo"],
-            "lean-tactics":     ["lean-kernel","tactic-simp","tactic-ring","tactic-omega","tactic-linarith","tactic-aesop","tactic-exact","tactic-apply","tactic-induction","tactic-calc"],
-            "logic":            ["fol-deduction","fol-metatheory","model-theory","proof-theory","hott"],
-            "number-theory":    ["elem-nt","alg-nt","analytic-nt","arith-geo"],
-            "optimization":     ["convex-opt","discrete-opt","variational"],
-            "probability":      ["prob-theory","stochastic","martingale","ergodic"],
-            "proof-strategies": ["strat-backward","strat-forward","strat-contra","strat-cases","strat-inductive","strat-construct"],
-            "set-theory":       ["zfc-axioms","ordinals","category-basics","functors","nat-trans","limits"],
-            "topology":         ["point-set-topo","alg-topology","diff-topology","homotopy-theory","geometric-topo"],
-        }
-
-        G = nx.DiGraph()
-        # Nodo orquestador (L3)
-        G.add_node("ORCHESTRATOR", kind="orch", label="Orchestrator\nL3", color="#f59e0b")
-        # 14 join-envoltorios L2 (Principio 3.1: el agente ENVUELVE el join, no ES el join)
-        for cat in _CAT_COLORS:
-            G.add_node(cat, kind="agent", label=cat.replace("-", "\n"), color=_CAT_COLORS[cat])
-            G.add_edge(cat, "ORCHESTRATOR")
-        # Skills representativos (L1) — 3 por agente para no saturar
-        for cat, skills in _CAT_SKILLS.items():
-            for sk in skills[:3]:
-                nid = f"{cat}::{sk}"
-                G.add_node(nid, kind="skill", label=sk.replace("-", "\n"), color=_CAT_COLORS[cat])
-                G.add_edge(nid, cat)
-
-        fig, ax = plt.subplots(figsize=(18, 10), facecolor="#080c12")
-        ax.set_facecolor("#080c12")
-        ax.axis("off")
-
-        # Layout manual: orquestador arriba, agentes en el medio, skills abajo
-        pos = {}
-        cats = list(_CAT_COLORS.keys())
-        n = len(cats)
-        pos["ORCHESTRATOR"] = (0.5, 0.95)
-        for i, cat in enumerate(cats):
-            x = (i + 0.5) / n
-            pos[cat] = (x, 0.60)
-            skills = _CAT_SKILLS.get(cat, [])[:3]
-            for j, sk in enumerate(skills):
-                nid = f"{cat}::{sk}"
-                sw = 1.0 / n
-                pos[nid] = (x - sw/3 + j * sw/3, 0.25)
-
-        # Edges
-        for u, v in G.edges():
-            xu, yu = pos.get(u, (0, 0))
-            xv, yv = pos.get(v, (0, 0))
-            ku = G.nodes[u].get("kind")
-            col = "#2d3748" if ku == "skill" else "#4a5568"
-            ax.annotate("", xy=(xv, yv), xytext=(xu, yu),
-                        xycoords="axes fraction", textcoords="axes fraction",
-                        arrowprops=dict(arrowstyle="-|>", color=col, lw=0.6, alpha=0.5,
-                                        connectionstyle="arc3,rad=0.0"))
-
-        # Nodes
-        for nid, d in G.nodes(data=True):
-            if nid not in pos:
-                continue
-            x, y = pos[nid]
-            kind  = d.get("kind")
-            color = d.get("color", "#374151")
-            if kind == "orch":
-                ax.scatter(x, y, s=2000, c=[color], transform=ax.transAxes,
-                           zorder=8, edgecolors="#ffffff", linewidths=2)
-                ax.text(x, y, "L3\nOrch", ha="center", va="center", fontsize=7,
-                        fontweight="bold", color="#000000", zorder=9, transform=ax.transAxes)
-            elif kind == "agent":
-                ax.scatter(x, y, s=700, c=[color], transform=ax.transAxes,
-                           zorder=7, edgecolors="#ffffff", linewidths=1.2, marker="s")
-                short = nid[:8] if len(nid) > 8 else nid
-                ax.text(x, y + 0.025, short, ha="center", va="bottom", fontsize=5.5,
-                        color="#e5e7eb", zorder=8, transform=ax.transAxes, fontweight="bold")
-            else:
-                ax.scatter(x, y, s=80, c=[color], transform=ax.transAxes,
-                           zorder=6, edgecolors="#374151", linewidths=0.3, alpha=0.7)
-
-        # Leyenda
-        legend_h = [
-            mpatches.Patch(color="#f59e0b", label="L3 Orchestrator"),
-            mpatches.Patch(color="#6366f1", label="L2 join-envoltorio (Principio 3.1)"),
-            mpatches.Patch(color="#6b7280", label="L1 Skills (3 por agente)"),
-        ]
-        ax.legend(handles=legend_h, loc="lower center", bbox_to_anchor=(0.5, -0.02),
-                  ncol=3, fontsize=7, facecolor="#0d1117", edgecolor="#21262d", labelcolor="#9ca3af")
-        ax.set_title("Jerarquía L0→L1→L2→L3 · 14 join-envoltorios (Principio 3.1) · 172 skills",
-                     color="#c9d1d9", fontsize=11, pad=8)
-        fig.tight_layout()
-        return fig
-
-    try:
-        with st.spinner("Generando grafo de agentes..."):
-            _fig_ag = _fig_agents()
-        st.pyplot(_fig_ag, width="stretch")
-        plt.close(_fig_ag)
-    except Exception as _e:
-        st.error(f"Error al renderizar grafo de agentes: {_e}")
-
-
-# =============================================================================
-with tab9:
+with tab_colim:
     st.markdown("### ⧉ Colímites — co-conos límite y huecos conceptuales")
     st.caption(
         "El grafo **descubre** sus colímites; no los fabrica. Un co-cono sobre un "
@@ -2934,13 +1644,36 @@ with tab9:
                        "necesaria para que existan enlaces complejos "
                        "(multiplicidad_necesaria_para_complejidad, Lean).")
         if _multi:
-            st.success(
-                "**El Principio de Multiplicidad se cumple.** "
-                + ", ".join(f"`{c['apex']}` ({c['n_descomposiciones']} descomposiciones)"
+            st.caption(
+                "Con más de una descomposición: "
+                + ", ".join(f"`{c['apex']}` ({c['n_descomposiciones']})"
                             for c in sorted(_multi, key=lambda d: -d["n_descomposiciones"])[:3])
-                + ". Sin objetos así, todo compuesto de enlaces simples sería simple "
-                  "y no habría enlaces complejos, la condición necesaria de la emergencia."
+                + "."
             )
+
+        # ── LO QUE EL SISTEMA HACE CON ESTO, dicho entero (15-11-2026) ───────
+        #
+        # La pestaña enseñaba los colímites como estructura del grafo y nada
+        # más. Pero tres cosas del camino real salen de aquí, y una gasta.
+        _ng = _get_nucleo_viz()
+        _compuestos = 0
+        try:
+            _compuestos = sum(1 for s in _ng.graph.skills
+                              if (s.metadata or {}).get("compuesto"))
+        except Exception:
+            pass
+        st.info(
+            "**Qué hace el sistema con los colímites.**\n\n"
+            "1. Los calcula al arrancar, sobre el grafo tal como está.\n"
+            "2. Marca %d %s del grafo como concepto compuesto. Si tu consulta "
+            "toca un nodo vecino de uno de ellos, el compuesto y sus componentes "
+            "entran en el contexto que se le pasa al modelo "
+            "(`contexto_del_grafo_en_el_sistema`, que corre sin medir).\n"
+            "3. Cada 5 consultas con modelo, después de responder, le pide al "
+            "modelo el concepto que falta en el hueco con más co-conos y Lean lo "
+            "comprueba. **Gasta una llamada al modelo y un compilado de Lean, y no "
+            "está en el catálogo del decisor.**"
+            % (_compuestos, "nodo" if _compuestos == 1 else "nodos"))
 
         st.divider()
 
@@ -3027,9 +1760,11 @@ with tab9:
         st.caption(
             "Patrones con co-conos pero **ninguno minimal**: el colímite no existe en el grafo. "
             "No son errores — señalan dónde falta el concepto que unifica las componentes, "
-            "o una arista de orden en la base estructural. Es el disparador legítimo de "
-            "complexificación: el concepto lo debe aportar la matemática (el LLM lo propone, "
-            "Lean lo verifica), no la cirugía sobre el grafo."
+            "o una arista de orden en la base estructural. Lo que el sistema hace con ellos: "
+            "cada 5 consultas con modelo, después de responder, le pide al modelo el "
+            "concepto que falta en el hueco con más co-conos y Lean lo comprueba; si no "
+            "verifica, el hueco sigue abierto. Ese paso gasta una llamada al modelo y un "
+            "compilado de Lean, y no está en el catálogo del decisor."
         )
         if not _em["huecos"]:
             st.success("Sin huecos: todo patrón de convergencia tiene su co-cono límite.")
@@ -3048,7 +1783,7 @@ with tab9:
 # ═══════════════════════════════════════════════════════════════════════════
 # PESTANA 10 · SINTAXIS — la consulta como arbol
 # ═══════════════════════════════════════════════════════════════════════════
-with tab10:
+with tab_sintaxis:
     st.markdown("### La consulta como árbol")
     st.caption(
         "Lo que había era una regex, y una regex no puede reconocer una "
@@ -3100,7 +1835,9 @@ with tab10:
 
         _act = {k: v for k, v in _rev.rasgos.items() if v}
         if _act:
-            st.markdown("**Rasgos activos** — los que van al emparejador")
+            st.markdown("**Rasgos del árbol** — hoy solo los mira el decisor para saber si la "
+                        "consulta trae notación: ningún paso del camino servido "
+                        "ofrece lemas con ellos (ver «📊 Mediciones»)")
             st.code("  ".join(sorted(str(k) for k in _act)), language="text")
 
     except Exception as _e:
@@ -3137,7 +1874,7 @@ with tab10:
 # ═══════════════════════════════════════════════════════════════════════════
 # PESTANA 11 · MEDICIONES — lo que corre, con su numero y su nulo
 # ═══════════════════════════════════════════════════════════════════════════
-with tab11:
+with tab_medic:
     st.markdown("### Qué corre para una consulta, y por qué")
     st.caption(
         "Una capacidad se ejecuta si (1) su guarda aplica **y** (2) su "
@@ -3356,8 +2093,8 @@ with tab11:
     if _desc:
         st.caption(
             "Midieron peor que su modelo nulo, o no pagaban en el camino real, "
-            "y su código se quitó el %s. Queda la cifra, y el código entero en "
-            "el commit que se indica." % _desc.get("fecha", "")
+            "y su código se quitó. Queda la cifra, y el código entero en el "
+            "commit que se indica: cada uno se quitó en una fecha distinta."
         )
         st.dataframe([{
             "qué hacía": c["que_hacia"],

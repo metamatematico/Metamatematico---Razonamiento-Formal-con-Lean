@@ -205,6 +205,12 @@ class ConsultoresModule:
                 if cand.lean_file:
                     lean_result = await self._lean.check_code(cand.lean_file)
                     cand.lean_verified = lean_result.success
+                    # lo que contestó Lean, entero, y lo que dijo que usó: con
+                    # eso el panel y el informe llevan el candidato al grafo y
+                    # a Mathlib como en el chat (15-11-2026)
+                    cand.lean_status = getattr(lean_result.status, "name",
+                                               str(lean_result.status))
+                    cand.lean_constantes = getattr(lean_result, "constantes", None) or {}
                     if lean_result.errors:
                         cand.lean_errors = lean_result.errors
                     if lean_result.success:

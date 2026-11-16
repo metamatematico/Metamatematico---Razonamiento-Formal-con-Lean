@@ -81,11 +81,17 @@ class TestLoQueNoSeUsaTambienSeCuenta:
 class TestCadaCifraConSuNulo:
 
     def test_el_vocabulario_no_se_publica_sin_su_nulo(self, exp):
+        """Y las dos cifras son las de la medición, no unas escritas a mano: el
+        panel decía «23,9 %» cuando el fichero dice 21,5 (15-11-2026)."""
+        from nucleo.cifras import medida, porcentaje
+        real, nulo = medida("nombres_de_mathlib_en_el_prompt")
+        assert real is not None, "falta data/recuperacion_proofnet.json"
         p = next(p for p in exp.pasos if p.clave == "vocabulario")
         assert p.items, "la fixture ofrece un nombre"
-        assert "1,45" in p.respaldo and "23,9" in p.respaldo, (
-            "un 23,9 % sin decir que el azar da 1,45 % no explica nada: no se "
+        assert porcentaje(real) in p.respaldo and porcentaje(nulo) in p.respaldo, (
+            "una precisión sin decir lo que da el azar no explica nada: no se "
             "sabe si es mucho o poco")
+        assert "23,9" not in p.respaldo
 
     def test_sin_nombres_no_se_inventa_respaldo(self):
         e = explicar(contexto={})
@@ -352,3 +358,155 @@ class TestLoQueLeeUnAlumnoEstaEnCastellano:
                      codigo="import Mathlib.Data.Real.Basic")
         items = [p for p in e.pasos if p.clave == "lean"][0].items
         assert items == ["import Mathlib.Data.Real.Basic"]
+
+
+# ── el informe del teorema espectral (15-11-2026) ───────────────────────────
+class _CapReal:
+    def __init__(self, nombre):
+        from nucleo.decisor import CAPACIDADES
+        c = next(x for x in CAPACIDADES if x.nombre == nombre)
+        self.nombre, self.que_hace = c.nombre, c.que_hace
+
+
+class _PlanServido:
+    """Las capacidades que corrieron en la consulta del teorema espectral."""
+    def __init__(self):
+        nombres = ["revision_de_sintaxis", "clasificacion_por_palabras_clave",
+                   "nombres_de_mathlib_en_el_prompt", "mapas_de_mathlib_en_el_prompt",
+                   "contexto_del_grafo_en_el_sistema", "premisas_hibridas",
+                   "cascada_por_estado", "mathlib_entero_ante_error",
+                   "modelo_de_orden_de_cascada", "lo_que_lean_uso_en_el_grafo",
+                   "verificacion_con_lean"]
+        self.activas = [_CapReal(n) for n in nombres]
+        self.apagadas = []
+        self.motivos = {"nombres_de_mathlib_en_el_prompt": "precisión 21,5 contra 1,45",
+                        "contexto_del_grafo_en_el_sistema": "gratis y sin contraindicación",
+                        "verificacion_con_lean": "es el propósito del sistema, no un extra"}
+        self.veredictos = {}
+
+
+class TestLoQueSeDiceEsLoQuePaso:
+    """Lo que el informe del teorema espectral decía de más o de menos."""
+
+    @pytest.fixture
+    def espectral(self):
+        import types
+        return explicar(
+            consulta="Prove the Spectral theorem of linear algebra",
+            consulta_original="Demuestra el teorema espectral del álgebra lineal",
+            traducida=True, area="algebra",
+            revision=types.SimpleNamespace(rasgos={"sin_notacion": 1}, tramos=[], avisos=[]),
+            contexto={"relevant_skills": ["linear-algebra", "tactic-ring"],
+                      "mathlib_verificado": {"linear-algebra": "Module, LinearMap"}},
+            plan=_PlanServido(), estado_lean="SUCCESS", veredicto="verificado",
+            modulos=["Mathlib.Algebra.Module.Defs"],
+            codigo=("import Mathlib.Algebra.Module.Defs\n"
+                    "import Mathlib.Analysis.InnerProductSpace.Spectrum\n"
+                    "import Mathlib.Tactic.Ring\n"
+                    "import Mathlib.Analysis.InnerProductSpace.Basic\n"
+                    "open Real\n"
+                    "theorem t {E : Type*} [NormedAddCommGroup E] "
+                    "[InnerProductSpace ℝ E] : True := trivial\n"),
+            lo_que_lean_uso={"disponible": True, "enunciado": {}, "prueba": {}},
+            actuaron={"reparacion": [{"faltaban": ["eigenvectorBasis"],
+                                      "modulos": ["Mathlib.Analysis.InnerProductSpace.Spectrum"],
+                                      "antes": "ERROR", "despues": "SUCCESS"}],
+                      "entero_probado": False, "cascada": False},
+            grafos={"busqueda": {"nodos": [{"id": "linear-algebra", "clase": "CONCEPTO"},
+                                           {"id": "tactic-ring", "clase": "TACTICA"}]}})
+
+    def _paso(self, e, clave):
+        return next(p for p in e.pasos if p.clave == clave)
+
+    def test_verificado_no_promete_que_el_teorema_sea_tu_pregunta(self):
+        """Que el teorema de Lean sea la pregunta lo decide el modelo: en el
+        camino servido no hay juez de fidelidad."""
+        from nucleo.explicabilidad import VEREDICTO
+        assert "no es una opinión" not in VEREDICTO["verificado"]
+        assert "no puede comprobar" in VEREDICTO["verificado"]
+        assert "lo decidió el modelo" in VEREDICTO["refutado"]
+
+    def test_encendida_no_es_actuo(self, espectral):
+        """Sin un `sorry`, la cascada y lo suyo no corren aunque estén
+        encendidos, y el panel no puede decir que corrieron."""
+        p = self._paso(espectral, "decisor")
+        actuaron = [i.split(" — ")[0] for i in p.items]
+        for idle in ("cascada_por_estado", "modelo_de_orden_de_cascada",
+                     "premisas_hibridas", "mathlib_entero_ante_error",
+                     "revision_de_sintaxis", "mapas_de_mathlib_en_el_prompt"):
+            assert idle not in actuaron, idle
+            assert idle in p.detalle, idle
+        for hizo in ("verificacion_con_lean", "nombres_de_mathlib_en_el_prompt",
+                     "clasificacion_por_palabras_clave", "lo_que_lean_uso_en_el_grafo"):
+            assert hizo in actuaron, hizo
+        assert "ningún `sorry`" in p.detalle
+
+    def test_la_regla_del_decisor_se_dice_entera(self, espectral):
+        p = self._paso(espectral, "decisor")
+        assert "gratis" in p.detalle and "propósito" in p.detalle
+        assert "cada una corre sólo si su evidencia gana" not in p.detalle
+
+    def test_lo_que_costo_no_sale_del_catalogo(self, espectral):
+        from nucleo.explicabilidad import coste_en_palabras
+        assert espectral.coste == {}, "el núcleo pone lo medido al terminar"
+        t = coste_en_palabras({"medido": True, "llamadas": 2, "entrada": 9812,
+                               "salida": 3140, "dolares": 0.0026,
+                               "modelos": {"claude-haiku-5-5": 2},
+                               "compilados": 2, "segundos_lean": 61})
+        # los millares, con espacio duro: «9 812» no se parte al final de línea
+        assert "2 llamadas al modelo claude-haiku-5-5" in t and "9\u00a0812" in t
+        assert "2 compilados de Lean" in t and "pasos locales" not in t
+
+    def test_cada_import_dice_de_donde_salio(self, espectral):
+        items = " ".join(self._paso(espectral, "modulos").items)
+        assert "por los nombres que ofreció el grafo" in items
+        assert "los añadió la reparación" in items and "InnerProductSpace.Spectrum" in items
+        assert "la cabecera fija" in items and "Mathlib.Tactic.Ring" in items
+        assert "por palabras que aparecen en el código" in items
+        assert "«InnerProductSpace»" in items
+
+    def test_la_reparacion_dice_que_faltaba_y_que_se_puso(self, espectral):
+        d = self._paso(espectral, "reparacion").detalle
+        assert "`eigenvectorBasis`" in d and "InnerProductSpace.Spectrum" in d
+        assert "->" not in d and "SUCCESS" not in d
+
+    def test_sin_notacion_no_se_cita_la_proteccion_de_la_notacion(self, espectral):
+        idioma = self._paso(espectral, "idioma")
+        assert not idioma.respaldo
+        assert any("no traía notación" in i for i in idioma.items)
+        import types
+        con = explicar(consulta="Prove x^2 >= 0", consulta_original="Demuestra x^2 >= 0",
+                       traducida=True,
+                       revision=types.SimpleNamespace(rasgos={"sin_notacion": 0},
+                                                      tramos=["x^2 >= 0"], avisos=[]))
+        assert "15 014" in self._paso(con, "idioma").respaldo
+
+    def test_una_tactica_activada_no_se_cuenta_como_concepto(self, espectral):
+        d = self._paso(espectral, "grafo").detalle
+        assert d.startswith("2 nodos (1 concepto y 1 táctica)"), d
+
+    def test_nunca_y_1_mas(self):
+        from nucleo.explicabilidad import _lista
+        assert "y 1 más" not in _lista(list("abcdefg"), 6)
+        assert _lista(list("abcdefgh"), 6).endswith("y 2 más")
+
+    def test_el_motivo_de_cada_capacidad_se_dice_con_sus_cifras(self):
+        """Con el plan de verdad del decisor: «precisión de los nombres: 21,5 %,
+        frente a 1,45 % de …», y no el «(%) 21,531 contra 1,452» interno."""
+        from nucleo.cifras import medida, porcentaje
+        from nucleo.decisor import Contexto, decidir
+        real, nulo = medida("nombres_de_mathlib_en_el_prompt")
+        e = explicar(plan=decidir(Contexto(consulta="x", area="algebra")), area="algebra",
+                     estado_lean="SUCCESS", veredicto="verificado",
+                     contexto={"relevant_skills": ["linear-algebra"],
+                               "mathlib_verificado": {"linear-algebra": "Module"}},
+                     actuaron={"reparacion": [], "entero_probado": False, "cascada": False})
+        items = " ".join(self._paso(e, "decisor").items)
+        assert "%s, frente a %s" % (porcentaje(real), porcentaje(nulo)) in items
+        assert "(%)" not in items and "%.3f" % real not in items.replace(",", ".")
+
+    def test_la_salida_no_dice_que_se_traduce_de_vuelta(self):
+        e = explicar(consulta="Is 17 prime?", consulta_original="¿Es 17 primo?",
+                     traducida=True)
+        d = self._paso(e, "salida").detalle
+        assert "vuelve a tu idioma" not in d and "directamente en tu idioma" in d
