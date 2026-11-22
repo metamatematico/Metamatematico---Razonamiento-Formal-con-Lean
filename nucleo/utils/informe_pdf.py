@@ -312,18 +312,31 @@ class Informe:
         "chat": ("Tu pregunta", "Informe de tu consulta"),
         "verificador": ("Lo que subiste", "Informe del Verificador"),
         "consultores": ("Tu pregunta", "Informe de Consultores Avanzados"),
+        # un enunciado que el Verificador sacó de un documento entero
+        "documento": ("El enunciado", "Informe de un enunciado del documento"),
     }
 
     def __init__(self, consulta: str, respuesta: str, explic: Optional[dict] = None,
                  lean_code: str = "", veredicto: str = "", area: str = "",
                  modelo: str = "", momento: Optional[datetime] = None,
                  segundos: Optional[float] = None, origen: str = "chat",
-                 encargo: str = "", adjunto: str = ""):
+                 encargo: str = "", adjunto: str = "", pie: str = "",
+                 cita: str = "", donde: str = "", primera_pagina: int = 1):
         self.origen = origen if origen in self.ORIGENES else "chat"
+        #: el número de su primera hoja: dentro del PDF de un documento, los
+        #: informes siguen la numeración del resumen
+        self.primera_pagina = max(1, int(primera_pagina or 1))
         #: lo que la página le pidió al sistema («Verificar demostración»,
         #: «Candidato 2 de 3»…), y el nombre del fichero que se subió
         self.encargo = (encargo or "").strip()
         self.adjunto = (adjunto or "").strip()
+        #: lo que va en el pie de cada página; dentro del PDF de un documento,
+        #: a qué enunciado pertenece la página («enunciado 3 de 5»)
+        self.pie = (pie or "").strip()
+        #: en el modo documento, lo que dice el documento con sus palabras y
+        #: dónde lo dice («Def. 2.1»): Lean comprueba el enunciado, no la cita
+        self.cita = (cita or "").strip()
+        self.donde = (donde or "").strip()
         self.consulta = (consulta or "").strip()
         self.respuesta, self.codigo = separar_codigo(respuesta, lean_code)
         self.explic = explic or {}
@@ -427,11 +440,12 @@ class Informe:
                 % (texto(self.ORIGENES[self.origen][1]), " \\ · \\ ".join(datos)))
 
     def _caja_del_veredicto(self) -> str:
-        from nucleo.explicabilidad import VEREDICTO
+        from nucleo.explicabilidad import VEREDICTO, veredicto_de_un_enunciado
         c = self.conv
         if self.veredicto in VEREDICTOS:
             titulo, color = VEREDICTOS[self.veredicto]
-            cuerpo = VEREDICTO.get(self.veredicto, "")
+            cuerpo = (veredicto_de_un_enunciado(self.veredicto) if self.origen == "documento"
+                      else VEREDICTO.get(self.veredicto, ""))
             if not cuerpo:
                 try:
                     from nucleo.consultores.explicacion import ESTADOS
@@ -465,6 +479,12 @@ class Informe:
         out = ["\\section{%s}" % texto(self.ORIGENES[self.origen][0])]
         if self.origen == "consultores" and self.encargo:
             out.append("Este informe es del %s que escribió el modelo." % texto(self.encargo))
+        elif self.origen == "documento":
+            out.append("%s del fichero %s. El modelo lo sacó del documento y lo escribió "
+                       "para que se pueda comprobar solo, con sus hipótesis y con las "
+                       "definiciones que necesita; esto es lo que se formalizó en Lean:"
+                       % (texto(self.encargo or "Un enunciado"),
+                          codigo_en_linea(self.adjunto or "subido")))
         elif self.adjunto or self.encargo:
             datos = []
             if self.adjunto:
@@ -473,6 +493,13 @@ class Informe:
                 datos.append("con el encargo «%s»" % texto(self.encargo))
             out.append("Se analizó %s." % ", ".join(datos))
         out.append("\\begin{pregunta}\n%s\n\\end{pregunta}" % c.convertir(original))
+        if self.origen == "documento" and self.cita:
+            cita = self.cita if len(self.cita) <= 2500 else self.cita[:2500].rstrip() + " …"
+            out.append("Lo que dice el documento%s, con sus palabras:"
+                       % ((" (%s)" % texto(self.donde)) if self.donde else ""))
+            out.append("\\begin{cita}\n%s\n\\end{cita}" % c.convertir(cita))
+            out.append("Lean comprueba el enunciado de arriba, no la cita. Que digan lo "
+                       "mismo no lo comprueba el sistema: compáralos tú.")
         idioma = self._paso("idioma")
         leida = (entrada.get("leida") or "").strip()
         if entrada.get("traducida") and leida and leida != original:
@@ -481,13 +508,19 @@ class Informe:
             out.append("Antes de buscar, %s se tradujo al inglés, porque el grafo de "
                        "conceptos, Mathlib y Lean trabajan en inglés. La traducción la hace "
                        "un programa en este equipo, y esto es lo que el sistema leyó%s:"
-                       % ("tu pregunta" if self.origen == "chat" else "el texto",
-                          "" if self.origen == "chat"
+                       % ({"chat": "tu pregunta", "documento": "el enunciado"}
+                          .get(self.origen, "el texto"),
+                          "" if self.origen in ("chat", "documento")
                           else " —con las instrucciones que la página le pone delante—"))
             out.append("\\begin{leido}\n%s\n\\end{leido}" % c.convertir(leida))
-            out.append("Si esa frase no dice lo que preguntaste, lo que sigue responde a "
-                       "otra cosa. El formalizador recibe también tus palabras tal como las "
-                       "escribiste, para poder corregir una mala traducción.")
+            if self.origen == "documento":
+                out.append("Si esa frase no dice lo mismo que el enunciado, lo que sigue "
+                           "responde a otra cosa. El formalizador recibe también el enunciado "
+                           "en español, para poder corregir una mala traducción.")
+            else:
+                out.append("Si esa frase no dice lo que preguntaste, lo que sigue responde a "
+                           "otra cosa. El formalizador recibe también tus palabras tal como "
+                           "las escribiste, para poder corregir una mala traducción.")
             if idioma.get("respaldo"):
                 out.append("{\\footnotesize\\color{tinta2}En qué se apoya esto: %s.\\par}"
                            % c.en_linea(idioma["respaldo"]))
@@ -1035,7 +1068,10 @@ class Informe:
         partes = [
             _PREAMBULO.replace("@@RESPALDO@@", _fuentes_de_respaldo())
                       .replace("@@GRAFOS@@", gt.PREAMBULO)
-                      .replace("@@PIE@@", texto(self.ORIGENES[self.origen][1].lower())),
+                      .replace("@@PIE@@", texto(self.pie or
+                                                self.ORIGENES[self.origen][1].lower())),
+            ("\\setcounter{page}{%d}" % self.primera_pagina
+             if self.primera_pagina != 1 else ""),
             self._cabecera(),
             self._caja_del_veredicto(),
             self._seccion_pregunta(),
@@ -1224,7 +1260,8 @@ def pdf_de_la_respuesta(consulta: str, respuesta: str, explic: Optional[dict] = 
                         modelo: str = "", momento: Optional[datetime] = None,
                         confianza: float = 0.0, segundos: Optional[float] = None,
                         origen: str = "chat", encargo: str = "",
-                        adjunto: str = "") -> bytes:
+                        adjunto: str = "", pie: str = "", cita: str = "",
+                        donde: str = "", primera_pagina: int = 1) -> bytes:
     """El PDF de una respuesta: el informe con LaTeX si se puede, y si no el
     PDF sencillo. Nunca lanza por culpa de LaTeX: el alumno pidió un PDF.
 
@@ -1233,7 +1270,8 @@ def pdf_de_la_respuesta(consulta: str, respuesta: str, explic: Optional[dict] = 
     """
     momento = momento or datetime.now()
     clave = _clave(consulta, respuesta, explic, lean_code, veredicto, area, modelo,
-                   momento.strftime("%Y-%m-%d %H:%M"), origen, encargo, adjunto)
+                   momento.strftime("%Y-%m-%d %H:%M"), origen, encargo, adjunto, pie,
+                   cita, donde, primera_pagina)
     with _cerrojo:
         if clave in _cache:
             _cache.move_to_end(clave)
@@ -1245,7 +1283,9 @@ def pdf_de_la_respuesta(consulta: str, respuesta: str, explic: Optional[dict] = 
                                             lean_code=lean_code, veredicto=veredicto,
                                             area=area, modelo=modelo, momento=momento,
                                             segundos=segundos, origen=origen,
-                                            encargo=encargo, adjunto=adjunto))
+                                            encargo=encargo, adjunto=adjunto,
+                                            pie=pie, cita=cita, donde=donde,
+                                            primera_pagina=primera_pagina))
             logger.info("informe en PDF: %d bytes, %s", len(pdf), resumen)
         except Exception as e:                                  # noqa: BLE001
             logger.warning("informe en PDF: LaTeX no lo sacó (%s); va el PDF sencillo", e)
@@ -1261,3 +1301,199 @@ def pdf_de_la_respuesta(consulta: str, respuesta: str, explic: Optional[dict] = 
         while len(_cache) > _CACHE_MAX:
             _cache.popitem(last=False)
     return pdf
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# TODAS LAS PRUEBAS DE UN DOCUMENTO, EN UN SOLO PDF
+# ═══════════════════════════════════════════════════════════════════════════
+class ResumenDelDocumento:
+    """La primera parte del PDF de un documento: qué se analizó, qué dijo Lean
+    de cada enunciado y en qué página empieza su informe.
+
+    Tiene lo que `componer` le pide a un informe —`tex`, `figuras` y `conv`—,
+    así que una fórmula rota en un enunciado sale literal igual que en los
+    informes de cada prueba."""
+
+    def __init__(self, adjunto: str, resultados: list, aparte: list, modelo: str,
+                 momento: datetime, gasto: Optional[dict], paginas: dict):
+        self.adjunto, self.resultados, self.aparte = adjunto, resultados, aparte
+        self.modelo, self.momento, self.gasto, self.paginas = modelo, momento, gasto, paginas
+        self.figuras: list = []
+        self.conv: Optional[Conversor] = None
+
+    def tex(self, literales=(), todo_literal: bool = False, altos=None, sin_figura=()) -> str:
+        from nucleo.explicabilidad import coste_en_palabras
+        self.conv = c = Conversor(literales=literales, todo_literal=todo_literal)
+        n = len(self.resultados)
+        datos = [_fecha(self.momento)]
+        if self.modelo:
+            datos.append("modelo: %s" % texto(self.modelo))
+        datos.append("%d %s" % (n, "prueba" if n == 1 else "pruebas"))
+        out = [_PREAMBULO.replace("@@RESPALDO@@", _fuentes_de_respaldo())
+               .replace("@@GRAFOS@@", gt.PREAMBULO)
+               .replace("@@PIE@@", texto("las pruebas de %s" % self.adjunto)),
+               "{\\sffamily\\bfseries\\LARGE\\color{marca}METAMATEMÁTICO}\\par\\vspace{-3pt}\n"
+               "{\\sffamily\\large\\color{tinta2}Las pruebas de un documento}\\par\\vspace{1pt}\n"
+               "{\\sffamily\\footnotesize\\color{tinta3}%s}\\par\n\\raya\n"
+               % " \\ · \\ ".join(datos),
+               "\\section*{El documento}",
+               "Se analizó el fichero %s. De él se sacaron sus enunciados matemáticos —cada "
+               "uno con sus hipótesis escritas y con las definiciones que necesita, para que "
+               "se pueda comprobar solo— y cada uno se formalizó en Lean y se intentó "
+               "demostrar por separado. Detrás de este resumen va el informe de cada prueba, "
+               "en el orden de la tabla: su enunciado, la cita del documento, la explicación, "
+               "el código que comprobó Lean y su recorrido en el grafo de conceptos y en "
+               "Mathlib." % codigo_en_linea(self.adjunto or "documento"),
+               "Lo que está comprobado es el código de Lean de cada prueba. Que cada enunciado "
+               "formal diga lo mismo que el documento no lo comprueba Lean: por eso cada "
+               "informe pone la cita del documento al lado."]
+        cuenta: "OrderedDict[str, int]" = OrderedDict()
+        for r in self.resultados:
+            v = r.get("veredicto") or ""
+            cuenta[v] = cuenta.get(v, 0) + 1
+        out.append("\\section*{Lo que dijo Lean}")
+        out.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
+            "\\item %s: %d" % (texto(VEREDICTOS.get(v, ("Con un fallo del sistema",))[0]), k)
+            for v, k in cuenta.items()))
+        filas = []
+        for r in self.resultados:
+            e = r.get("enunciado") or {}
+            num = str(e.get("numero", ""))
+            enun = " ".join(str(e.get("enunciado") or "").split())
+            if len(enun) > 260:
+                enun = enun[:260].rsplit(" ", 1)[0] + " …"
+            filas.append("%s & %s & %s & %s & %s \\\\" % (
+                texto(num), texto(e.get("donde") or "—"), c.en_linea(enun),
+                texto(VEREDICTOS.get(r.get("veredicto") or "", ("con un fallo del sistema",))[0]),
+                texto(str(self.paginas.get(num, "—")))))
+        out.append(_tabla_larga("\\footnotesize", (0.05, 0.17, 0.46, 0.23, 0.09),
+                                ("Nº", "Dónde", "Enunciado", "Lo que dijo Lean", "Pág."),
+                                filas))
+        fallos = [r for r in self.resultados if r.get("error")]
+        if fallos:
+            out.append("Sin informe, porque el sistema falló antes de que Lean dijera "
+                       "nada: %s." % "; ".join(
+                           "el %s (%s)" % (texto(str((r.get("enunciado") or {})
+                                                    .get("numero", ""))),
+                                         texto(" ".join(str(r["error"]).split())[:200]))
+                           for r in fallos))
+        if self.aparte:
+            out.append("\\section*{Lo que no se formalizó}")
+            out.append("Estos enunciados del documento no pasaron por Lean, y el motivo:")
+            out.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
+                "\\item %s%s %s" % (
+                    ("\\textbf{%s.} " % texto(e.get("donde"))) if e.get("donde") else "",
+                    c.en_linea(" ".join(str(e.get("enunciado") or "").split())),
+                    ("\\emph{%s}" % c.en_linea(e.get("nota"))) if e.get("nota")
+                    else "\\emph{(no se marcó para demostrar)}")
+                for e in self.aparte))
+        if self.gasto:
+            out.append("\\section*{Lo que gastó todo}")
+            out.append("Lo que gastó sacar los enunciados y demostrarlos, medido: %s."
+                       % c.en_linea(coste_en_palabras(self.gasto)))
+        out.append("\\end{document}\n")
+        return "\n\n".join(out)
+
+
+def pdf_del_documento(adjunto: str, resultados: list, aparte: Optional[list] = None,
+                      modelo: str = "", momento: Optional[datetime] = None,
+                      gasto: Optional[dict] = None) -> bytes:
+    """Todas las pruebas de un documento en un PDF: el resumen y, detrás, el
+    informe de cada enunciado, con marcadores para saltar a cada uno.
+
+    POR QUÉ ASÍ (17-11-2026). El usuario pidió, además del PDF de cada prueba,
+    poder imprimir o descargar todas juntas. El informe de cada prueba ya se
+    compone y se comprueba solo —sus figuras, sus fórmulas—, así que aquí se
+    reutiliza tal cual y se le pone en el pie a qué enunciado pertenece cada
+    página; el resumen dice en qué página empieza cada prueba.
+
+    La numeración es la del PDF entero: cada informe se compone empezando en
+    la hoja en que cae, para que la hoja impresa diga el número que da el
+    resumen (al principio cada informe empezaba en 1). Por eso el resumen se
+    cuenta antes: cuántas hojas ocupa no depende de los números de su tabla.
+    Un enunciado en el que el sistema falló no lleva informe: lo dice el resumen.
+
+    `resultados` son los de `nucleo/documento.py::resultado_de`; `aparte`, los
+    enunciados que no pasaron por Lean (no formalizables o no marcados).
+    """
+    import fitz
+    momento = momento or datetime.now()
+    aparte = list(aparte or [])
+    resultados = sorted(resultados, key=lambda r: int((r.get("enunciado") or {})
+                                                      .get("numero", 0) or 0))
+    n = len(resultados)
+    con_informe = [r for r in resultados if not r.get("error")]
+    # (el sistema falló: no hay respuesta que contar, y un informe vacío
+    # parecería otra cosa; el resumen dice qué pasó)
+
+    def _resumen(paginas: dict) -> bytes:
+        informe = ResumenDelDocumento(adjunto, resultados, aparte, modelo,
+                                      momento, gasto, paginas)
+        if lualatex():
+            try:
+                return componer(informe)[0]
+            except Exception as err:                            # noqa: BLE001
+                logger.warning("resumen del documento: LaTeX no lo sacó (%s)", err)
+        # sin LaTeX, una página de texto
+        d = fitz.open()
+        pag = d.new_page()
+        lineas = ["Las pruebas de %s" % adjunto, ""]
+        for r in resultados:
+            e = r.get("enunciado") or {}
+            num = str(e.get("numero", ""))
+            lineas.append("%s. %s — %s (página %s)" % (
+                num, e.get("donde") or "", VEREDICTOS.get(r.get("veredicto") or "",
+                                                          ("sin veredicto",))[0],
+                paginas.get(num, "—")))
+        pag.insert_textbox(fitz.Rect(50, 50, 545, 800), "\n".join(lineas), fontsize=10)
+        return d.tobytes()
+
+    def _hojas(pdf: bytes) -> int:
+        return fitz.open(stream=pdf, filetype="pdf").page_count
+
+    def _informes(desde: int) -> list:
+        """Cada informe, numerado desde la hoja en que cae dentro del PDF entero:
+        el número del pie es el que dice el resumen."""
+        partes, siguiente = [], desde
+        for k, r in enumerate(con_informe, 1):
+            e = r.get("enunciado") or {}
+            num = e.get("numero", k)
+            donde = (" (%s)" % e["donde"]) if e.get("donde") else ""
+            pdf = pdf_de_la_respuesta(
+                e.get("enunciado") or "", r.get("contenido") or "",
+                explic=r.get("explic") or {}, veredicto=r.get("veredicto") or "",
+                area=r.get("area") or "", modelo=modelo, momento=momento,
+                segundos=r.get("segundos"), origen="documento",
+                encargo="Enunciado %s de %d%s" % (num, n, donde), adjunto=adjunto,
+                pie="enunciado %s de %d · %s" % (num, n, adjunto),
+                cita=e.get("cita") or "", donde=e.get("donde") or "",
+                primera_pagina=siguiente)
+            partes.append((str(num), e, r, pdf, siguiente))
+            siguiente += _hojas(pdf)
+        return partes
+
+    # Las hojas del resumen no dependen de los números que pone en la tabla
+    # (salvo un dígito más de ancho): se cuentan con números de tres cifras.
+    hojas = _hojas(_resumen({str((r.get("enunciado") or {}).get("numero", "")): 999
+                             for r in con_informe}))
+    for _ in range(3):
+        partes = _informes(hojas + 1)
+        resumen = _resumen({p[0]: p[4] for p in partes})
+        reales = _hojas(resumen)
+        if reales == hojas:
+            break
+        hojas = reales
+
+    salida = fitz.open()
+    salida.insert_pdf(fitz.open(stream=resumen, filetype="pdf"))
+    indice = [[1, "Resumen del documento", 1]]
+    for num, e, r, pdf, _desde in partes:
+        inicio = salida.page_count + 1
+        salida.insert_pdf(fitz.open(stream=pdf, filetype="pdf"))
+        titulo = VEREDICTOS.get(r.get("veredicto") or "", ("sin veredicto",))[0]
+        indice.append([1, "Enunciado %s%s — %s" % (
+            num, (" · %s" % e["donde"]) if e.get("donde") else "", titulo), inicio])
+    salida.set_toc(indice)
+    salida.set_metadata({"title": "Metamatemático: las pruebas de %s" % adjunto,
+                         "author": "Metamatemático"})
+    return salida.tobytes()

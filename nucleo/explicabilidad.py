@@ -623,6 +623,24 @@ VEREDICTO = {
                     "la matemática."),
 }
 
+#: En el modo documento del Verificador nadie pregunta: cada enunciado lo sacó
+#: el modelo del documento (17-11-2026). Los veredictos dicen lo mismo, con
+#: «el enunciado» donde dicen «lo que preguntaste».
+_DEL_ENUNCIADO = (
+    ("la negación de lo que preguntaste", "la negación del enunciado"),
+    ("diga exactamente lo que preguntaste", "diga exactamente lo que dice el enunciado"),
+    ("que lo que preguntaste es falso", "que el enunciado es falso"),
+    ("Que ese enunciado sea tu pregunta", "Que ese enunciado sea el del documento"),
+)
+
+
+def veredicto_de_un_enunciado(veredicto: str) -> str:
+    """El texto de `VEREDICTO` para un enunciado sacado de un documento."""
+    t = VEREDICTO.get(veredicto, "")
+    for a, b in _DEL_ENUNCIADO:
+        t = t.replace(a, b)
+    return t
+
 
 def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
              contexto: Optional[dict] = None, plan: Any = None,

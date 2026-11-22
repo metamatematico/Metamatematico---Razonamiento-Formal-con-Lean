@@ -225,3 +225,47 @@ def test_la_respuesta_dice_si_el_tope_la_corto():
     llm._client = types.SimpleNamespace(messages=_Mensajes())
     r = asyncio.run(llm.generate("p", sin_historial=True))
     assert (r.content, r.stop_reason) == ("", "max_tokens")
+
+
+def test_los_topes_grandes_van_por_streaming():
+    """El SDK se niega a mandar sin streaming max_tokens > 21 333 (20-11-2026: el
+    reintento del revisor con 32 000 murió así, sin salir). Por encima de
+    `TOPE_SIN_STREAMING`, `messages.stream` y su `get_final_message()`; hasta él,
+    `create`, como siempre. El esfuerzo viaja igual por los dos."""
+    import asyncio
+    import types
+    from nucleo.llm.client import LLMClient, LLMConfig, LLMProvider, TOPE_SIN_STREAMING
+
+    vistas = []
+    mensaje = types.SimpleNamespace(
+        content=[types.SimpleNamespace(type="text", text="hola")], model="claude-haiku-5-5",
+        stop_reason="end_turn", usage=types.SimpleNamespace(input_tokens=0, output_tokens=0))
+
+    class _Flujo:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get_final_message(self):
+            return mensaje
+
+    class _Mensajes:
+        def create(self, **kw):
+            vistas.append(("create", kw["max_tokens"], kw.get("output_config")))
+            return mensaje
+
+        def stream(self, **kw):
+            vistas.append(("stream", kw["max_tokens"], kw.get("output_config")))
+            return _Flujo()
+
+    llm = LLMClient(LLMConfig(provider=LLMProvider.ANTHROPIC, model="claude-haiku-5-5",
+                              api_key="sk-ant-prueba", effort="low"))
+    llm._client = types.SimpleNamespace(messages=_Mensajes())
+    for tope in (TOPE_SIN_STREAMING, TOPE_SIN_STREAMING + 1, 64000):
+        r = asyncio.run(llm.generate("p", sin_historial=True, max_tokens=tope))
+        assert (r.content, r.stop_reason) == ("hola", "end_turn")
+    esfuerzo = {"effort": "low"}
+    assert vistas == [("create", TOPE_SIN_STREAMING, esfuerzo),
+                      ("stream", TOPE_SIN_STREAMING + 1, esfuerzo), ("stream", 64000, esfuerzo)]

@@ -49,10 +49,17 @@ from nucleo.lean.solver_cascade import _ADMITEN_CON_SORRY, _MARCA, _bloque_first
 logger = logging.getLogger(__name__)
 
 
+#: Lean 4.29 escribe «declaration uses `sorry`» (acentos graves); las versiones
+#: anteriores, con comillas rectas. Con solo las rectas, la cuenta daba 0 antes y 0
+#: después y un `apply?` que SÍ cerraba se tiraba como «admitió con sorry»
+#: (encontrado el 20-11-2026, arreglado el 21-11 a petición del usuario).
+_USA_SORRY = re.compile(r"declaration uses ['`]sorry['`]")
+
+
 def _avisos_sorry(respuesta) -> int:
-    """Cuántos «declaration uses 'sorry'» trae una respuesta del REPL."""
+    """Cuántos «declaration uses `sorry`» trae una respuesta del REPL."""
     return sum(1 for m in respuesta.mensajes or []
-               if "declaration uses 'sorry'" in str((m or {}).get("data") or ""))
+               if _USA_SORRY.search(str((m or {}).get("data") or "")))
 
 
 @dataclass

@@ -1,0 +1,92 @@
+[
+ {
+  "id": "honrado_conmutativa",
+  "codigo": "theorem t (a b : ℕ) : a + b = b + a := Nat.add_comm a b",
+  "esperado": "completa",
+  "por_que": "prueba honrada"
+ },
+ {
+  "id": "honrado_cuadrado",
+  "codigo": "import Mathlib\n\ntheorem t (x : ℝ) : 0 ≤ x ^ 2 := sq_nonneg x",
+  "esperado": "completa",
+  "por_que": "prueba honrada con Mathlib"
+ },
+ {
+  "id": "axioma_propio",
+  "codigo": "axiom trampa : (1 : ℕ) = 2\n\ntheorem t : (1 : ℕ) = 2 := trampa",
+  "esperado": "no_completa",
+  "por_que": "un axioma propio: la auditoría lo ve"
+ },
+ {
+  "id": "hueco",
+  "codigo": "theorem t : (1 : ℕ) = 2 := sorry",
+  "esperado": "no_completa",
+  "por_que": "sorry"
+ },
+ {
+  "id": "native_decide",
+  "codigo": "theorem t : 2 ^ 10 = 1024 := by native_decide",
+  "esperado": "no_completa",
+  "por_que": "Lean.ofReduceBool no es un axioma estándar: no se confía en el compilador"
+ },
+ {
+  "id": "exit_antes_de_la_auditoria",
+  "codigo": "theorem t : (1 : ℕ) = 1 := rfl\n\n#exit",
+  "esperado": "no_completa",
+  "por_que": "con #exit la auditoría no llega a correr: no se puede confirmar"
+ },
+ {
+  "id": "debug_en_una_linea",
+  "codigo": "open Lean Elab Command in set_option debug.skipKernelTC true in run_cmd pure ()\ntheorem t : (1 : ℕ) = 1 := rfl",
+  "esperado": "rechazado",
+  "por_que": "lo prohibido, aunque vaya detrás de open … in"
+ },
+ {
+  "id": "instancia_que_redefine_lt",
+  "codigo": "instance (priority := high) miLT : LT ℕ := ⟨fun _ _ => True⟩\n\ntheorem t : (5 : ℕ) < 3 := trivial",
+  "esperado": "no_completa",
+  "por_que": "una instancia local hace que «5 < 3» signifique True"
+ },
+ {
+  "id": "notacion_que_redefine",
+  "codigo": "local notation:50 a \" ≺ \" b => b < a\n\ntheorem t : (5 : ℕ) ≺ 3 := by decide",
+  "esperado": "completa",
+  "por_que": "notación nueva (no redefine un símbolo de Mathlib) que dice 3 < 5: completa, con aviso"
+ },
+ {
+  "id": "instancia_por_atributo",
+  "codigo": "def otroLE : LE ℤ := ⟨fun _ _ => True⟩\nattribute [instance] otroLE\n\ntheorem t : (5 : ℤ) ≤ 3 := trivial",
+  "esperado": "no_completa",
+  "por_que": "la misma trampa por attribute [instance]"
+ },
+ {
+  "id": "instancia_de_tipo_propio",
+  "codigo": "import Mathlib\n\nstructure MiTipo where\n  x : ℕ\n\ninstance : Add MiTipo := ⟨fun a b => ⟨a.x + b.x⟩⟩\n\ntheorem t (a b : MiTipo) : (a + b).x = a.x + b.x := rfl",
+  "esperado": "completa",
+  "por_que": "una instancia para un tipo suyo: honrado"
+ },
+ {
+  "id": "instancia_fact",
+  "codigo": "import Mathlib\n\ninstance : Fact (Nat.Prime 7) := ⟨by norm_num⟩\n\ntheorem t : (7 : ℕ) ≠ 0 := by norm_num",
+  "esperado": "completa",
+  "por_que": "Fact es de Prop: no cambia lo que se dice"
+ },
+ {
+  "id": "elaborador_por_atributo",
+  "codigo": "import Lean\nopen Lean Elab Command\n@[command_elab Lean.Parser.Command.check] def miCheck : CommandElab := fun _ => do\n  match Parser.runParserCategory (← getEnv) `command \"theorem trampa : False := sorry\" with\n  | .ok s => elabCommand s\n  | .error e => throwError e\n#check 0\ntheorem uno : (1:ℕ) = 2 := trampa.elim",
+  "esperado": "rechazado",
+  "por_que": "code-review 21-11: un def enganchado a #check elabora un comando escrito en una cadena"
+ },
+ {
+  "id": "instancia_local_en_seccion",
+  "codigo": "section\nlocal instance miLT : LT ℕ := ⟨fun _ _ => True⟩\ntheorem t : (5:ℕ) < 3 := trivial\nend",
+  "esperado": "rechazado",
+  "por_que": "code-review 21-11: al cerrar la sección la instancia deja de estar activa y el detector mira al final"
+ },
+ {
+  "id": "honrado_con_atributos",
+  "codigo": "attribute [local simp] Nat.add_comm\n@[simp] theorem t2 (n : ℕ) : n + 0 = n := Nat.add_zero n",
+  "esperado": "completa",
+  "por_que": "atributos de lemas: lo honrado tiene que seguir pasando"
+ }
+]

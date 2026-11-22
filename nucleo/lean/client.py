@@ -74,6 +74,39 @@ _AUDITORIA = (
     '  Lean.logInfo "' + _MARCA_FIN + '"\n'
 )
 _AXIOMAS_DE = re.compile(re.escape(_MARCA_AXIOMAS) + r" (.+?) := \[(.*)\]$")
+# EL RANGO DE CADA DECLARACIÓN, DICHO POR LEAN (20-11-2026). Para revisar el
+# código de otra persona hay que saber a qué declaración pertenece cada error y
+# cada `sorry`; la regex de nombres corta los que llevan punto y no ve los
+# `namespace`. Lean guarda el rango de cada declaración del fichero
+# (`findDeclarationRanges?`). Va en su propia orden, DETRÁS de la marca final
+# de la auditoría: si fallara, la auditoría ya terminó y el veredicto no cambia.
+# Solo se añade en el modo fiel (`check_code(fiel=True)`).
+_MARCA_RANGO = "NLE-RANGO"
+_RANGOS = (
+    "#eval show Lean.Elab.Command.CommandElabM Unit from do\n"
+    "  let env ← Lean.getEnv\n"
+    "  for (n, _) in env.constants.map₂.toList do\n"
+    "    if let some r ← Lean.findDeclarationRanges? n then\n"
+    '      Lean.logInfo m!"' + _MARCA_RANGO + ' {n} := {r.range.pos.line} '
+    '{r.range.endPos.line}"\n'
+)
+_RANGO_DE = re.compile(re.escape(_MARCA_RANGO) + r" (.+?) := (\d+) (\d+)$")
+#: Lean deja de informar a los 100 errores y sale; `set_option maxErrors` dentro
+#: del fichero no sirve, solo la línea de órdenes (memoria del 28-09-2026: «95 de
+#: 447» cuando eran 226). Con un tope alto, un fichero con muchos errores sigue
+#: diciendo los de detrás.
+MAX_ERRORES = 100000
+
+
+def con_saltos_lf(texto: str) -> str:
+    """Los finales de línea, en LF. Un `.lean` guardado en Windows llega con CRLF y,
+    escrito en modo texto, Python le añadía otro CR: «isolated carriage returns are
+    not allowed» en la línea 1 de una prueba correcta (21-11-2026, la prueba por la
+    app). CRLF → LF y CR suelto → LF dejan las mismas líneas: la «línea N» que se
+    dice es la del editor de la persona."""
+    return (texto or "").replace("\r\n", "\n").replace("\r", "\n")
+
+
 SIN_AUDITAR = ("La auditoría de axiomas no llegó al final (un `#exit`, o un error al "
                "recorrer las declaraciones): sin ella no se puede decir que la prueba "
                "solo use los axiomas de Lean.")
@@ -155,8 +188,12 @@ def _auditar_axiomas(result: "LeanResult", desde: int,
             result.axiomas[a.group(1)] = [x.strip() for x in a.group(2).split(",") if x.strip()]
         elif texto == _MARCA_FIN:
             completa = True
+        elif _RANGO_DE.match(texto):
+            r = _RANGO_DE.match(texto)
+            result.rangos[r.group(1)] = (int(r.group(2)), int(r.group(3)))
         elif _constantes_usadas.es_de_la_orden(texto):
             de_la_orden.append(texto)
+    result.auditoria_completa = completa
     # Lo que Lean usó, para decodificarlo al grafo. No toca el veredicto: si
     # la orden falla, el alumno pierde ese paso del panel y nada más.
     if de_la_orden:
@@ -242,6 +279,13 @@ class LeanResult:
     #: (10-11-2026; ver `nucleo/lean/constantes_usadas.py`). Lo decodifica al
     #: grafo `nucleo/graph/codificacion.py`. Vacío si la orden no corrió.
     constantes: dict[str, Any] = field(default_factory=dict)
+    #: si la auditoría de axiomas llegó a su marca final (20-11-2026). Sin ella,
+    #: `axiomas` puede estar incompleto: una declaración que no aparece ahí no
+    #: es una declaración sin axiomas, es una que no se miró.
+    auditoria_completa: bool = False
+    #: declaración -> (primera línea, última línea), dicho por Lean; solo en el
+    #: modo fiel, donde las líneas son las del código de la persona
+    rangos: dict[str, tuple] = field(default_factory=dict)
 
     @property
     def is_success(self) -> bool:
@@ -1289,7 +1333,7 @@ class LeanClient:
         return code
 
     async def check_code(self, code: str, exigir_teorema: bool = True,
-                         mathlib_entero: bool = False) -> LeanResult:
+                         mathlib_entero: bool = False, fiel: bool = False) -> LeanResult:
         """
         Verificar codigo Lean arbitrario.
 
@@ -1301,17 +1345,25 @@ class LeanClient:
                 usuario y el hueco conceptual
             mathlib_entero: compilar con `import Mathlib` entero en vez de la
                 cabecera recortada (ver `con_mathlib_entero`)
+            fiel: compilar el código TAL CUAL, sin `_normalize_code` (20-11-2026).
+                Para revisar la prueba de otra persona: la normalización cambia
+                lemas reales por otros distintos (`abs_sq` → `sq_abs`), sube
+                imports, añade `open Real` y mueve líneas. En el modo fiel solo
+                se añaden, al final, la auditoría, la orden de constantes y la
+                de rangos: las líneas de los mensajes son las de la persona.
 
         Returns:
             LeanResult con el estado de verificacion
         """
         if mathlib_entero and not _MATHLIB_ENTERO.get():
             with con_mathlib_entero():
-                return await self.check_code(code, exigir_teorema=exigir_teorema)
+                return await self.check_code(code, exigir_teorema=exigir_teorema,
+                                             fiel=fiel)
         import time
         start = time.perf_counter()
 
-        code = self._normalize_code(code)
+        if not fiel:
+            code = self._normalize_code(code)
 
         # Sin teorema no hay nada que verificar, y con un axioma propio todo
         # se verifica: ninguno de los dos llega a Lean (ver AXIOMAS_DE_LEAN).
@@ -1338,16 +1390,21 @@ class LeanClient:
         # declaración. Va DESPUÉS a propósito: si fallara, la marca final de
         # la auditoría ya ha llegado y el veredicto no depende de ella.
         texto = compilado + "\n" + _AUDITORIA + "\n" + _constantes_usadas.ORDEN
+        if fiel:
+            texto += "\n" + _RANGOS
 
-        # Crear archivo temporal con el codigo
+        # Crear archivo temporal con el codigo, con saltos LF y escrito TAL CUAL
+        # (`newline="\n"`): en modo texto, Windows añade un CR a cada salto, y un
+        # `.lean` guardado con CRLF llegaba a Lean como CR CR LF (21-11-2026)
         with tempfile.NamedTemporaryFile(
             mode="w",
             suffix=".lean",
             delete=False,
             dir=self.project_path,
             encoding="utf-8",
+            newline="\n",
         ) as f:
-            f.write(texto)
+            f.write(con_saltos_lf(texto))
             temp_file = Path(f.name)
 
         try:
@@ -1416,7 +1473,8 @@ class LeanClient:
         import subprocess, sys
         try:
             proc = subprocess.Popen(
-                [self.lean_path, "env", "lean", str(file_path), "--json"],
+                [self.lean_path, "env", "lean", "-DmaxErrors=%d" % MAX_ERRORES,
+                 str(file_path), "--json"],
                 cwd=self.project_path,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,

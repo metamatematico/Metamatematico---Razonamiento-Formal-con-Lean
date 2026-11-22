@@ -62,7 +62,8 @@ def boton_pdf(consulta: str, respuesta: str, explic: Optional[dict], clave: str,
               lean_code: str = "", momento: Optional[datetime] = None,
               confianza: float = 0.0, segundos: Optional[float] = None,
               origen: str = "chat", encargo: str = "", adjunto: str = "",
-              etiqueta: str = "⬇️ PDF", ancho: str = "content") -> None:
+              etiqueta: str = "⬇️ PDF", ancho: str = "content", cita: str = "",
+              donde: str = "") -> None:
     """El botón que descarga el informe de una consulta.
 
     EL PDF SE COMPONE AL PULSAR, NO AL PINTAR LA PÁGINA: `st.download_button`
@@ -80,7 +81,7 @@ def boton_pdf(consulta: str, respuesta: str, explic: Optional[dict], clave: str,
             consulta, respuesta, explic=explic, lean_code=lean_code,
             veredicto=veredicto, area=area, modelo=modelo, momento=_momento,
             confianza=confianza, segundos=segundos, origen=origen,
-            encargo=encargo, adjunto=adjunto)
+            encargo=encargo, adjunto=adjunto, cita=cita, donde=donde)
 
     # `on_click="ignore"`: descargar no vuelve a ejecutar la página. En el
     # Verificador el resultado solo existe tras pulsar «Verificar»; con el

@@ -156,6 +156,17 @@
    "nulo": 3,
    "por_que_se_quito": "el modelo obedece —0 de 40 pruebas enteras en sorry frente a 32, y 4,47 pasos por prueba frente a 0,47—, pero verifican 3 contra 3 (discordantes 1 contra 1; 2 contra 2 sin la negación del enunciado que verifican las dos, Artin 13.4.10), y la cascada cierra 2 de 82 pasos y ninguna prueba completa: el modelo deja el sorry en el paso matemático central, que ninguna táctica fija alcanza; en DeepSeek ese paso lo cierra un demostrador entrenado (data/piloto_esqueleto_2026-11-06.json, data/pasos_del_piloto_tras_aesop_2026-11-07.json). La regla escrita antes de correr —entra si da más verificadas y fieles que el control— no se cumplió (07-11-2026)",
    "codigo_en_el_commit": "a419b7b"
+  },
+  {
+   "nombre": "modos_verificar_y_detectar_errores",
+   "que_hacia": "dos modos del Verificador («Verificar demostración», «Detectar errores») que pedían al MODELO que formalizara el texto a su manera y opinara si la prueba era correcta o dónde fallaba",
+   "donde_estaba": "pages/2_Verificador.py (lista de modos y _build_verify_prompt)",
+   "metrica": "si revisan la prueba de la persona",
+   "contra": "«Revisar una demostración»: Lean decide cada paso de la prueba de la persona",
+   "real": null,
+   "nulo": null,
+   "por_que_se_quito": "no revisaban la prueba de la persona: Lean comprobaba la formalización que escribía el modelo, y el veredicto sobre «tu prueba» era la opinión del modelo. Desde el 20-11-2026 lo hace de verdad «Revisar una demostración» (banco de verdad del 21-11: 0 afirmaciones falsas en 15 casos). Quitados el 21-11-2026 a petición del usuario («continúa con los pendientes»).",
+   "codigo_en_el_commit": "70d75b6"
   }
  ]
 }

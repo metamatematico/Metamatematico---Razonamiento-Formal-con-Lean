@@ -1,8 +1,11 @@
 """
 Verificador de Demostraciones y Conjeturas
 ==========================================
-Carga un archivo .txt, .tex o .pdf con una demostración o conjetura matemática.
-El NLE la formaliza en Lean 4 y dice qué contestó Lean sobre esa formalización.
+Carga un archivo .txt, .tex o .pdf con una demostración, una conjetura o un
+documento entero. En el modo «Demostrar los enunciados del documento» se leen
+todos sus enunciados matemáticos y cada uno se formaliza y se intenta demostrar
+en Lean por separado (`nucleo/documento.py`, `Nucleo.demostrar`). En los demás
+modos se formaliza un enunciado y se dice qué contestó Lean.
 Que la formalización diga lo mismo que el texto no lo garantiza Lean: por eso
 se enseña el enunciado que se comprobó, el rastro en el grafo y el informe.
 """
@@ -207,9 +210,13 @@ with st.sidebar:
 
 st.title("🔬 Verificador de Demostraciones")
 st.markdown(
-    "Carga un archivo **`.txt`**, **`.tex`** (LaTeX) o **`.pdf`** con una demostración "
-    "o conjetura matemática. El sistema la formaliza en **Lean 4** y te dice qué "
-    "contestó Lean sobre esa formalización. Lean comprueba el código, no tu texto: "
+    "Carga un archivo **`.txt`**, **`.tex`** (LaTeX), **`.pdf`** o **`.lean`**. El modo "
+    "**Revisar una demostración** comprueba en Lean TU prueba: paso a paso si es texto, "
+    "declaración por declaración si es Lean, y te da el análisis en PDF. Con un documento "
+    "entero —un paper, unos apuntes—, el modo **Demostrar los enunciados del documento** saca "
+    "sus enunciados matemáticos y formaliza y demuestra en **Lean 4** cada uno por "
+    "separado. Con una sola demostración o conjetura, los demás modos la formalizan y "
+    "te dicen qué contestó Lean. Lean comprueba el código, no tu texto: "
     "que el enunciado formal diga lo mismo que el tuyo lo tienes que mirar tú, y "
     "por eso se te enseña, junto con el rastro de la consulta en el grafo de "
     "conceptos, en Lean y en Mathlib. Todo eso va también en el informe en PDF."
@@ -285,14 +292,10 @@ def _build_verify_prompt(content: str, filename: str, mode: str,
     is_latex = _is_latex_content(content)
     fmt_tag  = "[LaTeX]" if is_latex else "[Texto plano]"
 
+    # «Verificar demostración» y «Detectar errores» se quitaron el 21-11-2026: le
+    # pedían al MODELO que opinara de la prueba (Lean comprobaba la formalización del
+    # modelo, no la de la persona). Lo hace de verdad «Revisar una demostración».
     mode_instructions = {
-        "Verificar demostración": (
-            "El siguiente texto contiene una demostración matemática. Tu tarea es:\n"
-            "1. Identificar el enunciado principal que se está demostrando.\n"
-            "2. Formalizarlo como un `theorem` o `lemma` en Lean 4 con los imports de Mathlib.\n"
-            "3. Intentar reproducir la demostración con tácticas Lean.\n"
-            "4. Reportar si la demostración es correcta, incompleta o contiene errores."
-        ),
         "Evaluar conjetura": (
             "El siguiente texto contiene una conjetura matemática (no demostrada). Tu tarea es:\n"
             "1. Identificar el enunciado de la conjetura.\n"
@@ -306,20 +309,494 @@ def _build_verify_prompt(content: str, filename: str, mode: str,
             "2. Asegurarte de que la sintaxis sea válida (puedes usar `sorry` para huecos).\n"
             "3. Explicar qué representa cada línea del código generado."
         ),
-        "Detectar errores": (
-            "El siguiente texto contiene un argumento matemático. Tu tarea es:\n"
-            "1. Formalizarlo en Lean 4.\n"
-            "2. Identificar errores lógicos o pasos inválidos que Lean rechace.\n"
-            "3. Explicar cada error encontrado y cómo podría corregirse."
-        ),
     }
 
-    instr = mode_instructions.get(mode, mode_instructions["Verificar demostración"])
+    instr = mode_instructions.get(mode, mode_instructions["Evaluar conjetura"])
     return (
         f"{instr}\n\n"
         f"Archivo: `{filename}` — Tipo: {content_type} {fmt_tag}\n\n"
         f"--- CONTENIDO ---\n{content}\n--- FIN DEL CONTENIDO ---"
     )
+
+
+# ─── El modo documento ────────────────────────────────────────────────────────
+
+#: lee el documento ENTERO y verifica cada enunciado por separado (17-11-2026)
+_MODO_DOCUMENTO = "Demostrar los enunciados del documento"
+
+_ICONO = {"verificado": "✅", "refutado": "🔍", "parcial": "⚠️", "no_verificado": "❌",
+          "sin_teorema": "⊘", "vacuo": "⊘", "timeout": "⏱", "sin_entorno": "☁️"}
+
+
+def _nucleo_listo():
+    """El Núcleo, con el modelo y la clave de esta página."""
+    nucleo = _get_nucleo()
+    if nucleo is None:
+        st.error("El Núcleo no está disponible. Recarga la aplicación.")
+        st.stop()
+    try:
+        nucleo.reconfigure_llm(_PROVIDER_MAP.get(v_provider, "demo"), v_model,
+                               v_api_key, v_max_tokens)
+    except Exception as _err:
+        st.warning(f"No se pudo reconfigurar el LLM: {_err}")
+    return nucleo
+
+
+_MODO_REVISAR = "Revisar una demostración"
+
+
+def _es_codigo_lean(texto: str, ext: str) -> bool:
+    """Un `.lean`, un bloque ```lean, o un `.txt` con declaraciones de Lean."""
+    import re as _re
+    if ext == ".lean" or "```lean" in (texto or ""):
+        return True
+    return ext == ".txt" and bool(_re.search(
+        r"(?m)^\s*(?:theorem|lemma|example)\b[^\n]*(?::=|\bwhere\b)", texto or "")) and \
+        bool(_re.search(r"(?m)^\s*import\s+Mathlib", texto or ""))
+
+
+def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> None:
+    """Revisar la prueba DE LA PERSONA, no escribir otra (20-11-2026).
+
+    POR QUÉ. «Verificar demostración» (quitado el 21-11-2026) pedía al modelo que
+    opinara: Lean comprobaba la prueba que escribía el modelo, nunca la tuya. Aquí:
+      · si traes Lean, se compila TAL CUAL y se dice por declaración si está
+        completa, dónde falla y con qué meta, o qué hueco deja (sin modelo);
+      · si traes un PDF, un LaTeX o un texto, se sacan sus enunciados con su
+        prueba (sin modelo), se leen los pasos de las que marques (una
+        llamada por prueba; puedes corregir la lectura), y cada paso se
+        escribe en Lean y Lean dice si se sigue, si hay un contraejemplo o si
+        no lo decidió (otra llamada por prueba).
+    Todo acaba en un informe en PDF. El diseño: tmp/revisor_diseno.md."""
+    import hashlib
+    from datetime import datetime as _dt
+    import pandas as _pd_
+    from nucleo import documento as _doc
+    from nucleo.explicabilidad import coste_en_palabras
+    from nucleo.revisor import lectura as _lec
+    from nucleo.revisor import pruebas_del_documento as _pdd
+    from nucleo.revisor.decidir import ESTADOS as _EST
+    from nucleo.revisor.decidir import frase_de_estructura as _frase_de_estructura
+    from nucleo.revisor.informe import (VEREDICTO_ENUNCIADO, VEREDICTO_LEAN,
+                                        VEREDICTO_PRUEBA, pdf_de_la_revision)
+
+    st.divider()
+    st.markdown("### 🧾 Revisar una demostración")
+    clave = hashlib.sha1(("\0".join((fname, texto))).encode("utf-8")).hexdigest()
+    estado = st.session_state.get("_rev_estado")
+    if not estado or estado.get("clave") != clave:
+        estado = {"clave": clave, "lean": None, "lecturas": {}, "revisiones": {}}
+        st.session_state["_rev_estado"] = estado
+    _momento = _dt.now()
+
+    def _boton_pdf(revisiones: list, lean, etiqueta: str, gasto: str = "") -> None:
+        def _hace():
+            return pdf_de_la_revision(fname, revisiones, lean, modelo=v_model,
+                                      momento=_momento, gasto=gasto)
+        st.download_button(
+            etiqueta, data=_hace, mime="application/pdf", on_click="ignore",
+            file_name="revision_%s_%s.pdf" % (fname.replace(".", "_"),
+                                              _momento.strftime("%Y%m%d_%H%M%S")),
+            key="_rev_pdf_%s_%d" % (clave[:10], len(revisiones)), type="primary",
+            help="El análisis y la verificación en un PDF: qué dijo Lean de cada paso o de "
+                 "cada declaración, los contraejemplos y el fichero que comprobó Lean.")
+
+    # ── EL CAMINO LEAN: sin modelo ──────────────────────────────────────────
+    if _es_codigo_lean(texto, ext):
+        from nucleo.revisor.lean_ajeno import ESTADOS as _EL, codigo_de, revisar_sync
+        st.markdown(
+            "Tu archivo trae **código Lean**: se compila **tal cual** —sin reescribirlo— y "
+            "Lean dice, declaración por declaración, si está completa, en qué línea falla y "
+            "con qué meta, o qué hueco (`sorry`) deja. **No usa ningún modelo ni gasta API.** "
+            "Con `import Mathlib` tarda entre uno y dos minutos en este equipo.")
+        if st.button("🔬 Comprobar en Lean", type="primary", key="_rev_lean_btn"):
+            with st.spinner("Lean está compilando tu código…"):
+                estado["lean"] = revisar_sync(codigo_de(texto)).a_dict()
+            st.session_state["_rev_estado"] = estado
+        r = estado.get("lean")
+        if not r:
+            return
+        titulo, _c = VEREDICTO_LEAN.get(r["veredicto"], ("Revisión", "gris"))
+        pinta = {"completa": st.success, "falla": st.error, "rechazada": st.error,
+                 "axiomas_ajenos": st.error, "incompleta": st.warning}.get(r["veredicto"], st.info)
+        pinta(r["resumen"])
+        for a in r.get("avisos") or []:
+            st.caption(a)
+        filas = [{"Declaración": d["visible"], "Líneas": "%s–%s" % (d["linea"], d["hasta"]),
+                  "Lo que dijo Lean": _EL.get(d["estado"], d["estado"]),
+                  "Axiomas": ", ".join(d.get("axiomas") or [])}
+                 for d in r.get("declaraciones") or []]
+        if filas:
+            st.dataframe(_pd_.DataFrame(filas), hide_index=True, width="stretch")
+        for e in r.get("errores") or []:
+            st.markdown("**Línea %s**%s: %s" % (
+                e["linea"], (" (`%s`)" % e["declaracion"]) if e.get("declaracion") else "",
+                " ".join(str(e["texto"]).split())[:400]))
+            if e.get("meta"):
+                st.code(e["meta"], language="lean")
+        for linea, meta in sorted((r.get("metas_de_huecos") or {}).items(),
+                                  key=lambda x: int(x[0])):
+            st.markdown("**Hueco de la línea %s** — lo que queda por demostrar:" % linea)
+            st.code(meta, language="lean")
+        _boton_pdf([], r, "⬇️ Informe de la revisión (PDF)")
+        return
+
+    # ── EL CAMINO DE TEXTO ──────────────────────────────────────────────────
+    piezas = [p.a_dict() for p in _pdd.extraer(texto, es_latex=es_latex)]
+    if not piezas:
+        piezas = [{"numero": 1, "tipo": "", "nombre": "", "titulo": "El texto entero",
+                   "enunciado": "", "prueba": texto[:12000], "inicio": 0}]
+        st.info("No encontré enunciados con su prueba (ni «Proof.» … «□», ni entornos "
+                "`proof`): se revisa el texto entero como una sola prueba.")
+    else:
+        st.markdown(
+            "Encontré **%d** enunciados con su prueba, sin usar ningún modelo. Marca los que "
+            "quieras revisar. Para cada uno: **1** · el modelo lee los pasos de la prueba "
+            "(una llamada) y tú puedes corregir esa lectura; **2** · cada paso se escribe en "
+            "Lean (otra llamada) y Lean dice si se sigue de lo anterior, si encontró un "
+            "contraejemplo o si no lo pudo decidir. Lean solo puede usar lo que Mathlib "
+            "tiene: un paso que se apoya en una teoría que Mathlib no tiene saldrá «no se "
+            "pudo escribir en Lean» o «Lean no lo decidió», y eso no es un juicio sobre la "
+            "prueba." % len(piezas))
+        if ext == ".pdf":
+            st.caption("Del PDF se lee texto plano: los exponentes y los subíndices se pierden "
+                       "(x² puede salir «x2»). Si tienes el .tex, súbelo.")
+    marcadas = []
+    for p in piezas:
+        n = p["numero"]
+        with st.container(border=True):
+            c1, c2 = st.columns([0.06, 0.94])
+            with c1:
+                m = st.checkbox("revisar", key="_rev_marca_%s_%d" % (clave[:10], n),
+                                value=len(piezas) == 1, label_visibility="collapsed")
+            with c2:
+                st.markdown("**%d. %s**" % (n, p["titulo"] or "Prueba"))
+                with st.expander("Enunciado y prueba, tal como están en el documento"):
+                    if p["enunciado"]:
+                        st.markdown("_Enunciado:_")
+                        st.text(p["enunciado"][:1500])
+                    st.markdown("_Prueba:_")
+                    st.text(p["prueba"][:3000])
+        if m:
+            marcadas.append(p)
+
+    if v_provider == "Demo (sin API key)":
+        st.info("Leer los pasos y escribirlos en Lean necesita un modelo de verdad: elige un "
+                "proveedor en el panel izquierdo. Si tu prueba está en Lean, sube el `.lean`: "
+                "ese camino no usa modelo.")
+        return
+    if not v_api_key:
+        st.warning(f"Introduce tu **{v_cfg['key_label']}** en el panel izquierdo.")
+        return
+
+    def _texto_de(p: dict) -> str:
+        return ("%s\n\nDemostración:\n%s" % (p["enunciado"], p["prueba"])).strip()
+
+    if st.button("📖 1 · Leer los pasos de las %d marcadas" % len(marcadas),
+                 disabled=not marcadas, key="_rev_leer",
+                 help="Una llamada al modelo por prueba. Luego puedes corregir la lectura."):
+        nucleo = _nucleo_listo()
+        barra = st.progress(0.0)
+        for k, p in enumerate(marcadas):
+            barra.progress(k / len(marcadas), text="Leyendo la prueba %d…" % p["numero"])
+            lect = _lec.leer_sync(nucleo, _texto_de(p), "%s · %s" % (fname, p["titulo"]))
+            estado["lecturas"][str(p["numero"])] = lect.a_dict()
+        barra.progress(1.0, text="Leídas.")
+        st.session_state["_rev_estado"] = estado
+
+    listas = [p for p in marcadas if str(p["numero"]) in estado["lecturas"]]
+    corregidas = {}
+    for p in listas:
+        lect = estado["lecturas"][str(p["numero"])]
+        st.markdown("#### Los pasos de %s" % p["titulo"])
+        if lect.get("error"):
+            st.error(lect["error"])
+            continue
+        st.caption("Así leyó el modelo tu prueba. Corrige lo que no diga lo que escribiste "
+                   "—la clase, lo que afirma, tu razón, qué usa— antes de mandarla a Lean. "
+                   "«Supone» abre un caso, un absurdo o la hipótesis de inducción y no se juzga.")
+        df = _pd_.DataFrame([{
+            "id": x["id"], "clase": x["clase"], "dentro_de": x.get("dentro_de", ""),
+            "afirma": x["afirma"], "porque": x.get("porque", ""),
+            "hechos": "; ".join(x.get("hechos") or []), "usa": ", ".join(x.get("usa") or []),
+            "cita": x.get("cita", ""), "avisos": " | ".join(x.get("problemas") or [])}
+            for x in lect["pasos"]])
+        editado = st.data_editor(
+            df, key="_rev_editor_%s_%s" % (clave[:10], p["numero"]), hide_index=True,
+            width="stretch", disabled=["id", "cita", "avisos"],
+            column_config={"clase": st.column_config.SelectboxColumn(
+                "clase", options=list(_lec.CLASES), required=True)})
+        # cada paso parte del original: la tabla no tiene su subclase (absurdo,
+        # caso…), y rehacerlo desde ella la perdía (la revisión adversarial, 21-11)
+        corregidas[str(p["numero"])] = _lec.corregida(lect, editado.to_dict("records"))
+
+    if listas and st.button("🔬 2 · Escribir en Lean y comprobar", type="primary",
+                            key="_rev_comprobar",
+                            help="Una llamada al modelo por prueba para escribir cada paso en "
+                                 "Lean; después todo lo decide Lean. Unos minutos por prueba."):
+        from nucleo.revisor.texto import revisar_texto_sync
+        nucleo = _nucleo_listo()
+        barra = st.progress(0.0)
+        for k, p in enumerate(listas):
+            if str(p["numero"]) not in corregidas:
+                continue
+            barra.progress(k / len(listas),
+                           text="Prueba %d: escribiendo los pasos en Lean y comprobando…"
+                                % p["numero"])
+            lect = _lec.Lectura.de_dict(corregidas[str(p["numero"])])
+            try:
+                rev = revisar_texto_sync(nucleo, _texto_de(p), "%s · %s" % (fname, p["titulo"]),
+                                         lectura=lect)
+            except Exception as e:                              # noqa: BLE001
+                # una prueba que falla no se lleva las demás (la revisión adversarial)
+                st.error("Prueba %d: la revisión falló (%s). Sigo con las demás."
+                         % (p["numero"], " ".join(str(e).split())[:200]))
+                continue
+            estado["revisiones"][str(p["numero"])] = rev.a_dict()
+        barra.progress(1.0, text="Hecho.")
+        st.session_state["_rev_estado"] = estado
+
+    hechas = [(p, estado["revisiones"][str(p["numero"])]) for p in piezas
+              if str(p["numero"]) in estado["revisiones"]]
+    if not hechas:
+        return
+    st.markdown("### Lo que dijo Lean")
+    st.caption("Lo que está comprobado es el código de Lean. Que cada paso escrito en Lean "
+               "diga lo mismo que tu frase no lo comprueba nadie: compáralos en la tabla.")
+    for p, rev in hechas:
+        titulo, _c = VEREDICTO_PRUEBA.get(rev["veredicto_prueba"], ("Revisión", "gris"))
+        pinta = {"bien_hecha": st.success, "no_se_sigue": st.info}.get(
+            rev["veredicto_prueba"], st.warning)
+        with st.container(border=True):
+            st.markdown("**%s**" % p["titulo"])
+            pinta(rev["resumen"])
+            st.markdown("**El enunciado:** %s." % VEREDICTO_ENUNCIADO.get(
+                rev["veredicto_enunciado"], "—"))
+            _f = rev.get("formal") or {}
+            for _a in _f.get("avisos") or []:
+                st.warning(_a)
+            if _f.get("citados") or _f.get("abstractos"):
+                with st.expander("Lo que la prueba toma de fuera (%d nociones abstractas, "
+                                 "%d resultados citados)" % (len(_f.get("abstractos") or []),
+                                                             len(_f.get("citados") or []))):
+                    st.caption("Mathlib no tiene estas nociones: aquí son abstractas, y lo "
+                               "citado entra como hipótesis. Lean comprueba la lógica de la "
+                               "prueba relativa a ellas, no los resultados citados.")
+                    st.dataframe(_pd_.DataFrame(
+                        [{"Nombre": a["nombre"], "En Lean": a["tipo"], "Qué es": "noción abstracta"}
+                         for a in _f.get("abstractos") or []]
+                        + [{"Nombre": c[0], "En Lean": c[1],
+                            "Qué es": (c[2] if len(c) > 2 and c[2] else "citado")}
+                           for c in _f.get("citados") or []]),
+                        hide_index=True, width="stretch")
+            props = {k: (v.get("prop") if isinstance(v, dict) else "")
+                     for k, v in ((rev.get("formal") or {}).get("pasos") or {}).items()}
+            frases = {x["id"]: (x.get("cita") or x.get("afirma") or "")
+                      for x in (rev.get("lectura") or {}).get("pasos") or []}
+            filas = []
+            for pid, d in (rev.get("decisiones") or {}).items():
+                icono, rotulo = _EST.get(d["estado"], ("", d["estado"]))
+                porque = []
+                if d.get("testigo"):
+                    porque.append("contraejemplo: " + ", ".join(
+                        "%s = %s" % kv for kv in d["testigo"].items()))
+                if d.get("tactica") and d["estado"] != "no_decidido":
+                    porque.append("cerró con " + " ".join(d["tactica"].split()))
+                if d.get("nota"):
+                    porque.append(d["nota"])
+                # el pegamento, la inducción, el cierre de un caso: no son frases
+                # tuyas, y se dice qué son (antes, su id y «Tu frase» vacía)
+                filas.append({"Paso": pid,
+                              "Tu frase": (_frase_de_estructura(pid)
+                                           or frases.get(pid.partition(".r")[0], "")),
+                              "En Lean": props.get(pid, "") or (
+                                  (rev.get("formal") or {}).get("conclusion", "")
+                                  if pid == "pegamento" else
+                                  ((d.get("declaracion") or {}).get("prop") or "")),
+                              "Lo que dijo Lean": "%s %s%s" % (
+                                  icono, rotulo, " ✓" if d.get("certificado") else ""),
+                              "Por qué": "; ".join(porque)})
+            if filas:
+                st.dataframe(_pd_.DataFrame(filas), hide_index=True, width="stretch")
+            if rev.get("fichero"):
+                with st.expander("El fichero que comprobó Lean"):
+                    st.code(rev["fichero"], language="lean")
+    gasto = _doc.gasto_total([l.get("gasto") for l in estado["lecturas"].values()]
+                             + [g for _, r in hechas for g in (r.get("gasto") or [])])
+    gasto_txt = "Lo que gastó todo, medido: " + coste_en_palabras(gasto) + "."
+    st.caption(gasto_txt)
+    _boton_pdf([(p, r) for p, r in hechas], None,
+               "⬇️ Informe de la revisión (PDF, %d)" % len(hechas), gasto_txt)
+
+
+def _pinta_modo_documento(texto: str, fname: str) -> None:
+    """Los enunciados del documento: sacarlos (una llamada), marcar cuáles, y
+    formalizar y demostrar en Lean cada uno por separado.
+
+    POR QUÉ (17-11-2026). Con un paper, el Verificador mandaba sus primeros
+    3 000 caracteres y pedía «el enunciado principal»: de un documento con
+    siete afirmaciones salía, como mucho, un teorema elegido por el modelo.
+    En la sesión se guarda el texto de las respuestas, no objetos: la página
+    se vuelve a ejecutar con cada botón."""
+    import collections
+    import hashlib
+    from datetime import datetime as _dt
+    from nucleo import documento as _doc
+    from nucleo.explicabilidad import (VEREDICTO as _V, coste_en_palabras,
+                                       veredicto_de_un_enunciado as _veredicto_de_un_enunciado)
+    from nucleo.utils.informe_pdf import VEREDICTOS as _T
+    from nucleo.utils.panel_app import boton_pdf, pinta_explicacion
+
+    st.divider()
+    st.markdown("### 🧮 Los enunciados matemáticos del documento")
+    leidos = min(len(texto), _doc.LIMITE_DE_CARACTERES)
+    st.markdown(
+        f"Se lee el documento **entero** ({leidos} caracteres). Primero el modelo saca "
+        "sus enunciados matemáticos, cada uno con sus hipótesis escritas y con las "
+        "definiciones que necesita, para que se pueda comprobar solo; lo biológico, lo "
+        "empírico y la opinión se quedan fuera. Después, cada enunciado que marques se "
+        "formaliza en Lean y se intenta demostrar por separado, con el mismo camino que "
+        "el chat. Lean dice si cada uno está demostrado, si es falso o si quedó un hueco; "
+        "la cita del documento va al lado para que veas si se formalizó lo que dice el texto.")
+    if len(texto) > leidos:
+        st.warning(f"El documento tiene {len(texto)} caracteres y se leen los primeros "
+                   f"{leidos}: lo que viene después no se mira.")
+    if v_provider == "Demo (sin API key)":
+        st.info("Sacar los enunciados y formalizarlos necesita un modelo de verdad: elige "
+                "un proveedor en el panel izquierdo.")
+        return
+    if not v_api_key:
+        st.warning(f"Introduce tu **{v_cfg['key_label']}** en el panel izquierdo.")
+        return
+
+    clave = hashlib.sha1("\0".join((fname, v_model, texto)).encode("utf-8")).hexdigest()
+    estado = st.session_state.get("_doc_verif")
+    if not estado or estado.get("clave") != clave:
+        estado = {"clave": clave, "lectura": None, "resultados": {}}
+
+    if st.button("📋 1 · Sacar los enunciados del documento",
+                 type="secondary" if estado["lectura"] else "primary",
+                 help="Una llamada al modelo con el documento entero."):
+        nucleo = _nucleo_listo()
+        with st.spinner("Leyendo el documento…"):
+            lectura = _doc.extraer_sync(nucleo, texto, fname)
+        estado = {"clave": clave, "lectura": lectura.a_dict(), "resultados": {}}
+        st.session_state["_doc_verif"] = estado
+
+    lect = estado.get("lectura")
+    if not lect:
+        st.caption("Cuesta una llamada al modelo. Luego eliges qué enunciados se demuestran.")
+        return
+    if lect.get("error"):
+        st.error(lect["error"])
+        return
+    enunciados = lect.get("enunciados") or []
+    if not enunciados:
+        st.warning("El modelo no encontró enunciados matemáticos en el documento.")
+        return
+    n_form = sum(1 for e in enunciados if e["formalizable"])
+    st.success(f"**{len(enunciados)} enunciados**; {n_form} se pueden formalizar. Marca "
+               "los que quieras demostrar.")
+    marcados = []
+    for e in enunciados:
+        with st.container(border=True):
+            c_marca, c_texto = st.columns([0.06, 0.94])
+            with c_marca:
+                marca = st.checkbox("demostrar", value=bool(e["formalizable"]),
+                                    key=f"_doc_marca_{clave[:10]}_{e['numero']}",
+                                    label_visibility="collapsed")
+            with c_texto:
+                st.markdown(f"**{e['numero']}. {e['tipo'].capitalize()}**"
+                            + (f" · {e['donde']}" if e["donde"] else ""))
+                st.markdown(e["enunciado"])
+                if e["cita"]:
+                    st.caption("En el documento: «%s»" % e["cita"])
+                if e["nota"]:
+                    st.caption(("No se puede formalizar: " if not e["formalizable"]
+                                else "Nota: ") + e["nota"])
+        if marca:
+            marcados.append(e)
+
+    if st.button(f"🔬 2 · Formalizar y demostrar en Lean los {len(marcados)} marcados",
+                 type="primary", disabled=not marcados,
+                 help="Cada enunciado: la formalización con el modelo, Lean, la reparación, "
+                      "la cascada y la explicación. Unos minutos por enunciado."):
+        nucleo = _nucleo_listo()
+        barra = st.progress(0.0)
+        for k, e in enumerate(marcados):
+            barra.progress(k / len(marcados),
+                           text=f"Enunciado {e['numero']} ({k + 1} de {len(marcados)}): "
+                                "formalizando y comprobando en Lean…")
+            t0 = time.time()
+            try:
+                nr = nucleo.demostrar_sync(e["enunciado"])
+                r = _doc.resultado_de(_doc.Enunciado(**e), nr)
+            except Exception as _err:
+                logging.getLogger(__name__).exception("enunciado %s", e["numero"])
+                r = {"enunciado": e, "veredicto": "", "error": str(_err)}
+            r["segundos"] = round(time.time() - t0, 1)
+            estado["resultados"][str(e["numero"])] = r
+            st.session_state["_doc_verif"] = estado
+        barra.progress(1.0, text="Hecho.")
+
+    resultados = estado.get("resultados") or {}
+    if not resultados:
+        return
+    st.markdown("### Lo que dijo Lean, enunciado a enunciado")
+    cuenta = collections.Counter(r.get("veredicto") or "error" for r in resultados.values())
+    st.markdown(" · ".join(
+        f"{_ICONO.get(v, '❗')} {_T.get(v, ('Con un fallo del sistema',))[0]}: **{n}**"
+        for v, n in cuenta.most_common()))
+    total = len(resultados)
+    gasto = _doc.gasto_total([lect.get("gasto")] + [r.get("gasto") for r in resultados.values()])
+    _momento = _dt.now()
+    _aparte = [e for e in enunciados if str(e["numero"]) not in resultados]
+
+    def _todas_en_un_pdf():
+        from nucleo.utils.informe_pdf import pdf_del_documento
+        return pdf_del_documento(fname, list(resultados.values()), aparte=_aparte,
+                                 modelo=v_model, momento=_momento, gasto=gasto)
+
+    # Se compone al pulsar, no al pintar (cada informe tarda unos segundos), y
+    # `on_click="ignore"` no vuelve a ejecutar la página: los resultados siguen.
+    st.download_button(
+        f"⬇️ Todas las pruebas en un PDF ({total})", data=_todas_en_un_pdf,
+        file_name="pruebas_%s_%s.pdf" % (fname.replace(".", "_"),
+                                         _momento.strftime("%Y%m%d_%H%M%S")),
+        mime="application/pdf", key=f"_pdf_doc_todas_{clave[:10]}", on_click="ignore",
+        type="primary",
+        help="Un solo PDF para imprimir o guardar: un resumen con lo que dijo Lean de "
+             "cada enunciado y en qué página está, y detrás el informe de cada prueba "
+             "con su cita del documento, con marcadores para saltar de una a otra. "
+             "Se compone al pulsar: unos 40 segundos por enunciado.")
+    for num in sorted(resultados, key=int):
+        r = resultados[num]
+        e = r["enunciado"]
+        v = r.get("veredicto") or ""
+        titulo = _T.get(v, ("Sin veredicto",))[0]
+        with st.expander(f"{_ICONO.get(v, '❗')} {e['numero']}. {e['tipo'].capitalize()}"
+                         + (f" · {e['donde']}" if e["donde"] else "") + f" — {titulo}"):
+            st.markdown("**Lo que se quiso demostrar:** " + e["enunciado"])
+            if e["cita"]:
+                st.caption("En el documento: «%s»" % e["cita"])
+            if r.get("error"):
+                st.error("El sistema falló en este enunciado: %s" % r["error"])
+                continue
+            if v in _V:
+                _dicho = _veredicto_de_un_enunciado(v)
+                st.markdown("**%s.** %s" % (titulo, _dicho[:1].upper() + _dicho[1:]))
+            st.markdown(r.get("contenido") or "")
+            pinta_explicacion(r.get("explic") or {})
+            boton_pdf(e["enunciado"], r.get("contenido") or "", r.get("explic") or {},
+                      clave=f"_pdf_doc_{clave[:10]}_{num}",
+                      fichero="enunciado_%s_%s_%s.pdf" % (
+                          num, fname.replace(".", "_"), _dt.now().strftime("%Y%m%d_%H%M%S")),
+                      veredicto=v, area=r.get("area", ""), modelo=v_model,
+                      segundos=r.get("segundos"), origen="documento",
+                      encargo="Enunciado %s de %d%s" % (
+                          num, total, (" (%s)" % e["donde"]) if e["donde"] else ""),
+                      adjunto=fname, cita=e.get("cita") or "", donde=e.get("donde") or "")
+    st.caption("Lo que gastó todo, medido: " + coste_en_palabras(gasto) + ".")
 
 
 # ─── UI Principal ─────────────────────────────────────────────────────────────
@@ -329,8 +806,8 @@ col_upload, col_config = st.columns([2, 1])
 with col_upload:
     uploaded = st.file_uploader(
         "Carga tu archivo matemático",
-        type=["txt", "tex", "latex", "pdf"],
-        help="Soporta texto plano (.txt), LaTeX (.tex / .latex) y PDF (.pdf)",
+        type=["txt", "tex", "latex", "pdf", "lean"],
+        help="Soporta texto plano (.txt), LaTeX (.tex / .latex), PDF (.pdf) y Lean (.lean)",
         label_visibility="collapsed",
     )
     if not uploaded:
@@ -339,7 +816,7 @@ with col_upload:
                     padding:2rem;text-align:center;color:#6e7681;">
         <div style="font-size:2.5rem">📁</div>
         <div style="margin-top:.5rem">Arrastra un archivo aquí o haz click arriba</div>
-        <div style="font-size:.8rem;margin-top:.3rem">.txt · .tex · .latex · .pdf</div>
+        <div style="font-size:.8rem;margin-top:.3rem">.txt · .tex · .latex · .pdf · .lean</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -347,13 +824,17 @@ with col_config:
     st.markdown("**Tipo de análisis**")
     mode = st.radio(
         "modo",
-        ["Verificar demostración", "Evaluar conjetura",
-         "Solo formalizar en Lean 4", "Detectar errores"],
+        [_MODO_REVISAR, _MODO_DOCUMENTO, "Evaluar conjetura", "Solo formalizar en Lean 4"],
         label_visibility="collapsed",
+        help="«Revisar una demostración» comprueba TU prueba paso a paso en Lean; "
+             "«Demostrar los enunciados del documento» escribe pruebas nuevas de cada "
+             "enunciado; los demás modos verifican uno.",
     )
-    st.markdown("**Límite de caracteres**")
-    max_chars = st.slider("max_chars", 500, 8000, 3000, 500, label_visibility="collapsed",
-                          help="Caracteres máximos enviados al NLE (archivos grandes se truncan)")
+    max_chars = 3000
+    if mode not in (_MODO_DOCUMENTO, _MODO_REVISAR):
+        st.markdown("**Límite de caracteres**")
+        max_chars = st.slider("max_chars", 500, 8000, 3000, 500, label_visibility="collapsed",
+                              help="Caracteres máximos enviados al NLE (archivos grandes se truncan)")
 
 if not uploaded:
     st.stop()
@@ -410,6 +891,16 @@ with tab_bloques:
                        "Se analizará el archivo completo.")
         else:
             st.info("Archivo de texto plano — se analizará el contenido completo.")
+
+# ─── Revisar TU prueba ────────────────────────────────────────────────────────
+if mode == _MODO_REVISAR:
+    _pinta_modo_revisar(text_original, fname, ext, is_latex)
+    st.stop()
+
+# ─── El documento entero, enunciado a enunciado ──────────────────────────────
+if mode == _MODO_DOCUMENTO:
+    _pinta_modo_documento(text_original, fname)
+    st.stop()
 
 # ─── Selector de contenido a verificar ───────────────────────────────────────
 
@@ -614,12 +1105,23 @@ if lean_res and hasattr(lean_res, "status") and lean_res.status.name == "ERROR":
                     st.info(_msg)
         else:
             st.code(getattr(lean_res, "output", "sin output"), language="text")
-        st.caption(
-            "💡 Este error es del código Lean que escribió el modelo, no de tu texto. "
-            "Puedes reformular el texto con más detalle, o pegar tú el código Lean "
-            "en el chat: un mensaje que trae código Lean se verifica tal cual, sin "
-            "pasar por el modelo."
-        )
+        # DE QUIÉN ES EL CÓDIGO (20-11-2026). Si el fichero traía código Lean,
+        # el error es de ese código, no del modelo; y no se compila «tal cual»:
+        # el sistema le pone su cabecera de imports, así que la línea puede
+        # no coincidir con la de tu fichero.
+        if (getattr(nr, "metadata", None) or {}).get("codigo_del_usuario"):
+            st.caption(
+                "💡 Este error es de tu código Lean, no de un modelo. La línea es la del "
+                "código que vio Lean: el sistema le cambia la cabecera de imports, así que "
+                "puede no coincidir con la de tu fichero."
+            )
+        else:
+            st.caption(
+                "💡 Este error es del código Lean que escribió el modelo, no de tu texto. "
+                "Puedes reformular el texto con más detalle, o pegar tú el código Lean "
+                "en el chat: un mensaje que trae código Lean se compila sin pasar por el "
+                "modelo."
+            )
 
 # ─── El rastro de la consulta y el informe ───────────────────────────────────
 #

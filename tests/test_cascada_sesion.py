@@ -200,3 +200,15 @@ class TestTopeDeMemoria:
         assert 0 < c.memoria_gb() < c.MAX_GB
         c.sesion = SimpleNamespace(viva=True, p=None)
         assert c.memoria_gb() == 0.0
+
+
+def test_los_avisos_de_sorry_se_cuentan_con_las_dos_comillas():
+    """Lean 4.29 escribe «declaration uses `sorry`»: con solo las comillas rectas la
+    cuenta daba 0 y un `apply?` que cerraba se tiraba (21-11-2026)."""
+    from types import SimpleNamespace
+    from nucleo.lean.cascada_sesion import _avisos_sorry
+    from nucleo.lean.parser import classify_error
+    r = SimpleNamespace(mensajes=[{"severity": "warning", "data": "declaration uses `sorry`"},
+                                  {"severity": "warning", "data": "declaration uses 'sorry'"}])
+    assert _avisos_sorry(r) == 2
+    assert classify_error("declaration uses `sorry`") == "sorry_present"

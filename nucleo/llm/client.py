@@ -19,6 +19,11 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+#: por encima, la llamada a Anthropic va por streaming: el SDK se niega a mandar
+#: sin él una petición cuyo tope pueda pasar de 10 minutos (en la 0.79,
+#: max_tokens > 21 333), y 16 000 es el valor que recomienda sin streaming
+TOPE_SIN_STREAMING = 16000
+
 
 class LLMProvider(Enum):
     """Proveedor de LLM soportado."""
@@ -345,6 +350,7 @@ Responde en el mismo idioma que el usuario."""
         context: Optional[dict[str, Any]] = None,
         stream: bool = False,
         sin_historial: bool = False,
+        max_tokens: Optional[int] = None,
     ) -> LLMResponse:
         """
         Generar respuesta del LLM.
@@ -358,6 +364,12 @@ Responde en el mismo idioma que el usuario."""
         Returns:
             LLMResponse con el contenido generado
         """
+        # UN TOPE PROPIO POR LLAMADA (20-11-2026). El revisor de pruebas pide
+        # JSON largos y, con el pensamiento adaptativo, lo pensado cuenta contra
+        # el tope: con los 8 192 del panel, la formalización del Teorema A de un
+        # paper se cortó antes de cerrar el JSON. Sin argumento, el del panel.
+        _tope = int(max_tokens or self.config.max_tokens)
+
         # Construir system prompt
         sys_prompt = system or self.MATH_SYSTEM_PROMPT
 
@@ -405,13 +417,18 @@ Responde en el mismo idioma que el usuario."""
                 _kw = {}
                 if getattr(self.config, "effort", None):
                     _kw["output_config"] = {"effort": self.config.effort}
-                resp = client.messages.create(
-                    model=model_name,
-                    max_tokens=self.config.max_tokens,
-                    system=sys_prompt,
-                    messages=messages,
-                    **_kw,
-                )
+                _pide = dict(model=model_name, max_tokens=_tope, system=sys_prompt,
+                             messages=messages, **_kw)
+                if _tope > TOPE_SIN_STREAMING:
+                    # TOPES GRANDES, POR STREAMING (20-11-2026): el reintento del
+                    # revisor con 32 000 murió sin salir porque el SDK exige
+                    # streaming. `get_final_message()` devuelve el mismo Message
+                    # que `create` (contenido, uso, stop_reason); los topes de
+                    # siempre siguen por `create`, como estaban.
+                    with client.messages.stream(**_pide) as _flujo:
+                        resp = _flujo.get_final_message()
+                else:
+                    resp = client.messages.create(**_pide)
                 # resp.content mezcla bloques: con pensamiento adaptativo (activo
                 # por defecto en Sonnet 5 / Opus 5) el primero es un ThinkingBlock
                 # sin atributo .text. Hay que buscar el bloque de tipo "text".
@@ -435,7 +452,7 @@ Responde en el mismo idioma que el usuario."""
                     contents=contents,
                     config=gtypes.GenerateContentConfig(
                         system_instruction=sys_prompt,
-                        max_output_tokens=self.config.max_tokens,
+                        max_output_tokens=_tope,
                         temperature=self.config.temperature,
                     ),
                 )
@@ -447,7 +464,7 @@ Responde en el mismo idioma que el usuario."""
                 resp = client.chat.completions.create(
                     model=model_name,
                     messages=messages,
-                    max_tokens=self.config.max_tokens,
+                    max_tokens=_tope,
                     temperature=self.config.temperature,
                 )
                 content = resp.choices[0].message.content or ""
@@ -462,7 +479,7 @@ Responde en el mismo idioma que el usuario."""
                 kwargs: dict = dict(
                     model=model_name,
                     messages=messages,
-                    max_tokens=self.config.max_tokens,
+                    max_tokens=_tope,
                     stream=False,
                 )
                 if "reasoner" not in model_name:
