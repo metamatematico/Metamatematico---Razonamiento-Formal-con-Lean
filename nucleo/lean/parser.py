@@ -125,8 +125,9 @@ class LeanParser:
         "invalid_syntax": re.compile(
             r"expected (.+)"
         ),
+        # Lean 4.29 escribe `sorry` con acentos graves; antes, con comillas rectas
         "declaration_uses_sorry": re.compile(
-            r"declaration uses 'sorry'"
+            r"declaration uses ['`]sorry['`]"
         ),
     }
 
@@ -276,7 +277,7 @@ _EXTENDED_ERROR_PATTERNS = [
     (r"unknown tactic", "unknown_tactic"),
     (r"failed to synthesize instance", "synth_instance"),
     (r"tactic 'sorry' has not been implemented", "sorry_present"),
-    (r"declaration uses 'sorry'", "sorry_present"),
+    (r"declaration uses ['`]sorry['`]", "sorry_present"),
     (r"maximum recursion depth", "recursion_depth"),
     (r"deterministic timeout", "timeout"),
     (r"expected type", "type_expected"),

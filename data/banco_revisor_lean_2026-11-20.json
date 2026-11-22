@@ -1,0 +1,1657 @@
+{
+ "resumen": {
+  "fecha": "2026-11-20",
+  "semilla": 20261120,
+  "muestra": 30,
+  "originales_completa": 30,
+  "completa_en_mutantes": 0,
+  "hueco": {
+   "validos": 30,
+   "incompleta_y_linea_exacta": 30,
+   "con_meta": 30,
+   "invalidos": 0
+  },
+  "nombre": {
+   "validos": 22,
+   "falla_en_su_linea_y_declaracion": 22,
+   "invalidos": 8
+  },
+  "segundos": 1497,
+  "pasa": true
+ },
+ "filas": [
+  {
+   "consulta": "Sean $H \\leq K \\leq G$. Demuestra que $|G: H|=|G: K| \\cdot|K: H|$ (no supongas que $G$ es finito).",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.6,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "index_tower_law": [
+      15,
+      18
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 24.2,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 16. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     16
+    ],
+    "metas": {
+     "16": "G : Type u_1\ninst✝ : Group G\nH K : Subgroup G\nhHK : H ≤ K\n⊢ H.index = K.index * (H.subgroupOf K).index"
+    },
+    "rangos": {
+     "index_tower_law": [
+      15,
+      16
+     ]
+    },
+    "linea_esperada": 16
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 12.2,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 17 (index_tower_law).",
+    "errores": [
+     {
+      "linea": 17,
+      "declaracion": "index_tower_law",
+      "texto": "Unknown identifier `mul_comm_nle_no_existe`"
+     },
+     {
+      "linea": 16,
+      "declaracion": "index_tower_law",
+      "texto": "unsolved goals G : Type u_1 inst✝ : Group G H K : Subgroup G hHK : H ≤ K ⊢ H.index = K.index * (H.subgroupOf K).index"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "index_tower_law": [
+      15,
+      18
+     ]
+    },
+    "linea_esperada": 17,
+    "nombre": "mul_comm"
+   }
+  },
+  {
+   "consulta": "Sea $G$ un grupo tal que todos los subgrupos de $G$ son normales en $G$. Si $a, b \\in G$, demuestra que $ba = a^jb$ para algún $j$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.2,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "all_subgroups_normal_exists_j": [
+      15,
+      22
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 23.6,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 17. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     17
+    ],
+    "metas": {
+     "17": "G : Type u_1\ninst✝ : Group G\nh : ∀ (H : Subgroup G), H.Normal\na b : G\n⊢ ∃ j, b * a = a ^ j * b"
+    },
+    "rangos": {
+     "all_subgroups_normal_exists_j": [
+      15,
+      17
+     ]
+    },
+    "linea_esperada": 17
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 11.9,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 22 (all_subgroups_normal_exists_j).",
+    "errores": [
+     {
+      "linea": 22,
+      "declaracion": "all_subgroups_normal_exists_j",
+      "texto": "Unknown identifier `inv_mul_cancel_right_nle_no_existe`"
+     },
+     {
+      "linea": 17,
+      "declaracion": "all_subgroups_normal_exists_j",
+      "texto": "unsolved goals G : Type u_1 inst✝ : Group G h : ∀ (H : Subgroup G), H.Normal a b : G hmem : b * a * b⁻¹ ∈ Subgroup.zpowers a j : ℤ hj : a ^ j = b * a * b⁻¹ ⊢ b * a = b * a * b⁻¹ * b"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "all_subgroups_normal_exists_j": [
+      15,
+      22
+     ]
+    },
+    "linea_esperada": 22,
+    "nombre": "inv_mul_cancel_right"
+   }
+  },
+  {
+   "consulta": "Demuestra que $A \\times B$ es un grupo abeliano si y solo si tanto $A$ como $B$ son abelianos.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.1,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "prod_comm_group_iff": [
+      17,
+      30
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 23.7,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 19. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     19
+    ],
+    "metas": {
+     "19": "A : Type u\nB : Type v\ninst✝¹ : Group A\ninst✝ : Group B\n⊢ (∀ (p q : A × B), p * q = q * p) ↔ (∀ (x y : A), x * y = y * x) ∧ ∀ (x y : B), x * y = y * x"
+    },
+    "rangos": {
+     "prod_comm_group_iff": [
+      17,
+      19
+     ]
+    },
+    "linea_esperada": 19
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 12.0,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 30 (prod_comm_group_iff).",
+    "errores": [
+     {
+      "linea": 30,
+      "declaracion": "prod_comm_group_iff",
+      "texto": "Unknown constant `Prod.ext_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "prod_comm_group_iff": [
+      17,
+      30
+     ]
+    },
+    "linea_esperada": 30,
+    "nombre": "Prod.ext"
+   }
+  },
+  {
+   "consulta": "Sea $E$ un subconjunto no numerable de $\\mathbb{R}$. Demuestra que existe un punto $p \\in \\mathbb{R}$ en el que $E$ condensa.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.9,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "exists_condensation_point_of_uncountable": [
+      16,
+      30
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 24.9,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 17. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     17
+    ],
+    "metas": {
+     "17": "E : Set ℝ\nhE : ¬E.Countable\n⊢ ∃ p, ∀ U ∈ nhds p, ¬(U ∩ E).Countable"
+    },
+    "rangos": {
+     "exists_condensation_point_of_uncountable": [
+      16,
+      17
+     ]
+    },
+    "linea_esperada": 17
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 13.0,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 29 (exists_condensation_point_of_uncountable).",
+    "errores": [
+     {
+      "linea": 29,
+      "declaracion": "exists_condensation_point_of_uncountable",
+      "texto": "Invalid field `mpr_nle_no_existe`: The environment does not contain `Iff.mpr_nle_no_existe`, so it is not possible to project the field `mpr_nle_no_existe` from an expression Set.mem_iUnion₂ of type ?"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "exists_condensation_point_of_uncountable": [
+      16,
+      30
+     ]
+    },
+    "linea_esperada": 29,
+    "nombre": "Set.mem_iUnion₂.mpr"
+   }
+  },
+  {
+   "consulta": "Para $x$ un elemento de $G$, demuestra que $x$ y $x^{-1}$ tienen el mismo orden.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.7,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "order_inv_eq_order": [
+      14,
+      16
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 24.7,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 15. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     15
+    ],
+    "metas": {
+     "15": "G : Type u_1\ninst✝ : Group G\nx : G\n⊢ orderOf x⁻¹ = orderOf x"
+    },
+    "rangos": {
+     "order_inv_eq_order": [
+      14,
+      15
+     ]
+    },
+    "linea_esperada": 15
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 12.4,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 16 (order_inv_eq_order).",
+    "errores": [
+     {
+      "linea": 16,
+      "declaracion": "order_inv_eq_order",
+      "texto": "Unknown identifier `orderOf_inv_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "order_inv_eq_order": [
+      14,
+      16
+     ]
+    },
+    "linea_esperada": 16,
+    "nombre": "orderOf_inv"
+   }
+  },
+  {
+   "consulta": "Sea $H$ el subgrupo generado por dos elementos $a, b$ de un grupo $G$. Demuestra que si $ab = ba$, entonces $H$ es un grupo abeliano.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 14.0,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "closure_pair_comm_of_commute": [
+      15,
+      51
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 27.7,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 17. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     17
+    ],
+    "metas": {
+     "17": "G : Type u_1\ninst✝ : Group G\na b : G\nh : a * b = b * a\n⊢ ∀ x ∈ Subgroup.closure {a, b}, ∀ y ∈ Subgroup.closure {a, b}, x * y = y * x"
+    },
+    "rangos": {
+     "closure_pair_comm_of_commute": [
+      15,
+      17
+     ]
+    },
+    "linea_esperada": 17
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 14.3,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 44 (closure_pair_comm_of_commute).",
+    "errores": [
+     {
+      "linea": 44,
+      "declaracion": "closure_pair_comm_of_commute",
+      "texto": "Unknown constant `Set.mem_singleton_iff_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "closure_pair_comm_of_commute": [
+      15,
+      51
+     ]
+    },
+    "linea_esperada": 44,
+    "nombre": "Set.mem_singleton_iff"
+   }
+  },
+  {
+   "consulta": "Demuestra que si $H$ y $K$ son subgrupos finitos de $G$ cuyos órdenes son primos relativos, entonces $H \\cap K=1$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.3,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "coprime_orders_subgroups_inf_trivial": [
+      18,
+      30
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 23.8,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 21. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     21
+    ],
+    "metas": {
+     "21": "G : Type u_1\ninst✝² : Group G\nH K : Subgroup G\ninst✝¹ : Finite ↥H\ninst✝ : Finite ↥K\nhcop : (Nat.card ↥H).Coprime (Nat.card ↥K)\n⊢ H ⊓ K = ⊥"
+    },
+    "rangos": {
+     "coprime_orders_subgroups_inf_trivial": [
+      18,
+      21
+     ]
+    },
+    "linea_esperada": 21
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 12.1,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 30 (coprime_orders_subgroups_inf_trivial).",
+    "errores": [
+     {
+      "linea": 30,
+      "declaracion": "coprime_orders_subgroups_inf_trivial",
+      "texto": "Unknown constant `Subgroup.eq_bot_of_card_eq_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "coprime_orders_subgroups_inf_trivial": [
+      18,
+      30
+     ]
+    },
+    "linea_esperada": 30,
+    "nombre": "Subgroup.eq_bot_of_card_eq"
+   }
+  },
+  {
+   "consulta": "Demuestra que los subgrupos de un grupo resoluble son resolubles.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 14.4,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "subgroup_isSolvable_of_isSolvable": [
+      19,
+      21
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 27.9,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 20. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     20
+    ],
+    "metas": {
+     "20": "G : Type u_1\ninst✝¹ : Group G\ninst✝ : IsSolvable G\nH : Subgroup G\n⊢ IsSolvable ↥H"
+    },
+    "rangos": {
+     "subgroup_isSolvable_of_isSolvable": [
+      19,
+      20
+     ]
+    },
+    "linea_esperada": 20
+   },
+   "nombre": {
+    "invalido": "no hay nombre de lema que cambiar"
+   }
+  },
+  {
+   "consulta": "Demuestra que para todo $n$ impar se cumple $8 \\mid n^{2}-1$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 14.3,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "odd_sq_sub_one_dvd_eight": [
+      15,
+      19
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 28.1,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 15. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     15
+    ],
+    "metas": {
+     "15": "n : ℤ\nhn : Odd n\n⊢ 8 ∣ n ^ 2 - 1"
+    },
+    "rangos": {
+     "odd_sq_sub_one_dvd_eight": [
+      15,
+      15
+     ]
+    },
+    "linea_esperada": 15
+   },
+   "nombre": {
+    "invalido": "no hay nombre de lema que cambiar"
+   }
+  },
+  {
+   "consulta": "Sea $\\mathcal{T}_\\alpha$ una familia de topologías sobre $X$. Muestra que existe una única topología más pequeña sobre $X$ que contiene a todas las colecciones ",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 14.3,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "exists_unique_smallest_topology_containing_family": [
+      15,
+      21
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 27.8,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 18. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     18
+    ],
+    "metas": {
+     "18": "X : Type u_1\nι : Type u_2\nT : ι → TopologicalSpace X\n⊢ ∃! t, (∀ (i : ι), T i ≤ t) ∧ ∀ (s : TopologicalSpace X), (∀ (i : ι), T i ≤ s) → t ≤ s"
+    },
+    "rangos": {
+     "exists_unique_smallest_topology_containing_family": [
+      15,
+      18
+     ]
+    },
+    "linea_esperada": 18
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 14.0,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 21 (exists_unique_smallest_topology_containing_family).",
+    "errores": [
+     {
+      "linea": 21,
+      "declaracion": "exists_unique_smallest_topology_containing_family",
+      "texto": "Unknown identifier `le_antisymm_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "exists_unique_smallest_topology_containing_family": [
+      15,
+      21
+     ]
+    },
+    "linea_esperada": 21,
+    "nombre": "le_antisymm"
+   }
+  },
+  {
+   "consulta": "Demuestra que si $H$ es un subgrupo de $G$, entonces $H$ está generado por el conjunto $H-\\{1\\}$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 14.3,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "subgroup_generated_by_nonidentity": [
+      15,
+      26
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 27.9,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 16. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     16
+    ],
+    "metas": {
+     "16": "G : Type u_1\ninst✝ : Group G\nH : Subgroup G\n⊢ Subgroup.closure (↑H \\ {1}) = H"
+    },
+    "rangos": {
+     "subgroup_generated_by_nonidentity": [
+      15,
+      16
+     ]
+    },
+    "linea_esperada": 16
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 14.1,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 24 (subgroup_generated_by_nonidentity).",
+    "errores": [
+     {
+      "linea": 24,
+      "declaracion": "subgroup_generated_by_nonidentity",
+      "texto": "Unknown constant `Subgroup.one_mem_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "subgroup_generated_by_nonidentity": [
+      15,
+      26
+     ]
+    },
+    "linea_esperada": 24,
+    "nombre": "Subgroup.one_mem"
+   }
+  },
+  {
+   "consulta": "Sea $G$ un grupo topológico; sea $C$ la componente de $G$ que contiene al elemento identidad $e$. Demuestra que $C$ es un subgrupo normal de $G$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.6,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "connectedComponent_one_normal": [
+      19,
+      31
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 25.0,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 21. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     21
+    ],
+    "metas": {
+     "21": "G : Type u_1\ninst✝² : Group G\ninst✝¹ : TopologicalSpace G\ninst✝ : IsTopologicalGroup G\n⊢ ∃ H, ↑H = connectedComponent 1 ∧ H.Normal"
+    },
+    "rangos": {
+     "connectedComponent_one_normal": [
+      19,
+      21
+     ]
+    },
+    "linea_esperada": 21
+   },
+   "nombre": {
+    "invalido": "no hay nombre de lema que cambiar"
+   }
+  },
+  {
+   "consulta": "Si $k \\geq 2$ y $\\mathbf{x} \\in R^{k}$, demuestra que existe $\\mathbf{y} \\in R^{k}$ tal que $\\mathbf{y} \\neq 0$ pero $\\mathbf{x} \\cdot \\mathbf{y}=0$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 13.7,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "exists_nonzero_orthogonal": [
+      14,
+      38
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 26.0,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 15. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     15
+    ],
+    "metas": {
+     "15": "k : ℕ\nhk : 2 ≤ k\nx : Fin k → ℝ\n⊢ ∃ y, y ≠ 0 ∧ ∑ i, x i * y i = 0"
+    },
+    "rangos": {
+     "exists_nonzero_orthogonal": [
+      14,
+      15
+     ]
+    },
+    "linea_esperada": 15
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 13.4,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 33 (exists_nonzero_orthogonal).",
+    "errores": [
+     {
+      "linea": 33,
+      "declaracion": "exists_nonzero_orthogonal",
+      "texto": "Invalid field `symm_nle_no_existe`: The environment does not contain `Function.symm_nle_no_existe`, so it is not possible to project the field `symm_nle_no_existe` from an expression hne of type `i0 ="
+     },
+     {
+      "linea": 34,
+      "declaracion": "exists_nonzero_orthogonal",
+      "texto": "Application type mismatch: The argument this has type (if i1 = i0 then x i1 else -x i0) = 0 but is expected to have type x i0 = 0 in the application h0 this"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "exists_nonzero_orthogonal": [
+      14,
+      38
+     ]
+    },
+    "linea_esperada": 33,
+    "nombre": "hne.symm"
+   }
+  },
+  {
+   "consulta": "Si $H$ es el único subgrupo de un orden dado en un grupo $G$, demuestra que $H$ es característico en $G$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.3,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "unique_subgroup_of_order_is_characteristic": [
+      16,
+      23
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 24.0,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 19. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     19
+    ],
+    "metas": {
+     "19": "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Finite G\nH : Subgroup G\nh : ∀ (K : Subgroup G), Nat.card ↥K = Nat.card ↥H → K = H\n⊢ ∀ (φ : G ≃* G), Subgroup.map (↑φ) H = H"
+    },
+    "rangos": {
+     "unique_subgroup_of_order_is_characteristic": [
+      16,
+      19
+     ]
+    },
+    "linea_esperada": 19
+   },
+   "nombre": {
+    "invalido": "no hay nombre de lema que cambiar"
+   }
+  },
+  {
+   "consulta": "Demuestra que $G$ no puede tener un subgrupo $H$ con $|H|=n-1$, donde $n=|G|>2$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.5,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "subgroup_card_ne_card_sub_one": [
+      14,
+      25
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 23.7,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 16. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     16
+    ],
+    "metas": {
+     "16": "G : Type u_1\ninst✝¹ : Group G\ninst✝ : Finite G\nhn : 2 < Nat.card G\nH : Subgroup G\n⊢ Nat.card ↥H ≠ Nat.card G - 1"
+    },
+    "rangos": {
+     "subgroup_card_ne_card_sub_one": [
+      14,
+      16
+     ]
+    },
+    "linea_esperada": 16
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 12.6,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 21 (subgroup_card_ne_card_sub_one).",
+    "errores": [
+     {
+      "linea": 21,
+      "declaracion": "subgroup_card_ne_card_sub_one",
+      "texto": "Unknown constant `Nat.add_sub_cancel_nle_no_existe`"
+     },
+     {
+      "linea": 16,
+      "declaracion": "subgroup_card_ne_card_sub_one",
+      "texto": "unsolved goals G : Type u_1 inst✝¹ : Group G inst✝ : Finite G hn : 2 < Nat.card G H : Subgroup G h : Nat.card ↥H = Nat.card G - 1 m : ℕ hd : m + 1 - 1 ∣ m + 1 hm : Nat.card G = m + 1 ⊢ False"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "subgroup_card_ne_card_sub_one": [
+      14,
+      25
+     ]
+    },
+    "linea_esperada": 21,
+    "nombre": "Nat.add_sub_cancel"
+   }
+  },
+  {
+   "consulta": "Da un ejemplo de un subconjunto no vacío $U$ de $\\mathbf{R}^2$ que sea cerrado bajo la multiplicación por escalares, pero que no sea un subespacio de $\\mathbf{R",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 13.3,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "nonempty_scalar_closed_not_subspace": [
+      17,
+      28
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 25.9,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 19. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     19
+    ],
+    "metas": {
+     "19": "⊢ ∃ U, U.Nonempty ∧ (∀ (c : ℝ), ∀ v ∈ U, c • v ∈ U) ∧ ¬∀ u ∈ U, ∀ v ∈ U, u + v ∈ U"
+    },
+    "rangos": {
+     "nonempty_scalar_closed_not_subspace": [
+      17,
+      19
+     ]
+    },
+    "linea_esperada": 19
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 13.5,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 22 (nonempty_scalar_closed_not_subspace).",
+    "errores": [
+     {
+      "linea": 22,
+      "declaracion": "nonempty_scalar_closed_not_subspace",
+      "texto": "Unknown constant `Set.mem_setOf_eq_nle_no_existe`"
+     },
+     {
+      "linea": 22,
+      "declaracion": "nonempty_scalar_closed_not_subspace",
+      "texto": "`simp` made no progress"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "nonempty_scalar_closed_not_subspace": [
+      17,
+      28
+     ]
+    },
+    "linea_esperada": 22,
+    "nombre": "Set.mem_setOf_eq"
+   }
+  },
+  {
+   "consulta": "Sea $r$ un número racional ($r \\neq 0$) y $x$ un número irracional. Demuestra que $r+x$ es irracional.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 14.2,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "rat_add_irrational_of_irrational": [
+      14,
+      17
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 27.0,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 15. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     15
+    ],
+    "metas": {
+     "15": "r : ℚ\nhr : r ≠ 0\nx : ℝ\nhx : Irrational x\n⊢ Irrational (↑r + x)"
+    },
+    "rangos": {
+     "rat_add_irrational_of_irrational": [
+      14,
+      15
+     ]
+    },
+    "linea_esperada": 15
+   },
+   "nombre": {
+    "invalido": "no hay nombre de lema que cambiar"
+   }
+  },
+  {
+   "consulta": "Demuestra que $\\frac{-1 + \\sqrt{3}i}{2}$ es una raíz cúbica de 1 (es decir, que su cubo es igual a 1).",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 16.6,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "cube_root_of_unity_complex": [
+      18,
+      25
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 31.9,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 19. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     19
+    ],
+    "metas": {
+     "19": "⊢ ((-1 + ↑√3 * Complex.I) / 2) ^ 3 = 1"
+    },
+    "rangos": {
+     "cube_root_of_unity_complex": [
+      18,
+      19
+     ]
+    },
+    "linea_esperada": 19
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 16.3,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 21 (cube_root_of_unity_complex).",
+    "errores": [
+     {
+      "linea": 21,
+      "declaracion": "cube_root_of_unity_complex",
+      "texto": "Unknown constant `Real.sq_sqrt_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "cube_root_of_unity_complex": [
+      18,
+      25
+     ]
+    },
+    "linea_esperada": 21,
+    "nombre": "Real.sq_sqrt"
+   }
+  },
+  {
+   "consulta": "Sea $\\left\\{A_{\\alpha}\\right\\}$ una colección de subespacios conexos de $X$; sea $A$ un subconjunto conexo de $X$. Demuestra que si $A \\cap A_{\\alpha} \\neq \\var",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 13.2,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "connected_union_of_meeting_family": [
+      19,
+      52
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 25.8,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 25. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     25
+    ],
+    "metas": {
+     "25": "X : Type u_1\ninst✝ : TopologicalSpace X\nι : Type u_2\nAs : ι → Set X\nA : Set X\nhA : IsPreconnected A\nhAs : ∀ (α : ι), IsPreconnected (As α)\nhint : ∀ (α : ι), (A ∩ As α).Nonempty\n⊢ IsPreconnected (A ∪ ⋃ α, As α)"
+    },
+    "rangos": {
+     "connected_union_of_meeting_family": [
+      19,
+      25
+     ]
+    },
+    "linea_esperada": 25
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 13.3,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 49 (connected_union_of_meeting_family).",
+    "errores": [
+     {
+      "linea": 49,
+      "declaracion": "connected_union_of_meeting_family",
+      "texto": "Unknown constant `Or.inl_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "connected_union_of_meeting_family": [
+      19,
+      52
+     ]
+    },
+    "linea_esperada": 49,
+    "nombre": "Or.inl"
+   }
+  },
+  {
+   "consulta": "Supón que $S, T \\in \\mathcal{L}(V)$ cumplen $ST=TS$. Demuestra que $\\operatorname{null} (T-\\lambda I)$ es invariante bajo $S$ para todo $\\lambda \\in \\mathbf{F}$",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 13.0,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "null_sub_smul_id_invariant_under_commuting": [
+      15,
+      28
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 25.5,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 19. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     19
+    ],
+    "metas": {
+     "19": "F : Type u_1\nV : Type u_2\ninst✝² : Field F\ninst✝¹ : AddCommGroup V\ninst✝ : Module F V\nS T : Module.End F V\nhST : S * T = T * S\nc : F\n⊢ ∀ v ∈ (T - c • LinearMap.id).ker, S v ∈ (T - c • LinearMap.id).ker"
+    },
+    "rangos": {
+     "null_sub_smul_id_invariant_under_commuting": [
+      15,
+      19
+     ]
+    },
+    "linea_esperada": 19
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 13.0,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 27 (null_sub_smul_id_invariant_under_commuting).",
+    "errores": [
+     {
+      "linea": 27,
+      "declaracion": "null_sub_smul_id_invariant_under_commuting",
+      "texto": "Unknown constant `LinearMap.smul_apply_nle_no_existe`"
+     },
+     {
+      "linea": 28,
+      "declaracion": "null_sub_smul_id_invariant_under_commuting",
+      "texto": "Tactic `rewrite` failed: Did not find an occurrence of the pattern ?a - ?a in the target expression c • S v - (c • LinearMap.id) (S v) = 0 F : Type u_1 V : Type u_2 inst✝² : Field F inst✝¹ : AddCommGr"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "null_sub_smul_id_invariant_under_commuting": [
+      15,
+      28
+     ]
+    },
+    "linea_esperada": 27,
+    "nombre": "LinearMap.smul_apply"
+   }
+  },
+  {
+   "consulta": "Demuestra que un grupo de orden par contiene un elemento de orden $2 .$",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.8,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "even_order_group_has_element_of_order_two": [
+      21,
+      25
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 24.8,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 23. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     23
+    ],
+    "metas": {
+     "23": "G : Type\ninst✝¹ : Group G\ninst✝ : Fintype G\nh : Even (Fintype.card G)\n⊢ ∃ x, orderOf x = 2"
+    },
+    "rangos": {
+     "even_order_group_has_element_of_order_two": [
+      21,
+      23
+     ]
+    },
+    "linea_esperada": 23
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 12.4,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 25 (even_order_group_has_element_of_order_two).",
+    "errores": [
+     {
+      "linea": 25,
+      "declaracion": "even_order_group_has_element_of_order_two",
+      "texto": "Unknown identifier `exists_prime_orderOf_dvd_card_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "even_order_group_has_element_of_order_two": [
+      21,
+      25
+     ]
+    },
+    "linea_esperada": 25,
+    "nombre": "exists_prime_orderOf_dvd_card"
+   }
+  },
+  {
+   "consulta": "Si $x, y$ son complejos, demuestra que $||x|-|y|| \\leq |x-y|$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 14.6,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "complex_abs_abs_sub_le": [
+      16,
+      18
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 28.7,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 17. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     17
+    ],
+    "metas": {
+     "17": "x y : ℂ\n⊢ |‖x‖ - ‖y‖| ≤ ‖x - y‖"
+    },
+    "rangos": {
+     "complex_abs_abs_sub_le": [
+      16,
+      17
+     ]
+    },
+    "linea_esperada": 17
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 14.5,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 18 (complex_abs_abs_sub_le).",
+    "errores": [
+     {
+      "linea": 18,
+      "declaracion": "complex_abs_abs_sub_le",
+      "texto": "Unknown identifier `abs_norm_sub_norm_le_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "complex_abs_abs_sub_le": [
+      16,
+      18
+     ]
+    },
+    "linea_esperada": 18,
+    "nombre": "abs_norm_sub_norm_le"
+   }
+  },
+  {
+   "consulta": "Demuestra que dos matrices semejantes tienen el mismo determinante",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 15.2,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "similar_matrices_same_det": [
+      18,
+      22
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 28.8,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 20. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     20
+    ],
+    "metas": {
+     "20": "n : Type u_1\ninst✝¹ : Fintype n\ninst✝ : DecidableEq n\nA P : Matrix n n ℝ\nhP : P.det ≠ 0\n⊢ (P⁻¹ * A * P).det = A.det"
+    },
+    "rangos": {
+     "similar_matrices_same_det": [
+      18,
+      20
+     ]
+    },
+    "linea_esperada": 20
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 14.5,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 21 (similar_matrices_same_det).",
+    "errores": [
+     {
+      "linea": 21,
+      "declaracion": "similar_matrices_same_det",
+      "texto": "Unknown constant `Matrix.det_nonsing_inv_nle_no_existe`"
+     },
+     {
+      "linea": 20,
+      "declaracion": "similar_matrices_same_det",
+      "texto": "unsolved goals n : Type u_1 inst✝¹ : Fintype n inst✝ : DecidableEq n A P : Matrix n n ℝ hP : P.det ≠ 0 ⊢ P⁻¹.det * A.det * P.det = A.det"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "similar_matrices_same_det": [
+      18,
+      22
+     ]
+    },
+    "linea_esperada": 21,
+    "nombre": "Matrix.det_nonsing_inv"
+   }
+  },
+  {
+   "consulta": "Demuestra que si $R$ es un dominio íntegro y $x^{2}=1$ para algún $x \\in R$, entonces $x=\\pm 1$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 15.7,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "integral_domain_sq_eq_one": [
+      13,
+      21
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 30.5,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 14. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     14
+    ],
+    "metas": {
+     "14": "R : Type u_1\ninst✝¹ : CommRing R\ninst✝ : IsDomain R\nx : R\nhx : x ^ 2 = 1\n⊢ x = 1 ∨ x = -1"
+    },
+    "rangos": {
+     "integral_domain_sq_eq_one": [
+      13,
+      14
+     ]
+    },
+    "linea_esperada": 14
+   },
+   "nombre": {
+    "invalido": "no hay nombre de lema que cambiar"
+   }
+  },
+  {
+   "consulta": "Sea $X$ un espacio topológico y sea $Y$ un espacio métrico. Sea $f_{n}: X \\rightarrow Y$ una sucesión de funciones continuas. Sea $x_{n}$ una sucesión de puntos",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 13.6,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "uniform_limit_comp_seq_tendsto": [
+      18,
+      37
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 25.3,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 25. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     25
+    ],
+    "metas": {
+     "25": "X : Type u_1\ninst✝¹ : TopologicalSpace X\nY : Type u_2\ninst✝ : MetricSpace Y\nf : ℕ → X → Y\ng : X → Y\nx : ℕ → X\nx0 : X\nhf : ∀ (n : ℕ), Continuous (f n)\nhx : Filter.Tendsto x Filter.atTop (nhds x0)\nhu : TendstoUniformly f g Filter.atTop\n⊢ Filter.Tendsto (fun n => f n (x n)) Filter.atTop (nhds (g x0))"
+    },
+    "rangos": {
+     "uniform_limit_comp_seq_tendsto": [
+      18,
+      25
+     ]
+    },
+    "linea_esperada": 25
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 13.0,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 36 (uniform_limit_comp_seq_tendsto).",
+    "errores": [
+     {
+      "linea": 36,
+      "declaracion": "uniform_limit_comp_seq_tendsto",
+      "texto": "Unknown identifier `dist_comm_nle_no_existe`"
+     },
+     {
+      "linea": 25,
+      "declaracion": "uniform_limit_comp_seq_tendsto",
+      "texto": "unsolved goals case h X : Type u_1 inst✝¹ : TopologicalSpace X Y : Type u_2 inst✝ : MetricSpace Y f : ℕ → X → Y g : X → Y x : ℕ → X x0 : X hf : ∀ (n : ℕ), Continuous (f n) hx : Filter.Tendsto x Filter"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "uniform_limit_comp_seq_tendsto": [
+      18,
+      37
+     ]
+    },
+    "linea_esperada": 36,
+    "nombre": "dist_comm"
+   }
+  },
+  {
+   "consulta": "Supón que $V$ es de dimensión finita y que $T \\in \\mathcal{L}(V, W)$. Demuestra que existe un subespacio $U$ de $V$ tal que $U \\cap \\operatorname{null} T=\\{0\\}$",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 15.4,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "exists_subspace_complement_null_range": [
+      23,
+      46
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 29.4,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 30. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     30
+    ],
+    "metas": {
+     "30": "K : Type u_1\nV : Type u_2\nW : Type u_3\ninst✝⁵ : Field K\ninst✝⁴ : AddCommGroup V\ninst✝³ : Module K V\ninst✝² : FiniteDimensional K V\ninst✝¹ : AddCommGroup W\ninst✝ : Module K W\nT : V →ₗ[K] W\n⊢ ∃ U, U ⊓ T.ker = ⊥ ∧ T.range = Submodule.map T U"
+    },
+    "rangos": {
+     "exists_subspace_complement_null_range": [
+      23,
+      30
+     ]
+    },
+    "linea_esperada": 30
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 15.1,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 36 (exists_subspace_complement_null_range).",
+    "errores": [
+     {
+      "linea": 36,
+      "declaracion": "exists_subspace_complement_null_range",
+      "texto": "Unknown constant `LinearMap.mem_range_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "exists_subspace_complement_null_range": [
+      23,
+      46
+     ]
+    },
+    "linea_esperada": 36,
+    "nombre": "LinearMap.mem_range"
+   }
+  },
+  {
+   "consulta": "Sea $f$ definida para todo $x$ real, y supón que $|f(x)-f(y)| \\leq (x-y)^{2}$ para todos los $x$ e $y$ reales. Demuestra que $f$ es constante.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 15.5,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "lipschitz_sq_implies_constant": [
+      11,
+      45
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 27.2,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 13. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     13
+    ],
+    "metas": {
+     "13": "f : ℝ → ℝ\nh : ∀ (x y : ℝ), |f x - f y| ≤ (x - y) ^ 2\n⊢ ∃ c, ∀ (x : ℝ), f x = c"
+    },
+    "rangos": {
+     "lipschitz_sq_implies_constant": [
+      11,
+      13
+     ]
+    },
+    "linea_esperada": 13
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 15.2,
+    "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 44 (lipschitz_sq_implies_constant).",
+    "errores": [
+     {
+      "linea": 44,
+      "declaracion": "lipschitz_sq_implies_constant",
+      "texto": "Unknown identifier `mul_comm_nle_no_existe`"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "lipschitz_sq_implies_constant": [
+      11,
+      45
+     ]
+    },
+    "linea_esperada": 44,
+    "nombre": "mul_comm"
+   }
+  },
+  {
+   "consulta": "Si $k = 1$ y $\\mathbf{x} \\in R^{k}$, demuestra que no existe $\\mathbf{y} \\in R^{k}$ tal que $\\mathbf{y} \\neq 0$ pero $\\mathbf{x} \\cdot \\mathbf{y}=0$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 14.7,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "not_forall_no_orthogonal_nonzero_k1": [
+      16,
+      22
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 28.4,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 17. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     17
+    ],
+    "metas": {
+     "17": "⊢ ∃ x y, y ≠ 0 ∧ ∑ i, x i * y i = 0"
+    },
+    "rangos": {
+     "not_forall_no_orthogonal_nonzero_k1": [
+      16,
+      17
+     ]
+    },
+    "linea_esperada": 17
+   },
+   "nombre": {
+    "invalido": "no hay nombre de lema que cambiar"
+   }
+  },
+  {
+   "consulta": "Demuestra que si $\\Omega=\\{1,2,3, \\ldots\\}$ entonces $S_{\\Omega}$ es un grupo infinito.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 12.0,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "symmetric_group_naturals_infinite": [
+      16,
+      35
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 23.5,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 17. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     17
+    ],
+    "metas": {
+     "17": "⊢ Infinite (Equiv.Perm ℕ+)"
+    },
+    "rangos": {
+     "symmetric_group_naturals_infinite": [
+      16,
+      17
+     ]
+    },
+    "linea_esperada": 17
+   },
+   "nombre": {
+    "veredicto": "falla",
+    "segundos": 12.1,
+    "resumen": "Lean rechaza tu código: 2 errores. El primero, en la línea 33 (symmetric_group_naturals_infinite).",
+    "errores": [
+     {
+      "linea": 33,
+      "declaracion": "symmetric_group_naturals_infinite",
+      "texto": "Unknown constant `Equiv.swap_apply_of_ne_of_ne_nle_no_existe`"
+     },
+     {
+      "linea": 17,
+      "declaracion": "symmetric_group_naturals_infinite",
+      "texto": "unsolved goals m n : ℕ h : (fun n => Equiv.swap 1 (n + 1).succPNat) m = (fun n => Equiv.swap 1 (n + 1).succPNat) n h1 : 1 = (Equiv.swap 1 (n + 1).succPNat) (m + 1).succPNat hne : ¬m = n hne' : (m + 1)"
+     }
+    ],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "symmetric_group_naturals_infinite": [
+      16,
+      35
+     ]
+    },
+    "linea_esperada": 33,
+    "nombre": "Equiv.swap_apply_of_ne_of_ne"
+   }
+  },
+  {
+   "consulta": "Demuestra que la intersección de cualquier colección de subespacios de $V$ es un subespacio de $V$.",
+   "original": {
+    "veredicto": "completa",
+    "segundos": 13.2,
+    "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+    "errores": [],
+    "huecos": [],
+    "metas": {},
+    "rangos": {
+     "inter_submodule_exists": [
+      17,
+      20
+     ]
+    }
+   },
+   "hueco": {
+    "veredicto": "incompleta",
+    "segundos": 25.3,
+    "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 19. Lean no ha comprobado lo que falta ahí.",
+    "errores": [],
+    "huecos": [
+     19
+    ],
+    "metas": {
+     "19": "R : Type u_1\nV : Type u_2\ninst✝² : Ring R\ninst✝¹ : AddCommGroup V\ninst✝ : Module R V\nC : Set (Submodule R V)\n⊢ ∃ W, ↑W = ⋂ S ∈ C, ↑S"
+    },
+    "rangos": {
+     "inter_submodule_exists": [
+      17,
+      19
+     ]
+    },
+    "linea_esperada": 19
+   },
+   "nombre": {
+    "invalido": "no hay nombre de lema que cambiar"
+   }
+  }
+ ]
+}

@@ -1499,8 +1499,12 @@ class Nucleo:
         code = codigo_del_usuario
 
         # el usuario puede traer solo definiciones: que compilen ya es la
-        # respuesta (los axiomas de sus teoremas se auditan igual)
-        result = await self._lean.check_code(code, exigir_teorema=False)
+        # respuesta. Si declara un teorema, la auditoría es la estricta
+        # (20-11-2026): sin `exigir_teorema`, un `example` con native_decide
+        # o un `#exit` delante de la auditoría no se miraban.
+        from nucleo.lean.client import _DECLARA, _sin_comentarios
+        _con_teorema = bool(_DECLARA.search(_sin_comentarios(code)))
+        result = await self._lean.check_code(code, exigir_teorema=_con_teorema)
 
         # El código del alumno también puede necesitar algo que la cabecera
         # recortada no trae (paso 2b' de `_math_via_lean`): con su
@@ -1525,14 +1529,18 @@ class Nucleo:
                 sorry_content, confidence, success_value, _compuesta = await self._try_solve_sorries(
                     code, result
                 )
-                _r_comp = (await self._lean.check_code(_compuesta, exigir_teorema=False)
+                _r_comp = (await self._lean.check_code(_compuesta, exigir_teorema=_con_teorema)
                            if _compuesta else None)
             if _r_comp is not None and _r_comp.is_success:
                 # la prueba completa, con los cierres de la cascada, es lo que
-                # se explica: es lo que Lean verificó
+                # se explica: es lo que Lean verificó. PERO NO ES LA DEL
+                # ALUMNO (20-11-2026): decía «Verificado» de una prueba con
+                # huecos que el sistema había cerrado. Se dice quién los cerró.
                 code = _r_comp.codigo_verificado or _compuesta
-                verification_line = ("✓ **Verificado** — la cascada de tácticas cerró "
-                                     "cada `sorry` y Lean 4 aceptó la prueba completa.")
+                verification_line = ("⚠ **Tu prueba deja huecos (`sorry`)**. La cascada de "
+                                     "tácticas los cerró y Lean 4 aceptó la prueba completa "
+                                     "con esos cierres: el código de abajo es tu prueba "
+                                     "completada por el sistema, no la tuya tal cual.")
                 confidence, success_value = 0.95, 1.0
             elif _compuesta:
                 verification_line = ("⚠ **Sorry detectado** — la cascada cerró cada "
@@ -1597,11 +1605,28 @@ class Nucleo:
 
         self._record_lean_experience("lean-tactics", success_value)
 
+        # EL VEREDICTO DE LEAN SOBRE EL CÓDIGO DEL ALUMNO (20-11-2026). Sin
+        # metadata, el Verificador pintaba «Respuesta sin verificación formal:
+        # no pasó por Lean» al lado de «Lean OK». Es el de SU código: si la
+        # cascada cerró sus huecos, su prueba sigue siendo parcial.
+        _estado = getattr(result, "status", None)
+        if getattr(result, "is_success", False):
+            _veredicto = "verificado" if _con_teorema else "sin_teorema"
+        elif _estado == LeanResultStatus.SORRY:
+            _veredicto = "parcial"
+        elif _estado == LeanResultStatus.TIMEOUT:
+            _veredicto = "timeout"
+        elif _estado == LeanResultStatus.NOT_AVAILABLE:
+            _veredicto = "sin_entorno"
+        else:
+            _veredicto = "no_verificado"
+
         return NucleoResponse(
             content=content,
             action_type=ActionType.ASSIST,
             lean_result=result,
             confidence=confidence,
+            metadata={"verification_status": _veredicto, "codigo_del_usuario": True},
         )
 
     # =========================================================================
@@ -2110,7 +2135,8 @@ class Nucleo:
             metadata={"mode": "document_review"},
         )
 
-    async def _math_via_lean(self, input_text: str) -> "NucleoResponse":
+    async def _math_via_lean(self, input_text: str,
+                             solo_prueba: bool = False) -> "NucleoResponse":
         """
         Pipeline principal para consultas matematicas.
 
@@ -2287,7 +2313,10 @@ class Nucleo:
             "prueba geometrica", "como lo haria euclides", "al estilo euclides",
             "geometricamente como", "prueba sin palabras",
         )
-        if any(m in q_lower for m in _visual_only):
+        # `solo_prueba`: un enunciado sacado de un documento (`demostrar`) se
+        # formaliza y se demuestra siempre; las palabras de la frase no lo
+        # desvían a una explicación, a una revisión ni a un `#check`.
+        if not solo_prueba and any(m in q_lower for m in _visual_only):
             return await self._math_educational_explanation(input_text, context)
 
         # Peticion de revision de documento/paper ("encuentra los errores", etc.):
@@ -2306,7 +2335,7 @@ class Nucleo:
             "find the errors", "find errors", "review this paper",
             "review this document", "what errors",
         )
-        if any(m in q_lower for m in _review_markers):
+        if not solo_prueba and any(m in q_lower for m in _review_markers):
             return await self._review_document_for_errors(input_text, context)
 
         # Detectar queries definitionales: "qué es X", "define X", "explícame X"
@@ -2319,7 +2348,8 @@ class Nucleo:
             "what is", "what are", "definition of", "explain what",
             "what does", "how does", "describe ",
         )
-        _is_definitional = any(m in q_lower for m in _definitional_markers)
+        _is_definitional = (not solo_prueba
+                            and any(m in q_lower for m in _definitional_markers))
 
         # ── Paso 1: LLM formaliza → Lean 4 ──────────────────────────────────
         # Construir ejemplos few-shot relevantes (miniF2F)
@@ -3329,7 +3359,13 @@ class Nucleo:
                 traducida=bool(getattr(self, "_respuesta_en_espanol", False)),
                 modulos=list(mods or []),
                 reparacion=_reparacion_hecha,
-                nombres_dudosos=[f.get("nombre", "") for f in _desconocidos],
+                # SI LEAN ACEPTÓ EL CÓDIGO, SUS NOMBRES EXISTEN (17-11-2026). El
+                # índice solo trae Mathlib: `Function.const` o `Quiver.Path.nil`
+                # son del núcleo de Lean, y el panel le decía al alumno que «o no
+                # existen o están mal cualificados» al lado de «verificado».
+                nombres_dudosos=([] if result.status in (LeanResultStatus.SUCCESS,
+                                                         LeanResultStatus.SORRY)
+                                 else [f.get("nombre", "") for f in _desconocidos]),
                 nombres_desmentidos=[c["nombre"] for c in _correcciones],
                 codigo=lean_code or "",
                 nota_veredicto=verification_note or "",
@@ -5001,6 +5037,62 @@ class Nucleo:
             EvaluationResult con is_correct, match_type y detalles
         """
         return self._evaluator.evaluate(prediction, reference, extract_answers)
+
+    async def demostrar(self, enunciado: str) -> "NucleoResponse":
+        """Formaliza y demuestra UN enunciado, sin lo que el chat añade.
+
+        POR QUÉ (17-11-2026). El Verificador metía un paper entero —recortado
+        a 3 000 caracteres— en `process`, que escribe UN bloque de Lean: de un
+        documento con siete afirmaciones salía, como mucho, un teorema elegido
+        por el modelo. Ahora el documento se parte en enunciados
+        (`nucleo/documento.py`) y cada uno pasa por aquí.
+
+        Es el camino del chat (`_math_via_lean`, con su reparación, Mathlib
+        entero, cascada, ocho veredictos y lo que usó Lean) con tres
+        diferencias, todas para que una tanda de enunciados no haga cosas que
+        nadie pidió:
+          · siempre se formaliza y se demuestra (`solo_prueba`): una frase con
+            «definición de» no se desvía a un `#check`;
+          · no entra en el historial de la conversación ni en la memoria;
+          · no dispara el llenado de huecos del grafo, que gasta una llamada y
+            un compilado cada cinco consultas.
+        """
+        if not self._initialized:
+            await self.initialize()
+        self._consulta_original = enunciado
+        self._respuesta_en_espanol = False
+        texto = enunciado
+        try:
+            from nucleo.graph.traductor import al_ingles
+            texto, _traducida = al_ingles(enunciado)
+            self._respuesta_en_espanol = _traducida
+        except Exception as exc:                  # noqa: BLE001
+            logger.debug("traductor no disponible: %s", exc)
+        from nucleo.llm.contador import Gasto, gasto_de_la_consulta
+        with gasto_de_la_consulta() as _gasto:
+            response = await self._math_via_lean(texto, solo_prueba=True)
+        self._apuntar_el_gasto(response, _gasto, Gasto())
+        return response
+
+    def _en_un_hilo(self, corrutina_de, timeout: float = 420):
+        """Corre una corrutina en un hilo con su propio bucle (ver `process_sync`)."""
+        import asyncio
+        import concurrent.futures
+
+        def _run_in_thread():
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            try:
+                return loop.run_until_complete(corrutina_de())
+            finally:
+                loop.close()
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(_run_in_thread).result(timeout=timeout)
+
+    def demostrar_sync(self, enunciado: str) -> "NucleoResponse":
+        """`demostrar`, para Streamlit."""
+        return self._en_un_hilo(lambda: self.demostrar(enunciado))
 
     def process_sync(self, input_text: str) -> "NucleoResponse":
         """

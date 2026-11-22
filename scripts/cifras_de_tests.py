@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Pone en todos los sitios publicados cuántos tests y suites hay DE VERDAD.
 
-Seis sitios anuncian la cifra —el badge y dos frases del README, la métrica de
+Siete sitios anuncian la cifra —el badge y dos frases del README, la métrica de
 la página de visualizaciones, el pie del índice, la portada y la §17 del
 artefacto— y `tests/test_ui_coherencia.py` falla si alguno no cuadra con lo
 que pytest recolecta. Hasta ahora se cambiaban a mano, seis veces por cada
@@ -23,9 +23,13 @@ FINO = " "
 
 
 def contar():
+    # el hijo en UTF-8 y leído como UTF-8: con la codificación de Windows, un
+    # carácter raro en la recolección mataba el hilo lector y `stdout` volvía
+    # None («expected string or bytes-like object», 21-11-2026)
     out = subprocess.run([sys.executable, "-m", "pytest", "-o", "addopts=",
-                          "--collect-only", "-q"], cwd=RAIZ,
-                         capture_output=True, text=True).stdout
+                          "--collect-only", "-q"], cwd=RAIZ, capture_output=True,
+                         env={**os.environ, "PYTHONUTF8": "1"},
+                         encoding="utf-8", errors="replace").stdout or ""
     n = int(re.search(r"(\d+) tests? collected", out).group(1))
     return n, len(glob.glob(os.path.join(RAIZ, "tests", "test_*.py")))
 

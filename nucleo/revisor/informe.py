@@ -1,0 +1,307 @@
+# -*- coding: utf-8 -*-
+"""El informe en PDF de una revisión de pruebas (20-11-2026).
+
+Pedido del usuario: «que cargue el pdf o LaTeX y se pueda tomar la opción de
+prueba y se arroje el resultado del análisis y verificación de la prueba en pdf».
+
+Reutiliza lo del informe de cada consulta (`nucleo/utils/informe_pdf.py`): su
+preámbulo, la tabla que se parte entre páginas, las cajas de código y
+`componer`, que vuelve a componer con una fórmula literal si una no compila.
+Tiene lo que `componer` le pide a un informe: `tex()`, `figuras` y `conv`.
+
+LO QUE DICE Y LO QUE NO. Cada veredicto es de Lean, salvo lo que se marca como
+lectura del modelo. Que cada paso escrito en Lean diga lo mismo que tu frase no
+lo comprueba nadie: por eso van juntos, y el informe lo dice arriba.
+"""
+from __future__ import annotations
+
+import logging
+from datetime import datetime
+from typing import Optional
+
+from nucleo.utils import grafo_tikz as gt
+from nucleo.utils.informe_pdf import (Conversor, _PREAMBULO, _fecha, _fuentes_de_respaldo,
+                                      _tabla_larga, componer, lualatex)
+from nucleo.utils.md_a_latex import bloque_de_codigo, codigo_en_linea, texto
+
+logger = logging.getLogger(__name__)
+
+VEREDICTO_PRUEBA = {
+    "bien_hecha": ("La prueba está bien hecha", "verde"),
+    "no_se_sigue": ("Un paso no se sigue", "azul"),
+    "sin_decidir": ("Lean no decidió todos los pasos", "gris"),
+    "no_se_pudo": ("No se pudo revisar", "gris"),
+}
+VEREDICTO_ENUNCIADO = {
+    "verdadero": "verdadero (Lean lo demostró)",
+    "verdadero_relativo": "verdadero si lo son los resultados citados",
+    "falso": "falso (Lean comprobó un contraejemplo)",
+    "vacuo": "vacuo (sus hipótesis se contradicen)",
+    "no_decidido": "Lean no lo decidió",
+}
+VEREDICTO_LEAN = {
+    "completa": ("Lean comprobó tu prueba", "verde"),
+    "falla": ("Lean rechaza tu código", "rojo"),
+    "incompleta": ("Tu prueba deja huecos", "ambar"),
+    "axiomas_ajenos": ("Depende de axiomas que no son de Lean", "rojo"),
+    "sin_teorema": ("No hay ningún teorema que comprobar", "gris"),
+    "rechazada": ("No se revisa: cambia el significado", "rojo"),
+    "no_se_pudo": ("No se pudo comprobar", "gris"),
+}
+
+_AVISO = ("Lo que está comprobado es el código de Lean. En una prueba escrita en texto, "
+          "cada paso lo pasó a Lean un modelo de lenguaje: que el paso escrito en Lean diga "
+          "lo mismo que tu frase no lo comprueba nadie, y por eso van juntos en la tabla. "
+          "«No se sigue» solo se dice cuando Lean compiló un contraejemplo; «Lean no lo "
+          "decidió» no es un veredicto contra la prueba: dice hasta dónde llegan sus "
+          "tácticas automáticas.")
+
+
+def _corta(s: str, n: int) -> str:
+    s = " ".join(str(s or "").split())
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " …"
+
+
+def _testigo(t: dict) -> str:
+    return ", ".join("%s = %s" % (k, v) for k, v in (t or {}).items())
+
+
+class InformeDeRevision:
+    """`revisiones`: [(pieza, revisión)] del camino de texto —`pieza` es un
+    `PruebaDelDocumento.a_dict()` y `revisión` un `RevisionTexto.a_dict()`—.
+    `lean`: un `RevisionLean.a_dict()` del camino Lean, o None."""
+
+    def __init__(self, adjunto: str, revisiones: list, lean: Optional[dict] = None,
+                 modelo: str = "", momento: Optional[datetime] = None,
+                 gasto: str = ""):
+        self.adjunto, self.revisiones, self.lean = adjunto, revisiones or [], lean
+        self.modelo, self.momento, self.gasto = modelo, momento or datetime.now(), gasto
+        self.figuras: list = []
+        self.conv: Optional[Conversor] = None
+
+    # ── piezas ──────────────────────────────────────────────────────────────
+    def _caja(self, titulo: str, color: str, cuerpo: str) -> str:
+        return ("\\begin{veredicto}{%s}{%s}\n%s\n\\end{veredicto}\n"
+                % (color, texto(titulo), cuerpo))
+
+    def _seccion_lean(self) -> list:
+        from nucleo.revisor.lean_ajeno import ESTADOS
+        c, r = self.conv, self.lean
+        titulo, color = VEREDICTO_LEAN.get(r.get("veredicto"), ("Revisión", "gris"))
+        out = ["\\section{Tu prueba en Lean}",
+               self._caja(titulo, color, c.en_linea(r.get("resumen") or ""))]
+        for a in r.get("avisos") or []:
+            out.append("{\\footnotesize\\color{tinta2}%s\\par}" % texto(a))
+        filas = []
+        for d in r.get("declaraciones") or []:
+            filas.append("%s & %s & %s & %s \\\\" % (
+                codigo_en_linea(d.get("visible") or d.get("nombre") or ""),
+                texto("%s–%s" % (d.get("linea"), d.get("hasta"))),
+                texto(ESTADOS.get(d.get("estado"), d.get("estado") or "")),
+                texto(", ".join(d.get("axiomas") or []) or "—")))
+        out.append("\\subsection*{Cada declaración}")
+        out.append(_tabla_larga("\\footnotesize", (0.30, 0.10, 0.25, 0.35),
+                                ("Declaración", "Líneas", "Lo que dijo Lean",
+                                 "Axiomas de los que depende"), filas))
+        if r.get("errores"):
+            out.append("\\subsection*{Dónde falla, y con qué meta}")
+            for e in r["errores"]:
+                out.append("\\textbf{Línea %s}%s: %s" % (
+                    e.get("linea"), (" (%s)" % codigo_en_linea(e["declaracion"]))
+                    if e.get("declaracion") else "", texto(_corta(e.get("texto"), 300))))
+                if e.get("meta"):
+                    out.append(bloque_de_codigo(e["meta"], "lean"))
+        if r.get("metas_de_huecos"):
+            out.append("\\subsection*{Lo que queda por demostrar en cada hueco}")
+            for linea, meta in sorted(r["metas_de_huecos"].items(), key=lambda x: int(x[0])):
+                out.append("\\textbf{Hueco de la línea %s}:" % linea)
+                out.append(bloque_de_codigo(meta, "lean"))
+        return out
+
+    def _seccion_prueba(self, k: int, pieza: dict, rev: dict) -> list:
+        from nucleo.revisor.decidir import ESTADOS, frase_de_estructura
+        c = self.conv
+        titulo = pieza.get("titulo") or "Prueba %d" % k
+        out = ["\\section{%s}" % texto(titulo)]
+        if pieza.get("enunciado"):
+            out.append("Lo que dice el documento:")
+            out.append("\\begin{cita}\n%s\n\\end{cita}" % texto(_corta(pieza["enunciado"], 1200)))
+        tp, color = VEREDICTO_PRUEBA.get(rev.get("veredicto_prueba"), ("Revisión", "gris"))
+        cuerpo = c.en_linea(rev.get("resumen") or "")
+        cuerpo += "\\par\\smallskip\\textbf{El enunciado:} %s." % texto(
+            VEREDICTO_ENUNCIADO.get(rev.get("veredicto_enunciado"), "—"))
+        if rev.get("testigo_del_enunciado"):
+            cuerpo += " Contraejemplo: %s." % texto(_testigo(rev["testigo_del_enunciado"]))
+        out.append(self._caja(tp, color, cuerpo))
+        lect = rev.get("lectura") or {}
+        pasos = {p["id"]: p for p in lect.get("pasos") or []}
+        formal = rev.get("formal") or {}
+        if formal.get("avisos"):
+            out.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
+                "\\item \\textbf{Ojo:} %s" % texto(a) for a in formal["avisos"]))
+        if formal.get("citados") or formal.get("abstractos"):
+            out.append("\\subsection*{Lo que la prueba toma de fuera}")
+            out.append("Mathlib no tiene todas las nociones de esta prueba. Las que "
+                       "faltan son abstractas —un nombre y un tipo, sin definición— "
+                       "y los resultados que la prueba cita entran como hipótesis: "
+                       "lo que Lean certifica es la lógica de la prueba relativa a "
+                       "ellos, no los resultados mismos.")
+            filas_f = ["%s & %s & %s \\\\" % (codigo_en_linea(a.get("nombre", "")),
+                                             codigo_en_linea(_corta(a.get("tipo", ""), 120)),
+                                             texto("noción abstracta"))
+                       for a in formal.get("abstractos") or []]
+            filas_f += ["%s & %s & %s \\\\" % (codigo_en_linea(c[0]),
+                                              codigo_en_linea(_corta(c[1], 160)),
+                                              texto(c[2] if len(c) > 2 and c[2] else "citado"))
+                        for c in formal.get("citados") or []]
+            out.append(_tabla_larga("\\footnotesize", (0.22, 0.53, 0.25),
+                                    ("Nombre", "En Lean", "Qué es"), filas_f))
+        props = {k2: (v.get("prop") if isinstance(v, dict) else "")
+                 for k2, v in (formal.get("pasos") or {}).items()}
+        filas = []
+        for pid, d in (rev.get("decisiones") or {}).items():
+            base = pasos.get(pid.partition(".r")[0], {})
+            if frase_de_estructura(pid):
+                # el pegamento, la inducción, el cierre de un caso: no son frases tuyas
+                frase = frase_de_estructura(pid)
+                lean_ = (formal.get("conclusion") or "") if pid == "pegamento" else (
+                    (d.get("declaracion") or {}).get("prop") or "")
+            elif ".r" in pid:
+                i = int(pid.partition(".r")[2] or 1) - 1
+                hechos = base.get("hechos") or []
+                frase = "Razón del paso %s: %s" % (base.get("id", ""),
+                                                   hechos[i] if i < len(hechos) else "")
+                lean_ = props.get(pid, "")
+            else:
+                frase = base.get("cita") or base.get("afirma") or ""
+                lean_ = props.get(pid, "")
+            icono, rotulo = ESTADOS.get(d.get("estado"), ("", d.get("estado") or ""))
+            porque = []
+            if d.get("testigo"):
+                porque.append("contraejemplo: %s" % _testigo(d["testigo"]))
+            if d.get("tactica") and d.get("estado") not in ("no_decidido",):
+                porque.append("Lean cerró con %s" % " ".join(d["tactica"].split()))
+            if d.get("extra"):
+                porque.append("usando también %s" % ", ".join(d["extra"]))
+            if d.get("nota"):
+                porque.append(d["nota"])
+            filas.append("%s & %s & %s & %s & %s \\\\" % (
+                texto(pid), texto(_corta(frase, 220)), codigo_en_linea(_corta(lean_, 160)),
+                texto(rotulo + (" (certificado)" if d.get("certificado") else "")),
+                texto(_corta("; ".join(porque), 260))))
+        if filas:
+            out.append("\\subsection*{Paso a paso}")
+            out.append(_tabla_larga("\\footnotesize", (0.07, 0.27, 0.24, 0.17, 0.25),
+                                    ("Nº", "Tu frase", "En Lean", "Lo que dijo Lean",
+                                     "Por qué"), filas))
+        if rev.get("motivo_composicion"):
+            out.append("{\\footnotesize\\color{tinta2}Composición de los pasos: %s.\\par}"
+                       % texto(rev["motivo_composicion"]))
+        if rev.get("fichero"):
+            out.append("\\subsection*{El fichero que comprobó Lean}")
+            out.append("Cada paso es una declaración con lo que tiene delante; cada "
+                       "contraejemplo, la negación de esa declaración. Está tal cual: "
+                       "puedes compilarlo tú.")
+            out.append(bloque_de_codigo(rev["fichero"], "lean", numerado=True))
+        return out
+
+    # ── el documento ────────────────────────────────────────────────────────
+    def tex(self, literales=(), todo_literal: bool = False, altos=None, sin_figura=()) -> str:
+        self.conv = c = Conversor(literales=literales, todo_literal=todo_literal)
+        datos = [_fecha(self.momento)]
+        if self.modelo:
+            datos.append("modelo: %s" % texto(self.modelo))
+        n = len(self.revisiones) + (1 if self.lean else 0)
+        datos.append("%d %s" % (n, "revisión" if n == 1 else "revisiones"))
+        out = [_PREAMBULO.replace("@@RESPALDO@@", _fuentes_de_respaldo())
+               .replace("@@GRAFOS@@", gt.PREAMBULO)
+               .replace("@@PIE@@", texto("revisión de %s" % (self.adjunto or "una prueba"))),
+               "{\\sffamily\\bfseries\\LARGE\\color{marca}METAMATEMÁTICO}\\par\\vspace{-3pt}\n"
+               "{\\sffamily\\large\\color{tinta2}Revisión de demostraciones}\\par\\vspace{1pt}\n"
+               "{\\sffamily\\footnotesize\\color{tinta3}%s}\\par\n\\raya\n"
+               % " \\ · \\ ".join(datos),
+               "Fichero revisado: %s." % codigo_en_linea(self.adjunto or "—"),
+               self._caja("Qué se comprobó y qué no", "gris", texto(_AVISO))]
+        if self.revisiones:
+            filas = []
+            for k, (pieza, rev) in enumerate(self.revisiones, 1):
+                filas.append("%d & %s & %s & %s \\\\" % (
+                    k, texto(pieza.get("titulo") or "—"),
+                    texto(VEREDICTO_PRUEBA.get(rev.get("veredicto_prueba"), ("—",))[0]),
+                    texto(VEREDICTO_ENUNCIADO.get(rev.get("veredicto_enunciado"), "—"))))
+            out.append("\\section*{Resumen}")
+            out.append(_tabla_larga("\\small", (0.06, 0.30, 0.32, 0.32),
+                                    ("Nº", "Enunciado", "La prueba", "El enunciado"), filas))
+        if self.lean:
+            out += self._seccion_lean()
+        for k, (pieza, rev) in enumerate(self.revisiones, 1):
+            out += self._seccion_prueba(k, pieza, rev)
+        if self.gasto:
+            out.append("\\section*{Lo que gastó}")
+            out.append(texto(self.gasto))
+        out.append("\\end{document}\n")
+        return "\n\n".join(x for x in out if x)
+
+
+def pdf_de_la_revision(adjunto: str, revisiones: list, lean: Optional[dict] = None,
+                       modelo: str = "", momento: Optional[datetime] = None,
+                       gasto: str = "") -> bytes:
+    """El PDF de la revisión. Sin LaTeX, una página de texto: nunca lanza."""
+    informe = InformeDeRevision(adjunto, revisiones, lean, modelo, momento, gasto)
+    if lualatex():
+        try:
+            return componer(informe)[0]
+        except Exception as e:                                   # noqa: BLE001
+            logger.warning("revisión en PDF: LaTeX no la sacó (%s); va la sencilla", e)
+    return _pdf_sencillo(adjunto, revisiones, lean)
+
+
+def _fuentes_unicode() -> list:
+    """Fuentes con ℝ, ∀, ‖ para el PDF sin LaTeX (la Helvetica de PyMuPDF no los
+    tiene), sin rutas absolutas en el código: la DejaVu que trae matplotlib, la
+    carpeta de fuentes de Windows (WINDIR) y la de los Linux."""
+    import os
+    out = []
+    try:
+        import matplotlib
+        out.append(os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts",
+                                "ttf", "DejaVuSans.ttf"))
+    except Exception:                                            # noqa: BLE001
+        pass
+    if os.environ.get("WINDIR"):
+        out += [os.path.join(os.environ["WINDIR"], "Fonts", n)
+                for n in ("DejaVuSans.ttf", "seguisym.ttf", "arial.ttf")]
+    out += [os.path.join(os.sep, "usr", "share", "fonts", "truetype", "dejavu", "DejaVuSans.ttf")]
+    return out
+
+
+def _pdf_sencillo(adjunto: str, revisiones: list, lean: Optional[dict] = None) -> bytes:
+    """Sin LaTeX: texto plano en las páginas que hagan falta, línea a línea.
+
+    POR QUÉ (21-11-2026, la revisión adversarial): antes iba todo en un solo
+    cuadro de texto, y si no cabía PyMuPDF no escribía NADA (devuelve el déficit
+    en negativo): con unas 20 pruebas, la descarga era una página en blanco."""
+    import os
+    import textwrap
+
+    import fitz
+    lineas = ["Revisión de %s" % adjunto, ""]
+    if lean:
+        lineas += textwrap.wrap("Lean: %s" % (lean.get("resumen") or ""), 100) + [""]
+    for pieza, rev in revisiones:
+        lineas += textwrap.wrap("%s — %s" % (pieza.get("titulo") or "",
+                                             VEREDICTO_PRUEBA.get(rev.get("veredicto_prueba"),
+                                                                  ("—",))[0]), 100)
+        lineas += textwrap.wrap(rev.get("resumen") or "", 96, initial_indent="   ",
+                                subsequent_indent="   ") + [""]
+    fuente = next((p for p in _fuentes_unicode() if os.path.exists(p)), None)
+    d, pag, y = fitz.open(), None, 0
+    for linea in lineas:
+        if pag is None or y > 800:
+            pag, y = d.new_page(), 60
+            if fuente:
+                pag.insert_font(fontname="nle", fontfile=fuente)
+        if linea:
+            pag.insert_text((50, y), linea, fontsize=9, fontname="nle" if fuente else "helv")
+        y += 12
+    return d.tobytes()

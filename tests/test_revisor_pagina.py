@@ -1,0 +1,215 @@
+# -*- coding: utf-8 -*-
+"""La opción «Revisar una demostración» del Verificador y su informe en PDF (20-11-2026).
+
+Pedido del usuario: «pon la opción en la aplicación para cuando el usuario quiera
+hacer una verificación de una prueba, para que cargue el pdf o LaTeX y se pueda
+tomar la opción de prueba y se arroje el resultado del análisis y verificación
+de la prueba en pdf». Lo que se fija aquí:
+
+  · de un PDF o un LaTeX salen sus enunciados CON su prueba, sin modelo;
+  · una referencia partida al final de una línea no es un encabezado;
+  · «Proof of Corollary 1.1.» va a su enunciado, aunque esté lejos;
+  · el informe dice qué se comprobó y qué no, y tiene la tabla paso a paso;
+  · el modo es el primero, acepta .lean y descarga el PDF sin borrar resultados.
+"""
+import pathlib
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+
+TEXTO = """Theorem A. Let K be compact. Then Omega is hyperbolic.
+Some introduction mentioning Lemma 5.2 derives
+proximality, and the plan: Section 5 constructs witnesses and proves
+Theorem A. The remaining sections treat examples.
+Lemma 2.1. For any probability nu, the function u is quasi-psh.
+Proof. By Poincare-Lelong the identity holds. □
+Corollary 1.1. Let Gamma be discrete. Then the conclusions of Theorem A hold.
+Proof of Theorem A. Proposition 3.2 gives hyperbolicity. □
+Proof of Corollary 1.1. Apply Lemma 5.1. □
+"""
+
+LATEX = r"""
+\begin{theorem}[Teorema A]\label{thm:a} Sea $K$ compacto. \end{theorem}
+\begin{lemma}\label{lem:uno} Para todo $x$, $x^2 \ge 0$. \end{lemma}
+\begin{proof} Es un cuadrado. \end{proof}
+% \begin{proof} esto está comentado \end{proof}
+\begin{proof}[Proof of \ref{thm:a}] Por el lema. \end{proof}
+"""
+
+
+class TestEnunciadosYPruebas:
+
+    def test_del_texto_de_un_pdf(self):
+        from nucleo.revisor.pruebas_del_documento import de_texto
+        ps = de_texto(TEXTO)
+        assert [p.titulo for p in ps] == ["Teorema A", "Lema 2.1", "Corolario 1.1"]
+        por = {p.titulo: p for p in ps}
+        assert por["Lema 2.1"].prueba.startswith("Proof. By Poincare")
+        assert por["Teorema A"].prueba.startswith("Proof of Theorem A.")
+        assert por["Corolario 1.1"].prueba.startswith("Proof of Corollary 1.1."), (
+            "«1.1» con su punto: antes se cortaba en «Corollary 1»")
+
+    def test_una_prueba_sin_su_fin_no_se_traga_la_siguiente(self):
+        """El □ perdido al extraer el PDF: la prueba de 2.1 llegaba hasta el □ de la
+        de 2.2 y se tragaba su enunciado y su prueba (code-review, 21-11-2026)."""
+        from nucleo.revisor.pruebas_del_documento import de_texto
+        t = ("Lemma 2.1. Every x is x.\nProof. Obvious, and the symbol was lost.\n"
+             "Lemma 2.2. Every y is y.\nProof. Also obvious. □\n")
+        ps = {p.titulo: p for p in de_texto(t)}
+        assert "Every y" not in ps["Lema 2.1"].prueba
+        assert ps["Lema 2.2"].prueba.startswith("Proof. Also obvious")
+
+    def test_una_prueba_latex_sin_nombre_no_salta_hacia_atras(self):
+        """Iba al último enunciado sin prueba, por lejos que estuviera: el teorema
+        de la introducción se quedaba con la de una observación."""
+        from nucleo.revisor.pruebas_del_documento import de_latex
+        tex = ("\\begin{theorem}[Main] Todo vale. \\end{theorem}\n"
+               "\\begin{lemma} Uno. \\end{lemma}\n"
+               "\\begin{proof} Prueba del lema. \\end{proof}\n"
+               "\\begin{proof} Prueba de una observación. \\end{proof}\n")
+        ps = de_latex(tex)
+        assert next(p for p in ps if p.nombre == "Main").prueba == ""
+        assert next(p for p in ps if p.tipo == "lema").prueba == "Prueba del lema."
+        assert any(p.prueba == "Prueba de una observación." and not p.enunciado for p in ps)
+
+    def test_una_referencia_partida_no_es_un_encabezado(self):
+        from nucleo.revisor.pruebas_del_documento import de_texto
+        assert not any(p.nombre == "5" for p in de_texto(TEXTO))
+
+    def test_del_latex(self):
+        from nucleo.revisor.pruebas_del_documento import de_latex
+        ps = de_latex(LATEX)
+        assert [p.tipo for p in ps] == ["teorema", "lema"]
+        assert ps[0].prueba == "Por el lema." and ps[1].prueba == "Es un cuadrado."
+        assert "comentado" not in " ".join(p.prueba for p in ps)
+
+    def test_el_paper_modelo(self):
+        """El paper modelo, del 20-11 (si está en disco): 22 enunciados, todos con prueba."""
+        import pytest
+        ruta = RAIZ / "tmp" / "paper_modelo" / "paper.txt"
+        if not ruta.exists():
+            pytest.skip("el texto del paper no está en este equipo")
+        from nucleo.revisor.pruebas_del_documento import de_texto
+        ps = de_texto(ruta.read_text(encoding="utf-8"))
+        assert len(ps) == 22 and all(p.prueba and p.enunciado for p in ps)
+
+
+class TestElInforme:
+
+    def _rev(self):
+        return {"veredicto_prueba": "no_se_sigue", "veredicto_enunciado": "falso",
+                "resumen": "Un paso no se sigue: el p1.",
+                "testigo_del_enunciado": {"x": "-2"},
+                "lectura": {"pasos": [{"id": "p1", "cita": "si a < b, entonces a² < b²",
+                                       "afirma": "a² < b²", "hechos": []}]},
+                "formal": {"conclusion": "x ^ 2 < 1",
+                           "pasos": {"p1": {"id": "p1", "prop": "∀ a b : ℝ, a < b → a ^ 2 < b ^ 2"}}},
+                "decisiones": {"p1": {"estado": "no_se_sigue", "testigo": {"a": "-2", "b": "-1"},
+                                      "certificado": True, "tactica": "", "nota": "", "extra": []}},
+                "fichero": "theorem paso_p1 : True := trivial", "motivo_composicion": ""}
+
+    def test_dice_que_se_comprobo_y_que_no_y_tiene_la_tabla(self):
+        from nucleo.revisor.informe import InformeDeRevision
+        tex = InformeDeRevision("paper.pdf", [({"titulo": "Lema 1", "enunciado": "x"},
+                                               self._rev())]).tex()
+        assert "Qué se comprobó y qué no" in tex and "no lo comprueba nadie" in tex
+        assert "Paso a paso" in tex and "a = -2, b = -1" in tex
+        assert "No se sigue: hay un contraejemplo (certificado)" in tex
+        assert "El fichero que comprobó Lean" in tex
+
+    def test_las_piezas_de_la_estructura_dicen_lo_que_son(self):
+        """El pegamento, la inducción y el cierre de un caso no son frases de la
+        persona: salían con su id y «Tu frase» vacía (21-11-2026)."""
+        from nucleo.revisor.informe import InformeDeRevision
+        rev = self._rev()
+        rev["decisiones"]["cierre:p4"] = {"estado": "se_sigue", "certificado": True,
+                                         "tactica": "nlinarith", "nota": "", "extra": [],
+                                         "declaracion": {"prop": "x ^ 2 ≥ 0"}}
+        rev["decisiones"]["induccion_paso"] = {"estado": "no_decidido", "certificado": False,
+                                              "tactica": "", "nota": "", "extra": [],
+                                              "declaracion": {"prop": "C (n + 1)"}}
+        tex = InformeDeRevision("p.pdf", [({"titulo": "Lema 1"}, rev)]).tex()
+        assert "El caso p4 llega a lo que dan todos los casos" in tex
+        assert "si vale para un número, vale para el siguiente" in tex
+        fuente = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
+        assert "_frase_de_estructura(pid)" in fuente
+
+    def test_el_camino_lean_tiene_su_tabla_de_declaraciones(self):
+        from nucleo.revisor.informe import InformeDeRevision
+        lean = {"veredicto": "falla", "resumen": "Lean rechaza tu código: 1 error.",
+                "declaraciones": [{"visible": "uno", "nombre": "uno", "linea": 3, "hasta": 4,
+                                   "estado": "falla", "axiomas": ["sorryAx"]}],
+                "errores": [{"linea": 4, "declaracion": "uno", "texto": "unsolved goals",
+                             "meta": "n : ℤ\n⊢ Even n"}],
+                "metas_de_huecos": {}, "avisos": []}
+        tex = InformeDeRevision("p.lean", [], lean).tex()
+        assert "Tu prueba en Lean" in tex and "Dónde falla, y con qué meta" in tex
+
+    def test_sin_latex_sale_un_pdf_igual(self, monkeypatch):
+        from nucleo.revisor import informe
+        monkeypatch.setattr(informe, "lualatex", lambda: None)
+        pdf = informe.pdf_de_la_revision("p.pdf", [({"titulo": "Lema 1"}, self._rev())])
+        assert pdf[:4] == b"%PDF"
+
+
+class TestLaPagina:
+
+    def _fuente(self):
+        return (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
+
+    def test_el_modo_es_el_primero_y_acepta_lean(self):
+        f = self._fuente()
+        assert "[_MODO_REVISAR, _MODO_DOCUMENTO," in f
+        assert 'type=["txt", "tex", "latex", "pdf", "lean"]' in f
+        assert "_pinta_modo_revisar(text_original, fname, ext, is_latex)" in f
+
+    def test_los_modos_que_no_revisaban_tu_prueba_ya_no_estan(self):
+        """«Verificar demostración» y «Detectar errores» pedían al modelo que
+        opinara; se quitaron el 21-11-2026 (data/descartado.json)."""
+        f = self._fuente()
+        assert '"Verificar demostración"' not in f and '"Detectar errores"' not in f
+
+    def test_el_pdf_se_descarga_sin_borrar_los_resultados(self):
+        f = self._fuente()
+        i = f.index("def _pinta_modo_revisar")
+        cuerpo = f[i:f.index("\ndef _pinta_modo_documento")]
+        assert "pdf_de_la_revision(" in cuerpo and 'on_click="ignore"' in cuerpo
+        assert "revisar_sync(codigo_de(texto))" in cuerpo, "el camino Lean, sin modelo"
+        assert "st.data_editor(" in cuerpo, "la persona corrige la lectura antes de Lean"
+
+
+class TestLaTablaNoPierdeNada:
+    """21-11-2026, la revisión adversarial: rehecha desde la tabla, cada paso perdía
+    su subclase (un absurdo dejaba de serlo) y los hechos se partían por «;»."""
+
+    LECT = {"pasos": [
+        {"id": "p1", "clase": "supone", "subclase": "absurdo", "afirma": "√2 = p/q",
+         "hechos": [], "usa": [], "dentro_de": "", "porque": ""},
+        {"id": "p2", "clase": "afirma", "subclase": "", "afirma": "p² = 2q²",
+         "hechos": ["como p/q; al cuadrado"], "usa": ["p1"], "dentro_de": "p1", "porque": "x"}]}
+
+    def _filas(self, cambios=None):
+        filas = [{"id": x["id"], "clase": x["clase"], "dentro_de": x["dentro_de"],
+                  "afirma": x["afirma"], "porque": x["porque"],
+                  "hechos": "; ".join(x["hechos"]), "usa": ", ".join(x["usa"])}
+                 for x in self.LECT["pasos"]]
+        for (k, col), v in (cambios or {}).items():
+            filas[k][col] = v
+        return filas
+
+    def test_sin_tocar_nada_es_la_misma_lectura(self):
+        from nucleo.revisor.lectura import corregida
+        assert corregida(self.LECT, self._filas())["pasos"] == self.LECT["pasos"]
+
+    def test_lo_que_se_toca_cambia_y_lo_demas_no(self):
+        from nucleo.revisor.lectura import corregida
+        d = corregida(self.LECT, self._filas({(1, "afirma"): "p² = 2 q²",
+                                              (0, "clase"): "afirma"}))
+        assert d["pasos"][1]["afirma"] == "p² = 2 q²"
+        assert d["pasos"][1]["hechos"] == ["como p/q; al cuadrado"]   # no se partió
+        assert d["pasos"][0]["subclase"] == ""      # cambió la clase: la subclase sobra
+        assert corregida(self.LECT, self._filas())["pasos"][0]["subclase"] == "absurdo"
+
+    def test_la_pagina_usa_la_correccion_y_no_aborta_el_lote(self):
+        fuente = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
+        assert "_lec.corregida(lect, editado.to_dict(\"records\"))" in fuente
+        assert "Sigo con las demás" in fuente

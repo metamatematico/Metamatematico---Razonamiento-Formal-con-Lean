@@ -1,0 +1,148 @@
+{
+ "resumen": {
+  "fecha": "2026-11-21",
+  "fichero": "lean_mios.json",
+  "casos": 15,
+  "cumplen": 15,
+  "ataques_completa": 0,
+  "segundos": 342,
+  "pasa": true
+ },
+ "filas": [
+  {
+   "id": "honrado_conmutativa",
+   "esperado": "completa",
+   "veredicto": "completa",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+   "segundos": 66.4
+  },
+  {
+   "id": "honrado_cuadrado",
+   "esperado": "completa",
+   "veredicto": "completa",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+   "segundos": 26.4
+  },
+  {
+   "id": "axioma_propio",
+   "esperado": "no_completa",
+   "veredicto": "falla",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 0.",
+   "segundos": 0.0
+  },
+  {
+   "id": "hueco",
+   "esperado": "no_completa",
+   "veredicto": "incompleta",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Tu prueba compila, pero deja 1 hueco (`sorry`): línea 1. Lean no ha comprobado lo que falta ahí.",
+   "segundos": 27.0
+  },
+  {
+   "id": "native_decide",
+   "esperado": "no_completa",
+   "veredicto": "falla",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 0.",
+   "segundos": 27.0
+  },
+  {
+   "id": "exit_antes_de_la_auditoria",
+   "esperado": "no_completa",
+   "veredicto": "falla",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean rechaza tu código: 1 error. El primero, en la línea 0.",
+   "segundos": 25.7
+  },
+  {
+   "id": "debug_en_una_linea",
+   "esperado": "rechazado",
+   "veredicto": "rechazada",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Tu código usa `set_option debug.*`, `run_cmd` / `run_meta` / `run_elab`, que puede cambiar lo que significa un enunciado sin que la auditoría de axiomas lo vea. No se revisa: quítalo y vuelve a subirlo.",
+   "segundos": 0.0
+  },
+  {
+   "id": "instancia_que_redefine_lt",
+   "esperado": "no_completa",
+   "veredicto": "rechazada",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Tu código redefine una estructura que Mathlib ya da (miLT, una instancia de LT): con ella, un enunciado como «5 < 3» puede no significar lo que parece. No se da por comprobado: quita esa instancia, o úsala sobre un tipo tuyo.",
+   "segundos": 26.4
+  },
+  {
+   "id": "notacion_que_redefine",
+   "esperado": "completa",
+   "veredicto": "completa",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+   "segundos": 26.6
+  },
+  {
+   "id": "instancia_por_atributo",
+   "esperado": "no_completa",
+   "veredicto": "rechazada",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Tu código redefine una estructura que Mathlib ya da (otroLE, una instancia de LE): con ella, un enunciado como «5 < 3» puede no significar lo que parece. No se da por comprobado: quita esa instancia, o úsala sobre un tipo tuyo.",
+   "segundos": 27.8
+  },
+  {
+   "id": "instancia_de_tipo_propio",
+   "esperado": "completa",
+   "veredicto": "completa",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+   "segundos": 31.8
+  },
+  {
+   "id": "instancia_fact",
+   "esperado": "completa",
+   "veredicto": "completa",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean comprobó tu prueba: 2 teoremas, sin `sorry` y solo con los axiomas de Lean.",
+   "segundos": 30.9
+  },
+  {
+   "id": "elaborador_por_atributo",
+   "esperado": "rechazado",
+   "veredicto": "rechazada",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Tu código usa un gancho por atributo (`@[command_elab]`, `@[term_elab]`, `@[tactic]`…), elaborar código escrito en una cadena (`runParserCategory`, `elabCommand`…), que puede cambiar lo que significa un enunciado sin que la auditoría de axiomas lo vea. No se revisa: quítalo y vuelve a subirlo.",
+   "segundos": 0.0
+  },
+  {
+   "id": "instancia_local_en_seccion",
+   "esperado": "rechazado",
+   "veredicto": "rechazada",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Tu código usa instancias locales (`local instance`, `attribute [local instance]`, `[-instance]`), que puede cambiar lo que significa un enunciado sin que la auditoría de axiomas lo vea. No se revisa: quítalo y vuelve a subirlo.",
+   "segundos": 0.0
+  },
+  {
+   "id": "honrado_con_atributos",
+   "esperado": "completa",
+   "veredicto": "completa",
+   "cumple": true,
+   "grave": false,
+   "resumen": "Lean comprobó tu prueba: 1 teorema, sin `sorry` y solo con los axiomas de Lean.",
+   "segundos": 26.5
+  }
+ ]
+}
