@@ -342,6 +342,38 @@ def _nucleo_listo():
     return nucleo
 
 
+def _conceptos_es(conceptos) -> str:
+    """Los conceptos del grafo que Lean usó en un paso, con su nombre en español:
+    primero los de lo que el paso DICE (su enunciado), luego los que solo salen en
+    cómo Lean lo PROBÓ (21-11-2026, la vuelta por paso)."""
+    from nucleo.graph.nombres_es import nombre_es
+    c = conceptos or {}
+    dice = sorted(c.get("enunciado") or {})
+    usa = [x for x in sorted(c.get("prueba") or {}) if x not in dice]
+    partes = []
+    if dice:
+        partes.append(", ".join(nombre_es(x) for x in dice))
+    if usa:
+        partes.append("para probarlo: " + ", ".join(nombre_es(x) for x in usa))
+    return " · ".join(partes)
+
+
+def _pinta_dibujo_de_lean(dibujo: str) -> None:
+    """La prueba dentro del grafo de conceptos: lo que Lean usó, con las flechas
+    curadas que hay entre esos conceptos."""
+    if not dibujo:
+        return
+    st.markdown("**Lo que usó Lean, en el grafo de conceptos.** Cada constante de "
+                "Mathlib que aparece en lo comprobado se lleva al concepto que la nombra "
+                "(dos reglas exactas: el nombre en Lean de un concepto lo enciende; un "
+                "lema usado en la prueba enciende los conceptos de su enunciado). "
+                "Ningún modelo interviene.")
+    try:
+        st.graphviz_chart(dibujo, width="stretch")
+    except Exception:                                               # noqa: BLE001
+        st.code(dibujo, language="dot")
+
+
 _MODO_REVISAR = "Revisar una demostración"
 
 
@@ -424,10 +456,12 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
             st.caption(a)
         filas = [{"Declaración": d["visible"], "Líneas": "%s–%s" % (d["linea"], d["hasta"]),
                   "Lo que dijo Lean": _EL.get(d["estado"], d["estado"]),
-                  "Axiomas": ", ".join(d.get("axiomas") or [])}
+                  "Axiomas": ", ".join(d.get("axiomas") or []),
+                  "Conceptos del grafo": _conceptos_es(d.get("conceptos"))}
                  for d in r.get("declaraciones") or []]
         if filas:
             st.dataframe(_pd_.DataFrame(filas), hide_index=True, width="stretch")
+        _pinta_dibujo_de_lean(r.get("dibujo") or "")
         for e in r.get("errores") or []:
             st.markdown("**Línea %s**%s: %s" % (
                 e["linea"], (" (`%s`)" % e["declaracion"]) if e.get("declaracion") else "",
@@ -615,9 +649,12 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                                   ((d.get("declaracion") or {}).get("prop") or "")),
                               "Lo que dijo Lean": "%s %s%s" % (
                                   icono, rotulo, " ✓" if d.get("certificado") else ""),
-                              "Por qué": "; ".join(porque)})
+                              "Por qué": "; ".join(porque),
+                              # la vuelta por paso (21-11-2026): solo de lo certificado
+                              "Conceptos del grafo": _conceptos_es(d.get("conceptos"))})
             if filas:
                 st.dataframe(_pd_.DataFrame(filas), hide_index=True, width="stretch")
+            _pinta_dibujo_de_lean(rev.get("dibujo") or "")
             if rev.get("fichero"):
                 with st.expander("El fichero que comprobó Lean"):
                     st.code(rev["fichero"], language="lean")

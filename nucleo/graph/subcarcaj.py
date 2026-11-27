@@ -39,9 +39,24 @@ pantalla y el PDF no enseñen grafos distintos de la misma consulta.
 from __future__ import annotations
 
 import collections
+import functools
 from typing import Iterable, Optional
 
 from nucleo.graph.nombres_es import nombre_es
+
+
+@functools.lru_cache(maxsize=1)
+def grafo_del_runtime():
+    """El grafo de conceptos del runtime, sin modelo ni Núcleo entero (0,6 s, una
+    vez por proceso): como lo lee `cifras.cifras_del_grafo`. Para dibujar lo que
+    usó Lean donde no hay un Núcleo a mano (el camino Lean del revisor, los
+    bancos)."""
+    from nucleo.core import Nucleo
+    from nucleo.graph.category import SkillCategory
+    n = Nucleo.__new__(Nucleo)
+    n._graph = SkillCategory()
+    Nucleo._load_foundational_skills(n)
+    return n._graph
 
 #: cuántos nodos caben en una figura sin que deje de leerse. Los que no caben
 #: se cuentan en `omitidos` y el informe los lista con palabras.

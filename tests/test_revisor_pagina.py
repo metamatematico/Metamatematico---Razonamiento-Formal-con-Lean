@@ -133,6 +133,35 @@ class TestElInforme:
         fuente = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
         assert "_frase_de_estructura(pid)" in fuente
 
+    def test_el_informe_dice_lo_que_uso_lean_paso_a_paso_y_lo_dibuja(self):
+        """La vuelta por paso (21-11-2026): la tabla de conceptos de cada paso
+        certificado y la prueba dentro del grafo, por el mismo `componer` que mide
+        las figuras; si una figura no pasa, va en tabla con lo mismo."""
+        from nucleo.graph import subcarcaj as sc
+        from nucleo.revisor.informe import InformeDeRevision
+        rev = self._rev()
+        rev["decisiones"]["p1"]["conceptos"] = {
+            "enunciado": {"elementary-number-theory": ["Nat.Prime"]},
+            "prueba": {"finite-sums": ["Finset.sum"]}}
+        deco = {"disponible": True, "declaraciones": ["paso_p1"],
+                "enunciado": {"elementary-number-theory": ["Nat.Prime"]},
+                "prueba": {"finite-sums": ["Finset.sum"]}}
+        rev["en_el_grafo"] = sc.de_lean(sc.grafo_del_runtime(), deco)
+        inf = InformeDeRevision("p.pdf", [({"titulo": "Lema 1"}, rev)])
+        tex = inf.tex()
+        assert "Lo que usó Lean, paso a paso, en el grafo de conceptos" in tex
+        assert "Teoría elemental de números" in tex and "para probarlo: Sumas" in tex
+        assert len(inf.figuras) == 1 and "Figura 1." in tex
+        tex2 = inf.tex(sin_figura={"r1"})              # la figura no pasó: tabla
+        assert len(inf.figuras) == 0 and "Figura 1." not in tex2
+        assert "Concepto" in tex2 and "Teoría elemental de números" in tex2
+
+    def test_la_pagina_ensena_los_conceptos_y_el_dibujo_en_los_dos_caminos(self):
+        f = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
+        assert f.count('"Conceptos del grafo": _conceptos_es(d.get("conceptos"))') == 2
+        assert '_pinta_dibujo_de_lean(r.get("dibujo") or "")' in f
+        assert '_pinta_dibujo_de_lean(rev.get("dibujo") or "")' in f
+
     def test_el_camino_lean_tiene_su_tabla_de_declaraciones(self):
         from nucleo.revisor.informe import InformeDeRevision
         lean = {"veredicto": "falla", "resumen": "Lean rechaza tu código: 1 error.",

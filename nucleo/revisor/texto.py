@@ -58,9 +58,47 @@ class RevisionTexto:
     gasto: list = field(default_factory=list)
     segundos: float = 0.0
     avisos: list = field(default_factory=list)
+    #: LA VUELTA (21-11-2026): lo que Lean usó en la prueba entera, llevado al grafo
+    #: (`codificacion.decodificar`), su subcarcaj para el PDF y su dibujo (DOT)
+    lo_que_lean_uso: dict = field(default_factory=dict)
+    en_el_grafo: Optional[dict] = None
+    dibujo: str = ""
 
     def a_dict(self) -> dict:
         return asdict(self)
+
+
+def la_vuelta(decisiones: dict, crudo: Optional[dict], entera: list, grafo=None) -> tuple:
+    """LA VUELTA, PASO A PASO (21-11-2026, a petición del usuario): qué conceptos
+    del grafo usó Lean en cada paso CERTIFICADO, con las dos reglas exactas de la
+    consulta (`codificacion.decodificar`, sembrando solo desde la declaración de
+    ese paso: sus auxiliares se despliegan igual), y la prueba entera dentro del
+    grafo, sembrada desde `entera` (la composición si está certificada; si no, los
+    pasos certificados). Devuelve (lo decodificado, su subcarcaj, su dibujo DOT).
+    Ningún modelo lo lee: es para la persona."""
+    from nucleo.graph import codificacion as cod
+    crudo = crudo or {}
+    if not crudo.get("completa"):
+        return {}, None, ""
+    certificadas = []
+    for d in decisiones.values():
+        n = (d.declaracion or {}).get("nombre")
+        if not (d.certificado and n):
+            continue
+        de = cod.decodificar(crudo, solo=[n])
+        if de.get("disponible"):
+            d.conceptos = {"enunciado": de["enunciado"], "prueba": de["prueba"]}
+            certificadas.append(n)
+    toda = cod.decodificar(crudo, solo=entera or certificadas)
+    if not toda.get("disponible") or not cod.nodos_de(toda):
+        return (toda if toda.get("disponible") else {}), None, ""
+    try:
+        from nucleo.graph import subcarcaj as sc
+        g = grafo if grafo is not None else sc.grafo_del_runtime()
+        return toda, sc.de_lean(g, toda), cod.dibujo(g, [], toda)
+    except Exception as e:                                      # noqa: BLE001
+        logger.debug("revisor: no se dibujó lo que usó Lean (%s)", e)
+        return toda, None, ""
 
 
 def _ruta_grabacion() -> str:
@@ -266,7 +304,7 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
         return rev
     try:
         return await _revisar_con_lean(lectura, formal, texto, nombre, gasto, t0, cliente,
-                                       sesion, grabar)
+                                       sesion, grabar, grafo=getattr(nucleo, "_graph", None))
     except Exception as e:                                      # noqa: BLE001
         # 21-11-2026 (la revisión adversarial): si algo lanzaba aquí —la sesión de
         # Lean muerta a mitad, un fallo nuestro al montar el fichero—, no se
@@ -283,8 +321,8 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
 
 
 async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre: str,
-                            gasto: list, t0: float, cliente, sesion, grabar: bool
-                            ) -> RevisionTexto:
+                            gasto: list, t0: float, cliente, sesion, grabar: bool,
+                            grafo=None) -> RevisionTexto:
     """Todo lo de después de formalizar: la base, la pasada previa, cada paso, el
     enunciado y el fichero final. Con UN plazo para todo (21-11-2026: el de
     `decidir` dejaba fuera la pasada previa y el enunciado)."""
@@ -396,6 +434,10 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
                 d.nota = ("Lo que este paso tiene delante parece contradecirse, pero puede "
                           "ser solo por la aritmética de Lean (%s): no se decide."
                           % ", ".join(r for r in riesgos if r in dec.ARITMETICA))
+    # lo que Lean usó en cada paso certificado y en la prueba entera, al grafo
+    lo_usado, en_el_grafo, dibujo = la_vuelta(
+        decisiones, getattr(result, "constantes", None),
+        ["por_tus_pasos"] if cert.get("composicion_certificada") else [], grafo)
     fuentes = tuple(fu or c_id for c_id, _p, fu in formal.citados)
     from nucleo.revisor.formal import avisos_de_citas, citas_que_no_valen
     sin_hip = tuple(fu for _id, fu, _m in citas_que_no_valen(formal))
@@ -411,7 +453,8 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
                         composicion=compuesto, motivo_composicion=motivo_comp,
                         modulos=modulos, fichero=texto_lean,
                         testigo_del_enunciado=testigo if enun == "falso" else {},
-                        gasto=gasto, segundos=round(time.time() - t0, 1), avisos=avisos)
+                        gasto=gasto, segundos=round(time.time() - t0, 1), avisos=avisos,
+                        lo_que_lean_uso=lo_usado, en_el_grafo=en_el_grafo, dibujo=dibujo)
     if grabar:
         _grabar(rev, texto, nombre)
     return rev

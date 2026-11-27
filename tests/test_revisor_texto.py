@@ -1702,3 +1702,52 @@ def test_lo_que_cita_un_obtiene_que_no_se_sigue_se_arrastra():
     propagar(lect, dd, solo_certificados=True)
     assert dd["p3"].estado == "depende_de_falso"           # cita p2
     assert dd["p4"].estado == "depende_de_falso" and "p3" in dd["p4"].nota   # cita p3
+
+
+# ═══ la vuelta por paso (21-11-2026, a petición del usuario) ═══════════════════
+#: lo que Lean diría de un fichero con dos pasos y su composición; las anclas son
+#: de verdad: `Nat.Prime` enciende la teoría elemental de números y `Finset.sum`,
+#: las sumas finitas. El `_proof_1` es una auxiliar: no siembra, pero se despliega
+CRUDO_VUELTA = {
+    "completa": True, "lemas": {}, "clases": {}, "modulos": {},
+    "declaraciones": {
+        "paso_p1": {"clase": "T", "enunciado": ["Nat.Prime"], "prueba": ["paso_p1._proof_1"]},
+        "paso_p1._proof_1": {"clase": "T", "enunciado": [], "prueba": ["Finset.sum"]},
+        "paso_p2": {"clase": "T", "enunciado": ["Finset.sum"], "prueba": ["sorryAx"]},
+        "por_tus_pasos": {"clase": "T", "enunciado": ["Nat.Prime"],
+                          "prueba": ["paso_p1", "paso_p2"]}}}
+
+
+def test_decodificar_por_paso_siembra_solo_desde_su_declaracion():
+    from nucleo.graph.codificacion import decodificar
+    uno = decodificar(CRUDO_VUELTA, solo=["paso_p1"])
+    assert uno["enunciado"] == {"elementary-number-theory": ["Nat.Prime"]}
+    assert uno["prueba"] == {"finite-sums": ["Finset.sum"]}       # por su auxiliar
+    dos = decodificar(CRUDO_VUELTA, solo=["paso_p2"])
+    assert dos["enunciado"] == {"finite-sums": ["Finset.sum"]} and dos["con_sorry"]
+    # la composición llega a lo de sus pasos; sin `solo`, lo de siempre
+    toda = decodificar(CRUDO_VUELTA, solo=["por_tus_pasos"])
+    assert set(toda["enunciado"]) | set(toda["prueba"]) == {"elementary-number-theory",
+                                                            "finite-sums"}
+    assert decodificar(CRUDO_VUELTA, solo=["no_existe"])["disponible"] is False
+    assert decodificar(CRUDO_VUELTA)["declaraciones"] == sorted(
+        ["paso_p1", "paso_p2", "por_tus_pasos"])
+
+
+def test_la_vuelta_pone_los_conceptos_de_cada_paso_certificado():
+    from nucleo.revisor.decidir import Decision
+    from nucleo.revisor.texto import la_vuelta
+    dd = {"p1": Decision("p1", "se_sigue", certificado=True,
+                         declaracion={"nombre": "paso_p1"}),
+          "p2": Decision("p2", "no_decidido", declaracion={"nombre": "paso_p2"})}
+    toda, sub, dibujo = la_vuelta(dd, CRUDO_VUELTA, [])
+    assert dd["p1"].conceptos == {"enunciado": {"elementary-number-theory": ["Nat.Prime"]},
+                                  "prueba": {"finite-sums": ["Finset.sum"]}}
+    assert dd["p2"].conceptos == {}                    # sin certificar, nada
+    assert {n["id"] for n in sub["nodos"]} == {"elementary-number-theory", "finite-sums"}
+    assert dibujo.startswith("digraph lo_que_lean_uso")
+    # con la composición certificada, la prueba entera sale de ella
+    toda2, _s, _d = la_vuelta(dd, CRUDO_VUELTA, ["por_tus_pasos"])
+    assert toda2["declaraciones"] == ["por_tus_pasos"]
+    # sin la lectura entera de Lean, nada (no se inventa)
+    assert la_vuelta(dd, dict(CRUDO_VUELTA, completa=False), []) == ({}, None, "")

@@ -145,6 +145,8 @@ class Declaracion:
     huecos: list = field(default_factory=list)
     depende_de: list = field(default_factory=list)
     ajenos: list = field(default_factory=list)
+    #: los conceptos del grafo que Lean usó en ESTA declaración (21-11-2026)
+    conceptos: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -163,6 +165,9 @@ class RevisionLean:
     segundos: float = 0.0
     #: lo que Lean usó, llevado al grafo de conceptos (`codificacion.decodificar`)
     conceptos: dict = field(default_factory=dict)
+    #: su subcarcaj (para el PDF) y su dibujo (DOT, para la página)
+    en_el_grafo: Optional[dict] = None
+    dibujo: str = ""
 
     def a_dict(self) -> dict:
         return asdict(self)
@@ -527,11 +532,24 @@ async def revisar(codigo: str, cliente=None, con_metas: bool = True) -> Revision
     rev = RevisionLean(veredicto=ver, resumen=resumen, declaraciones=decls,
                        errores=errores, avisos=avisos, codigo=codigo,
                        lineas_puestas=desplazamiento)
-    # lo que Lean usó, al grafo: gratis, del mismo compilado
+    # lo que Lean usó, al grafo: gratis, del mismo compilado. Declaración por
+    # declaración (las completas) y el fichero entero, que además se dibuja: antes
+    # se calculaba y no se enseñaba en ninguna parte (21-11-2026)
     try:
-        from nucleo.graph.codificacion import decodificar
-        if getattr(result, "constantes", None):
-            rev.conceptos = decodificar(result.constantes)
+        from nucleo.graph import codificacion as cod
+        crudo = getattr(result, "constantes", None)
+        if crudo:
+            rev.conceptos = cod.decodificar(crudo)
+            for d in decls:
+                if d.estado == "completa":
+                    de = cod.decodificar(crudo, solo=[d.nombre])
+                    if de.get("disponible"):
+                        d.conceptos = {"enunciado": de["enunciado"], "prueba": de["prueba"]}
+            if rev.conceptos.get("disponible") and cod.nodos_de(rev.conceptos):
+                from nucleo.graph import subcarcaj as sc
+                g = sc.grafo_del_runtime()
+                rev.en_el_grafo = sc.de_lean(g, rev.conceptos)
+                rev.dibujo = cod.dibujo(g, [], rev.conceptos)
     except Exception as e:                                      # noqa: BLE001
         logger.debug("revisor: no se decodificó (%s)", e)
     # las metas de los huecos, con un segundo compilado que no decide nada
