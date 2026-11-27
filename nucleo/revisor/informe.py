@@ -84,7 +84,52 @@ class InformeDeRevision:
         return ("\\begin{veredicto}{%s}{%s}\n%s\n\\end{veredicto}\n"
                 % (color, texto(titulo), cuerpo))
 
-    def _seccion_lean(self) -> list:
+    # ── LA VUELTA (21-11-2026): lo que usó Lean, en el grafo de conceptos ─────
+    @staticmethod
+    def _conceptos(conceptos: Optional[dict]) -> str:
+        from nucleo.graph.nombres_es import nombre_es
+        c = conceptos or {}
+        dice = sorted(c.get("enunciado") or {})
+        usa = [x for x in sorted(c.get("prueba") or {}) if x not in dice]
+        partes = [", ".join(nombre_es(x) for x in dice)] if dice else []
+        if usa:
+            partes.append("para probarlo: " + ", ".join(nombre_es(x) for x in usa))
+        return " · ".join(partes)
+
+    def _figura(self, sub: Optional[dict], clave: str, pie: str, altos=None,
+                sin_figura=()) -> str:
+        """El subcarcaj de lo que usó Lean, con su leyenda: por `componer`, que mide
+        las cajas que dibujó LaTeX y, si algo pisa algo, lo rehace o lo cambia por
+        una tabla con lo mismo (como el informe de una consulta)."""
+        if not sub or not sub.get("nodos"):
+            return ""
+        if clave in sin_figura:
+            filas = ["%s & %s \\\\" % (texto(n.get("es") or n["id"]),
+                                       texto(", ".join(n.get("por") or [])))
+                     for n in sub["nodos"]]
+            filas += ["%s & %s \\\\" % (texto("flecha"), texto("%s → %s" % (f["de"], f["a"])))
+                      for f in sub.get("flechas") or []]
+            return (_tabla_larga("\\footnotesize", (0.35, 0.65), ("Concepto", "Por"), filas)
+                    + "{\\small\\raggedright %s\\par}" % texto(pie))
+        fig = gt.figura(sub, clave, con_motivo=True, altos=(altos or {}).get(clave))
+        if not fig:
+            return ""
+        self.figuras.append(fig)
+        return ("\\par\\medskip\\noindent\\begin{minipage}{\\linewidth}\\centering\n"
+                + fig["tex"]
+                + "\n\\par\\medskip\n{\\footnotesize\\raggedright\\color{tinta2} "
+                + gt.leyenda(fig) + "\\par}\n\\smallskip\n"
+                + "{\\small\\raggedright\\textbf{Figura %d.} %s\\par}\n"
+                % (len(self.figuras), texto(pie))
+                + "\\end{minipage}\\par\\medskip\n")
+
+    _LA_VUELTA = ("Cada constante de Mathlib que aparece en lo que Lean comprobó se lleva al "
+                  "concepto del grafo que la nombra, con dos reglas exactas: el nombre en Lean "
+                  "de un concepto lo enciende, y un lema usado en la prueba enciende los "
+                  "conceptos de su enunciado. Ningún modelo interviene; solo cuenta lo "
+                  "certificado.")
+
+    def _seccion_lean(self, altos=None, sin_figura=()) -> list:
         from nucleo.revisor.lean_ajeno import ESTADOS
         c, r = self.conv, self.lean
         titulo, color = VEREDICTO_LEAN.get(r.get("veredicto"), ("Revisión", "gris"))
@@ -103,6 +148,20 @@ class InformeDeRevision:
         out.append(_tabla_larga("\\footnotesize", (0.30, 0.10, 0.25, 0.35),
                                 ("Declaración", "Líneas", "Lo que dijo Lean",
                                  "Axiomas de los que depende"), filas))
+        usadas = [d for d in r.get("declaraciones") or [] if self._conceptos(d.get("conceptos"))]
+        if usadas or (r.get("en_el_grafo") or {}).get("nodos"):
+            out.append("\\subsection*{Lo que usó Lean, en el grafo de conceptos}")
+            out.append(texto(self._LA_VUELTA))
+            if usadas:
+                out.append(_tabla_larga(
+                    "\\footnotesize", (0.30, 0.70), ("Declaración", "Conceptos del grafo"),
+                    ["%s & %s \\\\" % (codigo_en_linea(d.get("visible") or d.get("nombre") or ""),
+                                       texto(self._conceptos(d.get("conceptos"))))
+                     for d in usadas]))
+            out.append(self._figura(r.get("en_el_grafo"), "lean",
+                                    "Tu código dentro del grafo de conceptos: lo que usó Lean, "
+                                    "con las flechas curadas que hay entre esos conceptos.",
+                                    altos, sin_figura))
         if r.get("errores"):
             out.append("\\subsection*{Dónde falla, y con qué meta}")
             for e in r["errores"]:
@@ -118,7 +177,8 @@ class InformeDeRevision:
                 out.append(bloque_de_codigo(meta, "lean"))
         return out
 
-    def _seccion_prueba(self, k: int, pieza: dict, rev: dict) -> list:
+    def _seccion_prueba(self, k: int, pieza: dict, rev: dict, altos=None,
+                        sin_figura=()) -> list:
         from nucleo.revisor.decidir import ESTADOS, frase_de_estructura
         c = self.conv
         titulo = pieza.get("titulo") or "Prueba %d" % k
@@ -197,6 +257,21 @@ class InformeDeRevision:
         if rev.get("motivo_composicion"):
             out.append("{\\footnotesize\\color{tinta2}Composición de los pasos: %s.\\par}"
                        % texto(rev["motivo_composicion"]))
+        # LA VUELTA, PASO A PASO (21-11-2026): solo de lo certificado
+        con_conceptos = [(pid, d) for pid, d in (rev.get("decisiones") or {}).items()
+                         if self._conceptos(d.get("conceptos"))]
+        if con_conceptos or (rev.get("en_el_grafo") or {}).get("nodos"):
+            out.append("\\subsection*{Lo que usó Lean, paso a paso, en el grafo de conceptos}")
+            out.append(texto(self._LA_VUELTA))
+            if con_conceptos:
+                out.append(_tabla_larga(
+                    "\\footnotesize", (0.12, 0.88), ("Paso", "Conceptos del grafo"),
+                    ["%s & %s \\\\" % (texto(pid), texto(self._conceptos(d.get("conceptos"))))
+                     for pid, d in con_conceptos]))
+            out.append(self._figura(rev.get("en_el_grafo"), "r%d" % k,
+                                    "La prueba dentro del grafo de conceptos: lo que usó Lean en "
+                                    "lo certificado, con las flechas curadas que hay entre esos "
+                                    "conceptos.", altos, sin_figura))
         if rev.get("fichero"):
             out.append("\\subsection*{El fichero que comprobó Lean}")
             out.append("Cada paso es una declaración con lo que tiene delante; cada "
@@ -208,6 +283,8 @@ class InformeDeRevision:
     # ── el documento ────────────────────────────────────────────────────────
     def tex(self, literales=(), todo_literal: bool = False, altos=None, sin_figura=()) -> str:
         self.conv = c = Conversor(literales=literales, todo_literal=todo_literal)
+        # `componer` llama a `tex` una vez por compilado: las figuras, de cero
+        self.figuras = []
         datos = [_fecha(self.momento)]
         if self.modelo:
             datos.append("modelo: %s" % texto(self.modelo))
@@ -233,9 +310,9 @@ class InformeDeRevision:
             out.append(_tabla_larga("\\small", (0.06, 0.30, 0.32, 0.32),
                                     ("Nº", "Enunciado", "La prueba", "El enunciado"), filas))
         if self.lean:
-            out += self._seccion_lean()
+            out += self._seccion_lean(altos, sin_figura)
         for k, (pieza, rev) in enumerate(self.revisiones, 1):
-            out += self._seccion_prueba(k, pieza, rev)
+            out += self._seccion_prueba(k, pieza, rev, altos, sin_figura)
         if self.gasto:
             out.append("\\section*{Lo que gastó}")
             out.append(texto(self.gasto))
@@ -293,7 +370,14 @@ def _pdf_sencillo(adjunto: str, revisiones: list, lean: Optional[dict] = None) -
                                              VEREDICTO_PRUEBA.get(rev.get("veredicto_prueba"),
                                                                   ("—",))[0]), 100)
         lineas += textwrap.wrap(rev.get("resumen") or "", 96, initial_indent="   ",
-                                subsequent_indent="   ") + [""]
+                                subsequent_indent="   ")
+        # la vuelta por paso, también aquí: el PDF sin LaTeX dice lo mismo
+        for pid, d in (rev.get("decisiones") or {}).items():
+            dicho = InformeDeRevision._conceptos(d.get("conceptos"))
+            if dicho:
+                lineas += textwrap.wrap("%s · conceptos: %s" % (pid, dicho), 96,
+                                        initial_indent="   ", subsequent_indent="     ")
+        lineas.append("")
     fuente = next((p for p in _fuentes_unicode() if os.path.exists(p)), None)
     d, pag, y = fitz.open(), None, 0
     for linea in lineas:

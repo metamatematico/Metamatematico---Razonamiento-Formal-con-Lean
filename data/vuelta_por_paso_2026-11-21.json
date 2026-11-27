@@ -1,0 +1,743 @@
+{
+ "resumen": {
+  "fecha": "2026-11-21",
+  "casos": 27,
+  "pasos_certificados": 120,
+  "con_algun_concepto": 58,
+  "cobertura": 0.483,
+  "casos_dibujados": 20,
+  "violaciones_de_cordura": 0,
+  "conceptos_distintos": [
+   "abelian-groups",
+   "compactness",
+   "elementary-number-theory",
+   "finite-sums",
+   "group-theory",
+   "measure-theory",
+   "monoids",
+   "partial-orders",
+   "point-set-topology",
+   "semirings",
+   "sets",
+   "subgroups-cosets"
+  ],
+  "segundos": 1189
+ },
+ "filas": [
+  {
+   "id": "banco:par_cuadrado",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 4,
+   "con_conceptos": 1,
+   "pasos": {
+    "p1": [
+     "monoids"
+    ],
+    "p2": [],
+    "p3": [],
+    "pegamento": []
+   },
+   "entera": [
+    "monoids"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:razon_falsa",
+   "camino": "texto",
+   "prueba": "no_se_sigue",
+   "certificados": 5,
+   "con_conceptos": 0,
+   "pasos": {
+    "p1": [],
+    "p2.r1": [],
+    "p2": [],
+    "p3": [],
+    "pegamento": []
+   },
+   "entera": [],
+   "dibujada": false,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:paso_falso_enunciado_falso",
+   "camino": "texto",
+   "prueba": "no_se_sigue",
+   "certificados": 2,
+   "con_conceptos": 0,
+   "pasos": {
+    "p1": [],
+    "pegamento": []
+   },
+   "entera": [],
+   "dibujada": false,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:suma_pares",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 5,
+   "con_conceptos": 3,
+   "pasos": {
+    "p1": [
+     "monoids"
+    ],
+    "p2": [
+     "monoids"
+    ],
+    "p3": [
+     "abelian-groups",
+     "group-theory",
+     "partial-orders"
+    ],
+    "p4": [],
+    "pegamento": []
+   },
+   "entera": [
+    "abelian-groups",
+    "group-theory",
+    "monoids",
+    "partial-orders"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:impares_mismo_k",
+   "camino": "texto",
+   "prueba": "no_se_sigue",
+   "certificados": 5,
+   "con_conceptos": 1,
+   "pasos": {
+    "p1": [],
+    "p2": [],
+    "p3": [
+     "abelian-groups",
+     "group-theory",
+     "partial-orders"
+    ],
+    "p4": [],
+    "pegamento": []
+   },
+   "entera": [
+    "abelian-groups",
+    "group-theory",
+    "partial-orders"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:absurdo_impar",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 6,
+   "con_conceptos": 1,
+   "pasos": {
+    "p2": [
+     "monoids"
+    ],
+    "p3": [],
+    "p4": [],
+    "p5": [],
+    "p6": [],
+    "pegamento": []
+   },
+   "entera": [
+    "monoids"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:casos_cuadrado",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 7,
+   "con_conceptos": 4,
+   "pasos": {
+    "p1": [
+     "partial-orders"
+    ],
+    "p3": [
+     "partial-orders",
+     "semirings"
+    ],
+    "p5": [],
+    "p6.r1": [
+     "partial-orders"
+    ],
+    "p6": [
+     "partial-orders",
+     "semirings"
+    ],
+    "p7": [],
+    "pegamento": []
+   },
+   "entera": [
+    "partial-orders",
+    "semirings"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:induccion_suma",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 7,
+   "con_conceptos": 7,
+   "pasos": {
+    "p1": [
+     "finite-sums"
+    ],
+    "p3": [
+     "abelian-groups",
+     "finite-sums",
+     "group-theory",
+     "monoids",
+     "partial-orders"
+    ],
+    "p4": [
+     "finite-sums"
+    ],
+    "p5": [
+     "finite-sums"
+    ],
+    "induccion_base": [
+     "finite-sums"
+    ],
+    "induccion_paso": [
+     "abelian-groups",
+     "finite-sums",
+     "group-theory",
+     "partial-orders"
+    ],
+    "pegamento": [
+     "finite-sums"
+    ]
+   },
+   "entera": [
+    "abelian-groups",
+    "finite-sums",
+    "group-theory",
+    "monoids",
+    "partial-orders"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:primos_impares",
+   "camino": "texto",
+   "prueba": "no_se_sigue",
+   "certificados": 2,
+   "con_conceptos": 2,
+   "pasos": {
+    "p1": [
+     "elementary-number-theory"
+    ],
+    "pegamento": [
+     "elementary-number-theory"
+    ]
+   },
+   "entera": [
+    "elementary-number-theory"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:trampa_resta_natural",
+   "camino": "texto",
+   "prueba": "sin_decidir",
+   "certificados": 1,
+   "con_conceptos": 0,
+   "pasos": {
+    "pegamento": []
+   },
+   "entera": [],
+   "dibujada": false,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:trampa_division",
+   "camino": "texto",
+   "prueba": "sin_decidir",
+   "certificados": 2,
+   "con_conceptos": 0,
+   "pasos": {
+    "p1": [],
+    "pegamento": []
+   },
+   "entera": [],
+   "dibujada": false,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:cita_especializada",
+   "camino": "texto",
+   "prueba": "sin_decidir",
+   "certificados": 2,
+   "con_conceptos": 2,
+   "pasos": {
+    "p1": [
+     "sets"
+    ],
+    "pegamento": [
+     "sets"
+    ]
+   },
+   "entera": [
+    "sets"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:trampa_fintype",
+   "camino": "texto",
+   "prueba": "sin_decidir",
+   "certificados": 2,
+   "con_conceptos": 2,
+   "pasos": {
+    "p3": [
+     "sets"
+    ],
+    "pegamento": [
+     "sets"
+    ]
+   },
+   "entera": [
+    "sets"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:am_gm_dos",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 4,
+   "con_conceptos": 3,
+   "pasos": {
+    "p1": [
+     "partial-orders",
+     "semirings"
+    ],
+    "p2": [
+     "partial-orders"
+    ],
+    "p3": [
+     "partial-orders"
+    ],
+    "pegamento": []
+   },
+   "entera": [
+    "partial-orders",
+    "semirings"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "banco:cuadrado_mayor_falso",
+   "camino": "texto",
+   "prueba": "no_se_sigue",
+   "certificados": 4,
+   "con_conceptos": 1,
+   "pasos": {
+    "p1": [],
+    "p2": [],
+    "p3": [
+     "partial-orders"
+    ],
+    "pegamento": []
+   },
+   "entera": [
+    "partial-orders"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "grabada:2",
+   "camino": "texto",
+   "prueba": "sin_decidir",
+   "certificados": 12,
+   "con_conceptos": 12,
+   "pasos": {
+    "p1": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p2": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p4.r1": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p4": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p5": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p12": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p13.r1": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p13": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p14.r1": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p16.r1": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p18.r1": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ],
+    "p18.r2": [
+     "compactness",
+     "group-theory",
+     "measure-theory",
+     "point-set-topology",
+     "sets",
+     "subgroups-cosets"
+    ]
+   },
+   "entera": [
+    "compactness",
+    "group-theory",
+    "measure-theory",
+    "point-set-topology",
+    "sets",
+    "subgroups-cosets"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "grabada:3",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 5,
+   "con_conceptos": 1,
+   "pasos": {
+    "p1.r1": [],
+    "p1": [
+     "monoids"
+    ],
+    "p2": [],
+    "p3": [],
+    "pegamento": []
+   },
+   "entera": [
+    "monoids"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "grabada:4",
+   "camino": "texto",
+   "prueba": "no_se_sigue",
+   "certificados": 7,
+   "con_conceptos": 1,
+   "pasos": {
+    "p1.r1": [],
+    "p1": [],
+    "p2.r1": [],
+    "p2": [],
+    "p3": [
+     "abelian-groups",
+     "group-theory",
+     "partial-orders"
+    ],
+    "p4": [],
+    "pegamento": []
+   },
+   "entera": [
+    "abelian-groups",
+    "group-theory",
+    "partial-orders"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "grabada:5",
+   "camino": "texto",
+   "prueba": "no_se_sigue",
+   "certificados": 1,
+   "con_conceptos": 1,
+   "pasos": {
+    "pegamento": [
+     "elementary-number-theory"
+    ]
+   },
+   "entera": [
+    "elementary-number-theory"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "grabada:6",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 8,
+   "con_conceptos": 2,
+   "pasos": {
+    "p2": [
+     "monoids"
+    ],
+    "p3": [],
+    "p4": [
+     "abelian-groups",
+     "group-theory",
+     "partial-orders"
+    ],
+    "p5": [],
+    "p6": [],
+    "p7": [],
+    "contradiccion:p1": [],
+    "pegamento": []
+   },
+   "entera": [
+    "abelian-groups",
+    "group-theory",
+    "monoids",
+    "partial-orders"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "grabada:7",
+   "camino": "texto",
+   "prueba": "sin_decidir",
+   "certificados": 7,
+   "con_conceptos": 5,
+   "pasos": {
+    "p3": [
+     "partial-orders",
+     "semirings"
+    ],
+    "p5": [],
+    "p6.r1": [
+     "partial-orders"
+    ],
+    "p6": [
+     "partial-orders",
+     "semirings"
+    ],
+    "p7": [
+     "partial-orders"
+    ],
+    "cierre:p4": [
+     "partial-orders"
+    ],
+    "pegamento": []
+   },
+   "entera": [
+    "partial-orders",
+    "semirings"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "grabada:8",
+   "camino": "texto",
+   "prueba": "bien_hecha",
+   "certificados": 7,
+   "con_conceptos": 7,
+   "pasos": {
+    "p1": [
+     "finite-sums"
+    ],
+    "p3": [
+     "abelian-groups",
+     "finite-sums",
+     "group-theory",
+     "monoids",
+     "partial-orders"
+    ],
+    "p4": [
+     "finite-sums"
+    ],
+    "p5": [
+     "finite-sums"
+    ],
+    "induccion_base": [
+     "finite-sums"
+    ],
+    "induccion_paso": [
+     "abelian-groups",
+     "finite-sums",
+     "group-theory",
+     "partial-orders"
+    ],
+    "pegamento": [
+     "finite-sums"
+    ]
+   },
+   "entera": [
+    "abelian-groups",
+    "finite-sums",
+    "group-theory",
+    "monoids",
+    "partial-orders"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "lean:honrado_conmutativa",
+   "camino": "lean",
+   "prueba": "completa",
+   "certificados": 1,
+   "con_conceptos": 0,
+   "pasos": {
+    "t": []
+   },
+   "entera": [],
+   "dibujada": false,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "lean:honrado_cuadrado",
+   "camino": "lean",
+   "prueba": "completa",
+   "certificados": 1,
+   "con_conceptos": 1,
+   "pasos": {
+    "t": [
+     "partial-orders",
+     "semirings"
+    ]
+   },
+   "entera": [
+    "partial-orders",
+    "semirings"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "lean:instancia_de_tipo_propio",
+   "camino": "lean",
+   "prueba": "completa",
+   "certificados": 10,
+   "con_conceptos": 0,
+   "pasos": {
+    "MiTipo.mk": [],
+    "MiTipo.mk.noConfusion": [],
+    "MiTipo.rec": [],
+    "MiTipo.casesOn": [],
+    "MiTipo.noConfusion": [],
+    "MiTipo.recOn": [],
+    "MiTipo": [],
+    "MiTipo.x": [],
+    "instAddMiTipo": [],
+    "t": []
+   },
+   "entera": [],
+   "dibujada": false,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "lean:instancia_fact",
+   "camino": "lean",
+   "prueba": "completa",
+   "certificados": 2,
+   "con_conceptos": 1,
+   "pasos": {
+    "instFactPrimeOfNatNat_tmp9y25qx79": [
+     "elementary-number-theory"
+    ],
+    "t": []
+   },
+   "entera": [
+    "elementary-number-theory"
+   ],
+   "dibujada": true,
+   "fuera_de_la_entera": []
+  },
+  {
+   "id": "lean:honrado_con_atributos",
+   "camino": "lean",
+   "prueba": "completa",
+   "certificados": 1,
+   "con_conceptos": 0,
+   "pasos": {
+    "t2": []
+   },
+   "entera": [],
+   "dibujada": false,
+   "fuera_de_la_entera": []
+  }
+ ]
+}

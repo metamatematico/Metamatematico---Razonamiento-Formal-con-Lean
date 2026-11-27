@@ -1484,7 +1484,7 @@ with tab_estado:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1907", "93 suites")
+    col3.metric("Tests", "1912", "93 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
@@ -1960,13 +1960,18 @@ with tab_medic:
                   f"{_fb['morfismos_de_orden']}",
                   f"generan {_fb['relaciones_entre_areas_por_clausura']} "
                   "relaciones por clausura")
+        # «el 93 % de los objetos» estaba escrito a mano, sin fuente en el repo y
+        # en otra unidad: lo medido es por PAR (objeto, área estrictamente por
+        # debajo) y sale de la medición (27-11-2026, el recorrido de la app)
+        _sin = (_fb.get("por_que_falla") or {}).get("sin soporte del area de abajo", 0)
         st.error(
             "**Peor que el azar**, y la razón está medida: esos "
             f"{_fb['morfismos_que_cruzan']} morfismos generan "
             f"{_fb['relaciones_entre_areas_por_clausura']} relaciones entre "
-            "áreas al cerrar transitivamente. La base **afirma de más**, y el "
-            "93 % de los objetos no tiene ni un concepto del área de abajo por "
-            "debajo.")
+            "áreas al cerrar transitivamente. La base **afirma de más**: en "
+            f"{_sin} de los {_fb['pares']} pares (objeto, área de abajo) "
+            f"—el {100 * _sin / max(1, _fb['pares']):.1f} %— no hay ni un concepto "
+            "del área de abajo por debajo del objeto.")
         # ESTA LINEA DECIA «faltan morfismos que crucen», Y EL PROPIO REPO LO
         # REFUTA. `scripts/base_no_es_un_orden.py` demuestra que la clausura
         # transitiva es monotona: una arista nueva solo puede AÑADIR

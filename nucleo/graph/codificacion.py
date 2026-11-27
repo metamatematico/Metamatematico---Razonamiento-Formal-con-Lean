@@ -257,8 +257,14 @@ def _cierre(semillas: Iterable, declaraciones: dict, de_la_prueba: bool) -> set:
     return fuera
 
 
-def decodificar(crudo: Optional[dict]) -> dict:
+def decodificar(crudo: Optional[dict], solo: Optional[Iterable[str]] = None) -> dict:
     """De lo que Lean dijo (`constantes_usadas.leer`) a los nodos del grafo.
+
+    `solo`, si se da, son los nombres de las declaraciones que SIEMBRAN: las
+    demás del fichero no aportan nada propio, pero se siguen desplegando (sus
+    auxiliares `_proof_1`, un `def` local, los pasos que cita una composición).
+    Es la vuelta POR PASO del revisor de pruebas (21-11-2026): qué conceptos usó
+    Lean en un paso, con las mismas dos reglas exactas que la consulta entera.
 
     Devuelve un dict listo para guardar:
 
@@ -281,6 +287,9 @@ def decodificar(crudo: Optional[dict]) -> dict:
         return {"disponible": False,
                 "motivo": "Lean no llegó a decir qué usó: la lectura no terminó"}
     visibles = [n for n, d in decl.items() if d.get("clase") == "T" and not _auxiliar(n)]
+    if solo is not None:
+        quiero = set(solo)
+        visibles = [n for n in visibles if n in quiero]
     if not visibles:
         return {"disponible": False,
                 "motivo": "Lean no llegó a aceptar ningún enunciado"}

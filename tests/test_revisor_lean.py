@@ -346,3 +346,30 @@ class TestInstanciasAjenas:
         rev, _ = self._revisar([{"severity": "information", "pos": {"line": 9},
                                  "data": "NLE-INSTANCIAS-FIN"}])
         assert rev.veredicto == "completa"
+
+
+def test_el_camino_lean_dice_los_conceptos_de_cada_declaracion_y_los_dibuja():
+    """Antes se calculaba lo que usó Lean del fichero entero y no se enseñaba en
+    ninguna parte; ahora va por declaración, y el fichero, dibujado (21-11-2026)."""
+    import asyncio
+    from nucleo.lean.client import LeanResultStatus
+    from nucleo.revisor.lean_ajeno import revisar
+    resultado = SimpleNamespace(
+        status=LeanResultStatus.SUCCESS, auditoria_completa=True, rangos={"t": (3, 3)},
+        axiomas={"t": ["propext"]}, goals=[],
+        constantes={"completa": True, "lemas": {}, "clases": {}, "modulos": {},
+                    "declaraciones": {"t": {"clase": "T", "enunciado": ["Nat.Prime"],
+                                            "prueba": ["Finset.sum"]}}},
+        messages=[{"severity": "information", "pos": {"line": 9}, "data": "NLE-INSTANCIAS-FIN"}])
+
+    class Cliente:
+        async def check_code(self, codigo, **k):
+            return resultado
+
+    rev = asyncio.run(revisar("import Mathlib\n\ntheorem t : Nat.Prime 2 := by norm_num",
+                              cliente=Cliente(), con_metas=False))
+    assert rev.veredicto == "completa"
+    assert rev.declaraciones[0].conceptos == {
+        "enunciado": {"elementary-number-theory": ["Nat.Prime"]},
+        "prueba": {"finite-sums": ["Finset.sum"]}}
+    assert rev.dibujo.startswith("digraph") and rev.en_el_grafo["nodos"]

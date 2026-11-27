@@ -153,6 +153,9 @@ class Decision:
     #: la aritmética de Lean que usa su enunciado («resta truncada», «división
     #: entera»): lo que se afirme del paso vale CON ella, y se dice en la nota
     convenios: list = field(default_factory=list)
+    #: LA VUELTA DEL PASO (21-11-2026): los conceptos del grafo que Lean usó en él,
+    #: si está certificado: {"enunciado": {nodo: [anclas]}, "prueba": {nodo: [lemas]}}
+    conceptos: dict = field(default_factory=dict)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
