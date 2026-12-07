@@ -44,6 +44,32 @@ LIMITE_DE_CARACTERES = 60_000
 #: cuántos enunciados, como mucho; los más importantes primero
 MAXIMO_DE_ENUNCIADOS = 12
 
+#: QUIÉN HACE QUÉ, PARA EL ALUMNO (06-12-2026, la explicabilidad en el PDF): (qué,
+#: quién, cómo, llamadas al modelo). Va aquí, al lado del proceso que describe; lo
+#: pinta el resumen del PDF del documento (`informe_pdf.ResumenDelDocumento`).
+ETAPAS_EN_PALABRAS = (
+    ("Sacar los enunciados del documento", "el modelo",
+     "lee el documento (hasta %d caracteres) y da hasta %d enunciados, cada uno con sus "
+     "hipótesis y las definiciones que necesita, para que se pueda comprobar solo. Si "
+     "añade una hipótesis que el texto no escribe, lo dice en su nota; lo que depende de "
+     "nociones sin definir lo marca como no formalizable"
+     % (LIMITE_DE_CARACTERES, MAXIMO_DE_ENUNCIADOS),
+     "1 llamada"),
+    ("Elegir cuáles demostrar", "tú", "en la página", "no"),
+    ("Pasar cada enunciado al inglés", "un traductor local",
+     "en este equipo, sin pagar nada", "no"),
+    ("Formalizar y demostrar cada uno", "el modelo y Lean",
+     "el camino de una pregunta del chat: el modelo escribe el enunciado y la prueba en "
+     "Lean, Lean los comprueba y, si los rechaza, el modelo repara con el error de Lean y "
+     "unas tácticas automáticas intentan cerrar los huecos. Sin historial y sin llenar "
+     "huecos del grafo",
+     "las que haga falta; se cuentan abajo"),
+    ("Comparar el enunciado formal con el del documento", "nadie: tú",
+     "por eso cada informe pone la cita del documento al lado", "no"),
+    ("Llevar lo que usó Lean al grafo y a Mathlib", "reglas fijas", "dos reglas exactas",
+     "no"),
+)
+
 TIPOS = ("teorema", "proposición", "lema", "corolario", "definición", "afirmación",
          "ecuación")
 

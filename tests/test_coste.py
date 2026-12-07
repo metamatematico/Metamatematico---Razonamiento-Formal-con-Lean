@@ -227,6 +227,51 @@ def test_la_respuesta_dice_si_el_tope_la_corto():
     assert (r.content, r.stop_reason) == ("", "max_tokens")
 
 
+def test_gemini_groq_y_deepseek_van_sin_historial_y_dicen_el_corte():
+    """27-11-2026: fuera de Anthropic se mandaba la conversación entera aunque se
+    pidiera `sin_historial` (el reintento del revisor llevaba dentro el primer
+    intento, y la formalización N, las N-1 anteriores), y el corte por el tope no
+    llegaba en `stop_reason`, así que el revisor reintentaba con el mismo tope."""
+    import asyncio
+    import types
+    from nucleo.llm.client import LLMClient, LLMConfig, LLMProvider
+
+    vistas = []
+
+    class _Completions:
+        def create(self, **kw):
+            vistas.append([m["content"] for m in kw["messages"]][1:])   # sin el system
+            return types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=types.SimpleNamespace(content="hola"),
+                                               finish_reason="length")],
+                usage=None)                 # sin tokens: nada en data/uso_llm.json
+
+    for proveedor, modelo in ((LLMProvider.GROQ, "llama-3.3-70b-versatile"),
+                              (LLMProvider.DEEPSEEK, "deepseek-chat")):
+        llm = LLMClient(LLMConfig(provider=proveedor, model=modelo, api_key="clave-de-prueba"))
+        llm._client = types.SimpleNamespace(chat=types.SimpleNamespace(completions=_Completions()))
+        asyncio.run(llm.generate("primero"))
+        r = asyncio.run(llm.generate("segundo", sin_historial=True))
+        assert (r.stop_reason, vistas[-1]) == ("max_tokens", ["segundo"]), proveedor
+        asyncio.run(llm.generate("tercero"))
+        assert vistas[-1] == ["primero", "hola", "segundo", "hola", "tercero"], proveedor
+
+    class _Modelos:
+        def generate_content(self, model, contents, config):
+            vistas.append([c["parts"][0]["text"] for c in contents])
+            return types.SimpleNamespace(
+                text="hola", usage_metadata=None,
+                candidates=[types.SimpleNamespace(
+                    finish_reason=types.SimpleNamespace(name="MAX_TOKENS"))])
+
+    llm = LLMClient(LLMConfig(provider=LLMProvider.GOOGLE, model="gemini-2.5-flash",
+                              api_key="clave-de-prueba"))
+    llm._client = types.SimpleNamespace(models=_Modelos())
+    asyncio.run(llm.generate("primero"))
+    r = asyncio.run(llm.generate("segundo", sin_historial=True))
+    assert (r.stop_reason, vistas[-1]) == ("max_tokens", ["segundo"])
+
+
 def test_los_topes_grandes_van_por_streaming():
     """El SDK se niega a mandar sin streaming max_tokens > 21 333 (20-11-2026: el
     reintento del revisor con 32 000 murió así, sin salir). Por encima de
@@ -269,3 +314,14 @@ def test_los_topes_grandes_van_por_streaming():
     esfuerzo = {"effort": "low"}
     assert vistas == [("create", TOPE_SIN_STREAMING, esfuerzo),
                       ("stream", TOPE_SIN_STREAMING + 1, esfuerzo), ("stream", 64000, esfuerzo)]
+
+
+def test_el_respaldo_de_app_apunta_lo_que_gasta():
+    """27-11-2026: `call_anthropic` de app.py —el camino cuando el Núcleo no
+    responde— llamaba a Anthropic sin pasar por el contador, y su gasto no
+    entraba en data/uso_llm.json."""
+    fuente = io.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                  "app.py"), encoding="utf-8").read()
+    i = fuente.index("def call_anthropic(")
+    bloque = fuente[i:fuente.index("\ndef ", i + 1)]
+    assert "Contador.registrar(" in bloque, "el respaldo vuelve a gastar sin apuntarlo"

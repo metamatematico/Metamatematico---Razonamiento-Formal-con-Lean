@@ -1186,3 +1186,40 @@ def coste_en_palabras(coste: dict) -> str:
         uno, varios = COSTE.get(clave, ("1 %s" % clave, "%%d %s" % clave))
         partes.append(uno if n == 1 else varios % n)
     return ", ".join(partes)
+
+
+def _sin_marcas(s: str) -> str:
+    """El markdown de una frase, fuera: los PDF sin LaTeX lo pintarían tal cual."""
+    return " ".join(str(s or "").replace("**", "").replace("`", "").split())
+
+
+def en_texto_plano(explic: Optional[dict], ancho: int = 96) -> list:
+    """La explicación —de una consulta o de una revisión— en líneas de texto, para los
+    PDF que salen sin LaTeX (06-12-2026): sin LaTeX también hay explicabilidad, y dice lo
+    mismo que la sección del PDF compuesto, porque sale del mismo rastro."""
+    import textwrap
+    ex = explic or {}
+    out = []
+    pasos = [p for p in ex.get("pasos") or [] if p.get("detalle") or p.get("items")]
+    for i, p in enumerate(pasos, 1):
+        out += textwrap.wrap("%d · %s" % (i, _sin_marcas(p.get("titulo"))), ancho)
+        out += textwrap.wrap(_sin_marcas(p.get("detalle")), ancho, initial_indent="   ",
+                             subsequent_indent="   ")
+        for x in p.get("items") or []:
+            out += textwrap.wrap(_sin_marcas(x), ancho, initial_indent="   · ",
+                                 subsequent_indent="     ")
+        if p.get("respaldo"):
+            out += textwrap.wrap("En qué se apoya: %s" % _sin_marcas(p["respaldo"]), ancho,
+                                 initial_indent="   ", subsequent_indent="   ")
+        out.append("")
+    if ex.get("apagadas"):
+        out.append("Qué no se hizo, y por qué")
+        for a in ex["apagadas"]:
+            out += textwrap.wrap("%s — %s. Por qué no: %s." % (
+                _sin_marcas(a.get("nombre")), _sin_marcas(a.get("que_hace")).rstrip("."),
+                _sin_marcas(a.get("por_que")).rstrip(".")), ancho,
+                initial_indent="   · ", subsequent_indent="     ")
+        out.append("")
+    if ex.get("coste"):
+        out += textwrap.wrap("Lo que costó: %s." % coste_en_palabras(ex["coste"]), ancho)
+    return out

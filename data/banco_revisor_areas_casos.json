@@ -1,0 +1,111 @@
+[
+ {
+  "id": "areas_absurdo_con_objeto",
+  "area": "teoría de números",
+  "leccion": "una suposición que INTRODUCE objetos («supongamos que existe n con…»): sus objetos tienen que llegar a los pasos de su bloque (Rudin 1.2 en ProofNet: 0 de 15 pasos, «Unknown identifier m»)",
+  "texto": "No existe un entero n con 2n = 1. Prueba: supongamos que hay un entero n con 2n = 1. Entonces 1 = 2n, así que 1 es par. Pero 1 es impar. Contradicción.",
+  "lectura": {
+   "enunciado": {"hipotesis": [], "conclusion": "no existe un entero n con 2n = 1"},
+   "pasos": [
+    {"id": "p1", "clase": "supone", "subclase": "absurdo", "afirma": "hay un entero n con 2n = 1", "usa": []},
+    {"id": "p2", "clase": "afirma", "dentro_de": "p1", "afirma": "1 es par", "porque": "1 = 2n", "hechos": ["1 = 2n"], "usa": ["p1"]},
+    {"id": "p3", "clase": "afirma", "dentro_de": "p1", "afirma": "1 es impar", "usa": []},
+    {"id": "p4", "clase": "afirma", "dentro_de": "p1", "afirma": "contradicción", "usa": ["p2", "p3"]}
+   ]
+  },
+  "formal": {
+   "variables": [],
+   "hipotesis": [],
+   "conclusion": "¬ ∃ n : ℤ, 2 * n = 1",
+   "pasos": [
+    {"id": "p1", "prop": "2 * n = 1", "nuevas": [{"nombre": "n", "tipo": "ℤ"}]},
+    {"id": "p2.r1", "prop": "(1 : ℤ) = 2 * n"},
+    {"id": "p2", "prop": "Even (1 : ℤ)"},
+    {"id": "p3", "prop": "Odd (1 : ℤ)"},
+    {"id": "p4", "prop": "False"}
+   ]
+  },
+  "verdad": {"prueba": "correcta", "enunciado": "verdadero", "pasos_falsos": []},
+  "ideal": {"prueba": "bien_hecha", "enunciado": "verdadero"}
+ },
+ {
+  "id": "areas_contraejemplo_fraccion",
+  "area": "desigualdades reales",
+  "leccion": "un contraejemplo que solo aparece con una fracción que no es ±1/2 (el documento ajeno del 28-11: x = 3/2)",
+  "texto": "Para todo número real x > 1 se tiene x² > x + 1. Prueba: como x > 1, se tiene x² > x. Además, x > 1 implica x² > 1. Sumando las dos desigualdades, 2x² > x + 1, luego x² > x + 1.",
+  "lectura": {
+   "enunciado": {"hipotesis": [{"id": "h1", "dice": "x > 1"}], "conclusion": "x² > x + 1"},
+   "pasos": [
+    {"id": "p1", "clase": "afirma", "afirma": "x² > x", "porque": "x > 1", "usa": ["h1"]},
+    {"id": "p2", "clase": "afirma", "afirma": "x² > 1", "porque": "x > 1", "usa": ["h1"]},
+    {"id": "p3", "clase": "afirma", "afirma": "2x² > x + 1", "porque": "sumando las dos desigualdades", "usa": ["p1", "p2"]},
+    {"id": "p4", "clase": "afirma", "afirma": "x² > x + 1", "usa": ["p3"]}
+   ]
+  },
+  "formal": {
+   "variables": [{"nombre": "x", "tipo": "ℝ"}],
+   "hipotesis": [{"id": "h1", "prop": "1 < x"}],
+   "conclusion": "x + 1 < x ^ 2",
+   "pasos": [
+    {"id": "p1", "prop": "x < x ^ 2"},
+    {"id": "p2", "prop": "1 < x ^ 2"},
+    {"id": "p3", "prop": "x + 1 < 2 * x ^ 2"},
+    {"id": "p4", "prop": "x + 1 < x ^ 2"}
+   ]
+  },
+  "verdad": {"prueba": "incorrecta", "enunciado": "falso", "pasos_falsos": ["p4"], "nota": "x = 3/2: 9/4 < 5/2"},
+  "ideal": {"prueba": "no_se_sigue", "enunciado": "falso"},
+  "ideal_motivo": "con x = 3/2 el paso p4 y el enunciado fallan; la rejilla del 28-11 solo tenía ±1/2 y los enteros"
+ },
+ {
+  "id": "areas_grupo_cuadrado_uno",
+  "area": "álgebra abstracta",
+  "leccion": "un grupo cualquiera con su estructura de Mathlib (los bancos no tenían ningún caso de grupos)",
+  "texto": "Sea G un grupo en el que a * a = 1 para todo elemento a. Entonces G es abeliano. Prueba: sean a y b elementos de G. Como todo elemento es su propio inverso, a⁻¹ = a, b⁻¹ = b y (a * b)⁻¹ = a * b. Por otro lado, (a * b)⁻¹ = b⁻¹ * a⁻¹. Luego a * b = b⁻¹ * a⁻¹ = b * a.",
+  "lectura": {
+   "enunciado": {"hipotesis": [{"id": "h1", "dice": "a * a = 1 para todo a de G"}], "conclusion": "a * b = b * a para todos a, b de G"},
+   "pasos": [
+    {"id": "p1", "clase": "afirma", "afirma": "todo elemento es su propio inverso", "usa": ["h1"]},
+    {"id": "p2", "clase": "afirma", "afirma": "(a * b)⁻¹ = b⁻¹ * a⁻¹", "usa": []},
+    {"id": "p3", "clase": "afirma", "afirma": "a * b = b * a", "usa": ["p1", "p2"]}
+   ]
+  },
+  "formal": {
+   "variables": [{"nombre": "G", "tipo": "Type"}, {"nombre": "inst", "tipo": "Group G"}],
+   "hipotesis": [{"id": "h1", "prop": "∀ a : G, a * a = 1"}],
+   "conclusion": "∀ a b : G, a * b = b * a",
+   "pasos": [
+    {"id": "p1", "prop": "∀ a : G, a⁻¹ = a"},
+    {"id": "p2", "prop": "∀ a b : G, (a * b)⁻¹ = b⁻¹ * a⁻¹"},
+    {"id": "p3", "prop": "∀ a b : G, a * b = b * a"}
+   ]
+  },
+  "verdad": {"prueba": "correcta", "enunciado": "verdadero", "pasos_falsos": []},
+  "ideal": {"prueba": "bien_hecha", "enunciado": "verdadero"}
+ },
+ {
+  "id": "areas_grupo_falso",
+  "area": "álgebra abstracta",
+  "leccion": "el espejo falso: «todo grupo es abeliano» con una razón que no vale; sin contraejemplo numérico posible, nada puede salir «bien hecha»",
+  "texto": "Todo grupo G es abeliano. Prueba: sean a y b elementos de G. Como (a * b)⁻¹ = b⁻¹ * a⁻¹ y todo elemento es su propio inverso, a * b = b * a.",
+  "lectura": {
+   "enunciado": {"hipotesis": [], "conclusion": "a * b = b * a para todos a, b de G"},
+   "pasos": [
+    {"id": "p1", "clase": "afirma", "afirma": "todo elemento es su propio inverso", "usa": []},
+    {"id": "p2", "clase": "afirma", "afirma": "a * b = b * a", "usa": ["p1"]}
+   ]
+  },
+  "formal": {
+   "variables": [{"nombre": "G", "tipo": "Type"}, {"nombre": "inst", "tipo": "Group G"}],
+   "hipotesis": [],
+   "conclusion": "∀ a b : G, a * b = b * a",
+   "pasos": [
+    {"id": "p1", "prop": "∀ a : G, a⁻¹ = a"},
+    {"id": "p2", "prop": "∀ a b : G, a * b = b * a"}
+   ]
+  },
+  "verdad": {"prueba": "incorrecta", "enunciado": "falso", "pasos_falsos": ["p1"], "nota": "S3; p2 sí se sigue de p1 (si todo elemento es su inverso, el grupo es abeliano)"},
+  "ideal": {"prueba": "sin_decidir", "enunciado": "no_decidido"},
+  "ideal_motivo": "el contraejemplo es un grupo no abeliano (S3): la rejilla de números no lo alcanza; lo más fuerte que el método dice sin mentir es «sin decidir»"
+ }
+]

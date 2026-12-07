@@ -176,9 +176,13 @@ def generate_pdf(
     status: str = "",
     title: str = "METAMATEMÁTICO — Resultado",
     timestamp: Optional[datetime] = None,
+    explicabilidad: Optional[list] = None,
 ) -> bytes:
     """
     Genera un PDF con el resultado de una consulta al NLE.
+
+    `explicabilidad`: las líneas de `explicabilidad.en_texto_plano` (06-12-2026). Este
+    es el PDF de cuando no hay LaTeX, y también tiene que decir qué hizo el sistema.
 
     Returns:
         bytes del PDF generado.
@@ -309,6 +313,18 @@ def generate_pdf(
             # segunda linea de codigo aborta la exportacion entera.
             pdf.multi_cell(0, 5, line or " ", fill=True, border=0,
                            new_x="LMARGIN", new_y="NEXT")
+
+    # ── Explicabilidad (06-12-2026) ───────────────────────────────────────────
+    if explicabilidad:
+        pdf.ln(5)
+        pdf.set_font(font_name, "B", 11)
+        pdf.set_text_color(40, 40, 80)
+        pdf.cell(0, 7, _safe_text("Explicabilidad: qué hizo el sistema, y por qué"),
+                 new_x="LMARGIN", new_y="NEXT")
+        pdf.set_font(font_name, "", 9)
+        pdf.set_text_color(30, 30, 30)
+        for linea in explicabilidad:
+            pdf.multi_cell(0, 4.6, _safe_text(linea) or " ", new_x="LMARGIN", new_y="NEXT")
 
     # ── Pie ───────────────────────────────────────────────────────────────────
     pdf.ln(8)

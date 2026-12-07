@@ -1,0 +1,3268 @@
+{
+ "resumen": {
+  "fecha": "2026-11-29T12:32",
+  "casos": 10,
+  "fichero_de_casos": "data/banco_revisor_generalidad_desarrollo_casos.json",
+  "repetido_de_lo_grabado": false,
+  "con_enlace": true,
+  "bien_hecha": 1,
+  "no_se_pudo": 0,
+  "pasos": 77,
+  "pasos_que_se_siguen": 31,
+  "pasos_con_enlace": 0,
+  "a_revisar": 2,
+  "dolares": 0.0389,
+  "segundos": 855
+ },
+ "filas": [
+  {
+   "id": "pn_Rudin_exercise_1_2",
+   "area": "análisis real",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 11,
+    "se_siguen": 3,
+    "con_enlace": 0,
+    "estados": {
+     "supuesto": 1,
+     "no_decidido": 5,
+     "objeto": 2,
+     "se_sigue": 2,
+     "trivial": 1
+    }
+   },
+   "resumen": "Lean no decidió 5 de tus 8 pasos (p2, p3, p5, p6, p8) ni que tus pasos den la conclusión; lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "supuesto",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Dentro de una reducción al absurdo lo que el paso tiene delante se contradice a propósito: Lean no puede dar contraejemplos ahí.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Dentro de una reducción al absurdo lo que el paso tiene delante se contradice a propósito: Lean no puede dar contraejemplos ahí.",
+     "error": ""
+    },
+    "p4": {
+     "estado": "objeto",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Dentro de una reducción al absurdo lo que el paso tiene delante se contradice a propósito: Lean no puede dar contraejemplos ahí.",
+     "error": ""
+    },
+    "p6": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Dentro de una reducción al absurdo lo que el paso tiene delante se contradice a propósito: Lean no puede dar contraejemplos ahí.",
+     "error": ""
+    },
+    "p7": {
+     "estado": "objeto",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p8": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Dentro de una reducción al absurdo lo que el paso tiene delante se contradice a propósito: Lean no puede dar contraejemplos ahí.",
+     "error": ""
+    },
+    "p9": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p10.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "trivial",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p10": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "omega",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "contradiccion:p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "trivial",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [],
+     "conclusion": "No existe ningún número racional cuyo cuadrado sea 12.",
+     "cita": "Prove that there is no rational number whose square is $12$.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "supone",
+       "afirma": "Existen m y n sin factor común tales que m^2 = 12 n^2.",
+       "subclase": "absurdo",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "Suppose $m^2=12 n^2$, where $m$ and $n$ have no common factor.",
+       "implicito": "Un racional cuyo cuadrado es 12 se escribe como m/n con m y n primos entre sí; la suposición es la negación del enunciado.",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "afirma",
+       "afirma": "m es par.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p1"
+       ],
+       "cita": "It follows that $m$ must be even",
+       "implicito": "m^2 = 12 n^2 es par, luego m es par.",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "n es impar.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p2",
+        "p1"
+       ],
+       "cita": "and therefore $n$ must be odd.",
+       "implicito": "m y n no tienen factor común y m es par, luego n no es par.",
+       "problemas": []
+      },
+      {
+       "id": "p4",
+       "clase": "define",
+       "afirma": "m = 2r.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p2"
+       ],
+       "cita": "Let $m=2 r$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p5",
+       "clase": "afirma",
+       "afirma": "r^2 = 3 n^2.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "Then we have",
+       "hechos": [],
+       "usa": [
+        "p4",
+        "p1"
+       ],
+       "cita": "Then we have $r^2=3 n^2$",
+       "implicito": "Sustituyendo m = 2r en m^2 = 12 n^2 se obtiene 4r^2 = 12 n^2, y se divide entre 4.",
+       "problemas": []
+      },
+      {
+       "id": "p6",
+       "clase": "afirma",
+       "afirma": "r es impar.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "so that",
+       "hechos": [],
+       "usa": [
+        "p5",
+        "p3"
+       ],
+       "cita": "so that $r$ is also odd.",
+       "implicito": "n es impar, luego 3n^2 es impar, y r^2 = 3n^2 impar implica r impar.",
+       "problemas": []
+      },
+      {
+       "id": "p7",
+       "clase": "define",
+       "afirma": "r = 2s + 1 y n = 2t + 1.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p6",
+        "p3"
+       ],
+       "cita": "Let $r=2 s+1$ and $n=2 t+1$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p8",
+       "clase": "afirma",
+       "afirma": "4s^2 + 4s + 1 = 3(4t^2 + 4t + 1) = 12t^2 + 12t + 3.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "Then",
+       "hechos": [],
+       "usa": [
+        "p5",
+        "p7"
+       ],
+       "cita": "4 s^2+4 s+1=3\\left(4 t^2+4 t+1\\right)=12 t^2+12 t+3,",
+       "implicito": "Sustituyendo r = 2s+1 y n = 2t+1 en r^2 = 3n^2 y desarrollando.",
+       "problemas": []
+      },
+      {
+       "id": "p9",
+       "clase": "afirma",
+       "afirma": "4(s^2 + s - 3t^2 - 3t) = 2.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "so that",
+       "hechos": [],
+       "usa": [
+        "p8"
+       ],
+       "cita": "4\\left(s^2+s-3 t^2-3 t\\right)=2 .",
+       "implicito": "Restando 3(4t^2+4t+1) de ambos lados de la igualdad anterior y agrupando.",
+       "problemas": []
+      },
+      {
+       "id": "p10",
+       "clase": "afirma",
+       "afirma": "Esto es absurdo: 4 divide a 2.",
+       "subclase": "",
+       "dentro_de": "p1",
+       "porque": "since 2 cannot be a multiple of 4",
+       "hechos": [
+        "2 no es múltiplo de 4"
+       ],
+       "usa": [
+        "p9"
+       ],
+       "cita": "But this is absurd, since 2 cannot be a multiple of 4 .",
+       "implicito": "La contradicción con la suposición de la reducción al absurdo.",
+       "problemas": []
+      }
+     ],
+     "leidos": 515,
+     "total": 515,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1612,
+      "salida": 4098,
+      "dolares": 0.00221,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [],
+     "hipotesis": [],
+     "conclusion": "¬ ∃ q : ℚ, q ^ 2 = 12",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "Int.gcd m n = 1 ∧ m ^ 2 = 12 * n ^ 2",
+       "nuevas": [
+        {
+         "nombre": "m",
+         "tipo": "ℤ"
+        },
+        {
+         "nombre": "n",
+         "tipo": "ℤ"
+        }
+       ]
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "Even m",
+       "nuevas": []
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "Odd n",
+       "nuevas": []
+      },
+      "p4": {
+       "id": "p4",
+       "prop": "m = 2 * r",
+       "nuevas": [
+        {
+         "nombre": "r",
+         "tipo": "ℤ"
+        }
+       ]
+      },
+      "p5": {
+       "id": "p5",
+       "prop": "r ^ 2 = 3 * n ^ 2",
+       "nuevas": []
+      },
+      "p6": {
+       "id": "p6",
+       "prop": "Odd r",
+       "nuevas": []
+      },
+      "p7": {
+       "id": "p7",
+       "prop": "r = 2 * s + 1 ∧ n = 2 * t + 1",
+       "nuevas": [
+        {
+         "nombre": "s",
+         "tipo": "ℤ"
+        },
+        {
+         "nombre": "t",
+         "tipo": "ℤ"
+        }
+       ]
+      },
+      "p8": {
+       "id": "p8",
+       "prop": "4 * s ^ 2 + 4 * s + 1 = 3 * (4 * t ^ 2 + 4 * t + 1) ∧ 3 * (4 * t ^ 2 + 4 * t + 1) = 12 * t ^ 2 + 12 * t + 3",
+       "nuevas": []
+      },
+      "p9": {
+       "id": "p9",
+       "prop": "4 * (s ^ 2 + s - 3 * t ^ 2 - 3 * t) = 2",
+       "nuevas": []
+      },
+      "p10.r1": {
+       "id": "p10.r1",
+       "prop": "¬ (4 ∣ 2)",
+       "nuevas": []
+      },
+      "p10": {
+       "id": "p10",
+       "prop": "4 ∣ 2",
+       "nuevas": []
+      }
+     },
+     "modulos": [],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 3692,
+      "salida": 2383,
+      "dolares": 0.001561,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.003771,
+   "segundos": 72.1
+  },
+  {
+   "id": "pn_Munkres_exercise_13_1",
+   "area": "topología",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 9,
+    "se_siguen": 5,
+    "con_enlace": 0,
+    "estados": {
+     "no_formalizado": 1,
+     "no_decidido": 3,
+     "cierto_biblioteca": 3,
+     "se_sigue_usando": 1,
+     "trivial": 1
+    }
+   },
+   "resumen": "Lean no decidió 3 de tus 9 pasos (p1, p2, p5). Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. El p1.r1 no se pudo escribir en Lean, así que Lean no lo decidió. Los pasos p3.r1, p3, p4.r1 son cierto, pero tu razón no se comprobó: Lean lo cerró con una búsqueda automática (aesop) que no dice qué usó. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1.r1": {
+     "estado": "no_formalizado",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": "Unknown identifier `U`\n\nNote: It is not possible to treat `U` as an implicitly bound variable here because the `autoImplicit` option is set to `false`."
+    },
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dice p1.r1 no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p3.r1": {
+     "estado": "cierto_biblioteca",
+     "certificado": true,
+     "tactica": "aesop",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "cierto_biblioteca",
+     "certificado": true,
+     "tactica": "aesop",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4.r1": {
+     "estado": "cierto_biblioteca",
+     "certificado": true,
+     "tactica": "aesop",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "se_sigue_usando",
+     "certificado": true,
+     "tactica": "exact subset_of_subset_of_eq (fun ⦃a⦄ a_1 => a_1) c_p2",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [
+    "No se pudo escribir en Lean lo que dice p1.r1: se deja fuera de lo que tienen delante los pasos siguientes, que se juzgan sin ello (y ninguno puede salir «No se sigue» por esa falta)."
+   ],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [
+      {
+       "id": "h1",
+       "dice": "Para cada x ∈ A existe un conjunto abierto U que contiene a x tal que U ⊂ A.",
+       "del_contexto": false
+      }
+     ],
+     "conclusion": "A es abierto en X.",
+     "cita": "Show that $A$ is open in $X$.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "obtiene",
+       "afirma": "Para cada x ∈ A existe un abierto U_x con x ∈ U_x y U_x ⊂ A.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Por la hipótesis dada, para cualquier x ∈ A existe un conjunto abierto que contiene a x, digamos U_x, tal que U_x ⊂ A.",
+       "hechos": [
+        "Para cada x ∈ A existe un abierto U_x con x ∈ U_x y U_x ⊂ A"
+       ],
+       "usa": [
+        "h1"
+       ],
+       "cita": "Since, from the given hypothesis given any $x \\in A$ there exists an open set containing $x$ say, $U_x$ such that $U_x \\subset A$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "afirma",
+       "afirma": "A = ∪_{x∈A} U_x.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "Thus, we claim that $$ A=\\bigcup_{x \\in A} U_x $$",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "∪_{x∈A} U_x ⊂ A.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Para cada x ∈ A, U_x ⊂ A.",
+       "hechos": [
+        "Para cada x ∈ A, U_x ⊂ A"
+       ],
+       "usa": [
+        "p1"
+       ],
+       "cita": "Since, for each $x \\in A, U_x \\subset A \\Longrightarrow \\cup U_x \\subset A$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p4",
+       "clase": "afirma",
+       "afirma": "A ⊂ ∪_{x∈A} U_x.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Dado cualquier x ∈ A, x ∈ U_x y por tanto está en la unión.",
+       "hechos": [
+        "x ∈ U_x para cada x ∈ A"
+       ],
+       "usa": [
+        "p1"
+       ],
+       "cita": "For the converse, observe that given any $x \\in A, x \\in U_x$ and hence in the union.",
+       "implicito": "Que U_x es uno de los términos de la unión, así que x pertenece a ∪_{x∈A} U_x.",
+       "problemas": []
+      },
+      {
+       "id": "p5",
+       "clase": "afirma",
+       "afirma": "A es abierto en X.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Se ha probado la afirmación anterior, A = ∪_{x∈A} U_x, y A es una unión de abiertos.",
+       "hechos": [
+        "A = ∪_{x∈A} U_x"
+       ],
+       "usa": [
+        "p2"
+       ],
+       "cita": "Thus we proved our claim, and hence $A$ is an open set.",
+       "implicito": "Que una unión arbitraria de conjuntos abiertos es abierta.",
+       "problemas": []
+      }
+     ],
+     "leidos": 751,
+     "total": 751,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1654,
+      "salida": 2636,
+      "dolares": 0.001483,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "X",
+       "tipo": "Type"
+      },
+      {
+       "nombre": "inst",
+       "tipo": "TopologicalSpace X"
+      },
+      {
+       "nombre": "A",
+       "tipo": "Set X"
+      }
+     ],
+     "hipotesis": [
+      [
+       "h1",
+       "∀ x ∈ A, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ A"
+      ]
+     ],
+     "conclusion": "IsOpen A",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "∀ x ∈ A, IsOpen (U x) ∧ x ∈ U x ∧ U x ⊆ A",
+       "nuevas": [
+        {
+         "nombre": "U",
+         "tipo": "X → Set X"
+        }
+       ]
+      },
+      "p1.r1": {
+       "id": "p1.r1",
+       "prop": "∀ x ∈ A, IsOpen (U x) ∧ x ∈ U x ∧ U x ⊆ A",
+       "nuevas": []
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "A = ⋃ x ∈ A, U x",
+       "nuevas": []
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "⋃ x ∈ A, U x ⊆ A",
+       "nuevas": []
+      },
+      "p3.r1": {
+       "id": "p3.r1",
+       "prop": "∀ x ∈ A, U x ⊆ A",
+       "nuevas": []
+      },
+      "p4": {
+       "id": "p4",
+       "prop": "A ⊆ ⋃ x ∈ A, U x",
+       "nuevas": []
+      },
+      "p4.r1": {
+       "id": "p4.r1",
+       "prop": "∀ x ∈ A, x ∈ U x",
+       "nuevas": []
+      },
+      "p5": {
+       "id": "p5",
+       "prop": "IsOpen A",
+       "nuevas": []
+      },
+      "p5.r1": {
+       "id": "p5.r1",
+       "prop": "A = ⋃ x ∈ A, U x",
+       "nuevas": []
+      }
+     },
+     "modulos": [
+      "Mathlib.Topology.Basic"
+     ],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 3483,
+      "salida": 2063,
+      "dolares": 0.00138,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.002863,
+   "segundos": 58.3
+  },
+  {
+   "id": "pn_Axler_exercise_1_3",
+   "area": "álgebra lineal",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 4,
+    "se_siguen": 0,
+    "con_enlace": 0,
+    "estados": {
+     "no_formalizado": 3,
+     "no_decidido": 1
+    }
+   },
+   "resumen": "Lean no decidió 1 de tus 4 pasos (p3). Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Los pasos p1, p2, p3.r1 no se pudieron escribir en Lean, así que Lean no los decidió. Para escribirla en Lean se supuso Neg V, Add V sobre los tipos abstractos de la prueba: lo que Lean comprobó vale con esas estructuras. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_formalizado",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": "failed to synthesize instance of type class\n  OfNat V 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  V\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace"
+    },
+    "p2": {
+     "estado": "no_formalizado",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": "failed to synthesize instance of type class\n  OfNat V 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  V\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace"
+    },
+    "p3.r1": {
+     "estado": "no_formalizado",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": "failed to synthesize instance of type class\n  OfNat V 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  V\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace"
+    },
+    "p3": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Este paso habla de nociones que Mathlib no tiene y que aquí son abstractas: Lean comprueba si se sigue de lo anterior y de lo citado, pero no puede buscar contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [
+    "La prueba usa una estructura de Neg V sobre un tipo abstracto, que todo tipo admite: se supone una cualquiera, y lo que Lean comprueba vale para todas.",
+    "La prueba usa una estructura de Add V sobre un tipo abstracto, que todo tipo admite: se supone una cualquiera, y lo que Lean comprueba vale para todas.",
+    "No se pudo escribir en Lean lo que dicen p1, p2, p3.r1: se deja fuera de lo que tienen delante los pasos siguientes, que se juzgan sin ello (y ninguno puede salir «No se sigue» por esa falta)."
+   ],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [
+      {
+       "id": "h1",
+       "dice": "v ∈ V",
+       "del_contexto": false
+      }
+     ],
+     "conclusion": "-(-v) = v",
+     "cita": "Prove that $-(-v) = v$ for every $v \\in V$.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "afirma",
+       "afirma": "(-v)+(-(-v))=0 y v+(-v)=0",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "By definition, we have",
+       "hechos": [],
+       "usa": [],
+       "cita": "(-v)+(-(-v))=0 \\quad \\text { and } \\quad v+(-v)=0 .",
+       "implicito": "Definición de inverso aditivo, aplicada a v y a -v.",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "afirma",
+       "afirma": "v y -(-v) son ambos inversos aditivos de -v",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "This implies",
+       "hechos": [],
+       "usa": [
+        "p1"
+       ],
+       "cita": "This implies both $v$ and $-(-v)$ are additive inverses of $-v$",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "-(-v) = v",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "by the uniqueness of additive inverse, it follows that",
+       "hechos": [
+        "El inverso aditivo de un vector es único"
+       ],
+       "usa": [
+        "p2"
+       ],
+       "cita": "by the uniqueness of additive inverse, it follows that $-(-v)=v$.",
+       "implicito": "",
+       "problemas": []
+      }
+     ],
+     "leidos": 317,
+     "total": 317,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1492,
+      "salida": 1668,
+      "dolares": 0.000983,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "V",
+       "tipo": "Type*"
+      },
+      {
+       "nombre": "v",
+       "tipo": "V"
+      }
+     ],
+     "hipotesis": [
+      [
+       "h1",
+       "v ∈ (Set.univ : Set V)"
+      ]
+     ],
+     "conclusion": "-(-v) = v",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "(-v) + (-(-v)) = 0 ∧ v + (-v) = 0",
+       "nuevas": []
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "v + (-v) = 0 ∧ (-v) + v = 0 ∧ (-(-v)) + (-v) = 0 ∧ (-v) + (-(-v)) = 0",
+       "nuevas": []
+      },
+      "p3.r1": {
+       "id": "p3.r1",
+       "prop": "∀ a b c : V, a + b = 0 → c + b = 0 → a = c",
+       "nuevas": []
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "-(-v) = v",
+       "nuevas": []
+      }
+     },
+     "modulos": [
+      "Mathlib.Algebra.Group.Defs"
+     ],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 2930,
+      "salida": 1963,
+      "dolares": 0.001275,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.002258,
+   "segundos": 39.5
+  },
+  {
+   "id": "pn_Ireland-Rosen_exercise_1_27",
+   "area": "teoría de números",
+   "prueba": "no_se_sigue",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [
+    "«no se sigue» de la prueba",
+    "«no se sigue» certificado en p3.r1"
+   ],
+   "completitud": {
+    "pasos": 14,
+    "se_siguen": 8,
+    "con_enlace": 0,
+    "estados": {
+     "se_sigue": 5,
+     "trivial": 3,
+     "no_se_sigue": 1,
+     "no_decidido": 3,
+     "supuesto": 1,
+     "no_se_sigue_de_lo_citado": 1
+    }
+   },
+   "resumen": "Un paso no se sigue: el p3.r1. Lean encontró un caso en que lo de delante se cumple y el paso no. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3.r1": {
+     "estado": "no_se_sigue",
+     "certificado": true,
+     "tactica": "",
+     "testigo": {
+      "n": "1",
+      "a": "1"
+     },
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p4": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p5": {
+     "estado": "supuesto",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p6.r1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "omega",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p6": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p7.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p7": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p8.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p8": {
+     "estado": "no_se_sigue_de_lo_citado",
+     "certificado": true,
+     "tactica": "",
+     "testigo": {
+      "n": "9"
+     },
+     "nota": "",
+     "error": ""
+    },
+    "p9": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "omega",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "omega",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [
+      {
+       "id": "h1",
+       "dice": "n es impar",
+       "del_contexto": false
+      }
+     ],
+     "conclusion": "8 divide a n^2-1",
+     "cita": "For all odd $n$ show that $8 \\mid n^{2}-1$.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "afirma",
+       "afirma": "n^2-1 = (n+1)(n-1)",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "We have $n^2-1=(n+1)(n-1)$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "afirma",
+       "afirma": "n+1 y n-1 son pares",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Since n is odd",
+       "hechos": [
+        "n es impar"
+       ],
+       "usa": [
+        "h1"
+       ],
+       "cita": "Since $n$ is odd, both $n+1, n-1$ are even",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "uno de n+1 y n-1 es divisible por 4",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "as one of the two consecutive odd numbers is divisible by 4",
+       "hechos": [
+        "uno de dos impares consecutivos es divisible por 4"
+       ],
+       "usa": [
+        "p2"
+       ],
+       "cita": "and moreso, one of these must be divisible by 4 , as one of the two consecutive odd numbers is divisible by 4",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p4",
+       "clase": "afirma",
+       "afirma": "(n+1)(n-1) es divisible por 8",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p2",
+        "p3"
+       ],
+       "cita": "Thus, their product is divisible by 8 .",
+       "implicito": "el producto de un número par por un múltiplo de 4 es divisible por 8",
+       "problemas": []
+      },
+      {
+       "id": "p5",
+       "clase": "supone",
+       "afirma": "3 no divide a n",
+       "subclase": "caso",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "if 3 does not divide $n$",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p6",
+       "clase": "afirma",
+       "afirma": "3 divide a n-1 o a n+1",
+       "subclase": "",
+       "dentro_de": "p5",
+       "porque": "otherwise it wouldn't divide three consecutive integers, which is impossible",
+       "hechos": [
+        "es imposible que 3 no divida a ninguno de tres enteros consecutivos"
+       ],
+       "usa": [
+        "p5"
+       ],
+       "cita": "Similarly, if 3 does not divide $n$, it must divide one of $n-1, n+1$, otherwise it wouldn't divide three consecutive integers, which is impossible.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p7",
+       "clase": "afirma",
+       "afirma": "n+1 es par",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "As n is odd",
+       "hechos": [
+        "n es impar"
+       ],
+       "usa": [
+        "h1"
+       ],
+       "cita": "As $n$ is odd, $n+1$ is even",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p8",
+       "clase": "afirma",
+       "afirma": "(n+1)(n-1) es divisible por 2 y por 3",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "as n is odd, n+1 is even",
+       "hechos": [
+        "n+1 es par"
+       ],
+       "usa": [
+        "p7",
+        "p6"
+       ],
+       "cita": "so $(n+1)(n-1)$ is divisible by both 2 and 3",
+       "implicito": "la divisibilidad por 3 proviene del caso 3 no divide a n; el caso 3 divide a n no se trata",
+       "problemas": []
+      },
+      {
+       "id": "p9",
+       "clase": "afirma",
+       "afirma": "(n+1)(n-1) es divisible por 6",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p8"
+       ],
+       "cita": "so it is divisible by 6 .",
+       "implicito": "",
+       "problemas": []
+      }
+     ],
+     "leidos": 577,
+     "total": 577,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1611,
+      "salida": 5802,
+      "dolares": 0.003062,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "n",
+       "tipo": "ℤ"
+      }
+     ],
+     "hipotesis": [
+      [
+       "h1",
+       "Odd n"
+      ]
+     ],
+     "conclusion": "8 ∣ n ^ 2 - 1",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "n ^ 2 - 1 = (n + 1) * (n - 1)",
+       "nuevas": []
+      },
+      "p2.r1": {
+       "id": "p2.r1",
+       "prop": "Odd n",
+       "nuevas": []
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "Even (n + 1) ∧ Even (n - 1)",
+       "nuevas": []
+      },
+      "p3.r1": {
+       "id": "p3.r1",
+       "prop": "∀ a : ℤ, Odd a → 4 ∣ a ∨ 4 ∣ a + 2",
+       "nuevas": []
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "4 ∣ (n + 1) ∨ 4 ∣ (n - 1)",
+       "nuevas": []
+      },
+      "p4": {
+       "id": "p4",
+       "prop": "8 ∣ (n + 1) * (n - 1)",
+       "nuevas": []
+      },
+      "p5": {
+       "id": "p5",
+       "prop": "¬ 3 ∣ n",
+       "nuevas": []
+      },
+      "p6.r1": {
+       "id": "p6.r1",
+       "prop": "∀ a : ℤ, ¬ 3 ∣ a ∧ ¬ 3 ∣ a + 1 ∧ ¬ 3 ∣ a + 2 → False",
+       "nuevas": []
+      },
+      "p6": {
+       "id": "p6",
+       "prop": "3 ∣ (n - 1) ∨ 3 ∣ (n + 1)",
+       "nuevas": []
+      },
+      "p7.r1": {
+       "id": "p7.r1",
+       "prop": "Odd n",
+       "nuevas": []
+      },
+      "p7": {
+       "id": "p7",
+       "prop": "Even (n + 1)",
+       "nuevas": []
+      },
+      "p8.r1": {
+       "id": "p8.r1",
+       "prop": "Even (n + 1)",
+       "nuevas": []
+      },
+      "p8": {
+       "id": "p8",
+       "prop": "2 ∣ (n + 1) * (n - 1) ∧ 3 ∣ (n + 1) * (n - 1)",
+       "nuevas": []
+      },
+      "p9": {
+       "id": "p9",
+       "prop": "6 ∣ (n + 1) * (n - 1)",
+       "nuevas": []
+      }
+     },
+     "modulos": [],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 3754,
+      "salida": 2795,
+      "dolares": 0.001773,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.004835,
+   "segundos": 112.3
+  },
+  {
+   "id": "pn_Shakarchi_exercise_1_13a",
+   "area": "análisis complejo",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 7,
+    "se_siguen": 2,
+    "con_enlace": 0,
+    "estados": {
+     "objeto": 1,
+     "cierto_biblioteca": 1,
+     "no_decidido": 3,
+     "se_sigue": 1,
+     "no_formalizado": 1
+    }
+   },
+   "resumen": "Lean no decidió 3 de tus 6 pasos (p2, p3.r1, p5). Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. El p4 no se pudo escribir en Lean, así que Lean no lo decidió. El p2.r1 es cierto, pero tu razón no se comprobó: Lean lo cerró con una búsqueda automática (aesop) que no dice qué usó. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "objeto",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2.r1": {
+     "estado": "cierto_biblioteca",
+     "certificado": true,
+     "tactica": "aesop",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dicen h1, const_parcial, cauchy_riemann, derivada_compleja, constante_si_derivada_cero no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p3.r1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dicen h1, const_parcial, cauchy_riemann, derivada_compleja, constante_si_derivada_cero no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "no_formalizado",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": "failed to synthesize instance of type class\n  NontriviallyNormedField ℂ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    },
+    "p5": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dicen h1, const_parcial, cauchy_riemann, derivada_compleja, constante_si_derivada_cero no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [
+    "No se pudo escribir en Lean la hipótesis h1 (Lean dice: failed to synthesize instance of type class TopologicalSpace ℂ). Se deja fuera de lo que tienen delante todos los pasos, que se juzgan sin ella; lo que se siga sin ella también se sigue con ella, pero ningún paso puede salir «No se sigue» ni el enunciado «falso» por esa falta.",
+    "No se pudo escribir en Lean la cita const_parcial (Lean dice: failed to synthesize instance of type class TopologicalSpace ℂ). Se deja fuera de lo que tienen delante todos los pasos, que se juzgan sin ella; lo que se siga sin ella también se sigue con ella, pero ningún paso puede salir «No se sigue» ni el enunciado «falso» por esa falta.",
+    "No se pudo escribir en Lean la cita cauchy_riemann (Lean dice: failed to synthesize instance of type class TopologicalSpace ℂ). Se deja fuera de lo que tienen delante todos los pasos, que se juzgan sin ella; lo que se siga sin ella también se sigue con ella, pero ningún paso puede salir «No se sigue» ni el enunciado «falso» por esa falta.",
+    "No se pudo escribir en Lean la cita derivada_compleja (Lean dice: failed to synthesize instance of type class TopologicalSpace ℂ). Se deja fuera de lo que tienen delante todos los pasos, que se juzgan sin ella; lo que se siga sin ella también se sigue con ella, pero ningún paso puede salir «No se sigue» ni el enunciado «falso» por esa falta.",
+    "No se pudo escribir en Lean la cita constante_si_derivada_cero (Lean dice: failed to synthesize instance of type class TopologicalSpace ℂ). Se deja fuera de lo que tienen delante todos los pasos, que se juzgan sin ella; lo que se siga sin ella también se sigue con ella, pero ningún paso puede salir «No se sigue» ni el enunciado «falso» por esa falta.",
+    "No se pudo escribir en Lean lo que dice p4: se deja fuera de lo que tienen delante los pasos siguientes, que se juzgan sin ello (y ninguno puede salir «No se sigue» por esa falta)."
+   ],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [
+      {
+       "id": "h1",
+       "dice": "f es holomorfa en un abierto Ω.",
+       "del_contexto": false
+      },
+      {
+       "id": "h2",
+       "dice": "Re(f) es constante.",
+       "del_contexto": false
+      }
+     ],
+     "conclusion": "f es constante.",
+     "cita": "Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $\\text{Re}(f)$ is constant, then $f$ is constant.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "define",
+       "afirma": "f(z) = f(x, y) = u(x, y) + i v(x, y), con z = x + i y.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "Let $f(z)=f(x, y)=u(x, y)+i v(x, y)$, where $z=x+i y$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "afirma",
+       "afirma": "∂u/∂x = 0 y ∂u/∂y = 0.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Since Re(f) = constant",
+       "hechos": [
+        "Re(f) es constante"
+       ],
+       "usa": [
+        "h2"
+       ],
+       "cita": "Since $\\operatorname{Re}(f)=$ constant, $$ \\frac{\\partial u}{\\partial x}=0, \\frac{\\partial u}{\\partial y}=0 . $$",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "∂v/∂x = −∂u/∂y = 0.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "By the Cauchy-Riemann equations",
+       "hechos": [
+        "∂v/∂x = −∂u/∂y"
+       ],
+       "usa": [
+        "p2"
+       ],
+       "cita": "By the Cauchy-Riemann equations, $$ \\frac{\\partial v}{\\partial x}=-\\frac{\\partial u}{\\partial y}=0 . $$",
+       "implicito": "Las ecuaciones de Cauchy-Riemann requieren que f sea holomorfa (h1), que el texto no menciona en este paso.",
+       "problemas": []
+      },
+      {
+       "id": "p4",
+       "clase": "afirma",
+       "afirma": "En Ω, f'(z) = ∂f/∂x = ∂u/∂x + i ∂v/∂x = 0 + 0 = 0.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p2",
+        "p3"
+       ],
+       "cita": "Thus, in $\\Omega$, $$ f^{\\prime}(z)=\\frac{\\partial f}{\\partial x}=\\frac{\\partial u}{\\partial x}+i \\frac{\\partial v}{\\partial x}=0+0=0 . $$",
+       "implicito": "Usa la identidad f'(z) = ∂f/∂x, que el texto no justifica.",
+       "problemas": []
+      },
+      {
+       "id": "p5",
+       "clase": "afirma",
+       "afirma": "f(z) es constante.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p4"
+       ],
+       "cita": "Thus $f(z)$ is constant.",
+       "implicito": "Pasar de f' = 0 en Ω a f constante requiere que Ω sea conexo; el texto no lo menciona.",
+       "problemas": []
+      }
+     ],
+     "leidos": 626,
+     "total": 626,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1692,
+      "salida": 3191,
+      "dolares": 0.001765,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "f",
+       "tipo": "ℂ → ℂ"
+      },
+      {
+       "nombre": "Ω",
+       "tipo": "Set ℂ"
+      },
+      {
+       "nombre": "z",
+       "tipo": "ℂ"
+      }
+     ],
+     "hipotesis": [
+      [
+       "h1",
+       "IsOpen Ω ∧ DifferentiableOn ℂ f Ω"
+      ],
+      [
+       "h2",
+       "∃ c : ℝ, ∀ w ∈ Ω, (f w).re = c"
+      ]
+     ],
+     "conclusion": "∃ c : ℂ, ∀ w ∈ Ω, f w = c",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "z = ↑x + Complex.I * ↑y ∧ f z = ↑(u x y) + Complex.I * ↑(v x y) ∧ ∀ a b : ℝ, u a b = (f (↑a + Complex.I * ↑b)).re ∧ v a b = (f (↑a + Complex.I * ↑b)).im",
+       "nuevas": [
+        {
+         "nombre": "x",
+         "tipo": "ℝ"
+        },
+        {
+         "nombre": "y",
+         "tipo": "ℝ"
+        },
+        {
+         "nombre": "u",
+         "tipo": "ℝ → ℝ → ℝ"
+        },
+        {
+         "nombre": "v",
+         "tipo": "ℝ → ℝ → ℝ"
+        }
+       ]
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ Ω → deriv (fun t : ℝ => u t b) a = 0 ∧ deriv (fun s : ℝ => u a s) b = 0",
+       "nuevas": []
+      },
+      "p2.r1": {
+       "id": "p2.r1",
+       "prop": "∃ c : ℝ, ∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ Ω → u a b = c",
+       "nuevas": []
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ Ω → deriv (fun t : ℝ => v t b) a = - deriv (fun s : ℝ => u a s) b ∧ - deriv (fun s : ℝ => u a s) b = 0",
+       "nuevas": []
+      },
+      "p3.r1": {
+       "id": "p3.r1",
+       "prop": "∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ Ω → deriv (fun t : ℝ => v t b) a = - deriv (fun s : ℝ => u a s) b",
+       "nuevas": []
+      },
+      "p4": {
+       "id": "p4",
+       "prop": "∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ Ω → deriv f (↑a + Complex.I * ↑b) = 0",
+       "nuevas": []
+      },
+      "p5": {
+       "id": "p5",
+       "prop": "∃ c : ℂ, ∀ w ∈ Ω, f w = c",
+       "nuevas": []
+      }
+     },
+     "modulos": [
+      "Analysis.Complex.Basic",
+      "Analysis.Calculus.Deriv.Basic"
+     ],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 3270,
+      "salida": 11982,
+      "dolares": 0.006318,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [
+      [
+       "const_parcial",
+       "∀ (U : Set ℂ) (u : ℝ → ℝ → ℝ) (c : ℝ), IsOpen U → (∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ U → u a b = c) → ∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ U → deriv (fun t : ℝ => u t b) a = 0 ∧ deriv (fun s : ℝ => u a s) b = 0",
+       "hecho estándar: si una función real es constante en un abierto, sus derivadas parciales son cero"
+      ],
+      [
+       "cauchy_riemann",
+       "∀ (g : ℂ → ℂ) (U : Set ℂ) (u v : ℝ → ℝ → ℝ), IsOpen U → DifferentiableOn ℂ g U → (∀ a b : ℝ, u a b = (g (↑a + Complex.I * ↑b)).re ∧ v a b = (g (↑a + Complex.I * ↑b)).im) → ∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ U → deriv (fun t : ℝ => v t b) a = - deriv (fun s : ℝ => u a s) b",
+       "hecho estándar: ecuaciones de Cauchy-Riemann"
+      ],
+      [
+       "derivada_compleja",
+       "∀ (g : ℂ → ℂ) (U : Set ℂ) (u v : ℝ → ℝ → ℝ), IsOpen U → DifferentiableOn ℂ g U → (∀ a b : ℝ, u a b = (g (↑a + Complex.I * ↑b)).re ∧ v a b = (g (↑a + Complex.I * ↑b)).im) → ∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ U → deriv g (↑a + Complex.I * ↑b) = ↑(deriv (fun t : ℝ => u t b) a) + Complex.I * ↑(deriv (fun t : ℝ => v t b) a)",
+       "hecho estándar: f'(z) = ∂u/∂x + i ∂v/∂x en un punto de holomorfía"
+      ],
+      [
+       "constante_si_derivada_cero",
+       "∀ (U : Set ℂ) (g : ℂ → ℂ), IsOpen U → (∀ a b : ℝ, ↑a + Complex.I * ↑b ∈ U → deriv g (↑a + Complex.I * ↑b) = 0) → ∃ c : ℂ, ∀ w ∈ U, g w = c",
+       "hecho del texto: una función con derivada nula en Ω es constante en Ω"
+      ]
+     ],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.008083,
+   "segundos": 118.4
+  },
+  {
+   "id": "pn_Putnam_exercise_2018_b2",
+   "area": "olimpiada",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 7,
+    "se_siguen": 2,
+    "con_enlace": 0,
+    "estados": {
+     "no_decidido": 5,
+     "trivial": 1,
+     "se_sigue_con_lema": 1
+    }
+   },
+   "resumen": "Lean no decidió 5 de tus 7 pasos (p1, p3, p4, p5, p6); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p2.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "tactica": "exact Complex.ne_zero_of_re_pos c_p1",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p4": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p5": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p6": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [
+      {
+       "id": "h1",
+       "dice": "n es un entero positivo",
+       "del_contexto": false
+      },
+      {
+       "id": "h2",
+       "dice": "f_n(z) = n + (n-1) z + (n-2) z^2 + ... + z^{n-1}",
+       "del_contexto": false
+      }
+     ],
+     "conclusion": "f_n no tiene raíces en el disco cerrado {z ∈ C : |z| ≤ 1}",
+     "cita": "Prove that $f_{n}$ has no roots in the closed unit disk $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "afirma",
+       "afirma": "f_n(1) > 0",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "h2"
+       ],
+       "cita": "Note first that $f_n(1) > 0$, so $1$ is not a root of $f_n$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "afirma",
+       "afirma": "1 no es raíz de f_n",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "f_n(1) > 0",
+       "hechos": [
+        "f_n(1) > 0"
+       ],
+       "usa": [
+        "p1"
+       ],
+       "cita": "Note first that $f_n(1) > 0$, so $1$ is not a root of $f_n$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "(z-1) f_n(z) = z^n + ... + z - n",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "h2"
+       ],
+       "cita": "(z-1)f_n(z) = z^n + \\cdots + z - n;",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p4",
+       "clase": "afirma",
+       "afirma": "Para |z| ≤ 1, |z^n + ... + z| ≤ n",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "la desigualdad triangular",
+       "hechos": [],
+       "usa": [
+        "h1"
+       ],
+       "cita": "$\\left| z^n + \\cdots + z \\right| \\leq n$ by the triangle inequality;",
+       "implicito": "|z^k| ≤ 1 para |z| ≤ 1 y k = 1, ..., n",
+       "problemas": []
+      },
+      {
+       "id": "p5",
+       "clase": "afirma",
+       "afirma": "La igualdad |z^n + ... + z| = n solo puede darse si z, ..., z^n tienen módulo 1 y el mismo argumento, lo que solo ocurre para z = 1",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p4"
+       ],
+       "cita": "equality can only occur if $z,\\dots,z^n$ have norm 1 and the same argument, which only happens for $z=1$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p6",
+       "clase": "afirma",
+       "afirma": "No puede haber raíz de f_n con |z| ≤ 1",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p2",
+        "p5"
+       ],
+       "cita": "Thus there can be no root of $f_n$ with $|z| \\leq 1$.",
+       "implicito": "Si f_n(z) = 0 entonces (z-1) f_n(z) = 0, luego z^n + ... + z = n; esto con |z| ≤ 1 exige z = 1, que se excluyó en p2",
+       "problemas": []
+      }
+     ],
+     "leidos": 644,
+     "total": 644,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1675,
+      "salida": 4039,
+      "dolares": 0.002187,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "n",
+       "tipo": "ℕ"
+      },
+      {
+       "nombre": "z",
+       "tipo": "ℂ"
+      },
+      {
+       "nombre": "fn",
+       "tipo": "ℂ → ℂ"
+      }
+     ],
+     "hipotesis": [
+      [
+       "h1",
+       "0 < n"
+      ],
+      [
+       "h2",
+       "∀ w : ℂ, fn w = ∑ k ∈ Finset.range n, ((n : ℂ) - k) * w ^ k"
+      ]
+     ],
+     "conclusion": "∀ w : ℂ, ‖w‖ ≤ 1 → fn w ≠ 0",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "0 < (fn 1).re",
+       "nuevas": []
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "fn 1 ≠ 0",
+       "nuevas": []
+      },
+      "p2.r1": {
+       "id": "p2.r1",
+       "prop": "0 < (fn 1).re",
+       "nuevas": []
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "(z - 1) * fn z = ∑ k ∈ Finset.Icc 1 n, z ^ k - n",
+       "nuevas": []
+      },
+      "p4": {
+       "id": "p4",
+       "prop": "∀ w : ℂ, ‖w‖ ≤ 1 → ‖∑ k ∈ Finset.Icc 1 n, w ^ k‖ ≤ n",
+       "nuevas": []
+      },
+      "p4.r1": {
+       "id": "p4.r1",
+       "prop": "∀ (s : Finset ℕ) (g : ℕ → ℂ), ‖∑ k ∈ s, g k‖ ≤ ∑ k ∈ s, ‖g k‖",
+       "nuevas": []
+      },
+      "p5": {
+       "id": "p5",
+       "prop": "∀ w : ℂ, ‖w‖ ≤ 1 → ‖∑ k ∈ Finset.Icc 1 n, w ^ k‖ = n → w = 1",
+       "nuevas": []
+      },
+      "p6": {
+       "id": "p6",
+       "prop": "∀ w : ℂ, ‖w‖ ≤ 1 → fn w ≠ 0",
+       "nuevas": []
+      }
+     },
+     "modulos": [
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Algebra.BigOperators.Basic"
+     ],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 3393,
+      "salida": 3199,
+      "dolares": 0.001939,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.004126,
+   "segundos": 152.4
+  },
+  {
+   "id": "pn_Pugh_exercise_2_12a",
+   "area": "análisis real",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 9,
+    "se_siguen": 2,
+    "con_enlace": 0,
+    "estados": {
+     "no_decidido": 6,
+     "objeto": 1,
+     "trivial": 2
+    }
+   },
+   "resumen": "Lean no decidió 6 de tus 8 pasos (p1, p2.r1, p2, p4, p5, p6); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dice h1 no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p2.r1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dice h1 no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dice h1 no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "objeto",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dice h1 no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p5": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dice h1 no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p6.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p6": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dice h1 no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [
+    "El paso p2 introduce N: se lee como «existe N con lo que dice».",
+    "No se pudo escribir en Lean la hipótesis h1 (Lean dice: failed to synthesize instance of type class TopologicalSpace ℝ). Se deja fuera de lo que tienen delante todos los pasos, que se juzgan sin ella; lo que se siga sin ella también se sigue con ella, pero ningún paso puede salir «No se sigue» ni el enunciado «falso» por esa falta."
+   ],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [
+      {
+       "id": "h1",
+       "dice": "(p_n) es una sucesión que converge a L (la prueba parte de p_n → L)",
+       "del_contexto": false
+      },
+      {
+       "id": "h2",
+       "dice": "f: N → N es una inyección",
+       "del_contexto": false
+      }
+     ],
+     "conclusion": "La sucesión reordenada q_k = p_{f(k)} converge a L (el límite no cambia al reordenar)",
+     "cita": "Show that if $f$ is an injection, the limit of a sequence is unaffected by rearrangement.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "sea",
+       "afirma": "Sea ε > 0.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "Let $\\varepsilon>0$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "obtiene",
+       "afirma": "Existe N tal que para todo n con n > N, d(p_n, L) < ε.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Since p_n → L",
+       "hechos": [
+        "p_n → L"
+       ],
+       "usa": [
+        "h1"
+       ],
+       "cita": "Since $p_n \\rightarrow L$, we have that, for all $n$ except $n \\leq N$, $d\\left(p_n, L\\right)<\\epsilon$.",
+       "implicito": "N depende de ε; la prueba no lo introduce explícitamente como objeto",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "define",
+       "afirma": "S = {n ∈ N : f(n) ≤ N}.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "Let $S=\\{n \\mid f(n) \\leq N\\}$",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p4",
+       "clase": "obtiene",
+       "afirma": "n0 es el mayor elemento de S, y existe.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "we know there is such a largest n because f(n) is injective",
+       "hechos": [
+        "f es inyectiva"
+       ],
+       "usa": [
+        "h2",
+        "p3"
+       ],
+       "cita": "let $n_0$ be the largest $n \\in S$, we know there is such a largest $n$ because $f(n)$ is injective.",
+       "implicito": "S es no vacío y finito, que es lo que garantiza que tenga máximo; el texto no lo dice",
+       "problemas": []
+      },
+      {
+       "id": "p5",
+       "clase": "afirma",
+       "afirma": "Para todo n > n0, f(n) > N.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "Now we have that $\\forall n>n_0 f(n)>N$",
+       "implicito": "si n > n0 entonces n ∉ S, por ser n0 el máximo de S; el texto no lo dice",
+       "problemas": []
+      },
+      {
+       "id": "p6",
+       "clase": "afirma",
+       "afirma": "p_{f(n)} → L.",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Now we have that ∀n>n0 f(n)>N, which implies that p_{f(n)} → L",
+       "hechos": [
+        "∀n>n0 f(n)>N"
+       ],
+       "usa": [
+        "p2",
+        "p5"
+       ],
+       "cita": "which implies that $p_{f(n)} \\rightarrow L$, as required.",
+       "implicito": "para cada ε se usa el N de p2: si f(n) > N entonces d(p_{f(n)}, L) < ε; el texto no lo desarrolla",
+       "problemas": []
+      }
+     ],
+     "leidos": 659,
+     "total": 659,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1677,
+      "salida": 5016,
+      "dolares": 0.002676,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "p",
+       "tipo": "ℕ → ℝ"
+      },
+      {
+       "nombre": "L",
+       "tipo": "ℝ"
+      },
+      {
+       "nombre": "f",
+       "tipo": "ℕ → ℕ"
+      }
+     ],
+     "hipotesis": [
+      [
+       "h1",
+       "Filter.Tendsto p Filter.atTop (nhds L)"
+      ],
+      [
+       "h2",
+       "Function.Injective f"
+      ]
+     ],
+     "conclusion": "Filter.Tendsto (fun k => p (f k)) Filter.atTop (nhds L)",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "ε > 0",
+       "nuevas": [
+        {
+         "nombre": "ε",
+         "tipo": "ℝ"
+        }
+       ]
+      },
+      "p2.r1": {
+       "id": "p2.r1",
+       "prop": "Filter.Tendsto p Filter.atTop (nhds L)",
+       "nuevas": []
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "∀ n : ℕ, n > N → dist (p n) L < ε",
+       "nuevas": [
+        {
+         "nombre": "N",
+         "tipo": "ℕ"
+        }
+       ]
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "S = {n : ℕ | f n ≤ N}",
+       "nuevas": [
+        {
+         "nombre": "S",
+         "tipo": "Set ℕ"
+        }
+       ]
+      },
+      "p4.r1": {
+       "id": "p4.r1",
+       "prop": "Function.Injective f",
+       "nuevas": []
+      },
+      "p4": {
+       "id": "p4",
+       "prop": "IsGreatest S n0",
+       "nuevas": [
+        {
+         "nombre": "n0",
+         "tipo": "ℕ"
+        }
+       ]
+      },
+      "p5": {
+       "id": "p5",
+       "prop": "∀ n : ℕ, n > n0 → f n > N",
+       "nuevas": []
+      },
+      "p6.r1": {
+       "id": "p6.r1",
+       "prop": "∀ n : ℕ, n > n0 → f n > N",
+       "nuevas": []
+      },
+      "p6": {
+       "id": "p6",
+       "prop": "Filter.Tendsto (fun n => p (f n)) Filter.atTop (nhds L)",
+       "nuevas": []
+      }
+     },
+     "modulos": [
+      "Mathlib.Topology.Basic",
+      "Mathlib.Order.Filter.Basic",
+      "Mathlib.Order.Bounds.Basic",
+      "Mathlib.Topology.Metric.Basic"
+     ],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 3428,
+      "salida": 3318,
+      "dolares": 0.002002,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [
+      "El paso p2 introduce N: se lee como «existe N con lo que dice»."
+     ],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.004678,
+   "segundos": 94.7
+  },
+  {
+   "id": "pn_Herstein_exercise_2_1_27",
+   "area": "álgebra abstracta",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 6,
+    "se_siguen": 1,
+    "con_enlace": 0,
+    "estados": {
+     "objeto": 2,
+     "no_decidido": 3,
+     "trivial": 1
+    }
+   },
+   "resumen": "Lean no decidió 3 de tus 4 pasos (p3, p4, p5); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "objeto",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "objeto",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p4": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p5.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [
+      {
+       "id": "h1",
+       "dice": "G es un grupo finito",
+       "del_contexto": false
+      }
+     ],
+     "conclusion": "Existe un entero m > 0 tal que a^m = e para todo a ∈ G",
+     "cita": "If $G$ is a finite group, prove that there is an integer $m > 0$ such that $a^m = e$ for all $a \\in G$.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "define",
+       "afirma": "Para i = 1, …, k, n_i es el orden de a_i, donde G = {a_1, …, a_k} y k es el número de elementos de G",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "h1"
+       ],
+       "cita": "Let $n_1, n_2, \\ldots, n_k$ be the orders of all $k$ elements of $G=$ $\\left\\{a_1, a_2, \\ldots, a_k\\right\\}$.",
+       "implicito": "Se usa que G es finito para tener k elementos y órdenes finitos",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "define",
+       "afirma": "m = mcm(n_1, n_2, …, n_k)",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p1"
+       ],
+       "cita": "Let $m=\\operatorname{lcm}\\left(n_1, n_2, \\ldots, n_k\\right)$.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "Para cada i = 1, …, k existe un entero c tal que m = n_i c",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p2"
+       ],
+       "cita": "Then, for any $i=$ $1, \\ldots, k$, there exists an integer $c$ such that $m=n_i c$.",
+       "implicito": "Que m sea múltiplo de cada n_i se deduce de que m es el mínimo común múltiplo, cosa que el texto no justifica",
+       "problemas": []
+      },
+      {
+       "id": "p4",
+       "clase": "afirma",
+       "afirma": "a_i^m = e para cada i = 1, …, k",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p3"
+       ],
+       "cita": "Thus $$ a_i^m=a_i^{n_i c}=\\left(a_i^{n_i}\\right)^c=e^c=e $$",
+       "implicito": "a_i^{n_i} = e por ser n_i el orden de a_i, y las igualdades de potencias usan leyes de exponentes",
+       "problemas": []
+      },
+      {
+       "id": "p5",
+       "clase": "afirma",
+       "afirma": "m es un entero positivo tal que a^m = e para todo a ∈ G",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Hence",
+       "hechos": [
+        "a_i^m = e para todo i"
+       ],
+       "usa": [
+        "p4"
+       ],
+       "cita": "Hence $m$ is a positive integer such that $a^m=e$ for all $a \\in G$.",
+       "implicito": "m > 0 como mcm de enteros positivos; a ∈ G equivale a a = a_i para algún i",
+       "problemas": []
+      }
+     ],
+     "leidos": 550,
+     "total": 550,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1641,
+      "salida": 2775,
+      "dolares": 0.001552,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "G",
+       "tipo": "Type"
+      },
+      {
+       "nombre": "instGrupo",
+       "tipo": "Group G"
+      },
+      {
+       "nombre": "instFinito",
+       "tipo": "Finite G"
+      }
+     ],
+     "hipotesis": [
+      [
+       "h1",
+       "Finite G"
+      ]
+     ],
+     "conclusion": "∃ m : ℕ, 0 < m ∧ ∀ a : G, a ^ m = 1",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "Function.Surjective a ∧ k = Nat.card G ∧ ∀ i, n i = orderOf (a i)",
+       "nuevas": [
+        {
+         "nombre": "k",
+         "tipo": "ℕ"
+        },
+        {
+         "nombre": "a",
+         "tipo": "Fin k → G"
+        },
+        {
+         "nombre": "n",
+         "tipo": "Fin k → ℕ"
+        }
+       ]
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "m = Finset.lcm Finset.univ n",
+       "nuevas": [
+        {
+         "nombre": "m",
+         "tipo": "ℕ"
+        }
+       ]
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "∀ i, ∃ c : ℕ, m = n i * c",
+       "nuevas": []
+      },
+      "p4": {
+       "id": "p4",
+       "prop": "∀ i, a i ^ m = 1",
+       "nuevas": []
+      },
+      "p5.r1": {
+       "id": "p5.r1",
+       "prop": "∀ i, a i ^ m = 1",
+       "nuevas": []
+      },
+      "p5": {
+       "id": "p5",
+       "prop": "0 < m ∧ ∀ a : G, a ^ m = 1",
+       "nuevas": []
+      }
+     },
+     "modulos": [
+      "Mathlib.GroupTheory.OrderOfElement",
+      "Mathlib.Algebra.GCDMonoid.Finset",
+      "Mathlib.Data.Fintype.Card"
+     ],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 3198,
+      "salida": 2648,
+      "dolares": 0.001644,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.003196,
+   "segundos": 69.2
+  },
+  {
+   "id": "pn_Artin_exercise_2_2_9",
+   "area": "álgebra abstracta",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": false,
+   "ideal_enunciado": false,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 4,
+    "se_siguen": 2,
+    "con_enlace": 0,
+    "estados": {
+     "trivial": 1,
+     "no_decidido": 2,
+     "se_sigue": 1
+    }
+   },
+   "resumen": "Lean no decidió 2 de tus 4 pasos (p1, p2); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1.r1": {
+     "estado": "trivial",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [
+      {
+       "id": "h1",
+       "dice": "a y b son dos elementos de un grupo G",
+       "del_contexto": false
+      },
+      {
+       "id": "h2",
+       "dice": "H es el subgrupo generado por a y b",
+       "del_contexto": false
+      },
+      {
+       "id": "h3",
+       "dice": "ab = ba",
+       "del_contexto": false
+      }
+     ],
+     "conclusion": "H es un grupo abeliano",
+     "cita": "Let $H$ be the subgroup generated by two elements $a, b$ of a group $G$. Prove that if $a b=b a$, then $H$ is an abelian group.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "afirma",
+       "afirma": "Para cualesquiera g, h en H se puede escribir g = a^i b^j y h = a^k b^l",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "Since a and b commute",
+       "hechos": [
+        "a y b conmutan"
+       ],
+       "usa": [
+        "h3"
+       ],
+       "cita": "Since $a$ and $b$ commute, for any $g, h\\in H$ we can write $g=a^ib^j$ and $h = a^kb^l$.",
+       "implicito": "Que los elementos de H son productos de potencias de a y b (consecuencia de que H está generado por a y b), lo que usa h2 sin decirlo",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "afirma",
+       "afirma": "gh = hg",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p1"
+       ],
+       "cita": "Then $gh = a^ib^ja^kb^l = a^kb^la^ib^j = hg$.",
+       "implicito": "Que los elementos a^i b^j y a^k b^l conmutan entre sí, lo que no se justifica en el texto",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "H es abeliano",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p2"
+       ],
+       "cita": "Thus $H$ is abelian.",
+       "implicito": "",
+       "problemas": []
+      }
+     ],
+     "leidos": 342,
+     "total": 342,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1520,
+      "salida": 2163,
+      "dolares": 0.001234,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "G",
+       "tipo": "Type"
+      },
+      {
+       "nombre": "instG",
+       "tipo": "Group G"
+      },
+      {
+       "nombre": "a",
+       "tipo": "G"
+      },
+      {
+       "nombre": "b",
+       "tipo": "G"
+      },
+      {
+       "nombre": "H",
+       "tipo": "Subgroup G"
+      }
+     ],
+     "hipotesis": [
+      [
+       "h1",
+       "a ∈ (⊤ : Subgroup G) ∧ b ∈ (⊤ : Subgroup G)"
+      ],
+      [
+       "h2",
+       "H = Subgroup.closure {a, b}"
+      ],
+      [
+       "h3",
+       "a * b = b * a"
+      ]
+     ],
+     "conclusion": "∀ x y : H, x * y = y * x",
+     "pasos": {
+      "p1.r1": {
+       "id": "p1.r1",
+       "prop": "a * b = b * a",
+       "nuevas": []
+      },
+      "p1": {
+       "id": "p1",
+       "prop": "∀ g h : G, g ∈ H → h ∈ H → ∃ i j k l : ℤ, g = a ^ i * b ^ j ∧ h = a ^ k * b ^ l",
+       "nuevas": []
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "∀ g h : G, g ∈ H → h ∈ H → g * h = h * g",
+       "nuevas": []
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "∀ x y : H, x * y = y * x",
+       "nuevas": []
+      }
+     },
+     "modulos": [
+      "Mathlib.GroupTheory.Subgroup.Basic"
+     ],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 2986,
+      "salida": 2059,
+      "dolares": 0.001328,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.002562,
+   "segundos": 92.0
+  },
+  {
+   "id": "pn_Dummit-Foote_exercise_1_1_3",
+   "area": "álgebra abstracta",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "a_revisar": [],
+   "completitud": {
+    "pasos": 6,
+    "se_siguen": 6,
+    "con_enlace": 0,
+    "estados": {
+     "se_sigue": 6
+    }
+   },
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 6 pasos con lo que tenía delante y que juntos dan la conclusión. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "norm_num",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "norm_num",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3.r1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "norm_num",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "norm_num",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "grabado": {
+    "lectura": {
+     "hipotesis": [],
+     "conclusion": "La suma de clases de restos en Z/nZ es asociativa: (ā+b̄)+c̄ = ā+(b̄+c̄).",
+     "cita": "Prove that the addition of residue classes $\\mathbb{Z}/n\\mathbb{Z}$ is associative.",
+     "pasos": [
+      {
+       "id": "p1",
+       "clase": "afirma",
+       "afirma": "(ā+b̄)+c̄ = overline{a+b}+c̄",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [],
+       "cita": "(\\bar{a}+\\bar{b})+\\bar{c} &=\\overline{a+b}+\\bar{c} \\\\",
+       "implicito": "Definición de la suma de clases: ā+b̄ = overline{a+b}.",
+       "problemas": []
+      },
+      {
+       "id": "p2",
+       "clase": "afirma",
+       "afirma": "overline{a+b}+c̄ = overline{(a+b)+c}",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p1"
+       ],
+       "cita": "&=\\overline{(a+b)+c} \\\\",
+       "implicito": "Definición de la suma de clases aplicada a overline{a+b} y c̄.",
+       "problemas": []
+      },
+      {
+       "id": "p3",
+       "clase": "afirma",
+       "afirma": "overline{(a+b)+c} = overline{a+(b+c)}",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "since integer addition is associative.",
+       "hechos": [
+        "La suma de enteros es asociativa: (a+b)+c = a+(b+c)."
+       ],
+       "usa": [
+        "p2"
+       ],
+       "cita": "since integer addition is associative.",
+       "implicito": "",
+       "problemas": []
+      },
+      {
+       "id": "p4",
+       "clase": "afirma",
+       "afirma": "overline{a+(b+c)} = ā+overline{b+c}",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p3"
+       ],
+       "cita": "&=\\bar{a}+\\overline{b+c} \\\\",
+       "implicito": "Definición de la suma de clases: ā+overline{b+c} = overline{a+(b+c)}.",
+       "problemas": []
+      },
+      {
+       "id": "p5",
+       "clase": "afirma",
+       "afirma": "ā+overline{b+c} = ā+(b̄+c̄)",
+       "subclase": "",
+       "dentro_de": "",
+       "porque": "",
+       "hechos": [],
+       "usa": [
+        "p4"
+       ],
+       "cita": "&=\\bar{a}+(\\bar{b}+\\bar{c})",
+       "implicito": "Definición de la suma de clases aplicada a overline{b+c} = b̄+c̄.",
+       "problemas": []
+      }
+     ],
+     "leidos": 392,
+     "total": 392,
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 1563,
+      "salida": 2453,
+      "dolares": 0.001383,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "crudo": ""
+    },
+    "formal": {
+     "variables": [
+      {
+       "nombre": "n",
+       "tipo": "ℕ"
+      },
+      {
+       "nombre": "a",
+       "tipo": "ℤ"
+      },
+      {
+       "nombre": "b",
+       "tipo": "ℤ"
+      },
+      {
+       "nombre": "c",
+       "tipo": "ℤ"
+      }
+     ],
+     "hipotesis": [],
+     "conclusion": "((a : ZMod n) + (b : ZMod n)) + (c : ZMod n) = (a : ZMod n) + ((b : ZMod n) + (c : ZMod n))",
+     "pasos": {
+      "p1": {
+       "id": "p1",
+       "prop": "((a : ZMod n) + (b : ZMod n)) + (c : ZMod n) = ((a + b : ℤ) : ZMod n) + (c : ZMod n)",
+       "nuevas": []
+      },
+      "p2": {
+       "id": "p2",
+       "prop": "((a + b : ℤ) : ZMod n) + (c : ZMod n) = ((a + b + c : ℤ) : ZMod n)",
+       "nuevas": []
+      },
+      "p3.r1": {
+       "id": "p3.r1",
+       "prop": "(a + b) + c = a + (b + c)",
+       "nuevas": []
+      },
+      "p3": {
+       "id": "p3",
+       "prop": "((a + b + c : ℤ) : ZMod n) = ((a + (b + c) : ℤ) : ZMod n)",
+       "nuevas": []
+      },
+      "p4": {
+       "id": "p4",
+       "prop": "((a + (b + c) : ℤ) : ZMod n) = (a : ZMod n) + ((b + c : ℤ) : ZMod n)",
+       "nuevas": []
+      },
+      "p5": {
+       "id": "p5",
+       "prop": "(a : ZMod n) + ((b + c : ℤ) : ZMod n) = (a : ZMod n) + ((b : ZMod n) + (c : ZMod n))",
+       "nuevas": []
+      }
+     },
+     "modulos": [
+      "Mathlib.Data.ZMod.Basic"
+     ],
+     "gasto": {
+      "medido": true,
+      "llamadas": 1,
+      "entrada": 3179,
+      "salida": 1729,
+      "dolares": 0.001182,
+      "modelos": {
+       "claude-haiku-5-5": 1
+      },
+      "compilados": 0,
+      "segundos_lean": 0.0
+     },
+     "error": "",
+     "abstractos": [],
+     "citados": [],
+     "crudo": "",
+     "avisos": [],
+     "no_tipan": [],
+     "objetos_fuera": [],
+     "hipotesis_fuera": [],
+     "instancias_tarde": false,
+     "sin_escribir": [],
+     "fuera_de_la_base": [],
+     "enlaces": [],
+     "enlaces_rechazados": []
+    }
+   },
+   "dolares": 0.002565,
+   "segundos": 46.0
+  }
+ ]
+}

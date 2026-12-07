@@ -1,0 +1,152 @@
+[
+ {
+  "id": "pn_Rudin_exercise_1_2",
+  "fuente": "ProofNet Rudin|exercise_1_2",
+  "area": "análisis real",
+  "texto": "Enunciado. Prove that there is no rational number whose square is $12$.\n\nDemostración. \\begin{proof}\n\n    Suppose $m^2=12 n^2$, where $m$ and $n$ have no common factor. It follows that $m$ must be even, and therefore $n$ must be odd. Let $m=2 r$. Then we have $r^2=3 n^2$, so that $r$ is also odd. Let $r=2 s+1$ and $n=2 t+1$. Then\n\n$$\n\n4 s^2+4 s+1=3\\left(4 t^2+4 t+1\\right)=12 t^2+12 t+3,\n\n$$\n\nso that\n\n$$\n\n4\\left(s^2+s-3 t^2-3 t\\right)=2 .\n\n$$\n\nBut this is absurd, since 2 cannot be a multiple of 4 .\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ },
+ {
+  "id": "pn_Munkres_exercise_13_1",
+  "fuente": "ProofNet Munkres|exercise_13_1",
+  "area": "topología",
+  "texto": "Enunciado. Let $X$ be a topological space; let $A$ be a subset of $X$. Suppose that for each $x \\in A$ there is an open set $U$ containing $x$ such that $U \\subset A$. Show that $A$ is open in $X$.\n\nDemostración. \\begin{proof}\n\n    Since, from the given hypothesis given any $x \\in A$ there exists an open set containing $x$ say, $U_x$ such that $U_x \\subset A$. Thus, we claim that\n\n$$\n\nA=\\bigcup_{x \\in A} U_x\n\n$$\n\nObserve that if we prove the above claim, then $A$ will be open, being a union of arbitrary open sets. Since, for each $x \\in A, U_x \\subset A \\Longrightarrow \\cup U_x \\subset A$. For the converse, observe that given any $x \\in A, x \\in U_x$ and hence in the union. Thus we proved our claim, and hence $A$ is an open set.\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ },
+ {
+  "id": "pn_Axler_exercise_1_3",
+  "fuente": "ProofNet Axler|exercise_1_3",
+  "area": "álgebra lineal",
+  "texto": "Enunciado. Prove that $-(-v) = v$ for every $v \\in V$.\n\nDemostración. \\begin{proof}\n\n    By definition, we have\n\n$$\n\n(-v)+(-(-v))=0 \\quad \\text { and } \\quad v+(-v)=0 .\n\n$$\n\nThis implies both $v$ and $-(-v)$ are additive inverses of $-v$, by the uniqueness of additive inverse, it follows that $-(-v)=v$.\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ },
+ {
+  "id": "pn_Ireland-Rosen_exercise_1_27",
+  "fuente": "ProofNet Ireland-Rosen|exercise_1_27",
+  "area": "teoría de números",
+  "texto": "Enunciado. For all odd $n$ show that $8 \\mid n^{2}-1$.\n\nDemostración. \\begin{proof}\n\n    We have $n^2-1=(n+1)(n-1)$. Since $n$ is odd, both $n+1, n-1$ are even, and moreso, one of these must be divisible by 4 , as one of the two consecutive odd numbers is divisible by 4 . Thus, their product is divisible by 8 . Similarly, if 3 does not divide $n$, it must divide one of $n-1, n+1$, otherwise it wouldn't divide three consecutive integers, which is impossible. As $n$ is odd, $n+1$ is even, so $(n+1)(n-1)$ is divisible by both 2 and 3 , so it is divisible by 6 .\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija. ETIQUETA CORREGIDA el 29-11-2026 tras mirarla a mano (el revisor de medidas): la prueba de ProofNet dice «one of the two consecutive odd numbers is divisible by 4» (falso: son pares) y afirma 3 ∣ (n+1)(n−1) sin la condición 3 ∤ n (falso en n = 3); las dos refutaciones del revisor son correctas"
+ },
+ {
+  "id": "pn_Shakarchi_exercise_1_13a",
+  "fuente": "ProofNet Shakarchi|exercise_1_13a",
+  "area": "análisis complejo",
+  "texto": "Enunciado. Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $\\text{Re}(f)$ is constant, then $f$ is constant.\n\nDemostración. \\begin{proof}\n\nLet $f(z)=f(x, y)=u(x, y)+i v(x, y)$, where $z=x+i y$.\n\nSince $\\operatorname{Re}(f)=$ constant,\n\n$$\n\n\\frac{\\partial u}{\\partial x}=0, \\frac{\\partial u}{\\partial y}=0 .\n\n$$\n\nBy the Cauchy-Riemann equations,\n\n$$\n\n\\frac{\\partial v}{\\partial x}=-\\frac{\\partial u}{\\partial y}=0 .\n\n$$\n\nThus, in $\\Omega$,\n\n$$\n\nf^{\\prime}(z)=\\frac{\\partial f}{\\partial x}=\\frac{\\partial u}{\\partial x}+i \\frac{\\partial v}{\\partial x}=0+0=0 .\n\n$$\n\n3\n\nThus $f(z)$ is constant.\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ },
+ {
+  "id": "pn_Putnam_exercise_2018_b2",
+  "fuente": "ProofNet Putnam|exercise_2018_b2",
+  "area": "olimpiada",
+  "texto": "Enunciado. Let $n$ be a positive integer, and let $f_{n}(z)=n+(n-1) z+$ $(n-2) z^{2}+\\cdots+z^{n-1}$. Prove that $f_{n}$ has no roots in the closed unit disk $\\{z \\in \\mathbb{C}:|z| \\leq 1\\}$.\n\nDemostración. \\begin{proof}\n\n    Note first that $f_n(1) > 0$, so $1$ is not a root of $f_n$.\n\nNext, note that\n\n\\[\n\n(z-1)f_n(z) = z^n + \\cdots + z - n;\n\n\\]\n\nhowever, for $\\left| z \\right| \\leq 1$, we have \n\n$\\left| z^n + \\cdots + z \\right| \\leq n$ by the triangle inequality;\n\nequality can only occur if $z,\\dots,z^n$ have norm 1 and the same argument, which only happens for $z=1$.\n\nThus there can be no root of $f_n$ with $|z| \\leq 1$.\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ },
+ {
+  "id": "pn_Pugh_exercise_2_12a",
+  "fuente": "ProofNet Pugh|exercise_2_12a",
+  "area": "análisis real",
+  "texto": "Enunciado. Let $(p_n)$ be a sequence and $f:\\mathbb{N}\\to\\mathbb{N}$. The sequence $(q_k)_{k\\in\\mathbb{N}}$ with $q_k=p_{f(k)}$ is called a rearrangement of $(p_n)$. Show that if $f$ is an injection, the limit of a sequence is unaffected by rearrangement.\n\nDemostración. \\begin{proof}\n\n    Let $\\varepsilon>0$. Since $p_n \\rightarrow L$, we have that, for all $n$ except $n \\leq N$, $d\\left(p_n, L\\right)<\\epsilon$. Let $S=\\{n \\mid f(n) \\leq N\\}$, let $n_0$ be the largest $n \\in S$, we know there is such a largest $n$ because $f(n)$ is injective. Now we have that $\\forall n>n_0 f(n)>N$ which implies that $p_{f(n)} \\rightarrow L$, as required.\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ },
+ {
+  "id": "pn_Herstein_exercise_2_1_27",
+  "fuente": "ProofNet Herstein|exercise_2_1_27",
+  "area": "álgebra abstracta",
+  "texto": "Enunciado. If $G$ is a finite group, prove that there is an integer $m > 0$ such that $a^m = e$ for all $a \\in G$.\n\nDemostración. \\begin{proof}\n\n    Let $n_1, n_2, \\ldots, n_k$ be the orders of all $k$ elements of $G=$ $\\left\\{a_1, a_2, \\ldots, a_k\\right\\}$. Let $m=\\operatorname{lcm}\\left(n_1, n_2, \\ldots, n_k\\right)$. Then, for any $i=$ $1, \\ldots, k$, there exists an integer $c$ such that $m=n_i c$. Thus\n\n$$\n\na_i^m=a_i^{n_i c}=\\left(a_i^{n_i}\\right)^c=e^c=e\n\n$$\n\nHence $m$ is a positive integer such that $a^m=e$ for all $a \\in G$.\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ },
+ {
+  "id": "pn_Artin_exercise_2_2_9",
+  "fuente": "ProofNet Artin|exercise_2_2_9",
+  "area": "álgebra abstracta",
+  "texto": "Enunciado. Let $H$ be the subgroup generated by two elements $a, b$ of a group $G$. Prove that if $a b=b a$, then $H$ is an abelian group.\n\nDemostración. \\begin{proof}\n\n    Since $a$ and $b$ commute, for any $g, h\\in H$ we can write $g=a^ib^j$ and $h = a^kb^l$. Then $gh = a^ib^ja^kb^l = a^kb^la^ib^j = hg$. Thus $H$ is abelian. \n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ },
+ {
+  "id": "pn_Dummit-Foote_exercise_1_1_3",
+  "fuente": "ProofNet Dummit-Foote|exercise_1_1_3",
+  "area": "álgebra abstracta",
+  "texto": "Enunciado. Prove that the addition of residue classes $\\mathbb{Z}/n\\mathbb{Z}$ is associative.\n\nDemostración. \\begin{proof}\n\n    We have\n\n$$\n\n\\begin{aligned}\n\n(\\bar{a}+\\bar{b})+\\bar{c} &=\\overline{a+b}+\\bar{c} \\\\\n\n&=\\overline{(a+b)+c} \\\\\n\n&=\\overline{a+(b+c)} \\\\\n\n&=\\bar{a}+\\overline{b+c} \\\\\n\n&=\\bar{a}+(\\bar{b}+\\bar{c})\n\n\\end{aligned}\n\n$$\n\nsince integer addition is associative.\n\n\\end{proof}",
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "prueba humana de un libro de texto; seleccionada por regla fija"
+ }
+]

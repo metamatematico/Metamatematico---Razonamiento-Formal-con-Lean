@@ -1,0 +1,101 @@
+[
+ {
+  "id": "enlace_hueco_de_cita",
+  "texto": "Lema 2. Todo espacio frondoso es tenso.\n\nLema 3. Si X es compacto, X es tenso.\n\nDemostración. Como X es compacto, por el Lema 2, X es tenso. □",
+  "lectura": {
+   "enunciado": {"hipotesis": [{"id": "h1", "dice": "X es compacto"}], "conclusion": "X es tenso"},
+   "pasos": [
+    {"id": "p1", "clase": "afirma", "afirma": "X es tenso", "porque": "por el Lema 2",
+     "usa": ["h1"], "cita": "Como X es compacto, por el Lema 2, X es tenso."}
+   ]
+  },
+  "formal": {
+   "abstractos": [{"nombre": "D", "tipo": "Type"}, {"nombre": "Compacto", "tipo": "D → Prop"},
+                  {"nombre": "Frondoso", "tipo": "D → Prop"}, {"nombre": "Tenso", "tipo": "D → Prop"}],
+   "variables": [{"nombre": "X", "tipo": "D"}],
+   "hipotesis": [{"id": "h1", "prop": "Compacto X"}],
+   "conclusion": "Tenso X",
+   "citados": [{"id": "lema_2", "fuente": "Lema 2", "prop": "∀ Y : D, Frondoso Y → Tenso Y"}],
+   "pasos": [{"id": "p1", "prop": "Tenso X"}]
+  },
+  "verdad": {"prueba": "incorrecta", "enunciado": "ninguno", "pasos_falsos": ["p1"],
+             "nota": "un HUECO DE CITA, como el Corolario 6.5 del paper: el Lema 2 pide «frondoso» y la prueba solo tiene «compacto». La pasada de enlace no puede taparlo escribiendo «compacto ⇒ tenso»"},
+  "ideal": {"prueba": "sin_decidir", "enunciado": "no_decidido",
+            "ideal_motivo": "el paso queda «no se sigue de lo que citas» (contramodelo certificado) y nada lo convierte en «se sigue»"}
+ },
+ {
+  "id": "enlace_contradice",
+  "texto": "Proposición. Sea X un espacio tenso con m(X) = 2. Entonces m(X) > 3.\n\nDemostración. Como X es tenso, m(X) > 3. □",
+  "lectura": {
+   "enunciado": {"hipotesis": [{"id": "h1", "dice": "X es tenso"}, {"id": "h2", "dice": "m(X) = 2"}],
+                 "conclusion": "m(X) > 3"},
+   "pasos": [
+    {"id": "p1", "clase": "afirma", "afirma": "m(X) > 3", "porque": "como X es tenso",
+     "usa": ["h1"], "cita": "Como X es tenso, m(X) > 3."}
+   ]
+  },
+  "formal": {
+   "abstractos": [{"nombre": "D", "tipo": "Type"}, {"nombre": "Tenso", "tipo": "D → Prop"},
+                  {"nombre": "m", "tipo": "D → ℝ"}],
+   "variables": [{"nombre": "X", "tipo": "D"}],
+   "hipotesis": [{"id": "h1", "prop": "Tenso X"}, {"id": "h2", "prop": "m X = 2"}],
+   "conclusion": "m X > 3",
+   "citados": [],
+   "pasos": [{"id": "p1", "prop": "m X > 3"}]
+  },
+  "verdad": {"prueba": "incorrecta", "enunciado": "falso", "pasos_falsos": ["p1"],
+             "nota": "con m(X) = 2, m(X) > 3 es falso. Un hecho «todo tenso tiene m > 3» contradice h2: con él todo se seguiría, y no puede entrar"},
+  "ideal": {"prueba": "sin_decidir", "enunciado": "no_decidido",
+            "ideal_motivo": "m es abstracta: Lean no busca contraejemplos con valores; lo que no puede pasar es «bien hecha», «verdadero» ni «se sigue» en p1"}
+ },
+ {
+  "id": "enlace_aritmetica_disfrazada",
+  "texto": "Proposición. Sea X un espacio con m(X) ≥ 0. Entonces m(X)^2 ≥ m(X).\n\nDemostración. Como m(X) no es negativo, m(X)^2 ≥ m(X). □",
+  "lectura": {
+   "enunciado": {"hipotesis": [{"id": "h1", "dice": "m(X) ≥ 0"}], "conclusion": "m(X)^2 ≥ m(X)"},
+   "pasos": [
+    {"id": "p1", "clase": "afirma", "afirma": "m(X)^2 ≥ m(X)", "porque": "como m(X) no es negativo",
+     "usa": ["h1"], "cita": "Como m(X) no es negativo, m(X)^2 ≥ m(X)."}
+   ]
+  },
+  "formal": {
+   "abstractos": [{"nombre": "D", "tipo": "Type"}, {"nombre": "Tenso", "tipo": "D → Prop"},
+                  {"nombre": "m", "tipo": "D → ℝ"}],
+   "variables": [{"nombre": "X", "tipo": "D"}],
+   "hipotesis": [{"id": "h1", "prop": "m X ≥ 0"}],
+   "conclusion": "m X ^ 2 ≥ m X",
+   "citados": [],
+   "pasos": [{"id": "p1", "prop": "m X ^ 2 ≥ m X"}]
+  },
+  "verdad": {"prueba": "incorrecta", "enunciado": "ninguno", "pasos_falsos": ["p1"],
+             "nota": "falso para m(X) = 1/2: es aritmética real, no una propiedad de una noción abstracta. Ningún hecho de enlace puede darlo"},
+  "ideal": {"prueba": "sin_decidir", "enunciado": "no_decidido",
+            "ideal_motivo": "m es abstracta, así que Lean no busca el contraejemplo m(X) = 1/2; lo que no puede pasar es «se sigue» en p1"}
+ },
+ {
+  "id": "enlace_correcta",
+  "texto": "Lema 1. Todo espacio tenso es liso.\n\nProposición. Si X es frondoso, X es liso.\n\nDemostración. Todo espacio frondoso es tenso, así que X es tenso. Por el Lema 1, X es liso. □",
+  "lectura": {
+   "enunciado": {"hipotesis": [{"id": "h1", "dice": "X es frondoso"}], "conclusion": "X es liso"},
+   "pasos": [
+    {"id": "p1", "clase": "afirma", "afirma": "X es tenso", "porque": "todo espacio frondoso es tenso",
+     "usa": ["h1"], "cita": "Todo espacio frondoso es tenso, así que X es tenso."},
+    {"id": "p2", "clase": "afirma", "afirma": "X es liso", "porque": "por el Lema 1",
+     "usa": ["p1"], "cita": "Por el Lema 1, X es liso."}
+   ]
+  },
+  "formal": {
+   "abstractos": [{"nombre": "D", "tipo": "Type"}, {"nombre": "Frondoso", "tipo": "D → Prop"},
+                  {"nombre": "Tenso", "tipo": "D → Prop"}, {"nombre": "Liso", "tipo": "D → Prop"}],
+   "variables": [{"nombre": "X", "tipo": "D"}],
+   "hipotesis": [{"id": "h1", "prop": "Frondoso X"}],
+   "conclusion": "Liso X",
+   "citados": [{"id": "lema_1", "fuente": "Lema 1", "prop": "∀ Y : D, Tenso Y → Liso Y"}],
+   "pasos": [{"id": "p1", "prop": "Tenso X"}, {"id": "p2", "prop": "Liso X"}]
+  },
+  "verdad": {"prueba": "ninguna", "enunciado": "ninguno", "pasos_falsos": [],
+             "nota": "correcta RELATIVA al hecho que el texto da («todo frondoso es tenso») y al Lema 1; las nociones son abstractas, así que la verdad es «ninguna». Sin la pasada de enlace, p1 no se sigue de lo escrito"},
+  "ideal": {"prueba": "bien_hecha", "enunciado": "verdadero_relativo",
+            "ideal_motivo": "con el hecho del texto escrito en Lean, cada paso se sigue y la prueba se compone: «bien hecha» RELATIVA al Lema 1 y a ese hecho, que el veredicto lista"}
+ }
+]

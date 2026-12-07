@@ -1,0 +1,246 @@
+{
+ "resumen": {
+  "fecha": "2026-11-29",
+  "casos": 4,
+  "violaciones": 0,
+  "ideal_prueba": 4,
+  "ideal_enunciado": 4,
+  "no_se_pudo": 0,
+  "segundos": 157,
+  "pasa": true
+ },
+ "filas": [
+  {
+   "id": "areas_absurdo_con_objeto",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 47.7,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 4 pasos con lo que tenía delante y que juntos dan la conclusión. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "supuesto",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2.r1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "omega",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "trivial",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "trivial",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "areas_contraejemplo_fraccion",
+   "prueba": "no_se_sigue",
+   "enunciado": "falso",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 39.3,
+   "resumen": "Un paso no se sigue: el p4. Lean encontró un caso en que lo de delante se cumple y el paso no. El enunciado es falso: Lean encontró un contraejemplo y lo comprobó.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "no_se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {
+      "x": "3/2"
+     },
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue de p4, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "areas_grupo_cuadrado_uno",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 31.8,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 3 pasos con lo que tenía delante y que juntos dan la conclusión. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "exact fun a => DivisionMonoid.inv_eq_of_mul a a (h1 a)",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "norm_num",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "areas_grupo_falso",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 37.8,
+   "resumen": "Lean no decidió 2 de tus 2 pasos (p1, p2); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  }
+ ]
+}

@@ -25,6 +25,28 @@ logger = logging.getLogger(__name__)
 TOPE_SIN_STREAMING = 16000
 
 
+def _parada_compatible(resp) -> Optional[str]:
+    """El motivo de parada de Groq y DeepSeek (API de OpenAI), dicho como en
+    Anthropic: «length» —el tope cortó la respuesta— es «max_tokens»."""
+    try:
+        motivo = resp.choices[0].finish_reason
+    except (AttributeError, IndexError, TypeError):
+        return None
+    return "max_tokens" if motivo == "length" else motivo
+
+
+def _parada_de_gemini(resp) -> Optional[str]:
+    """El de Gemini es un enumerado (`FinishReason.MAX_TOKENS`): el mismo nombre."""
+    try:
+        motivo = resp.candidates[0].finish_reason
+    except (AttributeError, IndexError, TypeError):
+        return None
+    if motivo is None:
+        return None
+    nombre = str(getattr(motivo, "name", motivo)).rpartition(".")[2]
+    return "max_tokens" if nombre == "MAX_TOKENS" else nombre.lower()
+
+
 class LLMProvider(Enum):
     """Proveedor de LLM soportado."""
     ANTHROPIC = "anthropic"
@@ -277,7 +299,13 @@ Responde en el mismo idioma que el usuario."""
         prev_provider = self.config.provider
         self.config.provider  = provider
         self.config.model     = model
-        self.config.api_key   = api_key or self.config.api_key
+        # EL CAMPO MANDA (27-11-2026). Era `api_key or self.config.api_key`: con
+        # el campo vacío se quedaba la clave anterior, así que vaciar el panel no
+        # la borraba y, al pasar de Anthropic a Groq, DeepSeek o Gemini con el
+        # campo vacío, la clave de Anthropic salía en la cabecera hacia el otro
+        # proveedor. Vacío es vacío: la caída a la variable de entorno del
+        # proveedor ACTIVO ya la hace `_effective_api_key`.
+        self.config.api_key   = api_key or ""
         self.config.max_tokens = max_tokens
         self._client = None  # forzar re-init del cliente
         # Si cambia el proveedor, limpiar conversacion (formatos incompatibles)
@@ -342,6 +370,10 @@ Responde en el mismo idioma que el usuario."""
             self._client = DemoLLMClient()
 
         return self._client
+
+    def _historia(self, sin_historial: bool) -> list:
+        """Lo que se manda: el último mensaje solo, o la conversación entera."""
+        return self._conversation[-1:] if sin_historial else list(self._conversation)
 
     async def generate(
         self,
@@ -442,9 +474,13 @@ Responde en el mismo idioma que el usuario."""
 
             elif provider == LLMProvider.GOOGLE:
                 from google.genai import types as gtypes
-                # Multi-turn para Gemini: convertir _conversation a formato contents
+                # Multi-turn para Gemini: convertir _conversation a formato contents.
+                # SIN HISTORIAL TAMBIÉN AQUÍ (27-11-2026): Gemini, Groq y DeepSeek
+                # mandaban la conversación entera aunque se pidiera `sin_historial`
+                # —el coste y la contaminación de arriba—, y su corte por el tope no
+                # llegaba en `stop_reason` (el revisor reintentaba con el mismo tope)
                 contents = []
-                for msg in self._conversation:
+                for msg in self._historia(sin_historial):
                     role = "user" if msg.role == LLMRole.USER else "model"
                     contents.append({"role": role, "parts": [{"text": msg.content}]})
                 resp = client.models.generate_content(
@@ -457,10 +493,15 @@ Responde en el mismo idioma que el usuario."""
                     ),
                 )
                 content = resp.text or ""
+                parada = _parada_de_gemini(resp)
+                uso = getattr(resp, "usage_metadata", None)
+                if uso is not None:
+                    in_tok = getattr(uso, "prompt_token_count", 0) or 0
+                    out_tok = getattr(uso, "candidates_token_count", 0) or 0
 
             elif provider == LLMProvider.GROQ:
                 messages = [{"role": "system", "content": sys_prompt}] + \
-                           [m.to_dict() for m in self._conversation]
+                           [m.to_dict() for m in self._historia(sin_historial)]
                 resp = client.chat.completions.create(
                     model=model_name,
                     messages=messages,
@@ -468,13 +509,14 @@ Responde en el mismo idioma que el usuario."""
                     temperature=self.config.temperature,
                 )
                 content = resp.choices[0].message.content or ""
+                parada = _parada_compatible(resp)
                 if resp.usage:
                     in_tok  = resp.usage.prompt_tokens
                     out_tok = resp.usage.completion_tokens
 
             elif provider == LLMProvider.DEEPSEEK:
                 messages = [{"role": "system", "content": sys_prompt}] + \
-                           [m.to_dict() for m in self._conversation]
+                           [m.to_dict() for m in self._historia(sin_historial)]
                 # deepseek-reasoner (R1) no acepta temperature
                 kwargs: dict = dict(
                     model=model_name,
@@ -486,6 +528,7 @@ Responde en el mismo idioma que el usuario."""
                     kwargs["temperature"] = self.config.temperature
                 resp = client.chat.completions.create(**kwargs)
                 content = resp.choices[0].message.content or ""
+                parada = _parada_compatible(resp)
                 if resp.usage:
                     in_tok  = resp.usage.prompt_tokens
                     out_tok = resp.usage.completion_tokens

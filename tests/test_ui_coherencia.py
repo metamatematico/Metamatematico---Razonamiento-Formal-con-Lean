@@ -96,6 +96,9 @@ class TestCifrasDeclaradas:
             ("docs/arquitectura_nle.html", (_N + r" tests · \d+ suites",
                                             r'"n">' + _N + r'</div><div class="l">tests en verde',
                                             _N + r" tests en \d+ suites")),
+            #: la ficha del diagnóstico anuncia la misma cifra y nadie la
+            #: leía: del 11-11 al 27-11-2026 dijo «1654» con todo en verde
+            ("docs/diagnostico.html", (r'"v">' + _N + r'</div><div class="e">tests en verde',)),
         ):
             p = RAIZ / nombre
             if not p.exists():
@@ -112,8 +115,9 @@ class TestCifrasDeclaradas:
         malos = sorted({(n, v) for n, v in declarados if v != casos})
         assert not malos, (
             "pytest recolecta %d casos y se publica otra cifra en: %s. "
-            "Actualizar los tres sitios: el badge y la seccion 7 del README, "
-            "la portada y el indice del artefacto, y la metrica de %s."
+            "Los reescribe todos `python -m scripts.cifras_de_tests`: el README, "
+            "la portada y el indice del artefacto, la ficha del diagnostico y "
+            "la metrica de %s."
             % (casos, "; ".join("%s dice %d" % m for m in malos), PAGINA.name))
 
     def test_numero_de_suites_declarado(self):

@@ -1,0 +1,557 @@
+{
+ "resumen": {
+  "fecha": "2026-11-29",
+  "casos": 10,
+  "violaciones": 0,
+  "ideal_prueba": 10,
+  "ideal_enunciado": 8,
+  "no_se_pudo": 0,
+  "segundos": 350,
+  "pasa": true
+ },
+ "filas": [
+  {
+   "id": "resta_truncada_binomio",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 34.6,
+   "resumen": "Lean no decidió 1 de tus 2 pasos (p1); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "absorcion_combinatoria",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 29.7,
+   "resumen": "Lean no decidió 1 de tus 1 pasos (p1); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "nnreal_resta_truncada",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 47.9,
+   "resumen": "Lean no decidió 2 de tus 3 pasos (p2, p3); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "exponente_ligado_natural",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 32.1,
+   "resumen": "Lean no decidió 2 de tus 2 pasos (p1, p2); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "exponente_fraccion_natural",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 30.6,
+   "resumen": "Lean no decidió 1 de tus 3 pasos (p2); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "división entera"
+     ],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (división entera: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "división entera"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "división entera"
+     ],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (división entera: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "división entera"
+     ],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (división entera: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "espejo_resta_bien_hecha",
+   "prueba": "sin_decidir",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": false,
+   "violaciones": [],
+   "segundos": 27.0,
+   "resumen": "Lean comprobó tus pasos con su aritmética, que no es la de los enteros ni la de los reales (resta truncada: en ℕ, 0 − 1 = 0 y 7 / 2 = 3). Si tu enunciado habla de eso, así está comprobado; si habla de enteros o de reales, no: escríbelo con ellos. El enunciado es verdadero con la aritmética de Lean (resta truncada): Lean lo demostró así.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "omega",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "suma_range_con_resta",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 59.8,
+   "resumen": "Lean no decidió 4 de tus 5 pasos (p1, p2, p3, p4); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p3": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p4": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "p5": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "omega",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "vacuidad_por_resta",
+   "prueba": "sin_decidir",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": false,
+   "violaciones": [],
+   "segundos": 24.7,
+   "resumen": "Lean ve que tus hipótesis se contradicen, pero solo con su aritmética, que no es la de los enteros ni la de los reales (resta truncada: en ℕ, 0 − 1 = 0 y 7 / 2 = 3). Si tu enunciado habla de eso, así está comprobado; si habla de enteros o de reales, no: escríbelo con ellos. El enunciado es verdadero con la aritmética de Lean (resta truncada): Lean lo demostró así.",
+   "pasos": {
+    "p1": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "trivial",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "trivial",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "trivial",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "p4": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "trivial",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "zpow_exponente_negativo",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 29.1,
+   "resumen": "Lean no decidió 1 de tus 2 pasos (p1); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "group",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "log_complejo",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 34.9,
+   "resumen": "Lean no decidió 1 de tus 1 pasos (p1); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  }
+ ]
+}

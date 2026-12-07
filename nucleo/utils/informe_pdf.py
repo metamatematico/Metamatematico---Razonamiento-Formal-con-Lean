@@ -287,6 +287,103 @@ def _tabla_larga(tamano: str, proporciones: tuple, cabeceras: tuple, filas: list
             + "\n\\endgroup\\par\\smallskip\n")
 
 
+# ═══════════════════════════════════════════════════════════════════════════
+# LA EXPLICABILIDAD, EN SU PROPIA SECCIÓN (06-12-2026)
+# ═══════════════════════════════════════════════════════════════════════════
+# Petición del usuario: «Para mí esa parte es primordial que exista, porque la
+# herramienta es para los alumnos, y necesitan tener explicabilidad de qué es lo que
+# se hace. Me gustaría que esa explicabilidad tuviera su sección especial, cuando se
+# arroje el PDF, ya sea para la tarea de verificación de demostraciones, o para todas
+# las otras tareas». En el informe de una consulta estaba repartida en cinco secciones
+# sueltas (el grafo, los pasos, lo que no se usó, lo que costó, las palabras); en el de
+# una revisión de pruebas no estaba. Ahora cada PDF lleva UNA sección con ese nombre,
+# y lo que va dentro se pinta con las mismas piezas en todos.
+TITULO_EXPLICABILIDAD = "Explicabilidad: qué hizo el sistema, y por qué"
+
+
+def bajar_un_nivel(tex: str) -> str:
+    """Las secciones de un trozo, un nivel más abajo, para que quepan dentro de la de
+    explicabilidad. Solo al principio de una línea: así no toca nada de lo escrito."""
+    tex = re.sub(r"(?m)^\\subsection(\*?)\{", r"\\subsubsection\1{", tex)
+    return re.sub(r"(?m)^\\section(\*?)\{", r"\\subsection\1{", tex)
+
+
+def pasos_tex(conv, pasos: list) -> str:
+    """Los pasos de una explicación (`Explicacion.a_dict()["pasos"]`), uno por caja,
+    con lo que respalda cada uno en letra pequeña."""
+    out = []
+    pasos = [p for p in (pasos or []) if p.get("detalle") or p.get("items")]
+    for i, p in enumerate(pasos, 1):
+        cuerpo = [conv.en_linea(p.get("detalle") or "")]
+        clave, items = p.get("clave"), [str(x) for x in (p.get("items") or [])]
+        if clave == "lean" and items:
+            # son las líneas del teorema: código, no una lista
+            cuerpo.append(bloque_de_codigo("\n".join(items), "lean"))
+        elif clave == "modulos" and items and any("`" in x for x in items):
+            # «**de dónde** (n): `A`, `B`»: ya vienen con su código marcado.
+            # En bandera: justificados, los nombres largos de los módulos
+            # abrían huecos enormes entre palabras.
+            cuerpo.append("{\\raggedright\\begin{itemize}\n%s\n\\end{itemize}\\par}"
+                          % "\n".join("\\item %s" % conv.en_linea(x) for x in items))
+        elif clave in ("vocabulario", "modulos", "reparacion") and items:
+            # son nombres de Lean: se escriben como código, uno a uno
+            cuerpo.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
+                "\\item %s" % ", ".join(codigo_en_linea(n.strip())
+                                        for n in x.split(",") if n.strip())
+                for x in items))
+        elif clave == "decisor" and items:
+            filas = []
+            for x in items:
+                nombre, _, que = x.partition(" — ")
+                filas.append("\\item %s%s" % (codigo_en_linea(nombre.strip()),
+                                             " — %s" % conv.en_linea(que) if que else ""))
+            cuerpo.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(filas))
+        elif items:
+            cuerpo.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
+                "\\item %s" % conv.en_linea(x) for x in items))
+        if p.get("respaldo"):
+            cuerpo.append("{\\footnotesize\\color{tinta2}\\textbf{En qué se apoya:} %s.\\par}"
+                          % conv.en_linea(p["respaldo"]))
+        out.append("\\begin{paso}{%d · %s}\n%s\n\\end{paso}"
+                   % (i, conv.en_linea(p.get("titulo") or ""), "\n\n".join(cuerpo)))
+    return "\n\n".join(out)
+
+
+def apagadas_tex(conv, apagadas: list, nombre_en_codigo: bool = True,
+                 etiqueta: str = "Por qué no corrió") -> str:
+    """Lo que no corrió, con lo que hace y por qué no corrió. `nombre_en_codigo`: el
+    nombre es el de una capacidad del código (consulta) o una frase (revisión)."""
+    filas = []
+    for a in apagadas or []:
+        nombre = a.get("nombre") or "?"
+        linea = "\\item %s" % (codigo_en_linea(nombre) if nombre_en_codigo
+                               else "\\textbf{%s}" % texto(nombre))
+        if a.get("que_hace"):
+            linea += " — %s." % conv.en_linea(a["que_hace"]).rstrip(".")
+        if a.get("por_que"):
+            linea += " \\emph{%s:} %s." % (texto(etiqueta),
+                                           conv.en_linea(a["por_que"]).rstrip("."))
+        filas.append(linea)
+    return ("{\\raggedright\\begin{itemize}\n%s\n\\end{itemize}\\par}" % "\n".join(filas)
+            if filas else "")
+
+
+def etapas_tex(conv, etapas) -> str:
+    """«Quién hace qué»: (qué, quién, cómo, si gasta modelo), en una tabla."""
+    filas = ["%s & %s & %s & %s \\\\" % (texto(q), texto(quien), conv.en_linea(como),
+                                         texto(modelo))
+             for q, quien, como, modelo in etapas]
+    return _tabla_larga("\\footnotesize", (0.25, 0.15, 0.40, 0.20),
+                        ("Qué", "Quién", "Cómo", "Llamadas al modelo"), filas)
+
+
+def glosario_tex(conv, terminos) -> str:
+    """(término, qué es) en una lista de descripciones."""
+    return ("\\begin{description}[leftmargin=1.6em,itemsep=1pt,font=\\sffamily\\bfseries\\small]\n"
+            + "\n".join("\\item[%s] %s" % (texto(t), conv.en_linea(d)) for t, d in terminos)
+            + "\n\\end{description}\n")
+
+
 def separar_codigo(respuesta: str, lean_code: str = "") -> tuple:
     """(la respuesta sin su cola de insignia y código, el código)."""
     r = respuesta or ""
@@ -963,44 +1060,11 @@ class Informe:
         pasos = [p for p in (self.explic.get("pasos") or []) if p.get("detalle") or p.get("items")]
         if not pasos:
             return ""
-        c = self.conv
         out = ["\\section{Cómo se llegó a esta respuesta, paso a paso}",
                "Los pasos van en el orden en que le pasaron a tu consulta, no por "
                "importancia. Debajo de cada uno, en letra pequeña, la medida en la que se "
-               "apoya, siempre con aquello contra lo que se comparó."]
-        for i, p in enumerate(pasos, 1):
-            cuerpo = [c.en_linea(p.get("detalle") or "")]
-            clave, items = p.get("clave"), [str(x) for x in (p.get("items") or [])]
-            if clave == "lean" and items:
-                # son las líneas del teorema: código, no una lista
-                cuerpo.append(bloque_de_codigo("\n".join(items), "lean"))
-            elif clave == "modulos" and items and any("`" in x for x in items):
-                # «**de dónde** (n): `A`, `B`»: ya vienen con su código marcado.
-                # En bandera: justificados, los nombres largos de los módulos
-                # abrían huecos enormes entre palabras.
-                cuerpo.append("{\\raggedright\\begin{itemize}\n%s\n\\end{itemize}\\par}"
-                              % "\n".join("\\item %s" % c.en_linea(x) for x in items))
-            elif clave in ("vocabulario", "modulos", "reparacion") and items:
-                # son nombres de Lean: se escriben como código, uno a uno
-                cuerpo.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
-                    "\\item %s" % ", ".join(codigo_en_linea(n.strip())
-                                            for n in x.split(",") if n.strip())
-                    for x in items))
-            elif clave == "decisor" and items:
-                filas = []
-                for x in items:
-                    nombre, _, que = x.partition(" — ")
-                    filas.append("\\item %s%s" % (codigo_en_linea(nombre.strip()),
-                                                 " — %s" % c.en_linea(que) if que else ""))
-                cuerpo.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(filas))
-            elif items:
-                cuerpo.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
-                    "\\item %s" % c.en_linea(x) for x in items))
-            if p.get("respaldo"):
-                cuerpo.append("{\\footnotesize\\color{tinta2}\\textbf{En qué se apoya:} %s.\\par}"
-                              % c.en_linea(p["respaldo"]))
-            out.append("\\begin{paso}{%d · %s}\n%s\n\\end{paso}"
-                       % (i, c.en_linea(p.get("titulo") or ""), "\n\n".join(cuerpo)))
+               "apoya, siempre con aquello contra lo que se comparó.",
+               pasos_tex(self.conv, pasos)]
         return "\n\n".join(out) + "\n"
 
     def _seccion_apagadas(self) -> str:
@@ -1015,15 +1079,7 @@ class Informe:
             out.append("El sistema tiene piezas construidas que en tu consulta no corrieron. "
                        "Se enseñan igual que las que sí: una pieza que existe y no se usa "
                        "porque se midió y no ganó dice tanto del sistema como las que corren.")
-            filas = []
-            for a in apagadas:
-                linea = "\\item %s" % codigo_en_linea(a.get("nombre") or "?")
-                if a.get("que_hace"):
-                    linea += " — %s." % c.en_linea(a["que_hace"]).rstrip(".")
-                if a.get("por_que"):
-                    linea += " \\emph{Por qué no corrió:} %s." % c.en_linea(a["por_que"]).rstrip(".")
-                filas.append(linea)
-            out.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(filas))
+            out.append(apagadas_tex(c, apagadas))
         if coste:
             from nucleo.explicabilidad import coste_en_palabras
             out.append("\\section{Lo que costó}")
@@ -1060,6 +1116,35 @@ class Informe:
                 "Lean, de modo que Lean pueda comprobarlos.\n"
                 "\\end{description}\n")
 
+    #: de qué habla la sección de explicabilidad, según el camino que siguió la consulta
+    _INTRO_EXPLICABILIDAD = {
+        "consultores": ("Esta sección no explica la matemática —eso lo hace la respuesta—: "
+                        "explica el proceso. Qué escribió el modelo, qué contestó Lean, qué "
+                        "usó de verdad y dónde vive en Mathlib, qué no se usó y por qué, y lo "
+                        "que costó. Cada paso va con aquello en que se apoya."),
+    }
+    _INTRO_POR_DEFECTO = ("Esta sección no explica la matemática —eso lo hace la respuesta—: "
+                          "explica el proceso. Qué entendió el sistema, qué buscó en su grafo "
+                          "de conceptos, qué le pasó al modelo, qué decidió y qué contestó "
+                          "Lean; qué no se usó y por qué, y lo que costó. Cada paso va con "
+                          "aquello en que se apoya, y lo que no se usó se cuenta igual, con "
+                          "su motivo.")
+
+    def _seccion_explicabilidad(self, altos: dict, sin_figura) -> str:
+        """El grafo, los pasos, lo que no se usó, lo que costó y las palabras, bajo UNA
+        sección (06-12-2026): antes eran cinco secciones sueltas, y el alumno no veía
+        dónde empezaba la explicación del proceso."""
+        dentro = [self._seccion_grafo(altos, sin_figura), self._seccion_pasos(),
+                  self._seccion_apagadas(),
+                  self._glosario() if self.explic.get("pasos") else ""]
+        dentro = [bajar_un_nivel(x) for x in dentro if x]
+        if not dentro:
+            return ""
+        return "\n\n".join(["\\section{%s}" % texto(TITULO_EXPLICABILIDAD),
+                            texto(self._INTRO_EXPLICABILIDAD.get(self.origen,
+                                                                 self._INTRO_POR_DEFECTO))]
+                           + dentro) + "\n"
+
     # ── el documento entero ──────────────────────────────────────────────
     def tex(self, literales=(), todo_literal: bool = False, altos: Optional[dict] = None,
             sin_figura=()) -> str:
@@ -1077,10 +1162,7 @@ class Informe:
             self._seccion_pregunta(),
             self._seccion_respuesta(),
             self._seccion_codigo(),
-            self._seccion_grafo(altos or {}, sin_figura),
-            self._seccion_pasos(),
-            self._seccion_apagadas(),
-            self._glosario() if self.explic.get("pasos") else "",
+            self._seccion_explicabilidad(altos or {}, sin_figura),
             "\\end{document}\n",
         ]
         return "\n".join(p for p in partes if p)
@@ -1291,11 +1373,12 @@ def pdf_de_la_respuesta(consulta: str, respuesta: str, explic: Optional[dict] = 
             logger.warning("informe en PDF: LaTeX no lo sacó (%s); va el PDF sencillo", e)
             pdf = None
     if pdf is None:
+        from nucleo.explicabilidad import en_texto_plano
         from nucleo.utils.pdf_export import generate_pdf
         _, codigo = separar_codigo(respuesta, lean_code)
         pdf = generate_pdf(query=consulta, response=respuesta, lean_code=codigo,
                            confidence=confianza, area=area, status=veredicto,
-                           timestamp=momento)
+                           timestamp=momento, explicabilidad=en_texto_plano(explic))
     with _cerrojo:
         _cache[clave] = pdf
         while len(_cache) > _CACHE_MAX:
@@ -1377,8 +1460,20 @@ class ResumenDelDocumento:
                                                     .get("numero", ""))),
                                          texto(" ".join(str(r["error"]).split())[:200]))
                            for r in fallos))
+        # LA EXPLICABILIDAD DEL DOCUMENTO, EN SU SECCIÓN (06-12-2026): quién hizo cada
+        # cosa, lo que no pasó por Lean y lo que costó. La de cada enunciado va en su
+        # informe, detrás, con el grafo y los pasos de su camino
+        from nucleo.documento import ETAPAS_EN_PALABRAS
+        out.append("\\section*{%s}" % texto(TITULO_EXPLICABILIDAD))
+        out.append(texto("Esta sección explica el proceso, no la matemática: quién hizo cada "
+                         "cosa con el documento, qué no pasó por Lean y por qué, y lo que "
+                         "costó. El informe de cada enunciado, detrás, trae además su propia "
+                         "explicabilidad: qué activó en el grafo de conceptos, qué se le pasó "
+                         "al modelo, qué contestó Lean y qué usó."))
+        out.append("\\subsection*{Quién hace qué}")
+        out.append(etapas_tex(c, ETAPAS_EN_PALABRAS))
         if self.aparte:
-            out.append("\\section*{Lo que no se formalizó}")
+            out.append("\\subsection*{Lo que no se formalizó, y por qué}")
             out.append("Estos enunciados del documento no pasaron por Lean, y el motivo:")
             out.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
                 "\\item %s%s %s" % (
@@ -1388,7 +1483,7 @@ class ResumenDelDocumento:
                     else "\\emph{(no se marcó para demostrar)}")
                 for e in self.aparte))
         if self.gasto:
-            out.append("\\section*{Lo que gastó todo}")
+            out.append("\\subsection*{Lo que costó todo}")
             out.append("Lo que gastó sacar los enunciados y demostrarlos, medido: %s."
                        % c.en_linea(coste_en_palabras(self.gasto)))
         out.append("\\end{document}\n")

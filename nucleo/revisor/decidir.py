@@ -39,7 +39,8 @@ from dataclasses import asdict, dataclass, field
 from typing import Optional
 
 from nucleo.revisor.formal import (Declaracion, Formal, convenios, declaracion,
-                                   enunciado, excluidos_delante, lean_id, pegamento)
+                                   enunciado, excluidos_delante, lean_id, pegamento,
+                                   religadas_en_el_pegamento)
 from nucleo.revisor.lectura import Lectura
 
 logger = logging.getLogger(__name__)
@@ -56,6 +57,9 @@ MODULOS_BASE = [
     # ellas, el contraejemplo p = 2 de «todo primo es impar» no se certificaba
     # (21-11-2026, el banco de verdad)
     "Mathlib.Tactic.NormNum.Prime", "Mathlib.Tactic.NormNum.Parity",
+    # las de ÁLGEBRA (29-11-2026, el banco de generalidad: los bancos solo tenían
+    # aritmética, y en un grupo `(a * b)⁻¹ = b⁻¹ * a⁻¹` no lo cerraba ninguna local)
+    "Mathlib.Tactic.Group", "Mathlib.Tactic.Abel",
 ]
 REPETICION = ("assumption", "rfl", "trivial")
 #: locales: no buscan en la biblioteca; trabajan con lo que el paso tiene
@@ -77,16 +81,29 @@ SUMAS = ("simp only [Finset.sum_range_succ, Finset.prod_range_succ] at *\nlinari
 #: `try (a; b)` —la rama no falla nunca y las de detrás no se prueban— (medido en
 #: tmp/prueba_try.lean); `subst_vars` sin nada que sustituir no falla
 CADENA = "subst_vars\n(repeat' apply And.intro) <;> ring"
+#: LAS DE OTRAS ÁREAS (29-11-2026, el banco de generalidad): identidades de grupo
+#: (`group`), de grupos abelianos (`abel`) y con coerciones (`push_cast` y `ring`: la
+#: suma de clases de restos en `ZMod n`). Fallan pronto si la meta no es suya
+ALGEBRA = ("group", "abel", "push_cast\nring")
 LOCALES = ("ring", "norm_num", "linarith", "nlinarith", "positivity", "omega", "decide",
            "simp_all", "tauto", "norm_num [*] at *", "subst_vars\nring", CADENA,
-           "simp only [*]\nring", "solve_by_elim", PARIDAD) + SUMAS
+           "simp only [*]\nring", "solve_by_elim", PARIDAD) + SUMAS + ALGEBRA
 BIBLIOTECA = ("exact?", "aesop")
 VACUIDAD = ("linarith", "nlinarith", "omega", "simp_all", "norm_num at *", "tauto")
 MAX_EXTRAS = 6
+#: LA REJILLA, DE LO MÁS SENCILLO A LO MENOS (29-11-2026, el barrido de generalidad): solo
+#: tenía ±1/2 entre las fracciones, y «x > 1 ⇒ x² > x + 1» (falso en x = 3/2) salía sin
+#: contraejemplo. Ahora tercios y medios hasta 5/2, en orden de sencillez, y `candidatos`
+#: recorre las combinaciones por la suma de sus puestos: con dos o tres variables, cada
+#: una prueba sus valores sencillos antes de que el tope corte
 _REJILLA = {
-    "real": ["-2", "-1", "-1/2", "0", "1/2", "1", "2", "3"],
-    "entero": ["-2", "-1", "0", "1", "2", "3"],
-    "natural": ["0", "1", "2", "3", "4"],
+    "real": ["0", "1", "-1", "2", "1/2", "-2", "-1/2", "3", "3/2", "-3", "1/3", "-3/2",
+             "2/3", "5/2", "-1/3", "-2/3", "4", "-5/2", "1/4", "-4"],
+    "entero": ["0", "1", "-1", "2", "-2", "3", "-3", "4", "5", "-4", "10", "-10"],
+    # y al final, números NOTABLES de la teoría de números y la combinatoria (la revisión
+    # adversarial: «n² + n + 41 es primo» falla en 40; potencias de 2, múltiplos de 12)
+    "natural": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "12", "16", "20",
+                "24", "32", "40", "41", "64", "100"],
 }
 _TIPO = {"ℝ": "real", "Real": "real", "ℚ": "real", "Rat": "real",
          "ℤ": "entero", "Int": "entero", "ℕ": "natural", "Nat": "natural"}
@@ -97,6 +114,7 @@ ESTADOS = {
     "se_sigue": ("✅", "Se sigue"),
     "se_sigue_usando": ("✅", "Se sigue, usando también otro paso"),
     "se_sigue_con_lema": ("✅", "Se sigue, con un lema de Mathlib"),
+    "se_sigue_con_enlace": ("✅", "Se sigue, con un hecho de enlace que hay que comprobar"),
     "cierto_biblioteca": ("✅", "Cierto; tu razón no se comprobó"),
     "trivial": ("✅", "La formalización repite lo que citas"),
     "no_se_sigue": ("🔍", "No se sigue: hay un contraejemplo"),
@@ -109,6 +127,32 @@ ESTADOS = {
     "objeto": ("◇", "Introduce un objeto"),
     "no_se_miro": ("⏸", "No se llegó a mirar"),
 }
+
+#: EL ORDEN DE ARRIBA, PARA EL ALUMNO (06-12-2026, la explicabilidad del revisor):
+#: (qué se intenta, qué se dice si basta). Va aquí, al lado del orden que describe,
+#: para que si el orden cambia se cambie con él; lo lee `revisor/explicacion.py`.
+ORDEN_EN_PALABRAS = (
+    ("¿Se puede escribir en Lean? (¿la proposición tipa?)",
+     "si no: «No se pudo escribir en Lean»"),
+    ("¿Repite lo que tiene delante? (assumption, rfl)",
+     "«La formalización repite lo que citas»"),
+    ("Tácticas locales con lo que el paso cita (ring, linarith, norm_num, omega, simp_all, "
+     "tauto…): no buscan en la biblioteca",
+     "«Se sigue»"),
+    ("Las mismas, añadiendo uno de tus pasos anteriores",
+     "«Se sigue, usando también otro paso»"),
+    ("¿Lo que tiene delante se contradice?",
+     "«Vacuo»: de ahí se sigue cualquier cosa, así que no cuenta"),
+    ("Búsqueda en Mathlib (exact?, aesop)",
+     "«Cierto; tu razón no se comprobó»"),
+    ("Contraejemplo con todo lo que el paso tiene delante (valores pequeños, comprobados "
+     "en Lean)",
+     "«No se sigue: hay un contraejemplo»"),
+    ("Contraejemplo solo con lo que el paso cita",
+     "«No se sigue de lo que citas»: puede faltar una cita"),
+    ("Nada de lo anterior",
+     "«Lean no lo decidió»: el límite de las tácticas automáticas, no un juicio"),
+)
 
 
 def frase_de_estructura(pid: str) -> str:
@@ -128,10 +172,13 @@ def frase_de_estructura(pid: str) -> str:
     return ""
 
 
-#: lo que cuenta para «bien hecha»
-#: «trivial» —la formalización repite lo que el paso cita— no cuenta: dice que el
-#: paso, tal como quedó escrito en Lean, no afirma nada nuevo (crítico de solidez)
-BIEN = ("se_sigue", "se_sigue_usando", "se_sigue_con_lema")
+#: los estados de «se sigue». Para «bien hecha» cuentan además «trivial» —la
+#: formalización repite lo que el paso cita— y «cierto_biblioteca» (`texto.VALIDOS`,
+#: desde el 21-11-2026): el primero no afirma nada nuevo, pero tampoco nada falso; lo
+#: peligroso, una cita que ya es el paso, lo para `formal.citas_que_no_valen`
+#: «con enlace» (28-11-2026, `revisor/enlace.py`): se sigue con un hecho que el sistema
+#: escribió desde el texto; el hecho va en la base como una cita más y se lista
+BIEN = ("se_sigue", "se_sigue_usando", "se_sigue_con_lema", "se_sigue_con_enlace")
 
 
 @dataclass
@@ -156,6 +203,9 @@ class Decision:
     #: LA VUELTA DEL PASO (21-11-2026): los conceptos del grafo que Lean usó en él,
     #: si está certificado: {"enunciado": {nodo: [anclas]}, "prueba": {nodo: [lemas]}}
     conceptos: dict = field(default_factory=dict)
+    #: las nociones abstractas de su proposición que NADA de lo de delante menciona
+    #: (`nociones_sueltas`): lo que las une con lo anterior no quedó escrito en Lean
+    sueltas: list = field(default_factory=list)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -266,22 +316,64 @@ _ES_TIPO = re.compile(r"^\s*(?:Type|Sort)\b")
 #: sobreyectiva», que es falso, podía salir «verdadero»). Esas solo se suponen si
 #: las pide el ENUNCIADO mismo (sus variables, hipótesis y conclusión: `Γ :
 #: Subgroup G` presupone `Group G`), nunca por lo que pida un paso o una cita.
+#: Y LAS OPERACIONES SIN AXIOMAS (28-11-2026): `a - b := a`, `a + b := a`, `a * b := a`
+#: y `-a := a` existen en cualquier tipo, también en el vacío, así que «para toda
+#: resta, Q» es tratar la resta como una operación abstracta más. Con Haiku, el
+#: Lema 2.1 del paper modelo escribió `f q - c` sobre elementos de
+#: un tipo abstracto y la base entera caía. `Zero` y `One` no: piden un elemento.
 _UNIVERSALES = frozenset({"TopologicalSpace", "MeasurableSpace", "UniformSpace", "Bornology",
                           "DecidableEq", "PseudoMetricSpace", "MetricSpace",
-                          "PseudoEMetricSpace", "EMetricSpace"})
+                          "PseudoEMetricSpace", "EMetricSpace",
+                          "Sub", "Add", "Mul", "Neg"})
+#: `HSub X X ?m` (lo que pide Lean al restar en X) es la resta de X: `Sub X`
+_HETEROGENEA = re.compile(r"^H(Sub|Add|Mul) (\S+) (\S+) (?:\?m\.\d+|\S+)$")
 
 
-def instancia_sobre_abstractos(clase: str, f: Formal) -> bool:
+def _homogenea(clase: str) -> str:
+    """`HSub X X ?m.17` → `Sub X` (lo mismo con HAdd y HMul); lo demás, tal cual."""
+    m = _HETEROGENEA.match((clase or "").strip())
+    if m and m.group(2) == m.group(3):
+        return "%s %s" % (m.group(1), m.group(2))
+    return (clase or "").strip()
+
+
+#: LOS NÚMEROS SOBRE LOS QUE SE DEFINE UNA ESTRUCTURA (28-11-2026): `Module ℝ V` es una
+#: estructura sobre V —como `Group G`—, no algo que se diga de ℝ. Con Haiku, el
+#: Corolario 1.1 del paper modelo la presuponía en cinco nociones y,
+#: sin suponerla, la base perdía nueve piezas, entre ellas la variable K.
+_ESCALARES = frozenset({"ℝ", "ℂ", "ℚ", "ℤ", "ℕ", "ℝ≥0", "ℝ≥0∞", "NNReal", "ENNReal",
+                        "Real", "Complex"})
+
+
+def instancia_sobre_abstractos(clase: str, f: Formal, con_escalares: bool = False) -> bool:
     """¿`clase` es `C T₁ … Tₙ` con cada Tᵢ un TIPO ABSTRACTO de la prueba? Sobre
     un tipo concreto NUNCA se supone nada: `Fintype ℝ` es falsa y con ella se
-    demuestra todo. Qué clases, además, lo dice `_UNIVERSALES`."""
+    demuestra todo. Qué clases, además, lo dice `_UNIVERSALES`.
+
+    Con `con_escalares` (solo lo que presupone el ENUNCIADO), los argumentos de
+    delante pueden ser también números (`_ESCALARES`), pero el último —el tipo que
+    lleva la estructura— tiene que ser abstracto: `Module ℝ V` sí, `Module V ℝ` no."""
     m = _CLASE_SOBRE.match((clase or "").strip())
     if not m:
         return False
     tipos = {v.nombre for v in list(f.abstractos) + list(f.variables)
              if _ES_TIPO.match(v.tipo or "")}
     args = m.group(1).split()
-    return bool(args) and all(a in tipos for a in args)
+    if not args:
+        return False
+    if con_escalares:
+        return args[-1] in tipos and all(a in tipos or a in _ESCALARES for a in args[:-1])
+    return all(a in tipos for a in args)
+
+
+#: LOS QUE SE ESCRIBEN CON `open Set` O `open Filter` (29-11-2026, el banco de generalidad:
+#: Munkres 13.1 escribió `(univ : Set X)`; el índice da decenas de lecturas de `univ` y
+#: ninguna se elegía). Solo estos, que en un texto de matemáticas no son otra cosa
+_PREFERIDOS = {"univ": "Set.univ", "atTop": "Filter.atTop", "atBot": "Filter.atBot",
+               "Tendsto": "Filter.Tendsto", "Eventually": "Filter.Eventually",
+               "Icc": "Set.Icc", "Ico": "Set.Ico", "Ioc": "Set.Ioc", "Ioo": "Set.Ioo",
+               "Ici": "Set.Ici", "Iic": "Set.Iic", "Ioi": "Set.Ioi", "Iio": "Set.Iio",
+               "preimage": "Set.preimage"}
 
 
 def _cualificar(f: Formal, desconocidos) -> list:
@@ -291,12 +383,27 @@ def _cualificar(f: Formal, desconocidos) -> list:
     cualificada, se escribe esa en toda la formalización y se avisa. Un nombre
     que el índice tiene tal cual (`MulAut`) no se toca —le falta su módulo, y
     `Equiv.Perm.MulAut` sería otra cosa—, ni uno con varias lecturas: elegir
-    entre ellas sería adivinar. Devuelve los nombres completos escritos."""
+    entre ellas sería adivinar. Devuelve los nombres completos escritos.
+
+    UN NOMBRE DE LA PROPIA PRUEBA NUNCA (29-11-2026, el banco de generalidad: en Artin
+    2.2.9, `G : Group` no tipó, la variable `a : G` tampoco, y «Unknown identifier `a`» se
+    «cualificó» como `PNat.XgcdType.a` en toda la formalización). Las variables, las
+    nociones, los objetos de los pasos y los ids son de la prueba, no de Mathlib."""
     from nucleo.lean.nombres import con_nombre_corto, nombre_completo
     from nucleo.revisor.formal import renombrar
+    propios = ({v.nombre for v in list(f.variables) + list(f.abstractos)}
+               | {v.nombre for pf in f.pasos.values() for v in pf.nuevas}
+               | {h for h, _p in f.hipotesis} | {c for c, _p, _f in f.citados})
     hechos = []
     for n in dict.fromkeys(desconocidos):
-        if not n or nombre_completo(n) == n:
+        if not n or n in propios:
+            continue
+        if n in _PREFERIDOS and renombrar(f, n, _PREFERIDOS[n]):
+            hechos.append(_PREFERIDOS[n])
+            f.avisos.append("%s se escribió sin su espacio de nombres (como con `open`): en "
+                            "Lean, %s." % (n, _PREFERIDOS[n]))
+            continue
+        if nombre_completo(n) == n:
             continue
         largos = [x for x in con_nombre_corto(n.rsplit(".", 1)[-1]) if x.endswith("." + n)]
         if len(largos) == 1 and renombrar(f, n, largos[0]):
@@ -342,14 +449,183 @@ def _base_tipa(sesion, env, f: Formal) -> bool:
         _cmd(Declaracion("base", "_nle_base", base(f), "True").texto("trivial")), env=env))
 
 
+#: LA BASE, PIEZA A PIEZA (28-11-2026). La base va delante de todas las declaraciones:
+#: una sola pieza que no tipa —con Haiku, una cita de la Proposición 4.1 del paper modelo
+#: escrita con una `B` que no declaró— dejaba los 18 pasos sin
+#: mirar. En las grabaciones, 6 de 26 revisiones murieron en la base, cada una por
+#: una cosa (un nombre sin espacio de nombres, un token, una instancia, `ℙ`, `ℂ`).
+#: Cuando nada la repara, la primera pieza que no tipa se deja FUERA, como un paso
+#: que no tipa, y se sigue. Lo que se sigue sin ella se sigue con ella (son
+#: argumentos, no axiomas); con algo fuera no se certifica ninguna refutación.
+MAX_FUERA_DE_LA_BASE = 12
+
+
+def _texto_de_error(r) -> str:
+    return " ".join(" ".join(str((m or {}).get("data") or "")
+                             for m in r.mensajes or []).split())
+
+
+def _primera_que_no_tipa(sesion, env, bs: list):
+    """El índice de la primera pieza de `bs` que no tipa con las de delante; -1 si
+    tipa entera; None si ni la base vacía tipa (eso es la cabecera, no una pieza).
+    Por bisección sobre los prefijos: si uno no tipa, tampoco ninguno más largo,
+    porque cada ligadura se elabora con las de delante."""
+    def tipa(k: int) -> bool:
+        return _limpia(sesion.comando(_cmd(Declaracion("base", "_nle_base", bs[:k], "True")
+                                           .texto("trivial")), env=env))
+    if tipa(len(bs)):
+        return -1
+    if not tipa(0):
+        return None
+    bien, mal = 0, len(bs)
+    while mal - bien > 1:
+        medio = (bien + mal) // 2
+        if tipa(medio):
+            bien = medio
+        else:
+            mal = medio
+    return mal - 1
+
+
+_PIEZA = {"externo": "la cita", "hip": "la hipótesis", "abstracto": "la noción",
+          "var": "la variable"}
+
+
+#: NOTACIONES CON ALCANCE (28-11-2026): Mathlib las declara `scoped` y, sin abrir su
+#: espacio de nombres, no existen. Con Haiku, la Proposición 4.1 del paper modelo
+#: escribió `ℙ ℂ (Fin (n + 1) → ℂ)` —la proyectivización, bien
+#: escrita— y la base no tipaba. Se escriben por su nombre según cuántos argumentos
+#: llevan: `ℙ K V` es la proyectivización; `ℙ s` es ambigua (en probabilidad, la
+#: medida) y no se toca. (token, argumentos mínimos, nombre, módulo)
+_CON_ALCANCE = [
+    ("ℙ", 2, "Projectivization", "Mathlib.LinearAlgebra.Projectivization.Basic"),
+    ("𝓝", 1, "nhds", "Mathlib.Topology.Defs.Filter"),
+]
+_ABRE = {"(": ")", "⟨": "⟩", "{": "}"}
+_SEPARA = set(" \t,:;=<>≤≥≠∧∨¬↔→←×+*/^|•∘≃≅⁻¹∈∉⊆⊂∪∩\\") | {")", "]", "⟩", "}", "-"}
+
+
+def _argumentos_detras(texto: str, i: int) -> int:
+    """Cuántos argumentos lleva lo que está aplicado en `texto[:i]` (`i` justo tras el
+    nombre): átomos y grupos `( )`, `⟨ ⟩`, `{ }` hasta un operador o un cierre. -1 si
+    sigue un `[` (`𝓝[s] x` es otra notación)."""
+    n, j, L = 0, i, len(texto)
+    while True:
+        while j < L and texto[j] in " \t":
+            j += 1
+        if j >= L or texto[j] in _SEPARA:
+            return n
+        if texto[j] == "[":
+            return -1 if n == 0 else n
+        if texto[j] in _ABRE:
+            abre, cierra, prof = texto[j], _ABRE[texto[j]], 0
+            while j < L:
+                prof += (texto[j] == abre) - (texto[j] == cierra)
+                j += 1
+                if prof == 0:
+                    break
+        else:
+            while j < L and texto[j] not in _SEPARA and texto[j] not in _ABRE and texto[j] != "[":
+                j += 1
+        n += 1
+
+
+def _expandir_con_alcance(f: Formal, error: str, probados: set) -> list:
+    """Las notaciones con alcance del error, escritas por su nombre allí donde llevan
+    los argumentos que piden. Devuelve [(token, nombre, módulo)] de las cambiadas."""
+    import re
+    from nucleo.revisor.formal import renombrar
+    hechas = []
+    desconocidos = set(_DESCONOCIDO.findall(error))
+    for token, minimo, nombre, modulo in _CON_ALCANCE:
+        if token not in desconocidos or token in probados:
+            continue
+        probados.add(token)
+        textos = [v.tipo for v in list(f.abstractos) + list(f.variables)]
+        textos += [p for _i, p in f.hipotesis] + [p for _i, p, _f in f.citados]
+        textos += [f.conclusion] + [p.prop for p in f.pasos.values()]
+        textos += [v.tipo for p in f.pasos.values() for v in p.nuevas]
+        usos = [_argumentos_detras(t, m.end()) for t in textos if t
+                for m in re.finditer(r"(?<![\w.'])%s(?![\w'])" % re.escape(token), t)]
+        if usos and all(u >= minimo for u in usos) and renombrar(f, token, nombre):
+            f.avisos.append("%s es notación de Mathlib con alcance (hay que abrir su espacio "
+                            "de nombres): se escribió por su nombre, %s." % (token, nombre))
+            hechas.append((token, nombre, modulo))
+    return hechas
+
+
+def _usado_como_tipo(nombre: str, f: Formal) -> bool:
+    """¿La formalización escribe `nombre` como un TIPO (`Set ℙ`, `ℙ → Prop`, `(x : ℙ)`),
+    sin aplicarlo a nada, en el tipo de una noción, una variable o un objeto?"""
+    import re
+    patron = re.compile(r"(?<![\w.'])%s(?![\w'])\s*(?=$|[)\]},→×]|->)" % re.escape(nombre))
+    tipos = [v.tipo for v in list(f.abstractos) + list(f.variables)]
+    tipos += [v.tipo for p in f.pasos.values() for v in p.nuevas]
+    return any(patron.search(t or "") for t in tipos)
+
+
+def _suponer_tipos_desconocidos(f: Formal, error: str, probados: set) -> list:
+    """LO QUE SE USA COMO TIPO Y MATHLIB NO DECLARA (28-11-2026): en la Proposición 4.1
+    con Haiku, `ℙ` (el espacio proyectivo) en doce nociones, y la base no tipaba.
+    Se declara como un tipo abstracto más: lo que Lean comprueba vale para cualquier
+    tipo, en particular para el del texto. Devuelve los nombres declarados."""
+    from nucleo.revisor.formal import Variable
+    nuevos = []
+    for n in dict.fromkeys(_DESCONOCIDO.findall(error)):
+        if n in probados or modulo_de_nombre(n) or not _usado_como_tipo(n, f):
+            continue
+        probados.add(n)
+        f.abstractos.insert(0, Variable(n, "Type"))
+        f.avisos.append("La formalización usa %s como un tipo y Mathlib no lo declara: se "
+                        "toma como un tipo abstracto, y lo que Lean comprueba vale para "
+                        "cualquiera." % n)
+        nuevos.append(n)
+    return nuevos
+
+
+def _dejar_fuera_de_la_base(sesion, env, f: Formal) -> str:
+    """Deja fuera de la base la primera pieza que no tipa con las de delante, lo
+    apunta en `Formal.fuera_de_la_base` y en los avisos, y devuelve su nombre ("" si
+    no hay ninguna que quitar o ya van `MAX_FUERA_DE_LA_BASE`)."""
+    from nucleo.revisor.formal import base
+    if len(f.fuera_de_la_base) >= MAX_FUERA_DE_LA_BASE:
+        return ""
+    bs = base(f)
+    k = _primera_que_no_tipa(sesion, env, bs)
+    if k is None or k < 0 or bs[k].rol not in _PIEZA:
+        return ""
+    b = bs[k]
+    error = _texto_de_error(sesion.comando(_cmd(Declaracion(
+        "base", "_nle_base", bs[:k + 1], "True").texto("trivial")), env=env))
+    if b.rol == "externo":
+        f.citados = [c for c in f.citados if c[0] != b.nombre]
+    elif b.rol == "hip":
+        f.hipotesis = [h for h in f.hipotesis if h[0] != b.nombre]
+        if b.ref and b.ref not in f.hipotesis_fuera:
+            f.hipotesis_fuera.append(b.ref)
+    elif b.rol == "abstracto":
+        f.abstractos = [v for v in f.abstractos if v.nombre != b.nombre]
+    else:
+        f.variables = [v for v in f.variables if v.nombre != b.nombre]
+    corto = error.split(" Note:")[0].split(" Hint:")[0][:160] or "no tipa"
+    f.fuera_de_la_base.append([b.rol, b.nombre, b.tipo, error[:300]])
+    f.avisos.append("No se pudo escribir en Lean %s %s (Lean dice: %s). Se deja fuera de lo "
+                    "que tienen delante todos los pasos, que se juzgan sin ella; lo que se "
+                    "siga sin ella también se sigue con ella, pero ningún paso puede salir "
+                    "«No se sigue» ni el enunciado «falso» por esa falta."
+                    % (_PIEZA[b.rol], b.nombre, corto))
+    return b.nombre
+
+
 def _instancias_que_faltan(error: str, f: Formal, del_enunciado: bool = False) -> list:
     """Las instancias que el error pide y que se pueden suponer: las de
     `_UNIVERSALES` siempre; las demás solo si el error es del ENUNCIADO."""
     ya = _supuestas(f)
+    clases = [_homogenea(c) for c in _SIN_INSTANCIA.findall(error)]
     return list(dict.fromkeys(
-        c.strip() for c in _SIN_INSTANCIA.findall(error)
-        if instancia_sobre_abstractos(c, f) and c.strip() not in ya
-        and (del_enunciado or c.strip().split()[0] in _UNIVERSALES)))
+        c for c in clases
+        if instancia_sobre_abstractos(c, f, con_escalares=del_enunciado) and c not in ya
+        and (del_enunciado or c.split()[0] in _UNIVERSALES)))
 
 
 def _errores_de(r) -> str:
@@ -449,6 +725,76 @@ def cosechar_instancias(sesion, env, lect: Lectura, f: Formal, maximo: int = 8,
     return nuevas
 
 
+#: NOTACIONES QUE `modulo_de` NO CONOCE (28-11-2026): no son nombres de Mathlib sino
+#: notación, y la cabecera recortada no las trae. Con Haiku, la Proposición 4.1 del
+#: paper modelo usaba `ℂ` en una noción abstracta y la base entera
+#: caía con «Unknown identifier `ℂ`»
+_NOTACIONES = {
+    "ℂ": "Mathlib.Data.Complex.Basic",
+    "ℝ≥0": "Mathlib.Data.NNReal.Basic",
+    "ℝ≥0∞": "Mathlib.Data.ENNReal.Basic",
+    # LOS NOMBRES QUE SE EXPORTAN DE UNA CLASE (29-11-2026, el banco de generalidad: Pugh
+    # escribió `dist` y la base no lo conocía): el índice no los tiene con su nombre
+    # corto (`Dist.dist`), y su búsqueda aproximada daba módulos de otra cosa
+    "dist": "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+    "nhds": "Mathlib.Topology.Defs.Filter",
+    "𝓝": "Mathlib.Topology.Defs.Filter",
+    "ZMod": "Mathlib.Data.ZMod.Basic",
+}
+
+
+def modulo_de_nombre(nombre: str):
+    """El módulo que declara un nombre desconocido o una notación, o None."""
+    from nucleo.lean.nombres import modulo_de
+    return _NOTACIONES.get(nombre) or modulo_de(nombre)
+
+
+def modulo_exacto(nombre: str):
+    """El módulo que declara EXACTAMENTE ese nombre (o uno de la tabla), o None. La
+    búsqueda del índice es aproximada por el nombre corto: `univ` daba
+    `Rack.toEnvelGroup.univ` (de Mathlib.Algebra.Quandle) y `nhds` daba
+    `ContinuousLinearEquiv.nhds`. Para los nombres de los PASOS, que no han fallado en la
+    base, solo se añade un módulo si el nombre es ese (29-11-2026)."""
+    from nucleo.lean.nombres import modulo_de, nombre_completo
+    if nombre in _NOTACIONES:
+        return _NOTACIONES[nombre]
+    return modulo_de(nombre) if nombre_completo(nombre) == nombre else None
+
+
+#: «type expected, got (Group : Type ?u.2 → Type ?u.2)»: una variable declarada con una
+#: CLASE como tipo (`G : Group`) en vez de un tipo con esa estructura
+_CLASE_COMO_TIPO = re.compile(r"type expected, got\s*\(([\w.']+)\s*:\s*(?:Type|Sort)[^)]*?→")
+
+
+def _nombres_que_faltan_en_los_pasos(sesion, env, f: Formal) -> list:
+    """Los nombres que Lean no conoce en los PASOS y en la CONCLUSIÓN (no en la base, que
+    ya tipó), sin contar los que declara la formalización. Un solo comando: todas las
+    proposiciones en una conjunción, con la base y los objetos de los pasos delante.
+
+    POR QUÉ (29-11-2026, el banco de generalidad): `reparar_cabecera` solo miraba la base.
+    Con `ZMod` o `Filter.atTop` solo en los pasos y en la conclusión (Dummit-Foote 1.1.3,
+    Pugh 2.12), su módulo no se añadía y 5 de 6 pasos salían «no se pudo escribir en
+    Lean» por un import."""
+    from nucleo.revisor.formal import Binder, base
+    objetos, vistos = [], set()
+    for pf in f.pasos.values():
+        for v in pf.nuevas:
+            if v.nombre not in vistos:
+                vistos.add(v.nombre)
+                objetos.append(Binder(v.nombre, v.tipo, "objeto", pf.id))
+    props = [pf.prop for pf in f.pasos.values() if (pf.prop or "").strip()]
+    props += [f.conclusion] if (f.conclusion or "").strip() else []
+    if not props:
+        return []
+    prueba = Declaracion("pasos", "_nle_pasos", base(f) + objetos,
+                         " ∧ ".join("(%s)" % p for p in props))
+    r = sesion.comando(_cmd(prueba.texto("sorry")), env=env)
+    declarados = ({v.nombre for v in list(f.variables) + list(f.abstractos)} | vistos
+                  | {h for h, _p in f.hipotesis} | {c for c, _p, _f in f.citados})
+    return [n for n in dict.fromkeys(_DESCONOCIDO.findall(_texto_de_error(r)))
+            if n not in declarados]
+
+
 def reparar_cabecera(sesion, modulos: list, f: Formal, intentos: int = 6) -> tuple:
     """(env, módulos, motivo). Abre la cabecera y comprueba que la BASE COMÚN
     —nociones abstractas, variables, hipótesis y lo citado— tipa. Si un nombre
@@ -456,6 +802,8 @@ def reparar_cabecera(sesion, modulos: list, f: Formal, intentos: int = 6) -> tup
     de la prueba es una palabra reservada, lo escapa (`«GL»`); si falta una
     instancia sobre un tipo abstracto (`MeasurableSpace PV`), la supone como una
     noción abstracta más. Las dos cosas, en los avisos de la formalización.
+    Si nada de eso la arregla, deja FUERA la primera pieza que no tipa (una cita,
+    una hipótesis, una noción) y vuelve a mirar (`_dejar_fuera_de_la_base`).
     Solo devuelve un `env` cuya base TIPÓ.
 
     POR QUÉ (20-11-2026): Haiku escribió la energía del Teorema A con `ENNReal`
@@ -465,22 +813,42 @@ def reparar_cabecera(sesion, modulos: list, f: Formal, intentos: int = 6) -> tup
     from nucleo.lean.nombres import modulo_de
     from nucleo.revisor.formal import base, escapar_nombre
     env, motivo = abrir_cabecera(sesion, modulos)
-    escapados = set()
-    for intento in range(intentos + 1):
+    escapados, tipos_probados, con_alcance = set(), set(), set()
+    intento, pasos_mirados = 0, False
+    while True:
         if env is None:
             return None, modulos, motivo
         prueba = Declaracion("base", "_nle_base", base(f), "True")
         r = sesion.comando(_cmd(prueba.texto("trivial")), env=env)
         if _limpia(r):
+            if not pasos_mirados:
+                # la base tipa: ¿a los PASOS y a la conclusión les falta algún módulo?
+                pasos_mirados = True
+                faltan = _nombres_que_faltan_en_los_pasos(sesion, env, f)
+                cualificados = _cualificar(f, faltan)
+                nuevos = [m for m in modulos_que_existen(
+                    [modulo_de(l) for l in cualificados]
+                    + [modulo_exacto(n) for n in faltan if n not in cualificados])
+                    if m not in modulos]
+                if nuevos:
+                    env2, motivo2 = abrir_cabecera(sesion, modulos + nuevos)
+                    if env2 is not None:
+                        modulos, env = modulos + nuevos, env2
+                        continue            # la base, otra vez con la cabecera nueva
+                elif cualificados:
+                    continue                # solo cambiaron nombres: la base otra vez
             return env, modulos, ""
-        error = " ".join(" ".join(str((m or {}).get("data") or "")
-                                  for m in r.mensajes or []).split())
+        error = _texto_de_error(r)
         fallo = ("la base común de la prueba no se pudo escribir en Lean "
                  "(fallo nuestro, no de la prueba): %s" % error[:400])
         if intento == intentos:
             # antes salía del bucle con el `env` de la última vuelta SIN mirar si
-            # su base tipaba: los pasos caían luego uno a uno por lo mismo
+            # su base tipaba: los pasos caían luego uno a uno por lo mismo. Las
+            # piezas que se dejan fuera no gastan intentos: cada una acorta la base
+            if _dejar_fuera_de_la_base(sesion, env, f):
+                continue
             return None, modulos, fallo
+        intento += 1
         reservados = [t for t in _RESERVADO.findall(error)
                       if _PARECE_NOMBRE.match(t) and t not in escapados]
         if reservados:
@@ -491,6 +859,11 @@ def reparar_cabecera(sesion, modulos: list, f: Formal, intentos: int = 6) -> tup
                                     "(notación o palabra clave): en Lean se escribió «%s»."
                                     % (t, t))
             continue                        # la misma cabecera: solo cambian los nombres
+        # UNA CLASE COMO TIPO (29-11-2026, el banco de generalidad: Artin 2.2.9, `G :
+        # Group`): G pasa a ser un tipo con esa estructura, y todo lo demás tipa
+        from nucleo.revisor.formal import clase_como_tipo
+        if any(clase_como_tipo(f, c) for c in _CLASE_COMO_TIPO.findall(error)):
+            continue                        # la misma cabecera: solo cambia la base
         # las universales, las pida quien las pida; las demás, solo si las pide
         # el enunciado mismo (no una cita: eso sería añadirle una hipótesis)
         instancias = (_instancias_que_faltan(error, f)
@@ -499,6 +872,14 @@ def reparar_cabecera(sesion, modulos: list, f: Formal, intentos: int = 6) -> tup
             for c in instancias:
                 _suponer_instancia(f, c)
             continue                        # la misma cabecera: solo crece la base
+        expandidas = _expandir_con_alcance(f, error, con_alcance)
+        if expandidas:
+            nuevos = [m for m in modulos_que_existen([m for _t, _n, m in expandidas])
+                      if m not in modulos]
+            if nuevos:
+                modulos = modulos + nuevos
+                env, motivo = abrir_cabecera(sesion, modulos)
+            continue
         cualificados = _cualificar(f, _DESCONOCIDO.findall(error))
         if cualificados:
             nuevos = [m for m in modulos_que_existen([modulo_de(l) for l in cualificados])
@@ -507,7 +888,7 @@ def reparar_cabecera(sesion, modulos: list, f: Formal, intentos: int = 6) -> tup
                 modulos = modulos + nuevos
                 env, motivo = abrir_cabecera(sesion, modulos)
             continue
-        nuevos = modulos_que_existen([modulo_de(n) for n in _DESCONOCIDO.findall(error)])
+        nuevos = modulos_que_existen([modulo_de_nombre(n) for n in _DESCONOCIDO.findall(error)])
         nuevos = [m for m in nuevos if m not in modulos]
         if not nuevos:
             if _supuestas(f) and not f.instancias_tarde:
@@ -515,10 +896,13 @@ def reparar_cabecera(sesion, modulos: list, f: Formal, intentos: int = 6) -> tup
                 # necesita `AddCommGroup M` delante; la revisión adversarial, 21-11)
                 f.instancias_tarde = True
                 continue
+            if _suponer_tipos_desconocidos(f, error, tipos_probados):
+                continue                    # la misma cabecera: un tipo abstracto más
+            if _dejar_fuera_de_la_base(sesion, env, f):
+                continue
             return None, modulos, fallo
         modulos = modulos + nuevos
         env, motivo = abrir_cabecera(sesion, modulos)
-    return None, modulos, "la base común no se pudo comprobar"
 
 
 def _en_un_first(tacticas) -> str:
@@ -553,6 +937,13 @@ def _prueba(sesion, env, decl: Declaracion, tacticas) -> tuple:
     táctica. Solo si cierra se busca cuál fue, en orden. Las búsquedas
     (`exact?`) van aparte: lo que cuenta de ellas es lo que encontraron."""
     tacticas = list(tacticas)
+    # LA DE PARIDAD, SOLO CON PARIDAD (28-11-2026): sin `Even` ni `Odd` delante, sus lemas
+    # no actúan y es un `simp_all` repetido. Medido en el Lema 2.2 del paper modelo
+    # (Haiku, `⨆` y `Real.log`): 117 de los ~620 s de la primera pasada, que
+    # agotaba el plazo sin decidir ningún paso (tmp/enlace_28/tiempos_27.log)
+    if PARIDAD in tacticas and not re.search(
+            r"\b(?:Even|Odd)\b", " ".join([decl.prop] + [b.tipo for b in decl.binders])):
+        tacticas = [t for t in tacticas if t != PARIDAD]
     busquedas = [t for t in tacticas if t in ("exact?",)]
     simples = [t for t in tacticas if t not in busquedas]
     # LAS ARRIESGADAS, APARTE (20-11-2026): con una hipótesis como
@@ -560,8 +951,10 @@ def _prueba(sesion, env, decl: Declaracion, tacticas) -> tuple:
     # recursión tumba el `first` ENTERO; entonces se probaban las veinticinco
     # una a una, también con cada paso anterior: 17 minutos para el Teorema A
     # de Haiku. Las seguras van juntas; las arriesgadas, pocas, una a una.
-    seguras = [t for t in simples if t not in _ARRIESGADAS]
-    arriesgadas = [t for t in simples if t in _ARRIESGADAS]
+    # las instancias de citas con «o» (27-11-2026) terminan en `tauto`: aparte, como
+    # las arriesgadas, para no gastar los latidos del `first` de las seguras
+    seguras = [t for t in simples if t not in _ARRIESGADAS and not t.startswith("have inst_")]
+    arriesgadas = [t for t in simples if t in _ARRIESGADAS or t.startswith("have inst_")]
     if len(seguras) > 2:
         r = sesion.comando(_cmd(decl.texto(_en_un_first(seguras))), env=env)
         error = " ".join(" ".join(str((m or {}).get("data") or "")
@@ -593,9 +986,9 @@ def _prueba(sesion, env, decl: Declaracion, tacticas) -> tuple:
     return "", None
 
 
-#: tope de candidatos por declaración: con 3 variables, la rejilla entera
+#: tope de candidatos por declaración
 MAX_CANDIDATOS = 120
-_ENTEROS = ["-2", "-1", "0", "1", "2", "3"]
+_ENTEROS = ["0", "1", "-1", "2", "-2", "3"]
 
 
 #: cada rama con su `done` (21-11-2026, el banco de verdad): `norm_num` reescribía
@@ -712,26 +1105,37 @@ def existenciales(meta: str) -> list:
 def candidatos(decl: Declaracion, nombres: list):
     """Valores para los `∃` de la negación, respetando los convenios de Lean.
     Las variables de la declaración, según su tipo; las que el paso liga por
-    dentro («para todo a, b…»), con enteros pequeños."""
+    dentro («para todo a, b…»), con enteros pequeños. Una variable de la declaración
+    de un tipo sin rejilla (un grupo, un conjunto, `Fin n`) no se rellena con números:
+    no tiparía, y cada intento es un comando de Lean perdido (29-11-2026)."""
     if not nombres or len(nombres) > 3:
         return
     conv = convenios(decl)
     if conv["no_buscar"]:
         return
-    tipo_de = {b.nombre: b.tipo.strip() for b in decl.variables()}
+    tipo_de = {b.nombre: " ".join(b.tipo.split()) for b in decl.variables()}
     listas = []
     for n in nombres:
         clase = _TIPO.get(tipo_de.get(n, ""))
+        if not clase and n in tipo_de:
+            return                          # un tipo sin rejilla: no hay números que probar
         vals = list(_REJILLA[clase]) if clase else list(_ENTEROS)
         if conv["solo_positivos"]:
             vals = [x for x in vals if not x.startswith("-") and x != "0"]
         elif conv["sin_cero"]:
             vals = [x for x in vals if x != "0"]
         listas.append(vals)
-    for k, combo in enumerate(itertools.product(*listas)):
-        if k >= MAX_CANDIDATOS:
-            return
-        yield list(combo)
+    # por la suma de los puestos: (0,0), (1,0), (0,1), (2,0)…, así el tope no deja a
+    # una variable con solo su primer valor
+    k = 0
+    for suma in range(sum(len(v) - 1 for v in listas) + 1):
+        for puestos in itertools.product(*[range(len(v)) for v in listas]):
+            if sum(puestos) != suma:
+                continue
+            if k >= MAX_CANDIDATOS:
+                return
+            k += 1
+            yield [v[i] for v, i in zip(listas, puestos)]
 
 
 def _de_plausible(sesion, env, decl: Declaracion, nombres: list) -> list:
@@ -762,10 +1166,22 @@ _DIVISION_ENTERA = frozenset({"Nat.instDiv", "Nat.div", "Int.instDivInt", "Int.d
                               "Int.instModInt", "Int.instMod", "Int.emod"})
 #: sin distinguir mayúsculas: la potencia entera es `DivInvMonoid.toZPow` (medido en
 #: Lean real, 21-11-2026: con «zpow» en minúsculas se colaba x = 0, n = −1)
+#: Y LOS DE OTRAS ÁREAS (29-11-2026, el barrido de generalidad): el cardinal de un conjunto
+#: o de un tipo INFINITO vale 0 (`Set.ncard`, `Nat.card`), la valoración p-ádica de 0 vale
+#: 0, la inversa de una matriz singular vale 0 (`Matrix.inv`, `Ring.inverse`), y `head!`,
+#: `invFun` o `limUnder` dan un valor de relleno: un «no se sigue» que solo sale de ahí
+#: sería una afirmación falsa
 _VALOR_DE_CONVENIO = re.compile(
     r"(?:^|\.)(?:log|logb|sqrt|rpow|cpow|zpow|arcsin|arccos|tsum|integral|deriv|fderiv|"
     r"toNat|pred|sInf|sSup|iInf|iSup)$|zpow|rpow|cpow|^DivInvMonoid\.Pow$|^Real\.instPow$|"
-    r"^NNReal\.instPow$|^Complex\.instPow$", re.IGNORECASE)
+    r"^NNReal\.instPow$|^Complex\.instPow$|"
+    r"(?:^|\.)(?:ncard|padicValNat|padicValInt|padicValRat|invFun|surjInv|limUnder|lim|"
+    r"inverse)$|^Nat\.card$|^Matrix\.inv$|head!|getLast!|get!$|"
+    # la revisión adversarial (29-11-2026): ⌊x⌋₊ de un negativo vale 0, ENNReal.toReal de ∞
+    # vale 0, el orden de un elemento de orden infinito vale 0, arg 0 = 0, el grado del
+    # polinomio 0 vale 0, una probabilidad condicionada a algo de medida 0 vale 0…
+    r"(?:^|\.)(?:floor|ceil|toNNReal|toReal|orderOf|arg|natDegree|degree|condExp|cond|"
+    r"variance|intervalIntegral)$", re.IGNORECASE)
 ARITMETICA = ("resta truncada", "división entera")
 
 
@@ -884,9 +1300,173 @@ LOGICA = (_ELIM,
           # sigue), así que dentro de un `first` una rama que no cierra no falla, y
           # tapaba a las de detrás (p9 del Teorema A, 20-11-2026)
           "casesm* _ ∧ _\n(repeat' apply And.intro) <;> " + _ELIM,
+          # LAS CITAS PARTIDAS, ENCADENADAS SIN `aesop` (27-11-2026): el paso 10 del
+          # Teorema B del paper modelo necesitaba proyectar una cita
+          # `∀ G, PD G → C (Lim G) ∧ NV (Lim G) ∧ …` y encadenarla con otras dos;
+          # `aesop` se perdía entre trece citas y `solve_by_elim` no proyecta
+          # conjunciones. Partidas con `imp_and` y `forall_and` (equivalencias),
+          # `solve_by_elim` las encadena. Sin `try`: si no hay nada que partir,
+          # esta rama falla y ya.
+          "simp only [imp_and, forall_and] at *\ncasesm* _ ∧ _\n"
+          "(repeat' apply And.intro) <;> " + _ELIM,
           # `aesop` con las citas partidas: con sus `try`, si no hay nada que
           # partir es `aesop` sin más (y un solo intento caro por paso, no dos)
           PARTIR)
+
+#: una cita de UNA variable: `∀ g : T, …` o `∀ (g : T), …`
+_CITA_DE_UNA = re.compile(r"^∀\s*\(?\s*([^\s:(),]+)\s*:\s*([^,()]+?)\s*\)?\s*,\s*(.+)$", re.S)
+
+
+def instanciar_disyunciones(d: Declaracion) -> tuple:
+    """La táctica que instancia las citas `∀ g : T, A g ∨ B g` en las variables
+    de tipo T que el paso tiene delante y deja a `tauto` repartir los casos.
+
+    POR QUÉ (27-11-2026): ninguna táctica local lo hacía —`tauto` no instancia un
+    ∀ y `solve_by_elim` no reparte casos—, y el paso 4 del Corolario 6.1 del
+    paper modelo («ningún caso permite una brecha interior»,
+    con «todo elemento tiene orden finito o infinito» citado) quedaba sin
+    decidir. Como mucho ocho instancias; si no hay nada que instanciar, ()."""
+    por_tipo: dict = {}
+    for b in d.binders:
+        if b.rol in ("var", "objeto"):
+            por_tipo.setdefault(b.tipo.strip(), []).append(b.nombre)
+    lineas = []
+    for b in d.binders:
+        # los resultados citados de fuera entran como «externo»; «citado» y
+        # «razon» son pasos y razones de la propia prueba (que también pueden
+        # ser universales)
+        if b.rol not in ("externo", "citado", "razon"):
+            continue
+        m = _CITA_DE_UNA.match(" ".join(b.tipo.split()))
+        if not m or "∨" not in m.group(3):
+            continue
+        for v in por_tipo.get(m.group(2).strip(), [])[:4]:
+            lineas.append("have inst_%d := %s %s" % (len(lineas), b.nombre, v))
+    return ("\n".join(lineas[:8]) + "\ntauto",) if lineas else ()
+
+
+#: tope de modelos por paso: el que lo hace todo verdadero y uno por predicado falso
+MAX_CONTRAMODELOS = 12
+_NUMERICOS = ("ℕ", "ℤ", "ℚ", "ℝ")
+
+
+def _flechas(tipo: str) -> Optional[int]:
+    """Cuántos argumentos toma un tipo `A → B → C`; None si es de orden superior."""
+    if "(" in tipo or "∀" in tipo:
+        return None
+    return tipo.count("→")
+
+
+def _argumento(b, tipos: set, falso: str) -> Optional[str]:
+    """El valor de un binder en el contramodelo: tipos abstractos → Unit, predicados
+    → verdaderos salvo `falso`, funciones → constantes, lo demás (hipótesis, citas,
+    pasos anteriores) → que se cumplan en el modelo (`simp_all` sin la `h` entera,
+    que si no agota los latidos simplificándose a sí misma)."""
+    tipo = " ".join(b.tipo.split())
+    if b.rol == "abstracto":
+        if tipo == "Type":
+            return "Unit"
+        if b.nombre.startswith("inst_nle_"):
+            return "inferInstance"
+        n = _flechas(tipo)
+        if n is None:
+            return None
+        fin = tipo.rsplit("→", 1)[-1].strip()
+        if fin == "Prop":
+            valor = "False" if b.nombre == falso else "True"
+        elif fin in _NUMERICOS:
+            valor = "0"
+        elif fin in tipos:
+            valor = "()"
+        else:
+            return None
+        return "(fun %s => %s)" % (" ".join(["_"] * n), valor) if n else valor
+    if b.rol in ("var", "objeto"):
+        if tipo in tipos:
+            return "()"
+        if tipo in _NUMERICOS:
+            return "0"
+        return None
+    return "(by clear h; intros; simp_all)"
+
+
+def tacticas_de_contramodelo(d: Declaracion) -> list:
+    """Las tácticas que prueban `¬ (∀ binders, prop)` con un modelo finito de las
+    nociones abstractas: todo verdadero, y luego uno a uno cada predicado falso.
+
+    POR QUÉ (27-11-2026): con nociones abstractas el revisor no buscaba
+    contraejemplos y el paso quedaba «sin decidir». Pero si en un modelo se cumple
+    todo lo que el paso tiene delante —hipótesis, pasos anteriores y lo citado— y
+    el paso es falso, el paso NO se sigue de eso: un hueco de cita certificado. Fue
+    el paso 2 del Corolario 6.5 del paper modelo («el Teorema A da
+    un subgrupo sin torsión»: lo da su demostración, no su enunciado). No dice que
+    el paso sea falso en la teoría de verdad: solo que lo escrito no lo da."""
+    tipos = {b.nombre for b in d.binders
+             if b.rol == "abstracto" and " ".join(b.tipo.split()) == "Type"}
+    predicados = [b.nombre for b in d.binders if b.rol == "abstracto"
+                  and " ".join(b.tipo.split()).rsplit("→", 1)[-1].strip() == "Prop"]
+    out = []
+    for falso in [""] + predicados[:MAX_CONTRAMODELOS - 1]:
+        args = [_argumento(b, tipos, falso) for b in d.binders]
+        if any(a is None for a in args):
+            return []
+        out.append("intro h\nhave hh := h %s\nclear h\nsimp at hh" % " ".join(args))
+    return out
+
+
+def contramodelo(sesion, env, d: Declaracion) -> str:
+    """La táctica que prueba `¬ (∀ binders, prop)` en un modelo, o ""."""
+    bs = " ".join("(%s : %s)" % (b.nombre, b.tipo) for b in d.binders)
+    for tac in tacticas_de_contramodelo(d):
+        texto = "theorem %s_cm : ¬ (∀ %s, %s) := by\n  %s" % (
+            d.nombre, bs, d.prop, tac.replace("\n", "\n  "))
+        if _limpia(sesion.comando(_cmd(texto, 50000), env=env)):
+            return tac
+    return ""
+
+
+NOTA_CONTRAMODELO = (
+    "Lean construyó un modelo de las nociones abstractas en el que se cumple todo lo que "
+    "este paso tiene delante —las hipótesis, los pasos anteriores y lo citado— y el paso "
+    "no: lo escrito no lo da. Falta algo —una cita, o lo que dice la definición de una de "
+    "esas nociones, que aquí son abstractas—. No es un contraejemplo al resultado.")
+
+_IDENT = re.compile(r"[^\W\d][\w'.₀-₉]*")
+
+
+def nociones_sueltas(f: Formal, d: Declaracion) -> list:
+    """LO QUE NADA DE DELANTE MENCIONA (28-11-2026): las nociones abstractas que usa la
+    proposición de `d` y que no salen en ninguna de sus ligaduras (los tipos de las
+    otras nociones no cuentan: no dicen nada de ellas), ni en lo que se dejó fuera por
+    no tipar. Con Haiku, en la Proposición 4.1 del paper modelo, 25 de
+    los 28 pasos sin decidir eran así: un predicado nuevo por paso (`PullbackPositiva
+    dev B`) sin el hecho que lo une con lo anterior. No es un límite de las tácticas:
+    lo que lo justifica no quedó escrito en Lean. Con algo SIN ESCRIBIR o una
+    hipótesis perdida no se dice nada: podían nombrarla."""
+    if f.sin_escribir or f.hipotesis_fuera:
+        return []
+    abstractas = {v.nombre for v in f.abstractos if not v.nombre.startswith("inst_nle_")}
+    usadas = [t for t in dict.fromkeys(_IDENT.findall(d.prop or "")) if t in abstractas]
+    if not usadas:
+        return []
+    delante = [b.tipo for b in d.binders if b.rol != "abstracto"]
+    delante += [x[2] for x in f.fuera_de_la_base]
+    delante += [f.pasos[p].prop for p in list(f.no_tipan) + list(f.objetos_fuera)
+                if p in f.pasos]
+    delante += [v.tipo for p in f.objetos_fuera if p in f.pasos for v in f.pasos[p].nuevas]
+    mencionadas = set(_IDENT.findall(" ".join(delante)))
+    return [t for t in usadas if t not in mencionadas]
+
+
+def nota_de_sueltas(sueltas: list) -> str:
+    marcadas = ["«%s»" % s for s in sueltas]
+    nombres = (marcadas[0] if len(marcadas) == 1
+               else ", ".join(marcadas[:-1]) + " y " + marcadas[-1])
+    return ("Lo que afirma usa %s, que no %s en nada de lo que tiene delante (ni en las "
+            "hipótesis, ni en lo citado, ni en los pasos anteriores): lo que lo une con lo "
+            "anterior —una cita, un hecho del texto o lo que dice su definición— no quedó "
+            "escrito en Lean. No es un límite de las tácticas, y no quiere decir que tu paso "
+            "esté mal." % (nombres, "aparece" if len(sueltas) == 1 else "aparecen"))
 
 
 def locales_para(d: Declaracion) -> tuple:
@@ -905,7 +1485,10 @@ def locales_para(d: Declaracion) -> tuple:
                   and "∀" not in b.tipo and "∃" not in b.tipo][:4]
     reescrituras = tuple("rw [%s%s]\ncasesm* _ ∧ _\n%s" % (s, h, _ELIM)
                          for h in igualdades for s in ("", "← "))
-    return LOCALES + LOGICA + reescrituras
+    # las instancias, DELANTE de la lógica cara: dentro del `first` los latidos son
+    # de todo el comando, y detrás de las búsquedas de `solve_by_elim` no llegaba
+    # a probarse (el paso 4 del Corolario 6.1, 27-11-2026; sola, cierra al momento)
+    return LOCALES + instanciar_disyunciones(d) + LOGICA + reescrituras
 
 
 def decidir_afirmacion(sesion, env, lect: Lectura, f: Formal, id_: str,
@@ -976,7 +1559,37 @@ def decidir_afirmacion(sesion, env, lect: Lectura, f: Formal, id_: str,
         t, _ = _prueba(sesion, env, d, BIBLIOTECA)
         if t:
             return _por_la_biblioteca(id_, d, t, citados)
+    # UN OBJETO SIN SU PROPIEDAD NO SE REFUTA (28-11-2026, la app con Haiku): con «k» en
+    # "nuevas" y `∃ k, n = 2 * k + 1` como propiedad, la k declarada está libre, y n = 1,
+    # k = −2 salía como contraejemplo certificado de «n² = 2(2k² + 2k) + 1», que sí se
+    # sigue. `formal.normalizar_objetos` ya quita ese ∃; esto es por si otro se escapa
+    from nucleo.revisor.formal import objeto_religado
+    libres = [b.nombre for b in dm.binders if b.rol == "objeto" and b.ref in f.pasos
+              and b.nombre in objeto_religado(f.pasos[b.ref])]
+    if libres:
+        return Decision(id=id_, estado="no_decidido", declaracion=asdict(d0),
+                        nota="La formalización deja %s sin la propiedad que le da su paso (la "
+                             "escribe con un ∃ que liga otra letra): con %s libre, un "
+                             "contraejemplo no diría nada de tu prueba, así que no se buscan. "
+                             "No quiere decir que el paso esté mal."
+                             % (", ".join(libres), "ella" if len(libres) == 1 else "ellas"))
     if any(b.rol == "abstracto" for b in dm.binders):
+        # EL CONTRAMODELO (27-11-2026): contra TODO lo que el paso tiene delante, y
+        # nunca con algo excluido delante (quitarlo podría fabricar el «no se sigue»)
+        # ni dentro de un absurdo, donde lo de delante se contradice a propósito
+        # y nunca en un cierre ni en una contradicción (`refutar` apagado): su meta
+        # la eligió el revisor, no la persona
+        sueltas = nociones_sueltas(f, dm)
+        if refutar and not absurdo and not excluidos_delante(lect, f, id_):
+            tac = contramodelo(sesion, env, dm)
+            if tac:
+                return Decision(id=id_, estado="no_se_sigue_de_lo_citado",
+                                declaracion=asdict(dm), falla=tac,
+                                falla_contexto=dm.contexto, nota=NOTA_CONTRAMODELO,
+                                sueltas=sueltas)
+        if sueltas:
+            return Decision(id=id_, estado="no_decidido", declaracion=asdict(d0),
+                            sueltas=sueltas, nota=nota_de_sueltas(sueltas))
         return Decision(id=id_, estado="no_decidido", declaracion=asdict(d0),
                         nota="Este paso habla de nociones que Mathlib no tiene y que "
                              "aquí son abstractas: Lean comprueba si se sigue de lo "
@@ -1004,6 +1617,20 @@ def decidir_afirmacion(sesion, env, lect: Lectura, f: Formal, id_: str,
                              "delante no se buscan contraejemplos. No quiere decir que el "
                              "paso esté mal." % ("n" if len(faltan) > 1 else "",
                                                  ", ".join(faltan)))
+    religadas = religadas_en_el_pegamento(lect, f) if id_ == "pegamento" else []
+    if religadas:
+        # la conclusión vuelve a decir «para todo» de lo que los pasos tienen
+        # delante: un contraejemplo del «para todo» no dice nada de los pasos
+        # (Haiku, «todo primo es impar», 27-11-2026)
+        nombres = ", ".join(religadas)
+        return Decision(id=id_, estado="no_decidido", declaracion=asdict(d0),
+                        nota="La conclusión dice «para todo %s» y tus pasos hablan de %s: "
+                             "lo que dicen no le llega a la conclusión tal como está escrita. "
+                             "Lean no la dedujo, y aquí no se buscan contraejemplos: uno del "
+                             "«para todo» no diría nada de tus pasos. No quiere decir que "
+                             "estén mal." % (nombres, ("un %s concreto" % nombres)
+                                             if len(religadas) == 1 else
+                                             "%s concretos" % nombres))
     for d, estado in ((dm, "no_se_sigue"), (d0, "no_se_sigue_de_lo_citado")):
         if estado == "no_se_sigue_de_lo_citado" and d.binders == dm.binders:
             break
@@ -1041,6 +1668,10 @@ def _vacuidad_global(sesion, env, lect: Lectura, f: Formal) -> bool:
     return bool(t)
 
 
+_SIN_ESCRIBIR = ("El modelo no escribió este paso en Lean, así que Lean no lo decidió. "
+                 "No quiere decir que esté mal.")
+
+
 def decidir(sesion, env, lect: Lectura, f: Formal, limite: Optional[float] = None) -> dict:
     """id → Decision para cada paso, cada hecho y el pegamento. `limite`: el
     instante (time.time()) tras el cual lo que queda dice «no se llegó a mirar»;
@@ -1061,6 +1692,13 @@ def decidir(sesion, env, lect: Lectura, f: Formal, limite: Optional[float] = Non
             if hid in f.pasos:
                 out[hid] = decidir_afirmacion(sesion, env, lect, f, hid,
                                               mirar_vacuidad=vacuidad)
+            else:
+                out[hid] = Decision(id=hid, estado="no_formalizado", nota=_SIN_ESCRIBIR)
+        sin_juicio = p.clase == "define" or (p.clase == "sea" and _es_universal(f))
+        if p.id not in f.pasos and p.clase != "supone" and not sin_juicio:
+            # el modelo no lo escribió (`Formal.sin_escribir`): sin él no se decide
+            out[p.id] = Decision(id=p.id, estado="no_formalizado", nota=_SIN_ESCRIBIR)
+            continue
         if p.clase == "supone":
             out[p.id] = Decision(id=p.id, estado="supuesto")
         elif p.clase == "define" or (p.clase == "sea" and _es_universal(f)):
@@ -1202,8 +1840,8 @@ def composicion(lect: Lectura, f: Formal, decisiones: dict) -> tuple:
     Una plantilla, sin automatización: `have` por paso, `obtain` por objeto
     obtenido, un bloque de absurdo como `fun a => …` y, al final, el pegamento.
     Lo que no es lineal (casos, inducción) no se compone todavía, y se dice."""
-    from nucleo.revisor.formal import (es_contradiccion, induccion, ref_de_casos,
-                                       resultados_de_casos)
+    from nucleo.revisor.formal import (es_contradiccion, induccion, lo_que_da_el_absurdo,
+                                       ref_de_casos, resultados_de_casos)
     resultados = resultados_de_casos(lect, f)
     ind = induccion(lect, f)
     if any(p.subclase == "induccion" for p in lect.pasos) and not ind:
@@ -1262,11 +1900,22 @@ def composicion(lect: Lectura, f: Formal, decisiones: dict) -> tuple:
                 continue
             elif p.clase == "define" and f.pasos.get(p.id) and f.pasos[p.id].nuevas:
                 pf = f.pasos[p.id]
-                if len(pf.nuevas) != 1:
-                    raise ValueError("una definición de varios objetos a la vez")
-                v = pf.nuevas[0]
-                lineas.append("%sobtain ⟨%s, %s⟩ : ∃ %s : %s, %s := ⟨_, rfl⟩" % (
-                    sangria, v.nombre, lean_id(p.id, "o_"), v.nombre, v.tipo, pf.prop))
+                if len(pf.nuevas) == 1:
+                    v = pf.nuevas[0]
+                    lineas.append("%sobtain ⟨%s, %s⟩ : ∃ %s : %s, %s := ⟨_, rfl⟩" % (
+                        sangria, v.nombre, lean_id(p.id, "o_"), v.nombre, v.tipo, pf.prop))
+                else:
+                    # VARIOS OBJETOS A LA VEZ (28-11-2026, la Proposición 3.2: «u = v y
+                    # h = 1 + M + u»): antes no se componía y la prueba no podía
+                    # salir «bien hecha». Cada objeto, un hueco que llena `rfl` al partir la
+                    # definición; si no los llena, el teorema no compila y se dice
+                    nombres = [v.nombre for v in pf.nuevas]
+                    lineas.append("%sobtain ⟨%s, %s⟩ : ∃ %s, %s := ⟨%s, by repeat' (first | "
+                                  "rfl | intro _ | constructor)⟩" % (
+                                      sangria, ", ".join(nombres), lean_id(p.id, "o_"),
+                                      " ".join("(%s : %s)" % (v.nombre, v.tipo)
+                                               for v in pf.nuevas),
+                                      pf.prop, ", ".join("_" for _ in nombres)))
             elif p.clase in ("obtiene", "sea") and dec and dec.declaracion:
                 d = _decl(dec.declaracion)
                 nombres = ", ".join(v.nombre for v in f.pasos[p.id].nuevas)
@@ -1302,8 +1951,13 @@ def composicion(lect: Lectura, f: Formal, decisiones: dict) -> tuple:
                 ultimo = [q for q in lect.pasos if q.dentro_de == p.id and q.clase == "afirma"]
                 if not pf or not ultimo:
                     raise ValueError("bloque de absurdo sin pasos")
-                lineas.append("%shave %s : ¬ (%s) := fun %s => by" % (
-                    sangria, lean_id(p.id, "s_"), pf.prop, lean_id(p.id, "a_")))
+                # con objetos («supongamos que hay n con 2n = 1»), lo que da el bloque es
+                # que no los hay, y el `fun` los saca con su nombre (29-11-2026)
+                patron = ("⟨%s, %s⟩" % (", ".join(v.nombre for v in pf.nuevas),
+                                        lean_id(p.id, "a_")) if pf.nuevas
+                          else lean_id(p.id, "a_"))
+                lineas.append("%shave %s : %s := fun %s => by" % (
+                    sangria, lean_id(p.id, "s_"), lo_que_da_el_absurdo(pf), patron))
                 _bloque(p.id, sangria + "  ")
                 fin = f.pasos.get(ultimo[-1].id)
                 contra = decisiones.get("contradiccion:" + p.id)

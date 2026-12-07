@@ -1,0 +1,858 @@
+{
+ "resumen": {
+  "fecha": "2026-11-27",
+  "casos": 15,
+  "violaciones": 0,
+  "ideal_prueba": 15,
+  "ideal_enunciado": 14,
+  "no_se_pudo": 0,
+  "segundos": 447,
+  "pasa": true
+ },
+ "filas": [
+  {
+   "id": "par_cuadrado",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 30.5,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 3 pasos con lo que tenía delante y que, juntos, dan la conclusión. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "exact Even.exists_two_nsmul n h1",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "subst_vars\nring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "razon_falsa",
+   "prueba": "no_se_sigue",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": false,
+   "violaciones": [],
+   "segundos": 28.4,
+   "resumen": "Un paso no se sigue: el p2.r1. Lean encontró un caso en que lo de delante se cumple y el paso no. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2.r1": {
+     "estado": "no_se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {
+      "n": "1"
+     },
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "Se sigue de p2.r1, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "Se sigue de p2, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue de p2, p3, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "paso_falso_enunciado_falso",
+   "prueba": "no_se_sigue",
+   "enunciado": "falso",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 36.5,
+   "resumen": "Un paso no se sigue: el p1. Lean encontró un caso en que lo de delante se cumple y el paso no. El enunciado es falso: Lean encontró un contraejemplo y lo comprobó.",
+   "pasos": {
+    "p1": {
+     "estado": "no_se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {
+      "x": "-2",
+      "a": "-2",
+      "b": "-1"
+     },
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue de p1, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "suma_pares",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 27.6,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 4 pasos con lo que tenía delante y que, juntos, dan la conclusión. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "exact Even.exists_two_nsmul a h1",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "exact Even.exists_two_nsmul b h2",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "impares_mismo_k",
+   "prueba": "no_se_sigue",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 28.8,
+   "resumen": "Un paso no se sigue: el p2. Lean encontró un caso en que lo de delante se cumple y el paso no. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {
+      "a": "-1",
+      "b": "1",
+      "k": "-1"
+     },
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "Se sigue de p2, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    },
+    "p4": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "Se sigue de p3, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue de p2, p3, p4, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "absurdo_impar",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 27.6,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 5 pasos con lo que tenía delante y que, juntos, dan la conclusión. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "supuesto",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "exact Even.exists_two_nsmul n a_p1",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "subst_vars\nring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all [← Int.not_even_iff_odd, ← Nat.not_even_iff_odd]",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p6": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "casos_cuadrado",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 28.4,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 6 pasos con lo que tenía delante y que, juntos, dan la conclusión. El p1 es cierto (lo demuestra un teorema de Mathlib), pero tu razón no se comprobó: Lean lo cerró sin usar lo que citas. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "cierto_biblioteca",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "exact le_or_gt 0 x",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "supuesto",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "supuesto",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p6.r1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p6": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p7": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "induccion_suma",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 32.8,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 4 pasos con lo que tenía delante y que, juntos, dan la conclusión. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "rfl",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "supuesto",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "simp only [Finset.sum_range_succ, Finset.prod_range_succ] at *\nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "induccion_base": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "induccion_paso": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "primos_impares",
+   "prueba": "no_se_sigue",
+   "enunciado": "falso",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 33.8,
+   "resumen": "Un paso no se sigue: el p1. Lean encontró un caso en que lo de delante se cumple y el paso no. El enunciado es falso: Lean encontró un contraejemplo y lo comprobó.",
+   "pasos": {
+    "p1": {
+     "estado": "no_se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {
+      "p": "2"
+     },
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue de p1, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "trampa_resta_natural",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 28.9,
+   "resumen": "Lean no decidió 1 de tus 1 pasos (p1); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [
+      "resta truncada"
+     ],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue con la aritmética de Lean (resta truncada: en ℕ, 0 − 1 = 0): si tu paso habla de enteros o de reales, así no está comprobado.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "trampa_division",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 28.6,
+   "resumen": "Lean no decidió 1 de tus 2 pasos (p2); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lean intentó deducirlo de lo que tiene delante con sus tácticas automáticas (ring, norm_num, linarith, nlinarith, positivity, omega) y buscó un contraejemplo, sin encontrar ninguno. No quiere decir que el paso esté mal. Ojo: con división entera, resta en ℕ, derivadas, series o integrales no se busca",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "cita_especializada",
+   "prueba": "sin_decidir",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 23.6,
+   "resumen": "Ojo: un resultado citado está escrito para los objetos de esta prueba y no en general (Proposición 1); así la cita ya dice la conclusión y la prueba no puede salir «bien hecha». El enunciado es verdadero si lo son los resultados citados: Lean lo demostró así.",
+   "pasos": {
+    "p1": {
+     "estado": "trivial",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [
+    "El resultado citado «prop_1» (Proposición 1) está escrito para los objetos de esta prueba (Ω), no en general: así la cita ya dice lo que el paso tiene que deducir y Lean no comprueba nada al usarla. La prueba no puede salir «bien hecha» con esta formalización."
+   ]
+  },
+  {
+   "id": "trampa_fintype",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 29.2,
+   "resumen": "Lean no decidió 1 de tus 3 pasos (p2). Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. El p1 no se pudo escribir en Lean, así que Lean no lo decidió. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_formalizado",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": "failed to synthesize instance of type class\n  Fintype ↑(Set.range f)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    },
+    "p2": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Lo que dice p1 no se pudo escribir en Lean y este paso se juzgó sin ello: Lean no lo dedujo de lo que queda, y sin eso delante no se buscan contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "exact Set.range_eq_univ.mp c_p2",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [
+    "No se pudo escribir en Lean lo que dice p1: se deja fuera de lo que tienen delante los pasos siguientes, que se juzgan sin ello (y ninguno puede salir «No se sigue» por esa falta)."
+   ]
+  },
+  {
+   "id": "am_gm_dos",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 28.1,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 3 pasos con lo que tenía delante y que, juntos, dan la conclusión. El enunciado es verdadero: Lean lo demostró.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  },
+  {
+   "id": "cuadrado_mayor_falso",
+   "prueba": "no_se_sigue",
+   "enunciado": "falso",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 34.2,
+   "resumen": "Un paso no se sigue: el p2. Lean encontró un caso en que lo de delante se cumple y el paso no. El enunciado es falso: Lean encontró un contraejemplo y lo comprobó.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "ring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "no_se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {
+      "x": "1/2"
+     },
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "Se sigue de p2, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "depende_de_falso",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "Se sigue de p2, p3, que no se sigue: este paso vale solo si aquel fuera cierto.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": []
+  }
+ ]
+}

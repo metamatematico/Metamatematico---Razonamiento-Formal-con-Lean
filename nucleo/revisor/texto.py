@@ -36,7 +36,8 @@ from datetime import datetime
 from typing import Optional
 
 from nucleo.revisor import decidir as dec
-from nucleo.revisor.formal import Declaracion, Formal, enunciado, formalizar
+from nucleo.revisor.formal import (Declaracion, Formal, enunciado, formalizar,
+                                   religadas_en_el_enunciado)
 from nucleo.revisor.lectura import Lectura, leer
 
 logger = logging.getLogger(__name__)
@@ -144,7 +145,8 @@ VALIDOS = dec.BIEN + ("trivial", "cierto_biblioteca")
 
 def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                citas_sin_hipotesis: tuple = (), supuestas: tuple = (),
-               motivo_sin_composicion: str = "", riesgos: tuple = ()) -> tuple:
+               motivo_sin_composicion: str = "", riesgos: tuple = (),
+               enlaces: tuple = (), del_documento: tuple = ()) -> tuple:
     """(veredicto de la prueba, del enunciado, resumen en español).
 
     `citados`: las fuentes de los resultados que la prueba cita y que Lean tomó
@@ -179,21 +181,46 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
     if vacuo and not aritmetica:
         enun = "vacuo"
     elif cert.get("composicion_certificada") or cert.get("enunciado_directo_certificado"):
-        enun = "verdadero_relativo" if (citados or supuestas or aritmetica) else "verdadero"
+        # con supuestos que la lectura tomó del documento, el enunciado demostrado lleva
+        # esas hipótesis de más: verdadero CON ELLAS (29-11-2026, el guardián del camino)
+        enun = "verdadero_relativo" if (citados or enlaces or supuestas or aritmetica
+                                        or del_documento) else "verdadero"
     elif cert.get("enunciado_falso_certificado"):
         enun = "falso"
     else:
         enun = "no_decidido"
     frases = []
-    if prueba == "bien_hecha" and citados:
-        frases.append("Tu prueba está bien hecha RELATIVA A LO QUE CITA: Lean comprobó "
-                      "que cada uno de tus %d pasos se sigue de lo anterior y de los "
-                      "resultados citados (%s), que toma como hipótesis sin "
-                      "demostrarlos, y que juntos dan la conclusión."
-                      % (n, ", ".join(citados)))
+    # LOS HECHOS DE ENLACE (28-11-2026) son hipótesis como lo citado, pero los escribió el
+    # sistema desde el texto: se cuentan aparte y se pide comprobarlos
+    de_enlace = ("de %s que el texto usa o da por sabido%s sin demostrarlo%s y que el sistema "
+                 "escribió en Lean para unir tus pasos"
+                 % (("un hecho", "", "") if len(enlaces) == 1
+                    else ("%d hechos" % len(enlaces), "s", "s"))) if enlaces else ""
+    if prueba == "bien_hecha" and (citados or enlaces or del_documento or supuestas):
+        # todo lo que toma de fuera, nombrado igual que en el título (la revisión de los
+        # mensajes, 29-11-2026: con solo estructuras supuestas el cuerpo decía «bien hecha»
+        # y el título «relativa a las estructuras supuestas»)
+        partes = (["de los resultados citados (%s)" % ", ".join(citados)] if citados else []) \
+            + ([de_enlace] if de_enlace else []) \
+            + (["de %s que toma del resto del documento"
+                % ("un supuesto general" if len(del_documento) == 1
+                   else "%d supuestos generales" % len(del_documento))]
+               if del_documento else []) \
+            + (["de las estructuras supuestas (%s)" % ", ".join(supuestas)]
+               if supuestas else [])
+        frases.append("Tu prueba está bien hecha RELATIVA A %s: Lean comprobó que %s se "
+                      "sigue de lo anterior y %s, que toma como hipótesis sin demostrar, y "
+                      "que %s la conclusión."
+                      % ("LO QUE CITA" if citados and not (enlaces or del_documento
+                                                            or supuestas)
+                         else "LO QUE TOMA DE FUERA",
+                         "tu único paso" if n == 1 else "cada uno de tus %d pasos" % n,
+                         " y ".join(partes), "da" if n == 1 else "juntos dan"))
     elif prueba == "bien_hecha":
-        frases.append("Tu prueba está bien hecha: Lean comprobó cada uno de tus %d pasos "
-                      "con lo que tenía delante y que, juntos, dan la conclusión." % n)
+        frases.append("Tu prueba está bien hecha: Lean comprobó %s con lo que tenía delante "
+                      "y que %s la conclusión."
+                      % ("tu único paso" if n == 1 else "cada uno de tus %d pasos" % n,
+                         "da" if n == 1 else "juntos dan"))
     elif prueba == "no_se_sigue":
         malos = [k for k, d in af.items() if d.estado == "no_se_sigue" and d.certificado]
         frases.append("%s no se sigue: %s. Lean encontró un caso en que lo de delante "
@@ -206,17 +233,88 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                 k if k in tuyos else _nombre_de(k) for k in sin_mirar))
     elif prueba == "sin_decidir":
         nd = [k for k, d in af.items() if d.estado not in VALIDOS or not d.certificado]
-        if nd:
-            nd_tuyos = [k for k in nd if k in tuyos]
-            partes = (["%d de tus %d pasos (%s)" % (len(nd_tuyos), n, ", ".join(nd_tuyos))]
-                      if nd_tuyos else [])
-            partes += [_nombre_de(k) for k in nd if k not in tuyos]
-            frases.append("Lean no decidió %s; lo demás se sigue. Esto no dice que tu prueba "
-                          "esté incompleta: dice hasta dónde llegan las tácticas automáticas "
-                          "de Lean.%s"
+        # lo que Lean SÍ decidió sin que sea «se sigue» va con su nombre, como en la
+        # tabla; «Lean no decidió» queda para lo que de verdad quedó sin decidir, y
+        # «lo demás se sigue» solo si queda algo que se siga (27-11-2026: «Lean no
+        # decidió 3 de tus 3 pasos…; lo demás se sigue», sin nada más)
+        # LAS NOCIONES SUELTAS (28-11-2026) no son un límite de las tácticas ni un hueco
+        # de la prueba: lo que une el paso con lo anterior no quedó escrito (25 de 28 en
+        # la Prop. 4.1 con Haiku). Con contramodelo o sin él, van a su frase, como en el
+        # veredicto del documento (`documento.fila`)
+        # solo los pasos de la persona: el pegamento y los cierres siguen con su frase
+        # («ni que tus pasos den la conclusión»)
+        sueltas = [k for k in nd if k in tuyos and getattr(af[k], "sueltas", None)
+                   and af[k].estado in ("no_decidido", "no_se_sigue_de_lo_citado")]
+        de_lo_citado = [k for k in nd if af[k].estado == "no_se_sigue_de_lo_citado"
+                        and af[k].certificado and k not in sueltas]
+        vacuos = [k for k in nd if af[k].estado == "vacuo" and af[k].certificado]
+        sin_escribir = [k for k in nd if af[k].estado == "no_formalizado"]
+        otros = de_lo_citado + vacuos + sin_escribir + sueltas
+        resto = [k for k in nd if k not in otros]
+        sigue = [k for k in af if k not in nd]
+
+        def _nombres(ks):
+            return ", ".join(k if k in tuyos else _nombre_de(k) for k in ks)
+        if resto:
+            resto_tuyos = [k for k in resto if k in tuyos]
+            partes = (["%d de tus %d pasos (%s)" % (len(resto_tuyos), n,
+                                                    ", ".join(resto_tuyos))]
+                      if resto_tuyos else [])
+            partes += [_nombre_de(k) for k in resto if k not in tuyos]
+            frases.append("Lean no decidió %s%s. Esto no dice que tu prueba esté incompleta: "
+                          "dice hasta dónde llegan las tácticas automáticas de Lean.%s"
                           % (" ni ".join(partes),
-                             " (%s.)" % motivo_sin_composicion if motivo_sin_composicion else ""))
-        elif motivo_sin_composicion:
+                             "; lo demás se sigue" if sigue and not otros else "",
+                             # antes, «(una definición de varios objetos a la vez.)» sin
+                             # decir de qué era (la simulación de la Prop. 4.1, 28-11)
+                             " La prueba entera no se pudo montar en Lean: %s."
+                             % motivo_sin_composicion if motivo_sin_composicion else ""))
+        if sueltas:
+            uno = len(sueltas) == 1
+            frases.append(
+                ("El %s usa una noción que nada de lo de delante menciona: lo que la une con lo "
+                 "anterior —una cita, un hecho del texto o lo que dice su definición— no quedó "
+                 "escrito en Lean, y sin eso lo escrito no lo da." if uno else
+                 "Los pasos %s usan nociones que nada de lo de delante menciona: lo que las "
+                 "une con lo anterior —una cita, un hecho del texto o lo que dice su "
+                 "definición— no quedó escrito en Lean, y sin eso lo escrito no los da.")
+                % _nombres(sueltas)
+                + " No es un límite de las tácticas ni dice que tu prueba esté mal: añade ese "
+                  "hecho a la razón del paso en la lectura y vuelve a comprobar.")
+        # EL CONTRAMODELO (27-11-2026) se prueba con TODO lo anterior delante: su frase
+        # no puede decir «con todo lo anterior delante no lo decidió» (la revisión
+        # adversarial de los cambios de ese día)
+        en_modelo = [k for k in de_lo_citado if af[k].falla_contexto == "maximo"]
+        de_lo_citado = [k for k in de_lo_citado if k not in en_modelo]
+        if de_lo_citado:
+            frases.append("%s solo de lo que citas: Lean encontró un caso en que eso se cumple "
+                          "y %s no; con todo lo anterior delante no lo decidió. Puede que falte "
+                          "citar algo."
+                          % (("El %s no se sigue" % _nombres(de_lo_citado),
+                              "el paso") if len(de_lo_citado) == 1 else
+                             ("Los pasos %s no se siguen" % _nombres(de_lo_citado), "ellos")))
+        if en_modelo:
+            frases.append("%s de lo que %s delante tal como está escrito: Lean construyó un "
+                          "modelo de las nociones abstractas en que todo eso se cumple y %s no. "
+                          "Falta algo —una cita, o lo que dice la definición de una de esas "
+                          "nociones—; no es un contraejemplo al resultado."
+                          % (("El %s no se sigue" % _nombres(en_modelo), "tiene", "el paso")
+                             if len(en_modelo) == 1 else
+                             ("Los pasos %s no se siguen" % _nombres(en_modelo), "tienen",
+                              "ellos")))
+        if vacuos:
+            frases.append("En %s, lo que tiene delante se contradice: cualquier cosa se sigue de "
+                          "ahí, así que no cuenta." % _nombres(vacuos))
+        if sin_escribir:
+            frases.append("%s escribir en Lean, así que Lean no %s."
+                          % (("El %s no se pudo" % _nombres(sin_escribir), "lo decidió")
+                             if len(sin_escribir) == 1 else
+                             ("Los pasos %s no se pudieron" % _nombres(sin_escribir),
+                              "los decidió")))
+        if otros and not resto and motivo_sin_composicion:
+            frases.append("Que tus pasos juntos den la conclusión no se comprobó: %s."
+                          % motivo_sin_composicion)
+        elif not nd and motivo_sin_composicion:
             frases.append("Lean comprobó cada uno de tus %d pasos, pero no que juntos den la "
                           "conclusión: %s." % (n, motivo_sin_composicion))
         if por_aritmetica:
@@ -227,8 +325,20 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                           % ("comprobó tus pasos" if not vacuo else
                              "ve que tus hipótesis se contradicen, pero solo", ", ".join(aritmetica)))
     else:
-        frases.append("No se pudo revisar la prueba entera: algo falló antes de que Lean "
-                      "terminara de mirar.")
+        # SE ACABÓ EL TIEMPO NO ES «ALGO FALLÓ» (28-11-2026: el Lema 2.2 del paper, con
+        # `⨆` y `Real.log`, agotó los 10 minutos sin que nada fallara)
+        sin_tiempo = [k for k, d in af.items() if d.estado == "no_se_miro"
+                      and "Se acabó el tiempo" in (d.nota or "")]
+        if sin_tiempo:
+            frases.append("Se acabó el tiempo de la revisión (%d min) antes de que Lean mirara "
+                          "%s: no es un fallo de tu prueba ni de Lean. Lo que sí miró está en la "
+                          "tabla; con una formalización más corta, o en un disco más rápido, "
+                          "llega a todo."
+                          % (dec.TIEMPO_MAXIMO_POR_PRUEBA // 60,
+                             ", ".join(k if k in tuyos else _nombre_de(k) for k in sin_tiempo)))
+        else:
+            frases.append("No se pudo revisar la prueba entera: algo falló antes de que Lean "
+                          "terminara de mirar.")
     if citas_sin_hipotesis:
         frases.append("Ojo: %s para los objetos de esta prueba y no en general (%s); "
                       "así la cita ya dice la conclusión y la prueba no puede salir "
@@ -254,6 +364,23 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
     if por_aesop and prueba in ("bien_hecha", "sin_decidir"):
         frases.append("%s cierto, pero tu razón no se comprobó: Lean lo cerró con una "
                       "búsqueda automática (aesop) que no dice qué usó." % _quien(por_aesop))
+    if del_documento:
+        # LOS SUPUESTOS DEL DOCUMENTO (28-11-2026) son parte de lo que se comprobó: se dicen
+        frases.append("Del documento se %s que el enunciado no dice y la prueba usa: "
+                      "%s; lo comprobado vale con %s."
+                      % ("tomó un supuesto general" if len(del_documento) == 1 else
+                         "tomaron %d supuestos generales" % len(del_documento),
+                         "; ".join("«%s»" % d for d in del_documento),
+                         "él" if len(del_documento) == 1 else "ellos"))
+    if enlaces and prueba in ("bien_hecha", "sin_decidir"):
+        frases.append("%s en «Lo que la prueba toma de fuera», con el paso que une: "
+                      "compruébal%s, porque si %s no dice lo que el texto quería, lo que se "
+                      "sigue de %s no vale."
+                      % ("El hecho que escribió el sistema está" if len(enlaces) == 1 else
+                         "Los %d hechos que escribió el sistema están" % len(enlaces),
+                         "o" if len(enlaces) == 1 else "os",
+                         "él" if len(enlaces) == 1 else "alguno",
+                         "él" if len(enlaces) == 1 else "ellos"))
     if supuestas:
         frases.append("Para escribirla en Lean se supuso %s sobre los tipos abstractos de la "
                       "prueba: lo que Lean comprobó vale con %s."
@@ -264,7 +391,9 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
         frases.append("Ojo: aparecen funciones que Lean define también donde las matemáticas "
                       "no (log 0 = 0, x / 0 = 0, √ de un negativo = 0…): lo comprobado vale "
                       "con esos valores; si tu enunciado no excluye esos puntos, revísalo.")
-    condiciones = ([ "si lo son los resultados citados"] if citados else []) + (
+    condiciones = (["si lo son los resultados citados"] if citados else []) + (
+        ["si lo son los hechos que unen los pasos"] if enlaces else []) + (
+        ["con los supuestos del documento"] if del_documento else []) + (
         ["con las estructuras supuestas"] if supuestas else []) + (
         ["con la aritmética de Lean (%s)" % ", ".join(aritmetica)] if aritmetica else [])
     frases.append({
@@ -281,7 +410,14 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
 
 async def revisar_texto(nucleo, texto: str, nombre: str = "",
                         lectura: Optional[Lectura] = None, formal: Optional[Formal] = None,
-                        cliente=None, sesion=None, grabar: bool = True) -> RevisionTexto:
+                        cliente=None, sesion=None, grabar: bool = True,
+                        enlazar: bool = True, citables=()) -> RevisionTexto:
+    """`enlazar`: la pasada de enlace (`revisor/enlace.py`), una llamada más al modelo
+    con los pasos sobre nociones abstractas que no se siguieron. Sin modelo de verdad
+    (los bancos, el modo demo) no se hace. `citables`: [(título, enunciado)] de los
+    resultados del propio documento que la prueba cita (29-11-2026,
+    `pruebas_del_documento.enunciados_citados`): la formalización los recibe para
+    escribir esas citas como las dice el documento."""
     t0 = time.time()
     gasto = []
     if lectura is None:
@@ -294,7 +430,7 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
             _grabar(rev, texto, nombre)
         return rev
     if formal is None:
-        formal = await formalizar(nucleo, lectura)
+        formal = await formalizar(nucleo, lectura, citables)
         gasto.append(formal.gasto)
     if formal.error:
         rev = RevisionTexto("no_se_pudo", "no_decidido", formal.error,
@@ -304,7 +440,8 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
         return rev
     try:
         return await _revisar_con_lean(lectura, formal, texto, nombre, gasto, t0, cliente,
-                                       sesion, grabar, grafo=getattr(nucleo, "_graph", None))
+                                       sesion, grabar, grafo=getattr(nucleo, "_graph", None),
+                                       nucleo=nucleo if enlazar else None)
     except Exception as e:                                      # noqa: BLE001
         # 21-11-2026 (la revisión adversarial): si algo lanzaba aquí —la sesión de
         # Lean muerta a mitad, un fallo nuestro al montar el fichero—, no se
@@ -322,14 +459,21 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
 
 async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre: str,
                             gasto: list, t0: float, cliente, sesion, grabar: bool,
-                            grafo=None) -> RevisionTexto:
+                            grafo=None, nucleo=None) -> RevisionTexto:
     """Todo lo de después de formalizar: la base, la pasada previa, cada paso, el
     enunciado y el fichero final. Con UN plazo para todo (21-11-2026: el de
     `decidir` dejaba fuera la pasada previa y el enunciado)."""
-    from nucleo.revisor.formal import normalizar_objetos
+    from nucleo.revisor.formal import normalizar_objetos, supuestos_que_repiten_hipotesis
     # con el texto de la persona: lo que el modelo volvió a introducir y ella no
     # (el «mismo k» del 21-11-2026) habla del objeto que ya había
     normalizar_objetos(formal, lectura, texto)
+    for p_id, h_id in supuestos_que_repiten_hipotesis(lectura, formal):
+        aviso = ("El paso %s supone lo que ya dice la hipótesis %s del enunciado: no abre un "
+                 "caso, y lo que va detrás se juzga como el resto de la prueba." % (p_id, h_id))
+        if aviso not in formal.avisos:
+            formal.avisos.append(aviso)
+    from nucleo.revisor.enlace import hechos_con_objetos_de_pasos
+    hechos_con_objetos_de_pasos(formal)
     modulos = dec.modulos_que_existen(dec.MODULOS_BASE + list(formal.modulos))
     avisos = [m for m in formal.modulos if m not in modulos]
     if avisos:
@@ -360,6 +504,34 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
         # ANTES de decidir: todas las declaraciones llevan así la misma base
         dec.cosechar_instancias(sesion, env, lectura, formal, limite=limite)
         decisiones = dec.decidir(sesion, env, lectura, formal, limite=limite)
+        # LA PASADA DE ENLACE (28-11-2026): el hecho que el texto usa en cada paso sobre
+        # nociones abstractas que no se siguió, y esos pasos otra vez (`revisor/enlace.py`)
+        from nucleo.revisor import enlace as _enl
+        if nucleo is not None and _enl.hay_modelo(nucleo):
+            ids = _enl.huecos(lectura, formal, decisiones)
+            if ids:
+                r, g = await _enl.pedir_enlaces(nucleo, lectura, formal, ids, texto)
+                gasto.append(g)
+                if r.error:
+                    formal.avisos.append("No se escribieron los hechos que unen los pasos "
+                                         "con lo anterior: %s" % r.error)
+                else:
+                    _enl.aplicar(sesion, env, lectura, formal, decisiones, r, ids)
+                    # LA SEGUNDA VUELTA: solo lo que no tipó o no bastó, con lo que falló
+                    otra = _enl.fallos(r, decisiones)
+                    if otra:
+                        ids2 = [i for i in ids if i in {p for p, _e, _m in otra}]
+                        r2, g2 = await _enl.pedir_enlaces(nucleo, lectura, formal, ids2,
+                                                          texto, otra)
+                        gasto.append(g2)
+                        if not r2.error:
+                            _enl.aplicar(sesion, env, lectura, formal, decisiones, r2, ids2)
+                        r.rechazados += [(p, "segunda vuelta: %s" % m)
+                                         for p, m in r2.rechazados]
+                formal.enlaces_rechazados = [list(x) for x in r.rechazados]
+                # lo que sigue (las hipótesis contradictorias, sobre todo) no puede
+                # quedarse sin mirar porque la segunda pasada gastó el plazo
+                limite = max(limite, time.time() + 120)
         # el enunciado: ¿se contradicen sus hipótesis? ¿lo cierra Lean solo? ¿es
         # falso? Si el plazo se acabó, no se mira (queda «no decidido»)
         a_tiempo = time.time() < limite
@@ -374,9 +546,20 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
         t_directo, _ = (dec._prueba(sesion, env, en, dec.locales_para(en) + (
             () if abstracto else dec.BIBLIOTECA)) if a_tiempo else ("", None))
         # sin una hipótesis que la formalización perdió, un contraejemplo del
-        # enunciado no lo es: podría no cumplirla (la revisión adversarial, 21-11)
+        # enunciado no lo es: podría no cumplirla (la revisión adversarial, 21-11).
+        # Tampoco si la conclusión vuelve a ligar una variable del enunciado: lo
+        # que el enunciado supone de ella no le llega (27-11-2026)
+        religa = religadas_en_el_enunciado(formal)
+        if religa:
+            aviso = ("La conclusión vuelve a ligar «%s», que el enunciado ya tenía: lo que el "
+                     "enunciado supone de %s no le llega, así que no se buscan "
+                     "contraejemplos del enunciado." % (", ".join(religa),
+                                                        "ella" if len(religa) == 1 else "ellas"))
+            if aviso not in formal.avisos:
+                formal.avisos.append(aviso)
         testigo, falla = ({}, "") if (t_directo or abstracto or not a_tiempo
-                                      or formal.hipotesis_fuera) else \
+                                      or formal.hipotesis_fuera or religa
+                                      or formal.fuera_de_la_base) else \
             dec.buscar_contraejemplo(sesion, env, en)
         # los convenios del enunciado, como Lean lo elaboró (el equipo rojo, 21-11)
         r_en = sesion.comando(dec._cmd(en.texto("sorry")), env=env)
@@ -438,15 +621,22 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
     lo_usado, en_el_grafo, dibujo = la_vuelta(
         decisiones, getattr(result, "constantes", None),
         ["por_tus_pasos"] if cert.get("composicion_certificada") else [], grafo)
-    fuentes = tuple(fu or c_id for c_id, _p, fu in formal.citados)
+    # LO CITADO, APARTE DE LO QUE ESCRIBIÓ EL SISTEMA (28-11-2026, la Proposición 3.2): los
+    # «hecho del texto»/«hecho estándar» de la formalización salían como «resultados
+    # citados», igual que la Proposición 3.1. Son hechos que el sistema escribió, como los
+    # de enlace, y se cuentan con ellos
+    from nucleo.revisor.enlace import es_hecho
+    fuentes = tuple(fu or c_id for c_id, _p, fu in formal.citados if not es_hecho(c_id, fu))
+    enlaces = tuple(fu or c_id for c_id, _p, fu in formal.citados if es_hecho(c_id, fu))
     from nucleo.revisor.formal import avisos_de_citas, citas_que_no_valen
     sin_hip = tuple(fu for _id, fu, _m in citas_que_no_valen(formal))
     for a in avisos_de_citas(formal):
         if a not in formal.avisos:
             formal.avisos.append(a)
     supuestas = tuple(v.tipo for v in formal.abstractos if v.nombre.startswith("inst_nle_"))
+    del_documento = tuple(h.dice for h in lectura.hipotesis if getattr(h, "del_contexto", False))
     prueba, enun, resumen = veredictos(decisiones, cert, vacuo, fuentes, sin_hip, supuestas,
-                                       motivo_comp, riesgos)
+                                       motivo_comp, riesgos, enlaces, del_documento)
     rev = RevisionTexto(prueba, enun, resumen, lectura=lectura.a_dict(),
                         formal=formal.a_dict(),
                         decisiones={k: asdict(v) for k, v in decisiones.items()},

@@ -58,7 +58,11 @@ Devuelve SOLO un objeto JSON con esta forma:
 Reglas, todas obligatorias:
 1. No añadas hipótesis, no corrijas pasos, no completes lo que falta. Si la prueba
    tiene un error, el error tiene que seguir ahí.
-2. Un paso por afirmación, en el orden del texto. "clase" es una de:
+2. Un paso por inferencia, en el orden del texto: lo que el texto afirma seguido,
+   sin una razón nueva entre medias, va en un mismo paso. En una prueba larga, no
+   más de unos 15 pasos. Las frases que no afirman nada matemático —anuncian lo que
+   viene, recuerdan o comentan la prueba («veamos…», «esto solo usa…», «falta
+   identificar…»)— no son pasos. "clase" es una de:
    "afirma" (la persona afirma algo), "supone" (abre un caso, una reducción al
    absurdo o la hipótesis de inducción; "subclase": "caso", "absurdo" o
    "induccion"), "sea" (introduce un objeto: «sea ε > 0»), "obtiene" (saca un
@@ -75,18 +79,44 @@ Reglas, todas obligatorias:
    "implicito" y no lo añadas a "usa".
 7. "cita": la frase EXACTA del texto de la que sale el paso, copiada sin cambiar
    nada (como mucho 300 caracteres).
-8. El enunciado: sus hipótesis (h1, h2…) y su conclusión, sin añadir ninguna.
-
+8. El enunciado: sus hipótesis (h1, h2…) y su conclusión, sin añadir ninguna salvo las
+   de la regla 9.
+9. SUPUESTOS DEL DOCUMENTO. Si hay un «Contexto del documento» abajo y la prueba usa un
+   supuesto general que está ahí y no en el enunciado —«en todo el artículo los grupos
+   son finitos», «X es un espacio métrico completo», «p es un primo impar fijo», una cota
+   o una normalización fijada antes («0 < δ ≤ 1», «normalizamos u ≤ 0», «|f| ≤ M»), lo que
+   dice una definición—, añádelo a las hipótesis con "del_contexto": true y en "dice" lo
+   que el contexto dice. Solo lo que la prueba USA, y solo si el contexto lo dice; nunca
+   algo que solo la prueba afirme.
+{contexto}
 Documento `{nombre}`:
 <<<
 {texto}
 >>>"""
+
+#: lo que va delante de la pieza en el documento, como mucho (28-11-2026)
+CONTEXTO_MAXIMO = 8000
+#: de esos, los del PRINCIPIO del documento: notación, convenios y lo de «en todo el
+#: artículo…» (29-11-2026)
+CONTEXTO_DEL_PRINCIPIO = 3000
+_SALTO = "\n[…]\n"
+_CONTEXTO = """
+Contexto del documento (lo que va ANTES del enunciado: definiciones, notación y supuestos
+generales; NO es parte de la prueba y sus pasos no se leen):
+<<<
+{contexto}
+>>>
+"""
 
 
 @dataclass
 class Hipotesis:
     id: str
     dice: str
+    #: SUPUESTO DEL DOCUMENTO (28-11-2026, la Proposición 3.2 del paper: «K es compacto»
+    #: y «Ω es una componente de U» están en la sección 2, no en el enunciado, y sin
+    #: ellos tres pasos no podían seguirse): lo tomó la lectura del contexto
+    del_contexto: bool = False
 
 
 @dataclass
@@ -129,9 +159,32 @@ class Lectura:
         return cls(**d)
 
 
-def prompt(texto: str, nombre: str = "") -> tuple:
+def contexto_de(texto: str, inicio: int) -> str:
+    """El «Contexto del documento» de la pieza que empieza en `inicio`: el PRINCIPIO del
+    documento y lo que va JUSTO DELANTE, como mucho CONTEXTO_MAXIMO caracteres entre los dos.
+
+    POR QUÉ (29-11-2026, el barrido de generalidad): se mandaban solo los 8 000 caracteres
+    de delante, así que en una pieza de la sección 6 no llegaban los supuestos fijados en
+    la 1 («en todo el artículo los espacios son de Hausdorff», la notación, una constante
+    fija). Si lo de delante cabe entero, va entero."""
+    texto = texto or ""
+    antes = texto[:max(0, min(int(inicio or 0), len(texto)))]
+    # en LaTeX, el documento empieza en `\begin{document}`: lo de antes es el preámbulo
+    # (paquetes y macros), no la notación ni los supuestos (la revisión adversarial)
+    k = antes.find("\\begin{document}")
+    if k >= 0:
+        antes = antes[k:]
+    if len(antes) <= CONTEXTO_MAXIMO:
+        return antes
+    return (antes[:CONTEXTO_DEL_PRINCIPIO] + _SALTO
+            + antes[-(CONTEXTO_MAXIMO - CONTEXTO_DEL_PRINCIPIO):])
+
+
+def prompt(texto: str, nombre: str = "", contexto: str = "") -> tuple:
     leidos = min(len(texto or ""), LIMITE_DE_CARACTERES)
-    return (PROMPT_LEER.format(nombre=nombre or "subido", texto=(texto or "")[:leidos]),
+    ctx = (contexto or "").strip()[-(CONTEXTO_MAXIMO + len(_SALTO)):]
+    return (PROMPT_LEER.format(nombre=nombre or "subido", texto=(texto or "")[:leidos],
+                               contexto=_CONTEXTO.format(contexto=ctx) if ctx else ""),
             leidos)
 
 
@@ -175,7 +228,8 @@ def leer_respuesta(respuesta: str, texto: str = "") -> Lectura:
     hips = []
     for k, h in enumerate(en.get("hipotesis") or [], 1):
         if isinstance(h, dict):
-            hips.append(Hipotesis(id=_plano(h.get("id")) or "h%d" % k, dice=_plano(h.get("dice"))))
+            hips.append(Hipotesis(id=_plano(h.get("id")) or "h%d" % k, dice=_plano(h.get("dice")),
+                                  del_contexto=h.get("del_contexto") is True))
         elif _plano(h):
             hips.append(Hipotesis(id="h%d" % k, dice=_plano(h)))
     lect = Lectura(hipotesis=hips, conclusion=_plano(en.get("conclusion")),
@@ -333,12 +387,13 @@ async def pedir_json(nucleo, prompt: str, sistema: str, lector):
     return res
 
 
-async def leer(nucleo, texto: str, nombre: str = "") -> Lectura:
-    """Una llamada al modelo, sin historial y con el gasto medido."""
+async def leer(nucleo, texto: str, nombre: str = "", contexto: str = "") -> Lectura:
+    """Una llamada al modelo, sin historial y con el gasto medido. `contexto`: lo que va
+    delante de la pieza en el documento, de donde salen los supuestos generales."""
     from nucleo.llm.contador import gasto_de_la_consulta
     if not getattr(nucleo, "_initialized", True):
         await nucleo.initialize()
-    p, leidos = prompt(texto, nombre)
+    p, leidos = prompt(texto, nombre, contexto)
     with gasto_de_la_consulta() as gasto:
         try:
             lect = await pedir_json(nucleo, p, SISTEMA_LEER,
@@ -379,7 +434,7 @@ def en_su_ambito(pasos: list, id_: str) -> list:
     return out
 
 
-def leer_sync(nucleo, texto: str, nombre: str = "") -> Lectura:
+def leer_sync(nucleo, texto: str, nombre: str = "", contexto: str = "") -> Lectura:
     """`leer`, para la página: en su propio hilo y con su propio bucle."""
     import asyncio
     import threading
@@ -387,7 +442,7 @@ def leer_sync(nucleo, texto: str, nombre: str = "") -> Lectura:
 
     def _corre():
         try:
-            caja["r"] = asyncio.run(leer(nucleo, texto, nombre))
+            caja["r"] = asyncio.run(leer(nucleo, texto, nombre, contexto))
         except Exception as e:                                  # noqa: BLE001
             caja["e"] = e
     h = threading.Thread(target=_corre, daemon=True)

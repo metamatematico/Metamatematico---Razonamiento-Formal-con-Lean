@@ -304,109 +304,12 @@ def _limpiar_api_key(raw: str) -> tuple[str, str]:
     return limpia, ""
 
 
-@st.cache_resource(show_spinner=False)
-def _nucleo_holder() -> dict:
-    """
-    Estado del arranque del Nucleo, unico por proceso.
-
-    Es un dict mutable bajo cache_resource porque los globals del script se
-    recrean en cada rerun de Streamlit: solo lo cacheado sobrevive.
-    """
-    return {"nucleo": None, "error": "", "thread": None, "arrancado": False}
-
-
-# Espera del PRIMER render. El coste real no es initialize() —medido en 0,5 s—
-# sino los imports de torch y torch_geometric que dispara por dentro: 25 s
-# largos en frio. El limite anterior de 20 s se quedaba corto y, al estar
-# _init_nucleo bajo cache_resource, el (None, "Timeout") se cacheaba PARA
-# SIEMPRE: el Nucleo terminaba de arrancar a los 26 s y la app ya no lo
-# recogia nunca. Toda la sesion quedaba sin NLE.
-_ESPERA_PRIMER_RENDER = 45.0
-
-
-def _init_nucleo():
-    """
-    Devuelve (nucleo_o_None, error_str).
-
-    error_str vacio con nucleo None significa ARRANCANDO, no fallido: el hilo
-    sigue vivo y un rerun posterior recogera el resultado. Solo se considera
-    fallo si el hilo termino con excepcion.
-    """
-    import traceback, threading, asyncio
-
-    h = _nucleo_holder()
-    if h["nucleo"] is not None or h["error"]:
-        return h["nucleo"], h["error"]
-
-    if not h["arrancado"]:
-        try:
-            from nucleo.core import Nucleo
-            from nucleo.config import NucleoConfig
-            _cfg_yaml = os.path.join(_proj_dir, "nucleo_config.yaml")
-            _cfg = (NucleoConfig.from_yaml(_cfg_yaml)
-                    if os.path.exists(_cfg_yaml) else NucleoConfig())
-            n = Nucleo(_cfg)
-        except Exception:
-            h["error"] = traceback.format_exc()
-            log.warning("Nucleo no disponible:\n%s", h["error"])
-            return None, h["error"]
-
-        fallo: list[str] = []
-
-        def _worker():
-            # Loop propio: no debe competir con el de Streamlit (Python 3.14).
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            try:
-                loop.run_until_complete(n.initialize())
-            except BaseException:
-                fallo.append(traceback.format_exc())
-            finally:
-                loop.close()
-
-        t = threading.Thread(target=_worker, daemon=True, name="nucleo-init")
-        t.start()
-        h.update({"arrancado": True, "thread": t,
-                  "_pendiente": n, "_fallo": fallo})
-        espera = _ESPERA_PRIMER_RENDER
-    else:
-        # Reruns siguientes: solo comprobar, sin bloquear la interfaz.
-        espera = 0.5
-
-    t = h["thread"]
-    fallo = h["_fallo"]
-    n = h["_pendiente"]
-    t.join(timeout=espera)
-
-    if t.is_alive():
-        return None, ""            # arrancando; NO se cachea como fallo
-    if fallo:
-        h["error"] = fallo[0]
-        log.warning("Nucleo fallo al inicializar:\n%s", h["error"])
-        return None, h["error"]
-
-    h["nucleo"] = n
-    log.info("Nucleo listo")
-    return n, ""
-
-
-def _nucleo_arrancando() -> bool:
-    """True si el Nucleo sigue inicializandose (ni listo ni fallido)."""
-    h = _nucleo_holder()
-    if h["nucleo"] is not None or h["error"]:
-        return False
-    t = h.get("thread")
-    return bool(t is not None and t.is_alive())
-
-
-def _get_nucleo():
-    nucleo, _ = _init_nucleo()
-    return nucleo
-
-
-def _get_nucleo_error() -> str:
-    _, err = _init_nucleo()
-    return err
+# EL ARRANQUE DEL NÚCLEO, EN UN MÓDULO SIN INTERFAZ (28-11-2026): las páginas lo
+# alcanzaban importando este fichero, y eso ejecutaba el chat entero dentro de su página
+# (ver nucleo/arranque_de_la_app.py). Se importa de allí: un único Núcleo por proceso.
+from nucleo.arranque_de_la_app import (_ESPERA_PRIMER_RENDER, _get_nucleo,  # noqa: E402,F401
+                                       _get_nucleo_error, _init_nucleo,
+                                       _nucleo_arrancando, _nucleo_holder)
 
 
 @st.cache_resource(show_spinner=False)
@@ -701,6 +604,16 @@ def call_anthropic(prompt: str, model: str, api_key: str, max_tokens: int) -> di
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": prompt}],
         )
+        # EL RESPALDO TAMBIÉN APUNTA LO QUE GASTA (27-11-2026). Este camino
+        # —el Núcleo no arrancó o no respondió— llamaba a Anthropic sin pasar
+        # por el contador, y su gasto no entraba en data/uso_llm.json: el libro
+        # quedaba por debajo de la factura. Un contador roto no tumba la
+        # respuesta.
+        try:
+            from nucleo.llm.contador import Contador
+            Contador.registrar(r.model, r.usage.input_tokens, r.usage.output_tokens)
+        except Exception:
+            _logging.getLogger(__name__).debug("no se pudo registrar el uso", exc_info=True)
         return {
             # Con pensamiento adaptativo el primer bloque es un ThinkingBlock
             # (sin .text); hay que quedarse con el bloque de tipo "text".

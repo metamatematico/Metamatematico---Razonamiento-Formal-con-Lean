@@ -440,6 +440,12 @@ MEDICIONES = (
     # Mathlib entero): `python -m scripts.lo_que_lean_uso --ida-y-vuelta --pruebas`,
     # nunca junto a una tanda
     "lo_que_lean_uso_2026-11-10.json",
+    # la vuelta por paso del revisor de pruebas: qué conceptos usó Lean en cada
+    # paso certificado, según las anclas del grafo de hoy. Medida otra vez el
+    # 27-11-2026 con la guarda del «para todo» re-ligado (la del 21-11 contaba el
+    # «no se sigue» falso de «todo primo es impar»). Compila Lean (unos 20 min):
+    # `python -m scripts.vuelta_por_paso`, nunca junto a una tanda
+    "vuelta_por_paso_2026-11-27.json",
 )
 
 #: Mediciones del grafo de ANTES de la curación del 29-10-2026 (huella

@@ -1270,6 +1270,20 @@ FORMAL_INDUCCION_HAIKU = {
               {"id": "p3", "prop": "2 * ∑ i ∈ Finset.range (n + 1 + 1), i = n * (n + 1) + 2 * (n + 1)"},
               {"id": "p4", "prop": "n * (n + 1) + 2 * (n + 1) = (n + 1) * (n + 2)"},
               {"id": "p5", "prop": "∀ n : ℕ, 2 * ∑ i ∈ Finset.range (n + 1), i = n * (n + 1)"}]}
+#: la grabación 5 (Haiku, 21-11-2026): «todo primo es impar», con «sea p primo»
+LECTURA_PRIMOS_HAIKU = {
+    "enunciado": {"hipotesis": [], "conclusion": "Todo número primo es impar."},
+    "pasos": [
+        {"id": "p1", "clase": "sea", "afirma": "p es un número primo", "usa": []},
+        {"id": "p2", "clase": "afirma", "afirma": "2 no divide a p", "usa": ["p1"],
+         "hechos": ["un primo solo es divisible por 1 y por sí mismo"]},
+        {"id": "p3", "clase": "afirma", "afirma": "p es impar", "usa": ["p2"]}]}
+FORMAL_PRIMOS_HAIKU = {
+    "variables": [], "hipotesis": [], "conclusion": "∀ p : ℕ, Nat.Prime p → Odd p",
+    "pasos": [{"id": "p1", "prop": "Nat.Prime p", "nuevas": [{"nombre": "p", "tipo": "ℕ"}]},
+              {"id": "p2.r1", "prop": "∀ q : ℕ, Nat.Prime q → ∀ d : ℕ, d ∣ q → d = 1 ∨ d = q"},
+              {"id": "p2", "prop": "¬ 2 ∣ p"},
+              {"id": "p3", "prop": "Odd p"}]}
 
 
 def _de_haiku(lectura, formal):
@@ -1376,6 +1390,73 @@ def test_el_cierre_de_un_caso_no_se_refuta():
     assert not any("_nle_prueba" in p or "push_neg" in p for p in s.pedidos)
 
 
+def test_los_nombres_que_liga_un_para_todo():
+    from nucleo.revisor.formal import ligadas_por_para_todo as lig
+    assert lig("∀ p : ℕ, Nat.Prime p → Odd p") == {"p"}
+    assert lig("∀ (x y : ℝ), x + y = y + x") == {"x", "y"}
+    assert lig("∀ ε > 0, ∃ δ > 0, δ < ε") == {"ε"}
+    assert lig("∀ x ∈ S, 0 ≤ x") == {"x"}
+    assert lig("0 < n → ∀ m : ℕ, m + n = n + m") == {"m"}
+    # un sumatorio no liga con «para todo»
+    assert lig("2 * ∑ i ∈ Finset.range (n + 1), i = n * (n + 1)") == set()
+    assert lig("") == set()
+
+
+def test_el_pegamento_de_un_para_todo_no_se_refuta_desde_un_objeto_concreto():
+    """La grabación 5 de Haiku: el pegamento pedía `∀ p, Nat.Prime p → Odd p` desde
+    lo que los pasos dicen de UN p, y p = 2 se certificaba como «tus pasos no dan
+    la conclusión». La estructura estaba bien; lo falso era «2 no divide a p»."""
+    from nucleo.revisor.decidir import decidir_afirmacion
+    from nucleo.revisor.formal import pegamento, religadas_en_el_pegamento
+    lect, f = _de_haiku(LECTURA_PRIMOS_HAIKU, FORMAL_PRIMOS_HAIKU)
+    assert religadas_en_el_pegamento(lect, f) == ["p"]
+    pg = pegamento(lect, f)
+    s = SesionFingida(negaciones={("pegamento", "")})       # se dejaría refutar
+    d = decidir_afirmacion(s, 1, lect, f, "pegamento", pg, pg)
+    assert d.estado == "no_decidido" and "para todo p" in d.nota
+    assert "no se buscan contraejemplos" in d.nota
+    assert not any("_nle_prueba" in p or "push_neg" in p for p in s.pedidos)
+    # un «para todo» que la prueba no toma con «sea», ni ensombrece: se refuta como siempre
+    for lectura, formal in ((LECTURA_CASOS_HAIKU, FORMAL_CASOS_HAIKU),
+                            (LECTURA_INDUCCION_HAIKU, FORMAL_INDUCCION_HAIKU)):
+        lect, f = _de_haiku(lectura, formal)
+        assert religadas_en_el_pegamento(lect, f) == []
+
+
+def test_el_enunciado_que_vuelve_a_ligar_su_variable_no_se_refuta():
+    from nucleo.revisor.formal import religadas_en_el_enunciado
+    lect, f = _de_haiku(LECTURA_PRIMOS_HAIKU, FORMAL_PRIMOS_HAIKU)
+    assert religadas_en_el_enunciado(f) == []               # sin variables: nada que perder
+    f.variables = [type(v)("p", "ℕ") for v in f.pasos["p1"].nuevas]
+    f.hipotesis = [("h1", "2 < p")]
+    assert religadas_en_el_enunciado(f) == ["p"]            # «2 < p» no le llega al ∀ p
+
+
+def test_el_resumen_dice_lo_que_lean_decidio_y_no_lo_llama_no_decidido():
+    """27-11-2026: «Lean no decidió 3 de tus 3 pasos (…); lo demás se sigue» sin nada
+    más que se siguiera, y «no se sigue de lo que citas», «vacuo» y «no se pudo
+    escribir en Lean» entraban en «Lean no decidió» aunque la tabla los nombra."""
+    from nucleo.revisor.decidir import Decision
+    from nucleo.revisor.texto import veredictos
+    todo_sin_decidir = {"p2": Decision("p2", "no_decidido"), "p3": Decision("p3", "no_decidido"),
+                        "pegamento": Decision("pegamento", "no_decidido")}
+    prueba, _e, r = veredictos(todo_sin_decidir, {"auditoria_completa": True}, False)
+    assert prueba == "sin_decidir" and "Lean no decidió 2 de tus 2 pasos" in r
+    assert "lo demás se sigue" not in r
+    dd = {"p1": Decision("p1", "se_sigue", certificado=True),
+          "p2": Decision("p2", "no_se_sigue_de_lo_citado", certificado=True),
+          "p3": Decision("p3", "vacuo", certificado=True),
+          "p4": Decision("p4", "no_formalizado"),
+          "pegamento": Decision("pegamento", "no_decidido")}
+    prueba, _e, r = veredictos(dd, {"auditoria_completa": True}, False)
+    assert prueba == "sin_decidir"
+    assert "Lean no decidió que tus pasos den la conclusión." in r
+    assert "El p2 no se sigue solo de lo que citas" in r
+    assert "En p3, lo que tiene delante se contradice" in r
+    assert "El p4 no se pudo escribir en Lean" in r
+    assert "lo demás se sigue" not in r and "p2, p3" not in r
+
+
 def test_el_veredicto_cuenta_tus_pasos_y_nombra_las_piezas_de_la_estructura():
     from nucleo.revisor.decidir import Decision
     from nucleo.revisor.texto import veredictos
@@ -1462,8 +1543,11 @@ def test_un_absurdo_que_no_acaba_en_false_lleva_su_contradiccion():
                                declaracion=asdict(pegamento(lect, f)))
     texto, motivo = composicion(lect, f, dd)
     assert motivo == "" and "  have s_p1 : ¬ (Even n) := fun a_p1 => by\n" in texto
-    # los objetos van delante de los supuestos, igual en los binders y en los argumentos
-    assert "    exact contradiccion_p1 n h1 k o_p2 a_p1 s_p3 s_p4 s_p5 s_p6\n" in texto
+    # objetos y supuestos en el orden de la prueba (el supuesto p1 antes que el objeto k
+    # de p2, dentro de su bloque: desde el 29-11-2026, un supuesto puede introducir
+    # objetos de los que habla un «obtiene» de su bloque), igual en los binders y en los
+    # argumentos
+    assert "    exact contradiccion_p1 n h1 a_p1 k o_p2 s_p3 s_p4 s_p5 s_p6\n" in texto
     del dd["contradiccion:p1"]
     assert composicion(lect, f, dd) == (
         "", "la reducción al absurdo p1 no llega a una contradicción")
@@ -1751,3 +1835,45 @@ def test_la_vuelta_pone_los_conceptos_de_cada_paso_certificado():
     assert toda2["declaraciones"] == ["por_tus_pasos"]
     # sin la lectura entera de Lean, nada (no se inventa)
     assert la_vuelta(dd, dict(CRUDO_VUELTA, completa=False), []) == ({}, None, "")
+
+
+def test_con_una_cita_fuera_de_la_base_no_se_refuta_nada(monkeypatch):
+    """28-11-2026: una cita que no tipa ya no tumba la revisión; se deja fuera.
+    Sin ella delante, un contraejemplo de lo que queda no prueba nada: ni de un
+    paso ni del enunciado. El control (la misma cita, bien escrita) sí refuta."""
+    from nucleo.revisor import decidir as dec, texto as T
+    llamadas = []
+    original = dec.buscar_contraejemplo
+
+    def espia(*a, **k):
+        llamadas.append(a)
+        return original(*a, **k)
+    monkeypatch.setattr(dec, "buscar_contraejemplo", espia)
+
+    class Sesion(SesionFingida):
+        def comando(self, texto, env=None):
+            if "B z = B z" in texto:              # solo la cita con la `B` sin declarar
+                return Respuesta(clase="error", mensajes=[{"severity": "error", "data": (
+                    "Unknown identifier `B` Note: It is not possible to treat `B`")}])
+            return super().comando(texto, env)
+
+    def revisar(prop_de_la_cita):
+        lect, f = _b()
+        f.citados.append(("ley_de_B", prop_de_la_cita, "hecho del texto"))
+        llamadas.clear()
+        rev = asyncio.run(T.revisar_texto(
+            SimpleNamespace(_initialized=True), TEXTO_B, "b.txt", lectura=lect, formal=f,
+            sesion=Sesion(cierra={("paso_p1", "ring"), ("paso_p2", "simp_all"),
+                                  ("paso_p3", "assumption"), ("pegamento", "assumption")},
+                          negaciones={("paso_p2_r1_max", "refine ⟨1, ?_⟩")}), grabar=False))
+        refutados = [k for k, d in rev.decisiones.items()
+                     if d["estado"] in ("no_se_sigue", "no_se_sigue_de_lo_citado")]
+        return rev, refutados, len(llamadas)
+
+    rev, refutados, buscadas = revisar("∀ z : ℤ, z = z")          # el control
+    assert refutados and buscadas, (rev.resumen, refutados, buscadas)
+    rev, refutados, buscadas = revisar("∀ z : ℤ, B z = B z")      # con la `B` sin declarar
+    assert rev.veredicto_prueba != "no_se_pudo", rev.resumen
+    assert [x[:2] for x in rev.formal["fuera_de_la_base"]] == [["externo", "ley_de_B"]]
+    assert refutados == [] and buscadas == 0
+    assert rev.veredicto_enunciado != "falso"
