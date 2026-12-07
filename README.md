@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-1912_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-2088_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -46,7 +46,15 @@ decide la verdad — eso es Lean, siempre.
 
 ## 1. El flujo, de la entrada a la salida
 
-Todo pasa por `Nucleo.process(texto)`. **Los alumnos preguntan en español y
+Hay **tres entradas**, y las tres acaban en Lean:
+
+| entrada | qué hace | por dónde pasa |
+|---|---|---|
+| **una consulta** (el chat) | el **demostrador**: formaliza la pregunta en Lean 4, Lean la verifica y la respuesta se traduce | `Nucleo.process(texto)` — el flujo de esta sección |
+| **un documento** (Verificador) | el mismo demostrador, **enunciado por enunciado**: saca los enunciados del documento entero, formaliza y demuestra cada uno, y da un PDF con todos | `Nucleo.demostrar`, sin historial |
+| **una prueba escrita por la persona** (Verificador · «Revisar una demostración») | el **revisor**: no escribe otra prueba; Lean decide **cada paso de la suya** | `nucleo/revisor/` — [sección 5bis](#5bis-el-revisor-de-pruebas-la-prueba-de-la-persona-paso-a-paso) |
+
+La consulta pasa por `Nucleo.process(texto)`. **Los alumnos preguntan en español y
 todo el aparato es inglés**, así que el flujo empieza y acaba en una frontera de
 idioma.
 
@@ -1084,6 +1092,136 @@ exit 0 y sin una sola línea de salida. Ninguna la encontraron los tests: las do
 primeras las encontró correr el sistema contra un banco de consultas reales, y la
 tercera una auditoría del camino del veredicto.
 
+### 5bis. El revisor de pruebas: la prueba de la persona, paso a paso
+
+Para cuando la persona ya tiene su prueba: no se escribe otra, Lean decide la
+suya (`nucleo/revisor/`; Verificador · «Revisar una demostración», que acepta
+PDF, LaTeX, texto o `.lean`).
+
+**El camino de texto.**
+
+1. Del documento se sacan, sin modelo, los enunciados con su prueba
+   (`pruebas_del_documento.py`), y la persona marca cuáles revisar.
+2. Un modelo lee la prueba en pasos (una llamada; como mucho otra si la
+   respuesta no sirve: cortada, sin JSON o incompleta), y la persona puede
+   corregir esa lectura en una tabla antes de seguir.
+3. Otra llamada, con el mismo reintento, escribe en Lean la proposición del
+   enunciado y la de cada paso, en JSON y con las variables una sola vez; las
+   declaraciones las monta Python, con `autoImplicit` apagado.
+4. Cada paso es **una declaración de Lean con lo que tiene delante** —lo que
+   cita y, si hace falta, todo lo anterior—, y Lean decide: **se sigue** (con la
+   táctica que lo cerró), **no se sigue** (solo con un contraejemplo compilado
+   como negación de esa declaración) o **no lo decidió**. La tabla de la página y
+   del PDF da los matices: se sigue usando otro paso o con un lema de Mathlib,
+   «cierto; tu razón no se comprobó», «la formalización repite lo que citas»,
+   «no se sigue de lo que citas» (un hueco de cita, no un error), «se sigue de un
+   paso que no se sigue», «vacuo», «no se pudo escribir en Lean» y «no se llegó a
+   mirar»; «supuesto» e «introduce un objeto» no son juicios.
+5. La composición —casos con `rcases`, absurdo, inducción— comprueba que los
+   pasos juntos den la conclusión, y un fichero final auditado (los axiomas de
+   cada declaración) certifica cada veredicto.
+
+La prueba sale **bien hecha**, **no se sigue**, **sin decidir** o **no se
+pudo**; el enunciado, **verdadero**, **verdadero relativo** (a lo citado, a una
+estructura supuesta o a la aritmética de Lean), **falso**, **vacuo** o **no
+decidido**.
+
+**Criterio: cero afirmaciones falsas.** «No se sigue» solo con contraejemplo
+certificado, y «sin decidir» no acusa a la persona: dice hasta dónde llegan las
+tácticas. Quitar una hipótesis no fabrica un «se sigue» falso, pero sí un «no se
+sigue» falso: con algo que no se pudo escribir delante, no se refuta. Tampoco
+cuando la conclusión vuelve a decir «para todo» de lo que los pasos tienen
+delante: un contraejemplo del «para todo» no dice nada de esos pasos (27-11-2026:
+con la formalización de Haiku, «todo primo es impar» salía «tus pasos no dan la
+conclusión», y lo falso era «2 no divide a p»). La aritmética de Lean —resta truncada, división entera, valores por convenio— se
+lee de lo que Lean **elaboró**: con ella nada positivo sale sin condición, y
+ninguna refutación sale de un convenio.
+
+**Lo que nadie comprueba:** que el paso escrito en Lean diga lo mismo que la
+frase de la persona. Por eso van juntos, en la página y en el PDF.
+
+**El camino Lean** (`.lean` o código pegado, sin modelo): se compila tal cual.
+Se rechaza lo que cambiaría el significado sin que la auditoría de axiomas lo
+vea —`debug.*`, `run_cmd`, `#eval`, `elab`/`macro`/`syntax`, `unsafe`, ganchos
+por atributo, elaborar código escrito en cadenas, instancias locales— y se
+detectan las instancias que redefinen estructuras de Mathlib. Cada declaración
+sale con sus axiomas, y cada hueco, con su meta.
+
+**La vuelta por paso: el revisor y el grafo.** En cada paso certificado se dice
+qué conceptos del grafo usó Lean, con las dos reglas exactas de la
+decodificación ([6quinquies](#6quinquies-el-grafo-y-los-modelos-la-ida-y-la-vuelta)):
+el nombre en Lean de un concepto lo enciende, y un lema usado en la prueba
+enciende los conceptos de su enunciado. La prueba entera se dibuja dentro del
+grafo. Ningún modelo lo lee. Lo que se enciende es **lo que Lean usó**, con lo
+que el paso tiene delante: en «la suma de dos pares es par», teoría de grupos,
+grupos abelianos, monoides y órdenes parciales —las estructuras de `ring` y
+`linarith`—, no la paridad, porque `Even` y `Odd` no tienen ancla en el grafo.
+
+**Medido, en Lean real:**
+
+| banco | qué | resultado |
+|---|---|---|
+| de verdad (`scripts/banco_revisor_texto.py`) | 15 pruebas con su verdad conocida | **0 afirmaciones falsas**; veredicto ideal de la prueba 15/15, del enunciado 14/15 |
+| equipo rojo de convenios (el mismo script, `--casos`) | 10 trampas de la aritmética de Lean | 0 afirmaciones falsas |
+| equipo rojo del camino Lean (`scripts/banco_revisor_lean_rojo.py`) | 15 ataques y códigos honrados | ningún ataque sale «completa»; los honrados, sí |
+| banco L (`scripts/banco_revisor_lean.py`) | 30 pruebas en Lean y sus mutantes | 30 de 30 completas; ningún mutante «completa»; 30 de 30 huecos y 22 de 22 errores de nombre, en su línea |
+| formalizaciones reales de Haiku (el mismo script, `--casos data/banco_revisor_haiku_casos.json`) | 7 pruebas | 0 afirmaciones falsas; 5 de 7 al veredicto ideal de la prueba y 7 de 7 del enunciado |
+| otras áreas (el mismo script, `--casos data/banco_revisor_areas_casos.json`) | 4 pruebas fuera de la aritmética y del paper modelo (un absurdo con objetos, un contraejemplo en 3/2, grupos), con la formalización escrita a mano | 0 afirmaciones falsas; 4 de 4 al veredicto ideal |
+| generalidad, desarrollo (`scripts/banco_revisor_generalidad.py`) | 10 pruebas de ProofNet, una por libro, con Haiku de verdad; los arreglos del 29-11 se hicieron mirando estas mismas (dentro de muestra) | con las mismas salidas de Haiku, los pasos que se siguen pasan de 29 a 44 de 89 (con prueba propia de Lean, sin repeticiones ni lemas que no usan tu razón: de 19 a 29), y las pruebas bien hechas de 1 a 2; las 2 refutaciones son erratas reales del texto |
+| generalidad, prueba (el mismo script) | 9 pruebas de ProofNet que no se usaron para ajustar nada, una corrida | 24 de 48 pasos se siguen (13 con prueba propia de Lean), 1 prueba bien hecha, ninguna refutación. Como ProofNet trae pruebas correctas, este banco mide las refutaciones falsas (0 en 19 pruebas: como mucho un 15 % con un 95 % de confianza), no las aceptaciones falsas, que miden los bancos de verdad |
+| la vuelta por paso (`scripts/vuelta_por_paso.py`) | 27 revisiones, 119 pasos y declaraciones certificados | 57 encienden algún concepto (47,9 %); lo de cada paso cabe en lo de la prueba entera |
+
+**El documento entero (27-11-2026).** Con «Marcar todas», el Verificador revisa
+todas las pruebas de un documento y da, en la página y al principio del PDF, el
+veredicto del documento:
+
+- cuántas pruebas quedan bien hechas, sin decidir o con un paso que no se sigue;
+- cuántos pasos certificó Lean;
+- qué resultados citados se tomaron como hipótesis, que una persona tiene que
+  comprobar contra su fuente;
+- y qué conviene mirar, pieza a pieza (`nucleo/revisor/documento.py`).
+
+Todo sale de las decisiones de Lean; ningún modelo opina. Con nociones
+abstractas el revisor ya no se rinde tan pronto:
+
+- parte las citas que acaban en «y» y las encadena;
+- instancia las que acaban en «o» en las variables del paso;
+- y, si nada cierra el paso, busca un contramodelo, con tipos `Unit` y los
+  predicados verdaderos salvo uno.
+
+Si Lean compila ese contramodelo, el paso queda certificado como «no se sigue de
+lo que tiene delante tal como está escrito»: falta una cita, o lo que dice la
+definición de una noción abstracta. No es un contraejemplo al resultado. Nunca se
+busca en un cierre de caso ni en una contradicción, ni con algo excluido delante. Con un
+paper privado, el que sirvió de modelo, el sistema llegó solo a lo que se había hecho a
+mano.
+
+**Del paper modelo a cualquier documento (29-11-2026).** Lo que destapó el paper modelo
+se arregla por su clase general, y los arreglos se prueban fuera de él: en 4 pruebas de
+otras áreas, en ProofNet y, por la app, en un documento de teoría de grupos:
+
+- una suposición que introduce objetos («supongamos que hay m y n con m² = 12n²»);
+- un grupo declarado como `G : Group`, nombres sin su espacio de nombres (`univ`,
+  `atTop`) y módulos que solo piden los pasos (`ZMod`, `dist`);
+- contraejemplos con fracciones (x = 3/2) y los convenios de Lean de otras áreas (el
+  cardinal de un conjunto infinito, ⌊x⌋₊ de un negativo…);
+- el contexto del documento (su principio y lo de justo delante), las citas al propio
+  documento con su enunciado, y encabezados de otras revistas («Theorem 3.2 (Hölder).»,
+  «Lemma A.1:», «1.20 Theorem.», `\newtheorem`).
+
+Los ejemplos de los prompts son de varias áreas. El banco de generalidad
+(`scripts/banco_revisor_generalidad.py`) corre pruebas humanas de diez libros de texto
+(ProofNet), elegidas con una regla fija, por el mismo camino que la página y con Haiku de
+verdad. Graba lo que leyó el modelo, y `--repetir` mide un cambio del código sobre las
+mismas salidas, sin el ruido de que Haiku varíe de una corrida a otra.
+
+**Lo que no está:** la razón de la persona como premisas de Lean («se sigue por
+tu razón»); la ida desde el grafo (los módulos de cada paso, sacados del grafo); un
+banco de pruebas humanas cuya verdad por paso fije una persona; las tácticas que piden
+muchas pruebas de libro (lemas de límites, elegir un abierto por punto, inducción sobre
+un subgrupo generado); abrir espacios de nombres (`open Finset`…); y medir la variación de
+Haiku con varias corridas. La fidelidad de la formalización no la comprueba nadie.
+
 ---
 
 ## 6. Lo que está medido
@@ -1512,7 +1650,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**1912 tests en 93 suites.** Los que más valen no comprueban que el código
+**2088 tests en 99 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1687,8 +1825,17 @@ La frontera está donde tiene que estar: se graba el código del modelo *antes*
 de que Lean lo vea. Si el gancho se moviera detrás, el replay mediría el
 sistema contra su propia salida — hay un test que lo impide.
 
-Lo único que sí gasta: el banco de fidelidad y la puerta con modelo del lazo
-por pasos (§7).
+El revisor de pruebas (§5bis) se mide igual. Sus bancos traen la lectura y la
+formalización escritas a mano —o grabadas de una revisión con el modelo— y todo
+lo de Lean se repite gratis: los casos y su resultado quedan en `data/`
+(`banco_revisor_texto_casos.json`, `banco_revisor_rojo_convenios_casos.json`,
+`banco_revisor_lean_rojo_casos.json` y sus `_2026-11-21.json`). Un banco de
+verdad **no pasa con una sola afirmación falsa**; el veredicto ideal de cada
+caso es lo más fuerte que el método puede decir sin mentir, y si queda por
+debajo de la verdad, el caso dice por qué.
+
+Lo único que sí gasta: el banco de fidelidad, la puerta con modelo del lazo
+por pasos (§7) y leer y formalizar una prueba nueva en el revisor.
 
 ### Antes de cada commit
 
@@ -1789,6 +1936,15 @@ nucleo/
     premisas.py           qué lemas citar cuando la táctica desnuda no basta
   lazo/                   el lazo por pasos: mediador, proponentes, φ
   sintaxis/               el árbol de la consulta, antes de gastar nada
+  revisor/                el revisor de pruebas: la de la persona, paso a paso
+    pruebas_del_documento.py
+                          cada enunciado del documento con su prueba, sin modelo
+    lectura.py            la prueba en pasos (una llamada al modelo; como mucho, dos)
+    formal.py             cada paso en Lean, con lo que tiene delante
+    decidir.py            Lean decide cada paso; la composición
+    texto.py              el camino de texto entero, y la vuelta por paso
+    lean_ajeno.py         el camino Lean: el código de la persona, tal cual
+    informe.py            el PDF de la revisión
   pillars/
     math_domains.py       los 211 nodos curados de dominio
     mathlib_taxonomy.py   los 124 generados (GENERADO — no editar a mano)
@@ -1796,7 +1952,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           438 teoremas Lean · 40 archivos
-tests/                    1912 tests en 93 suites
+tests/                    2088 tests en 99 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```
@@ -1835,8 +1991,11 @@ efecto techo, no concluyente.
 
 - No demuestra teoremas por sí solo: formaliza y verifica.
 - El grafo no decide qué es cierto en ningún punto. Eso es Lean, siempre.
-- Sin API no hay formalización, ni chat, ni banco de fidelidad. Lo que sigue
-  vivo sin ella es validar y mejorar el núcleo.
+- El revisor no comprueba que cada paso escrito en Lean diga lo mismo que la
+  frase de la persona: los enseña juntos.
+- Sin API no hay formalización, ni chat, ni banco de fidelidad, ni revisión de
+  una prueba escrita en texto. Lo que sigue vivo sin ella es validar y mejorar
+  el núcleo, y revisar una prueba escrita en Lean.
 
 ---
 

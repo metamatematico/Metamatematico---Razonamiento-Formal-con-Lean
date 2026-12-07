@@ -1,0 +1,774 @@
+{
+ "n": 371,
+ "k": 2,
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "10e5efafaddfd4f4"
+ },
+ "umbrales": {
+  "radio": 2,
+  "minimo_juntas": 3,
+  "exceso_minimo": 1.0
+ },
+ "enunciados_de_mathlib": 183433,
+ "resultados": {
+  "hoy": {
+   "precision": 21.530698065601346,
+   "cobertura": 18.33810888252149,
+   "ofrece_algo": 281,
+   "acierta_alguno": 185,
+   "tp": 256,
+   "fp": 933,
+   "fn": 1140
+  },
+  "grafo": {
+   "precision": 21.2253829321663,
+   "cobertura": 13.896848137535816,
+   "ofrece_algo": 242,
+   "acierta_alguno": 144,
+   "tp": 194,
+   "fp": 720,
+   "fn": 1202,
+   "cambia_lo_ofrecido": 107,
+   "pierde": 42,
+   "gana": 1,
+   "p_mcnemar": 1.000444171950221e-11,
+   "mas_quitados": [
+    [
+     "prime-number-theorem",
+     34
+    ],
+    [
+     "hereditarily-finite-sets",
+     28
+    ],
+    [
+     "finite-fields",
+     22
+    ],
+    [
+     "prime-factorization",
+     19
+    ],
+    [
+     "finite-automata",
+     18
+    ],
+    [
+     "partitions",
+     18
+    ],
+    [
+     "abelian-categories",
+     18
+    ],
+    [
+     "subgroups-cosets",
+     17
+    ],
+    [
+     "finite-sets",
+     13
+    ],
+    [
+     "group-theory",
+     13
+    ]
+   ]
+  },
+  "mathlib": {
+   "precision": 22.22222222222222,
+   "cobertura": 14.040114613180515,
+   "ofrece_algo": 237,
+   "acierta_alguno": 135,
+   "tp": 196,
+   "fp": 686,
+   "fn": 1200,
+   "cambia_lo_ofrecido": 111,
+   "pierde": 50,
+   "gana": 0,
+   "p_mcnemar": 1.7763568394002505e-15,
+   "mas_quitados": [
+    [
+     "hereditarily-finite-sets",
+     28
+    ],
+    [
+     "prime-factorization",
+     26
+    ],
+    [
+     "finite-automata",
+     18
+    ],
+    [
+     "partitions",
+     18
+    ],
+    [
+     "abelian-categories",
+     18
+    ],
+    [
+     "limits-continuity",
+     17
+    ],
+    [
+     "differential-topology",
+     17
+    ],
+    [
+     "finite-fields",
+     16
+    ],
+    [
+     "algebraic-topology",
+     15
+    ],
+    [
+     "metric-spaces",
+     14
+    ]
+   ]
+  },
+  "grafo_x_fuerte": {
+   "precision": 22.912423625254583,
+   "cobertura": 16.117478510028654,
+   "ofrece_algo": 264,
+   "acierta_alguno": 167,
+   "tp": 225,
+   "fp": 757,
+   "fn": 1171,
+   "cambia_lo_ofrecido": 86,
+   "pierde": 21,
+   "gana": 3,
+   "p_mcnemar": 0.0002771615982055664,
+   "mas_quitados": [
+    [
+     "prime-number-theorem",
+     34
+    ],
+    [
+     "hereditarily-finite-sets",
+     28
+    ],
+    [
+     "finite-sets",
+     24
+    ],
+    [
+     "finite-fields",
+     22
+    ],
+    [
+     "prime-factorization",
+     19
+    ],
+    [
+     "finite-automata",
+     18
+    ],
+    [
+     "partitions",
+     18
+    ],
+    [
+     "abelian-categories",
+     18
+    ],
+    [
+     "subgroups-cosets",
+     18
+    ],
+    [
+     "finite-sums",
+     15
+    ]
+   ]
+  },
+  "mathlib_x_fuerte": {
+   "precision": 23.214285714285715,
+   "cobertura": 15.830945558739256,
+   "ofrece_algo": 259,
+   "acierta_alguno": 156,
+   "tp": 221,
+   "fp": 731,
+   "fn": 1175,
+   "cambia_lo_ofrecido": 89,
+   "pierde": 29,
+   "gana": 0,
+   "p_mcnemar": 3.725290298461914e-09,
+   "mas_quitados": [
+    [
+     "hereditarily-finite-sets",
+     28
+    ],
+    [
+     "prime-factorization",
+     21
+    ],
+    [
+     "finite-sets",
+     20
+    ],
+    [
+     "limits-continuity",
+     19
+    ],
+    [
+     "finite-automata",
+     18
+    ],
+    [
+     "partitions",
+     18
+    ],
+    [
+     "abelian-categories",
+     18
+    ],
+    [
+     "differential-topology",
+     17
+    ],
+    [
+     "finite-sums",
+     13
+    ],
+    [
+     "finite-fields",
+     11
+    ]
+   ]
+  },
+  "nulo": {
+   "precision": 1.452020202020202,
+   "cobertura": 3.2951289398280803,
+   "ofrece_algo": 352,
+   "acierta_alguno": 46,
+   "tp": 46,
+   "fp": 3122,
+   "fn": 1350
+  }
+ },
+ "ejemplos": {
+  "grafo": [
+   {
+    "id": "Rudin|exercise_1_8",
+    "enunciado": "Prove that no order can be defined in the complex field that turns it into an ordered field.",
+    "quitados": [
+     "field-theory",
+     "ordered-rings",
+     "field-extensions"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_2_19a",
+    "enunciado": "If $A$ and $B$ are disjoint closed sets in some metric space $X$, prove that they are separated.",
+    "quitados": [
+     "metric-spaces",
+     "semilinear-sets",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_2_25",
+    "enunciado": "Prove that every compact metric space $K$ has a countable base.",
+    "quitados": [
+     "metric-spaces",
+     "bases-and-dimension",
+     "cardinals"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Rudin|exercise_3_21",
+    "enunciado": "If $\\left\\{E_{n}\\right\\}$ is a sequence of closed nonempty and bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}",
+    "quitados": [
+     "metric-spaces",
+     "sets",
+     "semilinear-sets",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_4_21a",
+    "enunciado": "Suppose $K$ and $F$ are disjoint sets in a metric space $X, K$ is compact, $F$ is closed. Prove that there exists $\\delta>0$ such that $d(p, q)>\\delta$ if $p \\in K, q \\in F$.",
+    "quitados": [
+     "metric-spaces",
+     "compactness",
+     "semilinear-sets",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_13_3b",
+    "enunciado": "Show that the collection $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ does not need to be a topology on the set $X$.",
+    "quitados": [
+     "point-set-topology",
+     "algebraic-topology",
+     "differential-topology",
+     "geometric-topology"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_13_4b2",
+    "enunciado": "Let $\\mathcal{T}_\\alpha$ be a family of topologies on $X$. Show that there is a unique largest topology on $X$ contained in all the collections $\\mathcal{T}_\\alpha$.",
+    "quitados": [
+     "point-set-topology",
+     "algebraic-topology",
+     "differential-topology",
+     "geometric-topology"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_13_8a",
+    "enunciado": "Show that the collection $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ is a basis that generates the standard topology on $\\mathbb{R}$.",
+    "quitados": [
+     "point-set-topology",
+     "algebraic-topology",
+     "differential-topology",
+     "geometric-topology"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_16_1",
+    "enunciado": "Show that if $Y$ is a subspace of $X$, and $A$ is a subset of $Y$, then the topology $A$ inherits as a subspace of $Y$ is the same as the topology it inherits as a subspace of $X$.",
+    "quitados": [
+     "point-set-topology",
+     "algebraic-topology",
+     "differential-topology",
+     "geometric-topology"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_16_6",
+    "enunciado": "Show that the countable collection \\[\\{(a, b) \\times (c, d) \\mid a < b \\text{ and } c < d, \\text{ and } a, b, c, d \\text{ are rational}\\}\\] is a basis for $\\mathbb{R}^2$.",
+    "quitados": [
+     "bases-and-dimension"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_18_8a",
+    "enunciado": "Let $Y$ be an ordered set in the order topology. Let $f, g: X \\rightarrow Y$ be continuous. Show that the set $\\{x \\mid f(x) \\leq g(x)\\}$ is closed in $X$.",
+    "quitados": [
+     "point-set-topology",
+     "algebraic-topology",
+     "differential-topology",
+     "geometric-topology"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_18_13",
+    "enunciado": "Let $A \\subset X$; let $f: A \\rightarrow Y$ be continuous; let $Y$ be Hausdorff. Show that if $f$ may be extended to a continuous function $g: \\bar{A} \\rightarrow Y$, then $g$ is uniquely determined by $f$.",
+    "quitados": [
+     "separation-axioms"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   }
+  ],
+  "mathlib": [
+   {
+    "id": "Rudin|exercise_1_8",
+    "enunciado": "Prove that no order can be defined in the complex field that turns it into an ordered field.",
+    "quitados": [
+     "field-theory",
+     "ordered-rings",
+     "complex-geometry",
+     "field-extensions"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_2_19a",
+    "enunciado": "If $A$ and $B$ are disjoint closed sets in some metric space $X$, prove that they are separated.",
+    "quitados": [
+     "metric-spaces",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_2_25",
+    "enunciado": "Prove that every compact metric space $K$ has a countable base.",
+    "quitados": [
+     "bases-and-dimension",
+     "cardinals"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Rudin|exercise_3_5",
+    "enunciado": "For any two real sequences $\\left\\{a_{n}\\right\\},\\left\\{b_{n}\\right\\}$, prove that $\\limsup _{n \\rightarrow \\infty}\\left(a_{n}+b_{n}\\right) \\leq \\limsup _{n \\rightarrow \\infty} a_{n}+\\limsup _{n \\rightarrow \\infty} b_{n}",
+    "quitados": [
+     "sequences-series",
+     "exact-sequences"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_3_21",
+    "enunciado": "If $\\left\\{E_{n}\\right\\}$ is a sequence of closed nonempty and bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}",
+    "quitados": [
+     "metric-spaces",
+     "finite-sets",
+     "semilinear-sets",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_4_3",
+    "enunciado": "Let $f$ be a continuous real function on a metric space $X$. Let $Z(f)$ (the zero set of $f$ ) be the set of all $p \\in X$ at which $f(p)=0$. Prove that $Z(f)$ is closed.",
+    "quitados": [
+     "real-analysis",
+     "metric-spaces"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_4_4b",
+    "enunciado": "Let $f$ and $g$ be continuous mappings of a metric space $X$ into a metric space $Y$, and let $E$ be a dense subset of $X$. Prove that if $g(p) = f(p)$ for all $p \\in P$ then $g(p) = f(p)$ for all $p \\in X$.",
+    "quitados": [
+     "metric-spaces",
+     "conformal-maps"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_4_11a",
+    "enunciado": "Suppose $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$.",
+    "quitados": [
+     "metric-spaces"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Rudin|exercise_4_21a",
+    "enunciado": "Suppose $K$ and $F$ are disjoint sets in a metric space $X, K$ is compact, $F$ is closed. Prove that there exists $\\delta>0$ such that $d(p, q)>\\delta$ if $p \\in K, q \\in F$.",
+    "quitados": [
+     "metric-spaces",
+     "compactness",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_5_3",
+    "enunciado": "Suppose $g$ is a real function on $R^{1}$, with bounded derivative (say $\\left|g^{\\prime}\\right| \\leq M$ ). Fix $\\varepsilon>0$, and define $f(x)=x+\\varepsilon g(x)$. Prove that $f$ is one-to-one if $\\varepsilon$ is smal",
+    "quitados": [
+     "differentiation"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_5_17",
+    "enunciado": "Suppose $f$ is a real, three times differentiable function on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
+    "quitados": [
+     "differentiation"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_13_3b",
+    "enunciado": "Show that the collection $$\\mathcal{T}_\\infty = \\{U | X - U \\text{ is infinite or empty or all of X}\\}$$ does not need to be a topology on the set $X$.",
+    "quitados": [
+     "point-set-topology",
+     "algebraic-topology",
+     "differential-topology"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   }
+  ],
+  "grafo_x_fuerte": [
+   {
+    "id": "Rudin|exercise_1_8",
+    "enunciado": "Prove that no order can be defined in the complex field that turns it into an ordered field.",
+    "quitados": [
+     "complex-analysis",
+     "complex-geometry",
+     "field-extensions"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_2_25",
+    "enunciado": "Prove that every compact metric space $K$ has a countable base.",
+    "quitados": [
+     "bases-and-dimension",
+     "compactness",
+     "cardinals"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Rudin|exercise_4_21a",
+    "enunciado": "Suppose $K$ and $F$ are disjoint sets in a metric space $X, K$ is compact, $F$ is closed. Prove that there exists $\\delta>0$ such that $d(p, q)>\\delta$ if $p \\in K, q \\in F$.",
+    "quitados": [
+     "sets",
+     "compactness",
+     "finite-sets",
+     "semilinear-sets",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Munkres|exercise_13_8a",
+    "enunciado": "Show that the collection $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ is a basis that generates the standard topology on $\\mathbb{R}$.",
+    "quitados": [
+     "bases-and-dimension"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Munkres|exercise_16_1",
+    "enunciado": "Show that if $Y$ is a subspace of $X$, and $A$ is a subset of $Y$, then the topology $A$ inherits as a subspace of $Y$ is the same as the topology it inherits as a subspace of $X$.",
+    "quitados": [
+     "linear-algebra"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Munkres|exercise_16_6",
+    "enunciado": "Show that the countable collection \\[\\{(a, b) \\times (c, d) \\mid a < b \\text{ and } c < d, \\text{ and } a, b, c, d \\text{ are rational}\\}\\] is a basis for $\\mathbb{R}^2$.",
+    "quitados": [
+     "cardinals"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_18_13",
+    "enunciado": "Let $A \\subset X$; let $f: A \\rightarrow Y$ be continuous; let $Y$ be Hausdorff. Show that if $f$ may be extended to a continuous function $g: \\bar{A} \\rightarrow Y$, then $g$ is uniquely determined by $f$.",
+    "quitados": [
+     "separation-axioms"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_23_3",
+    "enunciado": "Let $\\left\\{A_{\\alpha}\\right\\}$ be a collection of connected subspaces of $X$; let $A$ be a connected subset of $X$. Show that if $A \\cap A_{\\alpha} \\neq \\varnothing$ for all $\\alpha$, then $A \\cup\\left(\\bigcup A_{\\alpha",
+    "quitados": [
+     "connectedness"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_23_6",
+    "enunciado": "Let $A \\subset X$. Show that if $C$ is a connected subspace of $X$ that intersects both $A$ and $X-A$, then $C$ intersects $\\operatorname{Bd} A$.",
+    "quitados": [
+     "connectedness"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_23_11",
+    "enunciado": "Let $p: X \\rightarrow Y$ be a quotient map. Show that if each set $p^{-1}(\\{y\\})$ is connected, and if $Y$ is connected, then $X$ is connected.",
+    "quitados": [
+     "ideals-quotient-rings",
+     "connectedness"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_26_12",
+    "enunciado": "Let $p: X \\rightarrow Y$ be a closed continuous surjective map such that $p^{-1}(\\{y\\})$ is compact, for each $y \\in Y$. (Such a map is called a perfect map.) Show that if $Y$ is compact, then $X$ is compact.",
+    "quitados": [
+     "compactness"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_28_4",
+    "enunciado": "A space $X$ is said to be countably compact if every countable open covering of $X$ contains a finite subcollection that covers $X$. Show that for a $T_1$ space $X$, countable compactness is equivalent to limit point com",
+    "quitados": [
+     "limits-continuity",
+     "cardinals",
+     "finite-sets",
+     "finite-sums",
+     "finite-fields",
+     "covering-spaces",
+     "compactness-theorem",
+     "hereditarily-finite-sets",
+     "limit-theorems"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   }
+  ],
+  "mathlib_x_fuerte": [
+   {
+    "id": "Rudin|exercise_1_8",
+    "enunciado": "Prove that no order can be defined in the complex field that turns it into an ordered field.",
+    "quitados": [
+     "complex-analysis",
+     "complex-geometry"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_2_25",
+    "enunciado": "Prove that every compact metric space $K$ has a countable base.",
+    "quitados": [
+     "bases-and-dimension",
+     "cardinals"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Rudin|exercise_3_5",
+    "enunciado": "For any two real sequences $\\left\\{a_{n}\\right\\},\\left\\{b_{n}\\right\\}$, prove that $\\limsup _{n \\rightarrow \\infty}\\left(a_{n}+b_{n}\\right) \\leq \\limsup _{n \\rightarrow \\infty} a_{n}+\\limsup _{n \\rightarrow \\infty} b_{n}",
+    "quitados": [
+     "sequences-series",
+     "exact-sequences"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_3_21",
+    "enunciado": "If $\\left\\{E_{n}\\right\\}$ is a sequence of closed nonempty and bounded sets in a complete metric space $X$, if $E_{n} \\supset E_{n+1}$, and if $\\lim _{n \\rightarrow \\infty} \\operatorname{diam} E_{n}=0,$ then $\\bigcap_{1}",
+    "quitados": [
+     "sets",
+     "sequences-series",
+     "finite-sets",
+     "semilinear-sets",
+     "zfc-sets",
+     "hereditarily-finite-sets"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Rudin|exercise_4_3",
+    "enunciado": "Let $f$ be a continuous real function on a metric space $X$. Let $Z(f)$ (the zero set of $f$ ) be the set of all $p \\in X$ at which $f(p)=0$. Prove that $Z(f)$ is closed.",
+    "quitados": [
+     "metric-spaces",
+     "limits-continuity"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_4_11a",
+    "enunciado": "Suppose $f$ is a uniformly continuous mapping of a metric space $X$ into a metric space $Y$ and prove that $\\left\\{f\\left(x_{n}\\right)\\right\\}$ is a Cauchy sequence in $Y$ for every Cauchy sequence $\\{x_n\\}$ in $X$.",
+    "quitados": [
+     "metric-spaces"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Rudin|exercise_5_3",
+    "enunciado": "Suppose $g$ is a real function on $R^{1}$, with bounded derivative (say $\\left|g^{\\prime}\\right| \\leq M$ ). Fix $\\varepsilon>0$, and define $f(x)=x+\\varepsilon g(x)$. Prove that $f$ is one-to-one if $\\varepsilon$ is smal",
+    "quitados": [
+     "differentiation"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Rudin|exercise_5_17",
+    "enunciado": "Suppose $f$ is a real, three times differentiable function on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
+    "quitados": [
+     "differentiation"
+    ],
+    "acierta_hoy": true,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_13_8a",
+    "enunciado": "Show that the collection $\\{(a,b) \\mid a < b, a \\text{ and } b \\text{ rational}\\}$ is a basis that generates the standard topology on $\\mathbb{R}$.",
+    "quitados": [
+     "bases-and-dimension",
+     "differential-topology"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Munkres|exercise_16_1",
+    "enunciado": "Show that if $Y$ is a subspace of $X$, and $A$ is a subset of $Y$, then the topology $A$ inherits as a subspace of $Y$ is the same as the topology it inherits as a subspace of $X$.",
+    "quitados": [
+     "linear-algebra",
+     "differential-topology"
+    ],
+    "acierta_hoy": true,
+    "acierta": true
+   },
+   {
+    "id": "Munkres|exercise_16_6",
+    "enunciado": "Show that the countable collection \\[\\{(a, b) \\times (c, d) \\mid a < b \\text{ and } c < d, \\text{ and } a, b, c, d \\text{ are rational}\\}\\] is a basis for $\\mathbb{R}^2$.",
+    "quitados": [
+     "cardinals"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   },
+   {
+    "id": "Munkres|exercise_23_3",
+    "enunciado": "Let $\\left\\{A_{\\alpha}\\right\\}$ be a collection of connected subspaces of $X$; let $A$ be a connected subset of $X$. Show that if $A \\cap A_{\\alpha} \\neq \\varnothing$ for all $\\alpha$, then $A \\cup\\left(\\bigcup A_{\\alpha",
+    "quitados": [
+     "connectedness"
+    ],
+    "acierta_hoy": false,
+    "acierta": false
+   }
+  ]
+ }
+}

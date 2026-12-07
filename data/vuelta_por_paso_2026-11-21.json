@@ -23,6 +23,13 @@
   ],
   "segundos": 1189
  },
+ "grafo": {
+  "nodos": 367,
+  "morfismos": 1687,
+  "hash": "10e5efafaddfd4f4"
+ },
+ "mathlib": "401ee04251820d5c3604d9fb076a31c70690eb55",
+ "nota_huella": "la huella se añadió el 27-11-2026: entre la medición (21-11) y hoy no cambió nada de lo que define el grafo (git diff 2df8605..HEAD vacío en nucleo/pillars, teorias, interpretacion y core), y la huella viva es la de lo_que_lean_uso_2026-11-10 (10e5efafaddfd4f4)",
  "filas": [
   {
    "id": "banco:par_cuadrado",

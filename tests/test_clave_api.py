@@ -225,3 +225,64 @@ def test_el_indicador_no_se_calla_si_no_puede_leer_el_estado():
     assert "except Exception:\n                pass" not in bloque, (
         "el indicador vuelve a tragarse el fallo")
     assert "no se puede leer el estado del LLM" in bloque
+
+
+import pytest  # noqa: E402
+
+
+class TestLaClaveEsDeSuProveedor:
+    """27-11-2026: la clave de un proveedor viajaba a otro.
+
+    `reconfigure` hacía `api_key or self.config.api_key`: con el campo vacío se
+    quedaba la clave anterior. Al pasar de Anthropic a Groq con el campo vacío,
+    `_effective_api_key` devolvía la de Anthropic y el cliente de Groq la
+    mandaba en su cabecera; y vaciar el panel no dejaba de gastarla. Además el
+    Verificador y los Consultores escribían la clave del chat —de cualquier
+    proveedor— en su campo en cada ejecución, así que lo tecleado se perdía.
+    """
+
+    @staticmethod
+    def _cliente(clave):
+        from nucleo.llm.client import LLMClient, LLMConfig, LLMProvider
+        return LLMClient(LLMConfig(provider=LLMProvider.ANTHROPIC,
+                                   model="claude-haiku-5-5", api_key=clave))
+
+    def test_vaciar_el_campo_vacia_la_clave(self, monkeypatch):
+        from nucleo.llm.client import LLMProvider
+        monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+        c = self._cliente("sk-ant-SECRETA")
+        c.reconfigure(LLMProvider.ANTHROPIC, "claude-haiku-5-5", "")
+        assert not c.config.api_key
+        assert c._effective_api_key() == ""
+        assert c.is_demo
+
+    def test_cambiar_de_proveedor_no_arrastra_la_clave(self, monkeypatch):
+        from nucleo.llm.client import LLMProvider
+        monkeypatch.delenv("GROQ_API_KEY", raising=False)
+        c = self._cliente("sk-ant-SECRETA")
+        c.reconfigure(LLMProvider.GROQ, "llama-3.3-70b-versatile", "")
+        assert "sk-ant" not in (c._effective_api_key() or "")
+        assert c.is_demo
+
+    def test_con_el_campo_vacio_vale_la_variable_del_proveedor_activo(self, monkeypatch):
+        from nucleo.llm.client import LLMProvider
+        monkeypatch.setenv("GROQ_API_KEY", "gsk_DEL_ENTORNO")
+        c = self._cliente("sk-ant-SECRETA")
+        c.reconfigure(LLMProvider.GROQ, "llama-3.3-70b-versatile", "")
+        assert c._effective_api_key() == "gsk_DEL_ENTORNO"
+
+    def test_una_clave_nueva_sustituye_a_la_vieja(self):
+        from nucleo.llm.client import LLMProvider
+        c = self._cliente("sk-ant-VIEJA")
+        c.reconfigure(LLMProvider.ANTHROPIC, "claude-haiku-5-5", "sk-ant-NUEVA")
+        assert c._effective_api_key() == "sk-ant-NUEVA"
+
+    @pytest.mark.parametrize("pagina", ["2_Verificador.py", "4_Consultores_Avanzados.py"])
+    def test_las_paginas_no_pisan_su_campo_con_la_clave_del_chat(self, pagina):
+        fuente = (RAIZ / "pages" / pagina).read_text(encoding="utf-8")
+        assert '_api_key_input"] =' not in fuente, (
+            "la página vuelve a escribir su campo de clave en cada ejecución")
+        assert "_apikey_persist_" in fuente, "la página no guarda la clave por proveedor"
+        assert "not in st.session_state" in fuente, "el campo se siembra siempre, no solo la primera vez"
+        assert 'st.session_state.get("_api_key"' not in fuente, (
+            "la siembra vuelve a leer la clave del chat, que puede ser de otro proveedor")

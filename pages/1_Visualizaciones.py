@@ -652,31 +652,19 @@ def fig_architecture():
 # =============================================================================
 
 def _get_nucleo_viz():
-    """Nucleo compartido con app.py via cache_resource (mismo patron que pag. 2)."""
-    import sys as _sys
-    from pathlib import Path as _Path
-    for mod_name in ("__main__", "app"):
-        mod = _sys.modules.get(mod_name)
-        if mod is not None and hasattr(mod, "_get_nucleo"):
-            return mod._get_nucleo()
-    import importlib
-    root = str(_Path(__file__).parent.parent)
-    if root not in _sys.path:
-        _sys.path.insert(0, root)
-    return importlib.import_module("app")._get_nucleo()
+    """El Núcleo compartido, del módulo sin interfaz (28-11-2026: `import app` ejecutaba
+    el chat entero dentro de esta página y arrancaba un segundo Núcleo)."""
+    from nucleo.arranque_de_la_app import _get_nucleo
+    return _get_nucleo()
 
 
 def _get_nucleo_error_viz() -> str:
     """Motivo por el que el Nucleo no arranco, si lo hay."""
-    import sys as _sys
-    for mod_name in ("__main__", "app"):
-        mod = _sys.modules.get(mod_name)
-        if mod is not None and hasattr(mod, "_get_nucleo_error"):
-            try:
-                return mod._get_nucleo_error() or ""
-            except Exception:
-                return ""
-    return ""
+    try:
+        from nucleo.arranque_de_la_app import _get_nucleo_error
+        return _get_nucleo_error() or ""
+    except Exception:
+        return ""
 
 
 def _colimites_data():
@@ -1484,7 +1472,7 @@ with tab_estado:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "1912", "93 suites")
+    col3.metric("Tests", "2088", "99 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 

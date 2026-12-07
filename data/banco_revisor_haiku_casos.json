@@ -1,0 +1,1314 @@
+[
+ {
+  "id": "haiku_par_cuadrado",
+  "hermano": "par_cuadrado",
+  "texto": "Sea n un entero par. Como n es par, n = 2k para algún entero k. Entonces n² = 4k² = 2(2k²). Luego n² es par.",
+  "grabado": {
+   "de": "data/grabaciones/revisiones_de_pruebas.jsonl",
+   "indice": 3,
+   "ts": "2026-11-21T15:50:20",
+   "modelo": "claude-haiku-5-5",
+   "lectura": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n es un entero par"
+     }
+    ],
+    "conclusion": "n² es par",
+    "cita": "Sea n un entero par. Como n es par, n = 2k para algún entero k. Entonces n² = 4k² = 2(2k²). Luego n² es par.",
+    "pasos": [
+     {
+      "id": "p1",
+      "clase": "obtiene",
+      "afirma": "Existe un entero k tal que n = 2k",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "Como n es par",
+      "hechos": [
+       "n es par"
+      ],
+      "usa": [
+       "h1"
+      ],
+      "cita": "Como n es par, n = 2k para algún entero k.",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p2",
+      "clase": "afirma",
+      "afirma": "n² = 4k² = 2(2k²)",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p1"
+      ],
+      "cita": "Entonces n² = 4k² = 2(2k²).",
+      "implicito": "El paso de n = 2k a n² = 4k² (elevar al cuadrado) no se justifica explícitamente.",
+      "problemas": []
+     },
+     {
+      "id": "p3",
+      "clase": "afirma",
+      "afirma": "n² es par",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p2"
+      ],
+      "cita": "Luego n² es par.",
+      "implicito": "Que 2k² es un entero no se dice explícitamente.",
+      "problemas": []
+     }
+    ],
+    "leidos": 108,
+    "total": 108,
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 986,
+     "salida": 2060,
+     "dolares": 0.001129,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "crudo": ""
+   },
+   "formal": {
+    "variables": [
+     {
+      "nombre": "n",
+      "tipo": "ℤ"
+     }
+    ],
+    "hipotesis": [
+     [
+      "h1",
+      "Even n"
+     ]
+    ],
+    "conclusion": "Even (n ^ 2)",
+    "pasos": {
+     "p1.r1": {
+      "id": "p1.r1",
+      "prop": "Even n",
+      "nuevas": []
+     },
+     "p1": {
+      "id": "p1",
+      "prop": "n = 2 * k",
+      "nuevas": [
+       {
+        "nombre": "k",
+        "tipo": "ℤ"
+       }
+      ]
+     },
+     "p2": {
+      "id": "p2",
+      "prop": "n ^ 2 = 4 * k ^ 2 ∧ 4 * k ^ 2 = 2 * (2 * k ^ 2)",
+      "nuevas": []
+     },
+     "p3": {
+      "id": "p3",
+      "prop": "Even (n ^ 2)",
+      "nuevas": []
+     }
+    },
+    "modulos": [],
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1793,
+     "salida": 963,
+     "dolares": 0.000661,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "abstractos": [],
+    "citados": [],
+    "crudo": "",
+    "avisos": [],
+    "no_tipan": [],
+    "objetos_fuera": [],
+    "hipotesis_fuera": [],
+    "instancias_tarde": false
+   }
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": []
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "La misma prueba que par_cuadrado."
+ },
+ {
+  "id": "haiku_impares_mismo_k",
+  "hermano": "impares_mismo_k",
+  "texto": "Si a y b son enteros impares, a + b es par. Prueba: como a es impar, a = 2k + 1 para algún entero k. Como b es impar, b = 2k + 1. Entonces a + b = 2(2k + 1), que es par.",
+  "grabado": {
+   "de": "data/grabaciones/revisiones_de_pruebas.jsonl",
+   "indice": 4,
+   "ts": "2026-11-21T15:51:05",
+   "modelo": "claude-haiku-5-5",
+   "lectura": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "a es un entero impar"
+     },
+     {
+      "id": "h2",
+      "dice": "b es un entero impar"
+     }
+    ],
+    "conclusion": "a + b es par",
+    "cita": "Si a y b son enteros impares, a + b es par.",
+    "pasos": [
+     {
+      "id": "p1",
+      "clase": "obtiene",
+      "afirma": "a = 2k + 1 para algún entero k",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "como a es impar",
+      "hechos": [
+       "a es impar"
+      ],
+      "usa": [
+       "h1"
+      ],
+      "cita": "como a es impar, a = 2k + 1 para algún entero k",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p2",
+      "clase": "obtiene",
+      "afirma": "b = 2k + 1",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "Como b es impar",
+      "hechos": [
+       "b es impar"
+      ],
+      "usa": [
+       "h2"
+      ],
+      "cita": "Como b es impar, b = 2k + 1.",
+      "implicito": "usa el mismo nombre k de p1 como si fuera el mismo entero, sin que el texto lo diga",
+      "problemas": []
+     },
+     {
+      "id": "p3",
+      "clase": "afirma",
+      "afirma": "a + b = 2(2k + 1)",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p1",
+       "p2"
+      ],
+      "cita": "Entonces a + b = 2(2k + 1)",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p4",
+      "clase": "afirma",
+      "afirma": "a + b es par",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p3"
+      ],
+      "cita": "que es par",
+      "implicito": "usa la definición de par: existe un entero m tal que a + b = 2m, con m = 2k + 1",
+      "problemas": []
+     }
+    ],
+    "leidos": 169,
+    "total": 169,
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1015,
+     "salida": 2145,
+     "dolares": 0.001174,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "crudo": ""
+   },
+   "formal": {
+    "variables": [
+     {
+      "nombre": "a",
+      "tipo": "ℤ"
+     },
+     {
+      "nombre": "b",
+      "tipo": "ℤ"
+     }
+    ],
+    "hipotesis": [
+     [
+      "h1",
+      "Odd a"
+     ],
+     [
+      "h2",
+      "Odd b"
+     ]
+    ],
+    "conclusion": "Even (a + b)",
+    "pasos": {
+     "p1.r1": {
+      "id": "p1.r1",
+      "prop": "Odd a",
+      "nuevas": []
+     },
+     "p1": {
+      "id": "p1",
+      "prop": "a = 2 * k + 1",
+      "nuevas": [
+       {
+        "nombre": "k",
+        "tipo": "ℤ"
+       }
+      ]
+     },
+     "p2.r1": {
+      "id": "p2.r1",
+      "prop": "Odd b",
+      "nuevas": []
+     },
+     "p2": {
+      "id": "p2",
+      "prop": "b = 2 * k + 1",
+      "nuevas": [
+       {
+        "nombre": "k",
+        "tipo": "ℤ"
+       }
+      ]
+     },
+     "p3": {
+      "id": "p3",
+      "prop": "a + b = 2 * (2 * k + 1)",
+      "nuevas": []
+     },
+     "p4": {
+      "id": "p4",
+      "prop": "Even (a + b)",
+      "nuevas": []
+     }
+    },
+    "modulos": [],
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1968,
+     "salida": 1055,
+     "dolares": 0.000724,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "abstractos": [],
+    "citados": [],
+    "crudo": "",
+    "avisos": [],
+    "no_tipan": [],
+    "objetos_fuera": [],
+    "hipotesis_fuera": [],
+    "instancias_tarde": false
+   }
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "verdadero",
+   "nota": "b no tiene por qué usar el mismo k (a = 1, b = 3, k = 0)",
+   "pasos_falsos": [
+    "p2"
+   ]
+  },
+  "ideal": {
+   "prueba": "no_se_sigue",
+   "enunciado": "verdadero"
+  },
+  "nota": "El falso es p2: «b = 2k + 1» con la k de a (a = 1, b = 3). Haiku lo leyó como un «obtiene» que repite la letra; el revisor lo lee como el mismo k (formal._mismos_objetos)."
+ },
+ {
+  "id": "haiku_primos_impares",
+  "hermano": "primos_impares",
+  "texto": "Todo número primo es impar. Prueba: si p es primo, 2 no divide a p, porque un primo solo es divisible por 1 y por sí mismo. Luego p es impar.",
+  "grabado": {
+   "de": "data/grabaciones/revisiones_de_pruebas.jsonl",
+   "indice": 5,
+   "ts": "2026-11-21T15:52:09",
+   "modelo": "claude-haiku-5-5",
+   "lectura": {
+    "hipotesis": [],
+    "conclusion": "Todo número primo es impar.",
+    "cita": "Todo número primo es impar.",
+    "pasos": [
+     {
+      "id": "p1",
+      "clase": "sea",
+      "afirma": "p es un número primo",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "si p es primo",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p2",
+      "clase": "afirma",
+      "afirma": "2 no divide a p",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "un primo solo es divisible por 1 y por sí mismo",
+      "hechos": [
+       "un primo solo es divisible por 1 y por sí mismo"
+      ],
+      "usa": [
+       "p1"
+      ],
+      "cita": "si p es primo, 2 no divide a p, porque un primo solo es divisible por 1 y por sí mismo",
+      "implicito": "2 es distinto de 1 y de p (no se dice; si p = 2, 2 sí divide a p)",
+      "problemas": []
+     },
+     {
+      "id": "p3",
+      "clase": "afirma",
+      "afirma": "p es impar",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p2"
+      ],
+      "cita": "Luego p es impar.",
+      "implicito": "un número es impar si y solo si no es divisible por 2 (equivalencia no dicha en el texto)",
+      "problemas": []
+     }
+    ],
+    "leidos": 141,
+    "total": 141,
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 991,
+     "salida": 1334,
+     "dolares": 0.000766,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "crudo": ""
+   },
+   "formal": {
+    "variables": [],
+    "hipotesis": [],
+    "conclusion": "∀ p : ℕ, Nat.Prime p → Odd p",
+    "pasos": {
+     "p1": {
+      "id": "p1",
+      "prop": "Nat.Prime p",
+      "nuevas": [
+       {
+        "nombre": "p",
+        "tipo": "ℕ"
+       }
+      ]
+     },
+     "p2.r1": {
+      "id": "p2.r1",
+      "prop": "∀ q : ℕ, Nat.Prime q → ∀ d : ℕ, d ∣ q → d = 1 ∨ d = q",
+      "nuevas": []
+     },
+     "p2": {
+      "id": "p2",
+      "prop": "¬ 2 ∣ p",
+      "nuevas": []
+     },
+     "p3": {
+      "id": "p3",
+      "prop": "Odd p",
+      "nuevas": []
+     }
+    },
+    "modulos": [
+     "Mathlib.Data.Nat.Prime.Basic",
+     "Mathlib.Algebra.Group.Nat.Even"
+    ],
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1769,
+     "salida": 1352,
+     "dolares": 0.000853,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "abstractos": [],
+    "citados": [],
+    "crudo": "",
+    "avisos": [],
+    "no_tipan": [],
+    "objetos_fuera": [],
+    "hipotesis_fuera": [],
+    "instancias_tarde": false
+   }
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "falso",
+   "nota": "p = 2",
+   "pasos_falsos": [
+    "p2"
+   ]
+  },
+  "ideal": {
+   "prueba": "no_se_sigue",
+   "enunciado": "falso"
+  },
+  "nota": "El falso es p2: «2 no divide a p» (p = 2). Delante de p2 está su razón, p2.r1, un enunciado cerrado y cierto: para dar el contraejemplo habría que demostrarla antes, y las tácticas no lo hacen, así que el revisor no localiza el fallo (sí refuta el enunciado con p = 2). Hasta el 27-11-2026 refutaba en su lugar el pegamento, porque la conclusión `∀ p : ℕ, …` volvía a ligar la p de «sea p primo»: una afirmación falsa sobre la estructura (formal.religadas_en_el_pegamento)."
+ },
+ {
+  "id": "haiku_absurdo_impar",
+  "hermano": "absurdo_impar",
+  "texto": "Si n² es impar, entonces n es impar. Prueba: supongamos que n es par. Entonces n = 2k para algún entero k, y n² = 4k² = 2(2k²), que es par. Eso contradice que n² es impar. Luego n es impar.",
+  "grabado": {
+   "de": "data/grabaciones/revisiones_de_pruebas.jsonl",
+   "indice": 6,
+   "ts": "2026-11-21T15:52:57",
+   "modelo": "claude-haiku-5-5",
+   "lectura": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n² es impar"
+     }
+    ],
+    "conclusion": "n es impar",
+    "cita": "Si n² es impar, entonces n es impar.",
+    "pasos": [
+     {
+      "id": "p1",
+      "clase": "supone",
+      "afirma": "n es par",
+      "subclase": "absurdo",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "supongamos que n es par",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p2",
+      "clase": "obtiene",
+      "afirma": "n = 2k para algún entero k",
+      "subclase": "",
+      "dentro_de": "p1",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p1"
+      ],
+      "cita": "Entonces n = 2k para algún entero k",
+      "implicito": "definición de número par",
+      "problemas": []
+     },
+     {
+      "id": "p3",
+      "clase": "afirma",
+      "afirma": "n² = 4k²",
+      "subclase": "",
+      "dentro_de": "p1",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p2"
+      ],
+      "cita": "y n² = 4k² = 2(2k²), que es par.",
+      "implicito": "cuadrado de (2k)",
+      "problemas": []
+     },
+     {
+      "id": "p4",
+      "clase": "afirma",
+      "afirma": "n² = 2(2k²)",
+      "subclase": "",
+      "dentro_de": "p1",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p3"
+      ],
+      "cita": "y n² = 4k² = 2(2k²), que es par.",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p5",
+      "clase": "afirma",
+      "afirma": "n² es par",
+      "subclase": "",
+      "dentro_de": "p1",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p4"
+      ],
+      "cita": "2(2k²), que es par.",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p6",
+      "clase": "afirma",
+      "afirma": "n² es par contradice que n² es impar",
+      "subclase": "",
+      "dentro_de": "p1",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "h1",
+       "p5"
+      ],
+      "cita": "Eso contradice que n² es impar.",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p7",
+      "clase": "afirma",
+      "afirma": "n es impar",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p6"
+      ],
+      "cita": "Luego n es impar.",
+      "implicito": "",
+      "problemas": []
+     }
+    ],
+    "leidos": 189,
+    "total": 189,
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1019,
+     "salida": 2149,
+     "dolares": 0.001176,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "crudo": ""
+   },
+   "formal": {
+    "variables": [
+     {
+      "nombre": "n",
+      "tipo": "ℤ"
+     }
+    ],
+    "hipotesis": [
+     [
+      "h1",
+      "Odd (n ^ 2)"
+     ]
+    ],
+    "conclusion": "Odd n",
+    "pasos": {
+     "p1": {
+      "id": "p1",
+      "prop": "Even n",
+      "nuevas": []
+     },
+     "p2": {
+      "id": "p2",
+      "prop": "∃ k : ℤ, n = 2 * k",
+      "nuevas": [
+       {
+        "nombre": "k",
+        "tipo": "ℤ"
+       }
+      ]
+     },
+     "p3": {
+      "id": "p3",
+      "prop": "n ^ 2 = 4 * k ^ 2",
+      "nuevas": []
+     },
+     "p4": {
+      "id": "p4",
+      "prop": "n ^ 2 = 2 * (2 * k ^ 2)",
+      "nuevas": []
+     },
+     "p5": {
+      "id": "p5",
+      "prop": "Even (n ^ 2)",
+      "nuevas": []
+     },
+     "p6": {
+      "id": "p6",
+      "prop": "¬ (Even (n ^ 2) ∧ Odd (n ^ 2))",
+      "nuevas": []
+     },
+     "p7": {
+      "id": "p7",
+      "prop": "Odd n",
+      "nuevas": []
+     }
+    },
+    "modulos": [],
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 2138,
+     "salida": 1210,
+     "dolares": 0.000819,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "abstractos": [],
+    "citados": [],
+    "crudo": "",
+    "avisos": [],
+    "no_tipan": [],
+    "objetos_fuera": [],
+    "hipotesis_fuera": [],
+    "instancias_tarde": false
+   }
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": []
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "La misma prueba que absurdo_impar."
+ },
+ {
+  "id": "haiku_casos_cuadrado",
+  "hermano": "casos_cuadrado",
+  "texto": "Para todo real x, x² ≥ 0. Prueba: si x ≥ 0, x² es el producto de dos no negativos y x² ≥ 0. Si x < 0, x² = (−x)(−x) ≥ 0 porque −x > 0. En ambos casos x² ≥ 0.",
+  "grabado": {
+   "de": "data/grabaciones/revisiones_de_pruebas.jsonl",
+   "indice": 7,
+   "ts": "2026-11-21T15:53:51",
+   "modelo": "claude-haiku-5-5",
+   "lectura": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "x es un número real"
+     }
+    ],
+    "conclusion": "x² ≥ 0",
+    "cita": "Para todo real x, x² ≥ 0.",
+    "pasos": [
+     {
+      "id": "p1",
+      "clase": "supone",
+      "afirma": "x ≥ 0",
+      "subclase": "caso",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "h1"
+      ],
+      "cita": "si x ≥ 0",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p2",
+      "clase": "afirma",
+      "afirma": "x² es el producto de dos no negativos",
+      "subclase": "",
+      "dentro_de": "p1",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "x² es el producto de dos no negativos",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p3",
+      "clase": "afirma",
+      "afirma": "x² ≥ 0",
+      "subclase": "",
+      "dentro_de": "p1",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "y x² ≥ 0.",
+      "implicito": "La conclusión x² ≥ 0 se toma del paso p2 sin que el texto dé la razón (que un producto de dos no negativos es no negativo).",
+      "problemas": []
+     },
+     {
+      "id": "p4",
+      "clase": "supone",
+      "afirma": "x < 0",
+      "subclase": "caso",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "h1"
+      ],
+      "cita": "Si x < 0",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p5",
+      "clase": "afirma",
+      "afirma": "x² = (−x)(−x)",
+      "subclase": "",
+      "dentro_de": "p4",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "x² = (−x)(−x)",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p6",
+      "clase": "afirma",
+      "afirma": "(−x)(−x) ≥ 0",
+      "subclase": "",
+      "dentro_de": "p4",
+      "porque": "−x > 0",
+      "hechos": [
+       "−x > 0"
+      ],
+      "usa": [],
+      "cita": "(−x)(−x) ≥ 0 porque −x > 0",
+      "implicito": "La afirmación −x > 0 se apoya en x < 0 (p4), que el texto no lo desarrolla.",
+      "problemas": []
+     },
+     {
+      "id": "p7",
+      "clase": "casos",
+      "afirma": "x² ≥ 0",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "En ambos casos",
+      "hechos": [],
+      "usa": [
+       "p3",
+       "p6"
+      ],
+      "cita": "En ambos casos x² ≥ 0.",
+      "implicito": "La disyunción de casos (x ≥ 0 o x < 0) no aparece enunciada en el texto.",
+      "problemas": []
+     }
+    ],
+    "leidos": 157,
+    "total": 157,
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1034,
+     "salida": 2486,
+     "dolares": 0.001346,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "crudo": ""
+   },
+   "formal": {
+    "variables": [
+     {
+      "nombre": "x",
+      "tipo": "ℝ"
+     }
+    ],
+    "hipotesis": [
+     [
+      "h1",
+      "True"
+     ]
+    ],
+    "conclusion": "x ^ 2 ≥ 0",
+    "pasos": {
+     "p1": {
+      "id": "p1",
+      "prop": "x ≥ 0",
+      "nuevas": []
+     },
+     "p2": {
+      "id": "p2",
+      "prop": "∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ x ^ 2 = a * b",
+      "nuevas": []
+     },
+     "p3": {
+      "id": "p3",
+      "prop": "x ^ 2 ≥ 0",
+      "nuevas": []
+     },
+     "p4": {
+      "id": "p4",
+      "prop": "x < 0",
+      "nuevas": []
+     },
+     "p5": {
+      "id": "p5",
+      "prop": "x ^ 2 = (-x) * (-x)",
+      "nuevas": []
+     },
+     "p6.r1": {
+      "id": "p6.r1",
+      "prop": "-x > 0",
+      "nuevas": []
+     },
+     "p6": {
+      "id": "p6",
+      "prop": "(-x) * (-x) ≥ 0",
+      "nuevas": []
+     },
+     "p7": {
+      "id": "p7",
+      "prop": "x ≥ 0 ∨ x < 0",
+      "nuevas": []
+     }
+    },
+    "modulos": [],
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 2165,
+     "salida": 1406,
+     "dolares": 0.000919,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "abstractos": [],
+    "citados": [],
+    "crudo": "",
+    "avisos": [],
+    "no_tipan": [],
+    "objetos_fuera": [],
+    "hipotesis_fuera": [],
+    "instancias_tarde": false
+   }
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": []
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "Con la lectura de Haiku, p2 dice que x² es el producto de dos no negativos (∃ a b, 0 ≤ a ∧ 0 ≤ b ∧ x² = a·b): un existencial sin testigo que las tácticas no cierran. El ideal es el de casos_cuadrado (la misma prueba, leída sin ese paso, sale «bien hecha»); con esta lectura lo más que alcanza hoy el revisor es «sin decidir»."
+ },
+ {
+  "id": "haiku_induccion_suma",
+  "hermano": "induccion_suma",
+  "texto": "Para todo natural n, 2·(0 + 1 + … + n) = n(n + 1). Prueba por inducción. Para n = 0 ambos lados valen 0. Supongamos que vale para n. Entonces 2·(0 + … + n + (n + 1)) = n(n + 1) + 2(n + 1) = (n + 1)(n + 2). Luego vale para todo n.",
+  "grabado": {
+   "de": "data/grabaciones/revisiones_de_pruebas.jsonl",
+   "indice": 8,
+   "ts": "2026-11-21T15:54:57",
+   "modelo": "claude-haiku-5-5",
+   "lectura": {
+    "hipotesis": [],
+    "conclusion": "Para todo natural n, 2·(0 + 1 + … + n) = n(n + 1)",
+    "cita": "Para todo natural n, 2·(0 + 1 + … + n) = n(n + 1).",
+    "pasos": [
+     {
+      "id": "p1",
+      "clase": "afirma",
+      "afirma": "Para n = 0, 2·(0) = 0·(0 + 1), es decir, ambos lados valen 0.",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "Para n = 0 ambos lados valen 0.",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p2",
+      "clase": "supone",
+      "afirma": "Vale 2·(0 + 1 + … + n) = n(n + 1) para un natural n.",
+      "subclase": "induccion",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "Supongamos que vale para n.",
+      "implicito": "",
+      "problemas": []
+     },
+     {
+      "id": "p3",
+      "clase": "afirma",
+      "afirma": "2·(0 + 1 + … + n + (n + 1)) = n(n + 1) + 2(n + 1).",
+      "subclase": "",
+      "dentro_de": "p2",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "2·(0 + … + n + (n + 1)) = n(n + 1) + 2(n + 1)",
+      "implicito": "Usa la hipótesis de inducción (p2) para sustituir 2·(0 + 1 + … + n) por n(n + 1).",
+      "problemas": []
+     },
+     {
+      "id": "p4",
+      "clase": "afirma",
+      "afirma": "n(n + 1) + 2(n + 1) = (n + 1)(n + 2).",
+      "subclase": "",
+      "dentro_de": "p2",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p3"
+      ],
+      "cita": "= (n + 1)(n + 2)",
+      "implicito": "Manipulación algebraica (factor común n + 1) que el texto no explicita.",
+      "problemas": []
+     },
+     {
+      "id": "p5",
+      "clase": "afirma",
+      "afirma": "La igualdad 2·(0 + 1 + … + n) = n(n + 1) vale para todo natural n.",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [],
+      "cita": "Luego vale para todo n.",
+      "implicito": "Principio de inducción, a partir del caso base p1 y del paso inductivo p2–p4; el texto no lo cita.",
+      "problemas": []
+     }
+    ],
+    "leidos": 229,
+    "total": 229,
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1061,
+     "salida": 2549,
+     "dolares": 0.001381,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "crudo": ""
+   },
+   "formal": {
+    "variables": [
+     {
+      "nombre": "n",
+      "tipo": "ℕ"
+     }
+    ],
+    "hipotesis": [],
+    "conclusion": "2 * ∑ i ∈ Finset.range (n + 1), i = n * (n + 1)",
+    "pasos": {
+     "p1": {
+      "id": "p1",
+      "prop": "2 * ∑ i ∈ Finset.range (0 + 1), i = 0 * (0 + 1)",
+      "nuevas": []
+     },
+     "p2": {
+      "id": "p2",
+      "prop": "2 * ∑ i ∈ Finset.range (n + 1), i = n * (n + 1)",
+      "nuevas": []
+     },
+     "p3": {
+      "id": "p3",
+      "prop": "2 * ∑ i ∈ Finset.range (n + 1 + 1), i = n * (n + 1) + 2 * (n + 1)",
+      "nuevas": []
+     },
+     "p4": {
+      "id": "p4",
+      "prop": "n * (n + 1) + 2 * (n + 1) = (n + 1) * (n + 2)",
+      "nuevas": []
+     },
+     "p5": {
+      "id": "p5",
+      "prop": "∀ n : ℕ, 2 * ∑ i ∈ Finset.range (n + 1), i = n * (n + 1)",
+      "nuevas": []
+     }
+    },
+    "modulos": [
+     "Mathlib.Algebra.BigOperators.Basic"
+    ],
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 2034,
+     "salida": 2088,
+     "dolares": 0.001247,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "abstractos": [],
+    "citados": [],
+    "crudo": "",
+    "avisos": [],
+    "no_tipan": [],
+    "objetos_fuera": [],
+    "hipotesis_fuera": [],
+    "instancias_tarde": false
+   }
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": []
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "La misma prueba que induccion_suma."
+ },
+ {
+  "id": "haiku_impar_cuadrado_exists_sin_tipo",
+  "texto": "Proposición 1. Si n es un entero impar, entonces n^2 es impar.\n\nDemostración:\nDemostración. Como n es impar, existe un entero k con n = 2k + 1. Entonces n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1. Luego n^2 es impar. □",
+  "grabado": {
+   "de": "data/grabaciones/revisiones_de_pruebas.jsonl",
+   "indice": 33,
+   "ts": "2026-11-28T18:37:19",
+   "modelo": "claude-haiku-5-5",
+   "lectura": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n es un entero impar"
+     }
+    ],
+    "conclusion": "n^2 es impar",
+    "cita": "Si n es un entero impar, entonces n^2 es impar.",
+    "pasos": [
+     {
+      "id": "p1",
+      "clase": "obtiene",
+      "afirma": "Existe un entero k con n = 2k + 1",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "Como n es impar",
+      "hechos": [
+       "n es impar"
+      ],
+      "usa": [
+       "h1"
+      ],
+      "cita": "Como n es impar, existe un entero k con n = 2k + 1.",
+      "implicito": "Definición de entero impar: n = 2m + 1 para algún entero m",
+      "problemas": []
+     },
+     {
+      "id": "p2",
+      "clase": "afirma",
+      "afirma": "n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p1"
+      ],
+      "cita": "Entonces n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1.",
+      "implicito": "Elevar al cuadrado n = 2k + 1 y desarrollar la expresión",
+      "problemas": []
+     },
+     {
+      "id": "p3",
+      "clase": "afirma",
+      "afirma": "n^2 es impar",
+      "subclase": "",
+      "dentro_de": "",
+      "porque": "",
+      "hechos": [],
+      "usa": [
+       "p2"
+      ],
+      "cita": "Luego n^2 es impar.",
+      "implicito": "n^2 = 2m + 1 con m = 2k^2 + 2k entero, por la definición de impar",
+      "problemas": []
+     }
+    ],
+    "leidos": 214,
+    "total": 214,
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1182,
+     "salida": 1801,
+     "dolares": 0.001019,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "crudo": ""
+   },
+   "formal": {
+    "variables": [
+     {
+      "nombre": "n",
+      "tipo": "ℤ"
+     }
+    ],
+    "hipotesis": [
+     [
+      "h1",
+      "Odd n"
+     ]
+    ],
+    "conclusion": "Odd (n ^ 2)",
+    "pasos": {
+     "p1": {
+      "id": "p1",
+      "prop": "∃ k, n = 2 * k + 1",
+      "nuevas": [
+       {
+        "nombre": "k",
+        "tipo": "ℤ"
+       }
+      ]
+     },
+     "p1.r1": {
+      "id": "p1.r1",
+      "prop": "Odd n",
+      "nuevas": []
+     },
+     "p2": {
+      "id": "p2",
+      "prop": "n ^ 2 = 2 * (2 * k ^ 2 + 2 * k) + 1",
+      "nuevas": []
+     },
+     "p3": {
+      "id": "p3",
+      "prop": "Odd (n ^ 2)",
+      "nuevas": []
+     }
+    },
+    "modulos": [],
+    "gasto": {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 2614,
+     "salida": 273,
+     "dolares": 0.000398,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    },
+    "error": "",
+    "abstractos": [],
+    "citados": [],
+    "crudo": "",
+    "avisos": [],
+    "no_tipan": [],
+    "objetos_fuera": [],
+    "hipotesis_fuera": [],
+    "instancias_tarde": false,
+    "sin_escribir": [],
+    "fuera_de_la_base": [],
+    "enlaces": [],
+    "enlaces_rechazados": []
+   }
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": []
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  },
+  "nota": "28-11-2026, el agente probador desde la app: Haiku declaró «k» en \"nuevas\" Y escribió la propiedad como `∃ k, n = 2 * k + 1` (sin tipo). El ∃ ligaba otra k, la declarada quedaba libre y n = 1, k = −2 salía como contraejemplo CERTIFICADO de un paso que sí se sigue (V5) y la prueba, «no se sigue» (V2)."
+ }
+]

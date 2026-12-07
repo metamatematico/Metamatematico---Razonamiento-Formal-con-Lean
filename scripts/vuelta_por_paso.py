@@ -3,9 +3,11 @@
 
 Pedido del usuario: que el revisor diga, en cada paso que Lean certificó, qué
 conceptos del grafo usó (`texto.la_vuelta`, `codificacion.decodificar(solo=…)`).
-Esto la corre sobre lo que ya hay, sin API: el banco de verdad, las
-formalizaciones reales de Haiku y del Teorema A (grabaciones), y los ficheros
-honrados del equipo rojo del camino Lean. Mide:
+Esto la corre sobre lo que ya hay, sin API: el banco de verdad, las seis pruebas
+que Haiku leyó y formalizó (data/banco_revisor_haiku_casos.json, versionado), la
+del Teorema A del paper modelo (su grabación es local: si falta,
+se dice y se mide sin ella) y los ficheros honrados del equipo rojo del camino
+Lean. Mide:
 
   · COBERTURA: de los pasos certificados, cuántos encienden al menos un concepto
     (las dos reglas solo encienden lo que el grafo NOMBRA con un ancla);
@@ -35,7 +37,9 @@ from nucleo.revisor.lean_ajeno import revisar_sync                        # noqa
 from nucleo.revisor.lectura import Lectura, leer_respuesta as leer_lectura  # noqa: E402
 from nucleo.revisor.texto import revisar_texto_sync                       # noqa: E402
 
-GRABADAS = (2, 3, 4, 5, 6, 7, 8)        # el Teorema A (Haiku) y las seis de Haiku
+#: el Teorema A (Haiku), de la grabación local; las otras seis, del fichero de casos
+TEOREMA_A = 2
+HAIKU = os.path.join(RAIZ, "data", "banco_revisor_haiku_casos.json")
 HONRADOS = ("honrado_conmutativa", "honrado_cuadrado", "instancia_de_tipo_propio",
             "instancia_fact", "honrado_con_atributos")
 
@@ -73,15 +77,23 @@ def main() -> int:
         print(json.dumps({k: filas[-1][k] for k in ("id", "prueba", "certificados",
                                                     "con_conceptos", "entera")},
                          ensure_ascii=False), flush=True)
-    grabaciones = [json.loads(l) for l in io.open(
-        os.path.join(RAIZ, "data", "grabaciones", "revisiones_de_pruebas.jsonl"),
-        encoding="utf-8") if l.strip()]
-    for i in GRABADAS:
-        g = grabaciones[i]
-        rev = revisar_texto_sync(SimpleNamespace(_initialized=True), g["texto"], g["nombre"],
-                                 lectura=Lectura.de_dict(g["lectura"]),
-                                 formal=Formal.de_dict(g["formal"]), grabar=False)
-        filas.append(_fila_texto("grabada:%d" % i, rev))
+    ruta_grab = os.path.join(RAIZ, "data", "grabaciones", "revisiones_de_pruebas.jsonl")
+    modelo = []          # (id, texto, nombre, lectura, formal) de lo que formalizó Haiku
+    if os.path.exists(ruta_grab):
+        g = [json.loads(l) for l in io.open(ruta_grab, encoding="utf-8") if l.strip()][TEOREMA_A]
+        modelo.append(("grabada:%d" % TEOREMA_A, g["texto"], g["nombre"], g["lectura"],
+                       g["formal"]))
+    else:
+        print("sin la grabación local del Teorema A: se mide sin ella", flush=True)
+    for c in json.load(io.open(HAIKU, encoding="utf-8")):
+        gr = c["grabado"]
+        modelo.append(("grabada:%d" % gr["indice"], c["texto"], c["id"], gr["lectura"],
+                       gr["formal"]))
+    for cid, texto, nombre, lectura, formal in modelo:
+        rev = revisar_texto_sync(SimpleNamespace(_initialized=True), texto, nombre,
+                                 lectura=Lectura.de_dict(lectura),
+                                 formal=Formal.de_dict(formal), grabar=False)
+        filas.append(_fila_texto(cid, rev))
         print(json.dumps({k: filas[-1][k] for k in ("id", "prueba", "certificados",
                                                     "con_conceptos", "entera")},
                          ensure_ascii=False), flush=True)
@@ -110,9 +122,13 @@ def main() -> int:
                "conceptos_distintos": sorted({c for x in filas for v in x["pasos"].values()
                                               for c in v}),
                "segundos": round(time.time() - t0)}
+    # la huella del grafo y la Mathlib que se midieron: lo que se enciende depende
+    # de las anclas del grafo de hoy (`scripts/alineacion.py` la vigila)
+    from nucleo.graph.huella import huella_viva, mathlib_fijada
     ruta = os.path.join(RAIZ, "data", "vuelta_por_paso_%s.json" % resumen["fecha"])
     io.open(ruta, "w", encoding="utf-8").write(
-        json.dumps({"resumen": resumen, "filas": filas}, ensure_ascii=False, indent=1))
+        json.dumps({"resumen": resumen, "grafo": huella_viva(), "mathlib": mathlib_fijada(),
+                    "filas": filas}, ensure_ascii=False, indent=1))
     print("\n" + json.dumps(resumen, ensure_ascii=False))
     return 0 if resumen["violaciones_de_cordura"] == 0 else 1
 

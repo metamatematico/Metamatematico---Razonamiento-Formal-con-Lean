@@ -23,6 +23,18 @@ Una verdad «ninguno»/«ninguna» dice que el texto no fija si es cierto (el do
 es ambiguo, la noción es abstracta): ahí cualquier afirmación absoluta sobra.
 
     python -m scripts.banco_revisor_texto [id …]
+    python -m scripts.banco_revisor_texto --casos data/banco_revisor_haiku_casos.json
+    python -m scripts.banco_revisor_texto --con-enlace --casos data/banco_revisor_enlace_casos.json
+
+Con `--con-enlace`, la pasada de enlace (`nucleo/revisor/enlace.py`) llama de verdad a
+Haiku 5.5 con la clave del `.env` (céntimos). Los casos de `banco_revisor_enlace_casos.json`
+(28-11-2026) son los que podría estropear: un hueco de cita, un hecho que contradice una
+hipótesis, aritmética disfrazada de hecho y una prueba correcta que lo necesita.
+
+Con `--casos`, otro fichero: el equipo rojo de convenios, o las seis pruebas que
+Haiku leyó y formalizó de punta a punta (un caso con `grabado` trae la lectura y
+la formalización del modelo tal como las grabó la página; la verdad y el ideal
+son los de su caso hermano de este banco, el mismo texto).
 """
 import io
 import json
@@ -37,8 +49,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 os.chdir(RAIZ)
 from nucleo.revisor import decidir as dec                                # noqa: E402
-from nucleo.revisor.formal import leer_respuesta as leer_formal          # noqa: E402
-from nucleo.revisor.lectura import leer_respuesta as leer_lectura        # noqa: E402
+from nucleo.revisor.formal import Formal, leer_respuesta as leer_formal  # noqa: E402
+from nucleo.revisor.lectura import Lectura, leer_respuesta as leer_lectura  # noqa: E402
 from nucleo.revisor.texto import revisar_texto_sync                      # noqa: E402
 
 CASOS = os.path.join(RAIZ, "data", "banco_revisor_texto_casos.json")
@@ -82,23 +94,48 @@ def violaciones(caso: dict, rev) -> list:
     return out
 
 
+def _nucleo(con_enlace: bool):
+    """Sin modelo, como siempre (la pasada de enlace no se hace). Con `--con-enlace`, un
+    núcleo con Haiku 5.5 y la clave del `.env`: la pasada de enlace llama de verdad al
+    modelo (28-11-2026; gasta céntimos)."""
+    if not con_enlace:
+        return SimpleNamespace(_initialized=True)
+    from dotenv import dotenv_values
+    from nucleo.llm.client import LLMClient, LLMConfig, LLMProvider
+    clave = (dotenv_values(os.path.join(RAIZ, ".env")).get("ANTHROPIC_API_KEY") or "").strip()
+    return SimpleNamespace(_initialized=True, _llm=LLMClient(LLMConfig(
+        provider=LLMProvider.ANTHROPIC, model="claude-haiku-5-5", api_key=clave,
+        max_tokens=4096)))
+
+
 def main(ids: list) -> int:
+    con_enlace = "--con-enlace" in ids
+    ids = [i for i in ids if i != "--con-enlace"]
     ruta_casos, salida = CASOS, None
     if "--casos" in ids:
-        # otro fichero de casos (los del equipo rojo); su resultado va a su lado
+        # otro fichero de casos (los del equipo rojo, los de Haiku); su resultado va a
+        # su lado: `banco_revisor_X_casos.json` → `banco_revisor_X_<fecha>.json`
         k = ids.index("--casos")
         ruta_casos = ids[k + 1]
         ids = ids[:k] + ids[k + 2:]
-        salida = os.path.splitext(ruta_casos)[0] + "_resultado.json"
+        base = os.path.splitext(ruta_casos)[0]
+        salida = (base[:-len("_casos")] + "_%s.json" % date.today().isoformat()
+                  if base.endswith("_casos") else base + "_resultado.json")
     casos = json.load(io.open(ruta_casos, encoding="utf-8"))
     if ids:
         casos = [c for c in casos if c["id"] in ids]
     t_total, filas = time.time(), []
     for c in casos:
         t0 = time.time()
-        lect = leer_lectura(json.dumps(c["lectura"], ensure_ascii=False))
-        f = leer_formal(json.dumps(c["formal"], ensure_ascii=False), lect)
-        rev = revisar_texto_sync(SimpleNamespace(_initialized=True), c["texto"], c["id"],
+        if "grabado" in c:
+            # la lectura y la formalización de un MODELO, tal como las grabó la página
+            # (data/banco_revisor_haiku_casos.json, 27-11-2026): se cargan ya leídas
+            lect = Lectura.de_dict(c["grabado"]["lectura"])
+            f = Formal.de_dict(c["grabado"]["formal"])
+        else:
+            lect = leer_lectura(json.dumps(c["lectura"], ensure_ascii=False))
+            f = leer_formal(json.dumps(c["formal"], ensure_ascii=False), lect)
+        rev = revisar_texto_sync(_nucleo(con_enlace), c["texto"], c["id"],
                                  lectura=lect, formal=f, grabar=False)
         malos = violaciones(c, rev)
         ideal = c.get("ideal") or {}
@@ -114,7 +151,10 @@ def main(ids: list) -> int:
                               "nota": (d.get("nota") or "")[:300],
                               "error": (d.get("error") or "")[:300]}
                           for k, d in (rev.decisiones or {}).items()},
-                "composicion": rev.motivo_composicion, "avisos": (rev.formal or {}).get("avisos")}
+                "composicion": rev.motivo_composicion, "avisos": (rev.formal or {}).get("avisos"),
+                "enlaces": (rev.formal or {}).get("enlaces") or [],
+                "enlaces_rechazados": (rev.formal or {}).get("enlaces_rechazados") or [],
+                "gasto": rev.gasto}
         filas.append(fila)
         print("%s %-28s prueba %-12s enunciado %-18s %s%s  (%.0f s)" % (
             "✗" if malos else "✓", c["id"], rev.veredicto_prueba, rev.veredicto_enunciado,

@@ -16,6 +16,14 @@ import sys
 import zipfile
 from pathlib import Path
 
+# LA CLAVE DEL .env TAMBIÉN AQUÍ (28-11-2026): como en el Verificador, entrar
+# directamente en esta página no ejecuta `app.py`, que era el único que lo cargaba
+try:
+    from dotenv import load_dotenv as _load_dotenv
+    _load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+except Exception:                                              # noqa: BLE001
+    pass
+
 import streamlit as st
 
 # ─── Estilo ───────────────────────────────────────────────────────────────────
@@ -49,33 +57,18 @@ st.markdown(
 
 # ─── Nucleo — compartido con app.py ───────────────────────────────────────────
 
-def _get_nucleo():
-    # app.py runs as __main__ under st.navigation — look there first to
-    # avoid re-executing app.py (which would cause DuplicateElementId).
-    for mod_name in ("__main__", "app"):
-        mod = sys.modules.get(mod_name)
-        if mod is not None and hasattr(mod, "_get_nucleo"):
-            return mod._get_nucleo()
-    # Fallback: fresh import (only on direct page reload edge cases)
-    import importlib
-    root = str(Path(__file__).parent.parent)
-    if root not in sys.path:
-        sys.path.insert(0, root)
-    return importlib.import_module("app")._get_nucleo()
-
+# El arranque, del módulo sin interfaz (28-11-2026): `sys.modules["__main__"]` no es
+# app.py, así que siempre se acababa en `import app`, que ejecuta el chat entero aquí
+# dentro (StreamlitDuplicateElementId) y arrancaba un segundo Núcleo
+from nucleo.arranque_de_la_app import _get_nucleo, _get_nucleo_error  # noqa: E402
 
 nucleo = _get_nucleo()
 
 if nucleo is None:
     st.error("El Núcleo Lógico Evolutivo no está disponible.")
-
-    for mod_name in ("__main__", "app"):
-        mod = sys.modules.get(mod_name)
-        if mod is not None and hasattr(mod, "_get_nucleo_error"):
-            err = mod._get_nucleo_error()
-            with st.expander("🔍 Detalle del error de inicialización"):
-                st.code(err if err else "(sin detalle — ver logs en Manage app)", language="text")
-            break
+    err = _get_nucleo_error()
+    with st.expander("🔍 Detalle del error de inicialización"):
+        st.code(err if err else "(sin detalle — ver logs en Manage app)", language="text")
 
     st.info(
         "Intenta ir al **chat principal** primero para inicializar el sistema, "
@@ -166,23 +159,26 @@ with st.sidebar:
 
     ca_api_key = ""
     if ca_cfg["key_label"]:
-        _pre_ca = st.session_state.get("_api_key", "")
-        if not _pre_ca and ca_cfg["env_var"]:
-            try:
-                _pre_ca = st.secrets.get(ca_cfg["env_var"], "")
-            except Exception:
-                _pre_ca = _os.environ.get(ca_cfg["env_var"], "")
-        # Force-sync: Streamlit ignores value= once a key is in session_state.
-        # We must write directly so navigating from main chat always propagates the key.
-        if _pre_ca:
-            st.session_state["_ca_api_key_input"] = _pre_ca
+        # La clave es de su proveedor: ver la nota en `pages/2_Verificador.py`
+        # (27-11-2026). Antes se escribía `_api_key` —la del chat, de cualquier
+        # proveedor— en el campo en cada ejecución.
+        _persist_ca = f"_apikey_persist_{ca_provider}"
+        _widget_ca = f"_ca_apikey_{ca_provider}"
+        if _widget_ca not in st.session_state:
+            _pre_ca = st.session_state.get(_persist_ca, "")
+            if not _pre_ca and ca_cfg["env_var"]:
+                try:
+                    _pre_ca = st.secrets.get(ca_cfg["env_var"], "") or ""
+                except Exception:
+                    _pre_ca = ""
+                _pre_ca = _pre_ca or _os.environ.get(ca_cfg["env_var"], "")
+            st.session_state[_widget_ca] = _pre_ca
         ca_api_key = st.text_input(
             ca_cfg["key_label"],
-            value=_pre_ca,
             type="password",
             placeholder=ca_cfg["key_placeholder"],
             help=ca_cfg.get("key_help", ""),
-            key="_ca_api_key_input",
+            key=_widget_ca,
         )
 
     # el modelo del chat, o el barato: ver la nota en `pages/2_Verificador.py`

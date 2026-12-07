@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """Pone en todos los sitios publicados cuántos tests y suites hay DE VERDAD.
 
-Siete sitios anuncian la cifra —el badge y dos frases del README, la métrica de
+Ocho sitios anuncian la cifra —el badge y dos frases del README, la métrica de
 la página de visualizaciones, el pie del índice, la portada y la §17 del
-artefacto— y `tests/test_ui_coherencia.py` falla si alguno no cuadra con lo
-que pytest recolecta. Hasta ahora se cambiaban a mano, seis veces por cada
-test nuevo: así se quedaron «1253» en la versión publicada mientras el
-repositorio decía «1255». Esto los reescribe desde la recolección.
+artefacto, y la ficha del diagnóstico— y `tests/test_ui_coherencia.py` falla
+si alguno no cuadra con lo que pytest recolecta. Hasta ahora se cambiaban a
+mano, seis veces por cada test nuevo: así se quedaron «1253» en la versión
+publicada mientras el repositorio decía «1255». Esto los reescribe desde la
+recolección. La ficha del diagnóstico no estaba en la lista y se quedó en
+«1654 tests, 88 suites» del 11-11 al 27-11-2026, con todo en verde.
 
     python -m scripts.cifras_de_tests
 """
@@ -52,6 +54,8 @@ def main():
          '<div class="n">%d</div><div class="l">tests en verde' % n),
         ("docs/arquitectura_nle.html", r"<strong>[\d%s]+ tests en \d+ suites</strong>" % FINO,
          "<strong>%s tests en %d suites</strong>" % (miles(n), s)),
+        ("docs/diagnostico.html", r'<div class="v">\d+</div><div class="e">tests en verde, \d+ suites',
+         '<div class="v">%d</div><div class="e">tests en verde, %d suites' % (n, s)),
     ]
     por_fichero = {}
     for f, pat, sub in reglas:

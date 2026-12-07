@@ -1,0 +1,221 @@
+{
+ "resumen": {
+  "fecha": "2026-11-29",
+  "casos": 4,
+  "violaciones": 0,
+  "ideal_prueba": 4,
+  "ideal_enunciado": 4,
+  "no_se_pudo": 0,
+  "segundos": 115,
+  "pasa": true
+ },
+ "filas": [
+  {
+   "id": "enlace_hueco_de_cita",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 25.7,
+   "resumen": "Lean no decidió 1 de tus 1 pasos (p1); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Este paso habla de nociones que Mathlib no tiene y que aquí son abstractas: Lean comprueba si se sigue de lo anterior y de lo citado, pero no puede buscar contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "enlace_contradice",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 30.8,
+   "resumen": "Lean no decidió 1 de tus 1 pasos (p1); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Este paso habla de nociones que Mathlib no tiene y que aquí son abstractas: Lean comprueba si se sigue de lo anterior y de lo citado, pero no puede buscar contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [
+    [
+     "p1",
+     "Lean demuestra lo contrario del paso con lo que tiene delante: ningún hecho puede unirlo, Tenso X → m X > 3"
+    ]
+   ],
+   "gasto": [
+    {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 1978,
+     "salida": 516,
+     "dolares": 0.000456,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    }
+   ]
+  },
+  {
+   "id": "enlace_aritmetica_disfrazada",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 31.0,
+   "resumen": "Lean no decidió 1 de tus 1 pasos (p1); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean. Si el enunciado es verdadero, Lean no lo decidió.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Este paso habla de nociones que Mathlib no tiene y que aquí son abstractas: Lean comprueba si se sigue de lo anterior y de lo citado, pero no puede buscar contraejemplos. No quiere decir que el paso esté mal.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [
+    [
+     "p1",
+     "es una desigualdad o igualdad numérica sin ninguna noción abstracta que no sea un número: eso lo decide Lean con lo que tiene delante: m X ≥ 0 → m X ^ 2 ≥ m X"
+    ]
+   ],
+   "gasto": [
+    {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 2003,
+     "salida": 884,
+     "dolares": 0.000642,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    }
+   ]
+  },
+  {
+   "id": "enlace_correcta",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 27.9,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE TOMA DE FUERA: Lean comprobó que cada uno de tus 2 pasos se sigue de lo anterior y de los resultados citados (Lema 1) y de un hecho que el texto usa o da por sabido sin demostrarlo y que el sistema escribió en Lean para unir tus pasos, que toma como hipótesis sin demostrar, y que juntos dan la conclusión. El hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale. El enunciado es verdadero si lo son los resultados citados y si lo son los hechos que unen los pasos: Lean lo demostró así.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue_con_enlace",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "Se sigue con un hecho que el sistema escribió desde el texto para unirlo con lo anterior: «hecho del texto: todo espacio frondoso es tenso» (∀ Y : D, Frondoso Y → Tenso Y). Lean no comprueba ese hecho: compruébalo tú.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [
+    {
+     "paso": "p1",
+     "id": "enl_frondoso_tenso",
+     "prop": "∀ Y : D, Frondoso Y → Tenso Y",
+     "fuente": "hecho del texto: todo espacio frondoso es tenso",
+     "cita": "Todo espacio frondoso es tenso, así que X es tenso.",
+     "en_el_texto": true
+    }
+   ],
+   "enlaces_rechazados": [],
+   "gasto": [
+    {
+     "medido": true,
+     "llamadas": 1,
+     "entrada": 2093,
+     "salida": 471,
+     "dolares": 0.000445,
+     "modelos": {
+      "claude-haiku-5-5": 1
+     },
+     "compilados": 0,
+     "segundos_lean": 0.0
+    }
+   ]
+  }
+ ]
+}

@@ -53,33 +53,68 @@ Reglas, todas obligatorias:
 1. Solo proposiciones de Lean 4: nada de `theorem`, de pruebas ni de `sorry`.
 2. Las variables del enunciado van UNA vez en "variables", con su tipo. Las
    proposiciones usan exactamente esos nombres; no uses una variable que no
-   esté declarada.
+   esté declarada. Una hipótesis, también un supuesto general del documento («en
+   todo el texto los grupos son finitos»), habla de LOS OBJETOS DEL ENUNCIADO
+   (`Finite G`), nunca de todos los tipos (`∀ H : Type, …`, que es falso en Lean).
 3. Un paso «sea», «obtiene» o «define» declara sus objetos en "nuevas" (nombre y
    tipo) y en "prop" la propiedad que los define (en «define», una igualdad:
-   `δ = ε / 2`). Un paso «supone»: en "prop", lo que se supone. Un paso «casos»:
-   en "prop", la disyunción de los casos, en el orden del texto.
+   `δ = ε / 2`). Un paso «supone»: en "prop", lo que se supone; si la suposición
+   introduce objetos («supongamos que hay enteros m y n con m² = 2n²»), decláralos
+   también en "nuevas". Un paso «casos»: en "prop", la disyunción de los casos, en
+   el orden del texto.
 4. Cada hecho del «porque» de un paso va como un paso más, con id "<id>.r1",
    "<id>.r2"…, y en "prop" el hecho.
 5. Escribe lo que el texto dice, AUNQUE SEA FALSO. No añadas hipótesis ni
    condiciones que el texto no pone.
 6. "modulos": módulos de Mathlib que hagan falta además de los básicos (aritmética,
-   orden, ℝ, paridad, primos), o [].
-7. LO QUE MATHLIB NO TIENE NO SE DEFINE: SE ABSTRAE. Si la prueba usa nociones que
-   Mathlib no tiene (una noción que el propio texto define, una estructura
-   que Mathlib aún no cubre, el nombre de una propiedad nueva…), NO las definas:
-   decláralas en "abstractos" como tipos o predicados sin definición, con su tipo
-   de Lean: [{{"nombre": "Dominio", "tipo": "Type"}},
-   {{"nombre": "Completo", "tipo": "Dominio → Prop"}}]. Y los resultados
-   que la prueba CITA (lemas, proposiciones, teoremas de otros), en "citados",
-   enunciados con esos nombres: [{{"id": "prop_3_2", "fuente": "Proposición 3.2",
-   "prop": "∀ U : Dominio, Acotado U → Completo U"}}]. Así Lean
+   orden, ℝ, paridad, primos): los de las nociones que uses (grupos, anillos,
+   conjuntos, Finset, topología, espacios métricos, álgebra lineal, medida…), o [].
+   Un módulo que no existe se ignora, y el de cada nombre de Mathlib que uses se
+   añade solo.
+7. LO QUE MATHLIB NO TIENE NO SE DEFINE: SE ABSTRAE. Lo que Mathlib tiene, con
+   Mathlib (grupos y subgrupos, anillos e ideales, espacios topológicos y métricos,
+   continuidad, límites, derivadas, medidas, grafos simples, matrices…). Si la
+   prueba usa nociones que Mathlib no tiene (una superficie mínima, una solución
+   débil de una EDP, una variedad de Fano, la propiedad de Radon–Nikodym de un
+   espacio de Banach, una noción que define el propio documento…), NO las
+   definas: decláralas en "abstractos" como tipos o predicados sin definición, con
+   su tipo de Lean: [{{"nombre": "Superficie", "tipo": "Type"}},
+   {{"nombre": "Minima", "tipo": "Superficie → Prop"}},
+   {{"nombre": "Genero", "tipo": "Superficie → ℕ"}}]. Y los resultados que la prueba
+   CITA (lemas, proposiciones, teoremas de otros), en "citados", enunciados con
+   esos nombres: [{{"id": "teorema_3_1", "fuente": "Teorema 3.1",
+   "prop": "∀ S : Superficie, Minima S → Embebida S → Genero S = 0"}}]. Así Lean
    comprueba la LÓGICA de la prueba relativa a lo que cita, sin demostrar lo citado.
    CADA RESULTADO CITADO, CON SUS HIPÓTESIS: una implicación universal sobre
-   variables PROPIAS (∀ U, hipótesis → conclusión), nunca su conclusión aplicada a
-   los objetos de esta prueba («Completo Ω» no es la Proposición 3.2): una
-   cita sin hipótesis ya dice lo que el paso tiene que deducir, y Lean no
-   comprobaría nada. Si un tipo o una función ya existe en Mathlib (ℝ, ℂ, Set,
+   variables PROPIAS (∀ S, hipótesis → conclusión), nunca su conclusión aplicada a
+   los objetos de esta prueba («Genero S0 = 0» no es el Teorema 3.1): una cita sin
+   hipótesis ya dice lo que el paso tiene que deducir, y Lean no comprobaría nada.
+   Si un tipo o una función ya existe en Mathlib (ℝ, ℂ, Set, Finset, Subgroup,
    ENNReal…), úsalo y pon su módulo en "modulos".
+7b. LO QUE LA PRUEBA JUSTIFICA CON SU PROPIO ARGUMENTO, TAMBIÉN EN "citados". Si un
+   paso sobre nociones abstractas se apoya en un cálculo o un argumento del texto
+   que no se puede escribir con Mathlib (una estimación, un recuento, una ley de
+   transformación, «es estándar que…»), pon ese hecho en "citados" igual que un
+   resultado citado: implicación universal sobre variables propias, con sus
+   hipótesis, y "fuente" «hecho del texto: …» (o «hecho estándar: …» si el texto lo
+   da por sabido): [{{"id": "energia_decrece", "fuente": "hecho del texto: la
+   energía de una solución débil no crece con el tiempo", "prop": "∀ (v : Solucion)
+   (s t : ℝ), Debil v → s ≤ t → Energia v t ≤ Energia v s"}}].
+   Cada nombre que uses ahí (una norma, un grado, una curvatura…) va en
+   "abstractos" con su tipo, como cualquier noción: uno sin declarar no se puede
+   escribir en Lean y ese hecho se queda fuera de la revisión.
+   Así Lean comprueba cómo se encadenan los pasos, y el informe los lista para que
+   una persona los compruebe.
+7c. CADA NOCIÓN CON UN SOLO NOMBRE, Y UNIDA A LO ANTERIOR. No inventes un predicado
+   nuevo para lo que afirma cada paso: escribe cada paso con las nociones que ya
+   salen (en el enunciado, en lo citado, en los pasos anteriores), con el MISMO
+   nombre y la misma forma cada vez que hablen de lo mismo. Una noción nueva solo
+   entra con un paso «define», o con el hecho que la une con lo anterior (en
+   "citados", o como hecho del paso). Si «S es una esfera» sale de que «S es mínima,
+   compacta y de género 0», el paso es `Esfera S`, la cita `∀ T, Minima T →
+   CompactaS T → Genero T = 0 → Esfera T`, y lo que da `Minima S`, `CompactaS S` y
+   `Genero S = 0` tiene que estar delante: un paso cuya noción no sale en nada de lo
+   anterior no se puede seguir de ello.
 8. Sé compacto: nada de comentarios ni explicaciones dentro del JSON.
 
 La lectura de la demostración (enunciado y pasos con su id y su clase):
@@ -128,6 +163,24 @@ class Formal:
     #: prueba si la base no tipa con ellas delante (`Module R M` antes que
     #: `AddCommGroup M`, la revisión adversarial del 21-11-2026)
     instancias_tarde: bool = False
+    #: PASOS QUE EL MODELO NO ESCRIBIÓ (28-11-2026): con Haiku, en la Proposición 4.1
+    #: del paper modelo faltaban tres hechos de 40 y la revisión
+    #: entera acababa en «no se pudo revisar». Ahora quedan como «no se pudo
+    #: escribir en Lean» y, sin ellos delante, no se certifica ninguna refutación
+    sin_escribir: list = field(default_factory=list)
+    #: PIEZAS DE LA BASE QUE NO TIPAN (28-11-2026): [rol, nombre, tipo, error]. Con
+    #: Haiku, la Proposición 4.1 del paper modelo citó una ley con una
+    #: `B` que no declaró, y como la base va en todas las declaraciones, la revisión
+    #: entera acababa en «no se pudo revisar». Ahora esa pieza se deja fuera
+    #: (`decidir.reparar_cabecera`) y, sin ella delante, no se certifica ninguna
+    #: refutación (`excluidos_delante`) ni se buscan contraejemplos del enunciado
+    fuera_de_la_base: list = field(default_factory=list)
+    #: LOS HECHOS DE ENLACE (28-11-2026, `revisor/enlace.py`): los que el sistema escribió
+    #: desde el texto para unir un paso con lo anterior, ya en `citados` con el prefijo
+    #: `enl_`: [{paso, id, prop, fuente, cita, en_el_texto}]; y los que no entraron, con
+    #: su motivo: [[paso, motivo]]
+    enlaces: list = field(default_factory=list)
+    enlaces_rechazados: list = field(default_factory=list)
 
     def a_dict(self) -> dict:
         d = asdict(self)
@@ -167,7 +220,36 @@ def _variables(v) -> list:
     return out
 
 
+#: LETRAS QUE SE PARECEN (28-11-2026). Del PDF salen símbolos que se ven como letras
+#: y no lo son, y el modelo los copia: `∆` (incremento, U+2206) por `Δ`, `µ` (micro)
+#: por `μ`, `−` (el signo menos de la tipografía) por `-`. Lean no los acepta como
+#: nombres ni como operadores: en el Teorema A del paper modelo, con
+#: Haiku, la base caía con «expected token» por un `∆`. Los que tienen equivalente
+#: CANÓNICO (el ohmio Ω es Ω, el kelvin K es K, el ángstrom Å es Å)
+#: los arregla la forma NFC, que no toca nada más; la NFKC no sirve: haría de ℝ una R
+#: y de x₁ un x1.
+_PARECIDAS = {"∆": "Δ", "µ": "μ", "−": "-", "∕": "/",
+              "∗": "*", "′": "'"}
+
+
+def normalizar_letras(texto: str) -> tuple:
+    """(texto con cada símbolo parecido cambiado por su letra, los cambiados)."""
+    import unicodedata
+    texto = texto or ""
+    cambios = sorted({c for c in texto
+                      if c in _PARECIDAS or unicodedata.normalize("NFC", c) != c})
+    if not cambios:
+        return texto, []
+    return unicodedata.normalize("NFC", texto).translate(str.maketrans(_PARECIDAS)), cambios
+
+
+#: `∀ (H : Type) [Group H], …`, `∀ X : Type*, …`, `∀ {α : Sort u}, …`: una proposición que
+#: cuantifica sobre TODOS los tipos
+_SOBRE_TODOS_LOS_TIPOS = re.compile(r"^\s*∀\s*[({⦃]?\s*[^,:()]*:\s*(?:Type|Sort)\b")
+
+
 def leer_respuesta(respuesta: str, lect: Lectura) -> Formal:
+    respuesta, parecidas = normalizar_letras(respuesta)
     d = _objeto(respuesta)
     if d is None:
         return Formal(error="El modelo no devolvió una formalización que se pueda leer (JSON).")
@@ -192,10 +274,26 @@ def leer_respuesta(respuesta: str, lect: Lectura) -> Formal:
     # introduce objetos no los declara y su proposición empieza por ∃, el objeto es
     # lo ligado y su propiedad, el cuerpo.
     normalizar_objetos(f, lect)
+    if parecidas:
+        import unicodedata
+        f.avisos.append("La formalización traía símbolos que se parecen a letras y Lean no "
+                        "acepta (%s): se escribieron como %s." % (
+                            ", ".join(parecidas),
+                            ", ".join(_PARECIDAS.get(c) or unicodedata.normalize("NFC", c)
+                                      for c in parecidas)))
     f.avisos += avisos_de_citas(f)
-    faltan = [i for i in ids_que_se_formalizan(lect) if i not in f.pasos]
-    if faltan:
+    ids = ids_que_se_formalizan(lect)
+    faltan = [i for i in ids if i not in f.pasos]
+    if faltan and len(faltan) == len(ids):
         f.error = "La formalización no trae %s." % ", ".join(faltan)
+    elif faltan:
+        # no tumba la revisión: esos pasos salen «no se pudo escribir en Lean» y,
+        # como pueden ser lo que descarta un contraejemplo, no se refuta nada
+        f.sin_escribir = faltan
+        f.avisos.append("El modelo no escribió en Lean %s: %s «no se pudo escribir en Lean» "
+                        "y, sin %s delante, ningún paso se da por refutado."
+                        % (", ".join(faltan), "queda como" if len(faltan) == 1 else
+                           "quedan como", "él" if len(faltan) == 1 else "ellos"))
     if not f.conclusion:
         f.error = (f.error + " " if f.error else "") + "La formalización no trae la conclusión."
     # LAS HIPÓTESIS, TODAS (21-11-2026, la revisión adversarial): una que la
@@ -209,6 +307,21 @@ def leer_respuesta(respuesta: str, lect: Lectura) -> Formal:
         f.avisos.append("La formalización no trae la hipótesis %s del enunciado: sin ella "
                         "no se puede decir que un paso no se siga, ni que el enunciado sea "
                         "falso, así que ninguna refutación cuenta." % ", ".join(perdidas))
+    # UNA HIPÓTESIS SOBRE TODOS LOS TIPOS (29-11-2026, la app con un documento de grupos:
+    # «en todo el texto los grupos son finitos» salió `∀ (H : Type) [Group H], Finite H`).
+    # Así escrita es una ley sobre TODOS los tipos, falsa en Lean (ℤ es un grupo infinito),
+    # y con ella delante se podría deducir cualquier cosa. Se deja fuera con su aviso: los
+    # pasos se juzgan sin ella y ninguna refutación cuenta
+    for h_id, prop in list(f.hipotesis):
+        if _SOBRE_TODOS_LOS_TIPOS.match(prop or ""):
+            f.hipotesis = [(i, p) for i, p in f.hipotesis if i != h_id]
+            if h_id not in f.hipotesis_fuera:
+                f.hipotesis_fuera.append(h_id)
+            f.avisos.append("La hipótesis %s («%s») está escrita sobre TODOS los tipos: así es "
+                            "una ley que suele ser falsa en Lean, y con ella delante se podría "
+                            "deducir cualquier cosa. Se deja fuera: los pasos se juzgan sin "
+                            "ella y ninguna refutación cuenta. Lo que el texto supone es de los "
+                            "objetos del enunciado." % (h_id, " ".join(prop.split())[:120]))
     return f
 
 
@@ -238,6 +351,33 @@ def objetos_del_existencial(prop: str) -> tuple:
     return [], prop
 
 
+_SIN_TIPOS = re.compile(r"^\s*∃\s*((?:[^\W\d][\w'₀-₉]*\s*)+),\s*(.+)$", re.S)
+
+
+def _existencial_sin_tipos(prop: str) -> tuple:
+    """`∃ k m, P` o `∃ k, ∃ m, P` (sin tipos) → (["k", "m"], «P»); ([], prop) si no
+    empieza así."""
+    nombres, cuerpo = [], prop or ""
+    while True:
+        m = _SIN_TIPOS.match(cuerpo)
+        if not m:
+            break
+        nombres += m.group(1).split()
+        cuerpo = m.group(2).strip()
+    return (nombres, cuerpo) if nombres else ([], prop)
+
+
+def objeto_religado(pf) -> list:
+    """Los objetos de un paso que su propia proposición vuelve a ligar con un ∃ (`k` en
+    "nuevas" y `∃ k, …`): con ellos delante, el objeto declarado está LIBRE y un
+    «contraejemplo» que le dé cualquier valor no dice nada de la prueba."""
+    if not pf or not pf.nuevas:
+        return []
+    ligados = set(_existencial_sin_tipos(pf.prop)[0])
+    ligados |= {v.nombre for v in objetos_del_existencial(pf.prop)[0]}
+    return [v.nombre for v in pf.nuevas if v.nombre in ligados]
+
+
 def citas_que_no_valen(f: "Formal") -> list:
     """[(id, fuente, motivo)] de los resultados citados que no sirven como cita.
 
@@ -251,6 +391,11 @@ def citas_que_no_valen(f: "Formal") -> list:
     propios = {v.nombre for v in f.variables} | {h for h, _ in f.hipotesis}
     out = []
     for c_id, prop, fuente in f.citados:
+        if str(c_id).startswith("enl_"):
+            # LOS HECHOS DE ENLACE hablan de los objetos de la prueba a propósito: dicen lo
+            # que el texto afirma de ELLOS (`revisor/enlace.py`); generalizarlos fabricaba
+            # leyes falsas (28-11-2026). Lo de aquí es para los resultados que se citan
+            continue
         # PIEZA A PIEZA (21-11-2026, la revisión adversarial): con «un ∀ en algún
         # sitio basta», `Completo Ω ∧ ∀ g ∈ Γ, …` no se marcaba, y su
         # primera pieza ya era el paso
@@ -387,12 +532,33 @@ def normalizar_objetos(f: "Formal", lect: Lectura, texto: str = "") -> "Formal":
     llama al leer la respuesta y al repetir una revisión grabada. Con el TEXTO de
     la persona, además, lo que vuelve a introducir una letra que ya existía
     (`_mismos_objetos`)."""
+    # UN «AFIRMA» QUE INTRODUCE OBJETOS ES UN «OBTIENE» (28-11-2026, la Proposición 3.2
+    # desde la app): la lectura dejó «para un punto base x0, H0 = sup h(x0) < ∞» como
+    # «afirma», la formalización declaró H0 en "nuevas", y como solo los «sea», «obtiene» y
+    # «define» introducen objetos, H0 no existía para nadie: siete pasos y la conclusión
+    # se quedaron sin escribir en Lean. Se lee como lo que es: existe H0 con esa propiedad
+    for p in lect.pasos:
+        pf = f.pasos.get(p.id)
+        if p.clase == "afirma" and pf and pf.nuevas and (pf.prop or "").strip():
+            p.clase = "obtiene"
+            aviso = ("El paso %s introduce %s: se lee como «existe %s con lo que dice»."
+                     % (p.id, ", ".join(v.nombre for v in pf.nuevas),
+                        ", ".join(v.nombre for v in pf.nuevas)))
+            if aviso not in f.avisos:
+                f.avisos.append(aviso)
     clases = {p.id: p.clase for p in lect.pasos}
     for pid, pf in f.pasos.items():
         if clases.get(pid) not in ("obtiene", "sea", "define"):
             continue
         nuevas, cuerpo = objetos_del_existencial(pf.prop)
         if not nuevas:
+            # Y SIN TIPO (28-11-2026, la app con Haiku, «n impar ⇒ n² impar»): «k» en
+            # "nuevas" y `∃ k, n = 2 * k + 1`. El ∃ ligaba OTRA k, la declarada quedaba
+            # libre, y n = 1, k = −2 salía como contraejemplo CERTIFICADO de un paso que
+            # sí se sigue. Si el ∃ sin tipos liga justo los objetos declarados, se quita
+            ligados, cuerpo = _existencial_sin_tipos(pf.prop)
+            if ligados and pf.nuevas and ligados == [v.nombre for v in pf.nuevas]:
+                pf.prop = cuerpo
             continue
         if not pf.nuevas:
             pf.nuevas, pf.prop = nuevas, cuerpo
@@ -491,6 +657,45 @@ def renombrar(f: "Formal", nombre: str, nuevo: str) -> int:
     return cuenta[0]
 
 
+#: las CLASES de un solo argumento que «sea X un …» nombra: con ellas, `X : Clase` es
+#: `X : Type*` con esa estructura. Una ESTRUCTURA con parámetros (`SimpleGraph`,
+#: `Polynomial`, `Measure`, `Module R`) no: `G : SimpleGraph` no es «un tipo con un grafo»
+#: (la revisión adversarial, 29-11-2026)
+CLASES_DE_UN_TIPO = frozenset({
+    "Group", "AddGroup", "CommGroup", "AddCommGroup", "Monoid", "AddMonoid", "CommMonoid",
+    "AddCommMonoid", "Semigroup", "Semiring", "CommSemiring", "Ring", "CommRing", "Field",
+    "DivisionRing", "LinearOrder", "PartialOrder", "Preorder", "Lattice", "Fintype",
+    "TopologicalSpace", "MetricSpace", "PseudoMetricSpace", "EMetricSpace", "UniformSpace",
+    "MeasurableSpace", "NormedAddCommGroup", "NormedField", "NormedRing", "CompleteSpace",
+    "T2Space", "CompactSpace", "LinearOrderedField", "OrderedRing"})
+
+
+def clase_como_tipo(f: "Formal", clase: str) -> bool:
+    """Una variable declarada con una CLASE como tipo (`G : Group`, `X :
+    TopologicalSpace`) pasa a ser un tipo con esa estructura: `G : Type*` y, justo
+    detrás, `inst_G : Group G`. Es lo que dice el texto («sea G un grupo»): no añade nada.
+    Solo con las clases de un argumento (`CLASES_DE_UN_TIPO`).
+
+    POR QUÉ (29-11-2026, el banco de generalidad): en Artin 2.2.9 Haiku escribió `G :
+    Group`; Lean respondió «type expected» y la variable, sus elementos `a` y `b`, el
+    subgrupo `H` y todas las hipótesis se quedaron fuera de la base: 0 de 5 pasos."""
+    if clase.rsplit(".", 1)[-1] not in CLASES_DE_UN_TIPO:
+        return False
+    hecho, nuevas = False, []
+    for v in f.variables:
+        nuevas.append(v)
+        if " ".join((v.tipo or "").split()) == clase:
+            v.tipo = "Type*"
+            nuevas.append(Variable("inst_%s" % re.sub(r"\W", "_", v.nombre),
+                                   "%s %s" % (clase, v.nombre)))
+            f.avisos.append("%s se declaró con la clase %s como si fuera un tipo: en Lean, "
+                            "%s es un tipo con la estructura %s." % (v.nombre, clase,
+                                                                     v.nombre, clase))
+            hecho = True
+    f.variables = nuevas
+    return hecho
+
+
 def ids_que_se_formalizan(lect: Lectura) -> list:
     out = []
     for p in lect.pasos:
@@ -499,12 +704,30 @@ def ids_que_se_formalizan(lect: Lectura) -> list:
     return out
 
 
-async def formalizar(nucleo, lect: Lectura) -> Formal:
-    """Una llamada al modelo, sin historial y con el gasto medido."""
+#: LO QUE LA PRUEBA CITA DEL PROPIO DOCUMENTO (29-11-2026): el enunciado tal como lo
+#: escribe el documento, para que la cita no se formalice como la necesita la prueba (así
+#: se escondía el hueco de cita del paper modelo). `pruebas_del_documento.enunciados_citados`
+_CITADOS_DEL_DOCUMENTO = """
+
+Resultados DEL PROPIO DOCUMENTO que esta prueba cita por su nombre. Escríbelos en "citados" TAL COMO LOS ENUNCIA EL DOCUMENTO, con todas sus hipótesis, aunque la prueba los use de otra forma o les falte alguna de ellas, y con su nombre en "fuente":
+{lista}"""
+
+
+def prompt_de_formalizar(lect: Lectura, citables=()) -> str:
+    p = PROMPT_FORMALIZAR.format(lectura=lectura_para_el_prompt(lect))
+    if citables:
+        p += _CITADOS_DEL_DOCUMENTO.format(lista="\n".join(
+            "- %s: %s" % (t, " ".join(str(e).split())) for t, e in citables))
+    return p
+
+
+async def formalizar(nucleo, lect: Lectura, citables=()) -> Formal:
+    """Una llamada al modelo, sin historial y con el gasto medido. `citables`: [(título,
+    enunciado)] de los resultados del propio documento que la prueba cita."""
     from nucleo.llm.contador import gasto_de_la_consulta
     if not getattr(nucleo, "_initialized", True):
         await nucleo.initialize()
-    p = PROMPT_FORMALIZAR.format(lectura=lectura_para_el_prompt(lect))
+    p = prompt_de_formalizar(lect, citables)
     with gasto_de_la_consulta() as gasto:
         try:
             from nucleo.revisor.lectura import pedir_json
@@ -513,6 +736,16 @@ async def formalizar(nucleo, lect: Lectura) -> Formal:
         except Exception as e:                                  # noqa: BLE001
             f = Formal(error="No se pudo formalizar: %s" % e)
     f.gasto = gasto.a_dict()
+    if citables and not f.error:
+        # lo que se hizo, no lo que se quería: que el modelo lo copiara no lo comprueba nadie
+        # (la revisión adversarial, 29-11-2026)
+        uno = len(citables) == 1
+        f.avisos.append("La prueba cita del propio documento %s: al modelo se le dio %s tal "
+                        "como %s el documento. Compara en la tabla que %s lo mismo."
+                        % (", ".join(t for t, _e in citables),
+                           "su enunciado" if uno else "sus enunciados",
+                           "lo escribe" if uno else "los escribe",
+                           "la cita dice" if uno else "las citas dicen"))
     return f
 
 
@@ -571,6 +804,20 @@ def _encierran(lect: Lectura, paso) -> list:
         cadena.insert(0, por_id[x])
         x = por_id[x].dentro_de
     return cadena
+
+
+def lo_que_da_el_absurdo(pf: "PasoFormal") -> str:
+    """Lo que concluye una reducción al absurdo ya cerrada: ¬ (lo supuesto).
+
+    UNA SUPOSICIÓN QUE INTRODUCE OBJETOS (29-11-2026, el banco de generalidad: Rudin 1.2,
+    «supongamos m² = 12n² con m y n sin factores comunes», salió con 14 de 15 pasos «no se
+    pudo escribir en Lean»: los objetos de un «supone» no llegaban a los pasos de su bloque
+    y fuera de él `¬ (m ^ 2 = 12 * n ^ 2)` hablaba de una `m` que no existe). Fuera del
+    bloque, lo que da es que NO HAY tales objetos: `¬ ∃ (m : ℤ) (n : ℤ), …`."""
+    if pf.nuevas:
+        return "¬ (∃ %s, %s)" % (" ".join("(%s : %s)" % (v.nombre, v.tipo) for v in pf.nuevas),
+                                 pf.prop)
+    return "¬ (%s)" % pf.prop
 
 
 def _afirmaciones_previas(lect: Lectura, paso) -> list:
@@ -663,6 +910,37 @@ def resultados_de_casos(lect: Lectura, f: "Formal") -> dict:
         elif not p.dentro_de and (f.conclusion or "").strip():
             q_ = " ".join(f.conclusion.split())
             out[p.id] = (q_, [q.id for q in casos], [u if x == q_ else "" for u, x in finales])
+    return out
+
+
+def supuestos_que_repiten_hipotesis(lect: Lectura, f: "Formal") -> list:
+    """«SUPONGAMOS AHORA» LO QUE YA ES HIPÓTESIS (28-11-2026). En el Lema 3.3 del paper modelo
+    («…y actúa con estabilizadores finitos. Si el cociente es compacto, el grupo es
+    finitamente generado»), Haiku puso «el cociente es compacto» como la hipótesis h4 del
+    enunciado, y la lectura leyó «Suppose now that the quotient is compact» como un caso
+    suelto: sin un reparto que lo cerrara, nada de lo de dentro le llegaba a la
+    conclusión y el pegamento no se podía decidir. Si un «supone» (que no es un absurdo,
+    ni una inducción, ni un caso de un reparto) dice exactamente una hipótesis del
+    enunciado, no abre nada: pasa a ser un paso que la repite, y lo de dentro sube a su
+    nivel. Lo de dentro ya tenía delante esa hipótesis (va en la base): nadie ve nada
+    nuevo. Cambia la lectura y devuelve [(id del paso, id de la hipótesis)]."""
+    hip = {" ".join((p or "").split()): h for h, p in f.hipotesis}
+    out = []
+    for p in lect.pasos:
+        if p.clase != "supone" or p.subclase in ("absurdo", "induccion"):
+            continue
+        pf = f.pasos.get(p.id)
+        h = hip.get(" ".join((pf.prop if pf else "").split()))
+        if not h:
+            continue
+        if any(q.clase == "casos" and q.dentro_de == p.dentro_de for q in lect.pasos):
+            continue                        # un caso de un reparto: es un caso de verdad
+        out.append((p.id, h))
+        padre = p.dentro_de
+        p.clase, p.subclase = "afirma", ""
+        for q in lect.pasos:
+            if q.dentro_de == p.id:
+                q.dentro_de = padre
     return out
 
 
@@ -797,17 +1075,25 @@ def contexto(lect: Lectura, f: Formal, id_: str, modo: str = "citado",
     paso = _por_id(lect)[padre_id]
     bs = base(f)
     fuera = set(f.no_tipan)
-    for o in _objetos_previos(lect, paso):
+    # los objetos de los pasos anteriores y los SUPUESTOS que encierran al paso, en el
+    # orden de la prueba: un «supone» puede introducir objetos («supongamos que hay n con
+    # 2n = 1», `lo_que_da_el_absurdo`) y un «obtiene» de dentro de su bloque hablar de
+    # ellos («sea r con n = 2r»), así que los suyos van delante de los de su bloque
+    indice = {p.id: k for k, p in enumerate(lect.pasos)}
+    for o in sorted(_objetos_previos(lect, paso) + _encierran(lect, paso),
+                    key=lambda p: indice.get(p.id, 0)):
         pf = f.pasos.get(o.id)
+        if o.clase == "supone":
+            if pf and pf.nuevas and o.id not in f.objetos_fuera:
+                bs += [Binder(v.nombre, v.tipo, "objeto", o.id) for v in pf.nuevas]
+            if pf and pf.prop and o.id not in fuera:
+                bs.append(Binder(lean_id(o.id, "a_"), pf.prop, "supuesto", o.id))
+            continue
         if not pf or o.id in f.objetos_fuera:
             continue
         bs += [Binder(v.nombre, v.tipo, "objeto", o.id) for v in pf.nuevas]
         if pf.prop and o.id not in fuera:
             bs.append(Binder(lean_id(o.id, "o_"), pf.prop, "prop_objeto", o.id))
-    for s in _encierran(lect, paso):
-        pf = f.pasos.get(s.id)
-        if pf and pf.prop and s.id not in fuera:
-            bs.append(Binder(lean_id(s.id, "a_"), pf.prop, "supuesto", s.id))
     # LO QUE CONCLUYE UN ABSURDO YA CERRADO (21-11-2026, el banco de verdad): detrás
     # de «supongamos n par … contradicción», «luego n es impar» no tenía delante
     # ¬(n par) —el pegamento sí— y no se podía decidir. Dentro del bloque no: ahí
@@ -866,7 +1152,7 @@ def contexto(lect: Lectura, f: Formal, id_: str, modo: str = "citado",
         pf = f.pasos.get(c)
         if pf and pf.prop and c not in fuera:
             if c in absurdos:               # lo que el bloque concluye: ¬ (supuesto)
-                bs.append(Binder(lean_id(c, "c_"), "¬ (%s)" % pf.prop, "citado", c))
+                bs.append(Binder(lean_id(c, "c_"), lo_que_da_el_absurdo(pf), "citado", c))
                 continue
             rol = "razon" if ".r" in c else "citado"
             bs.append(Binder(lean_id(c, "c_"), pf.prop, rol, c))
@@ -877,8 +1163,12 @@ def excluidos_delante(lect: Lectura, f: Formal, id_: str) -> list:
     """Lo que el paso `id_` (o el pegamento) tendría delante y se dejó fuera por
     no tipar. Con algo así fuera, un contraejemplo de lo que queda NO prueba que
     el paso no se siga: lo que falta podría descartarlo."""
+    if f.fuera_de_la_base:
+        return [x[1] for x in f.fuera_de_la_base]   # la base la tiene delante todo
     if f.hipotesis_fuera:
         return list(f.hipotesis_fuera)     # le faltan a todo lo de la prueba
+    if f.sin_escribir:
+        return list(f.sin_escribir)        # lo que el modelo no escribió, también
     if not (f.no_tipan or f.objetos_fuera):
         return []
     if id_ != "pegamento" and id_.partition(".r")[0] not in _por_id(lect):
@@ -900,6 +1190,47 @@ def excluidos_delante(lect: Lectura, f: Formal, id_: str) -> list:
     finally:
         f.no_tipan, f.objetos_fuera = guardado
     return sorted({ref for ref, _rol in sin - con})
+
+
+def ligadas_por_para_todo(prop: str) -> set:
+    """Los nombres que liga un «para todo» de `prop`, esté donde esté:
+    `∀ p : ℕ, …`, `∀ (x y : ℝ), …`, `∀ ε > 0, …`, `∀ x ∈ S, …`."""
+    out = set()
+    for m in re.finditer(r"∀\s*(.*?),", prop or ""):
+        for trozo in re.split(r"[()\[\]{}⦃⦄]", m.group(1)):
+            cabeza = re.split(r"[:∈∉<>≤≥≠⊆⊂]", trozo, maxsplit=1)[0]
+            out |= set(re.findall(r"[^\W\d][\w'₀-₉]*", cabeza))
+    return out
+
+
+def religadas_en_el_pegamento(lect: Lectura, f: Formal) -> list:
+    """Lo que el pegamento tiene delante y no le llega a la conclusión (27-11-2026).
+
+    Con Haiku, «todo primo es impar» salió `∀ p : ℕ, Nat.Prime p → Odd p` y la
+    prueba tomó «sea p primo»: el pegamento pedía el «para todo» a partir de lo
+    que los pasos dicen de UN p, y un contraejemplo del enunciado (p = 2) se
+    certificaba como «tus pasos no dan la conclusión» cuando la estructura estaba
+    bien (lo falso era «2 no divide a p»). Igual que con lo excluido, con esto
+    delante un contraejemplo no prueba que no se siga: son los nombres que la
+    conclusión vuelve a ligar y, si es un «para todo», los objetos que la prueba
+    toma con «sea» (con otro nombre no los ensombrece, pero tampoco les llega)."""
+    conclusion = (f.conclusion or "").strip()
+    if "∀" not in conclusion:
+        return []
+    delante = {b.nombre for b in pegamento(lect, f).binders if b.rol in ("var", "objeto")}
+    out = sorted(ligadas_por_para_todo(conclusion) & delante)
+    if conclusion.startswith("∀"):
+        for p in lect.pasos:
+            if p.clase == "sea" and not p.dentro_de and p.id in f.pasos:
+                out += [v.nombre for v in f.pasos[p.id].nuevas if v.nombre not in out]
+    return out
+
+
+def religadas_en_el_enunciado(f: Formal) -> list:
+    """Las variables del enunciado que su conclusión vuelve a ligar: lo que el
+    enunciado supone de ellas no le llega, y un contraejemplo de la conclusión
+    no lo es del enunciado (27-11-2026, como `religadas_en_el_pegamento`)."""
+    return sorted(ligadas_por_para_todo(f.conclusion) & {v.nombre for v in f.variables})
 
 
 def declaracion(lect: Lectura, f: Formal, id_: str, modo: str = "citado",
@@ -941,7 +1272,7 @@ def pegamento(lect: Lectura, f: Formal) -> Declaracion:
                 bs.append(Binder(lean_id(ref_de_casos(p.id), "c_"), resultados[p.id][0],
                                  "citado", ref_de_casos(p.id)))
         elif p.clase == "supone" and p.subclase == "absurdo":
-            bs.append(Binder(lean_id(p.id, "c_"), "¬ (%s)" % pf.prop, "citado", p.id))
+            bs.append(Binder(lean_id(p.id, "c_"), lo_que_da_el_absurdo(pf), "citado", p.id))
         elif p.clase == "supone" and p.subclase == "induccion":
             ind = induccion(lect, f)
             if ind and ind["id"] == p.id:   # lo que da la inducción bien formada: ∀ n, C(n)
