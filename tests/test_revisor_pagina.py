@@ -242,3 +242,145 @@ class TestLaTablaNoPierdeNada:
         fuente = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
         assert "_lec.corregida(lect, editado.to_dict(\"records\"))" in fuente
         assert "Sigo con las demás" in fuente
+
+
+class TestLoRevisadoNoSePierde:
+    """07-12-2026: un documento de 24 pruebas tardó 2 h 15 min; el navegador perdió la
+    conexión antes del final y la página quedó en blanco, con las 24 revisiones
+    grabadas en el disco. Lo que se fija aquí: lo grabado se recupera sin gastar, el
+    informe dice qué modelo hizo cada revisión y un módulo vacío no tumba una prueba."""
+
+    @staticmethod
+    def _fila(ts, nombre, texto, veredicto, modelo="claude-opus-5"):
+        import json
+        return json.dumps({"ts": ts, "nombre": nombre, "texto": texto,
+                           "veredicto_prueba": veredicto, "resumen": veredicto,
+                           "gasto": [{"medido": True, "modelos": {modelo: 1}}]},
+                          ensure_ascii=False) + "\n"
+
+    def test_se_recupera_la_ultima_con_el_mismo_texto(self, tmp_path):
+        from nucleo.revisor.texto import revisiones_grabadas
+        ruta = tmp_path / "g.jsonl"
+        ruta.write_text(
+            self._fila("2026-12-07T13:10:25", "d.pdf · Lema 1", "uno", "sin_decidir")
+            + self._fila("2026-12-07T14:03:19", "d.pdf · Lema 1", "uno", "bien_hecha")
+            + self._fila("2026-12-07T15:00:00", "d.pdf · Lema 1", "uno CAMBIADO", "no_se_pudo")
+            + self._fila("2026-12-07T15:00:00", "otro.pdf · Lema 1", "uno", "no_se_pudo")
+            + '{"ts": "2026-12-07T16:00:00", "nombre": "d.pdf · Lema 1", "tex\n',
+            encoding="utf-8")
+        got = revisiones_grabadas({1: ("d.pdf · Lema 1", "uno"),
+                                   2: ("d.pdf · Lema 2", "dos")}, ruta=str(ruta))
+        assert set(got) == {1}, "solo lo grabado, y la línea a medio escribir no cuenta"
+        ts, rev = got[1]
+        assert ts == "2026-12-07T14:03:19" and rev["veredicto_prueba"] == "bien_hecha"
+        assert not {"ts", "nombre", "texto"} & set(rev), "es una revisión, no la fila"
+
+    def test_se_relee_si_el_fichero_cambia(self, tmp_path):
+        from nucleo.revisor.texto import revisiones_grabadas
+        ruta = tmp_path / "g.jsonl"
+        ruta.write_text(self._fila("2026-12-07T13:00:00", "d.pdf · Lema 1", "uno", "a"),
+                        encoding="utf-8")
+        pedidas = {1: ("d.pdf · Lema 1", "uno")}
+        assert revisiones_grabadas(pedidas, ruta=str(ruta))[1][1]["resumen"] == "a"
+        with ruta.open("a", encoding="utf-8") as fh:
+            fh.write(self._fila("2026-12-07T14:00:00", "d.pdf · Lema 1", "uno", "b"))
+        assert revisiones_grabadas(pedidas, ruta=str(ruta))[1][1]["resumen"] == "b"
+        assert revisiones_grabadas(pedidas, ruta=str(tmp_path / "no.jsonl")) == {}
+
+    def test_la_pagina_ofrece_recuperar_sin_modelo_ni_clave(self):
+        f = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
+        cuerpo = f[f.index("def _pinta_modo_revisar"):f.index("\ndef _pinta_modo_documento")]
+        i_rec = cuerpo.index("revisiones_grabadas as _grabadas")
+        i_demo = cuerpo.index('if v_provider == "Demo (sin API key)":')
+        assert i_rec < i_demo, "recuperar va antes de pedir modelo o clave"
+        tras = cuerpo[i_demo:cuerpo.index('st.button("📖 1 · Leer los pasos')]
+        assert "return" not in tras, "sin modelo, lo ya revisado se enseña igual"
+        assert "disabled=sin_modelo" in cuerpo
+        assert 'estado["revisiones"][str(n)] = _r' in cuerpo
+
+    def test_el_informe_firma_con_el_modelo_que_hizo_la_revision(self):
+        from nucleo.revisor.informe import InformeDeRevision
+        rev = TestElInforme()._rev()
+        rev["gasto"] = [{"medido": True, "modelos": {"claude-opus-5": 1}}]
+        tex = InformeDeRevision("p.pdf", [({"titulo": "Lema 1"}, rev)],
+                                modelo="claude-haiku-5-5").tex()
+        assert "modelo: claude-opus-5" in tex and "claude-haiku-5-5" not in tex
+        sin_gasto = TestElInforme()._rev()
+        assert InformeDeRevision("p.pdf", [({"titulo": "L"}, sin_gasto)],
+                                 modelo="claude-haiku-5-5")._modelos() == "claude-haiku-5-5"
+
+    def test_un_modulo_vacio_no_tumba_la_revision(self, tmp_path):
+        """`modulo_exacto` da None si el nombre no es el completo: tumbaba la revisión
+        entera con «'NoneType' object has no attribute 'split'»."""
+        from nucleo.revisor.decidir import modulos_que_existen
+        ring = tmp_path / ".lake" / "packages" / "mathlib" / "Mathlib" / "Tactic"
+        ring.mkdir(parents=True)
+        (ring / "Ring.lean").write_text("", encoding="utf-8")
+        assert modulos_que_existen([None, "", "Mathlib.Tactic.Ring", None],
+                                   raiz=tmp_path) == ["Mathlib.Tactic.Ring"]
+
+    def test_dos_piezas_con_el_mismo_nombre_se_recuperan_las_dos(self, tmp_path):
+        """El nombre «fname · título» se repite si dos pruebas no tienen título: la
+        última pisaba a la primera, y lo grabado de esa no volvía nunca (10-12-2026)."""
+        from nucleo.revisor.texto import revisiones_grabadas
+        ruta = tmp_path / "g.jsonl"
+        ruta.write_text(self._fila("2026-12-07T13:00:00", "d.pdf", "uno", "a")
+                        + self._fila("2026-12-07T13:05:00", "d.pdf", "dos", "b"),
+                        encoding="utf-8")
+        got = revisiones_grabadas({1: ("d.pdf", "uno"), 2: ("d.pdf", "dos")},
+                                  ruta=str(ruta))
+        assert {k: r["resumen"] for k, (_ts, r) in got.items()} == {1: "a", 2: "b"}
+
+    def test_una_linea_cortada_a_mitad_de_un_caracter_no_tumba_la_pagina(self, tmp_path):
+        """Una escritura interrumpida puede dejar una línea cortada a mitad de un
+        carácter de varios bytes: iterar el fichero lanzaba UnicodeDecodeError, fuera
+        del `except ValueError`, y el modo «Revisar» caía con cualquier documento
+        (11-12-2026). Solo se pierde esa línea."""
+        from nucleo.revisor.texto import revisiones_grabadas
+        rota = self._fila("2026-12-07T14:00:00", "d.pdf · Lema 1", "sea x ∈ ℝ", "b").encode()
+        rota = rota[:rota.index("ℝ".encode()) + 1] + b"\n"
+        ruta = tmp_path / "g.jsonl"
+        ruta.write_bytes(self._fila("2026-12-07T13:00:00", "d.pdf · Lema 1", "uno", "a").encode()
+                         + rota
+                         + self._fila("2026-12-07T15:00:00", "d.pdf · Lema 1", "uno", "c").encode())
+        got = revisiones_grabadas({1: ("d.pdf · Lema 1", "uno")}, ruta=str(ruta))
+        assert got[1][0] == "2026-12-07T15:00:00" and got[1][1]["resumen"] == "c"
+
+    def test_el_aviso_de_recuperar_nombra_tambien_el_modelo_de_la_lectura(self):
+        """El aviso sacaba los modelos solo de «gasto», y la lectura hecha en la página
+        va en «lectura»: podía nombrar menos modelos que el PDF (11-12-2026)."""
+        f = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
+        cuerpo = f[f.index("def _pinta_modo_revisar"):f.index("\ndef _pinta_modo_documento")]
+        i = cuerpo.index("_mods = sorted(")
+        assert "_gasto_rev(_r)" in cuerpo[i:i + 200]
+
+    def test_el_total_cuenta_la_lectura_de_lo_recuperado(self):
+        """Tras «Recuperar» las lecturas no están en la sesión: «Lo que gastó todo»
+        quedaba por debajo de la suma de «Lo que costó esta prueba» (10-12-2026)."""
+        from nucleo.revisor.explicacion import _gasto, gasto_de_todo
+        lect = {"medido": True, "llamadas": 1, "modelos": {"m": 1}}
+        resto = {"medido": True, "llamadas": 2, "modelos": {"m": 2}}
+        rev = {"lectura": {"gasto": lect}, "gasto": [resto]}
+        hechas = [({"numero": 1}, rev)]
+        assert gasto_de_todo({}, hechas)["llamadas"] == 3 == _gasto(rev)["llamadas"]
+        # leída en esta sesión: la misma lectura no se cuenta dos veces
+        assert gasto_de_todo({"1": {"gasto": lect}}, hechas)["llamadas"] == 3
+        # y la lectura de una pieza leída y sin revisar también se pagó
+        otra = {"medido": True, "llamadas": 1, "modelos": {"m": 1}}
+        assert gasto_de_todo({"1": {"gasto": lect}, "2": {"gasto": otra}},
+                             hechas)["llamadas"] == 4
+        # la lectura ya dentro de `gasto` (revisada sin lectura previa): una vez
+        rev2 = {"lectura": {"gasto": lect}, "gasto": [lect, resto]}
+        assert gasto_de_todo({}, [({"numero": 1}, rev2)])["llamadas"] == 3
+
+    def test_el_informe_nombra_tambien_el_modelo_de_la_lectura(self):
+        from nucleo.revisor.informe import InformeDeRevision
+        rev = TestElInforme()._rev()
+        rev["lectura"]["gasto"] = {"medido": True, "modelos": {"claude-sonnet-5-5": 1}}
+        rev["gasto"] = [{"medido": True, "modelos": {"claude-opus-5": 1}}]
+        assert InformeDeRevision("p.pdf", [({"titulo": "L"}, rev)],
+                                 modelo="x")._modelos() == "claude-opus-5, claude-sonnet-5-5"
+
+    def test_la_pagina_suma_el_gasto_con_las_lecturas_recuperadas(self):
+        f = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
+        assert 'gasto = gasto_de_todo(estado["lecturas"], hechas)' in f

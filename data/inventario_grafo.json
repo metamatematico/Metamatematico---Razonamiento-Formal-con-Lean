@@ -1522,8 +1522,8 @@
   {
    "s": "CONCEPTO",
    "nodos": 204,
-   "kw": 1416,
-   "media": 6.9
+   "kw": 1425,
+   "media": 7.0
   },
   {
    "s": "AREA",
@@ -1544,9 +1544,9 @@
    "media": 0.0
   }
  ],
- "kw_total": 4796,
- "kw_distintas": 2368,
- "kw_frases": 712,
+ "kw_total": 4805,
+ "kw_distintas": 2376,
+ "kw_frases": 714,
  "kw_con_acento": 66,
  "kw_repetidas": [
   [
@@ -1608,8 +1608,8 @@
   "tactic-simp"
  ],
  "nodos_con_nombres": 162,
- "plazas_nombres": 276,
- "nombres_distintos": 253,
+ "plazas_nombres": 280,
+ "nombres_distintos": 257,
  "nombres_tipo": [
   "Action",
   "AddCommGroup",
@@ -1662,6 +1662,7 @@
   "CommSemiring",
   "CompactSpace",
   "CompleteSpace",
+  "Complex",
   "Computable",
   "ConcaveOn",
   "Congruent",
@@ -1685,7 +1686,7 @@
   "DivisionRing",
   "DivisionSemiring",
   "Ergodic",
-  "EuclideanGeometry",
+  "EuclideanGeometry.angle",
   "EuclideanSpace",
   "FDRep",
   "FDRep.character",
@@ -1720,7 +1721,7 @@
   "HomologicalComplex",
   "Ideal",
   "Ideal.IsHomogeneous",
-  "Ideal.Quotient",
+  "Ideal.Quotient.mk",
   "Ideal.span",
   "InnerProductSpace",
   "Int",
@@ -1729,6 +1730,7 @@
   "IsCompact",
   "IsConformalMap",
   "IsCoveringMap",
+  "IsCyclic",
   "IsGalois",
   "IsLinearSet",
   "IsLocalization",
@@ -1810,7 +1812,7 @@
   "ProjectiveSpectrum",
   "Projectivization",
   "QuadraticForm",
-  "QuotientGroup",
+  "QuotientGroup.mk",
   "QuotientGroup.mk'",
   "Rat",
   "Real",
@@ -1844,6 +1846,7 @@
   "SlashInvariantForm",
   "StandardBorelSpace",
   "Subgroup",
+  "Submodule",
   "Sylow",
   "Sylow.mulAction",
   "T0Space",
@@ -1864,6 +1867,7 @@
   "deriv",
   "differentIdeal",
   "intervalIntegral",
+  "orderOf",
   "riemannZeta",
   "spectrum"
  ],
@@ -1889,19 +1893,19 @@
    7
   ],
   [
-   "SimpleGraph",
-   5
-  ],
-  [
    "FirstOrder",
    5
   ],
   [
-   "Finset",
-   4
+   "SimpleGraph",
+   5
   ],
   [
    "AlgebraicGeometry",
+   4
+  ],
+  [
+   "Finset",
    4
   ],
   [
@@ -1909,11 +1913,11 @@
    4
   ],
   [
-   "ProbabilityTheory",
+   "Filter",
    3
   ],
   [
-   "Polynomial",
+   "Nat",
    3
   ]
  ],
@@ -2110,12 +2114,12 @@
  "medido": {
   "vocabulario": {
    "lexico": {
-    "precision": 23.91304347826087,
-    "cobertura": 16.54727793696275,
-    "con_algo": 273,
-    "tp": 231,
-    "fp": 735,
-    "fn": 1165
+    "precision": 21.530698065601346,
+    "cobertura": 18.33810888252149,
+    "con_algo": 281,
+    "tp": 256,
+    "fp": 933,
+    "fn": 1140
    },
    "nulo": {
     "precision": 1.452020202020202,
@@ -2130,7 +2134,7 @@
    "grafo": {
     "nodos": 367,
     "morfismos": 1687,
-    "hash": "fb89bc8faaf214f9"
+    "hash": "10e5efafaddfd4f4"
    },
    "medibles": 472,
    "confirmadas": 300,
@@ -2200,19 +2204,19 @@
    "grafo": {
     "nodos": 367,
     "morfismos": 1687,
-    "hash": "fb89bc8faaf214f9"
+    "hash": "10e5efafaddfd4f4"
    },
    "skills": 367,
    "morfismos": 1687,
    "areas": 23,
    "flechas_base": 73,
    "pares": 7032,
-   "levantados": 24,
-   "tasa": 0.0034,
+   "levantados": 18,
+   "tasa": 0.0026,
    "es_fibracion": false,
    "por_que_falla": {
-    "el mayor esta en otra fibra": 458,
-    "hay soporte pero ninguno domina": 242,
+    "el mayor esta en otra fibra": 682,
+    "hay soporte pero ninguno domina": 24,
     "sin soporte del area de abajo": 6308
    },
    "morfismos_de_orden": 729,
@@ -2220,7 +2224,13 @@
    "morfismos_que_cruzan": 116,
    "morfismos_al_fundacional": 179,
    "relaciones_entre_areas_por_clausura": 462,
-   "nulo_media": 0.0396,
+   "nulo_media": 0.0008,
+   "pares_mutuos": 6212,
+   "levantados_en_mutuos": 0,
+   "tasa_en_no_mutuos": 0.022,
+   "nulo_fraccion_de_mutuos": 0.98,
+   "nulo_en_no_mutuos": 0.0417,
+   "ventaja_en_no_mutuos": 0.53,
    "fibras": {
     "Algebra": 62,
     "AlgebraicGeometry": 3,
@@ -2253,15 +2263,15 @@
    "area_acierta": 1423,
    "area_falla": 935,
    "area_excluidas": 642,
-   "sin_skill": 230,
-   "skills_por_consulta": 6.946,
-   "skill_area_ok": 677,
-   "skill_area_mal": 1478,
+   "sin_skill": 1109,
+   "skills_por_consulta": 2.22,
+   "skill_area_ok": 264,
+   "skill_area_mal": 1141,
    "nulo_mayoria_area": "algebra",
-   "nulo_mayoria_cruda": 88.58,
+   "nulo_mayoria_cruda": 85.12,
    "nulo_mayoria_equilibrada": 33.33,
    "area_equilibrada": 62.07,
-   "skill_area_equilibrada": 39.07
+   "skill_area_equilibrada": 32.47
   },
   "taxonomia": {
    "nivel": 2,

@@ -150,7 +150,7 @@ def main(a) -> int:
         print("      %-30s %5d  (%.1f %%)" % (k, v, 100 * v / max(1, inf.pares)))
 
     # ── 1bis · de donde sale ese numero ───────────────────────────
-    # Un 0,3 % pide explicacion antes que interpretacion. La base se construye
+    # Un 0,26 % pide explicacion antes que interpretacion. La base se construye
     # como la IMAGEN de las flechas del grafo, y luego se toma su clausura
     # transitiva; si hay pocas flechas que crucen de area, unas pocas generan
     # muchisimas relaciones entre areas que ningun objeto sostiene.
@@ -187,7 +187,7 @@ def main(a) -> int:
     # ── 2 · el modelo nulo ──────────────────────────────────────────────────
     print()
     print("2 · MODELO NULO — las mismas fibras, las areas al azar")
-    tasas = []
+    tasas, informes_nulo = [], []
     for i in range(a.repeticiones):
         mezcla = _barajar(pi, a.semilla + i)
         # se reconstruye el codominio a partir de la π barajada
@@ -208,11 +208,26 @@ def main(a) -> int:
         pi_n = Funtor(en_objetos=mezcla, codominio=cod)
         inf_n = verificar_fibracion(pi_n, graph, tipos=tipos)
         tasas.append(inf_n.tasa)
+        informes_nulo.append(inf_n)
         print("   baraja %d: %6d pares, %.1f %% levantados"
               % (i + 1, inf_n.pares, 100 * inf_n.tasa))
     media = sum(tasas) / max(1, len(tasas))
     print("   media del nulo: %.1f %%   ·   real: %.1f %%   ·   ventaja %+.1f"
           % (100 * media, 100 * inf.tasa, 100 * (inf.tasa - media)))
+    # LA COMPARACION JUSTA (11-12-2026). En un par mutuo —b' ≼ π(e) y
+    # π(e) ≼ b'— no hay levantamiento posible, y barajar las areas vuelve
+    # mutuos el 98 % de los pares (en el grafo, el 88 %): la tasa bruta del
+    # nulo cae por eso, no porque el grafo levante mas. Se compara en los
+    # pares no mutuos.
+    tasas_nm = [x.tasa_en_no_mutuos for x in informes_nulo]
+    media_nm = sum(tasas_nm) / max(1, len(tasas_nm))
+    mutuos_nulo = (sum(x.pares_mutuos / x.pares for x in informes_nulo if x.pares)
+                   / max(1, len(informes_nulo)))
+    ventaja_nm = (round(inf.tasa_en_no_mutuos / media_nm, 2) if media_nm else None)
+    print("   pares mutuos: real %.0f %%, nulo %.0f %%"
+          % (100 * inf.pares_mutuos / max(1, inf.pares), 100 * mutuos_nulo))
+    print("   en los NO mutuos: real %.1f %%, nulo %.1f %%  ->  %sx"
+          % (100 * inf.tasa_en_no_mutuos, 100 * media_nm, ventaja_nm))
 
     # ── 3 · la subbase que sí es fibración ──────────────────────────────────
     print()
@@ -267,6 +282,19 @@ def main(a) -> int:
         "morfismos_al_fundacional": tocan_base,
         "relaciones_entre_areas_por_clausura": len(buenas_pares),
         "nulo_media": round(media, 4), "nulo_tasas": [round(t, 4) for t in tasas],
+        # LO QUE SE COMPARA CON EL NULO: los pares no mutuos (ver arriba).
+        "pares_mutuos": inf.pares_mutuos,
+        "levantados_en_mutuos": inf.levantados_en_mutuos,
+        # [e, b', levantamiento]: los pares, no solo cuántos, para que
+        # `tests/test_viaje.py` compruebe que son los viajes marcados
+        # `cartesiano` (11-12-2026). Ordenados: el fichero sigue siendo
+        # idéntico entre corridas.
+        "levantamientos": sorted(list(x) for x in inf.levantamientos),
+        "tasa_en_no_mutuos": round(inf.tasa_en_no_mutuos, 4),
+        "nulo_fraccion_de_mutuos": round(mutuos_nulo, 3),
+        "nulo_en_no_mutuos": round(media_nm, 4),
+        "nulo_tasas_en_no_mutuos": [round(t, 4) for t in tasas_nm],
+        "ventaja_en_no_mutuos": ventaja_nm,
         "subbase_fibracion": [list(x) for x in buenas],
         "subbase_fallida": [list(x) for x in malas],
         "fibras": dict(sorted(inf.fibras.items())),

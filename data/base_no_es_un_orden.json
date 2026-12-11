@@ -20,5 +20,36 @@
   "Geometry <-> Topology",
   "Logic <-> ModelTheory",
   "Logic <-> fundacional"
- ]
+ ],
+ "con_todas_las_flechas_de_orden": {
+  "areas": 23,
+  "relaciones_directas": 73,
+  "relaciones_tras_clausura": 462,
+  "mayor_componente_fuerte": 21,
+  "ciclos_de_ida_y_vuelta": [
+   "Algebra <-> Analysis",
+   "Algebra <-> CategoryTheory",
+   "Algebra <-> Combinatorics",
+   "Algebra <-> Topology",
+   "CategoryTheory <-> Geometry",
+   "Geometry <-> Topology",
+   "Logic <-> ModelTheory",
+   "Logic <-> fundacional"
+  ]
+ },
+ "flechas_al_azar": {
+  "barajas": 200,
+  "llenan_la_clausura": {
+   "dependencia": {
+    "10": 37,
+    "30": 150,
+    "60": 188
+   },
+   "orden": {
+    "10": 39,
+    "30": 148,
+    "60": 189
+   }
+  }
+ }
 }

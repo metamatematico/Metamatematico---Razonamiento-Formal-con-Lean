@@ -368,34 +368,42 @@ calculan aparte (abajo).
 
 def narrativa(d) -> str:
     pc = d["paso_c"]
+    # los axiomas de ZF, de los datos: «ocho de los nueve axiomas de ZFC» iba
+    # escrito a mano, y los nueve son de ZF —la elección no está— (11-12-2026)
+    zf = [h for h in d["nar"]["hechos"] if h["teorema"].startswith("zfc_")]
+    zf_cla = [h["teorema"] for h in zf if h["clasico"]]
     return """
 ### La narrativa conjuntista, mostrada en Lean
 
 El estudiante aprende matemáticas en la narrativa de conjuntos: todo es un
 conjunto, un objeto unido a su complemento completa el universo, ZFC es el
 suelo. Lean construye sobre otra cosa —universos, tipos de función
-dependientes y tipos inductivos, con un núcleo de lógica intuicionista—, y
-Mathlib añade el axioma de elección, del que sale el tercero excluido
-(`Classical.em`, por el teorema de Diaconescu). Las dos narrativas no se
-excluyen: `MetamathProver/Verdad/Narrativa.lean` escribe cada hecho de la
+dependientes y tipos inductivos, con un núcleo de lógica intuicionista—, y el
+propio Lean declara en su preludio el axioma de elección (`Classical.choice`)
+y deduce de él, en `Init/Classical.lean`, el tercero excluido (`Classical.em`,
+por el teorema de Diaconescu); Mathlib lo usa con libertad. Las dos narrativas no
+se excluyen: `MetamathProver/Verdad/Narrativa.lean` escribe cada hecho de la
 conjuntista como un teorema de Lean, con la prueba más corta posible, y Lean
-dice de cada uno de qué axiomas depende. Entra en la compilación por defecto.
+dice de cada uno de qué axiomas depende su prueba. Entra en la compilación por
+defecto.
 
 ```bash
 python -m scripts.narrativa_en_lean   # -> data/narrativa.json
 ```
 
-| hecho de la narrativa | teorema | tercero excluido | axiomas |
+| hecho de la narrativa | teorema | su prueba usa el tercero excluido | axiomas |
 |---|---|---|---|
 %(filas)s
 
-%(nc)d de los %(n)d necesitan el tercero excluido. La frontera es la que el
-estudiante tiene que ver: `s ∩ sᶜ = ∅` es intuicionista y `s ∪ sᶜ = univ` no
-—para cada `x` hay que decidir si `x ∈ s`—; ocho de los nueve axiomas de ZFC
-son teoremas intuicionistas sobre `ZFSet`, y la regularidad no. Las pruebas
-son mínimas a propósito: las de Mathlib pasan casi siempre por estructuras
-clásicas, y `Set.inter_compl_self` depende de `Classical.choice` aunque su
-enunciado no lo necesite.
+%(nc)d de los %(n)d tienen una prueba que pasa por `Classical.choice`, que es
+por donde entra el tercero excluido. La frontera que el estudiante tiene que
+ver: la prueba de `s ∩ sᶜ = ∅` no lo usa y la de `s ∪ sᶜ = univ` sí —para cada
+`x` decide si `x ∈ s`—; de los %(zf)d axiomas de ZF que hay aquí, %(zf_int)d
+tienen una prueba sin él%(zf_cla)s. `#print axioms` dice lo que la prueba usa,
+no lo que el enunciado necesita, y eso último aquí no está demostrado. Las
+pruebas son mínimas a propósito: las de Mathlib pasan casi siempre por
+estructuras clásicas, y `Set.inter_compl_self` depende de `Classical.choice`
+aunque su enunciado no lo necesite.
 
 ### La cadena de la prueba, paso a paso
 
@@ -427,6 +435,9 @@ cada regla lógica con la suya (`Iff.intro`, `Or.inl`, `And.intro`). La cadena
 no certifica: el sello sigue saliendo del fichero. Todavía no llega al alumno
 en el camino servido.
 """ % dict(filas=d["filas_nar"], nc=d["n_clasicos"], n=len(d["nar"]["hechos"]),
+           zf=len(zf), zf_int=len(zf) - len(zf_cla),
+           zf_cla=("; la de %s lo usa" % ", ".join("`%s`" % t for t in zf_cla)
+                   if zf_cla else ""),
            num=pc["numero"], tac=pc["tactica"], clas=", ".join(pc["clasico"]))
 
 

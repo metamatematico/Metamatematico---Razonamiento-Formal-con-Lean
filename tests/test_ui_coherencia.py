@@ -16,6 +16,7 @@ Estos tests comparan lo que la interfaz AFIRMA con lo que el sistema ES. Si
 divergen, fallan aqui en vez de mentirle al usuario.
 """
 import ast
+import html
 import pathlib
 import io
 import re
@@ -99,11 +100,19 @@ class TestCifrasDeclaradas:
             #: la ficha del diagnóstico anuncia la misma cifra y nadie la
             #: leía: del 11-11 al 27-11-2026 dijo «1654» con todo en verde
             ("docs/diagnostico.html", (r'"v">' + _N + r'</div><div class="e">tests en verde',)),
+            #: estas dos escriben el separador como entidad HTML (&nbsp;,
+            #: &#8239;) y se leen desescapadas; hasta el 10-12-2026 nadie las
+            #: miraba y decían 2 093 con el resto en 2 103
+            ("docs/lazo_paso_a_paso.html", (r"<b>" + _N + r" tests en \d+ suites</b>",)),
+            ("docs/capa_de_intermediacion.html", (_N + r" tests en \d+ suites",)),
         ):
             p = RAIZ / nombre
             if not p.exists():
                 continue
             doc = io.open(p, encoding="utf-8").read()
+            if nombre in ("docs/lazo_paso_a_paso.html",
+                          "docs/capa_de_intermediacion.html"):
+                doc = html.unescape(doc)
             for pat in patrones:
                 for m in re.finditer(pat, doc):
                     crudo = m.group(1)

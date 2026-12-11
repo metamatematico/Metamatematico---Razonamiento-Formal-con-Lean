@@ -387,7 +387,7 @@
         </thead>
         <tbody>
           <tr><td>0 · la base</td><td>Una sola capa de área: 24 nodos, los 22 de Mathlib más <code>zfc-axioms</code> y <code>lean-kernel</code>, con 404 palabras clave. Tácticas y estrategias salieron del área: llevan <code>area = None</code></td><td><span class="v v-si">hecha</span></td></tr>
-          <tr><td>1 · la fibración</td><td>Cinco <em>sorts</em> y un constructor que rechaza las aristas mal tipadas. π cumple las dos leyes de funtor. <strong>La fibración no se cumple</strong>: 24 de 7&nbsp;032 pares se levantan, 0,3&nbsp;%, frente al 4,0&nbsp;% de barajar las áreas</td><td><span class="v v-mal">medida · no se cumple</span></td></tr>
+          <tr><td>1 · la fibración</td><td>Cinco <em>sorts</em>, que el constructor todavía no comprueba en las aristas (hay 13 dependencias de CONCEPTO a MODULO). π cumple las dos leyes de funtor. <strong>La fibración no se cumple</strong>: 18 de 7&nbsp;032 pares se levantan, 0,26&nbsp;%; donde un levantamiento es posible (los 820 pares que la base no hace mutuos), el 2,2&nbsp;% frente al 4,2&nbsp;% de barajar las áreas, aunque esos 820 pares salen todos de NumberTheory y Computability y los de las barajas de otras áreas: no es concluyente</td><td><span class="v v-mal">medida · no se cumple</span></td></tr>
           <tr><td>2 · los hechos</td><td>Los 183&nbsp;433 hechos siguen en una lista plana. Lo que sí entró es L4: coocurrencia de conceptos sobre 40&nbsp;025 teoremas que Lean aceptó. Y desde el 30-09 Lean da la regla que el plan pedía para <code>sobre: L → C</code>: un teorema cae sobre un concepto si su enunciado menciona una constante que lo denota. De 312&nbsp;346 teoremas, los conceptos reciben una mediana de 559. Como un teorema cae sobre varios conceptos, es una relación y no todavía la proyección <code>loc_L</code></td><td><span class="v v-no">relación, no fibra</span></td></tr>
           <tr><td>3 · las tácticas</td><td>La categoría de estados existe: 24&nbsp;752 estados y 25&nbsp;206 tácticas de LeanWorkbook. Desde el 21 el lazo por pasos la construye en vivo, con una sesión de Lean. Los 9 nodos de táctica siguen en el grafo de conceptos</td><td><span class="v v-si">fuera del grafo</span></td></tr>
           <tr><td>4 · la sintaxis</td><td><code>nucleo/sintaxis/</code> existe. La revisión de sintaxis caza el 60,8&nbsp;% de las roturas frente al 3,6&nbsp;% de una moneda, y corre. El veredicto <code>mal_formada</code> no se añadió: siguen ocho</td><td><span class="v v-si">hecha en parte</span></td></tr>
@@ -539,7 +539,7 @@
           <tr>
             <td class="id">nodos <code>area-*</code></td>
             <td class="num">22</td>
-            <td>Leídos de los módulos de Mathlib. Viven <em>dentro</em> del grafo de skills como si fueran conceptos.</td>
+            <td>Leídos de los módulos de Mathlib. Viven <em>dentro</em> del grafo de conceptos como si fueran conceptos.</td>
           </tr>
           <tr>
             <td class="id">metadata["category"]</td>
@@ -650,7 +650,7 @@
 
     <p><strong>Uno · salva tus pruebas de Lean.</strong> Hoy <code>ColimitVerifier.lean</code> y <code>JoinColimit.lean</code> exigen que la alcanzabilidad sea un preorden sobre <em>los 320 nodos</em>. Por eso los 4 ciclos fueron una emergencia y no una molestia. En una fibración la delgadez se pide <em>por fibra</em>, y la base es un poset por construcción: no puede tener ciclos. La obligación de prueba se hace más pequeña y más honesta, y <code>no_delgado.py</code> ya dice que los colímites corren sobre el cociente delgado.</p>
 
-    <p><strong>Dos · convierte <code>interpretado=False</code> en un tipo.</strong> Hoy la diferencia entre «qué es» y «dónde vive» es un booleano en metadata que nada obliga a respetar. Como <em>sort</em>, con una signatura de tripletas <code>(sort, tipo_morfismo, sort)</code> permitidas, una arista <code>CONCEPTO →<sub>dep</sub> MÓDULO</code> es sencillamente mal tipada y el constructor la rechaza. El invariante deja de depender de que nadie se equivoque.</p>
+    <p><strong>Dos · convierte <code>interpretado=False</code> en un tipo.</strong> Hoy la diferencia entre «qué es» y «dónde vive» es un booleano en metadata que nada obliga a respetar. Como <em>sort</em>, con una signatura de tripletas <code>(sort, tipo_morfismo, sort)</code> permitidas, una arista <code>CONCEPTO →<sub>dep</sub> MÓDULO</code> sería sencillamente mal tipada y el constructor la rechazaría. El invariante dejaría de depender de que nadie se equivoque; hoy el grafo tiene 13 aristas así.</p>
 
     <p><strong>Tres · le da sitio al grafo de conocimiento.</strong> Los 183 433 lemas no caben en el mismo conjunto de nodos que 173 conceptos — es la misma obstrucción de cardinalidad que <code>functor.py</code> ya articula para los agentes («172 objetos frente a 14 es una obstrucción de cardinalidad, no un defecto de implementación»). Como fibra con su propia proyección, sí caben.</p>
   </section>

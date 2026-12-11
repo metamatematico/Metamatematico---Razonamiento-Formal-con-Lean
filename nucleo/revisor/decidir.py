@@ -14,6 +14,14 @@ EL ORDEN, PARA CADA AFIRMACIÓN
     7. contraejemplo del citado       → 🔍· no se sigue de lo que citas
     8. nada                           → ❔ Lean no lo decidió
 
+CON NOCIONES ABSTRACTAS (un binder de rol «abstracto»: lo que Mathlib no tiene) el
+orden cambia en dos sitios. Si lo citado habla de ellas, 5 no se prueba: la
+biblioteca no sabe nada de ellas. Si lo de delante habla de ellas, 6 y 7 no se
+prueban y, en su lugar, se busca un CONTRAMODELO contra todo lo de delante
+(`contramodelo`) → 🔍· no se sigue de lo que citas: falta una cita o lo que dice
+la definición de una noción. Nunca dentro de un absurdo ni con algo excluido
+delante. Hasta el 11-12-2026 ni esto ni `ORDEN_EN_PALABRAS` lo contaban.
+
 CADA PASO EN SU PROPIO COMANDO, contra el entorno de la cabecera y SIN los demás
 pasos: la sonda 2 vio a `exact?` cerrar un paso con otro paso falso declarado
 con `sorry`. Un cierre vale si no hay error ni aviso de `sorry` (`plausible` que
@@ -143,12 +151,21 @@ ORDEN_EN_PALABRAS = (
      "«Se sigue, usando también otro paso»"),
     ("¿Lo que tiene delante se contradice?",
      "«Vacuo»: de ahí se sigue cualquier cosa, así que no cuenta"),
-    ("Búsqueda en Mathlib (exact?, aesop)",
-     "«Cierto; tu razón no se comprobó»"),
+    # 6, 7 y 8 dicen también lo que cambia con nociones abstractas (11-12-2026): la
+    # tabla contaba el mismo orden para todos los pasos, y con ellas no se busca en
+    # Mathlib ni se prueban valores, sino un contramodelo (ver el docstring)
+    ("Búsqueda en Mathlib (exact?, aesop); no si lo que el paso cita habla de nociones "
+     "abstractas, de las que la biblioteca no sabe nada",
+     "«Se sigue, con un lema de Mathlib» si el lema usa lo que el paso tiene delante "
+     "(«Se sigue, usando también otro paso» si usa un paso anterior); si no usa nada, "
+     "o es aesop, que no dice qué usó, «Cierto; tu razón no se comprobó»"),
     ("Contraejemplo con todo lo que el paso tiene delante (valores pequeños, comprobados "
-     "en Lean)",
-     "«No se sigue: hay un contraejemplo»"),
-    ("Contraejemplo solo con lo que el paso cita",
+     "en Lean). Si habla de nociones abstractas, en su lugar, un contramodelo: un modelo "
+     "de esas nociones en el que vale todo lo de delante y el paso no",
+     "«No se sigue: hay un contraejemplo»; con un contramodelo, «No se sigue de lo que "
+     "citas»: falta una cita o lo que dice la definición de una noción"),
+    ("Contraejemplo solo con lo que el paso cita (valores pequeños; no con nociones "
+     "abstractas)",
      "«No se sigue de lo que citas»: puede faltar una cita"),
     ("Nada de lo anterior",
      "«Lean no lo decidió»: el límite de las tácticas automáticas, no un juicio"),
@@ -270,6 +287,12 @@ def modulos_que_existen(modulos: list, raiz=None) -> list:
     base = os.path.join(str(raiz or RAIZ), ".lake", "packages", "mathlib")
     out = []
     for m in modulos:
+        # `modulo_exacto` da None si el nombre no es el completo, y `modulo_de` da ""
+        # si no consta: los dos significan «ningún módulo». Un None aquí tumbaba la
+        # revisión entera («'NoneType' object has no attribute 'split'», el Teorema 5.1
+        # de un documento de 24 pruebas, 07-12-2026)
+        if not m or not isinstance(m, str):
+            continue
         ruta = os.path.join(base, *m.split(".")) + ".lean"
         if m.startswith("Mathlib.") and os.path.exists(ruta) and m not in out:
             out.append(m)

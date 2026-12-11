@@ -6,14 +6,16 @@ import Mathlib
 El estudiante aprende matemáticas en la narrativa de conjuntos: todo es un
 conjunto, un objeto unido a su complemento completa el universo, ZFC es el
 suelo. Lean construye sobre otra cosa —universos, tipos de función dependientes
-y tipos inductivos, con un núcleo de lógica intuicionista—, y Mathlib añade el
-axioma de elección, del que sale el tercero excluido (`Classical.em`, por el
-teorema de Diaconescu).
+y tipos inductivos, con un núcleo de lógica intuicionista—, y el propio Lean
+declara en su preludio el axioma de elección (`Classical.choice`), del que el
+propio Lean deduce en `Init/Classical.lean` el tercero excluido (`Classical.em`,
+por el teorema de Diaconescu). Mathlib lo usa con libertad.
 
 Este fichero no cambia una narrativa por otra: MUESTRA la conjuntista dentro de
 Lean. Cada hecho de esa narrativa es aquí un teorema, y `#print axioms` (lo
 lanza `scripts/narrativa_en_lean.py`, fuera de `lake build`) dice de cada uno
-si necesitó el tercero excluido (`Classical.choice`). Las pruebas son
+si su prueba pasa por `Classical.choice`, que es por donde entra el tercero
+excluido. Dice lo que la prueba USA, no lo que el enunciado necesita. Las pruebas son
 mínimas a propósito: las de Mathlib pasan casi siempre por estructuras
 clásicas, y su lista de axiomas diría «clásico» incluso de lo que no lo es.
 

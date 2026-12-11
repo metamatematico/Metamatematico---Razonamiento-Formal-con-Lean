@@ -9,12 +9,12 @@
   "areas": 23,
   "flechas_base": 73,
   "pares": 7032,
-  "levantados": 24,
-  "tasa": 0.0034,
+  "levantados": 18,
+  "tasa": 0.0026,
   "es_fibracion": false,
   "por_que_falla": {
-    "el mayor esta en otra fibra": 458,
-    "hay soporte pero ninguno domina": 242,
+    "el mayor esta en otra fibra": 682,
+    "hay soporte pero ninguno domina": 24,
     "sin soporte del area de abajo": 6308
   },
   "morfismos_de_orden": 729,
@@ -22,22 +22,120 @@
   "morfismos_que_cruzan": 116,
   "morfismos_al_fundacional": 179,
   "relaciones_entre_areas_por_clausura": 462,
-  "nulo_media": 0.0396,
+  "nulo_media": 0.0008,
   "nulo_tasas": [
-    0.0415,
-    0.0407,
-    0.0353,
-    0.0397,
-    0.0409
+    0.0011,
+    0.0012,
+    0.0004,
+    0.0005,
+    0.0006
   ],
-  "subbase_fibracion": [
+  "pares_mutuos": 6212,
+  "levantados_en_mutuos": 0,
+  "levantamientos": [
     [
+      "algebraic-number-theory",
+      "Algebra",
+      "field-theory"
+    ],
+    [
+      "analytic-number-theory",
+      "Analysis",
+      "complex-analysis"
+    ],
+    [
+      "computability-theory",
       "Logic",
-      "ModelTheory",
-      1,
-      1
+      "fol-metatheory"
+    ],
+    [
+      "computational-complexity",
+      "Logic",
+      "fol-metatheory"
+    ],
+    [
+      "diophantine-equations",
+      "Algebra",
+      "area-algebra"
+    ],
+    [
+      "divisibility-gcd",
+      "Algebra",
+      "area-algebra"
+    ],
+    [
+      "infinite-places",
+      "Algebra",
+      "field-extensions"
+    ],
+    [
+      "modular-arithmetic",
+      "Algebra",
+      "area-algebra"
+    ],
+    [
+      "modular-forms",
+      "Analysis",
+      "complex-analysis"
+    ],
+    [
+      "np-completeness",
+      "Logic",
+      "fol-metatheory"
+    ],
+    [
+      "number-fields",
+      "Algebra",
+      "field-extensions"
+    ],
+    [
+      "p-adic-valuations",
+      "Algebra",
+      "field-extensions"
+    ],
+    [
+      "partial-functions",
+      "Logic",
+      "fol-metatheory"
+    ],
+    [
+      "prime-factorization",
+      "Algebra",
+      "area-algebra"
+    ],
+    [
+      "prime-number-theorem",
+      "Analysis",
+      "complex-analysis"
+    ],
+    [
+      "quadratic-residues",
+      "Algebra",
+      "area-algebra"
+    ],
+    [
+      "riemann-zeta",
+      "Analysis",
+      "complex-analysis"
+    ],
+    [
+      "slash-invariant-forms",
+      "Analysis",
+      "complex-analysis"
     ]
   ],
+  "tasa_en_no_mutuos": 0.022,
+  "nulo_fraccion_de_mutuos": 0.98,
+  "nulo_en_no_mutuos": 0.0417,
+  "nulo_tasas_en_no_mutuos": [
+    0.0556,
+    0.0294,
+    0.05,
+    0.0316,
+    0.0421
+  ],
+  "ventaja_en_no_mutuos": 0.53,
+  "subbase_fibracion": [],
   "subbase_fallida": [
     [
       "Algebra",
@@ -468,7 +566,7 @@
     [
       "Analysis",
       "Geometry",
-      1,
+      0,
       24
     ],
     [
@@ -1170,7 +1268,7 @@
     [
       "Geometry",
       "Topology",
-      1,
+      0,
       23
     ],
     [
@@ -1505,6 +1603,12 @@
     ],
     [
       "Logic",
+      "ModelTheory",
+      0,
+      1
+    ],
+    [
+      "Logic",
       "NumberTheory",
       0,
       27
@@ -1746,7 +1850,7 @@
     [
       "ModelTheory",
       "Logic",
-      1,
+      0,
       13
     ],
     [
@@ -2448,7 +2552,7 @@
     [
       "Topology",
       "Analysis",
-      1,
+      0,
       47
     ],
     [

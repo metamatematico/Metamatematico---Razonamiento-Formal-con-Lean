@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Pone en todos los sitios publicados cuántos tests y suites hay DE VERDAD.
 
-Ocho sitios anuncian la cifra —el badge y dos frases del README, la métrica de
+Diez sitios anuncian la cifra —el badge y dos frases del README, la métrica de
 la página de visualizaciones, el pie del índice, la portada y la §17 del
-artefacto, y la ficha del diagnóstico— y `tests/test_ui_coherencia.py` falla
-si alguno no cuadra con lo que pytest recolecta. Hasta ahora se cambiaban a
+artefacto, la ficha del diagnóstico, el cierre del lazo paso a paso y el pie
+de la capa de intermediación— y `tests/test_ui_coherencia.py` falla si alguno
+no cuadra con lo que pytest recolecta. Los dos últimos se añadieron el
+10-12-2026: se cambiaban a mano y se quedaron diez tests atrás. Hasta ahora se cambiaban a
 mano, seis veces por cada test nuevo: así se quedaron «1253» en la versión
 publicada mientras el repositorio decía «1255». Esto los reescribe desde la
 recolección. La ficha del diagnóstico no estaba en la lista y se quedó en
@@ -36,8 +38,8 @@ def contar():
     return n, len(glob.glob(os.path.join(RAIZ, "tests", "test_*.py")))
 
 
-def miles(n):
-    return str(n) if n < 1000 else "%d%s%03d" % (n // 1000, FINO, n % 1000)
+def miles(n, sep=FINO):
+    return str(n) if n < 1000 else "%d%s%03d" % (n // 1000, sep, n % 1000)
 
 
 def main():
@@ -56,6 +58,12 @@ def main():
          "<strong>%s tests en %d suites</strong>" % (miles(n), s)),
         ("docs/diagnostico.html", r'<div class="v">\d+</div><div class="e">tests en verde, \d+ suites',
          '<div class="v">%d</div><div class="e">tests en verde, %d suites' % (n, s)),
+        # estas dos se cambiaban a mano y el 10-12-2026 decían 2 093 con el
+        # resto en 2 103; la de la capa llevaba fecha, que ya no hace falta
+        ("docs/lazo_paso_a_paso.html", r"<b>\d+(?:&nbsp;\d{3})? tests en \d+ suites</b>",
+         "<b>%s tests en %d suites</b>" % (miles(n, "&nbsp;"), s)),
+        ("docs/capa_de_intermediacion.html", r"\d+(?:&#8239;\d{3})? tests en \d+ suites(?: \(\d\d-\d\d\))?",
+         "%s tests en %d suites" % (miles(n, "&#8239;"), s)),
     ]
     por_fichero = {}
     for f, pat, sub in reglas:

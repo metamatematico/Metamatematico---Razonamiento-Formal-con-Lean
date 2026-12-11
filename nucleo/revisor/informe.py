@@ -306,14 +306,32 @@ class InformeDeRevision:
             out.append(bloque_de_codigo(rev["fichero"], "lean", numerado=True))
         return out
 
+    def _modelos(self) -> str:
+        """Los modelos que MIDIÓ el gasto de las revisiones, la lectura incluida; si no
+        consta ninguno, el que se pasó. Sin revisiones de texto, ninguno: el camino
+        Lean no usa modelo. POR QUÉ (07-12-2026): era siempre el elegido en la página
+        al pulsar el botón, y unas revisiones recuperadas del disco —o hechas antes de
+        cambiar de modelo— salían firmadas por otro. La explicabilidad dice quién hizo
+        cada cosa: el modelo es parte de eso. Y (10-12-2026): la lectura, que la página
+        paga aparte y no va en `gasto`, no se miraba; y el PDF de una prueba en Lean
+        decía «modelo: <el del panel>» junto a «Ningún modelo de lenguaje»."""
+        if not self.revisiones:
+            return ""
+        from nucleo.revisor.explicacion import _gasto
+        vistos: set = set()
+        for _pieza, rev in self.revisiones:
+            vistos.update(m for m in (_gasto(rev or {}).get("modelos") or {}) if m)
+        return ", ".join(sorted(vistos)) or self.modelo
+
     # ── el documento ────────────────────────────────────────────────────────
     def tex(self, literales=(), todo_literal: bool = False, altos=None, sin_figura=()) -> str:
         self.conv = c = Conversor(literales=literales, todo_literal=todo_literal)
         # `componer` llama a `tex` una vez por compilado: las figuras, de cero
         self.figuras = []
         datos = [_fecha(self.momento)]
-        if self.modelo:
-            datos.append("modelo: %s" % texto(self.modelo))
+        modelo = self._modelos()
+        if modelo:
+            datos.append("%s: %s" % ("modelos" if ", " in modelo else "modelo", texto(modelo)))
         n = len(self.revisiones) + (1 if self.lean else 0)
         datos.append("%d %s" % (n, "revisión" if n == 1 else "revisiones"))
         out = [_PREAMBULO.replace("@@RESPALDO@@", _fuentes_de_respaldo())

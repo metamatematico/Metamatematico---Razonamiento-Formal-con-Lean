@@ -2,8 +2,9 @@
 """La narrativa conjuntista, mostrada en Lean: qué hecho usa el tercero excluido.
 
 El estudiante piensa en conjuntos; Lean construye sobre tipos, con un núcleo de
-lógica intuicionista, y Mathlib añade el axioma de elección, del que sale el
-tercero excluido. `MetamathProver/Verdad/Narrativa.lean` escribe cada hecho de
+lógica intuicionista, y el propio Lean declara en su preludio el axioma de
+elección y deduce de él, en `Init/Classical.lean`, el tercero excluido.
+`MetamathProver/Verdad/Narrativa.lean` escribe cada hecho de
 la narrativa conjuntista como un teorema de Lean —los conjuntos como
 predicados, el complemento, los axiomas de ZFC sobre `ZFSet`— con la prueba
 más corta posible. Este script lee de ese fichero los teoremas y su

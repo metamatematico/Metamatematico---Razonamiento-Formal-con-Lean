@@ -8,6 +8,11 @@ font                 = "sans serif"
 
 [server]
 headless = true
+# Una revisión larga sigue corriendo aunque el navegador pierda la conexión (una
+# pestaña congelada, una suspensión): con los 120 s por defecto la sesión —sus
+# resultados y el PDF subido— se descartaba antes de volver. Un día de margen
+# (07-12-2026). Lo ya revisado, además, se recupera del disco en el Verificador.
+disconnectedSessionTTL = 86400
 
 [browser]
 gatherUsageStats = false
