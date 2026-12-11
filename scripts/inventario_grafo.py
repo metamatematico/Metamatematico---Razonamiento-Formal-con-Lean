@@ -146,8 +146,13 @@ def main():
     R["nombres_distintos"] = len(ids)
     R["nombres_tipo"] = sorted(i for i in ids if i[:1].isupper())
     R["nombres_lema"] = sorted(i for i in ids if not i[:1].isupper())
-    R["namespaces"] = collections.Counter(
-        i.split(".")[0] for i in ids).most_common(12)
+    # DESEMPATE POR NOMBRE (11-12-2026): `most_common` desempata por orden de
+    # insercion, que aqui sale de recorrer un conjunto y cambia con la semilla
+    # de hash de cada proceso; dos corridas con los mismos datos cambiaban el
+    # orden de los empates y hasta cual entraba en el puesto 12.
+    R["namespaces"] = sorted(
+        collections.Counter(i.split(".")[0] for i in ids).items(),
+        key=lambda kv: (-kv[1], kv[0]))[:12]
     R["conceptos_sin_nombres"] = sorted(
         s.id for s in S
         if meta[s.id].get("sort") == "CONCEPTO" and s.id not in nom)

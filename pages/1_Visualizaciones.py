@@ -1264,7 +1264,11 @@ def _buscar(d, ruta):
     return d
 
 
-#: (fichero, etiqueta, ruta al valor real, ruta al nulo, mas es mejor)
+#: (fichero, etiqueta, ruta al valor real, ruta al nulo, mas es mejor[, ruta a
+#: las tiradas del nulo]). Con tiradas, «aporta» exige que ninguna llegue al
+#: valor real: una media de cinco barajas escondía que una superaba a los
+#: viajes, y la tabla decía «aporta» al lado de un pie que decía lo contrario
+#: (11-12-2026).
 _MEDICIONES = [
     ("recuperacion_proofnet.json", "Vocabulario contra ProofNet (precisión)",
      ("resultados", "lexico", "precision"),
@@ -1283,8 +1287,17 @@ _MEDICIONES = [
      "Rasgos del árbol donde el léxico falla (cobertura)",
      ("estrato_sin_lexico", "resultados", "ESTRUCTURA", 0),
      ("estrato_sin_lexico", "resultados", "nulo", 0), True),
-    ("fibracion_del_grafo.json", "Fibración π : Conceptos → Áreas (levantados)",
-     ("tasa",), ("nulo_media",), True),
+    # EN LOS PARES NO MUTUOS desde el 11-12-2026: arreglada la condición
+    # universal de `levantar`, el nulo bruto cayó al 0,08 % porque al barajar
+    # las áreas el 98 % de los pares son mutuos y ahí no se levanta nada; con
+    # `tasa` contra `nulo_media` esta fila decía «aporta» (3,4x) y es al revés.
+    ("fibracion_del_grafo.json",
+     "Fibración π : Conceptos → Áreas (levantados, en pares no mutuos)",
+     ("tasa_en_no_mutuos",), ("nulo_en_no_mutuos",), True,
+     ("nulo_tasas_en_no_mutuos",)),
+    ("viajes.json", "Viajes por la base directa (en pares no mutuos)",
+     ("tasa_en_no_mutuos",), ("nulo_en_no_mutuos",), True,
+     ("nulo_tasas_en_no_mutuos",)),
 ]
 
 
@@ -1472,7 +1485,7 @@ with tab_estado:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "2088", "99 suites")
+    col3.metric("Tests", "2135", "99 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
@@ -1939,10 +1952,27 @@ with tab_medic:
     if _fb:
         f1, f2, f3 = st.columns(3)
         f1.metric("Pares que se levantan",
-                  f"{100 * _fb['tasa']:.1f} %",
+                  f"{100 * _fb['tasa']:.2f} %",
                   f"{_fb['levantados']} de {_fb['pares']}")
-        f2.metric("Modelo nulo", f"{100 * _fb['nulo_media']:.1f} %",
-                  "áreas barajadas")
+        # EL NULO SE COMPARA EN LOS PARES NO MUTUOS (11-12-2026). El bruto
+        # (`nulo_media`, 0,08 % ese dia) es bajo porque al barajar las areas el
+        # 98 % de los pares son mutuos, y ahi no se levanta nada: puesto al
+        # lado del 0,26 % parecia que el grafo batia al azar, y es al reves.
+        # Y SE DICE CONTRA LAS BARAJAS, NO CONTRA «EL AZAR» (11-12-2026): los
+        # pares no mutuos del grafo salen de dos areas (NumberTheory y
+        # Computability) y los de cada baraja de otras, asi que no comparan la
+        # misma poblacion; con cinco barajas, la lectura honesta es descriptiva.
+        if _fb.get("nulo_en_no_mutuos") is not None:
+            _tf = _fb["tasa_en_no_mutuos"]
+            _nf = _fb.get("nulo_tasas_en_no_mutuos") or [_fb["nulo_en_no_mutuos"]]
+            f2.metric("En pares no mutuos, frente al azar",
+                      f"{100 * _tf:.1f} % vs {100 * _fb['nulo_en_no_mutuos']:.1f} %",
+                      f"por debajo de las {len(_nf)} barajas" if _tf < min(_nf) else
+                      f"por encima de las {len(_nf)} barajas" if _tf > max(_nf) else
+                      "dentro de lo que dan las barajas", delta_color="off")
+        else:
+            f2.metric("Modelo nulo", f"{100 * _fb['nulo_media']:.2f} %",
+                      "áreas barajadas")
         f3.metric("Morfismos que cruzan de área",
                   f"{_fb['morfismos_que_cruzan']} de "
                   f"{_fb['morfismos_de_orden']}",
@@ -1952,8 +1982,12 @@ with tab_medic:
         # en otra unidad: lo medido es por PAR (objeto, área estrictamente por
         # debajo) y sale de la medición (27-11-2026, el recorrido de la app)
         _sin = (_fb.get("por_que_falla") or {}).get("sin soporte del area de abajo", 0)
+        # decía «Peor que el azar» fijo: hasta el 11-12-2026 `levantar` no
+        # probaba la condición universal con el propio objeto, y el nulo salía
+        # inflado (4,0 % frente a 0,08 %). Lo que no cambia es que NO es fibración
         st.error(
-            "**Peor que el azar**, y la razón está medida: esos "
+            "**No es una fibración**: se levanta el "
+            f"{100 * _fb['tasa']:.2f} % de los pares, y la razón está medida: esos "
             f"{_fb['morfismos_que_cruzan']} morfismos generan "
             f"{_fb['relaciones_entre_areas_por_clausura']} relaciones entre "
             "áreas al cerrar transitivamente. La base **afirma de más**: en "
@@ -1972,31 +2006,78 @@ with tab_medic:
             "transitiva es monótona, así que una arista nueva sólo puede "
             "añadir relaciones a la base. Las áreas ya forman una componente "
             "fuertemente conexa de 21 de 23 — "
-            "`scripts/base_no_es_un_orden.py` lo mide.")
+            "`scripts/base_no_es_un_orden.py` lo mide. Por eso los pares donde "
+            "un levantamiento es posible (los no mutuos) salen en el grafo de "
+            "las dos áreas que quedan fuera, y en cada baraja de otras: la "
+            "comparación con el azar no mide la misma población y no es "
+            "concluyente.")
     else:
         st.info("Corre `scripts/fibracion_del_grafo.py`.")
 
-    # ── viajar por los levantamientos que SI existen ────────────────────
+    # ── viajar: los soportes que SI existen ─────────────────────────────
     st.markdown("##### Viajar: ¿qué sostiene a este concepto?")
     _vj = _leer_medicion("viajes.json")
     if not _vj:
         st.info("Corre `scripts/viajes_del_grafo.py`.")
     else:
         # la lectura sale de la cifra: decia «casi ninguna» fijo, y la cifra
-        # ha sido 0,91x (por debajo del azar) y 1,45x con dos grafos seguidos
-        _vt = _vj["ventaja_sobre_el_nulo"]
-        _lect = ("por debajo del azar" if _vt < 1 else
-                 "o sea casi ninguna" if _vt < 1.2 else "modesta")
+        # ha sido 0,91x (por debajo del azar) y 1,45x con dos grafos seguidos.
+        # Desde el 11-12-2026 se lee la de los pares NO mutuos: la bruta mezcla
+        # los mutuos, donde no hay viaje posible y que el azar tiene a montones
+        # (ese dia, 4,19x la bruta y 1,46x la comparable). Y no se llama
+        # «modesta» si alguna baraja llega a la tasa del grafo: con cinco, una
+        # (15,1 %) la supera, y 77 de los 161 viajes van a dos areas.
+        _comparable = _vj.get("ventaja_en_no_mutuos")
+        _vt = _comparable or _vj["ventaja_sobre_el_nulo"]
+        _nm = _vj.get("nulo_tasas_en_no_mutuos") or []
+        _llegan = sum(1 for _t in _nm if _t >= _vj.get("tasa_en_no_mutuos", 1.0))
+        if _vt < 1:
+            _lect = "por debajo del azar"
+        elif _llegan:
+            _lect = (f"que no se distingue del azar: {_llegan} de las {len(_nm)} "
+                     f"barajas {'llegan' if _llegan > 1 else 'llega'} a esa tasa")
+        elif _vt < 1.2:
+            _lect = "o sea casi ninguna"
+        else:
+            _lect = "modesta"
+        _dos = sorted(((v["con_viaje"], k) for k, v in (_vj.get("por_area") or {}).items()),
+                      reverse=True)[:2]
+        _conc = ""
+        if len(_dos) == 2 and _vj["con_viaje"]:
+            _conc = (f" Y {_dos[0][0] + _dos[1][0]} de los {_vj['con_viaje']} van "
+                     f"a solo dos áreas, {_dos[0][1]} y {_dos[1][1]}.")
+        if _comparable:
+            _contra = (
+                f"En los pares donde un viaje es posible —los que la base no "
+                f"hace mutuos—, {100 * _vj['tasa_en_no_mutuos']:.1f} % contra "
+                f"un azar de {100 * _vj['nulo_en_no_mutuos']:.1f} %: "
+                f"**{_vt}×**, {_lect}.{_conc} La razón bruta, "
+                f"{_vj['ventaja_sobre_el_nulo']}× sobre un azar del "
+                f"{100 * _vj['nulo_base_directa']:.2f} %, la inflan los pares "
+                f"mutuos: al barajar las áreas son el "
+                f"{100 * _vj['nulo_fraccion_de_mutuos']:.0f} %, y en ellos no "
+                "hay viaje posible con el orden de π, que no tiene ciclos. ")
+        else:
+            _contra = (
+                f"Contra un azar de {100 * _vj['nulo_base_directa']:.1f} %, "
+                f"**{_vt}×**, {_lect}. ")
+        # «LOS LEVANTAMIENTOS QUE EXISTEN SON CORRECTOS UNO A UNO» decia esto
+        # hasta el 11-12-2026, y solo 18 de 161 lo son en el sentido de Lean: la
+        # base directa no es un preorden. La cifra sale de `cartesiano`.
+        _n_cart = sum(1 for v in _vj["viajes"] if v.get("cartesiano"))
         st.caption(
-            "La fibración global no vale, pero **los levantamientos que "
-            "existen son correctos uno a uno**, y son la respuesta a «¿qué "
-            "parte de aquella área sostiene a este concepto?». "
+            "Cada viaje contesta a «¿qué parte de aquella área sostiene a este "
+            "concepto?» con el **mayor** concepto de esa área que está por "
+            "debajo, mirando las áreas con flecha directa hacia ella. En todos, "
+            "el soporte está por debajo en el orden del grafo: un camino de "
+            "flechas de orden lo une al concepto. Pero levantamientos "
+            "cartesianos —los que respalda `EsCartesiano` de Lean— son "
+            f"**{_n_cart} de {_vj['con_viaje']}**: la base directa no es un "
+            "preorden, y en los demás la base cerrada no da levantamiento. "
             f"Hay **{_vj['con_viaje']} de {_vj['pares']}** pares que la base "
-            f"promete ({100 * _vj['tasa']:.1f} %), contra un azar de "
-            f"{100 * _vj['nulo_base_directa']:.1f} % — ventaja "
-            f"**{_vt}×**, {_lect}. "
-            "Se enseñan porque cada uno es cierto, no porque el sistema sepa "
-            "viajar en general.")
+            f"promete ({100 * _vj['tasa']:.1f} %). " + _contra +
+            "Se enseñan porque cada soporte sale de un camino del grafo, no porque el "
+            "sistema sepa viajar en general.")
         _por_origen = {}
         for _v in _vj["viajes"]:
             _por_origen.setdefault(_v["origen"], []).append(_v)
@@ -2008,14 +2089,16 @@ with tab_medic:
             for _v in sorted(_por_origen[_sel], key=lambda x: x["destino"]):
                 st.markdown(
                     "- hacia **%s** → lo sostiene `%s`  (%d candidatos, "
-                    "se elige el mayor)"
-                    % (_v["destino"], _v["soporte"], _v["candidatos"]))
+                    "se elige el mayor)%s"
+                    % (_v["destino"], _v["soporte"], _v["candidatos"],
+                       " · **cartesiano**" if _v.get("cartesiano") else ""))
         with st.expander("Los %d viajes que existen" % _vj["con_viaje"]):
             import pandas as _pd
             st.dataframe(
                 _pd.DataFrame([
                     {"concepto": v["origen"], "vive en": v["area_origen"],
-                     "viaja a": v["destino"], "lo sostiene": v["soporte"]}
+                     "viaja a": v["destino"], "lo sostiene": v["soporte"],
+                     "cartesiano (Lean)": "sí" if v.get("cartesiano") else ""}
                     for v in _vj["viajes"]]),
                 use_container_width=True, hide_index=True)
 
@@ -2059,7 +2142,8 @@ with tab_medic:
         "79 %. Todo esto se lee de `data/` al abrir la página."
     )
     _tabla = []
-    for _f, _et, _rr, _rn, _mej in _MEDICIONES:
+    for _fila in _MEDICIONES:
+        _f, _et, _rr, _rn, _mej = _fila[:5]
         _dd = _leer_medicion(_f)
         if not _dd:
             continue
@@ -2067,11 +2151,14 @@ with tab_medic:
         if _vr is None or _vn is None:
             continue
         _gana = _vr > _vn if _mej else _vr < _vn
+        _tir = _buscar(_dd, _fila[5]) if len(_fila) > 5 else None
+        _alcanza = bool(_tir) and any((t >= _vr) if _mej else (t <= _vr) for t in _tir)
         _tabla.append({
             "qué": _et,
             "resultado": f"{_vr:.3f}",
             "modelo nulo": f"{_vn:.3f}",
-            "veredicto": "aporta" if _gana else "NO bate al nulo",
+            "veredicto": ("NO bate al nulo" if not _gana else
+                          "no se distingue del nulo" if _alcanza else "aporta"),
             "fichero": _f,
         })
     if _tabla:

@@ -588,20 +588,67 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
     if len(piezas) > 1:
         st.caption("%d de %d marcadas." % (len(marcadas), len(piezas)))
 
+    def _texto_de(p: dict) -> str:
+        return ("%s\n\nDemostración:\n%s" % (p["enunciado"], p["prueba"])).strip()
+
+    # LO QUE YA SE REVISÓ Y SE PERDIÓ DE LA PÁGINA (07-12-2026). Cada revisión se graba
+    # en disco al terminar (`texto._grabar`), pero la página solo enseñaba las de ESTA
+    # sesión: un documento de 24 pruebas tardó 2 h 15 min, el navegador perdió la
+    # conexión antes del final y la página quedó en blanco con las 24 en el disco.
+    # Antes de pedir modelo o clave: recuperar no gasta nada.
+    from nucleo.revisor.texto import revisiones_grabadas as _grabadas
+    _guardadas = {n: v for n, v in _grabadas(
+        {p["numero"]: ("%s · %s" % (fname, p["titulo"]), _texto_de(p)) for p in piezas}
+    ).items() if str(n) not in estado["revisiones"]}
+    if _guardadas:
+        _tss = sorted(ts for ts, _r in _guardadas.values())
+        # los modelos, del gasto de cada revisión CON su lectura (la que se lee en la
+        # página va aparte, en «lectura»): solo de «gasto», el aviso podía nombrar
+        # menos modelos que la cabecera del PDF de esas mismas revisiones (11-12-2026)
+        from nucleo.revisor.explicacion import _gasto as _gasto_rev
+        _mods = sorted({m for _ts, _r in _guardadas.values()
+                        for m in (_gasto_rev(_r).get("modelos") or {}) if m})
+
+        def _cuando(ts: str) -> str:
+            try:
+                return _dt.fromisoformat(ts).strftime("%d-%m-%Y %H:%M")
+            except ValueError:
+                return ts
+
+        with st.container(border=True):
+            st.markdown(
+                "**Este documento ya se revisó en este equipo.** Hay **%d** %s de sus "
+                "pruebas (%s%s). Si la página se cerró, se recargó o perdió la conexión "
+                "mientras revisaba, aquí %s. Recuperarlas **no gasta API ni Lean**: su "
+                "coste se pagó cuando se hicieron." % (
+                    len(_guardadas),
+                    "revisión guardada" if len(_guardadas) == 1 else "revisiones guardadas",
+                    _cuando(_tss[0]) if len(_tss) == 1 else "de %s a %s" % (
+                        _cuando(_tss[0]), _cuando(_tss[-1])),
+                    "; modelo: " + ", ".join(_mods) if _mods else "",
+                    "está" if len(_guardadas) == 1 else "están"))
+            if st.button("↩️ Recuperar %s" % ("la revisión guardada" if len(_guardadas) == 1
+                                              else "las %d revisiones guardadas" % len(_guardadas)),
+                         key="_rev_recuperar_%s" % clave[:10]):
+                for n, (_ts, _r) in _guardadas.items():
+                    estado["revisiones"][str(n)] = _r
+                st.session_state["_rev_estado"] = estado
+                st.rerun()
+
+    # sin modelo no se lee ni se escribe en Lean, pero lo ya revisado (también lo
+    # recuperado del disco) se enseña igual: antes se salía aquí y no se veía
+    sin_modelo = True
     if v_provider == "Demo (sin API key)":
         st.info("Leer los pasos y escribirlos en Lean necesita un modelo de verdad: elige un "
                 "proveedor en el panel izquierdo. Si tu prueba está en Lean, sube el `.lean`: "
                 "ese camino no usa modelo.")
-        return
-    if not v_api_key:
+    elif not v_api_key:
         st.warning(f"Introduce tu **{v_cfg['key_label']}** en el panel izquierdo.")
-        return
-
-    def _texto_de(p: dict) -> str:
-        return ("%s\n\nDemostración:\n%s" % (p["enunciado"], p["prueba"])).strip()
+    else:
+        sin_modelo = False
 
     if st.button("📖 1 · Leer los pasos de las %d marcadas" % len(marcadas),
-                 disabled=not marcadas, key="_rev_leer",
+                 disabled=sin_modelo or not marcadas, key="_rev_leer",
                  help="Una llamada al modelo por prueba (como mucho dos, si la primera "
                       "respuesta no sirve). Luego puedes corregir la lectura."):
         nucleo = _nucleo_listo()
@@ -647,7 +694,7 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
         corregidas[str(p["numero"])] = _lec.corregida(lect, editado.to_dict("records"))
 
     if listas and st.button("🔬 2 · Escribir en Lean y comprobar", type="primary",
-                            key="_rev_comprobar",
+                            key="_rev_comprobar", disabled=sin_modelo,
                             help="Una llamada al modelo por prueba (como mucho dos) para "
                                  "escribir en Lean lo que dice cada paso; el revisor monta las "
                                  "declaraciones y Lean las decide. Si un paso sobre nociones "
@@ -804,8 +851,9 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                     st.code(rev["fichero"], language="lean")
             from nucleo.revisor.explicacion import explicar_revision
             _pinta_explicabilidad(explicar_revision(rev, p), "esta prueba")
-    gasto = _doc.gasto_total([l.get("gasto") for l in estado["lecturas"].values()]
-                             + [g for _, r in hechas for g in (r.get("gasto") or [])])
+    # con la lectura de cada revisión recuperada del disco, que no está en la sesión
+    from nucleo.revisor.explicacion import gasto_de_todo
+    gasto = gasto_de_todo(estado["lecturas"], hechas)
     gasto_txt = "Lo que gastó todo, medido: " + coste_en_palabras(gasto) + "."
     st.caption(gasto_txt)
     _boton_pdf([(p, r) for p, r in hechas], None,

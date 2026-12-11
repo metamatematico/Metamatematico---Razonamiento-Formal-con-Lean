@@ -24,7 +24,7 @@ librería detrás de \texttt{nucleo/graph/} ni de \texttt{nucleo/mes/}, solo
 \texttt{dataclasses}, diccionarios y recorridos en anchura. Eso hace que cada
 propiedad categórica sea una afirmación del autor hasta que Lean~4 la respalda.
 Este documento audita, operación por operación, cuáles lo están. El resultado
-es 62 de 63 (98\,\%). Todas las cifras
+es 62 de 63 (98\,\%): 50 por un teorema, 2 por una instancia y 10 por una definición. Todas las cifras
 proceden de \texttt{data/respaldo\_lean.json}, generado por
 \texttt{scripts/auditar\_respaldo\_lean.py}; ninguna se escribe a mano.
 \end{abstract}
@@ -43,8 +43,16 @@ ruidosamente:
       $\exists! h$.
 \end{itemize}
 
-Ninguno lo habría cometido una librería madura, y ninguno se detectó leyendo el
-código: los tres salieron al medir y al formalizar.
+Ninguno se detectó leyendo el código: los tres salieron al medir y al
+formalizar. Los dos primeros eran errores al llevar la teoría a este grafo
+---qué flechas son del orden, cuándo un colímite se busca y cuándo se
+construye---, y de esos no protege ninguna librería, que recorre el grafo que se
+le da. El tercero era de la teoría misma: de ese protege una librería correcta,
+pero que lo sea habría que demostrarlo, y aquí lo demuestra Lean. La existencia
+del mediador es la minimalidad del join (\texttt{isJoin\_categorical}), su
+unicidad sale de la delgadez (\texttt{join\_mediating\_morphism\_unique}), y
+las dos juntas son el \texttt{IsColimit} de Mathlib
+(\texttt{isJoin\_iff\_nonempty\_isColimit}).
 
 \section{Resumen}
 
@@ -53,7 +61,10 @@ código: los tres salieron al medir y al formalizar.
 \toprule
  & Operaciones & \% \\
 \midrule
-Respaldadas por un teorema & 62 & 98 \\
+Respaldadas por una declaración de Lean & 62 & 98 \\
+\quad por un teorema & 50 & 79 \\
+\quad por una instancia & 2 & 3 \\
+\quad por una definición & 10 & 16 \\
 Sin respaldo formal & 1 & 2 \\
 Mapeo roto & 0 & 0 \\
 \midrule
@@ -62,14 +73,16 @@ Total auditado & 63 & 100 \\
 \end{tabular}
 \end{center}
 
+\noindent Un teorema demuestra lo que la fila afirma; una instancia demuestra las leyes al construirse; una definición fija la noción en Lean y no demuestra nada de ella.
+
 \noindent Declaraciones formales disponibles en
-\texttt{MetamathProver/CategoryFoundations/}: \textbf{341}.
+\texttt{MetamathProver/CategoryFoundations/}: \textbf{367}.
 
 \section{Operaciones respaldadas}
 
 \begin{longtable}{@{}p{1.2cm}p{5.9cm}p{7.2cm}@{}}
 \toprule
-\small Módulo & \small Operación en Python & \small Teorema en Lean \\
+\small Módulo & \small Operación en Python & \small Declaración en Lean \\
 \midrule
 \endhead
 \midrule \multicolumn{3}{l}{\textit{category.py}} \\
@@ -79,22 +92,22 @@ Total auditado & 63 & 100 \\
   &  & \footnotesize la composicion existe y es asociativa por transitividad \\
   & \texttt{hom} & \texttt{thin\_unique\_hom} \\
   &  & \footnotesize Hom(a,b) tiene a lo sumo un elemento \\
-  & \texttt{reachable\_from} & \texttt{reachable\_refl} \\
-  &  & \footnotesize el cierre transitivo-reflexivo es el preorden \\
+  & \texttt{is\_preorder\_leq (reflexividad)} & \texttt{reachable\_refl} \\
+  &  & \footnotesize a <= a: is\_preorder\_leq lo da por a == b; reachable\_from excluye al propio origen \\
   & \texttt{is\_preorder\_leq} & \texttt{preorder\_le\_of\_hom} \\
   &  & \footnotesize a<=b syss hay morfismo a->b \\
   & \texttt{classify\_link} & \texttt{simple\_of\_cluster} \\
   &  & \footnotesize simple = INDUCIDO por un cluster entre descomposiciones (Ehresmann). La lectura por factorizacion, que es la que estuvo implementada, esta en composite\_of\_simple\_is\_simple y NO es la definicion \\
-  & \texttt{verify\_axioms} & \texttt{categoriaDelOrden} \\
+  & \texttt{verify\_axioms} & \texttt{categoriaDelOrden} {\footnotesize(instancia)} \\
   &  & \footnotesize cada lectura del grafo es un orden parcial: identidad y composicion asociativa \\
   & \texttt{apply\_complexity\_order} & \texttt{hierarchy\_well\_founded} \\
   &  & \footnotesize la iteracion de cn alcanza punto fijo \\
-  & \texttt{verify\_pillar\_multiplicity} & \texttt{MultiplicityPrinciple} \\
+  & \texttt{verify\_pillar\_multiplicity} & \texttt{MultiplicityPrinciple} {\footnotesize(definición)} \\
   &  & \footnotesize existen patrones homologos con el mismo colimite \\
 \midrule \multicolumn{3}{l}{\textit{complexity.py}} \\
-  & \texttt{find\_cocones} & \texttt{isCocone} \\
+  & \texttt{find\_cocones} & \texttt{isCocone} {\footnotesize(definición)} \\
   &  & \footnotesize co-cono = cota superior de las componentes \\
-  & \texttt{find\_colimit} & \texttt{isColimitInFiniteCategory} \\
+  & \texttt{find\_colimit} & \texttt{isColimitInFiniteCategory} {\footnotesize(definición)} \\
   &  & \footnotesize colimite = co-cono minimal, decidible en categoria finita \\
   & \texttt{find\_existing\_join} & \texttt{join\_implies\_colimit} \\
   &  & \footnotesize el join es el colimite \\
@@ -109,12 +122,12 @@ Total auditado & 63 & 100 \\
   & \texttt{TrivialColimit} & \texttt{join\_propio\_rompe\_aciclicidad} \\
   &  & \footnotesize si el colimite es una componente el patron TIENE colimite pero romperia AciclicoMulti: no es hueco y no entra en la recursion de cn \\
 \midrule \multicolumn{3}{l}{\textit{patterns.py}} \\
-  & \texttt{verify\_cocone} & \texttt{isCocone} \\
+  & \texttt{verify\_cocone} & \texttt{isCocone} {\footnotesize(definición)} \\
   &  & \footnotesize el co-cono conmuta \\
   & \texttt{is\_join} & \texttt{join\_is\_minimal\_upper\_bound} \\
   &  & \footnotesize minimalidad entre las cotas superiores \\
   & \texttt{verify\_universal\_property} & \texttt{join\_mediating\_morphism\_unique} \\
-  &  & \footnotesize el mediador existe y es UNICO ($\exists$!h, no $\exists$h) \\
+  &  & \footnotesize el mediador es UNICO (la mitad de $\exists$!h que $\exists$h no da) \\
   & \texttt{build\_colimit} & \texttt{isJoin\_iff\_nonempty\_isColimit} \\
   &  & \footnotesize IsJoin equivale a IsColimit de Mathlib \\
 \midrule \multicolumn{3}{l}{\textit{complexificacion.py}} \\
@@ -131,7 +144,7 @@ Total auditado & 63 & 100 \\
 \midrule \multicolumn{3}{l}{\textit{no\_delgado.py}} \\
   & \texttt{multiplicidad} & \texttt{hom\_no\_es\_delgado} \\
   &  & \footnotesize donde |Hom(a,b)| > 1; con 0 pares lub\_de\_lubs se aplica a todo el grafo \\
-  & \texttt{caminos} & \texttt{categoriaDeFirmas} \\
+  & \texttt{caminos} & \texttt{categoriaDeFirmas} {\footnotesize(instancia)} \\
   &  & \footnotesize los caminos con su firma forman una categoria (componer = concatenar); firmas distintas son morfismos distintos (no\_delgada\_si\_firmas\_distintas) \\
   & \texttt{es\_cocono\_libre} & \texttt{cota\_superior\_no\_implica\_cocono} \\
   &  & \footnotesize co-cono = familia compatible bajo precomposicion, NO cota superior \\
@@ -145,16 +158,16 @@ Total auditado & 63 & 100 \\
   &  & \footnotesize los tres morfismos group-theory -> ring-theory no son isomorfos entre si \\
   & \texttt{Congruencia} & \texttt{cocono\_monotono\_en\_la\_congruencia} \\
   &  & \footnotesize mas identificaciones, mas co-conos: el espectro esta ordenado \\
-  & \texttt{hay\_cocono\_cong} & \texttt{esCoconoMod} \\
+  & \texttt{hay\_cocono\_cong} & \texttt{esCoconoMod} {\footnotesize(definición)} \\
   &  & \footnotesize co-cono modulo una congruencia declarada \\
   & \texttt{espectro} & \texttt{el\_espectro\_no\_es\_trivial} \\
   &  & \footnotesize los dos extremos difieren, luego hay algo que elegir en medio \\
   & \texttt{congruencia\_respeta\_certificados} & \texttt{no\_hay\_iso} \\
   &  & \footnotesize la congruencia DELGADA identifica morfismos que Lean demostro distintos: no es una simplificacion, es una identificacion falsa \\
 \midrule \multicolumn{3}{l}{\textit{patterns.py}} \\
-  & \texttt{hay\_cluster} & \texttt{Conectados} \\
+  & \texttt{hay\_cluster} & \texttt{Conectados} {\footnotesize(definición)} \\
   &  & \footnotesize cluster dirigido P->Q: toda componente de P alcanza alguna de Q (todo-existe) \\
-  & \texttt{decomposiciones\_de} & \texttt{Descomposicion} \\
+  & \texttt{decomposiciones\_de} & \texttt{Descomposicion} {\footnotesize(definición)} \\
   &  & \footnotesize los patrones cuyo colimite es el objeto; que haya varios es el MP \\
   & \texttt{verify\_multiplicity\_principle} & \texttt{multiplicidad\_necesaria\_para\_complejidad} \\
   &  & \footnotesize sin Principio de Multiplicidad todo compuesto de simples es simple: MP es condicion NECESARIA de la complejidad, no un adorno sobre robustez \\
@@ -168,7 +181,7 @@ Total auditado & 63 & 100 \\
   & \texttt{compute\_complexity\_order (multi)} & \texttt{hierarchy\_well\_founded\_multi} \\
   &  & \footnotesize con varias descomposiciones, el MAXIMO converge; asignar oscilaba \\
 \midrule \multicolumn{3}{l}{\textit{patterns.py}} \\
-  & \texttt{son\_homologos} & \texttt{Homologos} \\
+  & \texttt{son\_homologos} & \texttt{Homologos} {\footnotesize(definición)} \\
   &  & \footnotesize homologia de Ehresmann: mismo colimite \\
   & \texttt{find\_homologous\_patterns} & \texttt{colimite\_unico} \\
   &  & \footnotesize el colimite de un patron es unico, luego la homologia esta bien definida \\
@@ -186,7 +199,7 @@ Total auditado & 63 & 100 \\
 \midrule \multicolumn{3}{l}{\textit{fibracion.py}} \\
   & \texttt{levantar} & \texttt{cartesiano\_unico} \\
   &  & \footnotesize el levantamiento cartesiano es unico salvo equivalencia \\
-  & \texttt{verificar\_fibracion} & \texttt{EsFibracion} \\
+  & \texttt{verificar\_fibracion} & \texttt{EsFibracion} {\footnotesize(definición)} \\
   &  & \footnotesize todo b' <= pi(e) se levanta cartesianamente a e \\
   & \texttt{verificar\_fibracion (para que sirve)} & \texttt{reindexado\_monotono} \\
   &  & \footnotesize en una fibracion cada flecha de la base induce una aplicacion MONOTONA fibra(b) -> fibra(b'): la manera de trasladar una pregunta de un area a otra \\
@@ -195,7 +208,7 @@ Total auditado & 63 & 100 \\
   & \texttt{verificar\_fibracion (no es vacuo)} & \texttt{no\_toda\_monotona\_es\_fibracion} \\
   &  & \footnotesize hay monotonas que NO son fibracion: contraejemplo finito, sin el comprobar la condicion no distinguiria nada \\
 \midrule \multicolumn{3}{l}{\textit{evolution.py}} \\
-  & \texttt{TransitionFunctor} & \texttt{comp} \\
+  & \texttt{TransitionFunctor} & \texttt{comp} {\footnotesize(definición)} \\
   &  & \footnotesize funtor parcial entre instantaneas: none = objeto eliminado \\
   & \texttt{compose} & \texttt{comp\_assoc} \\
   &  & \footnotesize la composicion de transiciones es asociativa \\
@@ -272,9 +285,10 @@ entero \texttt{scripts/emergencia\_de\_ehresmann.py} da cero emergentes; en 2 de
 \begin{itemize}
 \item \texttt{scripts/auditar\_respaldo\_lean.py} — la auditoría; genera el JSON.
 \item \texttt{scripts/generar\_reporte\_respaldo.py} — genera este documento.
-\item \texttt{tests/test\_respaldo\_lean.py} — falla si el mapeo se rompe o si
-      el respaldo retrocede.
-\item \texttt{MetamathProver/CategoryFoundations/} — 341 declaraciones.
+\item \texttt{tests/test\_respaldo\_lean.py} — falla si el mapeo se rompe, si
+      el respaldo retrocede o si un \texttt{lake build} roto se lee como
+      «ningún \texttt{sorry}».
+\item \texttt{MetamathProver/CategoryFoundations/} — 367 declaraciones.
 \end{itemize}
 
 \end{document}

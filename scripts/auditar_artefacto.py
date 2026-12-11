@@ -91,6 +91,19 @@ VERDAD = {
     "ranker acc": 100 * tr["accuracy"], "ranker base": 100 * tr["baseline_mayoritaria"],
     "viajes pares": vi["pares"], "viajes con": vi["con_viaje"],
     "viajes tasa%": 100 * vi["tasa"], "viajes nulo%": 100 * vi["nulo_base_directa"],
+    # LO QUE SE COMPARA CON EL AZAR desde el 11-12-2026: los pares no mutuos.
+    # El nulo bruto es bajo porque al barajar casi todos los pares son mutuos,
+    # y la fila de la fibración llegó a dibujarse 3,4x cuando es 0,53x.
+    "fibracion nm%": 100 * fi.get("tasa_en_no_mutuos", 0),
+    "fibracion nulo nm%": 100 * fi.get("nulo_en_no_mutuos", 0),
+    "fibracion ventaja nm": fi.get("ventaja_en_no_mutuos") or 0,
+    "viajes nm%": 100 * vi.get("tasa_en_no_mutuos", 0),
+    "viajes nulo nm%": 100 * vi.get("nulo_en_no_mutuos", 0),
+    "viajes ventaja nm": vi.get("ventaja_en_no_mutuos") or 0,
+    # de los viajes de la base directa, los que la base cerrada da como el
+    # `EsCartesiano` de Lean (11-12-2026): el documento decía «los
+    # levantamientos que existen» sin decir que solo estos lo son
+    "viajes cartesianos": vi.get("cartesianos_en_la_cerrada", 0),
     "estados objetos": es["objetos"], "estados flechas": es["flechas"],
     "estados paralelas": es["paralelas"], "estados ramifican": es["estados_que_ramifican"],
     "estados al terminal": es["flechas_al_terminal"],
@@ -170,6 +183,14 @@ PARES = [
     ("fibracion nulo", ("%s %%" % _c(V["fibracion nulo%"]),)),
     ("fibracion pares", ("%d de %d pares" % (V["fibracion levantados"], V["fibracion pares"]),
                          "%d pares" % V["fibracion pares"])),
+    ("fibracion no mutuos", ("%s %%" % _c(V["fibracion nm%"]),)),
+    ("fibracion nulo no mutuos", ("%s %%" % _c(V["fibracion nulo nm%"]),)),
+    ("fibracion razon no mutuos", ("%s×" % _c(V["fibracion ventaja nm"], 2),)),
+    ("viajes con", ("%d levantamientos" % V["viajes con"],)),
+    ("viajes no mutuos", ("%s %%" % _c(V["viajes nm%"]),)),
+    ("viajes nulo no mutuos", ("%s %%" % _c(V["viajes nulo nm%"]),)),
+    ("viajes razon no mutuos", ("%s×" % _c(V["viajes ventaja nm"], 2),)),
+    ("viajes cartesianos", ("sólo %d son cartesianos" % V["viajes cartesianos"],)),
     ("morf de orden", ("%d morfismos de orden" % V["morf de orden"],)),
     ("cruzan", ("%d de %d" % (V["cruzan de area"], V["morf de orden"]),
                 "%d cruzan" % V["cruzan de area"])),
@@ -556,7 +577,11 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "El aparato triplica al modelo", "4 de 20 · 20 %", "12 de 20 · 60 %",
           "no se ve a n=20", "dieciséis veces y media",
           # el lazo antes de la curación del 29-10-2026 (78 + 3 + 26 = 107)
-          "certifica hoy 106 flechas"]
+          "certifica hoy 106 flechas",
+          # las razones brutas del 11-12-2026, que mezclaban pares mutuos (el
+          # azar los tiene a montones), y los viajes con el orden de todas las
+          # flechas: nunca llegaron a un commit, pero se escribieron ese día
+          "163 levantamientos", "1,49×", "4,28×", "3,4×"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

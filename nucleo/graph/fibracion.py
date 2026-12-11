@@ -102,18 +102,27 @@ def levantar(pi: Funtor, graph, e: str, base: str, tipos=None) -> Levantamiento:
     # candidatos: x ≤ e con π(x) ≼ base. Se usa `≼` y no `=` porque la
     # propiedad universal de Lean cuantifica sobre `π x ≤ b'`, no sobre
     # `π x = b'`: el mayor tiene que dominar también a los de más abajo.
+    #
+    # Y `e` MISMO ES UN CANDIDATO si π(e) ≼ base: `universal` cuantifica sobre
+    # todo `x ≤ e`, también x = e. Hasta el 11-12-2026 se le dejaba fuera
+    # (`s.id != e`), y eso es una condición más floja que la de Lean: cuando
+    # base y π(e) son equivalentes y distintas (la componente de 21 áreas), la
+    # universal obliga a e ≤ e' ≤ e, y en un orden parcial e' = e, que vive en
+    # otra fibra. No hay levantamiento, y aquí se contaban 6 de 24.
     abajo_de_base = {a for a in pi.codominio.objetos
                      if a == base or base in pi.codominio.alcanzables_desde(a)}
     cand = [s.id for s in graph.skills
             if pi.en_objetos.get(s.id) in abajo_de_base
-            and s.id != e and leq(s.id, e)]
+            and leq(s.id, e)]
 
     soporte = [x for x in cand if pi.en_objetos.get(x) == base]
     r = Levantamiento(objeto=e, base=base, candidatos=len(cand),
                       soporte=len(soporte))
     # SIN SOPORTE es el caso importante y hay que nombrarlo aparte: no es que
     # el levantamiento salga mal, es que la base afirma `b' ≼ b` y ni un solo
-    # skill de `b'` está por debajo de `e`. Ocurre en 801 de los 860 pares.
+    # concepto de `b'` está por debajo de `e`. Ocurre en 6 308 de los 7 032 pares
+    # (`data/fibracion_del_grafo.json`, 11-12-2026; en septiembre, con el
+    # grafo de entonces, eran 801 de 860).
     #
     # Y NO SE ARREGLA AÑADIENDO MORFISMOS QUE CRUCEN DE ÁREA, aunque lo
     # parezca. La base se construye como la imagen de las flechas y se cierra
@@ -121,8 +130,9 @@ def levantar(pi: Funtor, graph, e: str, base: str, tipos=None) -> Levantamiento:
     # COMPONENTE FUERTEMENTE CONEXA DE 21 DE LAS 23: la base no es un orden,
     # es un preorden con una clase de equivalencia gigante. Y la clausura es
     # monótona, así que una arista nueva sólo puede AÑADIR relaciones —
-    # comprobado: con 60 aristas cruzadas más la clausura pasa del 91 % al
-    # 100 % y la componente se traga las 23 áreas.
+    # comprobado en 200 barajas al azar: con 60 aristas cruzadas más, la
+    # clausura pasa del 91 % al 100 % —y la componente se traga las 23
+    # áreas— en 189 de ellas; con 10, en 39. En ninguna baja.
     #
     # Los ciclos son matemática correcta: Algebra→Analysis por teoría
     # espectral y Analysis→Algebra por espacios con producto interior.
@@ -154,10 +164,30 @@ class InformeFibracion:
     por_motivo: dict = field(default_factory=dict)
     fallos: list = field(default_factory=list)
     fibras: dict = field(default_factory=dict)
+    #: pares (e, b') en que la base pone TAMBIÉN π(e) ≼ b': áreas MUTUAS. Ahí,
+    #: con un orden sin ciclos, no hay levantamiento posible —la universal,
+    #: con y = e, obliga a e ≤ e' ≤ e, y e' vive en otra fibra—. Se cuentan
+    #: aparte desde el 11-12-2026: en el grafo son el 88 % de los pares y con
+    #: las áreas barajadas el 98 %, así que la tasa bruta, comparada con su
+    #: nulo, mide cuántos pares mutuos tiene cada base, no la fibración.
+    pares_mutuos: int = 0
+    levantados_en_mutuos: int = 0
+    #: los pares que SÍ se levantan, como (e, b', levantamiento cartesiano).
+    #: Se guardan desde el 11-12-2026: sin ellos, que los viajes marcados
+    #: `cartesiano` sean ESTOS pares —y no solo otros tantos— no se podía
+    #: comprobar desde los ficheros, solo volviendo a calcular.
+    levantamientos: list = field(default_factory=list)
 
     @property
     def tasa(self) -> float:
         return self.levantados / self.pares if self.pares else 0.0
+
+    @property
+    def tasa_en_no_mutuos(self) -> float:
+        """La tasa en los pares donde un levantamiento es posible: la que se
+        compara con el nulo."""
+        n = self.pares - self.pares_mutuos
+        return (self.levantados - self.levantados_en_mutuos) / n if n else 0.0
 
     @property
     def es_fibracion(self) -> bool:
@@ -189,11 +219,16 @@ def verificar_fibracion(pi: Funtor, graph, tipos=None,
                  if b != a and a in pi.codominio.alcanzables_desde(b)]
         if not incluir_base:
             abajo = [b for b in abajo if b != OBJETO_BASE]
+        arriba = pi.codominio.alcanzables_desde(a)
         for b in abajo:
             inf.pares += 1
+            mutuo = b in arriba
+            inf.pares_mutuos += mutuo
             r = levantar(pi, graph, s.id, b, tipos)
             if r:
                 inf.levantados += 1
+                inf.levantados_en_mutuos += mutuo
+                inf.levantamientos.append((s.id, b, r.cartesiano))
             else:
                 clave = r.motivo.split(" ")[0] + " " + r.motivo.split(" ")[1] \
                     if " " in r.motivo else r.motivo

@@ -11,18 +11,24 @@ teoremas de reindexado no dependen de ningún axioma). El orden de trabajo del
 proyecto —primero Lean, después Python— se siguió: los teoremas se
 demostraron antes de escribir `nucleo/graph/fibracion.py`.
 
-EL ÚLTIMO TEST ES EL QUE IMPORTA. Fija el diagnóstico medido sobre el grafo
-real: sólo 29 de 230 morfismos de orden cruzan de área, y el 93 % de los pares
-no tiene ni un skill del área de abajo por debajo. Está escrito para FALLAR si
-alguien añade morfismos que crucen, y obligar así a volver a medir.
+EL TEST QUE IMPORTA ES `test_el_cuello_de_botella_son_los_morfismos_QUE_CRUZAN`.
+Está escrito para FALLAR si alguien añade morfismos que crucen de área, y
+obligar así a volver a medir. Cuenta sobre el grafo de `build_skill_graph()`
+—el reconstruido que cargan los tests, no el que monta `Nucleo.initialize()`—:
+44 de 295 morfismos de orden cruzan de área, el 14,9 %. En el del sistema, que
+mide `scripts/fibracion_del_grafo.py`, son 116 de 729, el 15,9 %, y en 6 308
+de los 7 032 pares (el 89,7 %) no hay ni un concepto del área de abajo por debajo
+(`data/fibracion_del_grafo.json`, 11-12-2026).
 
-Y CUIDADO CON LA LECTURA, porque durante un tiempo fue la contraria. De ese
-93 % se concluyó que «faltan morfismos que crucen de área», y es FALSO:
-`scripts/base_no_es_un_orden.py` mide que las flechas directas entre áreas
-forman una componente fuertemente conexa de 21 de las 23 —la base no es un
-orden, es un preorden con una clase de equivalencia gigante— y que la clausura
-transitiva es monótona, así que añadir aristas sólo puede empeorarlo: con 60
-más, la clausura pasa del 91 % al 100 % de las relaciones posibles.
+Y CUIDADO CON LA LECTURA, porque durante un tiempo fue la contraria. De esa
+falta de soporte —entonces, el 93 % de los pares— se concluyó que «faltan
+morfismos que crucen de área», y es FALSO: `scripts/base_no_es_un_orden.py`
+mide que las flechas directas entre áreas forman una componente fuertemente
+conexa de 21 de las 23 —la base no es un orden, es un preorden con una clase
+de equivalencia gigante— y que la clausura transitiva es monótona, así que
+añadir aristas sólo puede empeorarlo: con 60 más al azar, la clausura pasa del
+91 % al 100 % de las relaciones posibles en 189 de 200 barajas, y en ninguna
+baja.
 
 O sea que si este test falla porque alguien añadió morfismos cruzados, lo
 primero que hay que mirar es si la base sigue siendo un orden, no si la tasa
@@ -114,6 +120,30 @@ class TestLevantamiento:
         assert r.soporte == 0
         assert "no hay ningun skill" in r.motivo
 
+    def test_e_mismo_cuenta_en_la_universal(self):
+        """Regresión del 11-12-2026. La `universal` de `EsCartesiano`
+        cuantifica sobre todo `y ≤ e` con `π y ≤ b'`, y eso incluye y = e.
+
+            a1 ──▶ b1        b2 ──▶ a2
+
+        La base dice A ≼ B (por a1 → b1) y B ≼ A (por b2 → a2): dos áreas
+        equivalentes y distintas, como las de la componente de 21. `a1` vive
+        en A y está debajo de `b1`, pero no es cartesiano: la universal, con
+        y = b1, le exige b1 ≤ a1, y no vale. Hasta el 11-12-2026 `levantar`
+        dejaba fuera a `e` (`s.id != e`) y aquí devolvía `a1`."""
+        g = SkillCategory()
+        for sid, area in [("a1", "A"), ("b1", "B"), ("b2", "B"), ("a2", "A")]:
+            g.add_skill(_skill(sid, area))
+        g.add_morphism("a1", "b1", MorphismType.DEPENDENCY)
+        g.add_morphism("b2", "a2", MorphismType.DEPENDENCY)
+        pi = construir_funtor(g)
+        assert "B" in pi.codominio.alcanzables_desde("A")      # A ≼ B
+        assert "A" in pi.codominio.alcanzables_desde("B")      # B ≼ A
+        r = levantar(pi, g, "b1", "A", ORD)
+        assert not r, "a1 no domina a b1, y la universal lo exige con y = b1"
+        assert r.soporte == 1, "a1 sí está debajo: hay soporte, no domina"
+        assert "el mayor vive en B" in r.motivo
+
 
 class TestVerificacion:
 
@@ -135,6 +165,62 @@ class TestVerificacion:
         inf = verificar_fibracion(pi, cadena, tipos=ORD)
         for _e, b, _m, _n in inf.fallos:
             assert b != OBJETO_BASE
+
+    def test_los_pares_mutuos_se_cuentan_aparte(self):
+        """11-12-2026. En un par mutuo no hay levantamiento posible con un
+        orden sin ciclos, y barajar las áreas vuelve mutuos el 98 % de los
+        pares: la tasa bruta, contra su nulo, mide eso y no la fibración.
+
+            base_a ──▶ medio_a ──▶ cima_b        c1 ──▶ b2     b3 ──▶ c2
+
+        Base cerrada: A ≼ B ⇄ C, y A ≼ C por clausura. Los tres de B dan un
+        par hacia A (no mutuo) y otro hacia C (mutuo); los dos de C, uno hacia
+        A (no mutuo) y otro hacia B (mutuo): 10 pares, 5 mutuos. Solo
+        `cima_b → A` se levanta (en `medio_a`)."""
+        g = SkillCategory()
+        for sid, area in (("base_a", "A"), ("medio_a", "A"), ("cima_b", "B"),
+                          ("b2", "B"), ("b3", "B"), ("c1", "C"), ("c2", "C")):
+            g.add_skill(_skill(sid, area))
+        for x, y in (("base_a", "medio_a"), ("medio_a", "cima_b"),
+                     ("c1", "b2"), ("b3", "c2")):
+            g.add_morphism(x, y, MorphismType.DEPENDENCY)
+        inf = verificar_fibracion(construir_funtor(g), g, tipos=ORD)
+        assert (inf.pares, inf.pares_mutuos) == (10, 5)
+        assert (inf.levantados, inf.levantados_en_mutuos) == (1, 0)
+        assert inf.tasa == pytest.approx(1 / 10)
+        assert inf.tasa_en_no_mutuos == pytest.approx(1 / 5)
+
+
+class TestElNuloDeLaFibracion:
+    """Lo que se compara con el azar, y que cuadre (11-12-2026).
+
+    Hasta ese día `data/fibracion_del_grafo.json` solo traía la tasa bruta y
+    su nulo. Arreglada la condición universal de `levantar`, el nulo bruto se
+    hundió al 0,08 % —el 98 % de sus pares son mutuos, y ahí no se levanta
+    nada—, y la tasa del grafo, el 0,26 %, pasó a parecer 3,4 veces el azar.
+    En los pares no mutuos el grafo levanta MENOS que el azar."""
+
+    def test_el_fichero_trae_la_comparacion_en_pares_no_mutuos(self):
+        import io
+        import json
+        import pathlib
+        p = (pathlib.Path(__file__).resolve().parent.parent / "data"
+             / "fibracion_del_grafo.json")
+        if not p.exists():
+            pytest.skip("falta la medicion; correr scripts/fibracion_del_grafo.py")
+        d = json.load(io.open(p, encoding="utf-8"))
+        assert "ventaja_en_no_mutuos" in d, (
+            "fibracion_del_grafo.json no trae la comparacion en pares no "
+            "mutuos: correr scripts/fibracion_del_grafo.py")
+        n = d["pares"] - d["pares_mutuos"]
+        assert abs((d["levantados"] - d["levantados_en_mutuos"]) / n
+                   - d["tasa_en_no_mutuos"]) < 1e-3
+        t = d["nulo_tasas_en_no_mutuos"]
+        media = sum(t) / len(t)
+        assert abs(media - d["nulo_en_no_mutuos"]) < 1e-3
+        if d["ventaja_en_no_mutuos"] is not None:
+            assert abs(d["tasa_en_no_mutuos"] / media
+                       - d["ventaja_en_no_mutuos"]) < 0.01
 
 
 class TestReindexado:
@@ -161,7 +247,10 @@ class TestReindexado:
 
 
 class TestElGrafoReal:
-    """El diagnóstico medido, y el guardián que obliga a re-medirlo."""
+    """El diagnóstico medido, y el guardián que obliga a re-medirlo.
+
+    «Real» quiere decir aquí el de `build_skill_graph()`, no el del sistema:
+    ver el docstring del módulo y `scripts/fibracion_del_grafo.py`."""
 
     @pytest.fixture(scope="class")
     def real(self):
@@ -180,9 +269,11 @@ class TestElGrafoReal:
         assert verificar_functorialidad(pi, g)["es_funtor"]
 
     def test_el_cuello_de_botella_son_los_morfismos_QUE_CRUZAN(self, real):
-        """Medido: 29 de 230 morfismos de orden cruzan de área, y esos 29
-        generan 74 relaciones entre áreas por clausura transitiva. De ahí que
-        el 93 % de los pares no tenga soporte y la tasa sea del 0,3 %.
+        """Medido sobre `build_skill_graph()`: 44 de 295 morfismos de orden
+        cruzan de área, el 14,9 %. En el grafo del sistema son 116 de 729
+        (el 15,9 %); su base tiene 73 flechas directas y 462 relaciones tras
+        la clausura transitiva, y la tasa de levantamiento es del 0,26 %
+        (`data/fibracion_del_grafo.json`, 11-12-2026).
 
         ESTE TEST ESTÁ ESCRITO PARA FALLAR SI EL GRAFO MEJORA. Si alguien
         añade morfismos que crucen de área —que es justo lo que hace falta
@@ -203,7 +294,7 @@ class TestElGrafoReal:
         assert total > 100, "el grafo real no se cargó"
         assert cruzan / total < 0.20, (
             "los morfismos que cruzan de área han subido a %.1f %% (eran el "
-            "12,6 %%). Vuelve a correr scripts/fibracion_del_grafo.py: la "
+            "14,9 %% el 11-12-2026). Vuelve a correr scripts/fibracion_del_grafo.py: la "
             "conclusión sobre la fibración puede haber cambiado."
             % (100 * cruzan / total))
 

@@ -1,19 +1,23 @@
 # -*- coding: utf-8 -*-
 """Por que pi no es una fibracion, y por que añadir morfismos NO lo arregla.
 
-EL DIAGNOSTICO QUE FALTABA. `fibracion_del_grafo.py` mide que solo 3 de 860
-pares admiten levantamiento cartesiano —0,3 %, peor que el 6,1 % del azar— y
-apunta a que «la base afirma de mas». La conclusion que se saco de ahi fue que
-faltaban morfismos que cruzaran de area. Este script muestra que esa conclusion
-es FALSA, y por que.
+EL DIAGNOSTICO QUE FALTABA. El 07-09-2026 `fibracion_del_grafo.py` medía que
+solo 3 de 860 pares admitían levantamiento cartesiano —0,3 %, peor que el 6,1 %
+del azar— y apuntaba a que «la base afirma de mas». La conclusion que se saco de
+ahi fue que faltaban morfismos que cruzaran de area. Este script muestra que esa
+conclusion es FALSA, y por que. (Hoy, con la condicion universal de Lean entera
+—x = e incluido, 11-12-2026—, son 18 de 7 032, el 0,26 %, frente al 0,08 % del
+azar: sigue sin ser fibracion, y el azar levanta aun menos.)
 
 LA CAUSA. La base se construye como la imagen de las flechas del grafo y luego
 se cierra transitivamente. Las flechas directas entre areas forman una
 COMPONENTE FUERTEMENTE CONEXA de 21 de las 23 areas: Algebra depende de
 Analysis (teoria espectral) y Analysis depende de Algebra (espacios con
 producto interior); CategoryTheory depende de Algebra (algebra homologica) y
-Algebra de CategoryTheory (categorias abelianas). Al cerrar, esas 73 relaciones
-directas se convierten en 462 de las 506 posibles: el 91 %.
+Algebra de CategoryTheory (categorias abelianas). Al cerrar, esas relaciones
+directas —66 con las flechas de dependencia; 73 con todas las de orden, que es
+la base de `fibracion.py`— se convierten en 462 de las 506 posibles: el 91 %,
+con las dos.
 
 Una base asi NO ES UN ORDEN. Es un preorden con una clase de equivalencia
 gigante, y sobre ella la condicion de fibracion exige que TODO objeto de
@@ -24,7 +28,9 @@ Y POR ESO AÑADIR ARISTAS NO PUEDE AYUDAR. La clausura transitiva es monotona:
 una arista nueva solo puede AÑADIR relaciones a la base, nunca quitarlas. Meter
 mas morfismos que crucen de area agranda la componente fuertemente conexa y
 empeora el problema. El script lo comprueba: añade las aristas cruzadas que
-faltan y vuelve a medir.
+faltan y vuelve a medir, en 200 barajas y con las dos bases. Hasta el 11-12-2026
+lo hacia con UNA baraja, y las paginas daban su resultado —«con +10 la clausura
+llega al 100 %»— como regla: pasa en una de cada cinco.
 
 LOS CICLOS SON MATEMATICA, NO ERRORES. Es el mismo hallazgo que ya dio
 `areas_por_estructura.py` sobre la taxonomia de Mathlib —una mega-area con 918
@@ -200,8 +206,68 @@ def main():
         comp2 = componentes_fuertes(nodos, prueba)
         g2 = collections.Counter(comp2.values())
         print("     +%2d aristas cruzadas -> clausura %3d (%.0f %%) · mayor"
-              " componente %d areas"
+              " componente %d areas   (una baraja, semilla 20260907)"
               % (k, len(c2), 100.0 * len(c2) / posibles, max(g2.values())))
+
+    # LA BASE DE LA FIBRACION Y MUCHAS BARAJAS (11-12-2026). La base que usa
+    # `fibracion.py` —la de `construir_funtor`— es la imagen de TODAS las flechas
+    # de orden (`en_orden`), no solo de DEPENDENCY: 73 relaciones directas y ocho
+    # ciclos en vez de 66 y seis, con la misma clausura y la misma componente. Y
+    # el «+10 -> 100 %» de arriba es UNA baraja: aqui se cuentan 200, con las dos
+    # bases, y no hay una cifra sola sino cuantas barajas llenan la clausura.
+    directas_orden, testigos_orden = collections.Counter(), {}
+    for m in g.morphisms:
+        if not g.en_orden(m, SkillCategory.ORDER_MORPHISMS):
+            continue
+        x = pi.en_objetos.get(m.source_id)
+        y = pi.en_objetos.get(m.target_id)
+        if not x or not y or x == y:
+            continue
+        directas_orden[(x, y)] += 1
+        testigos_orden.setdefault((x, y), (m.source_id, m.target_id))
+    nodos_o = sorted({a for p in directas_orden for a in p})
+    ady_o = collections.defaultdict(set)
+    for (x, y) in directas_orden:
+        ady_o[x].add(y)
+    cer_o = clausura(nodos_o, ady_o)
+    comp_o = componentes_fuertes(nodos_o, ady_o)
+    mayor_o = max(collections.Counter(comp_o.values()).values())
+    ciclos_o = sorted("%s <-> %s" % (x, y) for (x, y) in directas_orden
+                      if (y, x) in directas_orden and x < y)
+
+    BARAJAS = 200
+
+    def barajas_que_llenan(nod, dirs):
+        """{k: cuantas de las BARAJAS llevan la clausura al 100 % con k flechas más}."""
+        base = collections.defaultdict(set)
+        for (x, y) in dirs:
+            base[x].add(y)
+        pos = len(nod) * (len(nod) - 1)
+        libres = [(x, y) for x in nod for y in nod if x != y and (x, y) not in dirs]
+        out = {}
+        for k in (10, 30, 60):
+            llenas = 0
+            for semilla in range(BARAJAS):
+                f = list(libres)
+                random.Random(semilla).shuffle(f)
+                prueba = collections.defaultdict(set)
+                for a, v in base.items():
+                    prueba[a] = set(v)
+                for (x, y) in f[:k]:
+                    prueba[x].add(y)
+                llenas += len(clausura(nod, prueba)) == pos
+            out[str(k)] = llenas
+        return out
+
+    llenan = {"dependencia": barajas_que_llenan(nodos, directas),
+              "orden": barajas_que_llenan(nodos_o, directas_orden)}
+    print()
+    print("  Con todas las flechas de orden (la base de la fibracion): %d directas,"
+          " clausura %d, componente de %d, %d ciclos"
+          % (len(directas_orden), len(cer_o), mayor_o, len(ciclos_o)))
+    print("  En %d barajas, cuantas llevan la clausura al 100 %%:" % BARAJAS)
+    for b, d in llenan.items():
+        print("     %-12s %s" % (b, "  ".join("+%s: %d" % kv for kv in d.items())))
 
     print()
     print("  Conclusion: la fibracion no falla por falta de datos. Falla")
@@ -223,6 +289,18 @@ def main():
         "ciclos_de_ida_y_vuelta": sorted(
             "%s <-> %s" % (x, y) for (x, y) in directas
             if (y, x) in directas and x < y),
+        # lo de arriba es la base de las flechas de DEPENDENCY; esta, la de
+        # todas las flechas de orden, la que usa `fibracion.py` (11-12-2026)
+        "con_todas_las_flechas_de_orden": {
+            "areas": len(nodos_o),
+            "relaciones_directas": len(directas_orden),
+            "relaciones_tras_clausura": len(cer_o),
+            "mayor_componente_fuerte": mayor_o,
+            "ciclos_de_ida_y_vuelta": ciclos_o,
+        },
+        # cuantas de 200 barajas llevan la clausura al 100 % con k flechas
+        # cruzadas mas, por base (semillas 0..199)
+        "flechas_al_azar": {"barajas": BARAJAS, "llenan_la_clausura": llenan},
     }, ensure_ascii=False, indent=1))
     print()
     print("-> %s" % SALIDA)

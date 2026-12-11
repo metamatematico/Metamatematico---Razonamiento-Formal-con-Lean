@@ -908,6 +908,13 @@ class ColimitBuilder:
         refuta, una de las dos implementaciones esta mal, y el aviso sale en
         el log en vez de quedarse en un colimite afirmado de mas.
 
+        Y HAY UN CASO EN QUE DISCREPAN (11-12-2026): cuando una componente
+        domina a las demas (a->b en {a, b}). Lean cuenta la identidad en el
+        co-cono y refuta el apice nuevo, porque el supremo es b; Python no,
+        porque `_find_compatible_targets` usa `reachable_from`, que excluye a
+        la propia componente, y acepta. Ahi acierta Lean. Arreglar el Python
+        cambia tres tests que fijan la conducta actual: pendiente de decidir.
+
         CUESTA UN COMPILADO, entre 1 y 15 segundos segun el caso, asi que no
         corre sola: hay que pedirla con `build_colimit(..., con_lean=True)`.
         Refutar es barato —`decide` para en el primer contraejemplo— y

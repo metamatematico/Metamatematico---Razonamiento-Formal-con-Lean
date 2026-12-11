@@ -52,10 +52,15 @@ ETAPAS_TEXTO = (
      "el paso con lo que tiene delante: las hipótesis, lo citado y los pasos que usa",
      "no"),
     ("Decidir cada paso", "Lean (una sesión abierta)",
-     "prueba tácticas en un orden fijo y busca contraejemplos", "no"),
+     "prueba tácticas en un orden fijo y busca contraejemplos (con nociones abstractas, "
+     "un contramodelo)", "no"),
+    # 11-12-2026: decía «1 llamada más (y otra si no sirvió)», y pueden ser 4: dos
+    # vueltas de `enlace.pedir_enlaces`, cada una por `lectura.pedir_json`, que
+    # reintenta si la respuesta no se lee
     ("Unir pasos sobre nociones que Mathlib no tiene", "el modelo",
      "escribe el hecho que tu texto usa ahí; Lean vuelve a decidir con él. Solo si hace "
-     "falta", "1 llamada más (y otra si no sirvió)"),
+     "falta", "1 llamada más para todos esos pasos a la vez, y otra con lo que no "
+     "sirvió (cada una, 2 si la respuesta no se puede leer)"),
     ("Confirmarlo todo", "Lean (un fichero)",
      "compila desde cero todo lo encontrado y audita los axiomas de cada declaración",
      "no"),
@@ -138,10 +143,12 @@ _SIN_MODELO = {
 #: lo que no se hace en NINGUNA revisión: el PDF lo dice una vez, no con cada prueba
 GENERALES = (_QUITADO["nombre"], _SIN_REPARAR["nombre"], _SIN_MODELO["nombre"])
 
-#: cómo se lee la tabla del orden de decisión
+#: cómo se lee la tabla del orden de decisión. Hasta el 11-12-2026 decía «el mismo para
+#: todos los pasos», y con nociones abstractas 6, 7 y 8 cambian (`decidir`, docstring)
 INTRO_ORDEN = ("Para cada paso, Lean intenta esto en este orden y se queda con lo primero "
-               "que basta. El orden es fijo: no lo elige ningún modelo, y es el mismo para "
-               "todos los pasos y todas las pruebas.")
+               "que basta. El orden es fijo: no lo elige ningún modelo, y es el mismo en "
+               "todas las pruebas. Solo cambia en los pasos que hablan de nociones "
+               "abstractas, y sus filas (6 a 8) dicen cómo.")
 
 _CLASES = {
     "afirma": ("afirmación", "afirmaciones"),
@@ -199,6 +206,26 @@ def _gasto(rev: dict) -> dict:
     if lect and lect not in tramos:
         tramos.insert(0, lect)
     return gasto_total(tramos) if tramos else {}
+
+
+def gasto_de_todo(lecturas: dict, hechas) -> dict:
+    """Lo que gastó todo lo revisado de un documento: las lecturas de la sesión, que
+    la página paga aparte y antes de revisar, y cada revisión hecha con su lectura
+    cuando no es una de esas —la de una revisión recuperada del disco—, sin contar
+    dos veces la que ya va en su `gasto`. `lecturas` es {número de la pieza: lectura}
+    y `hechas`, [(pieza, revisión)]. POR QUÉ (10-12-2026): tras «Recuperar» las
+    lecturas no estaban en la sesión, y «Lo que gastó todo» quedaba por debajo de la
+    suma de «Lo que costó esta prueba»."""
+    from nucleo.documento import gasto_total
+    tramos = [(l or {}).get("gasto") for l in lecturas.values()]
+    for pieza, rev in hechas:
+        propio = list((rev or {}).get("gasto") or [])
+        lect = ((rev or {}).get("lectura") or {}).get("gasto")
+        de_la_sesion = (lecturas.get(str((pieza or {}).get("numero"))) or {}).get("gasto")
+        if lect and lect != de_la_sesion and lect not in propio:
+            tramos.append(lect)
+        tramos += propio
+    return gasto_total(tramos)
 
 
 def _enlace_corrio(f: dict) -> bool:

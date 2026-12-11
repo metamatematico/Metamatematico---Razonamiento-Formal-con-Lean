@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-2088_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-2135_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -82,7 +82,7 @@ batió a su nulo y **ya no está en el código**. El detalle está en la
 ### La frontera del idioma
 
 Los seis pasos no llevan idioma propio: **lo llevan sus datos, y son todos
-ingleses** — las 4 796 palabras clave del grafo, los 183 433 hechos de Mathlib,
+ingleses** — las 4 805 palabras clave del grafo, los 183 433 hechos de Mathlib,
 los ejemplos few-shot de miniF2F y el propio Lean. Un alumno que escribe
 «¿Es 17 un número primo?» no toca ninguna de esas palabras.
 
@@ -546,18 +546,20 @@ calculan aparte (abajo).
 El estudiante aprende matemáticas en la narrativa de conjuntos: todo es un
 conjunto, un objeto unido a su complemento completa el universo, ZFC es el
 suelo. Lean construye sobre otra cosa —universos, tipos de función
-dependientes y tipos inductivos, con un núcleo de lógica intuicionista—, y
-Mathlib añade el axioma de elección, del que sale el tercero excluido
-(`Classical.em`, por el teorema de Diaconescu). Las dos narrativas no se
-excluyen: `MetamathProver/Verdad/Narrativa.lean` escribe cada hecho de la
+dependientes y tipos inductivos, con un núcleo de lógica intuicionista—, y el
+propio Lean declara en su preludio el axioma de elección (`Classical.choice`)
+y deduce de él, en `Init/Classical.lean`, el tercero excluido (`Classical.em`,
+por el teorema de Diaconescu); Mathlib lo usa con libertad. Las dos narrativas no
+se excluyen: `MetamathProver/Verdad/Narrativa.lean` escribe cada hecho de la
 conjuntista como un teorema de Lean, con la prueba más corta posible, y Lean
-dice de cada uno de qué axiomas depende. Entra en la compilación por defecto.
+dice de cada uno de qué axiomas depende su prueba. Entra en la compilación por
+defecto.
 
 ```bash
 python -m scripts.narrativa_en_lean   # -> data/narrativa.json
 ```
 
-| hecho de la narrativa | teorema | tercero excluido | axiomas |
+| hecho de la narrativa | teorema | su prueba usa el tercero excluido | axiomas |
 |---|---|---|---|
 | Un conjunto de elementos de `α` ES un predicado sobre `α` | `conjunto_es_predicado` | no | ninguno |
 | Pertenecer es cumplir el predicado | `pertenecer_es_cumplir` | no | ninguno |
@@ -575,13 +577,15 @@ python -m scripts.narrativa_en_lean   # -> data/narrativa.json
 | Infinito | `zfc_infinito` | no | `propext`, `Quot.sound` |
 | Regularidad | `zfc_regularidad` | **sí** | `propext`, `Classical.choice`, `Quot.sound` |
 
-3 de los 15 necesitan el tercero excluido. La frontera es la que el
-estudiante tiene que ver: `s ∩ sᶜ = ∅` es intuicionista y `s ∪ sᶜ = univ` no
-—para cada `x` hay que decidir si `x ∈ s`—; ocho de los nueve axiomas de ZFC
-son teoremas intuicionistas sobre `ZFSet`, y la regularidad no. Las pruebas
-son mínimas a propósito: las de Mathlib pasan casi siempre por estructuras
-clásicas, y `Set.inter_compl_self` depende de `Classical.choice` aunque su
-enunciado no lo necesite.
+3 de los 15 tienen una prueba que pasa por `Classical.choice`, que es
+por donde entra el tercero excluido. La frontera que el estudiante tiene que
+ver: la prueba de `s ∩ sᶜ = ∅` no lo usa y la de `s ∪ sᶜ = univ` sí —para cada
+`x` decide si `x ∈ s`—; de los 9 axiomas de ZF que hay aquí, 8
+tienen una prueba sin él; la de `zfc_regularidad` lo usa. `#print axioms` dice lo que la prueba usa,
+no lo que el enunciado necesita, y eso último aquí no está demostrado. Las
+pruebas son mínimas a propósito: las de Mathlib pasan casi siempre por
+estructuras clásicas, y `Set.inter_compl_self` depende de `Classical.choice`
+aunque su enunciado no lo necesite.
 
 ### La cadena de la prueba, paso a paso
 
@@ -855,10 +859,13 @@ Lo que la tanda movió en el grafo, además del vocabulario:
   2,09×: a `sets`, `monoids` o `partial-orders` los importa el 100 % de los
   módulos, así que su nulo es del 100 % y confirmarlas no dice nada, ni a favor
   ni en contra.
-- **Los viajes dejaron de estar por debajo del azar.** Su nulo iba escrito a
-  mano; medido, eran 108 de 1 439 contra un 8,3 % de azar (0,91×) y son 166 de
-  1 651 contra un 7,0 % (1,45×). Los nuevos los sostienen `sets` y la puerta
-  `area-ordertheory`.
+- **Los viajes pasaron de 0,91× a 1,45× en bruto (29-09-2026).** Su nulo iba
+  escrito a mano; medido, eran 108 de 1 439 contra un 8,3 % de azar (0,91×) y
+  pasaron a 166 de 1 651 contra un 7,0 % (1,45×). Los nuevos los sostienen `sets` y la
+  puerta `area-ordertheory`. (Esa razón la inflaban los pares mutuos, que al
+  barajar abundan y donde no hay viaje posible. Medidos el 11-12-2026 donde un
+  viaje es posible, son 161, sólo 18 cartesianos, y no se distinguen del azar:
+  `data/viajes.json` y la cabecera de `nucleo/graph/viaje.py`.)
 - **Queda un desajuste abierto.** `partial-orders` e `intervals` cuelgan de la
   puerta de `OrderTheory` pero declaran área `SetTheory`, porque ninguna
   categoría curada da `OrderTheory`. Es el desajuste que ya tenían otros 60
@@ -1244,7 +1251,7 @@ lo mismo acierta el 79 %.
 | Nombres de los nodos generados<br><sub>447 identificadores, preguntados al entorno de Lean</sub> | 221 existen | — | **226 no son un término** |
 | Revisión de sintaxis de la consulta<br><sub>23 243 enunciados de LeanWorkbook, todos correctos</sub> | 3,6 % falsos positivos<br>60,8 % de caza | 3,6 % (moneda) | **+57,3 puntos · aporta** |
 | N-gramas **+** rasgos del árbol → premisas<br><sub>22 117 enunciados · el 80,9 % es de LAS DOS juntas: los 68 rasgos añaden +4,1 puntos sobre los n-gramas solos (76,8 %)</sub> | 80,9 % cobertura | 56,6 % (los 6 más citados) | **1,43× · aporta** |
-| Fibración π : Conceptos → Áreas<br><sub>7032 pares (objeto, área debajo)</sub> | 0,3 % se levanta | 4,0 % (áreas al azar) | **peor que el azar** |
+| Fibración π : Conceptos → Áreas<br><sub>7032 pares (objeto, área debajo)</sub> | 0,26 % se levanta<br><sub>18 pares; 2,2 % donde es posible</sub> | 4,2 % donde es posible (áreas al azar, otra población)<br><sub>0,08 % en bruto, de 3 a 7 pares por baraja</sub> | **no es fibración** |
 
 ```bash
 python scripts/recuperacion_contra_proofnet.py    # vocabulario
@@ -1261,7 +1268,9 @@ Todas sin API salvo las dos últimas, y las campañas que graban lo que formaliz
 ### Respaldo formal
 
 ```
-62/63  operaciones del Python con teorema Lean que las respalda
+62/63  operaciones del Python con una declaración Lean que las respalda
+       (50 teoremas y 2 instancias; las otras 10 son definiciones, que
+        fijan la noción y no demuestran nada)
     0  sorry en todo el corpus (preguntado al compilador, no con grep)
   438  teoremas en 40 archivos Lean
 ```
@@ -1456,8 +1465,19 @@ que manda todo a un punto también cumple las dos leyes. La condición que dice
 que la base *sirve* es la de fibración, demostrada en
 `MetamathProver/CategoryFoundations/Fibracion.lean` (0 sorry).
 
-Sobre el grafo real **no se cumple**: 24 de 7032 pares (0,3 %), contra el 4,0 %
-de barajar las áreas al azar. Y la causa no es la que parecía.
+Sobre el grafo real **no se cumple**: se levantan 18 de 7032 pares (0,26 %).
+Los 18 salen de `Computability` y `NumberTheory`, las dos áreas que quedan
+fuera del ciclo que se explica abajo: dentro de él no se levanta ninguno.
+Contra el azar se compara donde un levantamiento es posible —los 820 pares que
+la base no hace mutuos—, y ahí el grafo levanta el 2,2 % y barajar las áreas el
+4,2 %, pero esos 820 pares salen todos de `NumberTheory` y `Computability`, y
+los de las barajas, de otras áreas: no es la misma población, y la comparación
+**no es concluyente**. El 0,08 % que el azar da en bruto es bajo solo
+porque, al barajar, el 98 % de los pares son mutuos, y en un par mutuo no hay
+levantamiento posible (`data/fibracion_del_grafo.json`, campos
+`*_en_no_mutuos`). (Hasta el 11-12-2026 se contaban 24, contra
+un 4,0 % del azar: `levantar` no probaba la condición universal con el propio
+objeto, y `EsCartesiano` sí la cuantifica.) Y la causa no es la que parecía.
 
 **La base no es un orden.** Se construye como la imagen de las flechas del
 grafo y luego se cierra transitivamente, y las flechas directas entre áreas
@@ -1482,8 +1502,11 @@ eso es falso: no todo concepto de álgebra depende de uno de probabilidad.
 
 **Añadir morfismos que crucen de área no puede arreglarlo**, y está
 comprobado: la clausura transitiva es monótona, así que una arista nueva sólo
-puede añadir relaciones. Con 60 aristas cruzadas más, la clausura llega al
-100 % y la componente se traga las 23 áreas.
+puede añadir relaciones. Con 60 aristas cruzadas más al azar, la clausura
+llega al 100 % —la componente se traga las 23 áreas— en 188 de 200 barajas;
+con 10, en 37. Eso es sobre la base de las dependencias, la de arriba; con
+todas las flechas de orden, que es la base de la fibración, salen 189 y 39
+(`data/base_no_es_un_orden.json`).
 
 Es el mismo hallazgo que dio `areas_por_estructura.py` sobre la taxonomía de
 Mathlib —una mega-área con 918 de 1 358 conceptos— con otro disfraz: **la
@@ -1650,7 +1673,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**2088 tests en 99 suites.** Los que más valen no comprueban que el código
+**2135 tests en 99 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1952,7 +1975,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           438 teoremas Lean · 40 archivos
-tests/                    2088 tests en 99 suites
+tests/                    2135 tests en 99 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```

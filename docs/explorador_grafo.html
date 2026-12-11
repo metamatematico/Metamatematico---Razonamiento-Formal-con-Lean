@@ -919,7 +919,7 @@ function pintarResumenLean(){
   if (D.verdad.narrativa)
     t += ' En <code>Narrativa.lean</code>, ' + D.verdad.narrativa.hechos + ' hechos de '
       + 'la narrativa conjuntista son teoremas de Lean, y ' + D.verdad.narrativa.clasicos
-      + ' necesitan el tercero excluido: s ∪ sᶜ = univ sí, s ∩ sᶜ = ∅ no.';
+      + ' tienen una prueba que usa el tercero excluido: la de s ∪ sᶜ = univ sí, la de s ∩ sᶜ = ∅ no.';
   ["grano", "teorema"].forEach(function(f){
     if (cc[f] && !cc[f].discrimina)
       t += ' Ojo: la relación de ' + f + ' no pasa la puerta —con ella la '

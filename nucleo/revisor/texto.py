@@ -119,6 +119,80 @@ def _grabar(rev: RevisionTexto, texto: str, nombre: str) -> None:
         logger.warning("revisor: no se grabó la revisión (%s)", e)
 
 
+#: las claves de una fila grabada que no son de la revisión (las pone `_grabar`)
+_DE_LA_FILA = ("ts", "nombre", "texto")
+
+
+def revisiones_grabadas(pedidas: dict, ruta: Optional[str] = None) -> dict:
+    """{clave: (ts, revisión)}: la ÚLTIMA revisión grabada de cada (nombre, texto).
+
+    `pedidas` es {clave: (nombre, texto)} con el mismo nombre y el mismo texto que
+    recibió `revisar_texto`; `revisión` es un `RevisionTexto.a_dict()`. Solo cuenta
+    una grabación con el MISMO texto: si el documento cambió, la de antes no vale.
+    No llama al modelo ni a Lean.
+
+    POR QUÉ (07-12-2026): cada revisión se graba al terminar, pero la página solo
+    enseñaba las de su sesión. Un documento de 24 pruebas tardó 2 h 15 min; el
+    navegador perdió la conexión antes del final, la sesión caducó, y la página quedó
+    en blanco con las 24 revisiones —5,73 $ medidos, lecturas incluidas— guardadas en
+    el disco."""
+    ruta = ruta or _ruta_grabacion()
+    if not pedidas or not os.path.exists(ruta):
+        return {}
+    # la página se vuelve a ejecutar con cada clic y el fichero crece (7 MB el 07-12):
+    # se relee solo si cambió el fichero o lo pedido
+    est = os.stat(ruta)
+    clave = (ruta, est.st_mtime_ns, est.st_size,
+             tuple(sorted((str(k), n, t[:20000]) for k, (n, t) in pedidas.items())))
+    # UNA sola tupla, que se lee y se reemplaza de una vez: cada sesión de Streamlit
+    # corre en su hilo, y con «clave» y «valor» por separado un clear() de otra
+    # pestaña entre las dos lecturas daba KeyError (11-12-2026)
+    c = _CACHE_GRABADAS.get("c")
+    if c is not None and c[0] == clave:
+        return dict(c[1])
+    out = _leer_grabadas(pedidas, ruta)
+    _CACHE_GRABADAS["c"] = (clave, out)
+    return dict(out)
+
+
+_CACHE_GRABADAS: dict = {}
+
+
+def _leer_grabadas(pedidas: dict, ruta: str) -> dict:
+    # cada fila se escribió con `json.dumps(..., ensure_ascii=False)`: su nombre sale
+    # tal cual en la línea, y así solo se decodifican las de este documento
+    # un nombre puede ser de varias piezas («d.pdf» con dos pruebas sin título, dos
+    # «Lema» sin número): hasta el 10-12-2026 la última pisaba a las demás, y lo
+    # grabado de las otras no se recuperaba nunca. Se decide por el texto.
+    marcas: dict = {}
+    for k, (n, _t) in pedidas.items():
+        marcas.setdefault(json.dumps(n, ensure_ascii=False), []).append(k)
+    out: dict = {}
+    try:
+        # errors="replace": una línea cortada a mitad de un carácter de varios bytes
+        # (una escritura interrumpida) lanzaba UnicodeDecodeError al iterar, fuera
+        # del `except ValueError`, y la página caía con cualquier documento hasta
+        # reparar el fichero a mano (11-12-2026). Así solo se pierde esa línea.
+        with io.open(ruta, encoding="utf-8", errors="replace") as fh:
+            for linea in fh:
+                if not any(m in linea for m in marcas):
+                    continue
+                try:
+                    fila = json.loads(linea)
+                except ValueError:
+                    continue                   # una línea a medio escribir
+                ts = str(fila.get("ts", ""))
+                for k in marcas.get(json.dumps(fila.get("nombre", ""), ensure_ascii=False)) or []:
+                    if fila.get("texto") != pedidas[k][1][:20000]:
+                        continue
+                    if k not in out or ts >= out[k][0]:
+                        out[k] = (ts, {c: v for c, v in fila.items() if c not in _DE_LA_FILA})
+    except OSError as e:
+        logger.warning("revisor: no se leyeron las revisiones grabadas (%s)", e)
+        return {}
+    return out
+
+
 def _afirmaciones(decisiones: dict) -> dict:
     return {k: d for k, d in decisiones.items() if d.estado not in ("supuesto", "objeto")}
 

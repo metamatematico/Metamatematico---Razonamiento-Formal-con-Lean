@@ -221,7 +221,7 @@ svg .ln{stroke:var(--muted);fill:none}
   <p class="toc-f">
     367 objetos · 1687 morfismos<br>
     221 curados · 146 derivados<br>
-    4796 palabras clave<br>
+    4805 palabras clave<br>
     225 nombres de Mathlib<br>
     0 ciclos de dependencia
   </p>
@@ -256,8 +256,9 @@ svg .ln{stroke:var(--muted);fill:none}
     <p>Es una <strong>categoría finita</strong>: 367 objetos, 1 687 morfismos,
     identidad en cada objeto y composición por transitividad. No es un grafo de
     etiquetas al que se le llame categoría — las 367 identidades están
-    explícitas porque la definición las exige, y el constructor rechaza
-    morfismos mal tipados.</p>
+    explícitas porque la definición las exige. Cada nodo lleva su <em>sort</em>,
+    pero el constructor todavía no rechaza los morfismos mal tipados: hay 13
+    dependencias de un CONCEPTO a un MODULO.</p>
 
     <p>Su trabajo está acotado y se puede decir en una frase: <strong>dice de
     qué habla una consulta</strong>, y con eso aporta vocabulario verificado de
@@ -392,7 +393,7 @@ svg .ln{stroke:var(--muted);fill:none}
         <h4 style="color:var(--nuestro)">CONCEPTO · 204</h4>
         <p>Lleva veredicto categórico. <strong>Es el único sort que aporta
         nombres de Mathlib al prompt.</strong></p>
-        <span class="kv">162 con nombres, 10 callan · 42 sin<br>1 416 palabras clave · 6,9 de media</span>
+        <span class="kv">162 con nombres, 10 callan · 42 sin<br>1 425 palabras clave · 7,0 de media</span>
       </div>
       <div class="tarj">
         <h4 style="color:var(--mathlib)">MODULO · 124</h4>
@@ -637,7 +638,7 @@ nivel 3   <b>129</b>   las sub-ramas</pre>
       no identificadores». En <code>mathlib-geometry-euclidean</code> son
       <code>excenter</code>, <code>point</code>, <code>dist</code>,
       <code>vsub</code>, <code>touchpoint</code>.</p>
-      <p>De ahí que aporten 2 976 de las 4 796 palabras clave del grafo — 24 por
+      <p>De ahí que aporten 2 976 de las 4 805 palabras clave del grafo — 24 por
       nodo frente a 6,5 de los nuestros — y ningún nombre de Mathlib.</p>
     </div>
 
@@ -804,9 +805,9 @@ probability    simp <b>52 %</b> · rewrite 28 % · aesop     11 %</pre>
     palabra clave que case, un nodo sólo se alcanza recorriendo flechas desde
     otro.</p>
 
-    <pre>palabras clave declaradas   <b>4 796</b>
-distintas                   <b>2 368</b>   → 2 428 son repeticiones entre nodos
-frases de varias palabras     <b>712</b>   valen más que un token suelto
+    <pre>palabras clave declaradas   <b>4 805</b>
+distintas                   <b>2 376</b>   → 2 429 son repeticiones entre nodos
+frases de varias palabras     <b>714</b>   valen más que un token suelto
 con acento                     <b>66</b>   el alumno escribe con ellos
 nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y nada más</pre>
 
@@ -815,7 +816,7 @@ nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y na
         <thead><tr><th>sort</th><th class="mono">nodos</th><th class="mono">palabras clave</th><th class="mono">media</th><th>de dónde salen</th></tr></thead>
         <tbody>
           <tr><td class="mono">MODULO</td><td class="mono">124</td><td class="mono">2 976</td><td class="mono">24,0</td><td>contadas por frecuencia en los nombres de declaración</td></tr>
-          <tr><td class="mono">CONCEPTO</td><td class="mono">204</td><td class="mono">1 416</td><td class="mono">6,9</td><td><strong>elegidas a mano</strong>, en castellano y en inglés</td></tr>
+          <tr><td class="mono">CONCEPTO</td><td class="mono">204</td><td class="mono">1 425</td><td class="mono">7,0</td><td><strong>elegidas a mano</strong>, en castellano y en inglés</td></tr>
           <tr><td class="mono">AREA</td><td class="mono">24</td><td class="mono">404</td><td class="mono">16,8</td><td>los nombres de rama y sus sinónimos</td></tr>
           <tr><td class="mono">TACTICA · ESTRATEGIA</td><td class="mono">15</td><td class="mono">0</td><td class="mono">—</td><td>ninguna</td></tr>
         </tbody>
@@ -824,7 +825,7 @@ nodos sin ninguna              <b>15</b>   las 9 tácticas + 6 estrategias, y na
 
     <div class="nota a">
       <b>El 62 % del vocabulario no lo eligió nadie</b>
-      <p>2 976 de las 4 796 palabras clave son frecuencias contadas
+      <p>2 976 de las 4 805 palabras clave son frecuencias contadas
       automáticamente, y viven en los nodos que <em>no aportan ningún nombre de
       Mathlib</em>. Pueden ganar sitio en el ranking del emparejador sin llevar
       un solo identificador al prompt.</p>
@@ -952,7 +953,7 @@ tactic-omega         7                area-categorytheory 21</pre>
           <tr><td><strong>Delgadez</strong><span class="sub">≤ 1 flecha por par, en la subcategoría de orden</span></td><td class="mono"><span class="pill v">se cumple</span></td><td><code>JoinColimit.lean</code></td></tr>
           <tr><td><strong>Colímites</strong><span class="sub">propiedad universal y unicidad del mediador</span></td><td class="mono"><span class="pill v">verificado</span></td><td><code>ColimitVerifier</code> · <code>JoinColimit</code> · <code>IsColimitBridge</code></td></tr>
           <tr><td><strong>Funtor π : Conceptos → Áreas</strong></td><td class="mono"><span class="pill v">cumple las dos leyes</span></td><td><code>QuotientFunctor.lean</code></td></tr>
-          <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">24 de 7032 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
+          <tr><td><strong>Fibración</strong><span class="sub">todo lo de abajo se levanta</span></td><td class="mono">18 de 7032 pares <span class="pill a">NO se cumple</span></td><td><code>Fibracion.lean</code>, 0 sorry</td></tr>
           <tr><td><strong>Denotación F : grafo → Lean, en las flechas</strong><span class="sub">la verdad de cada dependencia: alguna constante de b extiende o usa a alguna de a · +29: 3 a otro grano, 26 por un teorema de b</span></td><td class="mono">78 de 203 · +29 <span class="pill v">certificadas</span></td><td><code>Verdad/Relaciones.lean</code> · <code>Certificados.lean</code></td></tr>
           <tr><td><strong>Denotación F, en la jerarquía algebraica</strong><span class="sub">tanda 3: 32 clases en cuatro conceptos nuevos, 30 como anclas · sus siete flechas, verdaderas por extends</span></td><td class="mono">70 de 70 clases <span class="pill v">con concepto</span></td><td><code>tanda_3.py</code> · <code>Certificados.lean</code></td></tr>
           <tr><td><strong>Colímites, en cada orden</strong><span class="sub">33 en el de estudio, 16 en el de Lean · 13 solo con aristas que Lean certifica</span></td><td class="mono">33 · 16 · 13 <span class="pill v">el kernel los confirma</span></td><td><code>ColimitVerifier</code> · <code>forma_sobre_verdad.py</code></td></tr>
@@ -972,8 +973,18 @@ tactic-omega         7                area-categorytheory 21</pre>
       basta</strong>: un funtor que manda todo a un punto también las cumple. La
       condición que dice que la base <em>sirve</em> —que se pueda mover una
       pregunta de un área a otra— es la de fibración, y sobre el grafo real
-      falla: <strong>24 de 7032 pares (0,3 %) admiten levantamiento cartesiano,
-      frente al 4,0 % de barajar las áreas al azar</strong>.</p>
+      falla: <strong>18 de 7032 pares (0,26 %) admiten levantamiento
+      cartesiano</strong>, y los 18 salen de las dos áreas que quedan fuera del
+      ciclo de la base (Computability y NumberTheory). Contra el azar se compara
+      donde un levantamiento es posible —los 820 pares que la base no hace
+      mutuos—, y ahí el grafo levanta el 2,2 % y barajar las áreas el 4,2 %,
+      pero esos 820 pares salen todos de las dos áreas de fuera, y los de las
+      barajas, de otras: no es la misma población, y la comparación <strong>no
+      es concluyente</strong>. El 0,08 % que el azar da en bruto es
+      bajo solo porque, al barajar, el 98 % de los pares son mutuos, y en un par
+      mutuo no se levanta nada. Hasta el 11-12-2026 se contaban 24, contra un
+      4,0 % del azar: el código no probaba la condición universal con el propio
+      objeto, que <code>EsCartesiano</code> sí cuantifica.</p>
       <p>La causa no es la formalización, que está completa y sin
       <code>sorry</code>. De los <strong>729 morfismos de orden</strong> sólo
       <strong>116 cruzan de área</strong> —434 se quedan dentro y 179 van al
@@ -983,9 +994,12 @@ tactic-omega         7                area-categorytheory 21</pre>
       demostrado.</strong> Este documento llegó a concluir «faltan morfismos que
       crucen de área», y es falso: la base se cierra transitivamente, y la
       clausura es <em>monótona</em> — una arista nueva sólo puede añadir
-      relaciones, nunca quitarlas. Comprobado añadiéndolas: con solo +10 aristas
-      cruzadas la clausura llega al 100 %, y la mayor componente
-      fuertemente conexa pasa de 21 a las 23 áreas.</p>
+      relaciones, nunca quitarlas. Comprobado añadiéndolas al azar, en 200
+      barajas: con +10 aristas cruzadas la clausura llega al 100 % —y la mayor
+      componente fuertemente conexa pasa de 21 a las 23 áreas— en 37 de ellas;
+      con +60, en 188. En ninguna baja. Eso es sobre la base de las
+      dependencias; con todas las flechas de orden, que es la base de la
+      fibración, salen 39 y 189.</p>
       <p>Sobre un preorden con 21 áreas mutuamente equivalentes, la fibración
       exigiría que <em>todo</em> concepto de álgebra dependa de uno de
       probabilidad. Eso es falso, y ninguna curación lo va a arreglar:
@@ -1001,8 +1015,9 @@ tactic-omega         7                area-categorytheory 21</pre>
       universal, la unicidad del mediador y el puente con
       <code>CategoryTheory.Limits.IsColimit</code> de Mathlib están demostrados,
       y el Python que los implementa está auditado contra ellos: <strong>62 de
-      63 operaciones tienen un teorema Lean que las respalda</strong>, con cero
-      mapeos rotos.</p>
+      63 operaciones tienen una declaración Lean que las respalda</strong> —50
+      un teorema, 2 una instancia y 10 una definición, que fija la noción pero
+      no demuestra nada—, con cero mapeos rotos.</p>
     </div>
 
     <div class="nota a">
@@ -1430,7 +1445,7 @@ tactic-omega         7                area-categorytheory 21</pre>
           <tr><td><strong>El vocabulario, contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control independiente</span></td><td class="mono">10,7 % precisión<br>7,6 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,1× · aporta</span></td></tr>
           <tr><td><strong>El área que acierta</strong><span class="sub">3 000 consultas etiquetadas · exactitud equilibrada · desde el 28-10, sin módulos</span></td><td class="mono">32,5 %</td><td class="mono">33,3 %</td><td><span class="pill a">−0,9 · por debajo del azar</span></td></tr>
           <tr><td><strong>Su cobertura de Mathlib</strong><span class="sub">teoremas alcanzados por concepto</span></td><td class="mono">138 619<br>de 173 636</td><td class="mono">—</td><td><span class="pill">79,8 %</span></td></tr>
-          <tr><td><strong>La fibración</strong><span class="sub">7032 pares (objeto, área por debajo)</span></td><td class="mono">24 se levantan<br>0,3 %</td><td class="mono">4,0 %</td><td><span class="pill a">peor que el azar</span></td></tr>
+          <tr><td><strong>La fibración</strong><span class="sub">7032 pares (objeto, área por debajo)</span></td><td class="mono">18 se levantan<br>0,26 % · 2,2 % donde es posible</td><td class="mono">4,2 % donde es posible<br>(otra población; 0,08 % en bruto)</td><td><span class="pill a">no es fibración</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1500,8 +1515,10 @@ tactic-omega         7                area-categorytheory 21</pre>
       la tanda 3, que entran por la correspondencia con Lean—. Abren el cono de su área pero no llevan vocabulario
       verificado al prompt, que es la contribución medida del grafo.</li>
 
-      <li><strong>La fibración no se cumple</strong> — 24 de 7032 pares se
-      levantan, frente al 4,0 % del azar. Y no por falta de morfismos: está
+      <li><strong>La fibración no se cumple</strong> — 18 de 7032 pares se
+      levantan (0,26 %), y donde un levantamiento es posible, el 2,2 % contra
+      un 4,2 % del azar que no mide la misma población. Y no por falta de
+      morfismos: está
       demostrado que añadirlos empeora la clausura. Lo que falla es el área
       como base.</li>
 
@@ -1557,7 +1574,7 @@ tactic-omega         7                area-categorytheory 21</pre>
           <tr><td class="mono">nucleo/pillars/math_domains.py</td><td>los 221 nodos curados, sus dependencias, las traducciones entre pilares y las 579 aristas a tácticas con su cuota</td></tr>
           <tr><td class="mono">nucleo/pillars/mathlib_taxonomy.py</td><td>los 124 nodos de módulo — <strong>generado, no se edita a mano</strong></td></tr>
           <tr><td class="mono">nucleo/pillars/areas.py</td><td>los 22 nodos de área, y el mapa categoría → área → sort</td></tr>
-          <tr><td class="mono">nucleo/graph/category.py</td><td>la categoría: objetos, morfismos, identidades, composición y el tipado que rechaza aristas mal formadas</td></tr>
+          <tr><td class="mono">nucleo/graph/category.py</td><td>la categoría: objetos, morfismos, identidades, composición; el <em>sort</em> de cada nodo va en sus metadatos, y las aristas no se comprueban contra él</td></tr>
           <tr><td class="mono">Nucleo._load_foundational_skills</td><td>el ensamblaje — es lo que corre al arrancar</td></tr>
         </tbody>
       </table>

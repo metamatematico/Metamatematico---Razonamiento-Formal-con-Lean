@@ -171,6 +171,49 @@ class TestElPdfDeUnaRevision:
         assert "Lo que se hizo con tu código" in tex
         assert "ninguna llamada al modelo" in tex
 
+    def test_el_camino_lean_no_firma_con_ningun_modelo(self):
+        """Una prueba que ya viene en Lean no usa modelo: la cabecera decía «modelo:
+        <el elegido en el panel>» y la explicabilidad, «Ningún modelo» (10-12-2026)."""
+        from nucleo.revisor.informe import InformeDeRevision
+        inf = InformeDeRevision("p.lean", [], _LEAN, modelo="claude-haiku-5-5")
+        assert inf._modelos() == ""
+        assert "claude-haiku-5-5" not in inf.tex()
+
+    def test_la_fila_de_la_biblioteca_dice_sus_tres_resultados(self):
+        """`_por_la_biblioteca` da tres estados según lo que use el término que
+        encontró la búsqueda; la fila del orden solo anunciaba uno (10-12-2026)."""
+        from nucleo.revisor import decidir
+        pregunta, dice = decidir.ORDEN_EN_PALABRAS[5]
+        assert "Mathlib" in pregunta
+        for estado in ("se_sigue_con_lema", "se_sigue_usando", "cierto_biblioteca"):
+            assert decidir.ESTADOS[estado][1] in dice, estado
+
+    def test_el_orden_cuenta_lo_que_cambia_con_nociones_abstractas(self):
+        """Con nociones abstractas `decidir_afirmacion` no busca en Mathlib ni prueba
+        valores: busca un contramodelo y da «No se sigue de lo que citas». La tabla
+        contaba el mismo orden para todos los pasos (11-12-2026)."""
+        from nucleo.revisor import decidir
+        assert "abstracta" in decidir.ORDEN_EN_PALABRAS[5][0]
+        pregunta, dice = decidir.ORDEN_EN_PALABRAS[6]
+        assert "contramodelo" in pregunta
+        assert decidir.ESTADOS["no_se_sigue_de_lo_citado"][1] in dice
+        assert "abstracta" in decidir.ORDEN_EN_PALABRAS[7][0]
+        assert "CONTRAMODELO" in decidir.__doc__
+        # y la frase de encima de la tabla no lo contradice
+        from nucleo.revisor.explicacion import INTRO_ORDEN
+        assert "todos los pasos" not in INTRO_ORDEN and "abstractas" in INTRO_ORDEN
+
+    def test_la_pasada_de_enlace_dice_cuantas_llamadas_puede_hacer(self):
+        """Dos vueltas de `pedir_enlaces`, cada una con el reintento de `pedir_json`:
+        hasta 4 llamadas. La fila decía «1 llamada más (y otra si no sirvió)»
+        (11-12-2026)."""
+        from nucleo.revisor.explicacion import ETAPAS_TEXTO
+        fila = [e for e in ETAPAS_TEXTO if e[0].startswith("Unir pasos")]
+        assert len(fila) == 1
+        # «no sirve» se confundía con «lo que no sirvió», que va justo antes, y
+        # `pedir_json` solo reintenta si la respuesta no se puede leer
+        assert "otra" in fila[0][3] and "2 si la respuesta no se puede leer" in fila[0][3]
+
     def test_sin_latex_tambien_lleva_la_explicabilidad(self, monkeypatch):
         fitz = pytest.importorskip("fitz")
         from nucleo.revisor import informe

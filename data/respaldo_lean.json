@@ -1,12 +1,18 @@
 {
-  "declaraciones_lean": 341,
+  "declaraciones_lean": 367,
   "auditadas": 63,
+  "respaldo_por_tipo": {
+    "definicion": 10,
+    "instancia": 2,
+    "teorema": 50
+  },
   "respaldadas": [
     {
       "modulo": "category.py",
       "operacion": "identity",
       "teorema": "preorder_is_thin",
       "fichero": "JoinColimit.lean",
+      "tipo": "teorema",
       "afirma": "id_a existe y es unico en Hom(a,a)"
     },
     {
@@ -14,6 +20,7 @@
       "operacion": "compose",
       "teorema": "preorder_comp_trans",
       "fichero": "JoinColimit.lean",
+      "tipo": "teorema",
       "afirma": "la composicion existe y es asociativa por transitividad"
     },
     {
@@ -21,20 +28,23 @@
       "operacion": "hom",
       "teorema": "thin_unique_hom",
       "fichero": "ComplexityOrder.lean",
+      "tipo": "teorema",
       "afirma": "Hom(a,b) tiene a lo sumo un elemento"
     },
     {
       "modulo": "category.py",
-      "operacion": "reachable_from",
+      "operacion": "is_preorder_leq (reflexividad)",
       "teorema": "reachable_refl",
       "fichero": "ColimitVerifier.lean",
-      "afirma": "el cierre transitivo-reflexivo es el preorden"
+      "tipo": "teorema",
+      "afirma": "a <= a: is_preorder_leq lo da por a == b; reachable_from excluye al propio origen"
     },
     {
       "modulo": "category.py",
       "operacion": "is_preorder_leq",
       "teorema": "preorder_le_of_hom",
       "fichero": "JoinColimit.lean",
+      "tipo": "teorema",
       "afirma": "a<=b syss hay morfismo a->b"
     },
     {
@@ -42,6 +52,7 @@
       "operacion": "classify_link",
       "teorema": "simple_of_cluster",
       "fichero": "EhresmannLinks.lean",
+      "tipo": "teorema",
       "afirma": "simple = INDUCIDO por un cluster entre descomposiciones (Ehresmann). La lectura por factorizacion, que es la que estuvo implementada, esta en composite_of_simple_is_simple y NO es la definicion"
     },
     {
@@ -49,6 +60,7 @@
       "operacion": "verify_axioms",
       "teorema": "categoriaDelOrden",
       "fichero": "DosCategorias.lean",
+      "tipo": "instancia",
       "afirma": "cada lectura del grafo es un orden parcial: identidad y composicion asociativa"
     },
     {
@@ -56,6 +68,7 @@
       "operacion": "apply_complexity_order",
       "teorema": "hierarchy_well_founded",
       "fichero": "ComplexityOrder.lean",
+      "tipo": "teorema",
       "afirma": "la iteracion de cn alcanza punto fijo"
     },
     {
@@ -63,6 +76,7 @@
       "operacion": "verify_pillar_multiplicity",
       "teorema": "MultiplicityPrinciple",
       "fichero": "SimpleComplexLinks.lean",
+      "tipo": "definicion",
       "afirma": "existen patrones homologos con el mismo colimite"
     },
     {
@@ -70,6 +84,7 @@
       "operacion": "find_cocones",
       "teorema": "isCocone",
       "fichero": "ColimitVerifier.lean",
+      "tipo": "definicion",
       "afirma": "co-cono = cota superior de las componentes"
     },
     {
@@ -77,6 +92,7 @@
       "operacion": "find_colimit",
       "teorema": "isColimitInFiniteCategory",
       "fichero": "ColimitVerifier.lean",
+      "tipo": "definicion",
       "afirma": "colimite = co-cono minimal, decidible en categoria finita"
     },
     {
@@ -84,6 +100,7 @@
       "operacion": "find_existing_join",
       "teorema": "join_implies_colimit",
       "fichero": "ColimitVerifier.lean",
+      "tipo": "teorema",
       "afirma": "el join es el colimite"
     },
     {
@@ -91,6 +108,7 @@
       "operacion": "build_join_for_pattern",
       "teorema": "colimit_is_least_upper_bound",
       "fichero": "ColimitVerifier.lean",
+      "tipo": "teorema",
       "afirma": "la universalidad es un TEST, no una construccion"
     },
     {
@@ -98,6 +116,7 @@
       "operacion": "build_hierarchy_to_fixpoint",
       "teorema": "hierarchy_well_founded",
       "fichero": "ComplexityOrder.lean",
+      "tipo": "teorema",
       "afirma": "la iteracion termina"
     },
     {
@@ -105,6 +124,7 @@
       "operacion": "compute_complexity_order",
       "teorema": "cn_join_gt_component",
       "fichero": "ComplexityOrder.lean",
+      "tipo": "teorema",
       "afirma": "cn(join) > cn de cada componente"
     },
     {
@@ -112,6 +132,7 @@
       "operacion": "_find_upper_bounds",
       "teorema": "colimit_is_upper_bound",
       "fichero": "ColimitVerifier.lean",
+      "tipo": "teorema",
       "afirma": "las cotas superiores del patron"
     },
     {
@@ -119,6 +140,7 @@
       "operacion": "TrivialColimit",
       "teorema": "join_propio_rompe_aciclicidad",
       "fichero": "ComplexityOrder.lean",
+      "tipo": "teorema",
       "afirma": "si el colimite es una componente el patron TIENE colimite pero romperia AciclicoMulti: no es hueco y no entra en la recursion de cn"
     },
     {
@@ -126,6 +148,7 @@
       "operacion": "verify_cocone",
       "teorema": "isCocone",
       "fichero": "ColimitVerifier.lean",
+      "tipo": "definicion",
       "afirma": "el co-cono conmuta"
     },
     {
@@ -133,6 +156,7 @@
       "operacion": "is_join",
       "teorema": "join_is_minimal_upper_bound",
       "fichero": "ComplexityOrder.lean",
+      "tipo": "teorema",
       "afirma": "minimalidad entre las cotas superiores"
     },
     {
@@ -140,13 +164,15 @@
       "operacion": "verify_universal_property",
       "teorema": "join_mediating_morphism_unique",
       "fichero": "JoinColimit.lean",
-      "afirma": "el mediador existe y es UNICO (∃!h, no ∃h)"
+      "tipo": "teorema",
+      "afirma": "el mediador es UNICO (la mitad de ∃!h que ∃h no da)"
     },
     {
       "modulo": "patterns.py",
       "operacion": "build_colimit",
       "teorema": "isJoin_iff_nonempty_isColimit",
       "fichero": "IsColimitBridge.lean",
+      "tipo": "teorema",
       "afirma": "IsJoin equivale a IsColimit de Mathlib"
     },
     {
@@ -154,6 +180,7 @@
       "operacion": "complexificar",
       "teorema": "eta_es_colimite",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "todo patron adquiere colimite en K': el hueco se cierra por construccion"
     },
     {
@@ -161,6 +188,7 @@
       "operacion": "_id_de_ligadura",
       "teorema": "SC_homologos_mismo_colimite",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "el id deriva del CONJUNTO DE COTAS: homologos comparten objeto (SC)"
     },
     {
@@ -168,6 +196,7 @@
       "operacion": "Ligadura",
       "teorema": "hueco_iff_objeto_nuevo",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "los huecos son exactamente los objetos que no vienen de K"
     },
     {
@@ -175,6 +204,7 @@
       "operacion": "ResultadoComplexificacion",
       "teorema": "eta_eq_iota_of_isLUB",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "lo que ya tenia colimite no recibe objeto nuevo: la preservacion"
     },
     {
@@ -182,6 +212,7 @@
       "operacion": "_minimales",
       "teorema": "factorizacion_unica",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "conectar solo con las cotas minimales da el mismo orden; la extension esta determinada de modo unico por K y la preservacion de colimites"
     },
     {
@@ -189,6 +220,7 @@
       "operacion": "multiplicidad",
       "teorema": "hom_no_es_delgado",
       "fichero": "MorfismosGrupoAnillo.lean",
+      "tipo": "teorema",
       "afirma": "donde |Hom(a,b)| > 1; con 0 pares lub_de_lubs se aplica a todo el grafo"
     },
     {
@@ -196,6 +228,7 @@
       "operacion": "caminos",
       "teorema": "categoriaDeFirmas",
       "fichero": "DosCategorias.lean",
+      "tipo": "instancia",
       "afirma": "los caminos con su firma forman una categoria (componer = concatenar); firmas distintas son morfismos distintos (no_delgada_si_firmas_distintas)"
     },
     {
@@ -203,6 +236,7 @@
       "operacion": "es_cocono_libre",
       "teorema": "cota_superior_no_implica_cocono",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "co-cono = familia compatible bajo precomposicion, NO cota superior"
     },
     {
@@ -210,6 +244,7 @@
       "operacion": "comparar_cocono",
       "teorema": "delgado_cocono_automatico",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "con |Hom| <= 1 la conmutacion se cumple sola y las dos lecturas coinciden"
     },
     {
@@ -217,6 +252,7 @@
       "operacion": "congruencia_automatica",
       "teorema": "delgado_cocono_automatico",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "solo identifica aristas que difieren en el TIPO: la semantica que el propio sistema declara, no una decision nueva"
     },
     {
@@ -224,6 +260,7 @@
       "operacion": "pendientes_de_decidir",
       "teorema": "cota_superior_no_implica_cocono",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "las igualdades de caminos que la conmutacion exige y nadie ha declarado"
     },
     {
@@ -231,6 +268,7 @@
       "operacion": "registrar_morfismos_certificados",
       "teorema": "no_hay_iso",
       "fichero": "MorfismosGrupoAnillo.lean",
+      "tipo": "teorema",
       "afirma": "los tres morfismos group-theory -> ring-theory no son isomorfos entre si"
     },
     {
@@ -238,6 +276,7 @@
       "operacion": "Congruencia",
       "teorema": "cocono_monotono_en_la_congruencia",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "mas identificaciones, mas co-conos: el espectro esta ordenado"
     },
     {
@@ -245,6 +284,7 @@
       "operacion": "hay_cocono_cong",
       "teorema": "esCoconoMod",
       "fichero": "Complexificacion.lean",
+      "tipo": "definicion",
       "afirma": "co-cono modulo una congruencia declarada"
     },
     {
@@ -252,6 +292,7 @@
       "operacion": "espectro",
       "teorema": "el_espectro_no_es_trivial",
       "fichero": "Complexificacion.lean",
+      "tipo": "teorema",
       "afirma": "los dos extremos difieren, luego hay algo que elegir en medio"
     },
     {
@@ -259,6 +300,7 @@
       "operacion": "congruencia_respeta_certificados",
       "teorema": "no_hay_iso",
       "fichero": "MorfismosGrupoAnillo.lean",
+      "tipo": "teorema",
       "afirma": "la congruencia DELGADA identifica morfismos que Lean demostro distintos: no es una simplificacion, es una identificacion falsa"
     },
     {
@@ -266,6 +308,7 @@
       "operacion": "hay_cluster",
       "teorema": "Conectados",
       "fichero": "EhresmannLinks.lean",
+      "tipo": "definicion",
       "afirma": "cluster dirigido P->Q: toda componente de P alcanza alguna de Q (todo-existe)"
     },
     {
@@ -273,6 +316,7 @@
       "operacion": "decomposiciones_de",
       "teorema": "Descomposicion",
       "fichero": "EhresmannLinks.lean",
+      "tipo": "definicion",
       "afirma": "los patrones cuyo colimite es el objeto; que haya varios es el MP"
     },
     {
@@ -280,6 +324,7 @@
       "operacion": "verify_multiplicity_principle",
       "teorema": "multiplicidad_necesaria_para_complejidad",
       "fichero": "EhresmannLinks.lean",
+      "tipo": "teorema",
       "afirma": "sin Principio de Multiplicidad todo compuesto de simples es simple: MP es condicion NECESARIA de la complejidad, no un adorno sobre robustez"
     },
     {
@@ -287,6 +332,7 @@
       "operacion": "detect_pattern_in_graph",
       "teorema": "enlaces_complejos_existen",
       "fichero": "EhresmannLinks.lean",
+      "tipo": "teorema",
       "afirma": "modelo concreto: dos enlaces simples cuya composicion no es simple"
     },
     {
@@ -294,6 +340,7 @@
       "operacion": "_connected_by_cluster",
       "teorema": "complex_needs_unconnected",
       "fichero": "EhresmannLinks.lean",
+      "tipo": "teorema",
       "afirma": "un enlace complejo exige descomposiciones intermedias NO conectadas"
     },
     {
@@ -301,6 +348,7 @@
       "operacion": "_detect_convergence_patterns",
       "teorema": "MP_alcanzable_en_preorden",
       "fichero": "EhresmannLinks.lean",
+      "tipo": "teorema",
       "afirma": "emite tambien las descomposiciones por subconjunto: MP es alcanzable"
     },
     {
@@ -308,6 +356,7 @@
       "operacion": "compute_complexity_order (multi)",
       "teorema": "hierarchy_well_founded_multi",
       "fichero": "ComplexityOrder.lean",
+      "tipo": "teorema",
       "afirma": "con varias descomposiciones, el MAXIMO converge; asignar oscilaba"
     },
     {
@@ -315,6 +364,7 @@
       "operacion": "son_homologos",
       "teorema": "Homologos",
       "fichero": "SimpleComplexLinks.lean",
+      "tipo": "definicion",
       "afirma": "homologia de Ehresmann: mismo colimite"
     },
     {
@@ -322,6 +372,7 @@
       "operacion": "find_homologous_patterns",
       "teorema": "colimite_unico",
       "fichero": "SimpleComplexLinks.lean",
+      "tipo": "teorema",
       "afirma": "el colimite de un patron es unico, luego la homologia esta bien definida"
     },
     {
@@ -329,6 +380,7 @@
       "operacion": "construir_funtor",
       "teorema": "proyeccion_es_funtor",
       "fichero": "QuotientFunctor.lean",
+      "tipo": "teorema",
       "afirma": "una proyeccion monotona es funtor en categorias thin"
     },
     {
@@ -336,6 +388,7 @@
       "operacion": "verificar_functorialidad",
       "teorema": "proyeccion_es_funtor",
       "fichero": "QuotientFunctor.lean",
+      "tipo": "teorema",
       "afirma": "las dos leyes de funtor"
     },
     {
@@ -343,6 +396,7 @@
       "operacion": "verificar_preservacion_colimites",
       "teorema": "functor_preserves_cocone",
       "fichero": "QuotientFunctor.lean",
+      "tipo": "teorema",
       "afirma": "los funtores preservan co-conos"
     },
     {
@@ -350,6 +404,7 @@
       "operacion": "verificar_preservacion_colimites (minimalidad)",
       "teorema": "functor_not_preserves_join",
       "fichero": "QuotientFunctor.lean",
+      "tipo": "teorema",
       "afirma": "y NO preservan la minimalidad: contraejemplo finito"
     },
     {
@@ -357,6 +412,7 @@
       "operacion": "CategoriaAgentes.alcanzables_desde",
       "teorema": "refleja_no_alcanzabilidad",
       "fichero": "QuotientFunctor.lean",
+      "tipo": "teorema",
       "afirma": "pi refleja la no-alcanzabilidad"
     },
     {
@@ -364,6 +420,7 @@
       "operacion": "levantar",
       "teorema": "cartesiano_unico",
       "fichero": "Fibracion.lean",
+      "tipo": "teorema",
       "afirma": "el levantamiento cartesiano es unico salvo equivalencia"
     },
     {
@@ -371,6 +428,7 @@
       "operacion": "verificar_fibracion",
       "teorema": "EsFibracion",
       "fichero": "Fibracion.lean",
+      "tipo": "definicion",
       "afirma": "todo b' <= pi(e) se levanta cartesianamente a e"
     },
     {
@@ -378,6 +436,7 @@
       "operacion": "verificar_fibracion (para que sirve)",
       "teorema": "reindexado_monotono",
       "fichero": "Fibracion.lean",
+      "tipo": "teorema",
       "afirma": "en una fibracion cada flecha de la base induce una aplicacion MONOTONA fibra(b) -> fibra(b'): la manera de trasladar una pregunta de un area a otra"
     },
     {
@@ -385,6 +444,7 @@
       "operacion": "verificar_fibracion (encadenar areas)",
       "teorema": "reindexado_compuesto",
       "fichero": "Fibracion.lean",
+      "tipo": "teorema",
       "afirma": "restringir por b' y luego por b'' es lo mismo que restringir por b''"
     },
     {
@@ -392,6 +452,7 @@
       "operacion": "verificar_fibracion (no es vacuo)",
       "teorema": "no_toda_monotona_es_fibracion",
       "fichero": "Fibracion.lean",
+      "tipo": "teorema",
       "afirma": "hay monotonas que NO son fibracion: contraejemplo finito, sin el comprobar la condicion no distinguiria nada"
     },
     {
@@ -399,6 +460,7 @@
       "operacion": "TransitionFunctor",
       "teorema": "comp",
       "fichero": "Evolution.lean",
+      "tipo": "definicion",
       "afirma": "funtor parcial entre instantaneas: none = objeto eliminado"
     },
     {
@@ -406,6 +468,7 @@
       "operacion": "compose",
       "teorema": "comp_assoc",
       "fichero": "Evolution.lean",
+      "tipo": "teorema",
       "afirma": "la composicion de transiciones es asociativa"
     },
     {
@@ -413,6 +476,7 @@
       "operacion": "verify_compatibility",
       "teorema": "compatible_iff",
       "fichero": "Evolution.lean",
+      "tipo": "teorema",
       "afirma": "compatibilidad (Def 3.2) = ley de funtor sobre el orden del tiempo"
     },
     {
@@ -420,6 +484,7 @@
       "operacion": "apply_option",
       "teorema": "eliminado_es_absorbente",
       "fichero": "Evolution.lean",
+      "tipo": "teorema",
       "afirma": "lo eliminado no vuelve: ninguna composicion posterior lo recupera"
     },
     {
@@ -427,6 +492,7 @@
       "operacion": "measure_complex_links",
       "teorema": "soloCrece_cadena",
       "fichero": "Evolution.lean",
+      "tipo": "teorema",
       "afirma": "complex_ratio es comparable entre tiempos si nada se elimina"
     },
     {
@@ -434,6 +500,7 @@
       "operacion": "detect_complex_links",
       "teorema": "complex_needs_unconnected",
       "fichero": "EhresmannLinks.lean",
+      "tipo": "teorema",
       "afirma": "un enlace complejo exige descomposiciones intermedias no conectadas"
     }
   ],
@@ -446,5 +513,15 @@
   ],
   "mapeo_roto": [],
   "operaciones_fantasma": [],
+  "compilacion": {
+    "comando": "lake build",
+    "ok": true,
+    "codigo": 0,
+    "trabajos": 16314,
+    "n_errores": 0,
+    "errores": [],
+    "sorries": [],
+    "motivo": ""
+  },
   "sorries": []
 }

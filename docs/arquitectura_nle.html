@@ -271,7 +271,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
     438 teoremas Lean · 0 sorry<br>
-    2088 tests · 99 suites
+    2135 tests · 99 suites
   </p>
 </nav>
 
@@ -315,7 +315,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
       <div><div class="n">438</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">2088</div><div class="l">tests en verde</div></div>
+      <div><div class="n">2135</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -1289,8 +1289,9 @@ svg .sLine{stroke:var(--muted); fill:none}
 
     <p>Una categoría finita: 367 objetos y 1&nbsp;687 morfismos, con identidad
     en cada objeto y composición por transitividad. Cada nodo lleva un
-    <code>sort</code> que dice <em>qué clase de objeto es</em>, y ese tipado lo
-    hace cumplir el constructor: una dependencia mal tipada se rechaza.</p>
+    <code>sort</code> que dice <em>qué clase de objeto es</em>, pero el
+    constructor todavía no lo hace cumplir: hay 13 dependencias de un CONCEPTO
+    a un MODULO, que con <em>sorts</em> estarían mal tipadas.</p>
 
     <figure>
       <div class="marco">
@@ -3136,7 +3137,7 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="La base y las fibras. Abajo, la base: las 22 áreas de Mathlib con sus 389 palabras clave en español e inglés, que se dibujó como un orden y no lo es: 21 de las 23 áreas de la base dependen unas de otras en ciclo. Encima, tres fibras. La primera son los 204 conceptos curados que dicen qué es una cosa, con su proyección de localización hacia la base. La segunda son los 124 módulos generados que dicen dónde vive el código, también con su proyección. La tercera son los 183 433 hechos que dicen qué es cierto, y su proyección no existe: va dibujada tachada, porque hoy la lista es plana y no una fibra. A la derecha, separada por una línea vertical, la categoría de estados de prueba, que ya está construida a partir de las transiciones de LeanWorkbook: 24 752 estados como objetos, 25 206 tácticas como morfismos y el estado sin objetivos como objeto terminal. Al pie, el resultado medido: la proyección es un funtor verificado, pero no es una fibración sobre el grafo real, porque sólo 24 de 7032 pares admiten levantamiento cartesiano frente al 4,0 por ciento que da barajar las áreas al azar." viewBox="0 0 1000 560" style="min-width:680px">
+<svg role="img" aria-label="La base y las fibras. Abajo, la base: las 22 áreas de Mathlib con sus 389 palabras clave en español e inglés, que se dibujó como un orden y no lo es: 21 de las 23 áreas de la base dependen unas de otras en ciclo. Encima, tres fibras. La primera son los 204 conceptos curados que dicen qué es una cosa, con su proyección de localización hacia la base. La segunda son los 124 módulos generados que dicen dónde vive el código, también con su proyección. La tercera son los 183 433 hechos que dicen qué es cierto, y su proyección no existe: va dibujada tachada, porque hoy la lista es plana y no una fibra. A la derecha, separada por una línea vertical, la categoría de estados de prueba, que ya está construida a partir de las transiciones de LeanWorkbook: 24 752 estados como objetos, 25 206 tácticas como morfismos y el estado sin objetivos como objeto terminal. Al pie, el resultado medido: la proyección es un funtor verificado, pero no es una fibración sobre el grafo real, porque sólo 18 de 7032 pares admiten levantamiento cartesiano, el 0,26 por ciento, y ninguno dentro del ciclo de áreas; donde un levantamiento es posible, en los 820 pares que la base no hace mutuos, el grafo levanta el 2,2 por ciento y barajar las áreas el 4,2, aunque las barajas no miden la misma población: no es concluyente." viewBox="0 0 1000 560" style="min-width:680px">
   <defs>
     <marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="var(--grafo)"/>
@@ -3194,14 +3195,14 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
 
   <rect x="16" y="384" width="968" height="72" rx="9" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
   <text class="sTxt" x="34" y="406" font-size="12" font-weight="600">EL FUNTOR ESTÁ VERIFICADO — Y UN FUNTOR NO BASTA</text>
-  <text class="sTxt sDim" x="34" y="425" font-size="11">Que π : Skills → Áreas cumpla las dos leyes está comprobado. Pero un funtor que manda todo a un punto también las cumple.</text>
+  <text class="sTxt sDim" x="34" y="425" font-size="11">Que π : Conceptos → Áreas cumpla las dos leyes está comprobado. Pero un funtor que manda todo a un punto también las cumple.</text>
   <text class="sTxt sDim" x="34" y="441" font-size="11">La condición que dice que la base SIRVE es la de fibración: que toda flecha de abajo se levante de forma cartesiana.</text>
 
   <rect x="16" y="466" width="968" height="82" rx="9" fill="var(--alerta-soft)" stroke="var(--alerta)" stroke-width="1.3"/>
   <text class="sMono" x="34" y="488" font-size="10.5" fill="var(--alerta)" letter-spacing="1.2">MEDIDO SOBRE EL GRAFO REAL — NO ES UNA FIBRACIÓN</text>
-  <text class="sTxt sDim" x="34" y="509" font-size="11">24 de 7032 pares admiten levantamiento cartesiano: <tspan font-weight="600">0,3 %</tspan>, frente al <tspan font-weight="600">4,0 %</tspan> que da barajar las áreas al azar. Peor que el azar.</text>
+  <text class="sTxt sDim" x="34" y="509" font-size="11">18 de 7032 pares admiten levantamiento cartesiano: <tspan font-weight="600">0,26 %</tspan>, ninguno dentro del ciclo; donde es posible, <tspan font-weight="600">2,2 %</tspan> (azar: 4,2 %, no concluyente).</text>
   <text class="sTxt sDim" x="34" y="527" font-size="11">La causa está medida: sólo <tspan font-weight="600">116 de 729</tspan> morfismos de orden cruzan de área, y esos 116 generan <tspan font-weight="600">462</tspan> relaciones entre áreas al cerrar</text>
-  <text class="sTxt sDim" x="34" y="543" font-size="11">transitivamente. La base afirma de más: el <tspan font-weight="600">93 %</tspan> de los objetos no tiene ni un concepto del área de abajo por debajo.</text>
+  <text class="sTxt sDim" x="34" y="543" font-size="11">transitivamente. La base afirma de más: en el <tspan font-weight="600">89,7 %</tspan> de los pares no hay ni un concepto del área de abajo por debajo.</text>
 </svg>
       </div>
       <figcaption><b>Fig. 8 —</b> La estructura fibrada. La definición de
@@ -3222,10 +3223,10 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
       de prueba se hace más pequeña y más honesta. La base, en cambio, no
       resultó un orden (<a href="#limites">§20</a>): lo que abarata la prueba es
       el tipado de las fibras, no la base.</p>
-      <p>Y <code>interpretado=False</code> deja de ser un booleano que hay que
+      <p>Y <code>interpretado=False</code> dejaría de ser un booleano que hay que
       acordarse de respetar: como <em>sort</em>, una arista de dependencia
-      <code>CONCEPTO → MODULO</code> es sencillamente mal tipada, y el
-      constructor la rechaza.</p>
+      <code>CONCEPTO → MODULO</code> sería sencillamente mal tipada, y un
+      constructor tipado la rechazaría. El de hoy no lo hace: el grafo tiene 13.</p>
     </div>
 
     <p>El claim que el sistema sostiene, y con esa precisión: <strong>I es el
@@ -3797,7 +3798,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Mapa del corpus formal en Lean. A la izquierda, veinte archivos de fundamentos categóricos que suman 230 teoremas: la complexificación con treinta y dos, los enlaces de Ehresmann con veinticinco, el orden de complejidad con veinticuatro, la multiplicidad del grafo con veintitrés, los enlaces simples y complejos con doce, la evolución con doce, el funtor cociente con once, el colímite como join con diez, los morfismos de grupo y anillo con diez, el carcaj dentro de Cat con nueve, el verificador de colímites con diez, las flechas como objetos con ocho, la cascada de tácticas con siete, el puente con IsColimit de Mathlib con seis, la multiplicidad declarada con ocho, la fibración con cinco, la complexificación libre con cinco, las dos categorías con diez, la categoría de conceptos con uno y las construcciones nombradas con dos. A la derecha, ocho archivos de teoremas matemáticos clásicos que suman ciento setenta y siete: los tres teoremas de isomorfía y el teorema del retículo, tanto para grupos como para anillos. Al pie, el resultado de la auditoría: de sesenta y tres operaciones del Python auditadas, sesenta y dos tienen un teorema Lean que las respalda, lo que da un noventa y ocho por ciento, con cero mapeos rotos y cero operaciones fantasma." viewBox="0 0 1000 490" style="min-width:660px">
+<svg role="img" aria-label="Mapa del corpus formal en Lean. A la izquierda, veinte archivos de fundamentos categóricos que suman 230 teoremas: la complexificación con treinta y dos, los enlaces de Ehresmann con veinticinco, el orden de complejidad con veinticuatro, la multiplicidad del grafo con veintitrés, los enlaces simples y complejos con doce, la evolución con doce, el funtor cociente con once, el colímite como join con diez, los morfismos de grupo y anillo con diez, el carcaj dentro de Cat con nueve, el verificador de colímites con diez, las flechas como objetos con ocho, la cascada de tácticas con siete, el puente con IsColimit de Mathlib con seis, la multiplicidad declarada con ocho, la fibración con cinco, la complexificación libre con cinco, las dos categorías con diez, la categoría de conceptos con uno y las construcciones nombradas con dos. A la derecha, ocho archivos de teoremas matemáticos clásicos que suman ciento setenta y siete: los tres teoremas de isomorfía y el teorema del retículo, tanto para grupos como para anillos. Al pie, el resultado de la auditoría: de sesenta y tres operaciones del Python auditadas, sesenta y dos tienen una declaración Lean que las respalda —cincuenta un teorema, dos una instancia y diez una definición, que no demuestra nada—, lo que da un noventa y ocho por ciento, con cero mapeos rotos y cero operaciones fantasma." viewBox="0 0 1000 490" style="min-width:660px">
   <text class="sMono sDim" x="16" y="18" font-size="10.5" letter-spacing="1.3">CATEGORYFOUNDATIONS · 20 ARCHIVOS · 230 TEOREMAS</text>
 
   <rect x="16" y="30" width="470" height="358" rx="10" fill="var(--grafo-soft)" stroke="var(--grafo)" stroke-width="1.4"/>
@@ -3849,9 +3850,9 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <text class="sMono sDim" x="532" y="159" font-size="11">SecondIsomorphism 18 · ThirdIsomorphism 22</text>
 
   <rect x="512" y="192" width="472" height="116" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/>
-  <text class="sTxt" x="532" y="216" font-size="12" font-weight="600">LA AUDITORÍA: PYTHON ↔ TEOREMA</text>
-  <text class="sTxt sDim" x="532" y="237" font-size="11">Cada operación categórica del Python se mapea a un teorema</text>
-  <text class="sTxt sDim" x="532" y="253" font-size="11">Lean que afirma la propiedad que esa operación asume.</text>
+  <text class="sTxt" x="532" y="216" font-size="12" font-weight="600">LA AUDITORÍA: PYTHON ↔ LEAN</text>
+  <text class="sTxt sDim" x="532" y="237" font-size="11">Cada operación categórica del Python se mapea a una declaración</text>
+  <text class="sTxt sDim" x="532" y="253" font-size="11">Lean: 50 teoremas, 2 instancias y 10 definiciones (no demuestran).</text>
   <text class="sMono" x="532" y="278" font-size="13" fill="var(--lean)">62 / 63 respaldadas   (98 %)</text>
   <text class="sMono sDim" x="532" y="296" font-size="10.5">0 mapeos rotos · 0 operaciones fantasma</text>
 
@@ -3916,10 +3917,10 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       kernel los confirma todos con <code>decide</code>.</p>
       <p>La narrativa conjuntista no se borra: <code>Verdad/Narrativa.lean</code>
       la escribe como teoremas de Lean —los conjuntos como predicados, el
-      complemento, los nueve axiomas de ZFC sobre <code>ZFSet</code>— y
-      <code>#print axioms</code> dice cuáles necesitan el tercero excluido: 3 de
-      15. <code>s ∩ sᶜ = ∅</code> es intuicionista; <code>s ∪ sᶜ = univ</code>
-      no. Y una prueba que el kernel aceptó se lee como cadena:
+      complemento, nueve axiomas de ZF sobre <code>ZFSet</code>— y
+      <code>#print axioms</code> dice cuáles tienen una prueba que usa el tercero
+      excluido: 3 de 15. La de <code>s ∩ sᶜ = ∅</code> no lo usa; la de
+      <code>s ∪ sᶜ = univ</code>, sí. Y una prueba que el kernel aceptó se lee como cadena:
       <code>nucleo/lean/cadena.py</code> da cada táctica con el estado de antes
       y el de después, los lemas que cita con su enunciado, y marca el paso
       que usa el tercero excluido.</p>
@@ -4110,7 +4111,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
 
     <figure>
       <div class="marco">
-<svg role="img" aria-label="Gráfico comparativo de las catorce mediciones del sistema frente a sus modelos nulos, en escala logarítmica de razón. La línea vertical de una vez marca la frontera: a la derecha, el componente bate a su nulo; a la izquierda, no. Los que baten: la revisión de sintaxis de la consulta con 16,9 veces, el vocabulario de Mathlib en precisión con 14,8 veces, el mismo en cobertura con 5,6 veces, el reconocedor de área por la forma del enunciado con 3,2 veces, que se quitó del código porque por el camino real no pagaba, las dependencias curadas del grafo contra el DAG de imports con 1,94 veces, la clasificación de área en exactitud equilibrada con 1,86 veces, los n-gramas junto con los rasgos del árbol prediciendo premisas con 1,43 veces, de las cuales los rasgos del árbol aportan cuatro coma un puntos sobre los n-gramas solos, y la selección de premisas sin los lemas marcados simp con 1,20 veces. En la frontera exacta, dos: la elección de módulos que importa Lean, que empata con un conjunto fijo, y la costura de cobertura del grafo contra el DAG, cuyo nulo emparejado también acierta el cien por cien y por tanto no distingue nada. Y los que no baten: el área del primer concepto elegido con 0,97, desde que el emparejador ya no elige módulos, el orden de tácticas de la cascada con 0,87, la poda por área antes de elegir premisas con 0,69 incluso suponiendo localización perfecta, y la fibración del grafo con 0,09, muy por debajo del azar." viewBox="0 0 1000 496" style="min-width:700px">
+<svg role="img" aria-label="Gráfico comparativo de las catorce mediciones del sistema frente a sus modelos nulos, en escala logarítmica de razón. La línea vertical de una vez marca la frontera: a la derecha, el componente bate a su nulo; a la izquierda, no. Los que baten: la revisión de sintaxis de la consulta con 16,9 veces, el vocabulario de Mathlib en precisión con 14,8 veces, el mismo en cobertura con 5,6 veces, el reconocedor de área por la forma del enunciado con 3,2 veces, que se quitó del código porque por el camino real no pagaba, las dependencias curadas del grafo contra el DAG de imports con 1,94 veces, la clasificación de área en exactitud equilibrada con 1,86 veces, los n-gramas junto con los rasgos del árbol prediciendo premisas con 1,43 veces, de las cuales los rasgos del árbol aportan cuatro coma un puntos sobre los n-gramas solos, y la selección de premisas sin los lemas marcados simp con 1,20 veces. En la frontera exacta, dos: la elección de módulos que importa Lean, que empata con un conjunto fijo, y la costura de cobertura del grafo contra el DAG, cuyo nulo emparejado también acierta el cien por cien y por tanto no distingue nada. Y los que no baten: el área del primer concepto elegido con 0,97, desde que el emparejador ya no elige módulos, el orden de tácticas de la cascada con 0,87, la poda por área antes de elegir premisas con 0,69 incluso suponiendo localización perfecta, y la fibración del grafo con 0,53 en los pares donde un levantamiento es posible, 2,2 % contra 4,2 % del azar, no concluyente porque las barajas no miden la misma población; en bruto se levanta el 0,26 % de los pares, más que el 0,08 % del azar solo porque al barajar las áreas casi todos los pares son mutuos y ahí no se levanta nada, y no es una fibración." viewBox="0 0 1000 496" style="min-width:700px">
   <text class="sMono sDim" x="16" y="16" font-size="10.5" letter-spacing="1.3">CUÁNTAS VECES BATE A SU MODELO NULO — ESCALA LOGARÍTMICA</text>
 
   <line x1="340" y1="34" x2="340" y2="430" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>
@@ -4194,10 +4195,11 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <text class="sMono" x="820" y="397" font-size="11" fill="var(--alerta)">0,69×</text>
   <text class="sMono sDim" x="880" y="397" font-size="10">6,8 % vs 9,8 %</text>
 
-  <text class="sTxt" x="16" y="422" font-size="11.5">Fibración π : Skills → Áreas</text>
-  <rect x="328" y="412" width="212" height="14" rx="3" fill="var(--alerta)" opacity=".85"/>
-  <text class="sMono" x="820" y="423" font-size="11" fill="var(--alerta)">0,09×</text>
-  <text class="sMono sDim" x="880" y="423" font-size="10">0,3 % vs 4,0 %</text>
+  <text class="sTxt" x="16" y="422" font-size="11.5">Fibración π · pares no mutuos</text>
+  <rect x="484" y="412" width="56" height="14" rx="3" fill="var(--alerta)" opacity=".85"/>
+  <text class="sMono" x="820" y="423" font-size="11" fill="var(--alerta)">0,53×</text>
+  <text class="sMono sDim" x="880" y="423" font-size="10">2,2 % vs 4,2 %</text>
+
 
   <text class="sTxt sDim" x="16" y="476" font-size="10.5">Menos es mejor en «orden de tácticas» (posición de la táctica que cierra): la razón está invertida para que la lectura sea la misma en todas las filas.</text>
   <text class="sTxt sDim" x="16" y="490" font-size="10.5">La escala es logarítmica, así que las distancias son razones y no diferencias. El nulo de cada fila está en la columna de la derecha.</text>
@@ -4207,7 +4209,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       escala común. Todo lo que queda a la izquierda de la línea roja está
       <strong>quitado del código o marcado como no concluyente</strong> — no hay ningún
       componente activo en producción que pierda contra su nulo sin que este
-      documento lo diga. El área del primer concepto elegido cruzó la línea el 30-10-2026, al dejar el emparejador de elegir módulos; no alimenta nada en producción, porque el área la decide <code>classify_query</code>.</figcaption>
+      documento lo diga. El área del primer concepto elegido cruzó la línea el 30-10-2026, al dejar el emparejador de elegir módulos; no alimenta nada en producción, porque el área la decide <code>classify_query</code>. La fibración queda a la izquierda: donde un levantamiento es posible —los pares que la base no hace mutuos— el grafo levanta el 2,2&nbsp;% (18 de 820) y el azar el 4,2&nbsp;%, pero esos 820 pares salen todos de NumberTheory y Computability, y los de las barajas, de otras áreas: no es la misma población, y la comparación no es concluyente. En bruto, 0,26&nbsp;% contra 0,08&nbsp;%, parecería ganar, pero solo porque al barajar las áreas el 98&nbsp;% de los pares son mutuos, y en un par mutuo no se levanta nada. Y no es una fibración: haría falta el 100&nbsp;%. Hasta el 11-12-2026 salía 0,09×, con una condición universal más floja que la de Lean.</figcaption>
     </figure>
 
     <div class="tabla">
@@ -4232,7 +4234,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
           <tr><td><strong>Elección de imports</strong><span class="sub">módulos vecinos ADEMÁS de los del nombre ofrecido · 20 enunciados, Lean como juez</span></td><td class="mono">18/20 elabora</td><td class="mono">18/20 fijo</td><td><span class="pill a">inerte<br><span class="sub">quitado · §17</span></span></td></tr>
           <tr><td><strong>Orden de tácticas por área</strong><span class="sub">1 600 pruebas de Mathlib · <code>simp</code> cierra el 95,8 %</span></td><td class="mono">1,26 posiciones</td><td class="mono">1,09</td><td><span class="pill a">no bate al nulo</span></td></tr>
           <tr><td><strong>Poda por área antes de elegir</strong><span class="sub">con localización perfecta — es el techo, no lo real</span></td><td class="mono">6,8 %</td><td class="mono">9,8 %</td><td><span class="pill a">no llega al nulo</span></td></tr>
-          <tr><td><strong>Fibración π : Skills → Áreas</strong><span class="sub">7032 pares (objeto, área por debajo)</span></td><td class="mono">24 se levantan<br>0,3 %</td><td class="mono">4,0 %<br>(áreas al azar)</td><td><span class="pill a">peor que el azar</span></td></tr>
+          <tr><td><strong>Fibración π : Conceptos → Áreas</strong><span class="sub">7032 pares (objeto, área por debajo)</span></td><td class="mono">18 se levantan<br>0,26 % · 2,2 % donde es posible</td><td class="mono">4,2 % donde es posible<br>(áreas al azar, otra población; 0,08 % en bruto)</td><td><span class="pill a">no es fibración</span></td></tr>
           <tr><td><strong>Nombres de los nodos generados</strong><span class="sub">447 identificadores, preguntados al entorno de Lean</span></td><td class="mono">221 existen</td><td class="mono">—</td><td><span class="pill a">226 no son un término</span></td></tr>
           <tr><td><strong>Respaldo formal Python ↔ Lean</strong><span class="sub">auditoría del mapeo operación → teorema</span></td><td class="mono">62/63 · 98 %</td><td class="mono">—</td><td><span class="pill v">0 mapeos rotos</span></td></tr>
         </tbody>
@@ -4400,7 +4402,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <section id="tests">
     <div class="head"><span class="num">18</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>2 088 tests en 99 suites</strong>, verdes en los dos intérpretes
+    <p><strong>2 135 tests en 99 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>
@@ -4822,10 +4824,28 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
       <code>scripts/base_no_es_un_orden.py</code>. Los 116 de 729 que cruzan hoy
       generan 462 relaciones entre áreas al cerrar: la base afirma de más. La
       palanca no son los morfismos sino la <strong>asignación de áreas</strong>.
-      Lo que sí se puede usar son los <strong>170 levantamientos</strong> que
-      existen uno a uno (<code>data/viajes.json</code>), al 10,0 % de lo que la
-      base promete y 1,33× sobre un azar que ahora se mide, del 7,5 %: el «1,1×» que
-      decía esto iba escrito a mano, y medido, antes de la tanda 2, era 0,91×.</li>
+      Lo que sí existe, uno a uno, son <strong>161 levantamientos</strong> en la
+      base directa (<code>data/viajes.json</code>), al 9,5 % de lo que la base
+      promete: cada uno da el mayor concepto del área de destino que está por
+      debajo del de partida en el orden del grafo —un camino de flechas de
+      orden, no un certificado de Lean—. Pero <strong>sólo 18 son
+      cartesianos</strong> en el sentido de Lean —los mismos 18 de la
+      fibración—: en la base cerrada, que es donde se aplica esa definición, los
+      otros 143 no tienen levantamiento (en 141 el mayor de los que quedan por
+      debajo vive en el área de partida; en 2, ninguno domina a los demás). Y
+      frente al azar la ventaja <strong>no está establecida</strong>.
+      En los pares donde un viaje es posible —los que la base no hace mutuos—
+      sale 13,4 % frente a 9,2 %, 1,46×, pero una de las cinco barajas llega al
+      15,1 %, y 77 de los 161 van a sólo dos áreas, SetTheory y OrderTheory: sin
+      ellas queda en el 8,1 %, y las barajas, quitando esas mismas dos áreas, dan
+      de media un 9,5 %; tres de las cinco lo superan. En bruto saldría 4,19× sobre un 2,27 %, pero
+      al barajar las áreas tres de cada cuatro pares son mutuos, y en ellos no
+      hay viaje posible: la propiedad universal obligaría a e ≤ e′ ≤ e, y el
+      orden de π no tiene ciclos. El «1,1×» que decía esto iba escrito a mano, y
+      medido, antes de la tanda 2, era 0,91×. Hasta el 11-12-2026 eran 170 y
+      1,33×, con una condición universal más floja que la de Lean y con un orden
+      que contaba también las traducciones y las analogías, que π deja
+      fuera.</li>
       <li><strong>La fibra de hechos.</strong> <code>data/banco_lemas.jsonl</code>
       son 23 243 pares (enunciado, lemas que la prueba usó): un grafo bipartito
       esperando a ser construido, que hoy sólo alimenta un índice plano.</li>

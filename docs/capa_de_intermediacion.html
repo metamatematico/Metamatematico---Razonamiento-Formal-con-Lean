@@ -156,14 +156,14 @@
 
   <div class="med">
     <div class="med-f">
-      <b>Fibración π : Skills → Áreas <span style="color:var(--tenue)">· 7&#8239;032 pares</span></b>
-      <span class="vered v-no">peor que el azar</span>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue)">24 levantamientos, 0,3&nbsp;% &nbsp;·&nbsp; barajar las áreas da 4,0&nbsp;%</span>
+      <b>Fibración π : Conceptos → Áreas <span style="color:var(--tenue)">· 7&#8239;032 pares</span></b>
+      <span class="vered v-no">no es fibración</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">18 levantamientos, 0,26&nbsp;% &nbsp;·&nbsp; donde un levantamiento es posible, 2,2&nbsp;% contra 4,2&nbsp;% del azar, no concluyente: esos 820 pares salen todos de NumberTheory y Computability, y los de las barajas, de otras áreas &nbsp;·&nbsp; el 0,08&nbsp;% bruto del azar es bajo porque al barajar casi todos los pares son mutuos</span>
     </div>
     <div class="med-f">
-      <b>Viaje entre áreas <span style="color:var(--tenue)">· los levantamientos que sí existen</span></b>
-      <span class="vered v-no">1,33×</span>
-      <span class="n" style="grid-column:1/-1;color:var(--tenue)">170 de 1&#8239;694, 10,0&nbsp;% contra 7,5&nbsp;% del azar medido · el «1,1×» de antes iba a mano</span>
+      <b>Viaje entre áreas <span style="color:var(--tenue)">· lo que se levanta en la base directa</span></b>
+      <span class="vered v-no">9,5&nbsp;%</span>
+      <span class="n" style="grid-column:1/-1;color:var(--tenue)">161 de 1&#8239;694 de lo que la base promete, y de ellos sólo 18 son cartesianos en el sentido de Lean, los de la fibración · donde un viaje es posible, 13,4&nbsp;% contra 9,2&nbsp;% del azar: 1,46×, una ventaja no establecida, porque una de las cinco barajas llega al 15,1&nbsp;% y 77 de los 161 van a SetTheory y OrderTheory (sin esos dos destinos, 8,1&nbsp;% contra un 9,5&nbsp;% de las barajas) · en bruto, 4,19×, inflado por los pares mutuos del azar · hasta el 11-12-2026, 170 y 1,33×, con una condición más floja que la de Lean y un orden que contaba traducciones y analogías</span>
     </div>
     <div class="med-f">
       <b>Las 33 sub-áreas <span style="color:var(--tenue)">· qué saben de su propio tema</span></b>
@@ -461,8 +461,11 @@ pares paralelos        16        estados que ramifican  72 (0,29 %)</pre>
   <hr class="regla">
 
   <h2>Dónde está el siguiente paso</h2>
-  <p>La estructura que carga señal viene de Mathlib, no de la taxonomía que
-  escribimos nosotros: el DAG de imports bate al azar 1,94×, y el viaje entre áreas 1,33×.
+  <p>La estructura que carga señal viene de Mathlib más que de la taxonomía que
+  escribimos nosotros: el DAG de imports bate al azar 1,94×, y de los viajes entre áreas
+  que la taxonomía promete solo existe el 9,5&nbsp;% (1,46× el azar donde un viaje es posible,
+  una ventaja no establecida: una de las cinco barajas lo supera), y sólo 18 de esos 161 son
+  levantamientos cartesianos.
   De sus 7&#8239;747 módulos y 21&#8239;446 aristas —ya construidas, ya en
   disco, garantizadas por el compilador— el sistema usa hoy 124 nodos gruesos
   que cubren el 39&nbsp;%, y sólo como regla de medir: para comprobar si sus
@@ -475,7 +478,7 @@ pares paralelos        16        estados que ramifican  72 (0,29 %)</pre>
 
   <p class="pie">Metamatemático · Núcleo Lógico Evolutivo v7.0 · Leonardo
   Jiménez Martínez · BIOMAT, Centro de Biomatemáticas.<br>
-  2&#8239;088 tests en 99 suites (07-12) · auditor de alineación 7/7 · treinta y seis mediciones
+  2&#8239;135 tests en 99 suites · auditor de alineación 7/7 · treinta y seis mediciones
   sobre el grafo del día. Desde el 9-10 el decisor pasó a diecisiete capacidades,
   y corren once: el estado al día está en <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>.</p>
 

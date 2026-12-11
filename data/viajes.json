@@ -5,20 +5,34 @@
     "hash": "10e5efafaddfd4f4"
   },
   "pares": 1694,
-  "con_viaje": 170,
-  "tasa": 0.1004,
-  "nulo_base_directa": 0.0752,
+  "con_viaje": 161,
+  "tasa": 0.095,
+  "cartesianos_en_la_cerrada": 18,
+  "nulo_base_directa": 0.0227,
   "nulo_tasas": [
-    0.0706,
-    0.067,
-    0.0726,
-    0.0884,
-    0.0775
+    0.0163,
+    0.0168,
+    0.0216,
+    0.0348,
+    0.0238
   ],
-  "ventaja_sobre_el_nulo": 1.33,
+  "ventaja_sobre_el_nulo": 4.19,
+  "pares_mutuos": 494,
+  "con_viaje_en_mutuos": 0,
+  "tasa_en_no_mutuos": 0.1342,
+  "nulo_fraccion_de_mutuos": 0.75,
+  "nulo_en_no_mutuos": 0.0917,
+  "nulo_tasas_en_no_mutuos": [
+    0.0778,
+    0.063,
+    0.0844,
+    0.1506,
+    0.0825
+  ],
+  "ventaja_en_no_mutuos": 1.46,
   "por_area": {
     "Algebra": {
-      "con_viaje": 12,
+      "con_viaje": 10,
       "pares": 169
     },
     "AlgebraicGeometry": {
@@ -34,7 +48,7 @@
       "pares": 128
     },
     "CategoryTheory": {
-      "con_viaje": 1,
+      "con_viaje": 0,
       "pares": 156
     },
     "Combinatorics": {
@@ -50,7 +64,7 @@
       "pares": 62
     },
     "Geometry": {
-      "con_viaje": 1,
+      "con_viaje": 0,
       "pares": 75
     },
     "GroupTheory": {
@@ -62,7 +76,7 @@
       "pares": 133
     },
     "Logic": {
-      "con_viaje": 8,
+      "con_viaje": 4,
       "pares": 33
     },
     "MeasureTheory": {
@@ -70,7 +84,7 @@
       "pares": 78
     },
     "ModelTheory": {
-      "con_viaje": 1,
+      "con_viaje": 0,
       "pares": 13
     },
     "OrderTheory": {
@@ -90,11 +104,11 @@
       "pares": 112
     },
     "SetTheory": {
-      "con_viaje": 45,
+      "con_viaje": 46,
       "pares": 85
     },
     "Topology": {
-      "con_viaje": 3,
+      "con_viaje": 2,
       "pares": 204
     }
   },
@@ -104,1190 +118,1288 @@
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "bases-and-dimension",
       "area_origen": "Algebra",
       "destino": "LinearAlgebra",
       "soporte": "area-linearalgebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "bilinear-forms",
       "area_origen": "Algebra",
       "destino": "LinearAlgebra",
       "soporte": "area-linearalgebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "character-modules",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "character-theory",
       "area_origen": "Algebra",
       "destino": "RepresentationTheory",
       "soporte": "area-representationtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "character-theory",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "commutative-algebra",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "derivations",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "derivations",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
-    },
-    {
-      "origen": "derived-category",
-      "area_origen": "Algebra",
-      "destino": "Topology",
-      "soporte": "algebraic-topology",
-      "candidatos": 28
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "different-ideal",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "different-ideal",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "division-rings",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "exact-sequences",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "field-extensions",
       "area_origen": "Algebra",
       "destino": "FieldTheory",
       "soporte": "area-fieldtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "field-extensions",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "field-theory",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "finite-fields",
       "area_origen": "Algebra",
       "destino": "FieldTheory",
       "soporte": "area-fieldtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "finite-fields",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "finite-sums",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "free-groups",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "free-groups",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "galois-theory",
       "area_origen": "Algebra",
       "destino": "FieldTheory",
       "soporte": "area-fieldtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "galois-theory",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "galois-theory",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "group-actions",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "group-homomorphisms",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "group-theory",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "homogeneous-ideals",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "homogeneous-ideals",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "homogeneous-localization",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "homogeneous-localization",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "homological-algebra",
       "area_origen": "Algebra",
-      "destino": "CategoryTheory",
-      "soporte": "homological-algebra-cat",
-      "candidatos": 18
+      "destino": "SetTheory",
+      "soporte": "sets",
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "ideals-quotient-rings",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "ideals-quotient-rings",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "lie-algebra-morphisms",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "lie-algebras",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "localization",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "localization",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "module-theory",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "monoids",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "monoids-with-zero",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "noetherian-rings",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "noetherian-rings",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "ordered-rings",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "partial-orders",
-      "candidatos": 5
+      "candidatos": 5,
+      "cartesiano": false
     },
     {
       "origen": "polynomial-rings",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "projective-injective-modules",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "quotient-groups",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "quotient-groups",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "representation-theory",
       "area_origen": "Algebra",
       "destino": "RepresentationTheory",
       "soporte": "area-representationtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "representation-theory",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "ring-theory",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "semigroups",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "semirings",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "solvable-groups",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "solvable-groups",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "splitting-fields",
       "area_origen": "Algebra",
       "destino": "FieldTheory",
       "soporte": "area-fieldtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "splitting-fields",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "subgroups-cosets",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "sylow-theory",
       "area_origen": "Algebra",
       "destino": "GroupTheory",
       "soporte": "area-grouptheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "sylow-theory",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "tensor-products",
       "area_origen": "Algebra",
       "destino": "LinearAlgebra",
       "soporte": "area-linearalgebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "tensor-products",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "unique-factorization",
       "area_origen": "Algebra",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "unique-factorization",
       "area_origen": "Algebra",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "banach-spaces",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "complex-analysis",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "conformal-maps",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "contour-integration",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "convex-optimization",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "convexity",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "differentiation",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "duality-theory",
       "area_origen": "Analysis",
       "destino": "LinearAlgebra",
       "soporte": "area-linearalgebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "duality-theory",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "exponential-logarithm",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "functional-analysis",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "harmonic-analysis",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "hilbert-spaces",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "holder-continuity",
       "area_origen": "Analysis",
       "destino": "Topology",
       "soporte": "point-set-topology",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "holomorphic-functions",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "lebesgue-integration",
       "area_origen": "Analysis",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "lebesgue-integration",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "limits-continuity",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "linear-programming",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "measure-theory",
       "area_origen": "Analysis",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "measure-theory",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "metric-spaces",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "operator-theory",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "pde-techniques",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "real-analysis",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "residue-theorem",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "riemann-integration",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "sequences-series",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "spectral-theory",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "trigonometric-functions",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "upper-half-plane",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "variational-methods",
       "area_origen": "Analysis",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "higher-category-theory",
       "area_origen": "CategoryTheory",
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
-      "candidatos": 2
-    },
-    {
-      "origen": "homological-algebra-cat",
-      "area_origen": "CategoryTheory",
-      "destino": "Algebra",
-      "soporte": "homological-algebra",
-      "candidatos": 27
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "algebraic-combinatorics",
       "area_origen": "Combinatorics",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "finite-sets",
       "area_origen": "Combinatorics",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "generating-functions",
       "area_origen": "Combinatorics",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "generating-functions",
       "area_origen": "Combinatorics",
       "destino": "SetTheory",
       "soporte": "sets",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "probabilistic-method",
       "area_origen": "Combinatorics",
       "destino": "Probability",
       "soporte": "probability-theory",
-      "candidatos": 5
+      "candidatos": 5,
+      "cartesiano": false
     },
     {
       "origen": "probabilistic-method",
       "area_origen": "Combinatorics",
       "destino": "SetTheory",
       "soporte": "partial-orders",
-      "candidatos": 5
-    },
-    {
-      "origen": "algorithm-analysis",
-      "area_origen": "Computability",
-      "destino": "Logic",
-      "soporte": "proof-theory",
-      "candidatos": 6
+      "candidatos": 5,
+      "cartesiano": false
     },
     {
       "origen": "computability-theory",
       "area_origen": "Computability",
       "destino": "Logic",
-      "soporte": "model-theory",
-      "candidatos": 4
+      "soporte": "fol-metatheory",
+      "candidatos": 3,
+      "cartesiano": true
     },
     {
       "origen": "computational-complexity",
       "area_origen": "Computability",
       "destino": "Logic",
-      "soporte": "model-theory",
-      "candidatos": 4
+      "soporte": "fol-metatheory",
+      "candidatos": 3,
+      "cartesiano": true
     },
     {
       "origen": "np-completeness",
       "area_origen": "Computability",
       "destino": "Logic",
-      "soporte": "model-theory",
-      "candidatos": 4
+      "soporte": "fol-metatheory",
+      "candidatos": 3,
+      "cartesiano": true
     },
     {
       "origen": "partial-functions",
       "area_origen": "Computability",
       "destino": "Logic",
-      "soporte": "model-theory",
-      "candidatos": 4
+      "soporte": "fol-metatheory",
+      "candidatos": 3,
+      "cartesiano": true
     },
     {
       "origen": "affine-varieties",
       "area_origen": "Geometry",
       "destino": "AlgebraicGeometry",
       "soporte": "area-algebraicgeometry",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "algebraic-geometry",
       "area_origen": "Geometry",
       "destino": "AlgebraicGeometry",
       "soporte": "area-algebraicgeometry",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "circle-geometry",
       "area_origen": "Geometry",
       "destino": "Analysis",
       "soporte": "area-analysis",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "collinearity-coplanarity",
       "area_origen": "Geometry",
       "destino": "LinearAlgebra",
       "soporte": "area-linearalgebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "euclidean-geometry",
       "area_origen": "Geometry",
       "destino": "Analysis",
       "soporte": "area-analysis",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "left-invariant-derivations",
       "area_origen": "Geometry",
       "destino": "Algebra",
       "soporte": "derivations",
-      "candidatos": 15
+      "candidatos": 15,
+      "cartesiano": false
     },
     {
       "origen": "projective-geometry",
       "area_origen": "Geometry",
       "destino": "LinearAlgebra",
       "soporte": "area-linearalgebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "projective-spectrum",
       "area_origen": "Geometry",
       "destino": "AlgebraicGeometry",
       "soporte": "area-algebraicgeometry",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "projective-varieties",
       "area_origen": "Geometry",
       "destino": "AlgebraicGeometry",
       "soporte": "area-algebraicgeometry",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "schemes",
       "area_origen": "Geometry",
       "destino": "AlgebraicGeometry",
       "soporte": "area-algebraicgeometry",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "triangle-geometry",
       "area_origen": "Geometry",
       "destino": "LinearAlgebra",
       "soporte": "area-linearalgebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "unit-circle",
       "area_origen": "Geometry",
       "destino": "Analysis",
       "soporte": "area-analysis",
-      "candidatos": 2
-    },
-    {
-      "origen": "fol-metatheory",
-      "area_origen": "Logic",
-      "destino": "ModelTheory",
-      "soporte": "area-modeltheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "ultraproducts",
       "area_origen": "Logic",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
-    },
-    {
-      "origen": "area-modeltheory",
-      "area_origen": "ModelTheory",
-      "destino": "Logic",
-      "soporte": "fol-deduction",
-      "candidatos": 1
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "algebraic-number-theory",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-theory",
-      "candidatos": 15
+      "candidatos": 15,
+      "cartesiano": true
     },
     {
       "origen": "analytic-number-theory",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 14
+      "candidatos": 14,
+      "cartesiano": true
     },
     {
       "origen": "arithmetic-geometry",
       "area_origen": "NumberTheory",
       "destino": "AlgebraicGeometry",
       "soporte": "area-algebraicgeometry",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "diophantine-equations",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "area-algebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": true
     },
     {
       "origen": "divisibility-gcd",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "area-algebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": true
     },
     {
       "origen": "ideal-class-group",
       "area_origen": "NumberTheory",
       "destino": "RingTheory",
       "soporte": "area-ringtheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "infinite-places",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 17
+      "candidatos": 17,
+      "cartesiano": true
     },
     {
       "origen": "modular-arithmetic",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "area-algebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": true
     },
     {
       "origen": "modular-forms",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 14
+      "candidatos": 14,
+      "cartesiano": true
     },
     {
       "origen": "number-fields",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 17
+      "candidatos": 17,
+      "cartesiano": true
     },
     {
       "origen": "p-adic-valuations",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "field-extensions",
-      "candidatos": 17
+      "candidatos": 17,
+      "cartesiano": true
     },
     {
       "origen": "prime-factorization",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "area-algebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": true
     },
     {
       "origen": "prime-number-theorem",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 14
+      "candidatos": 14,
+      "cartesiano": true
     },
     {
       "origen": "quadratic-residues",
       "area_origen": "NumberTheory",
       "destino": "Algebra",
       "soporte": "area-algebra",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": true
     },
     {
       "origen": "riemann-zeta",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 14
+      "candidatos": 14,
+      "cartesiano": true
     },
     {
       "origen": "slash-invariant-forms",
       "area_origen": "NumberTheory",
       "destino": "Analysis",
       "soporte": "complex-analysis",
-      "candidatos": 14
+      "candidatos": 14,
+      "cartesiano": true
     },
     {
       "origen": "brownian-motion",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 13
+      "candidatos": 13,
+      "cartesiano": false
     },
     {
       "origen": "conditional-expectation",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "measure-theory",
-      "candidatos": 15
+      "candidatos": 15,
+      "cartesiano": false
     },
     {
       "origen": "conditional-expectation",
       "area_origen": "Probability",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "ergodic-theory",
       "area_origen": "Probability",
       "destino": "Dynamics",
       "soporte": "area-dynamics",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "ergodic-theory",
       "area_origen": "Probability",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "flows",
       "area_origen": "Probability",
       "destino": "Dynamics",
       "soporte": "area-dynamics",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "flows",
       "area_origen": "Probability",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "limit-theorems",
       "area_origen": "Probability",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "markov-chains",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 13
+      "candidatos": 13,
+      "cartesiano": false
     },
     {
       "origen": "martingale-theory",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 13
+      "candidatos": 13,
+      "cartesiano": false
     },
     {
       "origen": "probability-theory",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 13
+      "candidatos": 13,
+      "cartesiano": false
     },
     {
       "origen": "random-variables",
       "area_origen": "Probability",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "rotation-number",
       "area_origen": "Probability",
       "destino": "Dynamics",
       "soporte": "area-dynamics",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "rotation-number",
       "area_origen": "Probability",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "stochastic-processes",
       "area_origen": "Probability",
       "destino": "Analysis",
       "soporte": "real-analysis",
-      "candidatos": 13
+      "candidatos": 13,
+      "cartesiano": false
     },
     {
       "origen": "descriptive-set-theory",
       "area_origen": "SetTheory",
       "destino": "MeasureTheory",
       "soporte": "area-measuretheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "descriptive-set-theory",
       "area_origen": "SetTheory",
       "destino": "Topology",
       "soporte": "point-set-topology",
-      "candidatos": 3
+      "candidatos": 3,
+      "cartesiano": false
     },
     {
       "origen": "intervals",
       "area_origen": "SetTheory",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "partial-orders",
       "area_origen": "SetTheory",
       "destino": "OrderTheory",
       "soporte": "area-ordertheory",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "algebraic-topology",
       "area_origen": "Topology",
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "covering-spaces",
       "area_origen": "Topology",
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
-      "candidatos": 2
-    },
-    {
-      "origen": "differential-topology",
-      "area_origen": "Topology",
-      "destino": "Geometry",
-      "soporte": "differential-geometry",
-      "candidatos": 16
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "fundamental-group",
       "area_origen": "Topology",
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "geometric-topology",
       "area_origen": "Topology",
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
-      "candidatos": 2
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "homotopy-theory",
       "area_origen": "Topology",
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
-      "candidatos": 2
-    },
-    {
-      "origen": "sheafed-space-complexes",
-      "area_origen": "Topology",
-      "destino": "Algebra",
-      "soporte": "homological-algebra",
-      "candidatos": 28
+      "candidatos": 2,
+      "cartesiano": false
     },
     {
       "origen": "simplex-category",
       "area_origen": "Topology",
       "destino": "AlgebraicTopology",
       "soporte": "area-algebraictopology",
-      "candidatos": 2
-    },
-    {
-      "origen": "cic",
-      "area_origen": "fundacional",
-      "destino": "Logic",
-      "soporte": "fol-deduction",
-      "candidatos": 1
-    },
-    {
-      "origen": "zfc-axioms",
-      "area_origen": "fundacional",
-      "destino": "Logic",
-      "soporte": "fol-deduction",
-      "candidatos": 1
+      "candidatos": 2,
+      "cartesiano": false
     }
   ]
 }

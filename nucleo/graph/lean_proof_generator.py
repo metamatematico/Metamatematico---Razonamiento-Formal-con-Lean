@@ -162,7 +162,7 @@ def generate_colimit_proof(
     y lo comprueba el KERNEL.
 
     ─────────────────────────────────────────────────────────────────────────
-    CUATRO COSAS QUE ESTABAN MAL AQUI, Y POR QUE IMPORTAN
+    CINCO COSAS QUE ESTABAN MAL AQUI, Y POR QUE IMPORTAN
 
     Esta funcion existia sin que nadie la llamara, y no compilaba. Devolvia
     `verified=False` para todo — un instrumento que dice que no a todo no
@@ -186,9 +186,19 @@ def generate_colimit_proof(
          de `patterns.py` ya lo trataba aparte: filtra `MorphismType.IDENTITY`
          de los mediadores en vez de exigirlo.
 
+      5. LA MISMA IDENTIDAD, EN EL CO-CONO (11-12-2026). El punto 4 la puso
+         en el mediador y no en `isCocone`, que seguia pidiendo un morfismo
+         de cada componente: una componente nunca era co-cono de su propio
+         diagrama. Con S = {a, b} y a < b < j, el supremo es b, pero b no
+         contaba como co-cono y el kernel CONFIRMABA j. No cambio ninguna
+         cifra —`forma_sobre_verdad` solo manda al kernel lo que Python ya
+         acepto, y Python cuenta la identidad (`descendants | {u}`)—, pero el
+         kernel no era un juez independiente justo donde tenia que serlo.
+
     Comprobado que DISCRIMINA, que es lo unico que hace util a un
     verificador: con a->i, b->i, i->x da `true`, y quitando solo `i->x` —con
-    lo que `x` pasa a ser co-cono sin mediador— da `false`.
+    lo que `x` pasa a ser co-cono sin mediador— da `false`. Y con a->b->j
+    refuta j como colimite de {a, b} y confirma b.
     ─────────────────────────────────────────────────────────────────────────
 
     Args:
@@ -200,8 +210,17 @@ def generate_colimit_proof(
     n = len(all_skill_ids)
     id_to_idx = {sid: i for i, sid in enumerate(all_skill_ids)}
 
-    apex_idx = id_to_idx.get(apex_id, -1)
-    diag_idxs = [id_to_idx[d] for d in diagram_ids if d in id_to_idx]
+    # FUERA DEL UNIVERSO NO SE HABLA (11-12-2026). Un apice que no estaba en
+    # `all_skill_ids` salia como `apexNode : Fin n := -1`, que compila —con
+    # `Neg (Fin n)` es n-1— y el enunciado hablaba en silencio del ultimo
+    # nodo; una componente que faltaba se descartaba sin aviso, y el
+    # enunciado quedaba mas debil que lo preguntado.
+    faltan = [x for x in [apex_id, *diagram_ids] if x not in id_to_idx]
+    if faltan:
+        raise ValueError("fuera del universo finito: %s" % faltan)
+
+    apex_idx = id_to_idx[apex_id]
+    diag_idxs = [id_to_idx[d] for d in diagram_ids]
 
     todos = {(id_to_idx[s], id_to_idx[t])
              for s, t in morphisms
@@ -262,9 +281,13 @@ def allNodes : List (Fin {n}) := [{nodos_list}]
 
 def apexNode : Fin {n} := {apex_idx}
 
--- x es co-cono sobre el diagrama si TODA componente le manda un morfismo
+-- x es co-cono sobre el diagrama si TODA componente LLEGA a x: por un
+-- morfismo o porque es x misma. La identidad cuenta, como en ColimitVerifier
+-- (step i j := i == j || ...): sin ella una componente que domina a las
+-- demas nunca era co-cono, y el kernel confirmaba un apice que no era el
+-- supremo; y un apice dentro de su propio diagrama salia refutado.
 def isCocone (x : Fin {n}) : Bool :=
-  diagramComponents.all (fun d => morphismMatrix d x)
+  diagramComponents.all (fun d => d == x || morphismMatrix d x)
 
 def isCoconeApex : Bool := isCocone apexNode
 
@@ -308,12 +331,17 @@ def verify_colimit_in_lean(
           "lean_code": str,   # código Lean generado
         }
     """
-    lean_code = generate_colimit_proof(diagram_ids, apex_id, all_skill_ids, morphisms)
-
     claim = (
         f"'{apex_id}' es colímite del diagrama {diagram_ids} "
         f"en la subcategoría finita de {len(all_skill_ids)} skills"
     )
+    # sin enunciado no hay veredicto: ni True ni False, None con el motivo
+    try:
+        lean_code = generate_colimit_proof(diagram_ids, apex_id, all_skill_ids, morphisms)
+    except ValueError as e:
+        log.warning("colimite sin enunciado: %s", e)
+        return {"verified": None, "refutado": False, "output": str(e),
+                "claim": claim, "lean_code": ""}
 
     lean_available = _lean_cmd() is not None
     if not lean_available:

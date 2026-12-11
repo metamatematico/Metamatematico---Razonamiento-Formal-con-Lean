@@ -10,7 +10,7 @@ Y al probarlo devolvía `False` para TODO, porque no compilaba. Un verificador
 que dice que no a todo no distingue un colímite de algo que no lo es —
 exactamente igual de inútil que uno que dice que sí a todo.
 
-Tenía cuatro fallos, y el cuarto no era de sintaxis:
+Tenía cinco fallos, y del cuarto en adelante no eran de sintaxis:
 
   1. `[0,1].map (fun i => ⟨i, by omega⟩)`: ahí `i` es una variable ligada y
      `omega` no puede acotarla. Ahora se emiten literales de `Fin n`, que Lean
@@ -23,6 +23,9 @@ Tenía cuatro fallos, y el cuarto no era de sintaxis:
   4. EL ÁPICE ES CO-CONO DE SÍ MISMO, así que la propiedad universal le exige
      un mediador hacia sí mismo, y ese mediador es la IDENTIDAD. Como la lista
      de morfismos no lleva identidades, un colímite CORRECTO salía refutado.
+  5. LA IDENTIDAD, TAMBIÉN EN EL CO-CONO: sin ella una componente que domina a
+     las demás no era co-cono, y el kernel confirmaba un ápice que no era el
+     supremo (11-12-2026).
 
 Estos tests fijan que DISCRIMINA, que es lo único que hace útil a un
 verificador, y que un fallo suyo no se disfraza de resultado sobre el grafo.
@@ -204,6 +207,53 @@ class TestElCableado:
                                     mor + [("i", "x")], timeout=180)
         assert r2["verified"] is True, (
             "y con el mediador puesto tampoco sabe decir que si")
+
+
+class TestLaIdentidadCuentaEnElCocono:
+    """Una componente es co-cono de su diagrama si llega a las demás: la
+    identidad cuenta como morfismo, como en ColimitVerifier
+    (`step i j := i == j || ...`), en forma_sobre_verdad (`descendants | {u}`)
+    y en is_join (is_preorder_leq, a == b). Hasta el 11-12-2026 el enunciado
+    la contaba en el mediador y no en `isCocone`, y el kernel confirmaba un
+    ápice que no era el supremo justo cuando una componente domina a las otras.
+
+    `verify_universal_property` (patterns.py) TODAVÍA NO la cuenta:
+    `_find_compatible_targets` usa `reachable_from`, que excluye a la propia
+    componente, y con a->b da por colímite de {a, b} un ápice nuevo que no es
+    el supremo (lo es b). Ahí, con `con_lean=True`, el kernel refuta y Python
+    acepta. Arreglarlo cambia tres tests que fijan esa conducta; pendiente."""
+
+    def test_el_enunciado_cuenta_la_identidad_en_el_cocono(self):
+        from nucleo.graph.lean_proof_generator import generate_colimit_proof
+        c = generate_colimit_proof(["a", "b"], "j", ["a", "b", "j"],
+                                   [("a", "b"), ("a", "j"), ("b", "j")])
+        assert "d == x || morphismMatrix d x" in c, (
+            "isCocone ya no cuenta la identidad: una componente que domina a "
+            "las demás deja de ser co-cono y el kernel confirma un ápice que "
+            "no es el supremo")
+
+    @SIN_LEAN
+    def test_si_una_componente_domina_el_kernel_refuta_el_apice_de_encima(self):
+        """S = {a, b} con a < b < j: el supremo es b, así que j NO es
+        colímite. Sin la identidad en `isCocone`, b no contaba como co-cono
+        y el kernel lo confirmaba."""
+        from nucleo.graph.lean_proof_generator import verify_colimit_in_lean
+        cierre = [("a", "b"), ("a", "j"), ("b", "j")]
+        r = verify_colimit_in_lean(["a", "b"], "j", ["a", "b", "j"], cierre,
+                                   timeout=180)
+        assert r["verified"] is False and r["refutado"] is True, (
+            "el kernel confirma j como colímite de {a, b} con a < b < j: %s"
+            % (r["output"] or "")[:200])
+
+    @SIN_LEAN
+    def test_el_apice_puede_ser_una_componente(self):
+        """S = {a, b} con a < b: el supremo es b, que está en S."""
+        from nucleo.graph.lean_proof_generator import verify_colimit_in_lean
+        r = verify_colimit_in_lean(["a", "b"], "b", ["a", "b"], [("a", "b")],
+                                   timeout=180)
+        assert r["verified"] is True, (
+            "el kernel refuta un colímite correcto cuyo ápice está en su "
+            "propio diagrama: %s" % (r["output"] or "")[:200])
 
 
 class TestElOrdenEsElDelgado:

@@ -21,21 +21,30 @@ QUE HACE ESTE SCRIPT
    renombra en Lean, la auditoria falla en vez de mentir).
 3. Reporta que operaciones de Python quedan SIN respaldo, que es el numero que
    importa.
-4. Cuenta los `sorry` reales preguntandoselo al compilador, no al grep.
+4. Cuenta los `sorry` reales preguntandoselo al compilador, no al grep, y solo
+   si la compilacion termina bien: un fichero que no compila no llega a avisar
+   de sus `sorry`. Hasta el 10-12-2026 no se miraba el codigo de salida de
+   `lake build`, y un build roto habria salido como «ningun sorry».
 
 USO
 ---
     python scripts/auditar_respaldo_lean.py            # informe
     python scripts/auditar_respaldo_lean.py --sorry    # + consulta a lake
+
+Sale con 1 si el mapeo esta roto, si nombra operaciones que no existen, o, con
+--sorry, si `lake build` no termina bien o queda algun `sorry`.
 """
 from __future__ import annotations
 
 import argparse
 import ast
 import json
+import os
 import re
+import signal
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -60,8 +69,15 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
      "la composicion existe y es asociativa por transitividad"),
     ("category.py", "hom", "thin_unique_hom",
      "Hom(a,b) tiene a lo sumo un elemento"),
-    ("category.py", "reachable_from", "reachable_refl",
-     "el cierre transitivo-reflexivo es el preorden"),
+    # Solo la reflexividad: en ColimitVerifier.lean no hay teorema de que la
+    # alcanzabilidad sea transitiva (hasta el 10-12-2026 esta linea decia
+    # «el cierre transitivo-reflexivo es el preorden»). Y la reflexividad no
+    # es de `reachable_from`, que EXCLUYE al origen (category.py, «la
+    # identidad no es ruta no-trivial»): la da `is_preorder_leq` con a == b.
+    # Hasta el 11-12-2026 se le atribuia a reachable_from.
+    ("category.py", "is_preorder_leq (reflexividad)", "reachable_refl",
+     "a <= a: is_preorder_leq lo da por a == b; reachable_from excluye al "
+     "propio origen"),
     ("category.py", "is_preorder_leq", "preorder_le_of_hom",
      "a<=b syss hay morfismo a->b"),
     ("category.py", "classify_link", "simple_of_cluster",
@@ -101,8 +117,11 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
      "el co-cono conmuta"),
     ("patterns.py", "is_join", "join_is_minimal_upper_bound",
      "minimalidad entre las cotas superiores"),
+    # El teorema da la UNICIDAD (Subsingleton.elim, por delgadez); la
+    # existencia es IsJoin.least (isJoin_categorical), y las dos juntas son el
+    # IsColimit de Mathlib (isJoin_iff_nonempty_isColimit, en build_colimit).
     ("patterns.py", "verify_universal_property", "join_mediating_morphism_unique",
-     "el mediador existe y es UNICO (∃!h, no ∃h)"),
+     "el mediador es UNICO (la mitad de ∃!h que ∃h no da)"),
     ("patterns.py", "build_colimit", "isJoin_iff_nonempty_isColimit",
      "IsJoin equivale a IsColimit de Mathlib"),
     ("complexificacion.py", "complexificar", "eta_es_colimite",
@@ -180,8 +199,10 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
 
     # La FIBRACION: una condicion ADEMAS de la funtorialidad. Que pi sea
     # funtor dice que esta bien definida; que sea fibracion dice que la base
-    # SIRVE. Medido sobre el grafo real: NO lo es (0,3 % de los pares), y el
-    # cuello de botella son los 29 morfismos que cruzan de area de 230.
+    # SIRVE. Medido sobre el grafo real: NO lo es (0,26 % de los pares,
+    # 11-12-2026), y no por falta de morfismos que crucen de area: la base
+    # cerrada es un preorden con una clase de 21 de las 23 areas, y añadir
+    # flechas solo puede agrandarla (`scripts/base_no_es_un_orden.py`).
     ("fibracion.py", "levantar", "cartesiano_unico",
      "el levantamiento cartesiano es unico salvo equivalencia"),
     ("fibracion.py", "verificar_fibracion", "EsFibracion",
@@ -216,15 +237,72 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
 ]
 
 
+#: Una declaracion de Lean a principio de linea, con sus atributos (`@[simp]`)
+#: y modificadores (`private`, `noncomputable`...) delante. Hasta el 10-12-2026
+#: solo se veian las que empiezan por la palabra clave, sin `abbrev`,
+#: `inductive` ni `class`: un teorema `private` o con `@[simp]` habria salido
+#: como mapeo roto. Y hasta el 11-12-2026 el nombre era obligatorio y ASCII:
+#: no se contaban las 13 `instance` sin nombre ni `def φ`, y
+#: `join_estable_al_añadir` se leia `join_estable_al_a` (353 en vez de 367).
+#: El nombre es opcional; una declaracion sin nombre cuenta en el inventario,
+#: pero no se puede citar.
+RX_DECLARACION = re.compile(
+    r"^(?:@\[[^\]\n]*\][ \t]*\n?[ \t]*)?"
+    r"(?:(?:private|protected|noncomputable|partial|unsafe|nonrec|scoped|local)[ \t]+)*"
+    r"(theorem|lemma|def|abbrev|structure|class|instance|inductive|axiom|opaque)\b"
+    r"(?:[ \t]+([^\s:({\[]+))?", re.M)
+
+#: Como se lee cada tipo en el informe: un teorema demuestra; una instancia
+#: demuestra las leyes al construirse; una definicion fija la nocion y no
+#: demuestra nada de ella.
+CLASE_DE_TIPO = {"theorem": "teorema", "lemma": "teorema",
+                 "instance": "instancia",
+                 "def": "definicion", "abbrev": "definicion",
+                 "structure": "definicion", "class": "definicion",
+                 "inductive": "definicion",
+                 # un `opaque` es una constante con valor que el kernel no
+                 # despliega: no añade axioma ni sale en `#print axioms`
+                 # (hasta el 11-12-2026 contaba como axioma)
+                 "opaque": "definicion",
+                 "axiom": "axioma"}
+
+
+def leer_declaraciones(texto: str) -> list[tuple[str, str]]:
+    """Las (nombre, tipo) que declara el texto de un fichero .lean; el nombre es
+    "" si la declaracion no lo lleva (`instance : Inhabited Nat := ...`)."""
+    return [(m.group(2) or "", m.group(1)) for m in RX_DECLARACION.finditer(texto)]
+
+
+def inventario_lean() -> list[tuple[str, str, str]]:
+    """Cada declaracion formal presente: (nombre, tipo, fichero)."""
+    return [(nombre, tipo, f.name)
+            for f in sorted(LEAN.glob("*.lean"))
+            for nombre, tipo in leer_declaraciones(f.read_text(encoding="utf-8"))]
+
+
 def declaraciones_lean() -> dict[str, str]:
-    """Todas las declaraciones formales presentes, con su fichero."""
-    rx = re.compile(
-        r"^(?:theorem|lemma|def|structure|instance|axiom|opaque)\s+"
-        r"([A-Za-z_][A-Za-z0-9_'.₀-₉]*)", re.M)
+    """
+    Nombre -> fichero donde se declara. Un nombre declarado en dos ficheros
+    (en namespaces distintos) lleva los dos: hasta el 10-12-2026 se quedaba
+    con el ultimo.
+    """
     out: dict[str, str] = {}
-    for f in sorted(LEAN.glob("*.lean")):
-        for m in rx.finditer(f.read_text(encoding="utf-8")):
-            out[m.group(1)] = f.name
+    for nombre, _tipo, fichero in inventario_lean():
+        if not nombre:                 # sin nombre: cuenta, pero no se cita
+            continue
+        if nombre not in out:
+            out[nombre] = fichero
+        elif fichero not in out[nombre].split(", "):
+            out[nombre] += ", " + fichero
+    return out
+
+
+def tipos_lean() -> dict[str, str]:
+    """Nombre -> clase de su declaracion (teorema, instancia, definicion...)."""
+    out: dict[str, str] = {}
+    for nombre, tipo, _fichero in inventario_lean():
+        if nombre:
+            out.setdefault(nombre, CLASE_DE_TIPO[tipo])
     return out
 
 
@@ -237,6 +315,9 @@ UBICACION = {
     "evolution.py": "nucleo/graph/evolution.py",
     "complexificacion.py": "nucleo/graph/complexificacion.py",
     "no_delgado.py": "nucleo/graph/no_delgado.py",
+    # hasta el 10-12-2026 faltaba, y sus cinco entradas no pasaban la
+    # comprobacion de operaciones fantasma: un modulo sin ubicacion se saltaba
+    "fibracion.py": "nucleo/graph/fibracion.py",
 }
 
 
@@ -267,16 +348,84 @@ def operaciones_python() -> dict:
     return out
 
 
-def sorries_reales() -> list[str]:
-    """Le pregunta al compilador, no al grep: un `sorry` en un comentario no cuenta."""
-    lake = Path.home() / ".elan" / "bin" / "lake"
+#: El aviso de Lean por cada declaracion con `sorry`. La 4.29 lo escribe con
+#: comillas invertidas; versiones anteriores, con rectas. Se aceptan las dos
+#: para que un cambio de comillas no deje la auditoria ciega.
+RX_SORRY = re.compile(r"declaration uses ['`]sorry['`]")
+RX_TRABAJOS = re.compile(r"Build completed successfully \((\d+) jobs?\)")
+
+#: Una compilacion sin nada que rehacer tarda minutos; con Mathlib que
+#: recompilar en el disco USB, mucho mas. Pasado este plazo no hay cifra.
+ESPERA_MAX = 3600
+
+
+def leer_compilacion(codigo: int | None, salida: str, motivo: str = "") -> dict:
+    """
+    Lo que la salida de `lake build` permite afirmar, y lo que no.
+
+    `codigo` es el codigo de salida, o None si lake no llego a terminar. Los
+    `sorry` solo se cuentan si la compilacion termino bien: si fallo, `sorries`
+    es None —no hay cifra— en vez de una lista vacia que se leeria como cero.
+    """
+    lineas = [l.strip() for l in salida.splitlines()]
+    errores = [l for l in lineas if l.startswith("error:")]
+    m = RX_TRABAJOS.search(salida)
+    ok = codigo == 0
+    if not ok and not motivo:
+        motivo = f"lake build termino con codigo {codigo}"
+    return {
+        "comando": "lake build",
+        "ok": ok,
+        "codigo": codigo,
+        "trabajos": int(m.group(1)) if m else None,
+        "n_errores": len(errores),
+        "errores": errores[:20],
+        "sorries": [l for l in lineas if RX_SORRY.search(l)] if ok else None,
+        "motivo": motivo,
+    }
+
+
+def _matar_arbol(p: subprocess.Popen) -> None:
+    """
+    Lake lanza un `lean` por modulo: matar solo a lake los dejaria vivos, y
+    con ellos la tuberia de la salida. En Windows, taskkill /T; fuera, el
+    grupo de procesos entero (`compilar` lanza lake en una sesion propia).
+    """
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"],
+                       capture_output=True)
+        return
     try:
-        r = subprocess.run([str(lake), "build"], cwd=RAIZ, capture_output=True,
-                           text=True, timeout=900)
-    except Exception as e:
-        return [f"(no pude ejecutar lake: {e})"]
-    return [l.strip() for l in (r.stdout + r.stderr).splitlines()
-            if "uses `sorry`" in l]
+        os.killpg(p.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        p.kill()
+
+
+def compilar(raiz: Path = RAIZ, lake: str | None = None,
+             espera: float = ESPERA_MAX) -> dict:
+    """Corre `lake build` en `raiz` y lee su salida con `leer_compilacion`."""
+    exe = lake or str(Path.home() / ".elan" / "bin" / "lake")
+    try:
+        p = subprocess.Popen([exe, "build"], cwd=raiz, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True,
+                             encoding="utf-8", errors="replace",
+                             start_new_session=(os.name != "nt"))
+    except OSError as e:
+        return leer_compilacion(None, "", f"no pude ejecutar lake: {e}")
+    try:
+        salida, _ = p.communicate(timeout=espera)
+    except subprocess.TimeoutExpired:
+        _matar_arbol(p)
+        try:
+            # con plazo: si algo sobrevive y retiene la tuberia, no esperar
+            # para siempre a una salida que ya no da cifra
+            salida, _ = p.communicate(timeout=60)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            salida = ""
+        return leer_compilacion(None, salida or "",
+                                f"lake build no termino en {espera:g} s")
+    return leer_compilacion(p.returncode, salida or "")
 
 
 def main() -> int:
@@ -285,8 +434,10 @@ def main() -> int:
                     help="ejecuta lake build para contar los sorry reales")
     args = ap.parse_args()
 
+    inventario = inventario_lean()
     decls = declaraciones_lean()
-    print(f"Declaraciones formales en CategoryFoundations: {len(decls)}")
+    tipos = tipos_lean()
+    print(f"Declaraciones formales en CategoryFoundations: {len(inventario)}")
     print(f"Entradas auditadas: {len(MAPEO)}\n")
 
     ops = operaciones_python()
@@ -294,7 +445,9 @@ def main() -> int:
     for modulo, op, _, _ in MAPEO:
         base = op.split(".")[0].split(" ")[0]
         conocidas = ops.get(modulo)
-        if conocidas is not None and base not in conocidas:
+        # un modulo sin ubicacion tambien es fantasma: hasta el 10-12-2026 se
+        # saltaba en silencio (fibracion.py)
+        if conocidas is None or base not in conocidas:
             fantasma.append((modulo, op))
 
     respaldadas, sin_respaldo, rotas = [], [], []
@@ -304,11 +457,13 @@ def main() -> int:
         elif teorema not in decls:
             rotas.append((modulo, op, teorema))
         else:
-            respaldadas.append((modulo, op, teorema, decls[teorema], afirma))
+            respaldadas.append((modulo, op, teorema, decls[teorema],
+                                tipos[teorema], afirma))
+    por_tipo = Counter(tipo for *_, tipo, _ in respaldadas)
 
     print("== RESPALDADAS ==========================================")
-    for modulo, op, t, fich, afirma in respaldadas:
-        print(f"   {modulo:14s} {op:42s} -> {t}")
+    for modulo, op, t, fich, tipo, afirma in respaldadas:
+        print(f"   {modulo:14s} {op:42s} -> {t} ({tipo})")
         print(f"   {'':14s} {'':42s}    {fich}: {afirma}")
 
     if rotas:
@@ -322,17 +477,21 @@ def main() -> int:
 
     n = len(MAPEO)
     print(f"\n{'':4s}respaldadas    {len(respaldadas):3d}/{n}  "
-          f"({100*len(respaldadas)/n:.0f} %)")
+          f"({100*len(respaldadas)/n:.0f} %): "
+          + " · ".join(f"{k} {v}" for k, v in sorted(por_tipo.items())))
     print(f"{'':4s}sin respaldo   {len(sin_respaldo):3d}/{n}")
     print(f"{'':4s}mapeo roto     {len(rotas):3d}/{n}")
     print(f"{'':4s}op. fantasma   {len(fantasma):3d}/{n}")
 
     informe = {
-        "declaraciones_lean": len(decls),
+        "declaraciones_lean": len(inventario),
         "auditadas": n,
+        # un teorema demuestra; una instancia demuestra las leyes al
+        # construirse; una definicion fija la nocion y no demuestra nada
+        "respaldo_por_tipo": dict(sorted(por_tipo.items())),
         "respaldadas": [{"modulo": m, "operacion": o, "teorema": t,
-                         "fichero": f, "afirma": a}
-                        for m, o, t, f, a in respaldadas],
+                         "fichero": f, "tipo": tp, "afirma": a}
+                        for m, o, t, f, tp, a in respaldadas],
         "sin_respaldo": [{"modulo": m, "operacion": o, "afirma": a}
                          for m, o, a in sin_respaldo],
         "mapeo_roto": [{"modulo": m, "operacion": o, "teorema": t}
@@ -341,20 +500,32 @@ def main() -> int:
                                  for m, o in fantasma],
     }
 
+    falla_compilacion = hay_sorry = False
     if args.sorry:
-        print("\n== SORRY REALES (segun el compilador) ===================")
-        s = sorries_reales()
-        informe["sorries"] = s
-        for l in s:
-            print(f"   {l}")
-        if not s:
-            print("   ninguno")
+        print("\n== COMPILACION Y SORRY REALES (segun el compilador) =====")
+        c = compilar()
+        informe["compilacion"] = c
+        informe["sorries"] = c["sorries"]
+        if not c["ok"]:
+            falla_compilacion = True
+            print(f"   lake build NO termino bien: {c['motivo']}")
+            for l in c["errores"][:10]:
+                print(f"   {l}")
+            print("   sin cifra de sorry: un fichero que no compila no avisa"
+                  " de los suyos")
+        else:
+            print(f"   lake build: {c['trabajos']} trabajos, sin errores")
+            hay_sorry = bool(c["sorries"])
+            for l in c["sorries"]:
+                print(f"   {l}")
+            if not hay_sorry:
+                print("   sorry: ninguno")
 
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps(informe, ensure_ascii=False, indent=2),
                       encoding="utf-8")
     print(f"\nInforme -> {SALIDA}")
-    return 1 if (rotas or fantasma) else 0
+    return 1 if (rotas or fantasma or falla_compilacion or hay_sorry) else 0
 
 
 if __name__ == "__main__":

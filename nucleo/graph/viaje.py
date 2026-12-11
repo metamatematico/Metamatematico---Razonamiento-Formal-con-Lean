@@ -1,29 +1,55 @@
 # -*- coding: utf-8 -*-
-"""Viajar por la fibración: trasladar un concepto de un área a la que lo sostiene.
+"""Viajar entre áreas: el concepto de otra área que sostiene a uno dado.
 
 QUE ES UN VIAJE
 ---------------
-Estás en `probability-theory`, que vive en el área `Probability`. La base dice
-que `Analysis ≼ Probability` —el análisis alimenta a la probabilidad—. Viajar
-es responder: ¿QUÉ concepto de análisis sostiene a éste? La respuesta es el
-levantamiento cartesiano, y aquí es `real-analysis`.
+Estás en `probability-theory`, que vive en el área `Probability`. La base
+directa dice que `Analysis ≼ Probability` —una flecha del grafo va del análisis
+a la probabilidad—. Viajar es responder: ¿QUÉ concepto de análisis sostiene a
+éste? La respuesta es el MAYOR concepto de `Analysis` que está por debajo —una
+cadena de flechas del grafo lo une a `probability-theory`— y que domina a los
+demás candidatos; aquí, `real-analysis`.
 
-Eso es exactamente `reindexado_monotono` de
-`MetamathProver/CategoryFoundations/Fibracion.lean` (0 sorry, sin axiomas):
-cada flecha de la base induce una aplicación fibra(b) → fibra(b') que CONSERVA
-EL ORDEN. Encadenar dos viajes no depende del camino (`reindexado_compuesto`).
+SALVO EN 18 CASOS, NO ES EL LEVANTAMIENTO CARTESIANO DE LEAN (11-12-2026).
+`EsCartesiano` (`MetamathProver/CategoryFoundations/Fibracion.lean`) habla de
+un π monótono entre preórdenes, y la base directa no lo es: no es transitiva
+—hay ternas a → b → c sin a → c— y π no es monótona hacia ella. Por eso aquí
+la condición universal mira solo las áreas con flecha directa hacia el
+destino, y es más floja que la de Lean. Con la base cerrada, que sí es un
+preorden, el mismo `levantar` da el mismo soporte en 18 de los 161 viajes:
+los 18 de la fibración, todos desde NumberTheory y Computability, las dos
+áreas fuera de la componente de 21. Llevan `cartesiano` en `data/viajes.json`,
+y solo para ellos valen `reindexado_monotono` —cada flecha de la base induce
+una aplicación fibra(b) → fibra(b') que conserva el orden— y
+`reindexado_compuesto`. En los otros 143, como en `probability-theory`, el
+soporte está por debajo en el orden del grafo, pero con la base cerrada no hay
+levantamiento —en 141 el mayor de los candidatos vive en el área de partida, y
+en 2 ninguno domina—, y ningún teorema lo respalda como tal.
 
 POR QUE ESTE MODULO NO SUPONE QUE PI SEA UNA FIBRACION
 ------------------------------------------------------
-No lo es, y no puede serlo. Está medido:
+No lo es, y no puede serlo. Está medido (11-12-2026, `data/fibracion_del_grafo.json`
+y `data/viajes.json`), y contra el azar se compara en los pares NO MUTUOS, los
+únicos donde un levantamiento es posible con el orden de π, que no tiene
+ciclos (ver `Cobertura` y `orden_de_pi`):
 
-    base cerrada transitivamente    13 de 6753 pares   0,2 %   (nulo 6,5 %)
-    base directa                   105 de 1436 pares   7,3 %   (nulo 6,8 %)
+                                    todos los pares         no mutuos   nulo
+    base cerrada transitivamente     18 de 7 032  0,26 %    2,2 %      4,2 %
+    base directa                    161 de 1 694  9,5 %    13,4 %      9,2 %
 
-La segunda fila es la importante y es una MALA noticia disfrazada de buena: al
-no cerrar la base la tasa sube treinta y cinco veces, pero el modelo nulo sube
-con ella y la ventaja se queda en 1,1x. La subida era casi toda artefacto de
-achicar el denominador, no estructura.
+Ninguna de las dos filas establece nada frente al azar. En la segunda, 1,46x
+de media, pero 77 de los 161 viajes van a SetTheory y OrderTheory: sin esos
+dos destinos —en el grafo y en las barajas—, 8,1 % contra un 9,5 % del azar,
+y tres de las cinco barajas lo superan; con
+ellos, una baraja llega al 15,1 %. En bruto saldría 4,19x, pero el nulo bruto
+(2,27 %) es bajo porque al barajar las áreas tres de cada cuatro pares salen
+mutuos, y en un par mutuo no hay viaje. La primera fila queda por debajo de
+las cinco barajas, pero sus 820 pares no mutuos salen todos de NumberTheory y
+Computability, y los de las barajas, de otras áreas: no es la misma población.
+
+(Antes, sin separar los mutuos: 1,1x a mano; 0,91x y 1,45x medidos el
+29-09-2026, y 1,33x hasta el 11-12-2026. La subida de la tasa al no cerrar la
+base era casi toda artefacto de achicar el denominador, no estructura.)
 
 (29-09-2026. Ese 6,8 % iba escrito a mano en `viajes_del_grafo.py` y nadie lo
 volvio a medir. Medido ahora, con la misma baraja que la fibracion: antes de la
@@ -41,13 +67,22 @@ conexa de 21 de 23. Exigir que TODO objeto de cualquiera de esas áreas se
 levante a cualquier otra es matemática falsa: no todo concepto de álgebra
 depende de uno de probabilidad.
 
-LO QUE SI HAY, Y ES LO QUE ESTE MODULO SIRVE. Los 105 levantamientos que
-existen son correctos uno a uno:
+LO QUE SI HAY, Y ES LO QUE ESTE MODULO SIRVE. Los 161 viajes, cada uno con
+su soporte por debajo en el orden del grafo —un camino de flechas de orden,
+no un certificado de Lean—; los cartesianos, marcados:
 
-    probability-theory   [Probability]  <- Analysis   =  real-analysis
-    descriptive-set-th.  [SetTheory]    <- Topology   =  point-set-topology
-    differential-topol.  [Topology]     <- Geometry   =  differential-geometry
-    derived-category     [Algebra]      <- Topology   =  algebraic-topology
+    probability-theory   [Probability]   <- Analysis  =  real-analysis
+    descriptive-set-th.  [SetTheory]     <- Topology  =  point-set-topology
+    analytic-number-th.  [NumberTheory]  <- Analysis  =  complex-analysis  (cartesiano)
+    algebraic-number-th. [NumberTheory]  <- Algebra   =  field-theory      (cartesiano)
+
+(Hasta el 11-12-2026 la lista traía también `derived-category ← Topology =
+algebraic-topology` y `differential-topology ← Geometry =
+differential-geometry`. Algebra y Topology, y Topology y Geometry, son áreas
+MUTUAS en la base directa —hay flechas en los dos sentidos—, y un
+levantamiento cartesiano de un isomorfismo de la base tiene que ser un
+isomorfismo arriba: en un orden parcial, el propio `e`, que vive en otra
+fibra. No existen; se contaban porque `levantar` dejaba fuera a `e`.)
 
 Así que el viaje no es una capacidad general: es un conjunto concreto de
 traslados reales. Este módulo los hace CONSULTABLES en vez de dejarlos en un
@@ -59,9 +94,11 @@ existe para no hacer.
 LA BASE ES LA DIRECTA, NO SU CLAUSURA
 -------------------------------------
 `CategoriaAgentes.alcanzables_desde` cierra transitivamente. Para viajar eso no
-vale: la clausura convierte 69 flechas en 462 relaciones, y las 393 nuevas no
+vale: la clausura convierte 73 flechas en 462 relaciones, y las 389 nuevas no
 las sostiene ningún morfismo. Viajar por una de ellas sería afirmar un soporte
 que no existe. Aquí sólo se viaja por flechas que un morfismo real induce.
+El precio está arriba: la base directa no es un preorden, y lo que se levanta
+en ella solo es el cartesiano de Lean en los 18 que la cerrada confirma.
 """
 from __future__ import annotations
 
@@ -76,13 +113,37 @@ from nucleo.graph.functor import (OBJETO_BASE, CategoriaAgentes, Funtor,
 class BaseDirecta(CategoriaAgentes):
     """La base SIN cerrar: `b ≼ a` sólo si un morfismo real lo induce.
 
-    Es la misma categoría de áreas, con la relación de alcanzabilidad
-    restringida a un paso. Se hereda en vez de copiarse para que `hom`,
-    `hay_flecha` y las multiplicidades sigan siendo las mismas.
+    Son las mismas áreas, con la relación de alcanzabilidad restringida a un
+    paso. Se hereda en vez de copiarse para que `hom`, `hay_flecha` y las
+    multiplicidades sigan siendo las mismas. Pero NO es un preorden —no es
+    transitiva— ni, por tanto, una categoría delgada, y π no es monótona hacia
+    ella: los teoremas de Fibracion.lean no hablan de esta base (11-12-2026).
     """
 
     def alcanzables_desde(self, a: str) -> set:
         return {a} | {t for (s, t) in self.morfismos if s == a}
+
+
+def orden_de_pi(graph) -> frozenset:
+    """Los tipos de flecha que ordenan los conceptos al levantar: los de π.
+
+    `construir_funtor` hace la base solo con ORDER_MORPHISMS, y con STUDY
+    dentro `en_orden` anula la dependencia que contradice una flecha de
+    estudio. El levantamiento tiene que usar ese MISMO orden: `EsCartesiano`
+    (Fibracion.lean) habla de un π monótono, y π solo lo es para las flechas
+    con las que se construyó.
+
+    Hasta el 11-12-2026 se levantaba con `None` —todas las flechas salvo
+    IDENTITY—, y eso metía en el orden lo que la base deja fuera a propósito:
+    TRANSLATION, ANALOGY y la dependencia anulada. Daba 3 viajes que nada
+    sostiene (`algorithm-analysis ← Logic = proof-theory`, por una traducción;
+    `homological-algebra ⇄ homological-algebra-cat`, por la dependencia
+    anulada, el único ciclo de ese orden) y 4 soportes por una analogía: que
+    `model-theory` «sostenía» a `computability-theory`, `partial-functions`,
+    `computational-complexity` y `np-completeness`, donde ahora sale
+    `fol-metatheory`. Y se perdía `homological-algebra ← SetTheory = sets`.
+    """
+    return type(graph).ORDER_MORPHISMS
 
 
 def base_directa(pi: Funtor) -> Funtor:
@@ -140,15 +201,16 @@ def viajar(graph, origen: str, destino: str, pi: Optional[Funtor] = None) -> Via
         v.motivo = "%s no es un area de la base" % destino
         return v
     # LA BASE TIENE QUE AFIRMARLO PRIMERO. Sin esta comprobacion se contestaria
-    # a pares que la base no relaciona, y entonces el resultado no seria un
-    # levantamiento cartesiano sino «un nodo de aquella area que resulta estar
-    # por debajo», que es otra cosa y no la respalda ningun teorema.
+    # a pares que la base no relaciona, y el resultado seria «un nodo de aquella
+    # area que resulta estar por debajo», sin ninguna flecha entre las areas.
+    # Con ella tampoco es el cartesiano de Lean, salvo en los 18 que la base
+    # cerrada confirma (ver la cabecera, 11-12-2026).
     if a not in pi.codominio.alcanzables_desde(destino):
         v.motivo = ("la base no afirma %s <= %s: ningun morfismo del grafo lo "
                     "induce" % (destino, a))
         return v
 
-    r = levantar(pi, graph, origen, destino, None)
+    r = levantar(pi, graph, origen, destino, orden_de_pi(graph))
     v.candidatos = r.candidatos
     v.soporte = r.cartesiano
     v.motivo = r.motivo
@@ -181,9 +243,12 @@ def ruta(graph, origen: str, destino: str, pi: Optional[Funtor] = None,
          tope: int = 4) -> list:
     """Encadena viajes hasta `destino` cuando no hay flecha directa.
 
-    Es `reindexado_compuesto`: componer dos reindexados da el reindexado de la
-    composicion, asi que encadenar traslados es legitimo y el resultado no
-    depende del camino. Se busca en anchura para dar el MAS CORTO, y `tope`
+    NO es `reindexado_compuesto` (11-12-2026). Ese teorema dice que, en una
+    fibración, encadenar dos reindexados da el de la composición, y pide
+    además el levantamiento directo; aquí la base es la directa, que no es un
+    preorden, y nada garantiza que el resultado no dependa del camino. Cada
+    paso es un viaje con su soporte por debajo en el orden del grafo, y eso es todo lo
+    que se afirma. Se busca en anchura para dar el MAS CORTO, y `tope`
     acota la longitud porque una cadena larga traslada tan lejos del concepto
     original que deja de responder a la pregunta.
 
@@ -215,10 +280,28 @@ class Cobertura:
     pares: int = 0
     con_viaje: int = 0
     por_area: dict = field(default_factory=dict)
+    #: pares (e, b') en que la base directa pone TAMBIÉN π(e) ≼ b': áreas
+    #: MUTUAS. Ahí, con un orden sin ciclos, no hay viaje posible —la
+    #: universal, con y = e, obliga a e ≤ e' ≤ e, y e' vive en otra fibra—.
+    #: El de π (`orden_de_pi`) no tiene ninguno en el grafo: con todas las
+    #: flechas había uno, `homological-algebra ⇄ homological-algebra-cat`,
+    #: que la regla del estudio corta, y daba los 2 viajes en mutuos de antes.
+    #: Se cuentan aparte desde el 11-12-2026: al barajar las áreas, tres de
+    #: cada cuatro pares salen mutuos (en el grafo, tres de cada diez), y una
+    #: tasa que los mezcla compara cuántos pares mutuos tiene cada base, no
+    #: los viajes.
+    pares_mutuos: int = 0
+    con_viaje_en_mutuos: int = 0
 
     @property
     def tasa(self) -> float:
         return self.con_viaje / self.pares if self.pares else 0.0
+
+    @property
+    def tasa_en_no_mutuos(self) -> float:
+        """La tasa en los pares donde un viaje es posible: la comparable."""
+        n = self.pares - self.pares_mutuos
+        return (self.con_viaje - self.con_viaje_en_mutuos) / n if n else 0.0
 
 
 def cobertura(graph, pi: Optional[Funtor] = None) -> Cobertura:
@@ -226,8 +309,9 @@ def cobertura(graph, pi: Optional[Funtor] = None) -> Cobertura:
 
     ESTA FUNCION ACOMPAÑA A LAS OTRAS A PROPOSITO. `destinos()` devuelve una
     lista bonita de traslados y da la impresion de un sistema que sabe viajar;
-    esta dice que son el 7 % de los que la base promete. Enseñar lo primero sin
-    lo segundo es el mismo error que citar una precision sin su modelo nulo.
+    esta dice que son el 9,5 % de los que la base promete (11-12-2026).
+    Enseñar lo primero sin lo segundo es el mismo error que citar una
+    precision sin su modelo nulo.
     """
     pi = base_directa(pi or construir_funtor(graph))
     c = Cobertura()
@@ -240,10 +324,13 @@ def cobertura(graph, pi: Optional[Funtor] = None) -> Cobertura:
                 continue
             if a not in pi.codominio.alcanzables_desde(b):
                 continue
+            mutuo = b in pi.codominio.alcanzables_desde(a)
             c.pares += 1
+            c.pares_mutuos += mutuo
             par = c.por_area.setdefault(b, [0, 0])
             par[1] += 1
-            if levantar(pi, graph, s.id, b, None):
+            if levantar(pi, graph, s.id, b, orden_de_pi(graph)):
                 c.con_viaje += 1
+                c.con_viaje_en_mutuos += mutuo
                 par[0] += 1
     return c
