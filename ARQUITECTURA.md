@@ -264,7 +264,7 @@ las dos, a una o —esto importa— a ninguna de forma medible.
 | **L4** coocurrencia | no | **sí, mucho** | pares con exceso hasta +6.74 sobre azar |
 | cualificación de nombres | **sí** | sí | evita compilaciones gastadas en nombres que no existen |
 | reparación con el modelo | **sí (lo más fuerte)** | no | 42 % → 60 % (no aislado) |
-| 387 teoremas Lean | no | **sí, es el fundamento** | 62 de 63 operaciones con teorema que las respalda |
+| 439 teoremas Lean | no | **sí, es el fundamento** | 63 de 64 operaciones con una declaración de Lean que las respalda |
 | decisor | ahorra coste | **sí, se explica a sí mismo** | 2 llamadas → 0, 2 compilados → 1 |
 | complejificación | no | sí, estructura del dominio | 2 pasos a punto fijo, 22 colímites preservados |
 

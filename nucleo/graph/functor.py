@@ -130,6 +130,11 @@ class Funtor:
     codominio: CategoriaAgentes
     #: morfismos de Skills que pi manda a una identidad (los intra-categoria)
     colapsados: int = 0
+    #: con que flechas se hizo la base: True, las de ORDER_MORPHISMS con la
+    #: regla del estudio (lo de `construir_funtor` por defecto); False, todas
+    #: salvo IDENTITY. Quien levante sobre pi tiene que usar ese mismo orden
+    #: (`viaje.orden_de_pi`): pi solo es monotona para el suyo.
+    solo_jerarquia: bool = True
 
     def __call__(self, skill_id: str) -> str:
         return self.en_objetos[skill_id]
@@ -189,7 +194,8 @@ def construir_funtor(graph, solo_jerarquia: bool = True,
             tipos=frozenset(str(m.morphism_type).split(".")[-1] for m in ms),
         )
 
-    return Funtor(en_objetos=en_objetos, codominio=cod, colapsados=colapsados)
+    return Funtor(en_objetos=en_objetos, codominio=cod, colapsados=colapsados,
+                  solo_jerarquia=solo_jerarquia)
 
 
 def verificar_functorialidad(pi: Funtor, graph, solo_jerarquia: bool = True) -> dict:

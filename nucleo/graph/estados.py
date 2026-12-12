@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
 """La categoría de estados de prueba: objetos = estados, morfismos = tácticas.
 
-POR QUE ESTA Y NO EL GRAFO DE SKILLS
-------------------------------------
-El grafo de skills es un ÍNDICE DE VOCABULARIO y como tal funciona: ofrece
-nombres de Mathlib al prompt y bate a su nulo 16,4×. Lo que no es, y las
-mediciones lo dicen, es el sustrato de un lazo generador-verificador: la
-fibración sobre áreas se levanta en el 0,26 % de los pares, y donde un
-levantamiento es posible queda por debajo de las cinco barajas al azar (2,2 %
-contra 4,2 %), aunque el grafo y las barajas no comparan la misma población;
-el viaje entre áreas, donde es posible, no se distingue del azar (13,4 %
-contra 9,2 %, pero una de las cinco barajas llega al 15,1 %, y sin los dos
-destinos que reciben 77 de los 161 viajes queda en el 8,1 %, por debajo del
-9,5 % que dan de media las barajas sin esos dos destinos). Ninguna de las dos
-establece nada frente al azar
-(`data/fibracion_del_grafo.json` y `data/viajes.json`, 11-12-2026).
+POR QUE ESTA Y NO EL GRAFO DE CONCEPTOS
+---------------------------------------
+El grafo de conceptos es un ÍNDICE DE VOCABULARIO y como tal funciona: ofrece
+nombres de Mathlib al prompt y bate a su nulo 14,8× en precisión. Lo que no
+es, y las mediciones lo dicen, es el sustrato de un lazo generador-verificador:
+la fibración sobre áreas se levanta en el 0,26 % de los pares, y donde un
+levantamiento es posible el grafo levanta el 2,2 % y el azar el 4,3 % (media
+de 200 barajas), por debajo también a igualdad de población (entre 0,15x y
+0,56x), pero sin alcanzar el criterio; el viaje entre áreas, donde es
+posible, sale entre 1,7x y 2,1x a igualdad de población, sin alcanzar el
+criterio, y todo ese exceso lo ponen dos áreas de llegada, SetTheory y
+OrderTheory: sin ellas, 84 viajes contra 84,3 del azar. Ninguna de las dos
+establece nada frente al azar (`scripts/nulo_estratificado.py`,
+`data/nulo_estratificado.json`, 11-12-2026).
 
 El lazo que este sistema persigue —el modelo propone un paso, Lean lo evalúa,
 la respuesta condiciona el paso siguiente— opera sobre otro objeto: el ESTADO

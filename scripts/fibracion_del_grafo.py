@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""¿Es π : Skills → Áreas una fibración? Y si no, ¿qué parte de la base sí?
+"""¿Es π : Conceptos → Áreas una fibración? Y si no, ¿qué parte de la base sí?
 
 QUE SE PREGUNTA
 ---------------

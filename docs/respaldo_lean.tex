@@ -24,7 +24,7 @@ librería detrás de \texttt{nucleo/graph/} ni de \texttt{nucleo/mes/}, solo
 \texttt{dataclasses}, diccionarios y recorridos en anchura. Eso hace que cada
 propiedad categórica sea una afirmación del autor hasta que Lean~4 la respalda.
 Este documento audita, operación por operación, cuáles lo están. El resultado
-es 62 de 63 (98\,\%): 50 por un teorema, 2 por una instancia y 10 por una definición. Todas las cifras
+es 63 de 64 (98\,\%): 51 por un teorema, 2 por una instancia y 10 por una definición. Todas las cifras
 proceden de \texttt{data/respaldo\_lean.json}, generado por
 \texttt{scripts/auditar\_respaldo\_lean.py}; ninguna se escribe a mano.
 \end{abstract}
@@ -61,14 +61,14 @@ las dos juntas son el \texttt{IsColimit} de Mathlib
 \toprule
  & Operaciones & \% \\
 \midrule
-Respaldadas por una declaración de Lean & 62 & 98 \\
-\quad por un teorema & 50 & 79 \\
+Respaldadas por una declaración de Lean & 63 & 98 \\
+\quad por un teorema & 51 & 80 \\
 \quad por una instancia & 2 & 3 \\
 \quad por una definición & 10 & 16 \\
 Sin respaldo formal & 1 & 2 \\
 Mapeo roto & 0 & 0 \\
 \midrule
-Total auditado & 63 & 100 \\
+Total auditado & 64 & 100 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -76,7 +76,7 @@ Total auditado & 63 & 100 \\
 \noindent Un teorema demuestra lo que la fila afirma; una instancia demuestra las leyes al construirse; una definición fija la noción en Lean y no demuestra nada de ella.
 
 \noindent Declaraciones formales disponibles en
-\texttt{MetamathProver/CategoryFoundations/}: \textbf{367}.
+\texttt{MetamathProver/CategoryFoundations/}: \textbf{368}.
 
 \section{Operaciones respaldadas}
 
@@ -201,10 +201,12 @@ Total auditado & 63 & 100 \\
   &  & \footnotesize el levantamiento cartesiano es unico salvo equivalencia \\
   & \texttt{verificar\_fibracion} & \texttt{EsFibracion} {\footnotesize(definición)} \\
   &  & \footnotesize todo b' <= pi(e) se levanta cartesianamente a e \\
-  & \texttt{verificar\_fibracion (para que sirve)} & \texttt{reindexado\_monotono} \\
-  &  & \footnotesize en una fibracion cada flecha de la base induce una aplicacion MONOTONA fibra(b) -> fibra(b'): la manera de trasladar una pregunta de un area a otra \\
+  & \texttt{verificar\_fibracion (lo que se ganaria)} & \texttt{reindexado\_monotono} \\
+  &  & \footnotesize SI pi fuera fibracion, cada flecha de la base induciria una aplicacion MONOTONA fibra(b) -> fibra(b'); en este grafo no lo es y nada del sistema reindexa (los viajes de viaje.py no lo usan) \\
   & \texttt{verificar\_fibracion (encadenar areas)} & \texttt{reindexado\_compuesto} \\
   &  & \footnotesize restringir por b' y luego por b'' es lo mismo que restringir por b'' \\
+  & \texttt{verificar\_fibracion (pares mutuos)} & \texttt{sin\_cartesiano\_en\_un\_par\_mutuo} \\
+  &  & \footnotesize si pi(e) <= b' y b' /= pi(e), no hay levantamiento cartesiano con un orden antisimetrico arriba: por eso el azar se compara solo en los pares NO mutuos \\
   & \texttt{verificar\_fibracion (no es vacuo)} & \texttt{no\_toda\_monotona\_es\_fibracion} \\
   &  & \footnotesize hay monotonas que NO son fibracion: contraejemplo finito, sin el comprobar la condicion no distinguiria nada \\
 \midrule \multicolumn{3}{l}{\textit{evolution.py}} \\
@@ -288,7 +290,7 @@ entero \texttt{scripts/emergencia\_de\_ehresmann.py} da cero emergentes; en 2 de
 \item \texttt{tests/test\_respaldo\_lean.py} — falla si el mapeo se rompe, si
       el respaldo retrocede o si un \texttt{lake build} roto se lee como
       «ningún \texttt{sorry}».
-\item \texttt{MetamathProver/CategoryFoundations/} — 367 declaraciones.
+\item \texttt{MetamathProver/CategoryFoundations/} — 368 declaraciones.
 \end{itemize}
 
 \end{document}

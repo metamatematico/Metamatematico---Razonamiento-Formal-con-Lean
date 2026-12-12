@@ -21,6 +21,12 @@ teoría escrita en su lenguaje: cada concepto, una constante de tipo
 interpretarla en el `Cat` de Mathlib, que es `Cat(Type)`: los modelos de la
 versión 2-categórica son de esa forma (Hughes y Miranda, TAC 43, 2025).
 
+El proyecto ya no habla así desde el 31-10 y el 06-11-2026. El carcaj, con
+sus relaciones, es la sintaxis del grafo de conceptos, y su lectura en `Cat`,
+en sentido contrario a las flechas, es la metacategoría de conceptos. ETCC
+salió del vocabulario; lo que queda de esa idea es este fichero: cada concepto
+una categoría, cada flecha un funtor.
+
 Y la semántica categórica de la teoría de tipos dependientes precisa qué
 significa traducir a tipos: un tipo dependiente ES un morfismo de presentación.
 La clase `Group : Type → Type` es un tipo dependiente sobre `α : Type`, y

@@ -1264,6 +1264,96 @@ def _buscar(d, ruta):
     return d
 
 
+def _coma(x, dec=2) -> str:
+    return f"{x:.{dec}f}".replace(".", ",")
+
+
+def _rango_x(xs) -> str:
+    """«1,90×» o «entre 1,85× y 1,90×»: la razón en las tandas de barajas."""
+    xs = [x for x in xs if x is not None]
+    if not xs:
+        return "—"
+    lo, hi = _coma(min(xs)), _coma(max(xs))
+    return f"{lo}×" if lo == hi else f"entre {lo}× y {hi}×"
+
+
+def _rango_p(ps) -> str:
+    ps = sorted({str(p).replace(".", ",") for p in ps if p is not None},
+                key=lambda s: float(s.replace(",", ".")))
+    return ps[0] if len(ps) == 1 else f"{ps[0]} a {ps[-1]}"
+
+
+#: la regla de `scripts/nulo_estratificado.py`, dicha para el alumno
+_REGLA_ESTRATIFICADA = (
+    "la regla del script no lo establece: pide, en cada estandarización, que "
+    "el intervalo deje fuera el 1 y que la permutación frente a las barajas lo "
+    "confirme (2,5 % por cola), que las estandarizaciones coincidan y que lo "
+    "hagan las tandas")
+
+
+def _y(partes) -> str:
+    """«a, b y c»."""
+    return partes[0] if len(partes) == 1 else ", ".join(partes[:-1]) + " y " + partes[-1]
+
+
+def _estratificado(ne: dict, nombre: str, cola: str, estratos) -> tuple:
+    """(lo que sale en cada estandarización, la lectura, cuántas tandas) del
+    nulo estratificado, con las tandas extra si el fichero las trae. La
+    lectura no se escribe aquí: la pone la regla del script."""
+    m = ne[nombre]
+    tandas = [t[nombre] for t in ne.get("tandas") or []]
+    partes, todas = [], []
+    for k, rotulo in estratos:
+        e = m["estandarizada"][k]
+        if e["veredicto"] == "sin cobertura":
+            continue
+        razones = (m.get("razones_entre_tandas") or {}).get(k) or [e["razon"]]
+        todas += [x for x in razones if x is not None]
+        ps = [e[cola]] + [t["estandarizada"][k][cola] for t in tandas]
+        partes.append(f"{_rango_x(razones)} {rotulo} (p {_rango_p(ps)})")
+    lect = m.get("lectura_entre_tandas") or m["lectura"]
+    if lect.startswith("no establece"):
+        # lo que dice la estimación, y por qué la regla no lo da por bueno
+        lado = ("por debajo del azar" if todas and max(todas) < 1 else
+                "por encima del azar" if todas and min(todas) > 1 else
+                "a uno y otro lado del azar")
+        lect = f"{lado} en la estimación, pero {_REGLA_ESTRATIFICADA}"
+    return partes, lect, 1 + len(tandas)
+
+
+def _nulo_estratificado(d):
+    """`data/nulo_estratificado.json` —200 barajas por tanda, y las mismas
+    cinco primeras que `d`—, si es del mismo grafo que `d`; si no, None.
+    Con cinco barajas la media del azar no basta: la de los viajes daba 1,46×
+    y con 200 da 1,77× (revisión del 11-12-2026)."""
+    ne = _leer_medicion("nulo_estratificado.json")
+    if not ne or not d or (ne.get("grafo") or {}).get("hash") != \
+            (d.get("grafo") or {}).get("hash"):
+        return None
+    return ne
+
+
+def _a_igualdad_de_poblacion(fb) -> str:
+    """El nulo estratificado de la fibración, leído de su fichero
+    (`scripts/nulo_estratificado.py`), o nada si falta o es de otro grafo.
+
+    Las comparaciones de arriba enfrentan poblaciones distintas —los pares no
+    mutuos del grafo salen de dos áreas y los de cada baraja de otras—; esta
+    no: los mismos conceptos de partida, o las mismas áreas de llegada."""
+    ne = _nulo_estratificado(fb)
+    if not ne:
+        return ""
+    partes, lect, n = _estratificado(
+        ne, "fibracion", "p_por_debajo",
+        (("origen", "por concepto de partida"), ("destino", "por área de llegada")))
+    if not partes:
+        return ""
+    return (" Comparados a igualdad de población, con %s de %d barajas, los "
+            "levantamientos salen %s: %s." % (
+                "%d tandas" % n if n > 1 else "una tanda", ne["barajas"],
+                _y(partes), lect))
+
+
 #: (fichero, etiqueta, ruta al valor real, ruta al nulo, mas es mejor[, ruta a
 #: las tiradas del nulo]). Con tiradas, «aporta» exige que ninguna llegue al
 #: valor real: una media de cinco barajas escondía que una superaba a los
@@ -1291,13 +1381,18 @@ _MEDICIONES = [
     # universal de `levantar`, el nulo bruto cayó al 0,08 % porque al barajar
     # las áreas el 98 % de los pares son mutuos y ahí no se levanta nada; con
     # `tasa` contra `nulo_media` esta fila decía «aporta» (3,4x) y es al revés.
-    ("fibracion_del_grafo.json",
-     "Fibración π : Conceptos → Áreas (levantados, en pares no mutuos)",
-     ("tasa_en_no_mutuos",), ("nulo_en_no_mutuos",), True,
-     ("nulo_tasas_en_no_mutuos",)),
-    ("viajes.json", "Viajes por la base directa (en pares no mutuos)",
-     ("tasa_en_no_mutuos",), ("nulo_en_no_mutuos",), True,
-     ("nulo_tasas_en_no_mutuos",)),
+    # Y CON 200 BARAJAS desde el 11-12-2026 (`scripts/nulo_estratificado.py`,
+    # que comprueba que sus cinco primeras son las de los dos ficheros de
+    # antes): con cinco, la media del azar de los viajes salía 9,2 % y con 200
+    # sale 7,6 %.
+    ("nulo_estratificado.json",
+     "Fibración π : Conceptos → Áreas (levantados, en pares no mutuos, 200 barajas)",
+     ("fibracion", "real", "tasa"), ("fibracion", "nulo", "tasa_media"), True,
+     ("fibracion", "nulo", "tasas_por_baraja")),
+    ("nulo_estratificado.json",
+     "Viajes por la base directa (en pares no mutuos, 200 barajas)",
+     ("viajes", "real", "tasa"), ("viajes", "nulo", "tasa_media"), True,
+     ("viajes", "nulo", "tasas_por_baraja")),
 ]
 
 
@@ -1485,7 +1580,7 @@ with tab_estado:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "2135", "99 suites")
+    col3.metric("Tests", "2165", "100 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
@@ -1962,7 +2057,20 @@ with tab_medic:
         # pares no mutuos del grafo salen de dos areas (NumberTheory y
         # Computability) y los de cada baraja de otras, asi que no comparan la
         # misma poblacion; con cinco barajas, la lectura honesta es descriptiva.
-        if _fb.get("nulo_en_no_mutuos") is not None:
+        # Y CON 200 BARAJAS, si está la medición de ese grafo: con cinco, «por
+        # debajo de las 5 barajas»; con 200, el real queda en el borde de lo
+        # que dan (revisión del 11-12-2026).
+        _nef = _nulo_estratificado(_fb)
+        if _nef:
+            _tf = _nef["fibracion"]["real"]["tasa"]
+            _nu = _nef["fibracion"]["nulo"]
+            _ts = [_t for _t in _nu["tasas_por_baraja"] if _t is not None]
+            _deb = sum(1 for _t in _ts if _t <= _tf)
+            f2.metric("En pares no mutuos, frente al azar",
+                      f"{100 * _tf:.1f} % vs {100 * _nu['tasa_media']:.1f} %",
+                      f"{_deb} de {len(_ts)} barajas quedan en ella o por debajo",
+                      delta_color="off")
+        elif _fb.get("nulo_en_no_mutuos") is not None:
             _tf = _fb["tasa_en_no_mutuos"]
             _nf = _fb.get("nulo_tasas_en_no_mutuos") or [_fb["nulo_en_no_mutuos"]]
             f2.metric("En pares no mutuos, frente al azar",
@@ -2009,8 +2117,8 @@ with tab_medic:
             "`scripts/base_no_es_un_orden.py` lo mide. Por eso los pares donde "
             "un levantamiento es posible (los no mutuos) salen en el grafo de "
             "las dos áreas que quedan fuera, y en cada baraja de otras: la "
-            "comparación con el azar no mide la misma población y no es "
-            "concluyente.")
+            "comparación de arriba no mide la misma población y no es "
+            "concluyente." + _a_igualdad_de_poblacion(_fb))
     else:
         st.info("Corre `scripts/fibracion_del_grafo.py`.")
 
@@ -2027,14 +2135,26 @@ with tab_medic:
         # (ese dia, 4,19x la bruta y 1,46x la comparable). Y no se llama
         # «modesta» si alguna baraja llega a la tasa del grafo: con cinco, una
         # (15,1 %) la supera, y 77 de los 161 viajes van a dos areas.
-        _comparable = _vj.get("ventaja_en_no_mutuos")
-        _vt = _comparable or _vj["ventaja_sobre_el_nulo"]
-        _nm = _vj.get("nulo_tasas_en_no_mutuos") or []
-        _llegan = sum(1 for _t in _nm if _t >= _vj.get("tasa_en_no_mutuos", 1.0))
+        # CON 200 BARAJAS si está la medición de ese grafo (11-12-2026): con
+        # las cinco de `viajes.json` la media del azar salía 9,2 % y la razón
+        # 1,46×; con 200, 7,6 % y 1,77×. Y «sin establecer», no «no se
+        # distingue del azar»: que unas barajas lleguen no lo hace igual.
+        _ne = _nulo_estratificado(_vj)
+        if _ne:
+            _nu = _ne["viajes"]["nulo"]
+            _tv, _nulo_nm = _ne["viajes"]["real"]["tasa"], _nu["tasa_media"]
+            _vt = _comparable = _ne["viajes"]["razon_bruta_media"]
+            _nm = [_t for _t in _nu["tasas_por_baraja"] if _t is not None]
+        else:
+            _comparable = _vj.get("ventaja_en_no_mutuos")
+            _vt = _comparable or _vj["ventaja_sobre_el_nulo"]
+            _nm = _vj.get("nulo_tasas_en_no_mutuos") or []
+            _tv, _nulo_nm = _vj.get("tasa_en_no_mutuos", 1.0), _vj.get("nulo_en_no_mutuos")
+        _llegan = sum(1 for _t in _nm if _t >= _tv)
         if _vt < 1:
             _lect = "por debajo del azar"
         elif _llegan:
-            _lect = (f"que no se distingue del azar: {_llegan} de las {len(_nm)} "
+            _lect = (f"sin establecer: {_llegan} de las {len(_nm)} "
                      f"barajas {'llegan' if _llegan > 1 else 'llega'} a esa tasa")
         elif _vt < 1.2:
             _lect = "o sea casi ninguna"
@@ -2043,17 +2163,31 @@ with tab_medic:
         _dos = sorted(((v["con_viaje"], k) for k, v in (_vj.get("por_area") or {}).items()),
                       reverse=True)[:2]
         _conc = ""
-        if len(_dos) == 2 and _vj["con_viaje"]:
+        _s2 = (_ne["viajes"]["estandarizada"]["destino"].get("sin_las_dos_de_mas_viajes")
+               if _ne else None)
+        if _s2:
+            # de dónde sale el exceso, área a área: lo pone la medición
+            _f2 = {f["estrato"]: f for f in
+                   _ne["viajes"]["estandarizada"]["destino"]["por_estrato"]}
+            _a, _b = (_f2[x] for x in _s2["fuera"])
+            _conc = (
+                f" Y el exceso lo ponen dos áreas de llegada: {_a['estrato']} "
+                f"recibe {_a['observado']} viajes donde el azar daría "
+                f"{_coma(_a['esperado'], 1)}, y {_b['estrato']} {_b['observado']} "
+                f"donde daría {_coma(_b['esperado'], 1)}; sin ellas, "
+                f"{_s2['observado']} contra {_coma(_s2['esperado'], 1)}, lo que "
+                "daría el azar.")
+        elif len(_dos) == 2 and _vj["con_viaje"]:
             _conc = (f" Y {_dos[0][0] + _dos[1][0]} de los {_vj['con_viaje']} van "
                      f"a solo dos áreas, {_dos[0][1]} y {_dos[1][1]}.")
         if _comparable:
             _contra = (
                 f"En los pares donde un viaje es posible —los que la base no "
-                f"hace mutuos—, {100 * _vj['tasa_en_no_mutuos']:.1f} % contra "
-                f"un azar de {100 * _vj['nulo_en_no_mutuos']:.1f} %: "
-                f"**{_vt}×**, {_lect}.{_conc} La razón bruta, "
-                f"{_vj['ventaja_sobre_el_nulo']}× sobre un azar del "
-                f"{100 * _vj['nulo_base_directa']:.2f} %, la inflan los pares "
+                f"hace mutuos—, {_coma(100 * _tv, 1)} % contra "
+                f"un azar de {_coma(100 * _nulo_nm, 1)} % (media de {len(_nm)} "
+                f"barajas): **{_coma(_vt)}×**, {_lect}.{_conc} La razón bruta, "
+                f"{_coma(_vj['ventaja_sobre_el_nulo'])}× sobre un azar del "
+                f"{_coma(100 * _vj['nulo_base_directa'])} %, la inflan los pares "
                 f"mutuos: al barajar las áreas son el "
                 f"{100 * _vj['nulo_fraccion_de_mutuos']:.0f} %, y en ellos no "
                 "hay viaje posible con el orden de π, que no tiene ciclos. ")
@@ -2061,45 +2195,64 @@ with tab_medic:
             _contra = (
                 f"Contra un azar de {100 * _vj['nulo_base_directa']:.1f} %, "
                 f"**{_vt}×**, {_lect}. ")
-        # «LOS LEVANTAMIENTOS QUE EXISTEN SON CORRECTOS UNO A UNO» decia esto
-        # hasta el 11-12-2026, y solo 18 de 161 lo son en el sentido de Lean: la
-        # base directa no es un preorden. La cifra sale de `cartesiano`.
-        _n_cart = sum(1 for v in _vj["viajes"] if v.get("cartesiano"))
+        # SOLO LOS CARTESIANOS, desde el 11-12-2026. Hasta ese día se enseñaban
+        # los 161 soportes con una marca en 18, y solo esos 18 son el
+        # levantamiento de `EsCartesiano` (Fibracion.lean): la base directa no
+        # es un preorden. Los demás quedan en `data/viajes.json` con su marca y
+        # aquí se cuentan, sin lista: una lista invitaría a leerlos como viajes
+        # con un teorema detrás.
+        _cart = [v for v in _vj["viajes"] if v.get("cartesiano")]
+        _n_cart, _otros = len(_cart), _vj["con_viaje"] - len(_cart)
+        # Y EL AZAR A IGUALDAD DE POBLACIÓN (`scripts/nulo_estratificado.py`):
+        # la lectura sale de la regla del script, no se escribe aquí, y solo
+        # se cita si es del mismo grafo que los viajes.
+        _estr = ""
+        if _ne:
+            _pe, _le, _nt = _estratificado(
+                _ne, "viajes", "p_por_encima",
+                (("origen", "por concepto de partida"),
+                 ("destino", "por área de llegada"),
+                 ("origen_destino", "por par de áreas")))
+            if _pe:
+                _estr = (
+                    f"Con {'%d tandas' % _nt if _nt > 1 else 'una tanda'} de "
+                    f"{_ne['barajas']} barajas y a igualdad de población —los "
+                    "mismos conceptos de partida, las mismas áreas de llegada o "
+                    "los mismos pares de áreas—, los soportes salen "
+                    + _y(_pe) + f": {_le}. ")
         st.caption(
             "Cada viaje contesta a «¿qué parte de aquella área sostiene a este "
             "concepto?» con el **mayor** concepto de esa área que está por "
-            "debajo, mirando las áreas con flecha directa hacia ella. En todos, "
-            "el soporte está por debajo en el orden del grafo: un camino de "
-            "flechas de orden lo une al concepto. Pero levantamientos "
-            "cartesianos —los que respalda `EsCartesiano` de Lean— son "
-            f"**{_n_cart} de {_vj['con_viaje']}**: la base directa no es un "
-            "preorden, y en los demás la base cerrada no da levantamiento. "
-            f"Hay **{_vj['con_viaje']} de {_vj['pares']}** pares que la base "
-            f"promete ({100 * _vj['tasa']:.1f} %). " + _contra +
-            "Se enseñan porque cada soporte sale de un camino del grafo, no porque el "
-            "sistema sepa viajar en general.")
+            f"debajo. Se enseñan solo los **{_n_cart}** que son levantamientos "
+            "cartesianos —los que respalda `EsCartesiano` de Lean, confirmados "
+            f"en la base cerrada—. La base directa da otros **{_otros}** "
+            "soportes, cada uno por un camino de flechas de orden del grafo, "
+            "pero no son ese levantamiento —la base directa no es un preorden— "
+            "y no se enseñan como viajes. En total son "
+            f"{_vj['con_viaje']} soportes en {_vj['pares']} pares que la base "
+            f"promete ({_coma(100 * _vj['tasa'], 1)} %). " + _contra + _estr +
+            "Nada de esto dice que el sistema sepa viajar en general.")
         _por_origen = {}
-        for _v in _vj["viajes"]:
+        for _v in _cart:
             _por_origen.setdefault(_v["origen"], []).append(_v)
-        _sel = st.selectbox(
-            "Concepto de partida (sólo los que tienen algún viaje)",
-            sorted(_por_origen), key="viaje_origen")
-        if _sel:
-            st.caption("vive en **%s**" % _por_origen[_sel][0]["area_origen"])
-            for _v in sorted(_por_origen[_sel], key=lambda x: x["destino"]):
-                st.markdown(
-                    "- hacia **%s** → lo sostiene `%s`  (%d candidatos, "
-                    "se elige el mayor)%s"
-                    % (_v["destino"], _v["soporte"], _v["candidatos"],
-                       " · **cartesiano**" if _v.get("cartesiano") else ""))
-        with st.expander("Los %d viajes que existen" % _vj["con_viaje"]):
+        if _por_origen:
+            _sel = st.selectbox(
+                "Concepto de partida (sólo los que tienen un viaje cartesiano)",
+                sorted(_por_origen), key="viaje_origen")
+            if _sel:
+                st.caption("vive en **%s**" % _por_origen[_sel][0]["area_origen"])
+                for _v in sorted(_por_origen[_sel], key=lambda x: x["destino"]):
+                    st.markdown(
+                        "- hacia **%s** → lo sostiene `%s`  (%d candidatos, "
+                        "se elige el mayor)"
+                        % (_v["destino"], _v["soporte"], _v["candidatos"]))
+        with st.expander("Los %d viajes cartesianos" % _n_cart):
             import pandas as _pd
             st.dataframe(
                 _pd.DataFrame([
                     {"concepto": v["origen"], "vive en": v["area_origen"],
-                     "viaja a": v["destino"], "lo sostiene": v["soporte"],
-                     "cartesiano (Lean)": "sí" if v.get("cartesiano") else ""}
-                    for v in _vj["viajes"]]),
+                     "viaja a": v["destino"], "lo sostiene": v["soporte"]}
+                    for v in _cart]),
                 use_container_width=True, hide_index=True)
 
     st.divider()
@@ -2151,14 +2304,19 @@ with tab_medic:
         if _vr is None or _vn is None:
             continue
         _gana = _vr > _vn if _mej else _vr < _vn
-        _tir = _buscar(_dd, _fila[5]) if len(_fila) > 5 else None
-        _alcanza = bool(_tir) and any((t >= _vr) if _mej else (t <= _vr) for t in _tir)
+        # una tirada sin valor (una baraja sin pares) no llega ni deja de llegar
+        _tir = [t for t in (_buscar(_dd, _fila[5]) if len(_fila) > 5 else None) or []
+                if t is not None]
+        _llegan = sum(1 for t in _tir if ((t >= _vr) if _mej else (t <= _vr)))
         _tabla.append({
             "qué": _et,
             "resultado": f"{_vr:.3f}",
             "modelo nulo": f"{_vn:.3f}",
+            # «sin establecer» y no «no se distingue»: que algunas barajas
+            # lleguen no dice que el resultado sea el del azar
             "veredicto": ("NO bate al nulo" if not _gana else
-                          "no se distingue del nulo" if _alcanza else "aporta"),
+                          f"sin establecer: {_llegan} de {len(_tir)} barajas llegan"
+                          if _llegan else "aporta"),
             "fichero": _f,
         })
     if _tabla:

@@ -6,7 +6,10 @@ ETCC, y habría una traducción a Tipos hacia Lean»; y, después de leer la
 semántica categórica de la teoría de tipos dependientes, «Adelante y con sumo
 cuidado». Un carcaj finito no puede ser un modelo de ETCC, pero sí una teoría
 en su lenguaje —cada concepto una categoría, cada flecha un funtor—, y la
-traducción a tipos es interpretarla en el `Cat` de Mathlib.
+traducción a tipos es interpretarla en el `Cat` de Mathlib. Desde el 31-10 y
+el 06-11-2026 el proyecto no habla de ETCC: el carcaj con relaciones es la
+sintaxis y la metacategoría su lectura en `Cat`, que es lo que este script
+construye.
 
 LA TRADUCCIÓN DE UN CONCEPTO es un PAR. La semántica categórica dice que un tipo
 dependiente es un morfismo de presentación: la clase `Group : Type → Type` es

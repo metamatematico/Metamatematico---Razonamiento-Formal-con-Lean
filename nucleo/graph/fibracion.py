@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""¿Es π : Skills → Áreas una FIBRACIÓN? Y qué se gana si lo es.
+"""¿Es π : Conceptos → Áreas una FIBRACIÓN? Y qué se gana si lo es.
 
 QUE PREGUNTA RESUELVE, Y POR QUE «ES FUNTOR» NO BASTA
 -----------------------------------------------------
@@ -166,7 +166,8 @@ class InformeFibracion:
     fibras: dict = field(default_factory=dict)
     #: pares (e, b') en que la base pone TAMBIÉN π(e) ≼ b': áreas MUTUAS. Ahí,
     #: con un orden sin ciclos, no hay levantamiento posible —la universal,
-    #: con y = e, obliga a e ≤ e' ≤ e, y e' vive en otra fibra—. Se cuentan
+    #: con y = e, obliga a e ≤ e' ≤ e, y e' vive en otra fibra; en Lean,
+    #: `sin_cartesiano_en_un_par_mutuo` (Fibracion.lean)—. Se cuentan
     #: aparte desde el 11-12-2026: en el grafo son el 88 % de los pares y con
     #: las áreas barajadas el 98 %, así que la tasa bruta, comparada con su
     #: nulo, mide cuántos pares mutuos tiene cada base, no la fibración.

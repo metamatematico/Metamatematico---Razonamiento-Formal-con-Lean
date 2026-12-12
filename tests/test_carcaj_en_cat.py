@@ -2,7 +2,9 @@
 """El carcaj dentro de `Cat`: cada concepto, su comprensión; cada flecha, su funtor.
 
 «Nuestro carcaj sí debería de ser un ETCC, y habría una traducción a Tipos
-hacia Lean» (25-10-2026). La traducción de un concepto es el par (clase,
+hacia Lean» (25-10-2026; desde el 31-10 y el 06-11 se dice «carcaj con
+relaciones» para la sintaxis y «metacategoría» para su lectura en `Cat`, y
+ETCC salió del vocabulario). La traducción de un concepto es el par (clase,
 categoría) que Lean certifica como comprensión; la de una flecha «b requiere a»,
 un funtor de la comprensión de b en la de a, de una de tres maneras: una
 instancia sobre el mismo portador (1), un funtor que vive sobre `Type` (2) o un

@@ -207,13 +207,18 @@ MAPEO: list[tuple[str, str, str | None, str]] = [
      "el levantamiento cartesiano es unico salvo equivalencia"),
     ("fibracion.py", "verificar_fibracion", "EsFibracion",
      "todo b' <= pi(e) se levanta cartesianamente a e"),
-    ("fibracion.py", "verificar_fibracion (para que sirve)", "reindexado_monotono",
-     "en una fibracion cada flecha de la base induce una aplicacion MONOTONA"
-     " fibra(b) -> fibra(b'): la manera de trasladar una pregunta de un area"
-     " a otra"),
+    ("fibracion.py", "verificar_fibracion (lo que se ganaria)", "reindexado_monotono",
+     "SI pi fuera fibracion, cada flecha de la base induciria una aplicacion"
+     " MONOTONA fibra(b) -> fibra(b'); en este grafo no lo es y nada del"
+     " sistema reindexa (los viajes de viaje.py no lo usan)"),
     ("fibracion.py", "verificar_fibracion (encadenar areas)",
      "reindexado_compuesto",
      "restringir por b' y luego por b'' es lo mismo que restringir por b''"),
+    ("fibracion.py", "verificar_fibracion (pares mutuos)",
+     "sin_cartesiano_en_un_par_mutuo",
+     "si pi(e) <= b' y b' /= pi(e), no hay levantamiento cartesiano con un"
+     " orden antisimetrico arriba: por eso el azar se compara solo en los"
+     " pares NO mutuos"),
     ("fibracion.py", "verificar_fibracion (no es vacuo)",
      "no_toda_monotona_es_fibracion",
      "hay monotonas que NO son fibracion: contraejemplo finito, sin el"
