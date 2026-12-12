@@ -1,10 +1,10 @@
 {
-  "declaraciones_lean": 367,
-  "auditadas": 63,
+  "declaraciones_lean": 368,
+  "auditadas": 64,
   "respaldo_por_tipo": {
     "definicion": 10,
     "instancia": 2,
-    "teorema": 50
+    "teorema": 51
   },
   "respaldadas": [
     {
@@ -433,11 +433,11 @@
     },
     {
       "modulo": "fibracion.py",
-      "operacion": "verificar_fibracion (para que sirve)",
+      "operacion": "verificar_fibracion (lo que se ganaria)",
       "teorema": "reindexado_monotono",
       "fichero": "Fibracion.lean",
       "tipo": "teorema",
-      "afirma": "en una fibracion cada flecha de la base induce una aplicacion MONOTONA fibra(b) -> fibra(b'): la manera de trasladar una pregunta de un area a otra"
+      "afirma": "SI pi fuera fibracion, cada flecha de la base induciria una aplicacion MONOTONA fibra(b) -> fibra(b'); en este grafo no lo es y nada del sistema reindexa (los viajes de viaje.py no lo usan)"
     },
     {
       "modulo": "fibracion.py",
@@ -446,6 +446,14 @@
       "fichero": "Fibracion.lean",
       "tipo": "teorema",
       "afirma": "restringir por b' y luego por b'' es lo mismo que restringir por b''"
+    },
+    {
+      "modulo": "fibracion.py",
+      "operacion": "verificar_fibracion (pares mutuos)",
+      "teorema": "sin_cartesiano_en_un_par_mutuo",
+      "fichero": "Fibracion.lean",
+      "tipo": "teorema",
+      "afirma": "si pi(e) <= b' y b' /= pi(e), no hay levantamiento cartesiano con un orden antisimetrico arriba: por eso el azar se compara solo en los pares NO mutuos"
     },
     {
       "modulo": "fibracion.py",

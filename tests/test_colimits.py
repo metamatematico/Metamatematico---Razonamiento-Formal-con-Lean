@@ -7,6 +7,13 @@ Verifica la implementacion de Def 2.1-2.2 y Teorema 2.10 del documento v7.0:
 - Co-cono valido (Def 2.2a: conmutatividad)
 - Propiedad universal (Def 2.2b: existencia de morfismo mediador unico)
 - Complejificacion (Thm 2.10)
+
+Hasta el 11-12-2026 casi todos construian colimites sobre la cadena
+s1 -> s2 -> s3, donde una componente siempre domina a las demas. Ahi el
+colimite YA existe —es esa componente— y un apice nuevo no es el supremo: el
+kernel de Lean lo refutaba y Python lo aceptaba (RL-4). Los que necesitan un
+apice nuevo usan ahora componentes incomparables (`incomparables`), y el caso
+dominante tiene sus propios tests.
 """
 
 import pytest
@@ -32,6 +39,17 @@ def graph():
     g.add_skill(s3)
     g.add_morphism("s1", "s2", MorphismType.DEPENDENCY)
     g.add_morphism("s2", "s3", MorphismType.DEPENDENCY)
+    return g
+
+
+@pytest.fixture
+def incomparables():
+    """Grafo con a, b y c sin flechas entre ellos: ninguna componente domina,
+    asi que el colimite de cualquier patron suyo hay que construirlo."""
+    g = SkillCategory(name="TestColimitIncomparables")
+    for sid in ("a", "b", "c"):
+        g.add_skill(Skill(id=sid, name=f"Axiom{sid.upper()}",
+                          pillar=PillarType.SET, level=0))
     return g
 
 
@@ -181,77 +199,87 @@ class TestCoconeVerification:
 class TestUniversalProperty:
     """Tests para propiedad universal del colimite."""
 
-    def test_universal_property_vacuous(self, graph, pattern_mgr, colimit_builder):
+    def test_universal_property_vacuous(self, incomparables, pattern_mgr, colimit_builder):
         """Propiedad universal vacuamente verdadera (sin B candidatos)."""
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
-        colimit_skill = Skill(id="cP", name="colimit", level=1)
-        graph.add_skill(colimit_skill)
-        c1 = graph.add_morphism("s1", "cP", MorphismType.SPECIALIZATION)
-        c2 = graph.add_morphism("s2", "cP", MorphismType.SPECIALIZATION)
-        cocone_map = {"s1": c1.id, "s2": c2.id}
+        g.add_skill(Skill(id="cP", name="colimit", level=1))
+        c1 = g.add_morphism("a", "cP", MorphismType.SPECIALIZATION)
+        c2 = g.add_morphism("b", "cP", MorphismType.SPECIALIZATION)
+        cocone_map = {"a": c1.id, "b": c2.id}
 
-        # No B exists with morphisms from both s1 and s2 (other than cP)
+        # Ningun B, aparte de cP, recibe de a y de b; tampoco a ni b, que
+        # no se llegan entre si
         assert colimit_builder.verify_universal_property(
-            pattern, "cP", cocone_map, graph
+            pattern, "cP", cocone_map, g
         ) is True
 
-    def test_universal_property_with_compatible_target(self, graph, pattern_mgr, colimit_builder):
-        """Propiedad universal con un B que recibe de todos los componentes."""
+    def test_una_componente_que_domina_es_cocono(self, graph, pattern_mgr, colimit_builder):
+        """RL-4: sobre {s1 -> s2}, s2 recibe de s1 y de si misma (identidad),
+        asi que es co-cono, y un apice nuevo que no llega a s2 no es el
+        colimite. El kernel de Lean lo refuta; hasta el 11-12-2026 Python lo
+        aceptaba porque `reachable_from` excluye a la propia componente."""
         m12 = graph.hom("s1", "s2")[0]
         pattern = pattern_mgr.create_pattern(
             ["s1", "s2"], [m12.id], graph=graph
         )
 
-        # Create B and morphisms g1: s1->B, g2: s2->B
-        b = Skill(id="B", name="Target", level=0)
-        graph.add_skill(b)
-        graph.add_morphism("s1", "B", MorphismType.DEPENDENCY)
-        graph.add_morphism("s2", "B", MorphismType.DEPENDENCY)
-
-        # Create colimit
-        colimit_skill = Skill(id="cP", name="colimit", level=1)
-        graph.add_skill(colimit_skill)
+        graph.add_skill(Skill(id="cP", name="colimit", level=1))
         c1 = graph.add_morphism("s1", "cP", MorphismType.SPECIALIZATION)
         c2 = graph.add_morphism("s2", "cP", MorphismType.SPECIALIZATION)
         cocone_map = {"s1": c1.id, "s2": c2.id}
 
-        # Without h: cP -> B, UP should fail
+        assert "s2" in colimit_builder._find_compatible_targets(
+            pattern, "cP", graph), "la identidad no cuenta en el co-cono"
         assert colimit_builder.verify_universal_property(
             pattern, "cP", cocone_map, graph
         ) is False
 
-        # Now add h: cP -> B
-        graph.add_morphism("cP", "B", MorphismType.DEPENDENCY,
-                           metadata={"is_universal": True})
+    def test_universal_property_with_compatible_target(self, incomparables, pattern_mgr, colimit_builder):
+        """Propiedad universal con un B que recibe de todos los componentes."""
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
-        # Now UP should pass
+        # B y morfismos g1: a -> B, g2: b -> B
+        g.add_skill(Skill(id="B", name="Target", level=0))
+        g.add_morphism("a", "B", MorphismType.DEPENDENCY)
+        g.add_morphism("b", "B", MorphismType.DEPENDENCY)
+
+        g.add_skill(Skill(id="cP", name="colimit", level=1))
+        c1 = g.add_morphism("a", "cP", MorphismType.SPECIALIZATION)
+        c2 = g.add_morphism("b", "cP", MorphismType.SPECIALIZATION)
+        cocone_map = {"a": c1.id, "b": c2.id}
+
+        # Sin h: cP -> B, falla
         assert colimit_builder.verify_universal_property(
-            pattern, "cP", cocone_map, graph
+            pattern, "cP", cocone_map, g
+        ) is False
+
+        g.add_morphism("cP", "B", MorphismType.DEPENDENCY,
+                       metadata={"is_universal": True})
+
+        # Con h, pasa
+        assert colimit_builder.verify_universal_property(
+            pattern, "cP", cocone_map, g
         ) is True
 
-    def test_build_universal_morphisms(self, graph, pattern_mgr, colimit_builder):
+    def test_build_universal_morphisms(self, incomparables, pattern_mgr, colimit_builder):
         """build_colimit crea automaticamente los morfismos universales."""
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
-        # Add target B that both components map to
-        b = Skill(id="B", name="Target", level=0)
-        graph.add_skill(b)
-        graph.add_morphism("s1", "B", MorphismType.DEPENDENCY)
-        graph.add_morphism("s2", "B", MorphismType.DEPENDENCY)
+        # B recibe de las dos componentes
+        g.add_skill(Skill(id="B", name="Target", level=0))
+        g.add_morphism("a", "B", MorphismType.DEPENDENCY)
+        g.add_morphism("b", "B", MorphismType.DEPENDENCY)
 
-        # Build colimit — should auto-create h: cP -> B
-        skill, colimit = colimit_builder.build_colimit(pattern, graph)
+        # Construir el colimite: debe crear h: cP -> B
+        skill, colimit = colimit_builder.build_colimit(pattern, g)
 
         assert colimit.universal_property_verified is True
         assert "B" in colimit.universal_morphisms
-        h = graph.get_morphism(colimit.universal_morphisms["B"])
+        h = g.get_morphism(colimit.universal_morphisms["B"])
         assert h is not None
         assert h.source_id == skill.id
         assert h.target_id == "B"
@@ -265,114 +293,145 @@ class TestUniversalProperty:
 class TestBuildColimit:
     """Tests integrales de construccion de colimites."""
 
-    def test_basic_colimit(self, graph, pattern_mgr, colimit_builder):
-        """Construir colimite basico de {s1 -> s2}."""
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
+    def test_basic_colimit(self, incomparables, pattern_mgr, colimit_builder):
+        """Construir colimite basico de {a, b}, incomparables."""
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
-        skill, colimit = colimit_builder.build_colimit(pattern, graph)
+        skill, colimit = colimit_builder.build_colimit(pattern, g)
 
         # Skill colimite creado
         assert skill is not None
+        assert skill.id not in ("a", "b")
         assert skill.level == 1  # max(0, 0) + 1
         assert skill.pillar == PillarType.SET
 
         # Colimite tiene co-cono
         assert len(colimit.cocone_morphisms) == 2
         assert len(colimit.cocone_map) == 2
-        assert "s1" in colimit.cocone_map
-        assert "s2" in colimit.cocone_map
+        assert "a" in colimit.cocone_map
+        assert "b" in colimit.cocone_map
 
         # Verificaciones pasaron
         assert colimit.cocone_verified is True
         assert colimit.universal_property_verified is True
 
-    def test_colimit_level_hierarchy(self, graph, pattern_mgr, colimit_builder):
+    def test_colimit_level_hierarchy(self, incomparables, pattern_mgr, colimit_builder):
         """Colimite tiene nivel max(componentes) + 1."""
-        # Modify s2 to level 2
-        s2 = graph.get_skill("s2")
-        s2.level = 2
+        g = incomparables
+        g.get_skill("b").level = 2
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
-
-        skill, colimit = colimit_builder.build_colimit(pattern, graph)
+        skill, colimit = colimit_builder.build_colimit(pattern, g)
         assert skill.level == 3  # max(0, 2) + 1
 
     def test_colimit_mixed_pillar(self, pattern_mgr, colimit_builder):
-        """Colimite de componentes con pilares distintos es meta-skill (None)."""
-        g = SkillCategory(name="MixedPillar")
-        s1 = Skill(id="s1", name="Set Axiom", pillar=PillarType.SET, level=0)
-        s2 = Skill(id="s2", name="Log Rule", pillar=PillarType.LOG, level=0)
-        g.add_skill(s1)
-        g.add_skill(s2)
-        m = g.add_morphism("s1", "s2", MorphismType.TRANSLATION)
+        """Colimite de componentes con pilares distintos es meta-skill (None).
 
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m.id], graph=g
-        )
+        Sin flecha entre ellos: con s1 -> s2 (tambien TRANSLATION, que
+        `reachable_from` sigue por defecto) el colimite seria s2 mismo."""
+        g = SkillCategory(name="MixedPillar")
+        g.add_skill(Skill(id="s1", name="Set Axiom", pillar=PillarType.SET, level=0))
+        g.add_skill(Skill(id="s2", name="Log Rule", pillar=PillarType.LOG, level=0))
+
+        pattern = pattern_mgr.create_pattern(["s1", "s2"], [], graph=g)
 
         skill, colimit = colimit_builder.build_colimit(pattern, g)
         assert skill.pillar is None  # Mixed pillar -> meta-skill
 
-    def test_colimit_idempotent(self, graph, pattern_mgr, colimit_builder):
+    def test_colimit_idempotent(self, incomparables, pattern_mgr, colimit_builder):
         """Construir colimite dos veces devuelve el mismo."""
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
-        skill1, colimit1 = colimit_builder.build_colimit(pattern, graph)
-        skill2, colimit2 = colimit_builder.build_colimit(pattern, graph)
+        skill1, colimit1 = colimit_builder.build_colimit(pattern, g)
+        skill2, colimit2 = colimit_builder.build_colimit(pattern, g)
 
         assert skill1.id == skill2.id
         assert colimit1.id == colimit2.id
 
-    def test_three_component_colimit(self, graph, pattern_mgr, colimit_builder):
+    def test_three_component_colimit(self, incomparables, pattern_mgr, colimit_builder):
         """Colimite de patron con 3 componentes."""
-        m12 = graph.hom("s1", "s2")[0]
-        m23 = graph.hom("s2", "s3")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2", "s3"], [m12.id, m23.id], graph=graph
-        )
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b", "c"], [], graph=g)
 
-        skill, colimit = colimit_builder.build_colimit(pattern, graph)
+        skill, colimit = colimit_builder.build_colimit(pattern, g)
 
         assert skill is not None
         assert len(colimit.cocone_morphisms) == 3
         assert colimit.cocone_verified is True
         assert colimit.universal_property_verified is True
 
-    def test_colimit_cocone_morphisms_structure(self, graph, pattern_mgr, colimit_builder):
+    def test_colimit_cocone_morphisms_structure(self, incomparables, pattern_mgr, colimit_builder):
         """Los morfismos del co-cono apuntan al colimite."""
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
-        skill, colimit = colimit_builder.build_colimit(pattern, graph)
+        skill, colimit = colimit_builder.build_colimit(pattern, g)
 
         for comp_id, morph_id in colimit.cocone_map.items():
-            morph = graph.get_morphism(morph_id)
+            morph = g.get_morphism(morph_id)
             assert morph is not None
             assert morph.source_id == comp_id
             assert morph.target_id == skill.id
             assert morph.metadata.get("is_cocone") is True
 
-    def test_colimit_pattern_ids_stored(self, graph, pattern_mgr, colimit_builder):
+    def test_colimit_pattern_ids_stored(self, incomparables, pattern_mgr, colimit_builder):
         """El skill colimite almacena los IDs de los componentes."""
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
+
+        skill, colimit = colimit_builder.build_colimit(pattern, g)
+        assert "a" in skill.pattern_ids
+        assert "b" in skill.pattern_ids
+
+
+class TestColimiteQueYaExiste:
+    """Si una componente recibe de todas las demas, el patron YA tiene
+    colimite: esa componente. `build_colimit` la devuelve sin crear nodo ni
+    flecha, y no la registra —`AciclicoMulti` exige cada componente
+    estrictamente menor que su colimite, como en TrivialColimit—. Hasta el
+    11-12-2026 creaba un apice encima: Python lo aceptaba y el kernel de
+    Lean lo refutaba, porque el supremo es la componente (RL-4)."""
+
+    def test_el_colimite_es_la_componente_y_no_se_crea_nada(self, graph, pattern_mgr, colimit_builder):
         m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
+        pattern = pattern_mgr.create_pattern(["s1", "s2"], [m12.id], graph=graph)
+        nodos, flechas = len(graph.skills), len(graph.morphisms)
 
         skill, colimit = colimit_builder.build_colimit(pattern, graph)
-        assert "s1" in skill.pattern_ids
-        assert "s2" in skill.pattern_ids
+
+        assert skill.id == "s2" and colimit.skill_id == "s2"
+        assert (len(graph.skills), len(graph.morphisms)) == (nodos, flechas)
+        assert colimit.cocone_map == {"s1": m12.id, "s2": ""}
+        assert colimit.cocone_morphisms == [m12.id]
+        assert colimit.cocone_verified and colimit.universal_property_verified
+        assert "s1" not in graph.reachable_from("s2"), "se cerro un ciclo"
+
+    def test_la_pata_que_es_un_camino_queda_vacia(self, graph, pattern_mgr, colimit_builder):
+        """En {s1, s2, s3} manda s3; s1 le llega solo por s2."""
+        m12 = graph.hom("s1", "s2")[0]
+        m23 = graph.hom("s2", "s3")[0]
+        pattern = pattern_mgr.create_pattern(
+            ["s1", "s2", "s3"], [m12.id, m23.id], graph=graph)
+
+        skill, colimit = colimit_builder.build_colimit(pattern, graph)
+
+        assert skill.id == "s3"
+        assert colimit.cocone_map == {"s1": "", "s2": m23.id, "s3": ""}
+
+    def test_no_se_registra(self, graph, pattern_mgr, colimit_builder):
+        m12 = graph.hom("s1", "s2")[0]
+        pattern = pattern_mgr.create_pattern(["s1", "s2"], [m12.id], graph=graph)
+
+        colimit_builder.build_colimit(pattern, graph)
+
+        assert colimit_builder.has_colimit(pattern.id) is False
+        assert colimit_builder.stats["num_colimits"] == 0
+
+    def test_sin_dominante_no_hay_atajo(self, incomparables, pattern_mgr, colimit_builder):
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=incomparables)
+        assert colimit_builder._componente_dominante(pattern, incomparables) is None
 
 
 # =============================================================================
@@ -382,14 +441,12 @@ class TestBuildColimit:
 class TestComplexification:
     """Tests para complejificacion."""
 
-    def test_complexify_single_pattern(self, graph, pattern_mgr, colimit_builder):
+    def test_complexify_single_pattern(self, incomparables, pattern_mgr, colimit_builder):
         """Complejificar con un solo patron."""
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
-        results = colimit_builder.complexify(graph, [pattern])
+        results = colimit_builder.complexify(g, [pattern])
 
         assert len(results) == 1
         skill, colimit = results[0]
@@ -399,14 +456,12 @@ class TestComplexification:
     def test_complexify_multiple_patterns(self, pattern_mgr, colimit_builder):
         """Complejificar con multiples patrones independientes."""
         g = SkillCategory(name="MultiPattern")
-        # Two disconnected pairs
+        # Dos pares, cada uno sin flecha entre sus dos componentes
         for sid in ["a1", "a2", "b1", "b2"]:
             g.add_skill(Skill(id=sid, name=sid, pillar=PillarType.SET, level=0))
-        ma = g.add_morphism("a1", "a2", MorphismType.DEPENDENCY)
-        mb = g.add_morphism("b1", "b2", MorphismType.DEPENDENCY)
 
-        p1 = pattern_mgr.create_pattern(["a1", "a2"], [ma.id], graph=g)
-        p2 = pattern_mgr.create_pattern(["b1", "b2"], [mb.id], graph=g)
+        p1 = pattern_mgr.create_pattern(["a1", "a2"], [], graph=g)
+        p2 = pattern_mgr.create_pattern(["b1", "b2"], [], graph=g)
 
         results = colimit_builder.complexify(g, [p1, p2])
 
@@ -416,19 +471,26 @@ class TestComplexification:
             assert colimit.cocone_verified is True
             assert colimit.universal_property_verified is True
 
-    def test_complexify_skip_existing(self, graph, pattern_mgr, colimit_builder):
+    def test_complexify_skip_existing(self, incomparables, pattern_mgr, colimit_builder):
         """Complejificar salta patrones que ya tienen colimite."""
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
+        g = incomparables
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=g)
 
         # Build colimit first
-        colimit_builder.build_colimit(pattern, graph)
+        colimit_builder.build_colimit(pattern, g)
 
         # Complexify should return empty (already has colimit)
-        results = colimit_builder.complexify(graph, [pattern])
+        results = colimit_builder.complexify(g, [pattern])
         assert len(results) == 0
+
+    def test_complexify_salta_el_que_ya_tiene_colimite_en_el_grafo(self, graph, pattern_mgr, colimit_builder):
+        """{s1 -> s2} ya tiene colimite, s2: no se le anade otro."""
+        m12 = graph.hom("s1", "s2")[0]
+        pattern = pattern_mgr.create_pattern(["s1", "s2"], [m12.id], graph=graph)
+        nodos = len(graph.skills)
+
+        assert colimit_builder.complexify(graph, [pattern]) == []
+        assert len(graph.skills) == nodos
 
 
 # =============================================================================
@@ -477,13 +539,10 @@ class TestStats:
         assert stats["num_patterns"] == 2
         assert stats["num_diagrams"] == 1
 
-    def test_colimit_stats_include_verification(self, graph, pattern_mgr, colimit_builder):
+    def test_colimit_stats_include_verification(self, incomparables, pattern_mgr, colimit_builder):
         """Stats de colimite incluyen conteos de verificacion."""
-        m12 = graph.hom("s1", "s2")[0]
-        pattern = pattern_mgr.create_pattern(
-            ["s1", "s2"], [m12.id], graph=graph
-        )
-        colimit_builder.build_colimit(pattern, graph)
+        pattern = pattern_mgr.create_pattern(["a", "b"], [], graph=incomparables)
+        colimit_builder.build_colimit(pattern, incomparables)
 
         stats = colimit_builder.stats
         assert stats["num_colimits"] == 1

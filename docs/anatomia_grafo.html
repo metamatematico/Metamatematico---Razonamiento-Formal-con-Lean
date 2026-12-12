@@ -977,10 +977,15 @@ tactic-omega         7                area-categorytheory 21</pre>
       cartesiano</strong>, y los 18 salen de las dos áreas que quedan fuera del
       ciclo de la base (Computability y NumberTheory). Contra el azar se compara
       donde un levantamiento es posible —los 820 pares que la base no hace
-      mutuos—, y ahí el grafo levanta el 2,2 % y barajar las áreas el 4,2 %,
-      pero esos 820 pares salen todos de las dos áreas de fuera, y los de las
-      barajas, de otras: no es la misma población, y la comparación <strong>no
-      es concluyente</strong>. El 0,08 % que el azar da en bruto es
+      mutuos—, y ahí el grafo levanta el 2,2 % y barajar las áreas el 4,3 % de
+      media en 200 barajas, pero esos 820 pares salen todos de las dos áreas de
+      fuera, y los de las barajas, de otras: no es la misma población. A
+      igualdad de población —los mismos conceptos de partida o las mismas
+      áreas de llegada— el grafo levanta menos que el azar, entre 0,15× y
+      0,56× en tres tandas de 200 barajas, pero la dirección <strong>no
+      alcanza el criterio</strong> de <code>scripts/nulo_estratificado.py</code>:
+      por área de llegada, el p frente a las barajas queda entre 0,035 y 0,05,
+      por encima del 2,5 % por cola que pide. El 0,08 % que el azar da en bruto es
       bajo solo porque, al barajar, el 98 % de los pares son mutuos, y en un par
       mutuo no se levanta nada. Hasta el 11-12-2026 se contaban 24, contra un
       4,0 % del azar: el código no probaba la condición universal con el propio
@@ -1014,8 +1019,8 @@ tactic-omega         7                area-categorytheory 21</pre>
       G<sub>n</sub></em> — no en una categoría arbitraria. La propiedad
       universal, la unicidad del mediador y el puente con
       <code>CategoryTheory.Limits.IsColimit</code> de Mathlib están demostrados,
-      y el Python que los implementa está auditado contra ellos: <strong>62 de
-      63 operaciones tienen una declaración Lean que las respalda</strong> —50
+      y el Python que los implementa está auditado contra ellos: <strong>63 de
+      64 operaciones tienen una declaración Lean que las respalda</strong> —51
       un teorema, 2 una instancia y 10 una definición, que fija la noción pero
       no demuestra nada—, con cero mapeos rotos.</p>
     </div>
@@ -1445,7 +1450,7 @@ tactic-omega         7                area-categorytheory 21</pre>
           <tr><td><strong>El vocabulario, contra Herald</strong><span class="sub">43 856 enunciados reescritos por otro sistema · el control independiente</span></td><td class="mono">10,7 % precisión<br>7,6 % cobertura</td><td class="mono">1,2 %<br>2,2 %</td><td><span class="pill v">9,1× · aporta</span></td></tr>
           <tr><td><strong>El área que acierta</strong><span class="sub">3 000 consultas etiquetadas · exactitud equilibrada · desde el 28-10, sin módulos</span></td><td class="mono">32,5 %</td><td class="mono">33,3 %</td><td><span class="pill a">−0,9 · por debajo del azar</span></td></tr>
           <tr><td><strong>Su cobertura de Mathlib</strong><span class="sub">teoremas alcanzados por concepto</span></td><td class="mono">138 619<br>de 173 636</td><td class="mono">—</td><td><span class="pill">79,8 %</span></td></tr>
-          <tr><td><strong>La fibración</strong><span class="sub">7032 pares (objeto, área por debajo)</span></td><td class="mono">18 se levantan<br>0,26 % · 2,2 % donde es posible</td><td class="mono">4,2 % donde es posible<br>(otra población; 0,08 % en bruto)</td><td><span class="pill a">no es fibración</span></td></tr>
+          <tr><td><strong>La fibración</strong><span class="sub">7032 pares (objeto, área por debajo)</span></td><td class="mono">18 se levantan<br>0,26 % · 2,2 % donde es posible</td><td class="mono">4,3 % donde es posible<br>(200 barajas, otra población; a igualdad de población, entre 0,15× y 0,56×, sin alcanzar el criterio; 0,08 % en bruto)</td><td><span class="pill a">no es fibración</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1517,7 +1522,9 @@ tactic-omega         7                area-categorytheory 21</pre>
 
       <li><strong>La fibración no se cumple</strong> — 18 de 7032 pares se
       levantan (0,26 %), y donde un levantamiento es posible, el 2,2 % contra
-      un 4,2 % del azar que no mide la misma población. Y no por falta de
+      un 4,3 % de media en 200 barajas que no miden la misma población; a
+      igualdad de población, por debajo del azar (entre 0,15× y 0,56×), sin
+      alcanzar el criterio. Y no por falta de
       morfismos: está
       demostrado que añadirlos empeora la clausura. Lo que falla es el área
       como base.</li>

@@ -43,6 +43,16 @@ fi, em, ra = (J("fibracion_del_grafo.json"), J("emparejamiento.json"),
               J("ranker_en_la_cascada.json"))
 vi, es, tr = (J("viajes.json"), J("categoria_de_estados.json"),
               J("tactic_ranker_report.json"))
+#: el azar con 200 barajas por tanda y a igualdad de población (11-12-2026)
+nes = J("nulo_estratificado.json")
+
+
+def _rango_estratificado(medida, estratos):
+    """(mínima, máxima) de las razones a igualdad de población, en todas las
+    tandas, de las estandarizaciones que cuentan."""
+    m = nes[medida]
+    xs = [x for k in estratos for x in m["razones_entre_tandas"][k] if x is not None]
+    return min(xs), max(xs)
 
 lx, nu = pn["resultados"]["lexico"], pn["resultados"]["nulo"]
 cur = fu["por_clase"]["curada"]
@@ -95,11 +105,21 @@ VERDAD = {
     # El nulo bruto es bajo porque al barajar casi todos los pares son mutuos,
     # y la fila de la fibración llegó a dibujarse 3,4x cuando es 0,53x.
     "fibracion nm%": 100 * fi.get("tasa_en_no_mutuos", 0),
-    "fibracion nulo nm%": 100 * fi.get("nulo_en_no_mutuos", 0),
-    "fibracion ventaja nm": fi.get("ventaja_en_no_mutuos") or 0,
     "viajes nm%": 100 * vi.get("tasa_en_no_mutuos", 0),
-    "viajes nulo nm%": 100 * vi.get("nulo_en_no_mutuos", 0),
-    "viajes ventaja nm": vi.get("ventaja_en_no_mutuos") or 0,
+    # Y EL AZAR, CON 200 BARAJAS desde el 11-12-2026: con las cinco de
+    # `viajes.json` y `fibracion_del_grafo.json` la media salía 9,2 % y 4,2 %,
+    # y las razones 1,46× y 0,53×; con 200, 7,6 % y 4,3 %, 1,77× y 0,51× (la
+    # revisión vio que el 1,46× era cosa de las cinco barajas)
+    "fibracion nulo nm%": 100 * nes["fibracion"]["nulo"]["tasa_media"],
+    "fibracion ventaja nm": nes["fibracion"]["razon_bruta_media"],
+    "viajes nulo nm%": 100 * nes["viajes"]["nulo"]["tasa_media"],
+    "viajes ventaja nm": nes["viajes"]["razon_bruta_media"],
+    "viajes estratificada": _rango_estratificado(
+        "viajes", ("origen", "destino", "origen_destino")),
+    "fibracion estratificada": _rango_estratificado("fibracion", ("origen", "destino")),
+    "viajes sin las dos": (
+        nes["viajes"]["estandarizada"]["destino"]["sin_las_dos_de_mas_viajes"]["observado"],
+        nes["viajes"]["estandarizada"]["destino"]["sin_las_dos_de_mas_viajes"]["esperado"]),
     # de los viajes de la base directa, los que la base cerrada da como el
     # `EsCartesiano` de Lean (11-12-2026): el documento decía «los
     # levantamientos que existen» sin decir que solo estos lo son
@@ -190,6 +210,14 @@ PARES = [
     ("viajes no mutuos", ("%s %%" % _c(V["viajes nm%"]),)),
     ("viajes nulo no mutuos", ("%s %%" % _c(V["viajes nulo nm%"]),)),
     ("viajes razon no mutuos", ("%s×" % _c(V["viajes ventaja nm"], 2),)),
+    # a igualdad de población: la horquilla de las tres tandas, y de dónde
+    # sale el exceso de los viajes (las dos áreas de llegada que más reciben)
+    ("viajes a igualdad de población", ("entre %s× y %s×" % tuple(
+        _c(x, 1) for x in V["viajes estratificada"]),)),
+    ("fibracion a igualdad de población", ("entre %s× y %s×" % tuple(
+        _c(x, 2) for x in V["fibracion estratificada"]),)),
+    ("viajes sin las dos áreas", ("%d contra %s" % (
+        V["viajes sin las dos"][0], _c(V["viajes sin las dos"][1], 1)),)),
     ("viajes cartesianos", ("sólo %d son cartesianos" % V["viajes cartesianos"],)),
     ("morf de orden", ("%d morfismos de orden" % V["morf de orden"],)),
     ("cruzan", ("%d de %d" % (V["cruzan de area"], V["morf de orden"]),
@@ -581,7 +609,14 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           # las razones brutas del 11-12-2026, que mezclaban pares mutuos (el
           # azar los tiene a montones), y los viajes con el orden de todas las
           # flechas: nunca llegaron a un commit, pero se escribieron ese día
-          "163 levantamientos", "1,49×", "4,28×", "3,4×"]
+          "163 levantamientos", "1,49×", "4,28×", "3,4×",
+          # el azar de los viajes y la fibración con CINCO barajas, leído como
+          # si bastara (11-12-2026): la media era 9,2 % y 4,2 %; con 200, 7,6 %
+          # y 4,3 %. Se veta el contexto: la frase histórica «con cinco
+          # barajas salía 1,46×» se queda
+          "13,4 % frente a 9,2 %", "contra 9,2 % del azar", "2,2 % vs 4,2 %",
+          "azar: 4,2 %", "con 0,53 en los pares", "1,46× el azar",
+          "una ventaja no establecida", "no se distinguen del azar"]
 enc = [v for v in VIEJAS if v in todo]
 print("  ", enc or "ninguna")
 

@@ -512,6 +512,10 @@ def emergencia(d) -> str:
     return """
 ### La emergencia de Ehresmann, buscada en todo el grafo: %(titulo)s
 
+> Fuera del marco del proyecto desde el 26-10-2026: ni la complexificación ni
+> la emergencia de Ehresmann cuentan como criterio ni como vocabulario. La
+> sección se conserva como registro de lo que se buscó y de lo que Lean dijo.
+
 Lo que el grafo llamaba emergencia aparecía y desaparecía con cada flecha
 corregida: un objeto de orden 3 cayó el 28-09 y uno de orden 2 el 02-10. Era
 el modelo, no la matemática. En Ehresmann, un objeto emerge cuando su orden de

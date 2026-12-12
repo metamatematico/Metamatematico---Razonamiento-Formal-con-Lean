@@ -9,7 +9,8 @@ traslado correcto cuando existe, y que se NIEGUE con su motivo cuando no.
 
 La segunda mitad es la que importa. π no es una fibración —en la base directa,
 161 de 1 694 pares, el 9,5 %; en los pares donde un viaje es posible, 13,4 %
-contra un azar del 9,2 % (`data/viajes.json`, 11-12-2026)— así que la mayoría
+contra un azar del 7,6 % de media en 200 barajas (`data/nulo_estratificado.json`,
+11-12-2026)— así que la mayoría
 de las preguntas no tienen respuesta, y un módulo de viajes que devolviera «lo
 más parecido» convertiría ese 90 % en respuestas plausibles sin soporte. Es
 exactamente lo que este sistema existe para no hacer, y por eso se testea el
@@ -20,7 +21,8 @@ import pytest
 from nucleo.graph.category import SkillCategory
 from nucleo.graph.functor import construir_funtor
 from nucleo.graph.viaje import (BaseDirecta, Cobertura, base_directa,
-                                cobertura, destinos, ruta, viajar)
+                                cobertura, destinos, orden_de_pi, ruta,
+                                viajar)
 from nucleo.types import MorphismType, PillarType, Skill
 
 
@@ -192,7 +194,8 @@ class TestCobertura:
 
     def test_los_pares_mutuos_se_cuentan_aparte(self):
         """11-12-2026. En un par mutuo (b' ≼ π(e) y π(e) ≼ b') no hay viaje
-        posible con un orden sin ciclos, y barajar las áreas los multiplica:
+        posible con un orden sin ciclos (`sin_cartesiano_en_un_par_mutuo`,
+        Fibracion.lean), y barajar las áreas los multiplica:
         una tasa que los mezcla mide cuántos tiene cada base, no los viajes.
 
             base_a ──▶ medio_a ──▶ cima_b        c1 ──▶ b2     b3 ──▶ c2
@@ -226,6 +229,29 @@ class TestElOrdenEsElDePi:
     las flechas—, y el soporte podía llegar por donde la base no mira: en el
     grafo real, `model-theory` «sostenía» a `computability-theory` por una
     analogía y `proof-theory` a `algorithm-analysis` por una traducción."""
+
+    def test_el_orden_se_lee_de_pi_y_no_se_supone(self):
+        """Un π hecho con todas las flechas tiene por orden el de todas: con
+        él, `a2 ──TRANSLATION──▶ b2` entra en la base y sostiene el viaje.
+        Hasta el 11-12-2026 `orden_de_pi` devolvía ORDER_MORPHISMS sin mirar
+        π, y se levantaba con un orden distinto del de su base."""
+        g = SkillCategory()
+        for sid, ar in (("a2", "A"), ("b2", "B")):
+            g.add_skill(_skill(sid, ar))
+        g.add_morphism("a2", "b2", MorphismType.TRANSLATION)
+        ORD = SkillCategory.ORDER_MORPHISMS
+
+        assert orden_de_pi(g) == ORD
+        assert orden_de_pi(g, construir_funtor(g)) == ORD
+        todas = construir_funtor(g, solo_jerarquia=False)
+        assert orden_de_pi(g, todas) is None
+        assert base_directa(todas).solo_jerarquia is False, (
+            "base_directa pierde con qué flechas se hizo π")
+
+        assert not viajar(g, "b2", "A"), "con el orden de la jerarquía no hay base"
+        assert viajar(g, "b2", "A", todas).soporte == "a2", (
+            "con todas las flechas la base afirma A ≼ B y el levantamiento "
+            "tiene que usar las mismas")
 
     @pytest.mark.parametrize("tipo", [MorphismType.ANALOGY,
                                       MorphismType.TRANSLATION])

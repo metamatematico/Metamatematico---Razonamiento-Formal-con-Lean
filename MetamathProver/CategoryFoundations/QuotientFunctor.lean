@@ -1,11 +1,12 @@
 /-
-# El funtor cociente π : Skills → Agentes
+# El funtor cociente π : Conceptos → Agentes
 
 ## Qué se establece aquí
 
-El sistema tiene dos categorías de orden: la de skills (172 objetos) y la de
-agentes (15 objetos). No pueden ser isomorfas —la cardinalidad lo impide— pero
-sí están relacionadas por una proyección
+El sistema tenía en septiembre de 2026 dos categorías de orden: la de
+conceptos (172 objetos entonces; hoy son 367) y la de agentes (15 objetos).
+No pueden ser isomorfas —la cardinalidad lo impide— pero sí están
+relacionadas por una proyección
 
     π(s) = categoría(s)
 
@@ -17,7 +18,7 @@ proyección sirva de puente entre los dos niveles:
 
 2. `functor_preserves_cocone` — todo funtor preserva CO-CONOS: si j es cota
    superior de S, entonces π(j) es cota superior de π(S). Esto es lo que
-   permite que la estructura de Ehresmann baje de un nivel al otro.
+   permite que los co-conos bajen de un nivel al otro.
 
 3. `functor_not_preserves_join` — un funtor NO preserva, en general, la
    MINIMALIDAD. Se exhibe un contraejemplo concreto y finito. No es un defecto
@@ -26,7 +27,8 @@ proyección sirva de puente entre los dos niveles:
 
 ## Correspondencia con la medición
 
-`scripts/verificar_funtor.py` construye π sobre el grafo real y comprueba:
+`scripts/verificar_funtor.py` construye π sobre el grafo real y comprueba
+(con el grafo de septiembre de 2026):
 
     objetos con imagen        172/172
     morfismos con imagen      226/226

@@ -3,13 +3,16 @@ import MetamathProver.CategoryFoundations.CarcajEnCat
 import Mathlib.CategoryTheory.Category.Cat.Adjunction
 
 /-!
-# Hacia ET2CC: una 2-celda que no es invertible
+# Hacia la dimensión 2: una 2-celda que no es invertible
 
 ## De dónde viene
 
 El usuario (30-10-2026) fijó el lenguaje del proyecto: el objeto es la
 metacategoría de conceptos, una teoría en el lenguaje de ETCC con ET2CC como su
-extensión 2-categórica; «carcaj» nombra solo su sintaxis. En dimensión 1, la
+extensión 2-categórica; «carcaj» nombra solo su sintaxis. Ese vocabulario se
+sustituyó el 31-10 y el 06-11-2026: hoy el carcaj con relaciones es la
+sintaxis, la metacategoría es su lectura en `Cat` y lo que aquí se prueba es la
+dimensión 2 de esa lectura; ETCC y ET2CC ya no se usan. En dimensión 1, la
 traducción (`CarcajEnCat.lean`) manda dos flechas paralelas
 group-theory → ring-theory a funtores distintos, el grupo aditivo y el de
 unidades (`paralelas_distintas`). Lo que relaciona funtores paralelos son las

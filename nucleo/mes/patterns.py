@@ -822,6 +822,10 @@ class ColimitBuilder:
         Esto es CORRECTO y COMPLETO dentro de G_n. El claim que se puede hacer es:
           "cocone_skill_id es colímite de P en la subcategoría finita G_n con n={len(graph.skills)} skills"
 
+        Las componentes mismas son candidatas: si las demás llegan a una, es
+        co-cono por la identidad, y el ápice tiene que llegar a ella (desde el
+        11-12-2026; ver `_find_compatible_targets`).
+
         Para verificación formal con Lean, usar:
           from nucleo.graph.lean_proof_generator import verify_colimit_in_lean
 
@@ -908,12 +912,13 @@ class ColimitBuilder:
         refuta, una de las dos implementaciones esta mal, y el aviso sale en
         el log en vez de quedarse en un colimite afirmado de mas.
 
-        Y HAY UN CASO EN QUE DISCREPAN (11-12-2026): cuando una componente
-        domina a las demas (a->b en {a, b}). Lean cuenta la identidad en el
-        co-cono y refuta el apice nuevo, porque el supremo es b; Python no,
-        porque `_find_compatible_targets` usa `reachable_from`, que excluye a
-        la propia componente, y acepta. Ahi acierta Lean. Arreglar el Python
-        cambia tres tests que fijan la conducta actual: pendiente de decidir.
+        HUBO UN CASO EN QUE DISCREPABAN, hasta el 11-12-2026: cuando una
+        componente domina a las demas (a->b en {a, b}). Lean cuenta la
+        identidad en el co-cono y refuta el apice nuevo, porque el supremo es
+        b; Python no la contaba —`reachable_from` excluye a la propia
+        componente— y aceptaba. Acertaba Lean, y Python ya hace lo mismo:
+        `_find_compatible_targets` cuenta la identidad, y `build_colimit`
+        devuelve la componente dominante en vez de crear un apice encima.
 
         CUESTA UN COMPILADO, entre 1 y 15 segundos segun el caso, asi que no
         corre sola: hay que pedirla con `build_colimit(..., con_lean=True)`.
@@ -967,9 +972,16 @@ class ColimitBuilder:
         # existe si hay ALGÚN morfismo (ruta) de cada componente a X.
         # Usamos reachable_from() en lugar de outgoing_morphisms() para capturar
         # todos los objetos donde existe un morfismo mediador en la cat. libre.
+        #
+        # La componente MISMA cuenta: la identidad id_c es un morfismo de c a
+        # c, así que si las demás llegan a c, c es co-cono de su propio
+        # patrón. Así lo cuentan ColimitVerifier.lean (`i == j || ...`) e
+        # is_join (is_preorder_leq con a == b). `reachable_from` excluye al
+        # origen, y hasta el 11-12-2026 eso hacía aceptar sobre {a -> b} un
+        # ápice nuevo que no es el supremo —lo es b— y que el kernel refutaba.
         targets_per_component: list[set[str]] = []
         for comp_id in pattern.component_ids:
-            reachable = graph.reachable_from(comp_id)
+            reachable = graph.reachable_from(comp_id) | {comp_id}
             reachable.discard(cocone_skill_id)  # excluir el propio colímite candidato
             targets_per_component.append(reachable)
 
@@ -996,6 +1008,29 @@ class ColimitBuilder:
             result[b_id] = family
 
         return result
+
+    @staticmethod
+    def _componente_dominante(
+        pattern: Pattern,
+        graph: SkillCategory,
+    ) -> Optional[str]:
+        """La componente a la que llegan todas las demás, o None si no la hay.
+
+        Si existe, es el colímite del patrón: es cota superior —las demás
+        llegan a ella y ella a sí misma por la identidad— y está por debajo de
+        cualquier otra cota, porque una cota recibe de todas las componentes y
+        ella es una. En un orden es el supremo, y el patrón ya lo tiene.
+
+        La alcanzabilidad es la de `_find_compatible_targets`, la misma
+        relación: si fueran distintas, `_build_universal_morphisms` podría
+        poner h: ápice -> d sobre un d dominante y cerrar el ciclo d -> ápice
+        -> d.
+        """
+        comps = list(pattern.component_ids)
+        for d in comps:
+            if all(c == d or d in graph.reachable_from(c) for c in comps):
+                return d
+        return None
 
     def _is_compatible_family(
         self,
@@ -1052,7 +1087,13 @@ class ColimitBuilder:
         """
         Construir colimite de un patron (Complejificacion simple, Def 2.2).
 
-        Crea:
+        Si una componente recibe de todas las demas, el patron YA tiene
+        colimite —esa componente— y no se crea nada: se devuelve sin
+        registrarlo, como TrivialColimit en complexity.py. Un nodo nuevo
+        encima recibiria de ella y le mandaria el mediador, y el ciclo
+        romperia la antisimetria del orden.
+
+        Si no, crea:
         1. Un nuevo skill s_new = colim P
         2. Un co-cono (c_i: P_i -> s_new) verificado
         3. Morfismos universales h: s_new -> B para familias compatibles
@@ -1075,6 +1116,40 @@ class ColimitBuilder:
             existing = self._colimits[self._pattern_to_colimit[pattern.id]]
             existing_skill = graph.get_skill(existing.skill_id)
             return existing_skill, existing
+
+        # El patron ya tiene colimite en el grafo: la componente dominante.
+        # Hasta el 11-12-2026 se creaba un apice encima, Python lo aceptaba
+        # y el kernel de Lean lo refutaba (el supremo es la componente).
+        #
+        # Se devuelve y NO se registra, como TrivialColimit en complexity.py:
+        # `AciclicoMulti` exige cada componente ESTRICTAMENTE menor que su
+        # colimite, y aqui una de ellas lo es (`join_propio_rompe_aciclicidad`,
+        # ComplexityOrder.lean). Las patas son las aristas directas c -> d;
+        # "" si la pata es un camino, y la de d, su identidad, no se lista.
+        dominante = self._componente_dominante(pattern, graph)
+        if dominante is not None:
+            cocone_map: dict[str, str] = {}
+            for comp_id in pattern.component_ids:
+                directo = (graph.get_morphism_between(comp_id, dominante)
+                           if comp_id != dominante else None)
+                cocone_map[comp_id] = directo.id if directo else ""
+            colimit = Colimit(
+                pattern_id=pattern.id,
+                skill_id=dominante,
+                cocone_morphisms=[m for m in cocone_map.values() if m],
+                cocone_map=cocone_map,
+                cocone_verified=True,
+                universal_property_verified=True,
+            )
+            if con_lean:
+                r = self.verificar_con_lean(pattern, dominante, graph)
+                colimit.lean_verified = r.get("verified")
+                colimit.lean_claim = r.get("claim", "")
+            logger.info(
+                f"El patron {pattern.id} ya tiene colimite: su componente "
+                f"{dominante}, a la que llegan las demas. No se crea nodo "
+                f"ni se registra.")
+            return graph.get_skill(dominante), colimit
 
         # Determinar nivel taxonomico y orden de complejidad del colimite.
         #
@@ -1396,16 +1471,21 @@ class ColimitBuilder:
             verify: Si True, verifica cada colimite
 
         Returns:
-            Lista de (skill, colimit) creados
+            Lista de (skill, colimit) creados. Un patron que ya tiene
+            colimite —registrado, o una componente a la que llegan las
+            demas— no adquiere otro y no aparece.
         """
         results = []
 
         for pattern in patterns_to_bind:
-            if not self.has_colimit(pattern.id):
-                skill, colimit = self.build_colimit(
-                    pattern, graph, verify=verify
-                )
-                results.append((skill, colimit))
+            if self.has_colimit(pattern.id):
+                continue
+            if self._componente_dominante(pattern, graph) is not None:
+                continue
+            skill, colimit = self.build_colimit(
+                pattern, graph, verify=verify
+            )
+            results.append((skill, colimit))
 
         return results
 

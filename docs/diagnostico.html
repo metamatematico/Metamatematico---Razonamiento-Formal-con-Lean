@@ -158,7 +158,7 @@ septiembre. Desde entonces, las diez capacidades que no batían a su nulo se
 quitaron del código (commit <code>49e9ab2</code>): lo que aquí figura como
 «apagado» ya no existe, y su cifra queda en <code>data/descartado.json</code>.
 Hoy el decisor tiene 14 capacidades y con Lean corren 8; el corpus Lean,
-438 teoremas en 40 archivos. Los nodos del grafo pasaron a 362 con la tanda del
+439 teoremas en 40 archivos. Los nodos del grafo pasaron a 362 con la tanda del
 29-09, a 366 con la del 03-10, que asoció a conceptos las 70 clases de la
 jerarquía algebraica de Mathlib, y a 367 el 04-10, cuando las categorías coma
 tuvieron por fin su nodo generado, y desde el 30-09 Lean decide también la verdad de sus aristas, no solo
@@ -220,9 +220,9 @@ paso—, y una pieza suya ya corre en el camino servido. Va en la
 </p>
 
 <div class="ficha">
-  <div><div class="v">2135</div><div class="e">tests en verde, 99 suites</div></div>
-  <div><div class="v">62/63</div><div class="e">operaciones con respaldo formal en Lean</div></div>
-  <div><div class="v">438</div><div class="e">teoremas Lean en 40 archivos, 0 <code>sorry</code></div></div>
+  <div><div class="v">2165</div><div class="e">tests en verde, 100 suites</div></div>
+  <div><div class="v">63/64</div><div class="e">operaciones con respaldo formal en Lean</div></div>
+  <div><div class="v">439</div><div class="e">teoremas Lean en 40 archivos, 0 <code>sorry</code></div></div>
   <div><div class="v">56 240</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
   <div><div class="v">217 419</div><div class="e">nombres de Mathlib indexados</div></div>
   <div><div class="v">79,8 %</div><div class="e">de los teoremas de Mathlib bajo algún concepto</div></div>
@@ -618,9 +618,12 @@ constante también cumple las dos leyes. La condición que dice que la base
 Sobre el grafo real no se cumple: <strong>18 de 7032 pares se levantan, un 0,26 %</strong>,
 y ninguno dentro del ciclo de áreas. Donde un levantamiento es posible —los 820
 pares que la base no hace mutuos— el grafo levanta el 2,2 % y barajar las áreas
-el 4,2 %, pero esos 820 pares salen todos de NumberTheory y Computability, y
-los de las barajas, de otras áreas: no es la misma población, y la comparación
-no es concluyente. El 0,08 % que el azar da en bruto es bajo porque,
+el 4,3 % de media en 200 barajas, pero esos 820 pares salen todos de NumberTheory
+y Computability, y los de las barajas, de otras áreas: no es la misma población.
+A igualdad de población —los mismos conceptos de partida o las mismas áreas de
+llegada— el grafo levanta menos que el azar, entre 0,15× y 0,56× en tres tandas
+de 200 barajas; la dirección es estable, pero no alcanza el criterio del script
+(<code>scripts/nulo_estratificado.py</code>). El 0,08 % que el azar da en bruto es bajo porque,
 al barajar, el 98 % de los pares son mutuos, y ahí no se levanta nada.
 </p>
 

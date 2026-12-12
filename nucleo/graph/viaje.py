@@ -31,21 +31,26 @@ POR QUE ESTE MODULO NO SUPONE QUE PI SEA UNA FIBRACION
 No lo es, y no puede serlo. Está medido (11-12-2026, `data/fibracion_del_grafo.json`
 y `data/viajes.json`), y contra el azar se compara en los pares NO MUTUOS, los
 únicos donde un levantamiento es posible con el orden de π, que no tiene
-ciclos (ver `Cobertura` y `orden_de_pi`):
+ciclos (ver `Cobertura` y `orden_de_pi`). El azar, con 200 barajas de las
+áreas y a igualdad de población, en `scripts/nulo_estratificado.py`:
 
-                                    todos los pares         no mutuos   nulo
-    base cerrada transitivamente     18 de 7 032  0,26 %    2,2 %      4,2 %
-    base directa                    161 de 1 694  9,5 %    13,4 %      9,2 %
+                                    todos los pares         no mutuos   nulo     a igualdad
+    base cerrada transitivamente     18 de 7 032  0,26 %    2,2 %      4,3 %    0,15x - 0,56x
+    base directa                    161 de 1 694  9,5 %    13,4 %      7,6 %    1,7x - 2,1x
 
-Ninguna de las dos filas establece nada frente al azar. En la segunda, 1,46x
-de media, pero 77 de los 161 viajes van a SetTheory y OrderTheory: sin esos
-dos destinos —en el grafo y en las barajas—, 8,1 % contra un 9,5 % del azar,
-y tres de las cinco barajas lo superan; con
-ellos, una baraja llega al 15,1 %. En bruto saldría 4,19x, pero el nulo bruto
-(2,27 %) es bajo porque al barajar las áreas tres de cada cuatro pares salen
-mutuos, y en un par mutuo no hay viaje. La primera fila queda por debajo de
-las cinco barajas, pero sus 820 pares no mutuos salen todos de NumberTheory y
-Computability, y los de las barajas, de otras áreas: no es la misma población.
+Ninguna de las dos filas establece nada frente al azar: la dirección es
+estable en tres tandas de 200 barajas, pero la regla del script —intervalo y
+permutación a la vez en cada estandarización, todas de acuerdo, y las tres
+tandas— no la confirma, y los p frente a las barajas rondan el 2,5 % por
+cola. En la segunda, además, el exceso lo ponen enteras dos áreas de llegada:
+SetTheory recibe 46 viajes donde el azar daría 6,2, y OrderTheory 31 donde
+daría 5,1; sin ellas, 84 contra 84,3. En bruto saldría 4,19x, pero el nulo
+bruto (2,27 %) es bajo porque al barajar las áreas tres de cada cuatro pares
+salen mutuos, y en un par mutuo no hay viaje. Los 820 pares no mutuos de la
+primera salen todos de NumberTheory y Computability, y los de las barajas, de
+otras áreas: por eso se compara a igualdad de población. (Con las cinco
+barajas de `viajes_del_grafo.py` y `fibracion_del_grafo.py` salían 1,46x y
+0,53x: cinco barajas no bastan para la media del azar.)
 
 (Antes, sin separar los mutuos: 1,1x a mano; 0,91x y 1,45x medidos el
 29-09-2026, y 1,33x hasta el 11-12-2026. La subida de la tasa al no cerrar la
@@ -82,7 +87,8 @@ differential-geometry`. Algebra y Topology, y Topology y Geometry, son áreas
 MUTUAS en la base directa —hay flechas en los dos sentidos—, y un
 levantamiento cartesiano de un isomorfismo de la base tiene que ser un
 isomorfismo arriba: en un orden parcial, el propio `e`, que vive en otra
-fibra. No existen; se contaban porque `levantar` dejaba fuera a `e`.)
+fibra (`sin_cartesiano_en_un_par_mutuo`, en Fibracion.lean). No existen; se
+contaban porque `levantar` dejaba fuera a `e`.)
 
 Así que el viaje no es una capacidad general: es un conjunto concreto de
 traslados reales. Este módulo los hace CONSULTABLES en vez de dejarlos en un
@@ -124,7 +130,7 @@ class BaseDirecta(CategoriaAgentes):
         return {a} | {t for (s, t) in self.morfismos if s == a}
 
 
-def orden_de_pi(graph) -> frozenset:
+def orden_de_pi(graph, pi: Optional[Funtor] = None) -> Optional[frozenset]:
     """Los tipos de flecha que ordenan los conceptos al levantar: los de π.
 
     `construir_funtor` hace la base solo con ORDER_MORPHISMS, y con STUDY
@@ -142,7 +148,15 @@ def orden_de_pi(graph) -> frozenset:
     `model-theory` «sostenía» a `computability-theory`, `partial-functions`,
     `computational-complexity` y `np-completeness`, donde ahora sale
     `fol-metatheory`. Y se perdía `homological-algebra ← SetTheory = sets`.
+
+    El orden se lee de π, no se supone. Un π hecho con todas las flechas
+    (`construir_funtor(graph, solo_jerarquia=False)`) tiene por orden el de
+    todas —`None` para `levantar`, salvo IDENTITY—, y levantar sobre él con
+    ORDER_MORPHISMS sería construir la base con un orden y levantar con otro.
+    Hasta el 11-12-2026 esta función devolvía ORDER_MORPHISMS sin mirar π.
     """
+    if pi is not None and not pi.solo_jerarquia:
+        return None
     return type(graph).ORDER_MORPHISMS
 
 
@@ -153,6 +167,7 @@ def base_directa(pi: Funtor) -> Funtor:
         codominio=BaseDirecta(objetos=set(pi.codominio.objetos),
                               morfismos=dict(pi.codominio.morfismos)),
         colapsados=pi.colapsados,
+        solo_jerarquia=pi.solo_jerarquia,
     )
 
 
@@ -210,7 +225,7 @@ def viajar(graph, origen: str, destino: str, pi: Optional[Funtor] = None) -> Via
                     "induce" % (destino, a))
         return v
 
-    r = levantar(pi, graph, origen, destino, orden_de_pi(graph))
+    r = levantar(pi, graph, origen, destino, orden_de_pi(graph, pi))
     v.candidatos = r.candidatos
     v.soporte = r.cartesiano
     v.motivo = r.motivo
@@ -282,7 +297,8 @@ class Cobertura:
     por_area: dict = field(default_factory=dict)
     #: pares (e, b') en que la base directa pone TAMBIÉN π(e) ≼ b': áreas
     #: MUTUAS. Ahí, con un orden sin ciclos, no hay viaje posible —la
-    #: universal, con y = e, obliga a e ≤ e' ≤ e, y e' vive en otra fibra—.
+    #: universal, con y = e, obliga a e ≤ e' ≤ e, y e' vive en otra fibra—;
+    #: lo demuestra Lean (`sin_cartesiano_en_un_par_mutuo`, Fibracion.lean).
     #: El de π (`orden_de_pi`) no tiene ninguno en el grafo: con todas las
     #: flechas había uno, `homological-algebra ⇄ homological-algebra-cat`,
     #: que la regla del estudio corta, y daba los 2 viajes en mutuos de antes.
@@ -329,7 +345,7 @@ def cobertura(graph, pi: Optional[Funtor] = None) -> Cobertura:
             c.pares_mutuos += mutuo
             par = c.por_area.setdefault(b, [0, 0])
             par[1] += 1
-            if levantar(pi, graph, s.id, b, orden_de_pi(graph)):
+            if levantar(pi, graph, s.id, b, orden_de_pi(graph, pi)):
                 c.con_viaje += 1
                 c.con_viaje_en_mutuos += mutuo
                 par[0] += 1

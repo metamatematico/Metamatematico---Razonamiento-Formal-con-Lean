@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-2135_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-2165_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -647,6 +647,10 @@ delgado entero, y dos tests fijan los dos sentidos.
 
 ### La emergencia de Ehresmann, buscada en todo el grafo: no aparece
 
+> Fuera del marco del proyecto desde el 26-10-2026: ni la complexificación ni
+> la emergencia de Ehresmann cuentan como criterio ni como vocabulario. La
+> sección se conserva como registro de lo que se buscó y de lo que Lean dijo.
+
 Lo que el grafo llamaba emergencia aparecía y desaparecía con cada flecha
 corregida: un objeto de orden 3 cayó el 28-09 y uno de orden 2 el 02-10. Era
 el modelo, no la matemática. En Ehresmann, un objeto emerge cuando su orden de
@@ -864,8 +868,14 @@ Lo que la tanda movió en el grafo, además del vocabulario:
   pasaron a 166 de 1 651 contra un 7,0 % (1,45×). Los nuevos los sostienen `sets` y la
   puerta `area-ordertheory`. (Esa razón la inflaban los pares mutuos, que al
   barajar abundan y donde no hay viaje posible. Medidos el 11-12-2026 donde un
-  viaje es posible, son 161, sólo 18 cartesianos, y no se distinguen del azar:
-  `data/viajes.json` y la cabecera de `nucleo/graph/viaje.py`.)
+  viaje es posible, son 161, sólo 18 cartesianos, y salen por encima de un
+  reparto al azar del tamaño de cada área —entre 1,7× y 2,1× a igualdad de
+  población, en tres tandas de 200 barajas—, sin alcanzar el criterio de
+  `scripts/nulo_estratificado.py`. Y ese exceso lo ponen las dos áreas a las
+  que llevan `sets` y la puerta: SetTheory recibe 46 viajes donde el azar
+  daría 6,2, y OrderTheory 31 donde daría 5,1; sin ellas, 84 contra 84,3, lo
+  del azar:
+  `data/nulo_estratificado.json` y la cabecera de `nucleo/graph/viaje.py`.)
 - **Queda un desajuste abierto.** `partial-orders` e `intervals` cuelgan de la
   puerta de `OrderTheory` pero declaran área `SetTheory`, porque ninguna
   categoría curada da `OrderTheory`. Es el desajuste que ya tenían otros 60
@@ -1251,7 +1261,7 @@ lo mismo acierta el 79 %.
 | Nombres de los nodos generados<br><sub>447 identificadores, preguntados al entorno de Lean</sub> | 221 existen | — | **226 no son un término** |
 | Revisión de sintaxis de la consulta<br><sub>23 243 enunciados de LeanWorkbook, todos correctos</sub> | 3,6 % falsos positivos<br>60,8 % de caza | 3,6 % (moneda) | **+57,3 puntos · aporta** |
 | N-gramas **+** rasgos del árbol → premisas<br><sub>22 117 enunciados · el 80,9 % es de LAS DOS juntas: los 68 rasgos añaden +4,1 puntos sobre los n-gramas solos (76,8 %)</sub> | 80,9 % cobertura | 56,6 % (los 6 más citados) | **1,43× · aporta** |
-| Fibración π : Conceptos → Áreas<br><sub>7032 pares (objeto, área debajo)</sub> | 0,26 % se levanta<br><sub>18 pares; 2,2 % donde es posible</sub> | 4,2 % donde es posible (áreas al azar, otra población)<br><sub>0,08 % en bruto, de 3 a 7 pares por baraja</sub> | **no es fibración** |
+| Fibración π : Conceptos → Áreas<br><sub>7032 pares (objeto, área debajo)</sub> | 0,26 % se levanta<br><sub>18 pares; 2,2 % donde es posible</sub> | 4,3 % donde es posible (200 barajas de áreas, otra población)<br><sub>a igualdad de población, entre 0,15× y 0,56×: por debajo, sin alcanzar el criterio · 0,08 % en bruto, de 3 a 7 pares por baraja</sub> | **no es fibración** |
 
 ```bash
 python scripts/recuperacion_contra_proofnet.py    # vocabulario
@@ -1268,16 +1278,16 @@ Todas sin API salvo las dos últimas, y las campañas que graban lo que formaliz
 ### Respaldo formal
 
 ```
-62/63  operaciones del Python con una declaración Lean que las respalda
-       (50 teoremas y 2 instancias; las otras 10 son definiciones, que
+63/64  operaciones del Python con una declaración Lean que las respalda
+       (51 teoremas y 2 instancias; las otras 10 son definiciones, que
         fijan la noción y no demuestran nada)
     0  sorry en todo el corpus (preguntado al compilador, no con grep)
-  438  teoremas en 40 archivos Lean
+  439  teoremas en 40 archivos Lean
 ```
 
 `collectAxioms` confirma que ninguna constante depende de `sorryAx`.
 
-Esos 438 teoremas son los **generales**: valen para cualquier grafo y se
+Esos 439 teoremas son los **generales**: valen para cualquier grafo y se
 prueban una vez. No dicen si *este* nodo es colímite de *este* patrón en el
 grafo de hoy, que es una afirmación sobre una instancia finita — y por finita,
 **decidible**. Para eso está la confirmación con el kernel:
@@ -1470,9 +1480,19 @@ Los 18 salen de `Computability` y `NumberTheory`, las dos áreas que quedan
 fuera del ciclo que se explica abajo: dentro de él no se levanta ninguno.
 Contra el azar se compara donde un levantamiento es posible —los 820 pares que
 la base no hace mutuos—, y ahí el grafo levanta el 2,2 % y barajar las áreas el
-4,2 %, pero esos 820 pares salen todos de `NumberTheory` y `Computability`, y
-los de las barajas, de otras áreas: no es la misma población, y la comparación
-**no es concluyente**. El 0,08 % que el azar da en bruto es bajo solo
+4,3 % de media en 200 barajas, pero esos 820 pares salen todos de
+`NumberTheory` y `Computability`, y los de las barajas, de otras áreas: no es
+la misma población. Comparado a igualdad de población —los mismos conceptos de
+partida o las mismas áreas de llegada, `scripts/nulo_estratificado.py`—, el
+grafo levanta menos que un reparto al azar del tamaño de cada área: entre
+0,15× y 0,38× por concepto de partida y entre 0,41× y 0,56× por área de
+llegada, en tres tandas de 200 barajas. La dirección es estable, pero **no
+alcanza el criterio** del script, que pide en cada estandarización que el
+intervalo deje fuera el 1 y que la permutación frente a las barajas lo confirme
+(2,5 % por cola), que todas coincidan y que lo hagan las tres tandas: por área
+de llegada, el p queda entre 0,035 y 0,05. Por par de áreas no es informativa:
+el azar casi nunca da esos pares (del 5 al 39 % de cobertura). Es una decisión
+de umbral, no un «igual que el azar». El 0,08 % que el azar da en bruto es bajo solo
 porque, al barajar, el 98 % de los pares son mutuos, y en un par mutuo no hay
 levantamiento posible (`data/fibracion_del_grafo.json`, campos
 `*_en_no_mutuos`). (Hasta el 11-12-2026 se contaban 24, contra
@@ -1673,7 +1693,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**2135 tests en 99 suites.** Los que más valen no comprueban que el código
+**2165 tests en 100 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1974,8 +1994,8 @@ nucleo/
     grafo_curado.py       el grafo curado a solas, que miden los tests
 
 scripts/                  cada medición, con su método en el docstring
-MetamathProver/           438 teoremas Lean · 40 archivos
-tests/                    2135 tests en 99 suites
+MetamathProver/           439 teoremas Lean · 40 archivos
+tests/                    2165 tests en 100 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```

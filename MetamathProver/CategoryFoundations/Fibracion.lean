@@ -1,5 +1,5 @@
 /-
-# La fibración π : Skills → Áreas
+# La fibración π : Conceptos → Áreas
 
 ## Qué se establece aquí, y por qué no basta con que π sea funtor
 
@@ -10,12 +10,12 @@ perfectamente funtorial y no informa de nada.
 
 Lo que hace falta para el supergrafo es más fuerte. Si en la base vale
 `b' ≼ b` —«el álgebra conmutativa alimenta a la geometría algebraica»— eso
-tiene que poder LEVANTARSE al total: dado un skill `e` de geometría algebraica,
-tiene que existir el skill de álgebra conmutativa que lo sostiene, y tiene que
-ser EL que lo sostiene, no uno cualquiera. Esa es la condición de fibración, y
+tiene que poder LEVANTARSE al total: dado un concepto `e` de geometría
+algebraica, tiene que existir el concepto de álgebra conmutativa que lo
+sostiene, y tiene que ser EL que lo sostiene, no uno cualquiera. Esa es la condición de fibración, y
 es la que convierte una etiqueta de área en una estructura utilizable.
 
-## Las cuatro cosas que se demuestran
+## Las cinco cosas que se demuestran
 
 1. `cartesiano_unico` — el levantamiento cartesiano es único salvo
    equivalencia. En un preorden eso es lo mejor que se puede pedir, y es
@@ -35,6 +35,15 @@ es la que convierte una etiqueta de área en una estructura utilizable.
    él, los tres teoremas de arriba serían enunciados sobre el conjunto vacío
    de casos interesantes: hay que saber que la condición PUEDE fallar para
    que comprobarla sobre el grafo real signifique algo.
+
+5. `sin_cartesiano_en_un_par_mutuo` — si la base afirma a la vez `b' ≼ π e` y
+   `π e ≼ b'`, con `b' ≠ π e`, no hay levantamiento cartesiano cuando el orden
+   de arriba es antisimétrico. Es la razón de comparar con el azar solo en
+   los pares que no son mutuos.
+
+En el grafo real π NO es fibración —se levanta el 0,26 % de los pares—, así
+que el pago de (2) y (3) no se cobra: el sistema no traslada preguntas por
+reindexado, y los viajes de `nucleo/graph/viaje.py` no lo usan.
 
 ## Correspondencia con la medición
 
@@ -114,10 +123,10 @@ variable {p : ProyeccionMonotona S A}
 EL PAGO DE LA CONDICIÓN. Si `e₁ ≤ e₂` están los dos encima de `b'`, entonces
 sus levantamientos a `b'` conservan el orden.
 
-En palabras del sistema: si un skill depende de otro dentro de un área, sus
-soportes en el área de abajo dependen igual. Esa es la aplicación
+En palabras del sistema: si un concepto depende de otro dentro de un área,
+sus soportes en el área de abajo dependen igual. Esa es la aplicación
 `fibra(b) → fibra(b')` que el supergrafo necesita para que las dos semánticas
-—skills y áreas— hablen entre sí, y NO existe sin la condición cartesiana.
+—conceptos y áreas— hablen entre sí, y NO existe sin la condición cartesiana.
 -/
 theorem reindexado_monotono {e₁ e₂ e₁' e₂' : S} {b' : A}
     (h₁ : EsCartesiano p e₁ e₁' b') (h₂ : EsCartesiano p e₂ e₂' b')
@@ -179,5 +188,40 @@ theorem identidad_es_fibracion : EsFibracion (identidad (S := S)) := by
   refine ⟨b', ⟨rfl, hb, ?_⟩⟩
   intro x _ hx
   exact hx
+
+/-! ## 5. En un par mutuo no hay levantamiento -/
+
+section ParMutuo
+
+variable {T : Type u} [PartialOrder T]
+
+/--
+**En un par mutuo no hay levantamiento cartesiano**, si el orden de arriba es
+antisimétrico.
+
+El par `(e, b')` es MUTUO cuando la base afirma las dos cosas, `b' ≼ π e` y
+`π e ≼ b'`, sin que `b'` sea `π e`. Basta la segunda: la condición universal,
+aplicada al propio `e` —que está por debajo de `e` y cae sobre `π e ≼ b'`—,
+obliga a `e ≤ e'`; con `e' ≤ e`, la antisimetría da `e' = e`, y entonces
+`e'` caería sobre `π e` y no sobre `b'`.
+
+Por eso los pares mutuos no cuentan al comparar con el azar: barajar las
+áreas fabrica muchos, y en ninguno se puede levantar nada. El orden de los
+conceptos con el que se construye π es un orden parcial
+(`DosCategorias.ordenParcial`, aplicado al grafo en
+`Verdad/LasDosCategorias.lean`), así que el teorema se aplica
+(`nucleo/graph/fibracion.py`, `nucleo/graph/viaje.py`).
+-/
+theorem sin_cartesiano_en_un_par_mutuo {p : ProyeccionMonotona T A} {e : T}
+    {b' : A} (hsube : p.map e ≤ b') (hdistinto : b' ≠ p.map e) :
+    ¬ ∃ e', EsCartesiano p e e' b' := by
+  rintro ⟨e', h⟩
+  have hee' : e ≤ e' := h.universal e (le_refl e) hsube
+  have hig : e' = e := le_antisymm h.debajo hee'
+  have hsobre : p.map e' = b' := h.sobre
+  rw [hig] at hsobre
+  exact hdistinto hsobre.symm
+
+end ParMutuo
 
 end MetamathProver.Fibracion

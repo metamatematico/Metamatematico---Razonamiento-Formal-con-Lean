@@ -41,10 +41,13 @@ publicar lo primero sin lo segundo.
 Y CON EL NULO, LAS DOS RAZONES (11-12-2026). La bruta —tasa contra tasa con
 las áreas barajadas— mezcla los pares MUTUOS, donde no hay viaje posible con
 el orden de π (no tiene ciclos), y barajar los multiplica; la que se lee es la
-de los pares no mutuos (`ventaja_en_no_mutuos`), y tampoco establece una
-ventaja: 77 de los 161 van a SetTheory y OrderTheory, y sin esos dos
-destinos —también en las barajas— la tasa (8,1 %) queda por debajo de la media
-del azar (9,5 %) y tres de las cinco barajas la superan. Ver `Cobertura` y `orden_de_pi` en
+de los pares no mutuos (`ventaja_en_no_mutuos`). Con las CINCO barajas de
+aquí es una estimación rápida: su media del azar salía 9,2 % y con 200, 7,6 %
+(1,46x contra 1,77x). La comparación con 200 barajas y a igualdad de
+población es la de `scripts/nulo_estratificado.py`, que comprueba que sus
+cinco primeras son estas: sale entre 1,7x y 2,1x sin alcanzar su criterio, y
+todo el exceso lo ponen SetTheory y OrderTheory, que reciben 77 de los 161;
+sin ellas, 84 viajes contra 84,3 del azar. Ver `Cobertura` y `orden_de_pi` en
 `nucleo/graph/viaje.py`: hasta el 11-12-2026 se levantaba con todas las
 flechas, también traducciones y analogías, y salían 163.
 
@@ -162,7 +165,7 @@ def main() -> int:
                 continue
             v = viajar(g, s.id, b, pi)
             if v:
-                r = levantar(pi_cerrada, g, s.id, b, orden_de_pi(g))
+                r = levantar(pi_cerrada, g, s.id, b, orden_de_pi(g, pi_cerrada))
                 viajes.append({"origen": v.origen, "area_origen": v.area_origen,
                                "destino": v.destino, "soporte": v.soporte,
                                "candidatos": v.candidatos,

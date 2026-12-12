@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tests de la fibración π : Skills → Áreas.
+"""Tests de la fibración π : Conceptos → Áreas.
 
 Que π sea funtor —lo fija `test_funtor.py`— dice que está bien definida, no
 que la base sirva: un funtor constante también cumple las dos leyes. La

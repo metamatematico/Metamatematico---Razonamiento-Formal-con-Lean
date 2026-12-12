@@ -217,11 +217,12 @@ class TestLaIdentidadCuentaEnElCocono:
     la contaba en el mediador y no en `isCocone`, y el kernel confirmaba un
     ápice que no era el supremo justo cuando una componente domina a las otras.
 
-    `verify_universal_property` (patterns.py) TODAVÍA NO la cuenta:
-    `_find_compatible_targets` usa `reachable_from`, que excluye a la propia
-    componente, y con a->b da por colímite de {a, b} un ápice nuevo que no es
-    el supremo (lo es b). Ahí, con `con_lean=True`, el kernel refuta y Python
-    acepta. Arreglarlo cambia tres tests que fijan esa conducta; pendiente."""
+    `verify_universal_property` (patterns.py) no la contaba hasta el
+    11-12-2026: `_find_compatible_targets` usaba `reachable_from`, que excluye
+    a la propia componente, y con a->b daba por colímite de {a, b} un ápice
+    nuevo que no es el supremo (lo es b); el kernel refutaba y Python
+    aceptaba. Ya la cuenta, y `build_colimit` devuelve b sin crear nada
+    (tests/test_colimits.py, `TestColimiteQueYaExiste`)."""
 
     def test_el_enunciado_cuenta_la_identidad_en_el_cocono(self):
         from nucleo.graph.lean_proof_generator import generate_colimit_proof
@@ -254,6 +255,26 @@ class TestLaIdentidadCuentaEnElCocono:
         assert r["verified"] is True, (
             "el kernel refuta un colímite correcto cuyo ápice está en su "
             "propio diagrama: %s" % (r["output"] or "")[:200])
+
+    @SIN_LEAN
+    def test_python_y_el_kernel_dicen_lo_mismo_cuando_una_componente_domina(self):
+        """RL-4 de punta a punta: sobre {a -> b}, `build_colimit` devuelve b
+        sin crear nodo, y el kernel confirma b. Antes Python creaba un ápice
+        encima, lo aceptaba y el kernel lo refutaba."""
+        g = SkillCategory(name="Domina")
+        for i in ("a", "b"):
+            g.add_skill(Skill(id=i, name=i, pillar=PillarType.SET, level=0))
+        m = g.add_morphism("a", "b", MorphismType.DEPENDENCY)
+        cb = ColimitBuilder(PatternManager())
+        pat = cb._pattern_manager.create_pattern(["a", "b"], [m.id], graph=g)
+
+        skill, col = cb.build_colimit(pat, g, con_lean=True)
+
+        assert skill.id == "b" and len(g.skills) == 2
+        assert col.universal_property_verified is True
+        assert col.lean_verified is True, (
+            "Python da b por colímite y el kernel no lo confirma: %s"
+            % col.lean_claim[:200])
 
 
 class TestElOrdenEsElDelgado:
