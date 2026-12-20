@@ -3,7 +3,7 @@
 
 $ErrorActionPreference = "SilentlyContinue"
 
-$python = "C:\Users\usuario\anaconda3\envs\ai_cuda\python.exe"
+$python = Join-Path $env:USERPROFILE "anaconda3\envs\ai_cuda\python.exe"
 $appDir = "E:\Metamatematico"
 $port   = 8501
 $url    = "http://localhost:$port"

@@ -24,9 +24,8 @@ from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak,
 )
 
-DATOS = ("C:/Users/usuario/AppData/Local/Temp/claude/"
-         "c--Users-usuario-OneDrive-Desktop-ProyectoPoloProofMAth-metamath-prover/"
-         "08a7a56e-d06a-4e11-92c5-9201e41131dd/scratchpad/etiquetas.json")
+# las etiquetas, por variable de entorno (sin rutas de nadie)
+DATOS = os.environ.get("NLE_ETIQUETAS_JSON", "etiquetas.json")
 SALIDA = "E:/Metamatematico/docs/LAS_172_ETIQUETAS.pdf"
 
 TINTA  = colors.HexColor("#1b1e17")

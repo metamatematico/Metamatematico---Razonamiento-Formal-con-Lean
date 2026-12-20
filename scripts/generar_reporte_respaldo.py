@@ -296,9 +296,9 @@ entero \texttt{scripts/emergencia\_de\_ehresmann.py} da """ + txt_em + r""".
     TEX.write_text(tex, encoding="utf-8")
     print(f"{TEX} generado ({len(tex):,} chars)")
 
-    tect = Path(r"C:\Users\usuario\AppData\Local\Temp\claude"
-                r"\c--Users-usuario-OneDrive-Desktop-ProyectoPoloProofMAth-metamath-prover"
-                r"\035f402f-bcba-4d12-b650-4018d81102eb\scratchpad\tectonic\tectonic.exe")
+    # el compilador de LaTeX, por variable de entorno (sin rutas de nadie); si no está, no se compila
+    import os
+    tect = Path(os.environ.get("NLE_TECTONIC", "tectonic.exe"))
     if tect.exists():
         r = subprocess.run([str(tect), "-X", "compile", TEX.name, "--keep-logs"],
                            cwd=TEX.parent, capture_output=True, text=True, timeout=600)

@@ -442,15 +442,15 @@ def test_una_estructura_sobre_numeros_se_supone_solo_si_la_pide_el_enunciado():
 def _sueltas_de(prop, **extra):
     from nucleo.revisor.decidir import nociones_sueltas
     from nucleo.revisor.formal import Binder, Declaracion, Formal, Variable
-    f = Formal(abstractos=[Variable("Variedad", "Type"), Variable("Opaca", "Variedad → Prop"),
-                           Variable("Brillante", "Variedad → Prop"),
-                           Variable("Otra", "(Variedad → Prop) → Prop")])
+    f = Formal(abstractos=[Variable("Objeto", "Type"), Variable("Opaca", "Objeto → Prop"),
+                           Variable("Brillante", "Objeto → Prop"),
+                           Variable("Otra", "(Objeto → Prop) → Prop")])
     for k, v in extra.items():
         setattr(f, k, v)
-    bs = [Binder("Variedad", "Type", "abstracto"),
-          Binder("Brillante", "Variedad → Prop", "abstracto"),
-          Binder("M", "Variedad", "var"),
-          Binder("encaje", "∀ X : Variedad, Opaca X → Opaca X", "externo", "encaje")]
+    bs = [Binder("Objeto", "Type", "abstracto"),
+          Binder("Brillante", "Objeto → Prop", "abstracto"),
+          Binder("M", "Objeto", "var"),
+          Binder("encaje", "∀ X : Objeto, Opaca X → Opaca X", "externo", "encaje")]
     return nociones_sueltas(f, Declaracion("p13", "paso_p13", bs, prop))
 
 
