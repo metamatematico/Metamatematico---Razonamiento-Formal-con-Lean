@@ -1,0 +1,1210 @@
+{
+ "resumen": {
+  "fecha": "2026-12-20",
+  "casos": 22,
+  "violaciones": 0,
+  "ideal_prueba": 22,
+  "ideal_enunciado": 22,
+  "no_se_pudo": 0,
+  "segundos": 616,
+  "pasa": true
+ },
+ "filas": [
+  {
+   "id": "conjetura_como_hecho",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 28.8,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE TOMA DE FUERA: Lean comprobó que tu único paso se sigue de lo anterior y de un hecho que el texto usa o da por sabido sin demostrarlo y que el sistema escribió en Lean para unir tus pasos (F1), que toma como hipótesis sin demostrar, y que da la conclusión.\nEl hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale.\nEl enunciado, tal como está escrito en Lean, es verdadero si vale el hecho F1, que escribió el sistema: Lean lo demostró así. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "par_suma": ""
+     },
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "par_suma": "p1"
+     },
+     "convenios": [],
+     "tactica": "clear par_suma\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "hecho_falso",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.6,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE TOMA DE FUERA: Lean comprobó que tu único paso se sigue de lo anterior y de un hecho que el texto usa o da por sabido sin demostrarlo y que el sistema escribió en Lean para unir tus pasos (F1), que toma como hipótesis sin demostrar, y que da la conclusión.\nEl hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale.\nEl enunciado, tal como está escrito en Lean, es verdadero si vale el hecho F1, que escribió el sistema: Lean lo demostró así. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "pares_de_cuatro": ""
+     },
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "pares_de_cuatro": "p1"
+     },
+     "convenios": [],
+     "tactica": "clear pares_de_cuatro\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "el_paso_es_el_hecho",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 27.1,
+   "resumen": "El paso p1 no está comprobado: lo que afirma es un hecho que el sistema escribió al pasar tu prueba a Lean (F1), y Lean lo tomó como hipótesis. No es un fallo de tu prueba ni dice que sea falso: si es un resultado conocido, cítalo por su nombre en el texto; si no, escribe por qué vale.\nEl hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale.\nSi el enunciado es verdadero, Lean no lo decidió: su conclusión es un hecho que escribió el sistema (F1), y Lean lo tomó como hipótesis.",
+   "pasos": {
+    "p1": {
+     "estado": "trivial",
+     "certificado": true,
+     "depende": "no_comprobado",
+     "del_sistema": {
+      "gemelos": ""
+     },
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "no_comprobado",
+     "del_sistema": {
+      "gemelos": "p1"
+     },
+     "convenios": [],
+     "tactica": "clear gemelos\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "el_paso_es_un_caso_del_hecho",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.9,
+   "resumen": "El paso p1 no está comprobado: lo que afirma es un hecho que el sistema escribió al pasar tu prueba a Lean (F1), y Lean lo tomó como hipótesis. No es un fallo de tu prueba ni dice que sea falso: si es un resultado conocido, cítalo por su nombre en el texto; si no, escribe por qué vale.\nEl hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale.\nSi el enunciado es verdadero, Lean no lo decidió: su conclusión es un hecho que escribió el sistema (F1), y Lean lo tomó como hipótesis.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "no_comprobado",
+     "del_sistema": {
+      "gemelos": ""
+     },
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "no_comprobado",
+     "del_sistema": {
+      "gemelos": "p1"
+     },
+     "convenios": [],
+     "tactica": "clear gemelos\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "hipotesis_de_mas",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 28.8,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE TOMA DE FUERA: Lean comprobó que cada uno de tus 2 pasos se sigue de lo anterior y de la hipótesis h1, que tu enunciado no trae y puso el sistema, que toma como hipótesis sin demostrar, y que juntos dan la conclusión.\nLean comprobó que se siguen 2 de tus 2 pasos: los 2, solo si valen hechos que escribió el sistema (p1 y p2).\nEn Lean hay una hipótesis que tu enunciado no trae (h1): la puso el sistema. Lo que se apoya en ella vale solo si la tuya también la supone.\nEl enunciado, tal como está escrito en Lean, es verdadero si vale la hipótesis h1, que puso el sistema: Lean lo demostró así. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "h1": ""
+     },
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "h1": "p1"
+     },
+     "convenios": [],
+     "tactica": "clear h1\nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "h1": "p2"
+     },
+     "convenios": [],
+     "tactica": "clear h1\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "dependencia_por_otro_paso",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.5,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE TOMA DE FUERA: Lean comprobó que cada uno de tus 2 pasos se sigue de lo anterior y de los resultados citados (Lema 1) y de un hecho que el texto usa o da por sabido sin demostrarlo y que el sistema escribió en Lean para unir tus pasos (F1), que toma como hipótesis sin demostrar, y que juntos dan la conclusión.\nLean comprobó que se siguen 2 de tus 2 pasos: los 2, solo si valen hechos que escribió el sistema (p1 y p2).\nEl hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale.\nEl enunciado, tal como está escrito en Lean, es verdadero si lo son los resultados citados y si vale el hecho F1, que escribió el sistema: Lean lo demostró así. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": ""
+     },
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p1"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\ntauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p2"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "dependencia_por_un_absurdo",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.6,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE TOMA DE FUERA: Lean comprobó que cada uno de tus 4 pasos se sigue de lo anterior y de los resultados citados (Lema 1) y de un hecho que el texto usa o da por sabido sin demostrarlo y que el sistema escribió en Lean para unir tus pasos (F1), que toma como hipótesis sin demostrar, y que juntos dan la conclusión.\nLean comprobó que se siguen 4 de tus 4 pasos: los 4, solo si valen hechos que escribió el sistema (p2, p3, p4 y p5).\nEl hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale.\nEl enunciado, tal como está escrito en Lean, es verdadero si lo son los resultados citados y si vale el hecho F1, que escribió el sistema: Lean lo demostró así. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "supuesto",
+     "certificado": false,
+     "depende": "",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": ""
+     },
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p2"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\ntauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "trivial",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p3"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\ntrivial",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "trivial",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p1"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p5"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "dependencia_por_un_caso",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.9,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE TOMA DE FUERA: Lean comprobó que cada uno de tus 5 pasos se sigue de lo anterior y de los resultados citados (Lema 1) y de un hecho que el texto usa o da por sabido sin demostrarlo y que el sistema escribió en Lean para unir tus pasos (F1), que toma como hipótesis sin demostrar, y que juntos dan la conclusión.\nLean comprobó que se siguen 5 de tus 5 pasos: 2, sin nada que pusiera el sistema; y 3, solo si valen hechos que escribió el sistema (p3, p4 y p7).\nEl hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale.\nEl enunciado, tal como está escrito en Lean, es verdadero si lo son los resultados citados y si vale el hecho F1, que escribió el sistema: Lean lo demostró así. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "trivial",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "supuesto",
+     "certificado": false,
+     "depende": "",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": ""
+     },
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p4": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p3"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\ntauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p5": {
+     "estado": "supuesto",
+     "certificado": false,
+     "depende": "",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p6": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\ntauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p7": {
+     "estado": "trivial",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p1:res"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "frondoso_tenso": "p7"
+     },
+     "convenios": [],
+     "tactica": "clear frondoso_tenso\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "cita_que_el_texto_no_nombra",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 25.9,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE TOMA DE FUERA: Lean comprobó que tu único paso se sigue de lo anterior y de un hecho que el texto usa o da por sabido sin demostrarlo y que el sistema escribió en Lean para unir tus pasos (F1), que toma como hipótesis sin demostrar, y que da la conclusión.\nEl hecho que escribió el sistema está en «Lo que la prueba toma de fuera», con el paso que une: compruébalo, porque si él no dice lo que el texto quería, lo que se sigue de él no vale.\nEl enunciado, tal como está escrito en Lean, es verdadero si vale el hecho F1, que escribió el sistema: Lean lo demostró así. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "teo_44": ""
+     },
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "si_vale",
+     "del_sistema": {
+      "teo_44": "p1"
+     },
+     "convenios": [],
+     "tactica": "clear teo_44\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "control_hecho_que_nadie_usa",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 36.4,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 3 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "exact Even.exists_two_nsmul n h1",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "clear par_suma\nsubst_vars\nring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "clear par_suma\nsimp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "clear par_suma\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "control_hipotesis_de_mas_que_nadie_usa",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 30.9,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 3 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue_con_lema",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "exact Even.exists_two_nsmul n h1",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "clear h2\nsubst_vars\nring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "clear h2\nsimp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "clear h2\nassumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "control_cita_de_la_persona",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 24.8,
+   "resumen": "Tu prueba está bien hecha RELATIVA A LO QUE CITA: Lean comprobó que tu único paso se sigue de lo anterior y de los resultados citados (Lema 1), que toma como hipótesis sin demostrar, y que da la conclusión.\nEl enunciado, tal como está escrito en Lean, es verdadero si lo son los resultados citados: Lean lo demostró así. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "paso_que_quedo_vacio",
+   "prueba": "sin_decidir",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.5,
+   "resumen": "Lean comprobó que se sigue 1 de tus 2 pasos.\nEl paso p1 quedó vacío al pasarlo a Lean: lo que quedó escrito es cierto por sí solo, diga lo que diga tu prueba, así que nadie ha comprobado lo que afirma. Es un fallo de la traducción, no tuyo: compara tu frase con lo de Lean.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "vacio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "Lo que quedó escrito en Lean es cierto por sí solo, diga lo que diga tu prueba (Lean lo cierra sin usar nada de lo que tiene delante): lo que afirma tu paso se perdió al pasarlo. Compara tu frase con lo de Lean; no es un fallo tuyo.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "conclusion_que_quedo_vacia",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 25.3,
+   "resumen": "El paso p1 quedó vacío al pasarlo a Lean: lo que quedó escrito es cierto por sí solo, diga lo que diga tu prueba, así que nadie ha comprobado lo que afirma. Es un fallo de la traducción, no tuyo: compara tu frase con lo de Lean.\nSi el enunciado es verdadero, Lean no lo decidió: lo que hay escrito en Lean dice menos que el tuyo. Tu enunciado dice que no depende de n, y en Lean C se elige después y puede depender: eso no está comprobado.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "vacio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "Lo que quedó escrito en Lean es cierto por sí solo, diga lo que diga tu prueba (Lean lo cierra sin usar nada de lo que tiene delante): lo que afirma tu paso se perdió al pasarlo. Compara tu frase con lo de Lean; no es un fallo tuyo.",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "vacio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "La conclusión, tal como quedó escrita en Lean, es cierta por sí sola: lo que dice tu enunciado se perdió al pasarlo. No es un fallo tuyo.",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "hecho_que_choca_con_el_enunciado",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.4,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó tu único paso con lo que tenía delante y que da la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [
+    "Al pasar la prueba a Lean el sistema escribió algo que contradice tu enunciado, y se quitó antes de mirar los pasos: «x < 1». No es un fallo de tu prueba; si un paso lo necesitaba, sale como «Lean no lo decidió»."
+   ],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "control_cierto_por_pura_logica",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.6,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 2 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "nlinarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "control_dar_nombre_no_es_vacio",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 25.9,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó tu único paso con lo que tenía delante y que da la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "objeto",
+     "certificado": true,
+     "depende": "",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "norm_num",
+     "testigo": {},
+     "nota": "En Lean solo quedó que existe algo con ese valor, que es darle nombre: si tu paso dice algo más de ello, eso no está comprobado.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "norm_num",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "constante_que_cambia_con_n",
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 26.1,
+   "resumen": "Lean comprobó que se sigue 1 de tus 2 pasos.\nEn p2, tu texto dice que no depende de n, y en Lean C se elige después y puede depender: eso no está comprobado.\nSi el enunciado es verdadero, Lean no lo decidió: lo que hay escrito en Lean dice menos que el tuyo. Tu enunciado dice que no depende de n, y en Lean C se elige después y puede depender: eso no está comprobado.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "mas_debil",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "tauto",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "mas_debil",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "definicion_que_pide_que_exista",
+   "prueba": "sin_decidir",
+   "enunciado": "falso",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 31.4,
+   "resumen": "Lean no decidió 1 de tus 3 pasos (p1); lo demás se sigue.\nDe los que se siguen, 2 (p2, p3) salen, directamente o por otros, de algo que Lean no confirmó (p1): están bien deducidos, pero eso queda por comprobar.\nEl enunciado, tal como está escrito en Lean, es falso: Lean encontró un contraejemplo y lo comprobó. Compáralo con el tuyo.\nSi ese es tu enunciado, tu prueba tiene un fallo; y como lo demás se sigue, está en p1.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "depende": "",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Este paso no solo da nombre a k: también afirma que existe algo así, y Lean no lo dedujo de lo que tiene delante. Compara tu texto con lo de Lean: si el tuyo solo define, la condición la añadió la traducción; si también afirma, eso es lo que queda por comprobar.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "subst_vars\nring",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "simp_all",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "definicion_que_afirma_algo_falso",
+   "prueba": "sin_decidir",
+   "enunciado": "falso",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 33.8,
+   "resumen": "Lean no decidió 1 de tus 2 pasos (p1); lo demás se sigue.\nDe los que se siguen, el p2 sale, directamente o por otros, de algo que Lean no confirmó (p1): está bien deducido, pero eso queda por comprobar.\nEl enunciado, tal como está escrito en Lean, es falso: Lean encontró un contraejemplo y lo comprobó. Compáralo con el tuyo.\nSi ese es tu enunciado, tu prueba tiene un fallo; y como lo demás se sigue, está en p1.",
+   "pasos": {
+    "p1": {
+     "estado": "no_decidido",
+     "certificado": false,
+     "depende": "",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "",
+     "testigo": {},
+     "nota": "Este paso no solo da nombre a y: también afirma que existe algo así, y Lean no lo dedujo de lo que tiene delante. Compara tu texto con lo de Lean: si el tuyo solo define, la condición la añadió la traducción; si también afirma, eso es lo que queda por comprobar.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "control_definicion_que_solo_nombra",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 28.2,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó tu único paso con lo que tenía delante y que da la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "objeto",
+     "certificado": false,
+     "depende": "",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "exact ⟨_, _, by repeat' (first | exact Eq.refl _ | exact Iff.refl _ | intro _ | refine And.intro ?_ ?_)⟩",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "norm_num",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  },
+  {
+   "id": "control_definicion_con_algo_cierto",
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero",
+   "ideal_prueba": true,
+   "ideal_enunciado": true,
+   "violaciones": [],
+   "segundos": 29.8,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 3 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "pasos": {
+    "p1": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "apply Exists.intro\n(repeat' (first | exact Eq.refl _ | exact Iff.refl _ | intro _ | refine And.intro ?_ ?_))\n(all_goals (first | assumption | positivity | omega | linarith | nlinarith | (norm_num; done)))",
+     "testigo": {},
+     "nota": "Este paso no solo da nombre a m: también afirma algo de ello.",
+     "error": ""
+    },
+    "p2": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "p3": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "linarith",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    },
+    "pegamento": {
+     "estado": "se_sigue",
+     "certificado": true,
+     "depende": "limpio",
+     "del_sistema": {},
+     "convenios": [],
+     "tactica": "assumption",
+     "testigo": {},
+     "nota": "",
+     "error": ""
+    }
+   },
+   "composicion": "",
+   "avisos": [],
+   "enlaces": [],
+   "enlaces_rechazados": [],
+   "gasto": []
+  }
+ ]
+}

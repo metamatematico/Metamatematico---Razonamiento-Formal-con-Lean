@@ -250,7 +250,8 @@ def _lista(xs: list, tope: int = 8) -> str:
     return s
 
 
-def _tabla_larga(tamano: str, proporciones: tuple, cabeceras: tuple, filas: list) -> str:
+def _tabla_larga(tamano: str, proporciones: tuple, cabeceras: tuple, filas: list,
+                 aire: bool = False) -> str:
     """Una tabla que puede seguir en la página siguiente.
 
     POR QUÉ (15-11-2026). Una `tabularx` no se parte: la de lo que usó Lean
@@ -268,6 +269,9 @@ def _tabla_larga(tamano: str, proporciones: tuple, cabeceras: tuple, filas: list
     una sola tabla y LaTeX puede pasar de página entre dos filas cualesquiera.
     La cabecera va en la misma `tabular` que la primera fila, para que nunca
     quede sola al pie de una página.
+
+    `aire`: un poco de espacio entre filas, para las tablas cuyas casillas ocupan
+    varias líneas: sin él no se ve dónde acaba una fila (19-12-2026).
     """
     if not filas:
         return ""
@@ -280,6 +284,8 @@ def _tabla_larga(tamano: str, proporciones: tuple, cabeceras: tuple, filas: list
         cuerpo.append(fila)
         if i == len(filas) - 1:
             cuerpo.append("\\bottomrule")
+        elif aire:
+            cuerpo.append("\\addlinespace[4pt]")
         trozos.append("\\noindent\\begin{tabular}{%s}\n%s\n\\end{tabular}\\par"
                       % (cols, "\n".join(cuerpo)))
     return ("\\par\\smallskip\\begingroup%s\\setlength{\\parskip}{0pt}\n" % tamano
@@ -602,22 +608,25 @@ class Informe:
         if entrada.get("traducida") and leida and leida != original:
             if len(leida) > 2500:
                 leida = leida[:2500].rstrip() + " …"
-            out.append("Antes de buscar, %s se tradujo al inglés, porque el grafo de "
-                       "conceptos, Mathlib y Lean trabajan en inglés. La traducción la hace "
-                       "un programa en este equipo, y esto es lo que el sistema leyó%s:"
+            from nucleo.explicabilidad import quien_traduce
+            out.append("Para buscar, %s se tradujo al inglés, porque los nombres de "
+                       "Mathlib, sus mapas y los ejemplos están en inglés. Lo tradujo %s. "
+                       "Esto es lo que leyó la búsqueda%s:"
                        % ({"chat": "tu pregunta", "documento": "el enunciado"}
                           .get(self.origen, "el texto"),
+                          texto(quien_traduce(entrada.get("traductor") or "")),
                           "" if self.origen in ("chat", "documento")
                           else " —con las instrucciones que la página le pone delante—"))
             out.append("\\begin{leido}\n%s\n\\end{leido}" % c.convertir(leida))
             if self.origen == "documento":
-                out.append("Si esa frase no dice lo mismo que el enunciado, lo que sigue "
-                           "responde a otra cosa. El formalizador recibe también el enunciado "
-                           "en español, para poder corregir una mala traducción.")
+                out.append("Lo que se formaliza no es esa frase: es el enunciado en español. "
+                           "Si la frase no dice lo mismo, lo que se pierde es la búsqueda: los "
+                           "nombres de Mathlib que se ofrecen pueden no ser los del tema.")
             else:
-                out.append("Si esa frase no dice lo que preguntaste, lo que sigue responde a "
-                           "otra cosa. El formalizador recibe también tus palabras tal como "
-                           "las escribiste, para poder corregir una mala traducción.")
+                out.append("Lo que se formaliza no es esa frase: son tus palabras, tal como "
+                           "las escribiste. Si la frase no dice lo que preguntaste, lo que se "
+                           "pierde es la búsqueda: los nombres de Mathlib que se ofrecen pueden "
+                           "no ser los del tema.")
             if idioma.get("respaldo"):
                 out.append("{\\footnotesize\\color{tinta2}En qué se apoya esto: %s.\\par}"
                            % c.en_linea(idioma["respaldo"]))

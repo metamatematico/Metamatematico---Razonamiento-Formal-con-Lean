@@ -57,6 +57,9 @@ _CLAVES_DEL_ENV = {
                "GROQ_API_KEY", "DEEPSEEK_API_KEY")
 }
 
+#: cuánto de un archivo adjunto va con la pregunta del chat
+_LEE_DEL_ARCHIVO = 2000
+
 import logging as _logging
 import io as _io
 
@@ -1561,7 +1564,13 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
     if _active_file:
         col_fa, col_fb, col_fc = st.columns([4, 2, 1])
         with col_fa:
-            st.caption(f"📎 Archivo activo: **{_active_file['name']}** — escribe que quieres que haga con él")
+            st.caption(f"📎 Archivo activo: **{_active_file['name']}** — escribe qué quieres que haga con él")
+            # hasta el 19-12-2026 se recortaba sin decirlo
+            if len(_active_file["text"]) > _LEE_DEL_ARCHIVO:
+                from nucleo.cifras import con_miles
+                st.caption("En el chat leo solo sus primeros %s caracteres, de %s. Para el documento "
+                           "entero, usa el **Verificador**." % (
+                               con_miles(_LEE_DEL_ARCHIVO), con_miles(len(_active_file["text"]))))
         with col_fb:
             if st.button("🔍 Verificar completo", key="_verify_file", help="Analisis automatico completo (correccion, Lean 4, veredicto)"):
                 st.session_state["_pending_query"] = _build_file_verify_prompt(_active_file["text"], _active_file["name"])
@@ -1582,9 +1591,12 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
 
     # Si hay archivo activo y el usuario escribe una pregunta → enriquecer prompt con el archivo
     elif _active_file and prompt and "```" not in prompt:
-        _ctx_snippet = _active_file["text"][:2000]
+        _ctx_snippet = _active_file["text"][:_LEE_DEL_ARCHIVO]
+        _parte = ("" if len(_active_file["text"]) <= _LEE_DEL_ARCHIVO else
+                  " (solo el principio: %d caracteres de %d)"
+                  % (_LEE_DEL_ARCHIVO, len(_active_file["text"])))
         prompt = (
-            f"El usuario tiene cargado el archivo `{_active_file['name']}`:\n\n"
+            f"El usuario tiene cargado el archivo `{_active_file['name']}`{_parte}:\n\n"
             f"```\n{_ctx_snippet}\n```\n\n"
             f"Pregunta del usuario sobre ese archivo: {prompt}"
         )
@@ -1701,9 +1713,10 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                     if hasattr(nr, "metadata") else False
                 )
                 if _sin_lean:
-                    nr.content += (
-                        "\n\n---\n"
-                        "> ⚠️ **Sin verificación de Lean.** Esta respuesta es una "
+                    nr.content += "\n\n---\n> ⚠️ **Sin verificación de Lean.** " + (
+                        # la revisión de un texto dice lo suyo (19-12-2026)
+                        nr.metadata.get("aviso_sin_lean") or
+                        "Esta respuesta es una "
                         "explicación en lenguaje natural: el argumento no se formalizó "
                         "ni lo comprobó el verificador. Pide la versión formal si "
                         "quieres una prueba verificada con Mathlib."

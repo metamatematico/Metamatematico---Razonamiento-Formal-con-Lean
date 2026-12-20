@@ -67,7 +67,10 @@ def palabras(texto: str) -> set:
     """Las palabras de contenido, normalizadas y en singular."""
     from nucleo.texto import normalizar
     out = set()
-    for t in re.split(r"[^0-9a-zñ]+", normalizar(texto or "")):
+    # LA «s» DEL POSESIVO NO ES UNA PALABRA (19-12-2026): «Fatou's lemma» pedía {fatou, s},
+    # y «lemma of Fatou» no la tenía
+    sin_posesivo = re.sub(r"(?<=\w)['’´`]s\b", "", texto or "")
+    for t in re.split(r"[^0-9a-zñ]+", normalizar(sin_posesivo)):
         if len(t) > 3 and t.endswith("s"):
             t = t[:-1]                       # plural: groups -> group
         if t and t not in VACIAS and not t.isdigit():
@@ -137,17 +140,27 @@ def teoremas_en_espanol() -> tuple:
     Solo nombres de dos palabras o mas: uno de una sola palabra («Cauchy»)
     casaria con cualquier cosa. Si dos claves de `1000.yaml` comparten nombre
     —`Q180345` y su variante `Q180345X`— manda la que no lleva sufijo.
+
+    UN NOMBRE QUE COMPARTEN DOS TEOREMAS DISTINTOS NO SE SUSTITUYE (19-12-2026). Son 10
+    —«teorema de Lagrange», «de Euler», «de Liouville», «de Cauchy», «de Newton»…— y
+    ganaba el de codigo de Wikidata menor: «el teorema de Lagrange para grupos finitos»
+    le llegaba al modelo como «the Mean value theorem for finite groups». Elegir la
+    lectura no le toca a una tabla: se traduce el nombre y la decide el resto de la frase.
     """
     global _ESPANOL
     if _ESPANOL is None:
-        ingles = {}
+        ingles, de = {}, {}
         orden = sorted(_cargar().get("teoremas", []),
                        key=lambda t: (not re.fullmatch(r"Q\d+", t["wikidata"]), t["wikidata"]))
         for t in orden:
             for nombre in t.get("es", []):
+                de.setdefault(_clave(nombre), set()).add(
+                    re.match(r"Q\d+", t["wikidata"]).group(0))
+        for t in orden:
+            for nombre in t.get("es", []):
                 n = _clave(nombre)
                 propio = any(c.isupper() for c in nombre[1:])
-                if (len(n.split()) >= 2 and len(n) >= 10
+                if (len(de[n]) == 1 and len(n.split()) >= 2 and len(n) >= 10
                         and (propio or _NUCLEOS & set(n.split()))):
                     ingles.setdefault(n, t["titulo"])
         if not ingles:

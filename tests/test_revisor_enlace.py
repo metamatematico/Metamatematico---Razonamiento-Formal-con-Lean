@@ -400,9 +400,9 @@ def test_el_documento_separa_los_hechos_de_enlace_de_lo_citado():
     assert res["enlaces"] == 1 and res["con_enlace"] == 1
     fr = D.frases(res)
     assert any("escribió desde el texto 1 hecho" in x for x in fr)
-    # el paso que solo se sigue con un hecho de enlace se cuenta aparte
-    assert any("se siguen 2 de los 2 pasos de esas pruebas (uno de ellos, solo con un hecho "
-               "de enlace que nadie ha comprobado)" in x for x in fr)
+    # el paso que solo se sigue con un hecho del sistema se cuenta aparte (19-12-2026)
+    assert any("se siguen 2 de los 2 pasos de esas pruebas: 1, sin nada que pusiera el "
+               "sistema; y 1, solo si vale algún hecho que escribió el sistema." in x for x in fr)
     assert fr[0] == "De 1 prueba revisada, 1 está bien hecha (relativa a lo que toma de fuera)."
     # lo que toma de fuera, nombrado (29-11-2026: también supuestos y estructuras)
     assert any("y los hechos que escribió el sistema" in x for x in fr)
@@ -535,7 +535,7 @@ def test_el_veredicto_dice_los_supuestos_tomados_del_documento():
     # en singular (la revisión de los mensajes, 29-11-2026: «se tomaron un supuesto»)
     assert "Del documento se tomó un supuesto general" in frase and "«K es compacto»" in frase
     # y el enunciado dice con qué es verdadero (antes: «verdadero : Lean lo demostró así»)
-    assert "El enunciado es verdadero con los supuestos del documento" in frase
+    assert "El enunciado, tal como está escrito en Lean, es verdadero con los supuestos del documento" in frase
 
 
 def test_un_afirma_que_introduce_objetos_se_lee_como_obtiene():

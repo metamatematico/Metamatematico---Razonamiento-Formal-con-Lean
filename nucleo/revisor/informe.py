@@ -12,6 +12,9 @@ Tiene lo que `componer` le pide a un informe: `tex()`, `figuras` y `conv`.
 LO QUE DICE Y LO QUE NO. Cada veredicto es de Lean, salvo lo que se marca como
 lectura del modelo. Que cada paso escrito en Lean diga lo mismo que tu frase no
 lo comprueba nadie: por eso van juntos, y el informe lo dice arriba.
+
+LAS TABLAS de los pasos, del enunciado y de lo que la prueba toma de fuera salen de
+`presentar.py`, las mismas que pinta la página (19-12-2026).
 """
 from __future__ import annotations
 
@@ -69,10 +72,11 @@ _AVISO = ("Lo que está comprobado es el código de Lean. En una prueba escrita 
           "lo que cita», cuando compiló un modelo en que lo citado vale y el paso no (falta "
           "una cita o una definición: no es un contraejemplo al resultado); «Lean no lo "
           "decidió» no es un veredicto contra la prueba: dice hasta dónde llegan sus "
-          "tácticas automáticas. Los «hechos que unen los pasos» (los «enlace de pX») los "
-          "escribió el sistema desde el texto, solo para pasos sobre nociones que Mathlib "
-          "no tiene: Lean los toma como hipótesis y no los comprueba, igual que lo citado, "
-          "y comprobarlos es cosa de una persona. Lo comprobado vale también con los "
+          "tácticas automáticas. LO QUE PUSO EL SISTEMA: al pasar tu prueba a Lean, el "
+          "sistema escribe hechos que el texto usa o da por sabidos (F1, F2…). Lean los toma "
+          "como hipótesis y no los comprueba, igual que lo citado. Cada paso dice si depende "
+          "de alguno («Se sigue si vale el hecho F2») y cuándo ES uno de ellos («No "
+          "comprobado»): comprobarlos es cosa de una persona. Lo comprobado vale también con los "
           "supuestos que la lectura tomó del resto del documento y con las estructuras que "
           "se supusieron; el veredicto de cada prueba los nombra.")
 
@@ -199,7 +203,7 @@ class InformeDeRevision:
 
     def _seccion_prueba(self, k: int, pieza: dict, rev: dict, altos=None,
                         sin_figura=()) -> list:
-        from nucleo.revisor.decidir import ESTADOS, frase_de_estructura
+        from nucleo.revisor import presentar as pre
         c = self.conv
         titulo = pieza.get("titulo") or "Prueba %d" % k
         out = ["\\section{%s}" % texto(titulo)]
@@ -207,79 +211,83 @@ class InformeDeRevision:
             out.append("Lo que dice el documento:")
             out.append("\\begin{cita}\n%s\n\\end{cita}" % texto(_corta(pieza["enunciado"], 1200)))
         tp, color = titulo_de_la_prueba(rev)
-        cuerpo = c.en_linea(rev.get("resumen") or "")
+        # el veredicto, y debajo lo demás en lista: eran hasta diez frases en un párrafo
+        frases = pre.frases_del_resumen(rev)
+        cuerpo = c.en_linea(frases[0] if frases else "")
+        if frases[1:]:
+            cuerpo += "\n\\begin{itemize}\n%s\n\\end{itemize}\n" % "\n".join(
+                "\\item %s" % c.en_linea(x) for x in frases[1:])
         cuerpo += "\\par\\smallskip\\textbf{El enunciado:} %s." % texto(
             VEREDICTO_ENUNCIADO.get(rev.get("veredicto_enunciado"), "—"))
         if rev.get("testigo_del_enunciado"):
             cuerpo += " Contraejemplo: %s." % texto(_testigo(rev["testigo_del_enunciado"]))
         out.append(self._caja(tp, color, cuerpo))
-        lect = rev.get("lectura") or {}
-        pasos = {p["id"]: p for p in lect.get("pasos") or []}
         formal = rev.get("formal") or {}
         if formal.get("avisos"):
             out.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
                 "\\item \\textbf{Ojo:} %s" % texto(a) for a in formal["avisos"]))
-        if formal.get("citados") or formal.get("abstractos"):
+        # EL ENUNCIADO, LADO A LADO (19-12-2026): lo que se demuestra es lo que está en Lean
+        lado = pre.enunciado(rev)
+        if lado["filas"]:
+            out.append("\\subsection*{El enunciado: el tuyo y el de Lean}")
+            out.append(texto("Lean comprueba lo de la derecha. Que diga lo mismo que tu texto no "
+                             "lo comprueba nadie: compáralos tú."))
+            out.append(_tabla_larga(
+                "\\footnotesize", (0.13, 0.42, 0.45), ("", "Lo que se leyó de tu texto", "En Lean"),
+                ["%s & %s & %s \\\\" % (
+                    texto(x["id"]), texto(x["tuyo"] or "— %s" % x["aviso"]),
+                    codigo_en_linea(x["lean"]) if x["lean"] else texto("— %s" % x["aviso"]))
+                 for x in lado["filas"]], aire=True))
+            if lado["avisos"]:
+                out.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
+                    "\\item \\textbf{Ojo:} %s" % texto(a) for a in lado["avisos"]))
+        fuera = pre.de_fuera(rev)
+        if fuera:
             out.append("\\subsection*{Lo que la prueba toma de fuera}")
-            out.append("Mathlib no tiene todas las nociones de esta prueba. Las que "
-                       "faltan son abstractas —un nombre y un tipo, sin definición— "
-                       "y los resultados que la prueba cita entran como hipótesis: "
-                       "lo que Lean certifica es la lógica de la prueba relativa a "
-                       "ellos, no los resultados mismos.")
-            filas_f = ["%s & %s & %s \\\\" % (codigo_en_linea(a.get("nombre", "")),
-                                             codigo_en_linea(_corta(a.get("tipo", ""), 120)),
-                                             texto("noción abstracta"))
-                       for a in formal.get("abstractos") or []]
-            filas_f += ["%s & %s & %s \\\\" % (codigo_en_linea(c[0]),
-                                              codigo_en_linea(_corta(c[1], 160)),
-                                              texto(c[2] if len(c) > 2 and c[2] else "citado"))
-                        for c in formal.get("citados") or []]
-            out.append(_tabla_larga("\\footnotesize", (0.22, 0.53, 0.25),
-                                    ("Nombre", "En Lean", "Qué es"), filas_f))
+            suyos = [x for x in fuera if x["clase"] != "abstracta"]
+            if suyos:
+                out.append(texto(
+                    "Todo esto entra en Lean como hipótesis: Lean comprueba la lógica de tu prueba "
+                    "relativa a ello, no que sea verdad. Los que llevan número (F1, F2…) los "
+                    "escribió el sistema al pasar tu prueba a Lean; lo que cita la prueba es tuyo, "
+                    "pero cómo está escrito en Lean también lo escribió el sistema: compáralo con "
+                    "su fuente."))
+                out.append(_tabla_larga(
+                    "\\footnotesize", (0.07, 0.24, 0.35, 0.20, 0.14),
+                    ("Nº", "Qué dice", "En Lean", "De dónde sale", "Quién lo usa"),
+                    ["%s & %s & %s & %s & %s \\\\" % (
+                        texto(x["numero"] or ("cita" if x["clase"] == "cita" else "—")),
+                        texto(x["dice"]),
+                        codigo_en_linea(x["lean"]), texto(x["que"]), texto(pre.quien_lo_usa(x)))
+                     for x in suyos], aire=True))
+            nociones = [x for x in fuera if x["clase"] == "abstracta"]
+            if nociones:
+                out.append(texto("Mathlib no tiene estas nociones: aquí son abstractas —un nombre "
+                                 "y un tipo, sin definición—, y lo que se comprueba es la lógica "
+                                 "de la prueba, no lo que las nociones son."))
+                out.append(_tabla_larga(
+                    "\\footnotesize", (0.35, 0.65), ("Noción abstracta", "En Lean"),
+                    ["%s & %s \\\\" % (codigo_en_linea(x["nombre"]), codigo_en_linea(x["lean"]))
+                     for x in nociones]))
             rech = formal.get("enlaces_rechazados") or []
             if rech:
                 out.append("{\\footnotesize\\color{tinta2}%s\\par}" % texto(
                     "Hechos que el sistema propuso para unir pasos y no entraron, con su "
                     "motivo: " + "; ".join("%s: %s" % (x[0], _corta(x[1], 200))
                                            for x in rech[:12]) + "."))
-        props = {k2: (v.get("prop") if isinstance(v, dict) else "")
-                 for k2, v in (formal.get("pasos") or {}).items()}
         filas = []
-        for pid, d in (rev.get("decisiones") or {}).items():
-            base = pasos.get(pid.partition(".r")[0], {})
-            if frase_de_estructura(pid):
-                # el pegamento, la inducción, el cierre de un caso: no son frases tuyas
-                frase = frase_de_estructura(pid)
-                lean_ = (formal.get("conclusion") or "") if pid == "pegamento" else (
-                    (d.get("declaracion") or {}).get("prop") or "")
-            elif ".r" in pid:
-                i = int(pid.partition(".r")[2] or 1) - 1
-                hechos = base.get("hechos") or []
-                frase = "Razón del paso %s: %s" % (base.get("id", ""),
-                                                   hechos[i] if i < len(hechos) else "")
-                lean_ = props.get(pid, "")
-            else:
-                frase = base.get("cita") or base.get("afirma") or ""
-                lean_ = props.get(pid, "")
-            icono, rotulo = ESTADOS.get(d.get("estado"), ("", d.get("estado") or ""))
-            porque = []
-            if d.get("testigo"):
-                porque.append("contraejemplo: %s" % _testigo(d["testigo"]))
-            if d.get("tactica") and d.get("estado") not in ("no_decidido",):
-                porque.append("Lean cerró con %s" % " ".join(d["tactica"].split()))
-            if d.get("extra"):
-                porque.append("usando también %s" % ", ".join(d["extra"]))
-            if d.get("nota"):
-                porque.append(d["nota"])
+        for x in pre.pasos(rev):
             filas.append("%s & %s & %s & %s & %s \\\\" % (
-                texto(pid), texto(_corta(frase, 220)), codigo_en_linea(_corta(lean_, 160)),
-                texto(rotulo + (" (certificado)" if d.get("certificado") else "")),
-                texto(_corta("; ".join(porque), 260))))
+                texto(x["id"]), texto(_corta(x["frase"], 320)),
+                codigo_en_linea(_corta(x["lean"], 600)),
+                texto(x["dicho"]),
+                texto(_corta(". ".join(y for y in (x["sale_de"], x["por_que"]) if y), 480))))
         if filas:
             out.append("\\subsection*{Paso a paso}")
-            out.append(_tabla_larga("\\footnotesize", (0.07, 0.27, 0.24, 0.17, 0.25),
-                                    ("Nº", "Tu frase", "En Lean", "Lo que dijo Lean",
-                                     "Por qué"), filas))
+            out.append(_tabla_larga("\\footnotesize", (0.09, 0.23, 0.23, 0.19, 0.26),
+                                    ("Paso", "Tu frase", "En Lean", "Lo que dijo Lean",
+                                     "De qué sale y por qué"), filas, aire=True))
+            out.append("{\\footnotesize\\color{tinta2}%s\\par}" % texto(pre.leyenda(rev)))
         if rev.get("motivo_composicion"):
             out.append("{\\footnotesize\\color{tinta2}Composición de los pasos: %s.\\par}"
                        % texto(rev["motivo_composicion"]))
@@ -360,18 +368,12 @@ class InformeDeRevision:
             for k, ((pieza, rev), f) in enumerate(zip(self.revisiones, res["filas"]), 1):
                 filas.append("%d & %s & %s & %s & %s \\\\" % (
                     k, texto(pieza.get("titulo") or "—"),
-                    texto("%d de %d%s" % (f["certificados"], f["pasos"],
-                                          " (%d con un hecho de enlace)" % len(f["con_enlace"])
-                                          if f.get("con_enlace") else "")),
-                    texto(titulo_de_la_prueba(rev)[0]
-                          + (" (relativa a lo que cita)"
-                             if rev.get("veredicto_prueba") == "bien_hecha"
-                             and f["citas"] and not f.get("enlaces") else "")),
+                    texto(_doc.en_palabras(f)), texto(titulo_de_la_prueba(rev)[0]),
                     texto(VEREDICTO_ENUNCIADO.get(rev.get("veredicto_enunciado"), "—"))))
             out.append("\\section*{Resumen}")
-            out.append(_tabla_larga("\\small", (0.05, 0.25, 0.12, 0.28, 0.30),
+            out.append(_tabla_larga("\\small", (0.05, 0.22, 0.21, 0.26, 0.26),
                                     ("Nº", "Enunciado", "Pasos que se siguen", "La prueba",
-                                     "El enunciado"), filas))
+                                     "El enunciado"), filas, aire=True))
             if varias and res["citas"]:
                 citan = ["%d & %s & %s \\\\" % (k, texto(f["titulo"]), texto("; ".join(f["citas"])))
                          for k, f in enumerate(res["filas"], 1) if f["citas"]]
@@ -534,14 +536,30 @@ def _pdf_sencillo(adjunto: str, revisiones: list, lean: Optional[dict] = None) -
     for pieza, rev in revisiones:
         lineas += textwrap.wrap("%s — %s" % (pieza.get("titulo") or "",
                                              titulo_de_la_prueba(rev)[0]), 100)
-        lineas += textwrap.wrap(rev.get("resumen") or "", 96, initial_indent="   ",
-                                subsequent_indent="   ")
-        # la vuelta por paso, también aquí: el PDF sin LaTeX dice lo mismo
-        for pid, d in (rev.get("decisiones") or {}).items():
-            dicho = InformeDeRevision._conceptos(d.get("conceptos"))
-            if dicho:
-                lineas += textwrap.wrap("%s · conceptos: %s" % (pid, dicho), 96,
-                                        initial_indent="   ", subsequent_indent="     ")
+        # lo mismo que el compuesto, sin sus tablas (19-12-2026: antes no decía qué dijo
+        # Lean de cada paso, solo los conceptos)
+        from nucleo.revisor import presentar as pre
+        for x in pre.frases_del_resumen(rev):
+            lineas += textwrap.wrap(x, 96, initial_indent="   ", subsequent_indent="     ")
+        lado = pre.enunciado(rev)
+        for x in lado["filas"]:
+            lineas += textwrap.wrap("%s · %s · en Lean: %s" % (
+                x["id"], x["tuyo"] or x["aviso"], x["lean"] or x["aviso"]), 96,
+                initial_indent="   ", subsequent_indent="     ")
+        for a in lado["avisos"]:
+            lineas += textwrap.wrap("Ojo: %s" % a, 96, initial_indent="   ",
+                                    subsequent_indent="     ")
+        for x in pre.de_fuera(rev):
+            if x["clase"] != "abstracta":
+                lineas += textwrap.wrap("%s · %s · en Lean: %s · %s · lo usa: %s" % (
+                    x["numero"] or x["clase"], x["dice"], x["lean"], x["que"],
+                    pre.quien_lo_usa(x)), 96, initial_indent="   ", subsequent_indent="     ")
+        for x in pre.pasos(rev):
+            dicho = InformeDeRevision._conceptos(x["conceptos"])
+            lineas += textwrap.wrap(" · ".join(y for y in (
+                x["id"], x["rotulo"], x["sale_de"],
+                "conceptos: %s" % dicho if dicho else "") if y), 96,
+                initial_indent="   ", subsequent_indent="     ")
         lineas.append("")
     # LA EXPLICABILIDAD, TAMBIÉN SIN LATEX (06-12-2026): la misma que en el compuesto
     from nucleo.explicabilidad import en_texto_plano

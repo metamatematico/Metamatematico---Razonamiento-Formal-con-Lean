@@ -57,14 +57,9 @@ SEMILLA = 20261018
 MODELO_BANCO = "claude-opus-5"
 MODELO_CANDIDATO = "claude-sonnet-5"
 
-#: El prompt que usaria la consulta en produccion si tradujera Claude.
-SISTEMA_TRADUCTOR = ("You translate mathematics questions from Spanish to "
-                     "English for a formalization pipeline.")
-PEDIR_TRADUCCION = (
-    "Translate this question into English. Keep every piece of LaTeX or "
-    "mathematical notation exactly as written. Write mathematicians' names "
-    "with their correct spelling, even if the student misspelled them. "
-    "Output only the translation.\n\n{texto}")
+#: El prompt de la consulta en produccion (desde el 19-12-2026 la traduce el modelo):
+#: vive en el sistema, para que medidor y sistema no tengan dos copias.
+from nucleo.graph.traductor import PEDIR_TRADUCCION, SISTEMA_TRADUCTOR   # noqa: E402,F401
 
 PEDIR_BANCO = (
     "Translate each mathematics statement below into Spanish, the way a "

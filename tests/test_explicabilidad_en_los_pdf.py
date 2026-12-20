@@ -133,12 +133,27 @@ class TestLaExplicacionDeUnaRevision:
 
     def test_el_orden_que_se_cuenta_esta_junto_al_que_se_sigue(self):
         """El orden para el alumno vive en `decidir.py`, al lado del docstring que dice
-        el orden de verdad: nueve intentos, del ¿tipa? al «Lean no lo decidió»."""
+        el orden de verdad: nueve intentos, del ¿tipa? al «Lean no lo decidió», y tres filas
+        que no son intentos (lo que se hace después, las definiciones, el tiempo)."""
         from nucleo.revisor import decidir
-        assert len(decidir.ORDEN_EN_PALABRAS) == 9
-        assert "tipa" in decidir.ORDEN_EN_PALABRAS[0][0]
-        assert "no lo decidió" in decidir.ORDEN_EN_PALABRAS[-1][1]
+        from nucleo.revisor.explicacion import INTRO_ORDEN
+        orden = decidir.ORDEN_EN_PALABRAS
+        assert len(orden) == 12
+        assert "tipa" in orden[0][0] and "no lo decidió" in orden[8][1]
         assert "8. nada" in decidir.__doc__ and "0. ¿tipa?" in decidir.__doc__
+        assert "10 a 12 no son intentos" in INTRO_ORDEN
+
+    def test_el_orden_cuenta_lo_que_no_es_culpa_del_paso(self):
+        """20-12-2026: el módulo que faltaba se busca antes de decir «No se pudo escribir»; una
+        definición que además afirma no sale nunca «No se sigue»; a deshora, tampoco."""
+        from nucleo.revisor import decidir
+        orden = decidir.ORDEN_EN_PALABRAS
+        assert "Mathlib entera" in orden[0][1] and "si ni así" in orden[0][1]
+        assert "define" in orden[10][0] and "nunca «No se sigue»" in orden[10][1]
+        assert "tiempo" in orden[11][0] and "nunca «No se sigue»" in orden[11][1]
+        # las etiquetas, las mismas que ve el alumno en la fila del paso
+        for fila, estado in ((10, "objeto"), (10, "no_decidido"), (11, "no_se_miro")):
+            assert "«%s»" % decidir.ESTADOS[estado][1] in orden[fila][1], estado
 
 
 # ── el PDF de una revisión ──────────────────────────────────────────────────

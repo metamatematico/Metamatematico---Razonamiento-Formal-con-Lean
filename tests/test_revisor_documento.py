@@ -65,8 +65,8 @@ def test_el_veredicto_del_documento_dice_lo_que_decidio_lean():
     # «bien hecha» de una prueba que cita va con su «relativa» (28-11-2026)
     assert fr[0] == ("De 2 pruebas revisadas, 1 está bien hecha (relativa a lo que toma de "
                      "fuera) y 1 queda sin decidir del todo.")
-    assert fr[1] == ("Lean comprobó que se siguen 4 de los 6 pasos de esas pruebas; en 1 "
-                     "paso certificó que no se sigue de lo que cita.")
+    assert fr[1] == "Lean comprobó que se siguen 4 de los 6 pasos de esas pruebas."
+    assert "En 1 paso certificó que no se sigue de lo que cita." in fr
     junto = " ".join(fr)
     assert "1 verdadero si lo es lo que toma de fuera (los resultados citados)" in junto
     assert "falta una cita o una definición" in junto and "Corolario 6.5" in junto
@@ -501,7 +501,7 @@ def test_el_documento_cuenta_aparte_las_nociones_sueltas():
     assert f["sin_decidir"] == ["p5"]
     res = doc.resumen([({"titulo": "Proposición 4.1"}, rev)])
     junto = " ".join(doc.frases(res))
-    assert "en 1 paso certificó que no se sigue" in junto
+    assert "En 1 paso certificó que no se sigue" in junto
     assert "En 2 pasos, lo que se afirma usa una noción que nada de lo de delante" in junto
     mirar = dict((frase[:2], frase) for _t, frase in doc.para_revisar(res))
     assert any("p2, p3 usan una noción" in m for m in mirar.values())

@@ -1,0 +1,16 @@
+{
+ "fecha": "2026-12-20",
+ "todas": {
+  "revisiones": 93,
+  "certificados": 513,
+  "limpio": 181,
+  "si_vale": 247,
+  "no_comprobado": 78,
+  "vacio": 6,
+  "mas_debil": 1,
+  "no_se_sabe": 0,
+  "dependen": 325,
+  "lo_decian": 171,
+  "sin_releer": 57
+ }
+}

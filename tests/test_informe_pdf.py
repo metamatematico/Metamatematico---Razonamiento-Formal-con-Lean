@@ -364,7 +364,8 @@ class TestElInformeCompila:
         fitz = pytest.importorskip("fitz")
         doc = fitz.open(stream=compacto[0], filetype="pdf")
         t = " ".join(" ".join(p.get_text() for p in doc).split())
-        for frase in ("Verificado por Lean 4", "Tu pregunta", "lo que el sistema leyó",
+        for frase in ("Verificado por Lean 4", "Tu pregunta", "lo que leyó la búsqueda",
+                      "Lo que se formaliza no es esa frase",
                       "La búsqueda: lo que activaron tus palabras",
                       "El resultado: lo que usó Lean", "En Mathlib",
                       "Compacidad", "Espacios métricos", "Mathlib.Topology.Sequences",

@@ -85,9 +85,10 @@ Reglas, todas obligatorias:
    supuesto general que está ahí y no en el enunciado —«en todo el artículo los grupos
    son finitos», «X es un espacio métrico completo», «p es un primo impar fijo», una cota
    o una normalización fijada antes («0 < δ ≤ 1», «normalizamos u ≤ 0», «|f| ≤ M»), lo que
-   dice una definición—, añádelo a las hipótesis con "del_contexto": true y en "dice" lo
-   que el contexto dice. Solo lo que la prueba USA, y solo si el contexto lo dice; nunca
-   algo que solo la prueba afirme.
+   dice una definición—, añádelo a las hipótesis con "del_contexto": true, en "dice" lo
+   que el contexto dice y en "cita" la frase EXACTA del contexto de la que sale, copiada
+   sin cambiar nada. Solo lo que la prueba USA, y solo si el contexto lo dice; nunca algo
+   que solo la prueba afirme.
 {contexto}
 Documento `{nombre}`:
 <<<
@@ -117,6 +118,11 @@ class Hipotesis:
     #: y «Ω es una componente de U» están en la sección 2, no en el enunciado, y sin
     #: ellos tres pasos no podían seguirse): lo tomó la lectura del contexto
     del_contexto: bool = False
+    #: LA FRASE DEL DOCUMENTO de la que sale, y si está allí (19-12-2026, la revisión
+    #: adversarial): lo decía el modelo y nadie lo miraba. None: no dio la frase, o es una
+    #: lectura de antes
+    cita: str = ""
+    en_el_documento: Optional[bool] = None
 
 
 @dataclass
@@ -214,9 +220,30 @@ def _lista(v) -> list:
     return [_plano(v)] if _plano(v) else []
 
 
-def leer_respuesta(respuesta: str, texto: str = "") -> Lectura:
+def esta_en(cita: str, texto: str) -> bool:
+    """¿Está la frase en el texto? Por sus letras seguidas: ni los saltos de línea, ni los
+    guiones de corte de un PDF, ni la puntuación cuentan."""
+    def letras(s):
+        return re.sub(r"[\W_]+", "", (s or "").lower())
+    c = letras(cita)
+    return len(c) >= 8 and c in letras(texto)
+
+
+def de_donde_sale(h: dict) -> str:
+    """De dónde salió una hipótesis de la lectura, en palabras."""
+    if not h.get("del_contexto"):
+        return "tu enunciado"
+    if h.get("en_el_documento"):
+        return "el resto del documento: «%s»" % _plano(h.get("cita"))
+    if h.get("en_el_documento") is False:
+        return "el modelo dice que del resto del documento, pero la frase que da no está allí"
+    return "el resto del documento, según el modelo"
+
+
+def leer_respuesta(respuesta: str, texto: str = "", contexto: str = "") -> Lectura:
     """La respuesta del modelo → `Lectura`. Lo que no cuadra va en `problemas`
-    de cada paso o en `error`; nada se quita ni se renumera."""
+    de cada paso o en `error`; nada se quita ni se renumera. `contexto`: lo que se le dio
+    del resto del documento, para mirar si la frase que cita está allí."""
     d = _objeto(respuesta)
     if d is None:
         return Lectura(error="El modelo no devolvió una lectura que se pueda leer (JSON).")
@@ -228,8 +255,12 @@ def leer_respuesta(respuesta: str, texto: str = "") -> Lectura:
     hips = []
     for k, h in enumerate(en.get("hipotesis") or [], 1):
         if isinstance(h, dict):
+            suyo = h.get("del_contexto") is True
+            cita = _plano(h.get("cita"))[:400] if suyo else ""
             hips.append(Hipotesis(id=_plano(h.get("id")) or "h%d" % k, dice=_plano(h.get("dice")),
-                                  del_contexto=h.get("del_contexto") is True))
+                                  del_contexto=suyo, cita=cita,
+                                  en_el_documento=(esta_en(cita, contexto + "\n" + texto)
+                                                   if cita and contexto else None)))
         elif _plano(h):
             hips.append(Hipotesis(id="h%d" % k, dice=_plano(h)))
     lect = Lectura(hipotesis=hips, conclusion=_plano(en.get("conclusion")),
@@ -282,7 +313,8 @@ def _celda(v) -> str:
     return str(v)
 
 
-def corregida(lect: dict, filas: list) -> dict:
+def corregida(lect: dict, filas: list, hipotesis: Optional[list] = None,
+              conclusion: Optional[str] = None) -> dict:
     """La lectura con lo que la persona corrigió en la tabla de la página, y nada
     más: cada paso parte del ORIGINAL (por id) y solo cambian las columnas que se
     editan (clase, dentro_de, afirma, porque, hechos, usa).
@@ -290,7 +322,12 @@ def corregida(lect: dict, filas: list) -> dict:
     POR QUÉ (21-11-2026, la revisión adversarial): rehecha desde la tabla, cada
     paso perdía su subclase —un absurdo dejaba de serlo, y con él el pegamento y
     la vacuidad de su bloque— y los hechos se partían por «;» aunque nadie tocara
-    nada."""
+    nada.
+
+    `hipotesis` ([{"id", "dice"}]) y `conclusion`: el enunciado, también corregido (19-12-2026).
+    Lo que se demuestra es ESO, y hasta ese día ni se enseñaba: con una hipótesis de menos,
+    «verdadero» era de un enunciado que no es el del texto. Una fila sin id es una hipótesis
+    que la persona añade; una que falta, o vacía, una que quita. None: no se tocó."""
     originales = {x.get("id"): x for x in lect.get("pasos") or []}
     pasos = []
     for fila in filas:
@@ -307,6 +344,28 @@ def corregida(lect: dict, filas: list) -> dict:
         pasos.append(o)
     d = dict(lect)
     d["pasos"] = pasos
+    if hipotesis is not None:
+        antes = {h.get("id"): h for h in lect.get("hipotesis") or []}
+        ids = set(antes) | {p.get("id") for p in pasos}
+        nuevas = []
+        for fila in hipotesis:
+            dice, h_id = _celda(fila.get("dice")), _celda(fila.get("id"))
+            if not dice:
+                continue
+            if h_id not in antes or h_id in {h["id"] for h in nuevas}:
+                h_id = next("h%d" % k for k in range(1, 10**6) if "h%d" % k not in ids)
+                ids.add(h_id)
+            era = antes.get(h_id) or {}
+            if era.get("en_el_documento") is False and dice != era.get("dice"):
+                era = {}                    # la escribió la persona: ya es de su enunciado
+            nuevas.append({**(era or {"del_contexto": False}), "id": h_id, "dice": dice})
+        d["hipotesis"] = nuevas
+        fuera = set(antes) - {h["id"] for h in nuevas}
+        for p in pasos:                     # nadie puede usar una hipótesis que ya no está
+            if fuera & set(p.get("usa") or []):
+                p["usa"] = [u for u in p["usa"] if u not in fuera]
+    if conclusion is not None and _celda(conclusion):
+        d["conclusion"] = _celda(conclusion)
     return d
 
 
@@ -321,6 +380,63 @@ def corregida(lect: dict, filas: list) -> dict:
 TOPE_DEL_REVISOR = 32000
 TOPE_MAXIMO = 64000
 
+#: UN CORTE DE RED NO ES UNA RESPUESTA (20-12-2026, el «visor» sobre las revisiones grabadas).
+#: «peer closed connection without sending complete message body (incomplete chunked read)»
+#: llegó a mitad de una respuesta y la prueba salió «no se pudo»: el SDK reintenta los fallos al
+#: conectar, no un flujo que se corta. Y el 18-12, con la red caída diez minutos, 47 pruebas
+#: seguidas salieron «No se pudo formalizar: Connection error.» mientras la página seguía con
+#: las demás. Lo que cuenta como corte: la red, la conexión con el proveedor, su saturación.
+#: (Los revisores, 20-12-2026: «timed out» casaba con cualquier texto —«Lean timed out»— y un 500
+#: o un `TimeoutError()` sin texto no casaban.) Por el mensaje, solo los de los SDK; por la clase,
+#: la familia entera: `httpx.TransportError` y las suyas, las de conexión de los SDK, el 500.
+_CORTE_DE_RED = re.compile(
+    r"connection error|peer closed connection|incomplete chunked read|remoteprotocolerror|"
+    r"server disconnected|connection (?:reset|aborted|refused)|request timed out|"
+    r"read timed out|connect(?:ion)? timed out|getaddrinfo failed|name resolution|"
+    r"overloaded|internal server error|service unavailable|bad gateway|gateway time-?out", re.I)
+_CLASES_DE_RED = frozenset({
+    "APIConnectionError", "APITimeoutError", "InternalServerError", "OverloadedError",
+    "TransportError", "NetworkError", "TimeoutException", "ConnectError", "ReadError",
+    "WriteError", "CloseError", "RemoteProtocolError", "ConnectTimeout", "ReadTimeout",
+    "WriteTimeout", "PoolTimeout", "TimeoutError", "ConnectionError"})
+#: la nota de un corte superado: SIN el texto de la excepción, que casaría con la regla de arriba
+#: si luego la respuesta no se pudo leer (los revisores, 20-12-2026)
+NOTA_DE_CORTE = "se cortó una vez la conexión con el modelo y se pidió otra vez"
+#: la pausa antes de pedir otra vez tras un corte (segundos)
+ESPERA_TRAS_UN_CORTE = 5
+
+
+def es_corte_de_red(e) -> bool:
+    """¿Es un fallo de la red o de la conexión con el proveedor del modelo, y no una respuesta?
+    `e`: la excepción o el texto de un error. Solo para lo que sale de llamar al modelo."""
+    if e is None or e == "":
+        return False
+    if not isinstance(e, BaseException):
+        return bool(_CORTE_DE_RED.search(str(e)))
+    x, vistos = e, 0
+    while x is not None and vistos < 6:         # también la causa: `raise X from httpx.ReadError`
+        if any(c.__name__ in _CLASES_DE_RED for c in type(x).__mro__):
+            return True
+        if _CORTE_DE_RED.search(str(x)):
+            return True
+        x, vistos = x.__cause__ or x.__context__, vistos + 1
+    return False
+
+
+async def _generar(nucleo, prompt: str, sistema: str, tope: int, notas: list):
+    """Una llamada al modelo; ante un corte de red, UNA vez más tras una pausa (y lo apunta)."""
+    import asyncio
+    try:
+        return await nucleo._llm.generate(prompt, system=sistema, sin_historial=True,
+                                          max_tokens=tope)
+    except Exception as e:
+        if not es_corte_de_red(e):
+            raise
+        notas.append(NOTA_DE_CORTE)
+        await asyncio.sleep(ESPERA_TRAS_UN_CORTE)
+        return await nucleo._llm.generate(prompt, system=sistema, sin_historial=True,
+                                          max_tokens=tope)
+
 
 async def pedir_json(nucleo, prompt: str, sistema: str, lector):
     """Pide al modelo y lee su respuesta con `lector(texto) -> objeto con .error`.
@@ -330,7 +446,8 @@ async def pedir_json(nucleo, prompt: str, sistema: str, lector):
     con texto alrededor. Lo que pasó se dice en el error y la respuesta cruda
     se guarda en `.crudo`: un fallo sin rastro no se puede arreglar. Si el
     reintento muere (la API, la red, el SDK), queda el primer intento con su
-    crudo y la causa; solo si muere el primero, el error sube al llamante."""
+    crudo y la causa; solo si muere el primero, el error sube al llamante. Un corte de red
+    en una llamada se reintenta una vez antes de nada de eso (`_generar`, 20-12-2026)."""
     config = getattr(getattr(nucleo, "_llm", None), "config", None)
     del_panel = int(getattr(config, "max_tokens", 0) or 0)
     # EL TOPE DEL REVISOR, SOLO CON ANTHROPIC (21-11-2026, la revisión adversarial):
@@ -345,8 +462,7 @@ async def pedir_json(nucleo, prompt: str, sistema: str, lector):
     notas, res, crudo, intentos = [], None, "", 0
     for intento in (1, 2):
         try:
-            r = await nucleo._llm.generate(prompt, system=sistema, sin_historial=True,
-                                           max_tokens=tope)
+            r = await _generar(nucleo, prompt, sistema, tope, notas)
         except Exception as e:
             if res is None:
                 raise                       # ni un intento: lo dice el llamante
@@ -366,6 +482,9 @@ async def pedir_json(nucleo, prompt: str, sistema: str, lector):
         if res is None:
             res = lector("")
         if not getattr(res, "error", ""):
+            if NOTA_DE_CORTE in notas:
+                # se dice en la revisión: la llamada cortada pudo cobrarse sin que conste
+                res.corte_superado = True
             return res
         crudo = texto[:6000]
         if getattr(r, "stop_reason", None) == "max_tokens" and tope < tope_maximo:
@@ -397,11 +516,13 @@ async def leer(nucleo, texto: str, nombre: str = "", contexto: str = "") -> Lect
     with gasto_de_la_consulta() as gasto:
         try:
             lect = await pedir_json(nucleo, p, SISTEMA_LEER,
-                                    lambda c: leer_respuesta(c, texto))
+                                    lambda c: leer_respuesta(c, texto, contexto))
         except Exception as e:                                  # noqa: BLE001
             lect = Lectura(error="No se pudo leer la prueba: %s" % e)
     lect.leidos, lect.total = leidos, len(texto or "")
     lect.gasto = gasto.a_dict()
+    if getattr(lect, "corte_superado", False):
+        lect.gasto["corte_de_red"] = True
     return lect
 
 

@@ -46,8 +46,9 @@ ETAPAS_TEXTO = (
      "pide no añadir hipótesis ni arreglar nada",
      "1 llamada (2 si la primera respuesta no sirve)"),
     ("Corregir esa lectura", "tú", "en la página, antes de mandarla a Lean", "no"),
-    ("Escribir cada paso en Lean", "el modelo", "solo la proposición de cada paso",
-     "1 llamada (2 si la primera respuesta no sirve)"),
+    ("Escribir cada paso en Lean", "el modelo",
+     "la proposición de cada paso, los resultados que citas y los hechos que tu texto usa o "
+     "da por sabidos (F1, F2…)", "1 llamada (2 si la primera respuesta no sirve)"),
     ("Montar cada declaración", "el programa",
      "el paso con lo que tiene delante: las hipótesis, lo citado y los pasos que usa",
      "no"),
@@ -64,6 +65,9 @@ ETAPAS_TEXTO = (
     ("Confirmarlo todo", "Lean (un fichero)",
      "compila desde cero todo lo encontrado y audita los axiomas de cada declaración",
      "no"),
+    ("Decir de qué sale cada paso", "Lean y reglas fijas",
+     "Lean recorre la prueba de cada paso y dice qué hipótesis usa; el programa mira quién "
+     "puso cada una: tú, el documento, un resultado que citas, otro paso o el sistema", "no"),
     ("Dar los dos veredictos", "reglas fijas", "la prueba y el enunciado, por separado",
      "no"),
     ("Llevar lo que usó Lean al grafo de conceptos", "reglas fijas",
@@ -105,10 +109,24 @@ GLOSARIO = (
                       "el paso no. Lean comprueba que lo son."),
     ("Noción abstracta", "una noción que Mathlib no tiene: entra con un nombre y un tipo, "
                          "sin definición."),
+    ("Estructura supuesta", "una suma, una topología… que el sistema supone sobre una de esas "
+                            "nociones porque sin ella la prueba no se puede ni escribir en Lean. "
+                            "Lo comprobado vale si la hay."),
     ("Resultado citado", "un resultado que tu prueba usa sin demostrarlo: Lean lo toma "
                          "como hipótesis y no lo comprueba."),
-    ("Hecho de enlace", "un hecho que el sistema escribió desde tu texto para unir un paso "
-                        "con lo anterior. Lean tampoco lo comprueba: compruébalo tú."),
+    ("Hecho que escribió el sistema (F1, F2…)",
+     "al pasar tu prueba a Lean, el sistema escribe hechos que tu texto usa o da por sabidos. "
+     "Lean los toma como hipótesis y no los comprueba: compruébalos tú."),
+    ("Hecho de enlace", "uno de esos hechos, escrito para unir un paso con lo anterior cuando "
+                        "el paso no se seguía."),
+    ("Se sigue si vale F2", "Lean comprobó el paso, pero usando el hecho F2, que escribió el "
+                            "sistema. Si F2 no es verdad, el paso no está comprobado."),
+    ("No comprobado", "el paso es uno de esos hechos, o sale de él sin más: Lean lo tomó como "
+                      "hipótesis y se lo devolvió. No dice que esté mal."),
+    ("Quedó vacío al pasarlo a Lean",
+     "lo que se escribió en Lean de ese paso es cierto por sí solo, como «hay un número mayor o "
+     "igual que x». Lean lo acepta, pero no comprueba lo que dice tu frase. Es un fallo de la "
+     "traducción, no tuyo."),
     ("Vacuo", "lo que tiene delante se contradice; de ahí se sigue cualquier cosa, así que "
               "no cuenta."),
     ("sorry", "la marca de un hueco: un paso que se da por bueno sin demostrarlo."),
@@ -148,7 +166,9 @@ GENERALES = (_QUITADO["nombre"], _SIN_REPARAR["nombre"], _SIN_MODELO["nombre"])
 INTRO_ORDEN = ("Para cada paso, Lean intenta esto en este orden y se queda con lo primero "
                "que basta. El orden es fijo: no lo elige ningún modelo, y es el mismo en "
                "todas las pruebas. Solo cambia en los pasos que hablan de nociones "
-               "abstractas, y sus filas (6 a 8) dicen cómo.")
+               "abstractas, y sus filas (6 a 8) dicen cómo. Las filas 10 a 12 no son "
+               "intentos de ese orden: dicen qué se hace después con lo que se siguió, con "
+               "las definiciones y cuando se acaba el tiempo.")
 
 _CLASES = {
     "afirma": ("afirmación", "afirmaciones"),
@@ -237,11 +257,14 @@ def _huecos_de_enlace(rev: dict) -> Optional[list]:
     """Los pasos que habrían pedido la pasada de enlace, con la regla exacta de
     `enlace.huecos`; None si el rastro no deja reconstruirlo."""
     try:
+        from dataclasses import fields
         from nucleo.revisor.decidir import Decision
         from nucleo.revisor.enlace import huecos
         from nucleo.revisor.formal import Formal
         from nucleo.revisor.lectura import Lectura
-        decs = {k: Decision(**v) for k, v in (rev.get("decisiones") or {}).items()}
+        campos = {c.name for c in fields(Decision)}     # una clave de otra versión no cuenta
+        decs = {k: Decision(**{"id": k, **{c: x for c, x in v.items() if c in campos}})
+                for k, v in (rev.get("decisiones") or {}).items()}
         return huecos(Lectura.de_dict(rev.get("lectura") or {}),
                       Formal.de_dict(rev.get("formal") or {}), decs)
     except Exception:                                           # noqa: BLE001
@@ -253,11 +276,12 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
 
     `rev`: un `RevisionTexto.a_dict()`; `pieza`: el `PruebaDelDocumento.a_dict()` de
     donde salió (o None). Devuelve {pasos, apagadas, coste} como `Explicacion.a_dict()`."""
-    from nucleo.revisor.decidir import ESTADOS
+    from nucleo.revisor import dependencias as dep
     from nucleo.revisor.enlace import es_hecho
     rev = rev or {}
     lect, f = rev.get("lectura") or {}, rev.get("formal") or {}
-    decs = rev.get("decisiones") or {}
+    decs = dep.de_la_revision(rev)
+    num = dep.numeros(f)
     pasos, apagadas = [], [dict(_QUITADO), dict(_SIN_REPARAR)]
 
     # ── de dónde salió ────────────────────────────────────────────────────
@@ -296,10 +320,12 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
                         % (leidos, total))
         cuenta = Counter(p.get("clase") for p in lp)
         items = [_n(k, *_CLASES.get(c, (c or "?", c or "?"))) for c, k in cuenta.most_common()]
-        del_doc = [h.get("dice") for h in hip if h.get("del_contexto")]
-        if del_doc:
-            items.append("Tomado del resto del documento, porque el enunciado no lo dice y la "
-                         "prueba lo usa: %s" % "; ".join("«%s»" % _corta(d, 120) for d in del_doc))
+        from nucleo.revisor.lectura import de_donde_sale
+        for h in hip:
+            # cada uno, con la frase del documento de la que sale, si está allí (19-12-2026)
+            if h.get("del_contexto"):
+                items.append("%s no la dice el enunciado, y la prueba la usa: «%s». Sale de: %s"
+                             % (h.get("id"), _corta(h.get("dice"), 120), de_donde_sale(h)))
         # el mismo aviso en varios pasos, una vez y con todos sus pasos
         por_aviso: dict = {}
         for p in lp:
@@ -324,7 +350,15 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
         escritos = [c for c in citados if es_hecho(c[0], c[2] if len(c) > 2 else "")]
         items = [_n(len(f.get("pasos") or {}), "paso con su proposición en Lean",
                     "pasos con su proposición en Lean")]
-        abst = f.get("abstractos") or []
+        from nucleo.revisor.formal import es_estructura
+        supuestas = [a for a in f.get("abstractos") or [] if es_estructura(a.get("nombre"))]
+        abst = [a for a in f.get("abstractos") or [] if a not in supuestas]
+        if supuestas:
+            items.append("Para poder escribir la prueba, el sistema supuso %s (%s): tu texto no "
+                         "lo dice, y lo comprobado vale si se cumple%s"
+                         % (_n(len(supuestas), "estructura", "estructuras"),
+                            _lista([a.get("tipo") for a in supuestas]),
+                            "" if len(supuestas) == 1 else "n"))
         if abst:
             items.append("%s que Mathlib no tiene, escritas como abstractas (un nombre y un "
                          "tipo, sin definición): %s"
@@ -336,9 +370,23 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
                             "o" if len(de_fuera) == 1 else "os",
                             _lista([(c[2] if len(c) > 2 and c[2] else c[0]) for c in de_fuera])))
         if escritos:
-            items.append("%s desde tu texto: Lean tampoco los comprueba"
-                         % _n(len(escritos), "hecho que escribió el sistema",
-                              "hechos que escribió el sistema"))
+            # con su número y lo que dicen: es lo que hay que comprobar (19-12-2026)
+            items.append("%s desde tu texto (%s): Lean tampoco los comprueba"
+                         % (_n(len(escritos), "hecho que escribió el sistema",
+                               "hechos que escribió el sistema"),
+                            "%s a %s" % (num[escritos[0][0]], num[escritos[-1][0]])
+                            if len(escritos) > 1 and escritos[0][0] in num
+                            and escritos[-1][0] in num else num.get(escritos[0][0], "")))
+        try:
+            from nucleo.revisor.formal import Formal
+            from nucleo.revisor.lectura import Lectura
+            demas = dep.hipotesis_de_mas(Lectura.de_dict(lect), Formal.de_dict(f))
+        except Exception:                                       # noqa: BLE001
+            demas = []
+        if demas:
+            items.append("Añadió %s que la lectura de tu enunciado no trae: %s"
+                         % (_n(len(demas), "hipótesis", "hipótesis"),
+                            "; ".join("%s (%s)" % (i, _corta(p, 80)) for i, p in demas)))
         if f.get("no_tipan"):
             items.append("%s en Lean (%s): quedan fuera de lo que tienen delante los pasos "
                          "siguientes" % (_n(len(f["no_tipan"]), "proposición que no tipa",
@@ -365,11 +413,15 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
         pasos.append(_paso(
             "formalizacion", "El modelo escribió cada paso en Lean; el programa montó "
                              "las declaraciones",
-            "Otra llamada al modelo dio, para cada paso, solo su proposición en Lean. Cada "
+            "Otra llamada al modelo dio la proposición en Lean de cada paso, del enunciado y "
+            "de lo que la prueba toma de fuera: los resultados que citas y los hechos que tu "
+            "texto usa o da por sabidos. Cada "
             "declaración —el paso con lo que tiene delante: las hipótesis, lo citado y los "
             "pasos anteriores que usa— la monta el programa, no el modelo: así el modelo no "
-            "puede soltar una hipótesis, cambiar ℝ por ℕ ni dejar una variable sin declarar "
-            "(que Lean tomaría como «cualquier valor»).", items,
+            "puede soltar una hipótesis de un paso, cambiar ℝ por ℕ entre uno y otro ni dejar "
+            "una variable sin declarar (que Lean tomaría como «cualquier valor»). Lo que sí "
+            "puede es añadir: por eso lo que pone se cuenta aparte, y cada paso dice si lo usa.",
+            items,
             "cada paso escrito en Lean va al lado de tu frase en la tabla (columna «En "
             "Lean»): que digan lo mismo no lo comprueba nadie, por eso van juntos"))
 
@@ -389,8 +441,9 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
             "ahí para unir el paso con lo anterior, y Lean volvió a decidir esos pasos con él "
             "delante.", items,
             "estos hechos los escribió el sistema: Lean los toma como hipótesis y no los "
-            "comprueba. Un paso que se sigue gracias a uno lo dice («con un hecho de enlace "
-            "que hay que comprobar»)"))
+            "comprueba. Un paso que usa uno lo dice en su rótulo («se sigue si vale el hecho "
+            "F2»), y la tabla «Lo que la prueba toma de fuera» trae cada uno con la frase de "
+            "tu texto de la que salió, si la hay"))
     elif f and not f.get("error"):
         if not f.get("abstractos"):
             motivo = ("tu prueba no usa nociones que Mathlib no tenga: sobre lo que Mathlib "
@@ -413,19 +466,20 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
     # ── 3 · decidir ───────────────────────────────────────────────────────
     if decs:
         juzgados = {k: d for k, d in decs.items() if d.get("estado") not in _SIN_JUZGAR}
-        cuenta = Counter(d.get("estado") for d in juzgados.values())
-        items = ["%d · %s" % (k, ESTADOS.get(e, ("", e or "?"))[1]) for e, k in cuenta.most_common()]
+        # por RÓTULO y no por estado: «Se sigue» juntaba lo que sale de tu texto con lo que
+        # solo vale si vale un hecho del sistema (19-12-2026)
+        cuenta = Counter(dep.rotulo_general(d) for d in juzgados.values())
+        items = ["%d · %s" % (k, e) for e, k in cuenta.most_common()]
         sin = len(decs) - len(juzgados)
         if sin:
             items.append("%s, que no se juzgan" % _n(sin, "suposición u objeto",
                                                      "suposiciones u objetos"))
-        # la primera línea de cada táctica: las de varias líneas se reconocen por ella
-        tacticas = Counter(_corta((d.get("tactica") or "").strip().splitlines()[0], 40)
-                           for d in juzgados.values()
+        from nucleo.revisor.decidir import en_palabras
+        tacticas = Counter(en_palabras(d["tactica"]) for d in juzgados.values()
                            if (d.get("tactica") or "").strip() and d.get("estado") != "no_decidido")
         if tacticas:
-            items.append("Lean cerró con: %s" % ", ".join(
-                "%s (%d)" % (t, k) if k > 1 else t for t, k in tacticas.most_common(6)))
+            items.append("Cómo los cerró Lean: %s" % "; ".join(
+                "%d, %s" % (k, t) for t, k in tacticas.most_common(6)))
         contra = [(k, d["testigo"]) for k, d in juzgados.items() if d.get("testigo")]
         for k, t in contra[:4]:
             items.append("Contraejemplo en %s: %s" % (k, ", ".join("%s = %s" % kv for kv in t.items())))
@@ -439,7 +493,8 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
                    "PDF, la tabla «Cómo decide Lean un paso»). De lo que se juzga en esta "
                    "prueba:")
         respaldo = ("lo decide Lean con un orden escrito de antemano; ningún modelo opina "
-                    "sobre si un paso vale")
+                    "sobre si un paso vale. Pero parte de lo que Lean toma como hipótesis lo "
+                    "escribió un modelo, y por eso cada paso dice de qué sale")
         if rev.get("segundos"):
             respaldo += ". Escribir en Lean y comprobarlo todo tardó %s" % _segundos(rev["segundos"])
         pasos.append(_paso("decidir", "Lean decidió cada paso, sin ningún modelo",
@@ -464,13 +519,17 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
             items, "el fichero que comprobó Lean va con la prueba, tal cual: puedes "
                    "compilarlo tú" if rev.get("fichero") else ""))
 
+        # ── de qué sale cada paso ─────────────────────────────────────────
+        _de_que_sale(pasos, apagadas, rev, decs, f, dep)
+
         # ── 5 · los veredictos ────────────────────────────────────────────
         from nucleo.revisor.informe import VEREDICTO_ENUNCIADO, titulo_de_la_prueba
         pasos.append(_paso(
             "veredicto", "Los dos veredictos, con reglas fijas",
             "La prueba y el enunciado se juzgan por separado, con reglas escritas de antemano "
-            "y sin modelo. La prueba está bien hecha si cada paso que se juzga está confirmado "
-            "y la prueba entera compila; «un paso no se sigue» si hay un contraejemplo "
+            "y sin modelo. La prueba está bien hecha si cada paso que se juzga está confirmado, "
+            "ninguno es un hecho que escribió el sistema y la prueba entera compila; si se apoya "
+            "en alguno de esos hechos, el título lo dice; «un paso no se sigue» si hay un contraejemplo "
             "confirmado; si no, «Lean no decidió todos los pasos», que no es un juicio contra "
             "ella. El enunciado es verdadero si Lean lo demostró, falso si comprobó un "
             "contraejemplo, vacuo si sus hipótesis se contradicen; si lo demostrado depende de "
@@ -533,6 +592,80 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
                                         % _corta(juzgados[tarde[0]].get("nota")
                                                  or "se acabó el tiempo de la revisión", 200)})
     return {"pasos": pasos, "apagadas": apagadas, "coste": _gasto(rev)}
+
+
+def _de_que_sale(pasos: list, apagadas: list, rev: dict, decs: dict, f: dict, dep) -> None:
+    """DE QUÉ SALE CADA PASO, Y QUIÉN LO PUSO (19-12-2026, el usuario: «no distingue
+    suficientemente entre verificar una demostración y verificar una demostración bajo
+    hipótesis introducidas por su propio proceso de traducción»)."""
+    seguidos = [d for d in decs.values() if d.get("certificado") and d.get("depende")]
+    if not seguidos:
+        return
+    if all(d.get("usa") is None for d in seguidos):
+        if any(d["depende"] != dep.LIMPIO for d in seguidos):
+            apagadas.append({
+                "nombre": "Decir de qué sale cada paso",
+                "que_hace": "Lean recorre la prueba de cada paso y dice qué hipótesis usa, para "
+                            "saber cuáles puso el sistema",
+                "por_que": "no se leyó: esta revisión es de antes del 19-12-2026, o Lean no "
+                           "terminó esa lectura. Se puede hacer ahora en la página, solo con "
+                           "Lean y sin gastar API"})
+        return
+    rec = dep.recuento(decs)
+    items = []
+    for clase, uno, varios in (
+            (dep.LIMPIO, "no usa nada que pusiera el sistema",
+             "no usan nada que pusiera el sistema"),
+            (dep.SI_VALE, "vale solo si vale algo que escribió el sistema",
+             "valen solo si vale algo que escribió el sistema"),
+            (dep.NO_COMPROBADO, "es un hecho que escribió el sistema: no está comprobado",
+             "son un hecho que escribió el sistema: no están comprobados"),
+            (dep.VACIO, "quedó vacío al pasarlo a Lean (lo escrito es cierto por sí solo): no "
+                        "está comprobado",
+             "quedaron vacíos al pasarlos a Lean (lo escrito es cierto por sí solo): no están "
+             "comprobados"),
+            (dep.MAS_DEBIL, "dice en Lean menos que en tu texto: no está comprobado",
+             "dicen en Lean menos que en tu texto: no están comprobados"),
+            (dep.NO_SE_SABE, "queda sin leer", "quedan sin leer")):
+        ks = rec[clase]
+        if ks:
+            items.append("%s %s: %s" % (_n(len(ks), "paso", "pasos"),
+                                        uno if len(ks) == 1 else varios, _lista(ks, 12)))
+    usados, escritos = dep.uso_de_los_hechos(dict(rev, decisiones=decs)), dep.numeros(f)
+    if usados is not None and escritos:
+        sobran = [n for i, n in escritos.items() if i not in usados]
+        items.append("De %s, %s" % (
+            _n(len(escritos), "hecho que escribió el sistema", "hechos que escribió el sistema"),
+            "todos se usan en algún paso que se sigue" if not sobran else
+            "no lo usa ningún paso que se siga" if len(escritos) == 1 else
+            "%d no los usa ningún paso que se siga (%s): no hace falta comprobarlos"
+            % (len(sobran), _lista(sobran, 12)) if len(sobran) > 1 else
+            "1 no lo usa ningún paso que se siga (%s): no hace falta comprobarlo" % sobran[0]))
+    pasos.append(_paso(
+        "dependencias", "Lean dijo de qué sale cada paso, y el programa, quién lo puso",
+        "Con todo confirmado, Lean recorrió la prueba de cada paso y dijo qué hipótesis usa de "
+        "verdad, que no son todas las que tenía delante. El programa miró quién puso cada una: "
+        "tú, el resto del documento, un resultado que citas, otro paso o el sistema al pasar tu "
+        "texto a Lean. Se sigue por los pasos: si p5 usa p3 y p3 se apoya en un hecho del "
+        "sistema, p5 también.%s" % (
+            " Esta lectura se hizo después de la revisión, con el mismo fichero y sin modelo."
+            if rev.get("releida_de") else ""), items,
+        "lo dice Lean de la prueba que encontró%s" % _y_sin_ello(rev, decs, rec, dep)))
+
+
+def _y_sin_ello(rev: dict, decs: dict, rec: dict, dep) -> str:
+    """Si los pasos con condición se intentaron también sin lo que puso el sistema: lo que de
+    verdad se hizo en ESTA revisión, no lo que se suele hacer."""
+    if not (rec[dep.SI_VALE] or rec[dep.NO_COMPROBADO]):
+        return ""
+    if rev.get("releida_de"):
+        return ": si un paso se pudiera probar también sin ese hecho, aquí no se sabría"
+    tarde = [k for k in rec[dep.SI_VALE] + rec[dep.NO_COMPROBADO]
+             if (decs.get(k) or {}).get("sin_ello") == "tiempo"]
+    return (". Lo que se siguió con algo del sistema delante se volvió a intentar con eso "
+            "borrado: lo que sale con condición es lo que sus tácticas no supieron cerrar sin "
+            "ello%s" % ("" if not tarde else
+                        ", menos %s, que no dio tiempo a intentar" % _lista(tarde, 12)))
 
 
 def explicar_revision_lean(r: dict) -> dict:

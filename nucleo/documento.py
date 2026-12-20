@@ -56,8 +56,10 @@ ETAPAS_EN_PALABRAS = (
      % (LIMITE_DE_CARACTERES, MAXIMO_DE_ENUNCIADOS),
      "1 llamada"),
     ("Elegir cuáles demostrar", "tú", "en la página", "no"),
-    ("Pasar cada enunciado al inglés", "un traductor local",
-     "en este equipo, sin pagar nada", "no"),
+    ("Pasar cada enunciado al inglés, para buscar", "el modelo",
+     "los nombres de Mathlib están en inglés. Lo que se formaliza es el enunciado en "
+     "español, no su traducción. Sin clave, o si falla, traduce un programa local",
+     "1 llamada corta por enunciado"),
     ("Formalizar y demostrar cada uno", "el modelo y Lean",
      "el camino de una pregunta del chat: el modelo escribe el enunciado y la prueba en "
      "Lean, Lean los comprueba y, si los rechaza, el modelo repara con el error de Lean y "

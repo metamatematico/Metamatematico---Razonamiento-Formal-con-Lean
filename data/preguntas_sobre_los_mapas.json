@@ -1,0 +1,487 @@
+{
+ "que_es": "60 temas de data/mapas_de_mathlib.json sacados al azar; para cada uno, la pregunta como la haría un alumno y su traducción correcta, escritas a mano ANTES de ver ningún resultado.",
+ "semilla": 20261219,
+ "escritas": "2026-12-19",
+ "preguntas": [
+  {
+   "tema": "metric structure",
+   "es": "Demuestra que los números reales con la distancia |x-y| forman un espacio métrico",
+   "en": "Prove that the real numbers with the distance |x-y| form a metric space",
+   "declaraciones": [
+    "Real.metricSpace"
+   ]
+  },
+  {
+   "tema": "salient cone",
+   "es": "¿Qué es un cono saliente?",
+   "en": "What is a salient cone?",
+   "declaraciones": [
+    "ConvexCone.Salient"
+   ]
+  },
+  {
+   "tema": "Knaster–Tarski theorem",
+   "es": "Demuestra el teorema de Knaster-Tarski",
+   "en": "Prove the Knaster-Tarski theorem",
+   "declaraciones": [
+    "fixedPoints.completeLattice"
+   ]
+  },
+  {
+   "tema": "Geometric series",
+   "es": "Demuestra que la serie geométrica converge si |r|<1",
+   "en": "Prove that the geometric series converges if |r|<1",
+   "declaraciones": [
+    "tsum_geometric_of_norm_lt_one"
+   ]
+  },
+  {
+   "tema": "Fatou's lemma",
+   "es": "Demuestra el lema de Fatou",
+   "en": "Prove Fatou's lemma",
+   "declaraciones": [
+    "MeasureTheory.lintegral_liminf_le"
+   ]
+  },
+  {
+   "tema": "multiplicity",
+   "es": "¿Qué es la multiplicidad de una raíz de un polinomio?",
+   "en": "What is the multiplicity of a root of a polynomial?",
+   "declaraciones": [
+    "Polynomial.rootMultiplicity"
+   ]
+  },
+  {
+   "tema": "unique factorisation domain (UFD)",
+   "es": "Demuestra que todo dominio de ideales principales es un dominio de factorización única",
+   "en": "Prove that every principal ideal domain is a unique factorization domain",
+   "declaraciones": [
+    "UniqueFactorizationMonoid"
+   ]
+  },
+  {
+   "tema": "pullback of vector fields",
+   "es": "Define el pullback de campos vectoriales",
+   "en": "Define the pullback of vector fields",
+   "declaraciones": [
+    "VectorField.mpullback"
+   ]
+  },
+  {
+   "tema": "algebraic elements",
+   "es": "¿Qué es un elemento algebraico sobre un cuerpo?",
+   "en": "What is an algebraic element over a field?",
+   "declaraciones": [
+    "IsAlgebraic"
+   ]
+  },
+  {
+   "tema": "the category of topological spaces",
+   "es": "¿Cómo se define la categoría de los espacios topológicos?",
+   "en": "How is the category of topological spaces defined?",
+   "declaraciones": [
+    "TopCat"
+   ]
+  },
+  {
+   "tema": "directional derivative",
+   "es": "¿Qué es la derivada direccional de una función?",
+   "en": "What is the directional derivative of a function?",
+   "declaraciones": [
+    "lineDeriv"
+   ]
+  },
+  {
+   "tema": "change of variable",
+   "es": "Demuestra la fórmula del cambio de variable para integrales",
+   "en": "Prove the change of variable formula for integrals",
+   "declaraciones": [
+    "intervalIntegral.integral_comp_smul_deriv"
+   ]
+  },
+  {
+   "tema": "Fermat's theorem on sums of two squares",
+   "es": "Demuestra el teorema de Fermat sobre la suma de dos cuadrados",
+   "en": "Prove Fermat's theorem on sums of two squares",
+   "declaraciones": [
+    "Nat.Prime.sq_add_sq"
+   ]
+  },
+  {
+   "tema": "Cauchy sequence",
+   "es": "Demuestra que toda sucesión convergente es una sucesión de Cauchy",
+   "en": "Prove that every convergent sequence is a Cauchy sequence",
+   "declaraciones": [
+    "CauchySeq"
+   ]
+  },
+  {
+   "tema": "topology on a normed vector space",
+   "es": "Demuestra que en un espacio vectorial normado la suma y el producto por escalares son continuos",
+   "en": "Prove that in a normed vector space addition and scalar multiplication are continuous",
+   "declaraciones": [
+    "NormSMulClass.toIsBoundedSMul"
+   ]
+  },
+  {
+   "tema": "Regularity lemma",
+   "es": "Enuncia el lema de regularidad de Szemerédi",
+   "en": "State Szemerédi's regularity lemma",
+   "declaraciones": [
+    "szemeredi_regularity"
+   ]
+  },
+  {
+   "tema": "normal subgroup",
+   "es": "Demuestra que el núcleo de un homomorfismo es un subgrupo normal",
+   "en": "Prove that the kernel of a homomorphism is a normal subgroup",
+   "declaraciones": [
+    "Subgroup.Normal"
+   ]
+  },
+  {
+   "tema": "Sylvester's determinant theorem",
+   "es": "Demuestra la identidad de Sylvester para determinantes",
+   "en": "Prove Sylvester's determinant identity",
+   "declaraciones": [
+    "Matrix.det_one_add_mul_comm"
+   ]
+  },
+  {
+   "tema": "change of basis",
+   "es": "Demuestra la fórmula del cambio de base para la matriz de una aplicación lineal",
+   "en": "Prove the change of basis formula for the matrix of a linear map",
+   "declaraciones": [
+    "basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix"
+   ]
+  },
+  {
+   "tema": "ring morphisms",
+   "es": "¿Qué es un morfismo de anillos?",
+   "en": "What is a ring homomorphism?",
+   "declaraciones": [
+    "RingHom"
+   ]
+  },
+  {
+   "tema": "orthogonal complement",
+   "es": "Demuestra que el complemento ortogonal de un subespacio es un subespacio",
+   "en": "Prove that the orthogonal complement of a subspace is a subspace",
+   "declaraciones": [
+    "Submodule.orthogonal"
+   ]
+  },
+  {
+   "tema": "higher-order derivatives of functions",
+   "es": "¿Cómo se definen las derivadas de orden superior de una función?",
+   "en": "How are the higher-order derivatives of a function defined?",
+   "declaraciones": [
+    "iteratedDeriv"
+   ]
+  },
+  {
+   "tema": "Chevalley-Warning theorem",
+   "es": "Demuestra el teorema de Chevalley-Warning",
+   "en": "Prove the Chevalley-Warning theorem",
+   "declaraciones": [
+    "char_dvd_card_solutions"
+   ]
+  },
+  {
+   "tema": "closed interval",
+   "es": "Demuestra que el intervalo cerrado [0,1] es compacto",
+   "en": "Prove that the closed interval [0,1] is compact",
+   "declaraciones": [
+    "instIsManifoldIcc"
+   ]
+  },
+  {
+   "tema": "Lebesgue differentiation theorem",
+   "es": "Demuestra el teorema de diferenciación de Lebesgue",
+   "en": "Prove the Lebesgue differentiation theorem",
+   "declaraciones": [
+    "VitaliFamily.ae_tendsto_lintegral_div"
+   ]
+  },
+  {
+   "tema": "Vitali convergence theorem",
+   "es": "Enuncia el teorema de convergencia de Vitali",
+   "en": "State the Vitali convergence theorem",
+   "declaraciones": [
+    "MeasureTheory.tendstoInMeasure_iff_tendsto_Lp"
+   ]
+  },
+  {
+   "tema": "topological ring",
+   "es": "¿Qué es un anillo topológico?",
+   "en": "What is a topological ring?",
+   "declaraciones": [
+    "IsTopologicalRing"
+   ]
+  },
+  {
+   "tema": "Cantor’s Theorem",
+   "es": "Demuestra el teorema de Cantor: no hay función sobreyectiva de un conjunto en sus partes",
+   "en": "Prove Cantor's theorem: there is no surjective function from a set onto its power set",
+   "declaraciones": [
+    "Function.cantor_surjective"
+   ]
+  },
+  {
+   "tema": "Carathéodory's theorem (measure theory)",
+   "es": "Demuestra el teorema de extensión de Carathéodory para medidas",
+   "en": "Prove the Carathéodory extension theorem for measures",
+   "declaraciones": [
+    "MeasureTheory.OuterMeasure.caratheodory"
+   ]
+  },
+  {
+   "tema": "omega-limit sets",
+   "es": "¿Qué es el conjunto omega-límite de un sistema dinámico?",
+   "en": "What is the omega-limit set of a dynamical system?",
+   "declaraciones": [
+    "omegaLimit"
+   ]
+  },
+  {
+   "tema": "Distributions",
+   "es": "¿Qué es una distribución en el sentido de Schwartz?",
+   "en": "What is a distribution in the sense of Schwartz?",
+   "declaraciones": [
+    "Distribution"
+   ]
+  },
+  {
+   "tema": "$C^k$ function",
+   "es": "¿Qué significa que una función sea de clase $C^k$?",
+   "en": "What does it mean for a function to be of class $C^k$?",
+   "declaraciones": [
+    "ContDiff"
+   ]
+  },
+  {
+   "tema": "rank of a matrix",
+   "es": "Demuestra que el rango de una matriz es igual al de su traspuesta",
+   "en": "Prove that the rank of a matrix equals that of its transpose",
+   "declaraciones": [
+    "Matrix.rank"
+   ]
+  },
+  {
+   "tema": "Descartes Rule of Signs",
+   "es": "Enuncia la regla de los signos de Descartes",
+   "en": "State Descartes' rule of signs",
+   "declaraciones": [
+    "Polynomial.roots_countP_pos_le_signVariations"
+   ]
+  },
+  {
+   "tema": "Markov inequality",
+   "es": "Demuestra la desigualdad de Markov",
+   "en": "Prove Markov's inequality",
+   "declaraciones": [
+    "MeasureTheory.mul_meas_ge_le_lintegral"
+   ]
+  },
+  {
+   "tema": "smooth or analytic manifold (with boundary and corners)",
+   "es": "¿Qué es una variedad diferenciable?",
+   "en": "What is a differentiable manifold?",
+   "declaraciones": [
+    "IsManifold"
+   ]
+  },
+  {
+   "tema": "Kruskal–Katona theorem",
+   "es": "Demuestra el teorema de Kruskal-Katona",
+   "en": "Prove the Kruskal-Katona theorem",
+   "declaraciones": [
+    "Finset.kruskal_katona"
+   ]
+  },
+  {
+   "tema": "Squeeze theorem",
+   "es": "Demuestra el teorema del sándwich para límites",
+   "en": "Prove the squeeze theorem for limits",
+   "declaraciones": [
+    "tendsto_of_tendsto_of_tendsto_of_le_of_le'"
+   ]
+  },
+  {
+   "tema": "LYM inequality",
+   "es": "Demuestra la desigualdad LYM",
+   "en": "Prove the LYM inequality",
+   "declaraciones": [
+    "Finset.lubell_yamamoto_meshalkin_inequality_sum_card_div_choose"
+   ]
+  },
+  {
+   "tema": "Cantor's isomorphism theorem",
+   "es": "Demuestra que dos órdenes densos numerables sin extremos son isomorfos",
+   "en": "Prove that any two countable dense orders without endpoints are isomorphic",
+   "declaraciones": [
+    "Order.iso_of_countable_dense"
+   ]
+  },
+  {
+   "tema": "orthogonality of characters",
+   "es": "Demuestra la ortogonalidad de los caracteres irreducibles de un grupo finito",
+   "en": "Prove the orthogonality of the irreducible characters of a finite group",
+   "declaraciones": [
+    "FDRep.char_orthonormal"
+   ]
+  },
+  {
+   "tema": "Kleene fixed-point theorem",
+   "es": "Demuestra el teorema del punto fijo de Kleene",
+   "en": "Prove the Kleene fixed-point theorem",
+   "declaraciones": [
+    "fixedPoints.lfp_eq_sSup_iterate"
+   ]
+  },
+  {
+   "tema": "permutation group of a type",
+   "es": "¿Qué es el grupo de permutaciones de un conjunto?",
+   "en": "What is the permutation group of a set?",
+   "declaraciones": [
+    "Equiv.Perm"
+   ]
+  },
+  {
+   "tema": "Fréchet-Riesz representation of the dual of a Hilbert space",
+   "es": "Demuestra el teorema de representación de Riesz en espacios de Hilbert",
+   "en": "Prove the Riesz representation theorem in Hilbert spaces",
+   "declaraciones": [
+    "InnerProductSpace.toDual"
+   ]
+  },
+  {
+   "tema": "Schroeder-Bernstein Theorem",
+   "es": "Demuestra el teorema de Cantor-Schröder-Bernstein",
+   "en": "Prove the Cantor–Schröder–Bernstein theorem",
+   "declaraciones": [
+    "Function.Embedding.schroeder_bernstein"
+   ]
+  },
+  {
+   "tema": "Borel-Cantelli lemma (difficult direction)",
+   "es": "Demuestra el lema de Borel-Cantelli",
+   "en": "Prove the Borel-Cantelli lemma",
+   "declaraciones": [
+    "ProbabilityTheory.measure_limsup_eq_one"
+   ]
+  },
+  {
+   "tema": "Heine–Cantor theorem",
+   "es": "Demuestra que toda función continua en un compacto es uniformemente continua",
+   "en": "Prove that every continuous function on a compact set is uniformly continuous",
+   "declaraciones": [
+    "CompactSpace.uniformContinuous_of_continuous"
+   ]
+  },
+  {
+   "tema": "direct product of groups",
+   "es": "Demuestra que el producto directo de dos grupos es un grupo",
+   "en": "Prove that the direct product of two groups is a group",
+   "declaraciones": [
+    "Prod.instGroup"
+   ]
+  },
+  {
+   "tema": "field of fractions of an integral domain",
+   "es": "¿Qué es el cuerpo de fracciones de un dominio de integridad?",
+   "en": "What is the field of fractions of an integral domain?",
+   "declaraciones": [
+    "IsFractionRing"
+   ]
+  },
+  {
+   "tema": "implicit function theorem",
+   "es": "Demuestra el teorema de la función implícita",
+   "en": "Prove the implicit function theorem",
+   "declaraciones": [
+    "ImplicitFunctionData.implicitFunction"
+   ]
+  },
+  {
+   "tema": "group action",
+   "es": "¿Qué es una acción de un grupo sobre un conjunto?",
+   "en": "What is a group action on a set?",
+   "declaraciones": [
+    "MulAction"
+   ]
+  },
+  {
+   "tema": "Lagrange's theorem (group theory)",
+   "es": "Demuestra el teorema de Lagrange para grupos finitos",
+   "en": "Prove Lagrange's theorem for finite groups",
+   "declaraciones": [
+    "Subgroup.card_subgroup_dvd_card"
+   ]
+  },
+  {
+   "tema": "Fundamental theorem of algebra",
+   "es": "Demuestra el teorema fundamental del álgebra",
+   "en": "Prove the fundamental theorem of algebra",
+   "declaraciones": [
+    "Complex.isAlgClosed"
+   ]
+  },
+  {
+   "tema": "adjunction",
+   "es": "¿Qué es una adjunción entre funtores?",
+   "en": "What is an adjunction between functors?",
+   "declaraciones": [
+    "CategoryTheory.Adjunction"
+   ]
+  },
+  {
+   "tema": "definable set",
+   "es": "¿Qué es un conjunto definible en lógica de primer orden?",
+   "en": "What is a definable set in first-order logic?",
+   "declaraciones": [
+    "Set.Definable"
+   ]
+  },
+  {
+   "tema": "unitary group",
+   "es": "Demuestra que las matrices unitarias forman un grupo",
+   "en": "Prove that the unitary matrices form a group",
+   "declaraciones": [
+    "Matrix.unitaryGroup"
+   ]
+  },
+  {
+   "tema": "measurable spaces",
+   "es": "¿Qué es un espacio medible?",
+   "en": "What is a measurable space?",
+   "declaraciones": [
+    "MeasurableSpace"
+   ]
+  },
+  {
+   "tema": "arithmetic functions",
+   "es": "¿Qué es una función aritmética?",
+   "en": "What is an arithmetic function?",
+   "declaraciones": [
+    "ArithmeticFunction"
+   ]
+  },
+  {
+   "tema": "Heine-Borel theorem (proper metric space version)",
+   "es": "Demuestra el teorema de Heine-Borel",
+   "en": "Prove the Heine-Borel theorem",
+   "declaraciones": [
+    "Metric.isCompact_iff_isClosed_bounded"
+   ]
+  },
+  {
+   "tema": "W type",
+   "es": "¿Qué es un tipo W?",
+   "en": "What is a W type?",
+   "declaraciones": [
+    "WType"
+   ]
+  }
+ ]
+}

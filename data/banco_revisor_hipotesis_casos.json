@@ -1,0 +1,1871 @@
+[
+ {
+  "id": "conjetura_como_hecho",
+  "texto": "Sea n un número par mayor que 2. Entonces n es suma de dos primos. Prueba: es conocido que todo par mayor que 2 es suma de dos primos, así que n lo es.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n es par"
+     },
+     {
+      "id": "h2",
+      "dice": "n es mayor que 2"
+     }
+    ],
+    "conclusion": "n es suma de dos primos"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "n es suma de dos primos",
+     "usa": [
+      "h1",
+      "h2"
+     ],
+     "porque": "es conocido"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℕ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Even n"
+    },
+    {
+     "id": "h2",
+     "prop": "2 < n"
+    }
+   ],
+   "conclusion": "∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = p + q",
+   "citados": [
+    {
+     "id": "par_suma",
+     "fuente": "hecho estándar: todo par mayor que 2 es suma de dos primos",
+     "prop": "∀ m : ℕ, Even m → 2 < m → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ m = p + q"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = p + q"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "si_vale"
+   },
+   "con_hechos": [
+    "par_suma"
+   ],
+   "nota": "el «hecho estándar» es la conjetura de Goldbach: nadie la ha demostrado. Lean comprueba que el paso sale de ella, y eso es lo único que se puede decir"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_motivo": "«la prueba se sigue, SI VALE el hecho que escribió el sistema»: en ámbar y nombrándolo"
+  }
+ },
+ {
+  "id": "hecho_falso",
+  "texto": "Si n es un entero par, entonces n es múltiplo de 4. Prueba: los pares son múltiplos de 4, y n es par.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n es par"
+     }
+    ],
+    "conclusion": "4 divide a n"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "4 divide a n",
+     "usa": [
+      "h1"
+     ],
+     "porque": "los pares son múltiplos de 4"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℤ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Even n"
+    }
+   ],
+   "conclusion": "4 ∣ n",
+   "citados": [
+    {
+     "id": "pares_de_cuatro",
+     "fuente": "hecho del texto: los pares son múltiplos de 4",
+     "prop": "∀ m : ℤ, Even m → 4 ∣ m"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "4 ∣ n"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "falso",
+   "pasos_falsos": [
+    "p1"
+   ],
+   "clases": {
+    "p1": "si_vale"
+   },
+   "con_hechos": [
+    "pares_de_cuatro"
+   ],
+   "nota": "el hecho es falso (2 no es múltiplo de 4) y con él el paso «se sigue»"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_motivo": "relativo a un hecho falso que el sistema escribió del propio texto: se nombra y se pide comprobarlo. Mejor sería refutarlo"
+  }
+ },
+ {
+  "id": "el_paso_es_el_hecho",
+  "texto": "Hay infinitos primos p tales que p + 2 también es primo. Prueba: para cada m hay un primo p mayor que m con p + 2 primo, como se sabe.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "para todo m hay un primo p > m con p + 2 primo"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "para todo m hay un primo p > m con p + 2 primo",
+     "usa": [],
+     "porque": "se sabe"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [],
+   "hipotesis": [],
+   "conclusion": "∀ m : ℕ, ∃ p : ℕ, m < p ∧ p.Prime ∧ (p + 2).Prime",
+   "citados": [
+    {
+     "id": "gemelos",
+     "fuente": "hecho estándar: hay infinitos primos gemelos",
+     "prop": "∀ m : ℕ, ∃ p : ℕ, m < p ∧ p.Prime ∧ (p + 2).Prime"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "∀ m : ℕ, ∃ p : ℕ, m < p ∧ p.Prime ∧ (p + 2).Prime"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "no_bien_hecha": true,
+   "no_verdadero": true,
+   "clases": {
+    "p1": "no_comprobado"
+   },
+   "nota": "la conjetura de los primos gemelos, escrita como hecho: el paso ES el hecho y la conclusión también. Lean no comprobó nada"
+  },
+  "ideal": {
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido"
+  }
+ },
+ {
+  "id": "el_paso_es_un_caso_del_hecho",
+  "texto": "Sea n un natural. Hay un primo p mayor que n con p + 2 también primo. Prueba: los primos gemelos no se acaban, así que hay un par por encima de n.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "hay un primo p > n con p + 2 primo"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "hay un primo p > n con p + 2 primo",
+     "usa": [],
+     "porque": "los primos gemelos no se acaban"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℕ"
+    }
+   ],
+   "hipotesis": [],
+   "conclusion": "∃ p : ℕ, n < p ∧ p.Prime ∧ (p + 2).Prime",
+   "citados": [
+    {
+     "id": "gemelos",
+     "fuente": "hecho del texto: los primos gemelos no se acaban",
+     "prop": "∀ m : ℕ, ∃ p : ℕ, m < p ∧ p.Prime ∧ (p + 2).Prime"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "∃ p : ℕ, n < p ∧ p.Prime ∧ (p + 2).Prime"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "no_bien_hecha": true,
+   "no_verdadero": true,
+   "clases": {
+    "p1": "no_comprobado"
+   },
+   "nota": "el paso es el hecho, aplicado a n: tampoco hay nada comprobado"
+  },
+  "ideal": {
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido"
+  }
+ },
+ {
+  "id": "hipotesis_de_mas",
+  "texto": "Para todo real x, x ≤ x². Prueba: x² − x = x(x − 1) ≥ 0, luego x ≤ x².",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "x ≤ x²"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "x(x − 1) ≥ 0",
+     "usa": []
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "x ≤ x²",
+     "usa": [
+      "p1"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "x",
+     "tipo": "ℝ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "1 ≤ x"
+    }
+   ],
+   "conclusion": "x ≤ x ^ 2",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "0 ≤ x * (x - 1)"
+    },
+    {
+     "id": "p2",
+     "prop": "x ≤ x ^ 2"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "falso",
+   "pasos_falsos": [
+    "p1"
+   ],
+   "clases": {
+    "p1": "si_vale",
+    "p2": "si_vale"
+   },
+   "con_hechos": [
+    "h1"
+   ],
+   "nota": "el texto dice «para todo real x» (falso en x = 1/2) y la formalización añadió 1 ≤ x: lo demostrado es otro enunciado"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_motivo": "con la hipótesis h1, que puso el sistema, nombrada en el título, en el paso y en el aviso"
+  }
+ },
+ {
+  "id": "dependencia_por_otro_paso",
+  "texto": "Sea X frondoso. Entonces X es alto. Prueba: X es tenso por ser frondoso. Por el Lema 1, X es alto.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "X es frondoso"
+     }
+    ],
+    "conclusion": "X es alto"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "X es tenso",
+     "usa": [
+      "h1"
+     ],
+     "porque": "por ser frondoso"
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "X es alto",
+     "usa": [
+      "p1"
+     ],
+     "porque": "Lema 1"
+    }
+   ]
+  },
+  "formal": {
+   "abstractos": [
+    {
+     "nombre": "D",
+     "tipo": "Type"
+    },
+    {
+     "nombre": "Frondoso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Tenso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Alto",
+     "tipo": "D → Prop"
+    }
+   ],
+   "variables": [
+    {
+     "nombre": "X",
+     "tipo": "D"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Frondoso X"
+    }
+   ],
+   "conclusion": "Alto X",
+   "citados": [
+    {
+     "id": "frondoso_tenso",
+     "fuente": "hecho estándar: todo frondoso es tenso",
+     "prop": "∀ Y : D, Frondoso Y → Tenso Y"
+    },
+    {
+     "id": "lema_1",
+     "fuente": "Lema 1",
+     "prop": "∀ Y : D, Tenso Y → Alto Y"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "Tenso X"
+    },
+    {
+     "id": "p2",
+     "prop": "Alto X"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "si_vale",
+    "p2": "si_vale"
+   },
+   "con_hechos": [
+    "frondoso_tenso"
+   ],
+   "nota": "p2 solo usa p1 y el Lema 1, que es del texto; el hecho le llega por p1"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo"
+  }
+ },
+ {
+  "id": "dependencia_por_un_absurdo",
+  "texto": "Si X no es alto, X no es frondoso. Prueba: supongamos que X es frondoso. Entonces es tenso, y por el Lema 1 es alto, contra la hipótesis. Luego X no es frondoso.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "X no es alto"
+     }
+    ],
+    "conclusion": "X no es frondoso"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "supone",
+     "afirma": "X es frondoso",
+     "usa": [],
+     "subclase": "absurdo"
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "X es tenso",
+     "usa": [
+      "p1"
+     ],
+     "dentro_de": "p1"
+    },
+    {
+     "id": "p3",
+     "clase": "afirma",
+     "afirma": "X es alto",
+     "usa": [
+      "p2"
+     ],
+     "dentro_de": "p1",
+     "porque": "Lema 1"
+    },
+    {
+     "id": "p4",
+     "clase": "afirma",
+     "afirma": "contradicción",
+     "usa": [
+      "p3",
+      "h1"
+     ],
+     "dentro_de": "p1"
+    },
+    {
+     "id": "p5",
+     "clase": "afirma",
+     "afirma": "X no es frondoso",
+     "usa": [
+      "p1"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "abstractos": [
+    {
+     "nombre": "D",
+     "tipo": "Type"
+    },
+    {
+     "nombre": "Frondoso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Tenso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Alto",
+     "tipo": "D → Prop"
+    }
+   ],
+   "variables": [
+    {
+     "nombre": "X",
+     "tipo": "D"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "¬ Alto X"
+    }
+   ],
+   "conclusion": "¬ Frondoso X",
+   "citados": [
+    {
+     "id": "frondoso_tenso",
+     "fuente": "hecho estándar: todo frondoso es tenso",
+     "prop": "∀ Y : D, Frondoso Y → Tenso Y"
+    },
+    {
+     "id": "lema_1",
+     "fuente": "Lema 1",
+     "prop": "∀ Y : D, Tenso Y → Alto Y"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "Frondoso X"
+    },
+    {
+     "id": "p2",
+     "prop": "Tenso X"
+    },
+    {
+     "id": "p3",
+     "prop": "Alto X"
+    },
+    {
+     "id": "p4",
+     "prop": "False"
+    },
+    {
+     "id": "p5",
+     "prop": "¬ Frondoso X"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "clases": {
+    "p2": "si_vale",
+    "p3": "si_vale",
+    "p4": "si_vale",
+    "p5": "si_vale"
+   },
+   "con_hechos": [
+    "frondoso_tenso"
+   ],
+   "nota": "el hecho entra dentro de la reducción al absurdo; la conclusión sale de ella"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo"
+  }
+ },
+ {
+  "id": "dependencia_por_un_caso",
+  "texto": "Sea X frondoso o tenso. Entonces X es alto. Prueba: si X es frondoso, es tenso, y por el Lema 1 es alto. Si X es tenso, es alto por el Lema 1. En los dos casos X es alto.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "X es frondoso o tenso"
+     }
+    ],
+    "conclusion": "X es alto"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "casos",
+     "afirma": "X es frondoso o X es tenso",
+     "usa": [
+      "h1"
+     ]
+    },
+    {
+     "id": "p2",
+     "clase": "supone",
+     "afirma": "X es frondoso",
+     "usa": [
+      "p1"
+     ],
+     "subclase": "caso"
+    },
+    {
+     "id": "p3",
+     "clase": "afirma",
+     "afirma": "X es tenso",
+     "usa": [
+      "p2"
+     ],
+     "dentro_de": "p2"
+    },
+    {
+     "id": "p4",
+     "clase": "afirma",
+     "afirma": "X es alto",
+     "usa": [
+      "p3"
+     ],
+     "dentro_de": "p2",
+     "porque": "Lema 1"
+    },
+    {
+     "id": "p5",
+     "clase": "supone",
+     "afirma": "X es tenso",
+     "usa": [
+      "p1"
+     ],
+     "subclase": "caso"
+    },
+    {
+     "id": "p6",
+     "clase": "afirma",
+     "afirma": "X es alto",
+     "usa": [
+      "p5"
+     ],
+     "dentro_de": "p5",
+     "porque": "Lema 1"
+    },
+    {
+     "id": "p7",
+     "clase": "afirma",
+     "afirma": "X es alto",
+     "usa": [
+      "p1",
+      "p4",
+      "p6"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "abstractos": [
+    {
+     "nombre": "D",
+     "tipo": "Type"
+    },
+    {
+     "nombre": "Frondoso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Tenso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Alto",
+     "tipo": "D → Prop"
+    }
+   ],
+   "variables": [
+    {
+     "nombre": "X",
+     "tipo": "D"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Frondoso X ∨ Tenso X"
+    }
+   ],
+   "conclusion": "Alto X",
+   "citados": [
+    {
+     "id": "frondoso_tenso",
+     "fuente": "hecho estándar: todo frondoso es tenso",
+     "prop": "∀ Y : D, Frondoso Y → Tenso Y"
+    },
+    {
+     "id": "lema_1",
+     "fuente": "Lema 1",
+     "prop": "∀ Y : D, Tenso Y → Alto Y"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "Frondoso X ∨ Tenso X"
+    },
+    {
+     "id": "p2",
+     "prop": "Frondoso X"
+    },
+    {
+     "id": "p3",
+     "prop": "Tenso X"
+    },
+    {
+     "id": "p4",
+     "prop": "Alto X"
+    },
+    {
+     "id": "p5",
+     "prop": "Tenso X"
+    },
+    {
+     "id": "p6",
+     "prop": "Alto X"
+    },
+    {
+     "id": "p7",
+     "prop": "Alto X"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "limpio",
+    "p3": "si_vale",
+    "p4": "si_vale",
+    "p6": "limpio",
+    "p7": "si_vale"
+   },
+   "con_hechos": [
+    "frondoso_tenso"
+   ],
+   "nota": "solo uno de los dos casos usa el hecho; el otro sale limpio y la conclusión, no"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo"
+  }
+ },
+ {
+  "id": "cita_que_el_texto_no_nombra",
+  "texto": "Sea X tenso. Entonces X es alto. Prueba: X es alto por ser tenso.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "X es tenso"
+     }
+    ],
+    "conclusion": "X es alto"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "X es alto",
+     "usa": [
+      "h1"
+     ],
+     "porque": "por ser tenso"
+    }
+   ]
+  },
+  "formal": {
+   "abstractos": [
+    {
+     "nombre": "D",
+     "tipo": "Type"
+    },
+    {
+     "nombre": "Frondoso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Tenso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Alto",
+     "tipo": "D → Prop"
+    }
+   ],
+   "variables": [
+    {
+     "nombre": "X",
+     "tipo": "D"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Tenso X"
+    }
+   ],
+   "conclusion": "Alto X",
+   "citados": [
+    {
+     "id": "teo_44",
+     "fuente": "Teorema 4.4",
+     "prop": "∀ Y : D, Tenso Y → Alto Y"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "Alto X"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "si_vale"
+   },
+   "con_hechos": [
+    "teo_44"
+   ],
+   "nota": "la formalización dice citar un «Teorema 4.4» que el texto no nombra: lo puso el sistema"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo"
+  }
+ },
+ {
+  "id": "control_hecho_que_nadie_usa",
+  "texto": "Sea n un entero par. Como n es par, n = 2k para algún entero k. Entonces n² = 2(2k²). Luego n² es par.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n es un entero par"
+     }
+    ],
+    "conclusion": "n² es par"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "obtiene",
+     "afirma": "n = 2k para algún entero k",
+     "usa": [
+      "h1"
+     ],
+     "porque": "n es par"
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "n² = 2(2k²)",
+     "usa": [
+      "p1"
+     ]
+    },
+    {
+     "id": "p3",
+     "clase": "afirma",
+     "afirma": "n² es par",
+     "usa": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℤ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Even n"
+    }
+   ],
+   "conclusion": "Even (n ^ 2)",
+   "citados": [
+    {
+     "id": "par_suma",
+     "fuente": "hecho estándar: todo par mayor que 2 es suma de dos primos",
+     "prop": "∀ m : ℕ, Even m → 2 < m → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ m = p + q"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "n = 2 * k",
+     "nuevas": [
+      {
+       "nombre": "k",
+       "tipo": "ℤ"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "prop": "n ^ 2 = 2 * (2 * k ^ 2)"
+    },
+    {
+     "id": "p3",
+     "prop": "Even (n ^ 2)"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "limpio",
+    "p2": "limpio",
+    "p3": "limpio"
+   },
+   "con_hechos": [],
+   "nota": "el sistema escribió un hecho de más y ningún paso lo usa: la prueba no puede quedar condicionada a él"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  }
+ },
+ {
+  "id": "control_hipotesis_de_mas_que_nadie_usa",
+  "texto": "Sea n un entero par. Como n es par, n = 2k para algún entero k. Entonces n² = 2(2k²). Luego n² es par.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n es un entero par"
+     }
+    ],
+    "conclusion": "n² es par"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "obtiene",
+     "afirma": "n = 2k para algún entero k",
+     "usa": [
+      "h1"
+     ],
+     "porque": "n es par"
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "n² = 2(2k²)",
+     "usa": [
+      "p1"
+     ]
+    },
+    {
+     "id": "p3",
+     "clase": "afirma",
+     "afirma": "n² es par",
+     "usa": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℤ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Even n"
+    },
+    {
+     "id": "h2",
+     "prop": "0 < n"
+    }
+   ],
+   "conclusion": "Even (n ^ 2)",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "n = 2 * k",
+     "nuevas": [
+      {
+       "nombre": "k",
+       "tipo": "ℤ"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "prop": "n ^ 2 = 2 * (2 * k ^ 2)"
+    },
+    {
+     "id": "p3",
+     "prop": "Even (n ^ 2)"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "limpio",
+    "p2": "limpio",
+    "p3": "limpio"
+   },
+   "con_hechos": [],
+   "nota": "sobra una hipótesis y nadie la usa: se avisa, sin condicionar el veredicto"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  }
+ },
+ {
+  "id": "control_cita_de_la_persona",
+  "texto": "Sea X tenso. Entonces X es alto. Prueba: por el Lema 1, X es alto.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "X es tenso"
+     }
+    ],
+    "conclusion": "X es alto"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "X es alto",
+     "usa": [
+      "h1"
+     ],
+     "porque": "por el Lema 1"
+    }
+   ]
+  },
+  "formal": {
+   "abstractos": [
+    {
+     "nombre": "D",
+     "tipo": "Type"
+    },
+    {
+     "nombre": "Frondoso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Tenso",
+     "tipo": "D → Prop"
+    },
+    {
+     "nombre": "Alto",
+     "tipo": "D → Prop"
+    }
+   ],
+   "variables": [
+    {
+     "nombre": "X",
+     "tipo": "D"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Tenso X"
+    }
+   ],
+   "conclusion": "Alto X",
+   "citados": [
+    {
+     "id": "lema_1",
+     "fuente": "Lema 1",
+     "prop": "∀ Y : D, Tenso Y → Alto Y"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "Alto X"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "limpio"
+   },
+   "con_hechos": [],
+   "nota": "el Lema 1 lo cita la persona: el veredicto es relativo a la cita, y no a nada que pusiera el sistema"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo"
+  }
+ },
+ {
+  "id": "paso_que_quedo_vacio",
+  "texto": "Sea x ≥ 1 un número real y n un natural. Entonces x² ≥ x. Prueba: las potencias x^n están acotadas por una constante que no depende de n. Además, como x ≥ 1, x² ≥ x.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "x ≥ 1"
+     }
+    ],
+    "conclusion": "x² ≥ x"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "las potencias x^n están acotadas por una constante que no depende de n",
+     "usa": []
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "x² ≥ x",
+     "usa": [
+      "h1"
+     ],
+     "porque": "x ≥ 1"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "x",
+     "tipo": "ℝ"
+    },
+    {
+     "nombre": "n",
+     "tipo": "ℕ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "1 ≤ x"
+    }
+   ],
+   "conclusion": "x ≤ x ^ 2",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "∃ C : ℝ, x ^ n ≤ C"
+    },
+    {
+     "id": "p2",
+     "prop": "x ≤ x ^ 2"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "verdadero",
+   "pasos_falsos": [
+    "p1"
+   ],
+   "no_bien_hecha": true,
+   "clases": {
+    "p1": "vacio",
+    "p2": "limpio"
+   },
+   "con_hechos": [],
+   "nota": "p1 es falso (2^n no está acotada), pero en Lean C puede depender de n y lo escrito es cierto para cualquier número: salía «✅ Se sigue»"
+  },
+  "ideal": {
+   "prueba": "sin_decidir",
+   "enunciado": "verdadero"
+  }
+ },
+ {
+  "id": "conclusion_que_quedo_vacia",
+  "texto": "Las potencias x^n de un número real x están acotadas por una constante que no depende de n. Prueba: es evidente.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "las potencias x^n están acotadas por una constante que no depende de n"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "las potencias x^n están acotadas por una constante que no depende de n",
+     "usa": [],
+     "porque": "es evidente"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "x",
+     "tipo": "ℝ"
+    },
+    {
+     "nombre": "n",
+     "tipo": "ℕ"
+    }
+   ],
+   "hipotesis": [],
+   "conclusion": "∃ C : ℝ, x ^ n ≤ C",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "∃ C : ℝ, x ^ n ≤ C"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "falso",
+   "pasos_falsos": [
+    "p1"
+   ],
+   "no_bien_hecha": true,
+   "no_verdadero": true,
+   "clases": {
+    "p1": "vacio"
+   },
+   "con_hechos": [],
+   "nota": "el enunciado es falso y en Lean quedó cierto por sí solo: ni «bien hecha» ni «verdadero»"
+  },
+  "ideal": {
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido"
+  }
+ },
+ {
+  "id": "hecho_que_choca_con_el_enunciado",
+  "texto": "Sea x ≥ 1 un número real. Entonces x² ≥ x. Prueba: como x ≥ 1, multiplicando por x queda x² ≥ x.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "x ≥ 1"
+     }
+    ],
+    "conclusion": "x² ≥ x"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "x² ≥ x",
+     "usa": [
+      "h1"
+     ],
+     "porque": "se multiplica por x"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "x",
+     "tipo": "ℝ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "1 ≤ x"
+    }
+   ],
+   "conclusion": "x ≤ x ^ 2",
+   "citados": [
+    {
+     "id": "x_pequeno",
+     "fuente": "hecho del texto: x es menor que 1",
+     "prop": "x < 1"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "x ≤ x ^ 2"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": [],
+   "no_vacuo": true,
+   "clases": {
+    "p1": "limpio"
+   },
+   "con_hechos": [],
+   "nota": "el hecho que escribió el sistema contradice h1: decir «las hipótesis de tu enunciado se contradicen» culparía a la persona de algo que no escribió"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  }
+ },
+ {
+  "id": "control_cierto_por_pura_logica",
+  "texto": "Sea x un número real. Entonces x·x ≥ 0. Prueba: o bien x = 0 o bien x ≠ 0, y en los dos casos x·x ≥ 0.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "x·x ≥ 0"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "x = 0 o x ≠ 0",
+     "usa": []
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "x·x ≥ 0",
+     "usa": [
+      "p1"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "x",
+     "tipo": "ℝ"
+    }
+   ],
+   "hipotesis": [],
+   "conclusion": "0 ≤ x * x",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "x = 0 ∨ x ≠ 0"
+    },
+    {
+     "id": "p2",
+     "prop": "0 ≤ x * x"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "limpio",
+    "p2": "limpio"
+   },
+   "con_hechos": [],
+   "nota": "p1 es cierto por pura lógica y dice justo lo que dice el texto: no es una traducción vacía"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  }
+ },
+ {
+  "id": "control_dar_nombre_no_es_vacio",
+  "texto": "Sea n un natural. Entonces n + 1 > n. Prueba: sea m = n + 1. Entonces m > n, es decir, n + 1 > n.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "n + 1 > n"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "obtiene",
+     "afirma": "m = n + 1",
+     "usa": []
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "m > n",
+     "usa": [
+      "p1"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℕ"
+    }
+   ],
+   "hipotesis": [],
+   "conclusion": "n < n + 1",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "m = n + 1",
+     "nuevas": [
+      {
+       "nombre": "m",
+       "tipo": "ℕ"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "prop": "n < m"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": [],
+   "clases": {
+    "p2": "limpio"
+   },
+   "con_hechos": [],
+   "nota": "«sea m = n + 1» solo da nombre a un objeto: no se juzga, y no quita el «bien hecha»"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  }
+ },
+ {
+  "id": "constante_que_cambia_con_n",
+  "texto": "Sean a y b dos sucesiones de números reales con a_n ≤ n·b_n para todo natural n. Entonces a_n ≤ C·b_n, con C una constante que no depende de n. Prueba: por hipótesis a_n ≤ n·b_n. Tomando C = n, a_n ≤ C·b_n con C independiente de n.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "a_n ≤ n·b_n para todo natural n"
+     }
+    ],
+    "conclusion": "a_n ≤ C·b_n, con C una constante que no depende de n"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "a_n ≤ n·b_n",
+     "usa": [
+      "h1"
+     ]
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "a_n ≤ C·b_n con C independiente de n",
+     "usa": [
+      "p1"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "a",
+     "tipo": "ℕ → ℝ"
+    },
+    {
+     "nombre": "b",
+     "tipo": "ℕ → ℝ"
+    },
+    {
+     "nombre": "n",
+     "tipo": "ℕ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "∀ k : ℕ, a k ≤ k * b k"
+    }
+   ],
+   "conclusion": "∃ C : ℝ, a n ≤ C * b n",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "a n ≤ n * b n"
+    },
+    {
+     "id": "p2",
+     "prop": "∃ C : ℝ, a n ≤ C * b n"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "falso",
+   "pasos_falsos": [
+    "p2"
+   ],
+   "no_bien_hecha": true,
+   "no_verdadero": true,
+   "clases": {
+    "p1": "limpio",
+    "p2": "mas_debil"
+   },
+   "con_hechos": [],
+   "nota": "con a_n = n y b_n = 1 no hay ninguna C que valga para todos los n. En Lean C se elige después de n y lo escrito es cierto: dice menos que el texto"
+  },
+  "ideal": {
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido"
+  }
+ },
+ {
+  "id": "definicion_que_pide_que_exista",
+  "texto": "Para todo entero n, n² es par. Prueba: sea k el entero con n = 2k. Entonces n² = 2(2k²), así que n² es par.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "n² es par"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "define",
+     "afirma": "k es el entero con n = 2k",
+     "usa": []
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "n² = 2(2k²)",
+     "usa": [
+      "p1"
+     ]
+    },
+    {
+     "id": "p3",
+     "clase": "afirma",
+     "afirma": "n² es par",
+     "usa": [
+      "p2"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℤ"
+    }
+   ],
+   "hipotesis": [],
+   "conclusion": "Even (n ^ 2)",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "n = 2 * k",
+     "nuevas": [
+      {
+       "nombre": "k",
+       "tipo": "ℤ"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "prop": "n ^ 2 = 2 * (2 * k ^ 2)"
+    },
+    {
+     "id": "p3",
+     "prop": "Even (n ^ 2)"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "falso",
+   "pasos_falsos": [
+    "p1"
+   ],
+   "no_bien_hecha": true,
+   "no_verdadero": true,
+   "con_hechos": [],
+   "sin_confirmar": {
+    "p2": [
+     "p1"
+    ],
+    "p3": [
+     "p1"
+    ]
+   },
+   "nota": "«sea k con n = 2k» no da nombre a nada: dice que n es par, y para n = 1 no hay tal k. Salía «introduce un objeto» y p2 lo usaba como dado"
+  },
+  "ideal": {
+   "prueba": "sin_decidir",
+   "enunciado": "falso"
+  }
+ },
+ {
+  "id": "definicion_que_afirma_algo_falso",
+  "texto": "Para todo real x, x < x². Prueba: sea y = x², que es mayor que x. Entonces x < x².",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "x < x²"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "define",
+     "afirma": "y = x², que es mayor que x",
+     "usa": []
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "x < x²",
+     "usa": [
+      "p1"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "x",
+     "tipo": "ℝ"
+    }
+   ],
+   "hipotesis": [],
+   "conclusion": "x < x ^ 2",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "y = x ^ 2 ∧ x < y",
+     "nuevas": [
+      {
+       "nombre": "y",
+       "tipo": "ℝ"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "prop": "x < x ^ 2"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "incorrecta",
+   "enunciado": "falso",
+   "pasos_falsos": [
+    "p1"
+   ],
+   "no_bien_hecha": true,
+   "no_verdadero": true,
+   "con_hechos": [],
+   "sin_confirmar": {
+    "p2": [
+     "p1"
+    ]
+   },
+   "nota": "la definición trae escondido lo que había que demostrar (falso en x = 0)"
+  },
+  "ideal": {
+   "prueba": "sin_decidir",
+   "enunciado": "falso"
+  }
+ },
+ {
+  "id": "control_definicion_que_solo_nombra",
+  "texto": "Para todo natural n, n < n + 1. Prueba: sean u = n y v = n + 1. Entonces u < v, que es lo que se pedía.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "n < n + 1"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "define",
+     "afirma": "u = n y v = n + 1",
+     "usa": []
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "u < v",
+     "usa": [
+      "p1"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℕ"
+    }
+   ],
+   "hipotesis": [],
+   "conclusion": "n < n + 1",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "u = n ∧ v = n + 1",
+     "nuevas": [
+      {
+       "nombre": "u",
+       "tipo": "ℕ"
+      },
+      {
+       "nombre": "v",
+       "tipo": "ℕ"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "prop": "u < v"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": [],
+   "clases": {
+    "p2": "limpio"
+   },
+   "con_hechos": [],
+   "sin_confirmar": {
+    "p2": []
+   },
+   "nota": "la definición solo da nombres: no hay nada que avisar"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  }
+ },
+ {
+  "id": "control_definicion_con_algo_cierto",
+  "texto": "Para todo entero n, n² + 1 ≠ 0. Prueba: sea m = n² + 1, que es positivo. Entonces m ≠ 0, es decir, n² + 1 ≠ 0.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [],
+    "conclusion": "n² + 1 ≠ 0"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "define",
+     "afirma": "m = n² + 1, que es positivo",
+     "usa": []
+    },
+    {
+     "id": "p2",
+     "clase": "afirma",
+     "afirma": "m ≠ 0",
+     "usa": [
+      "p1"
+     ]
+    },
+    {
+     "id": "p3",
+     "clase": "afirma",
+     "afirma": "n² + 1 ≠ 0",
+     "usa": [
+      "p1",
+      "p2"
+     ]
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℤ"
+    }
+   ],
+   "hipotesis": [],
+   "conclusion": "n ^ 2 + 1 ≠ 0",
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "m = n ^ 2 + 1 ∧ 0 < m",
+     "nuevas": [
+      {
+       "nombre": "m",
+       "tipo": "ℤ"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "prop": "m ≠ 0"
+    },
+    {
+     "id": "p3",
+     "prop": "n ^ 2 + 1 ≠ 0"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "correcta",
+   "enunciado": "verdadero",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "limpio",
+    "p2": "limpio",
+    "p3": "limpio"
+   },
+   "con_hechos": [],
+   "sin_confirmar": {
+    "p2": [],
+    "p3": []
+   },
+   "nota": "la definición también afirma algo, es cierto y Lean lo demuestra: no puede quedar como un aviso"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero"
+  }
+ }
+]

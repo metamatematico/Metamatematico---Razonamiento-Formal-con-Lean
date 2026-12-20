@@ -1,0 +1,246 @@
+{
+ "que_es": "40 peticiones como las de un alumno, escritas a mano con lo que pide cada una. `traduccion_local`: lo que leía el chat hasta el 19-12-2026; `antes_bien`: si sus listas de palabras, miradas sobre esa traducción, acertaban.",
+ "escritas": "2026-12-19",
+ "peticiones": [
+  {
+   "pide": "enunciar",
+   "es": "Enuncia el teorema de Lagrange para grupos finitos",
+   "traduccion_local": "Announce the Mean value theorem for finite groups",
+   "antes_bien": false
+  },
+  {
+   "pide": "enunciar",
+   "es": "¿Qué dice el teorema de Bolzano-Weierstrass?",
+   "traduccion_local": "What does the Bolzano–Weierstrass theorem say?",
+   "antes_bien": false
+  },
+  {
+   "pide": "enunciar",
+   "es": "Escribe el enunciado del teorema del valor medio",
+   "traduccion_local": "Write the statement of the Mean value theorem",
+   "antes_bien": false
+  },
+  {
+   "pide": "enunciar",
+   "es": "¿Qué establece el teorema fundamental del álgebra?",
+   "traduccion_local": "What does the Fundamental theorem of algebra establish?",
+   "antes_bien": false
+  },
+  {
+   "pide": "enunciar",
+   "es": "¿Qué afirma el lema de Zorn?",
+   "traduccion_local": "What does the Zorn motto say?",
+   "antes_bien": false
+  },
+  {
+   "pide": "enunciar",
+   "es": "enuncia el teorema espectral",
+   "traduccion_local": "states the Spectral theorem",
+   "antes_bien": false
+  },
+  {
+   "pide": "enunciar",
+   "es": "Enunciar el teorema de Cayley",
+   "traduccion_local": "Issue the Cayley's theorem",
+   "antes_bien": false
+  },
+  {
+   "pide": "visual",
+   "es": "Dame una demostración geométrica del teorema de Pitágoras",
+   "traduccion_local": "Give me a geometric demonstration of the Pythagorean theorem",
+   "antes_bien": false
+  },
+  {
+   "pide": "visual",
+   "es": "Quiero una demostración visual de que la suma de los primeros n impares es n^2",
+   "traduccion_local": "I want a visual demonstration that the sum of the first odd n is n^2",
+   "antes_bien": false
+  },
+  {
+   "pide": "visual",
+   "es": "Muéstrame una prueba sin palabras del teorema de Pitágoras",
+   "traduccion_local": "Show me a wordless test of the Pythagorean theorem",
+   "antes_bien": false
+  },
+  {
+   "pide": "visual",
+   "es": "¿Cómo lo haría Euclides?, la infinitud de los primos",
+   "traduccion_local": "How would Euclid do it?, the infinitude of the cousins",
+   "antes_bien": false
+  },
+  {
+   "pide": "visual",
+   "es": "prueba visual de la desigualdad entre la media aritmética y la geométrica",
+   "traduccion_local": "visual test of the inequality between arithmetic mean and geometric mean",
+   "antes_bien": false
+  },
+  {
+   "pide": "revisar",
+   "es": "Encuentra los errores en esta demostración",
+   "traduccion_local": "Find the errors in this demo",
+   "antes_bien": true
+  },
+  {
+   "pide": "revisar",
+   "es": "revisa el documento que te adjunto",
+   "traduccion_local": "check the document that I attach to you",
+   "antes_bien": false
+  },
+  {
+   "pide": "revisar",
+   "es": "Señala los errores de mi prueba",
+   "traduccion_local": "Point out the errors of my test",
+   "antes_bien": false
+  },
+  {
+   "pide": "revisar",
+   "es": "¿Qué errores tiene este texto?",
+   "traduccion_local": "What mistakes does this text have?",
+   "antes_bien": false
+  },
+  {
+   "pide": "revisar",
+   "es": "Identifica errores en el siguiente argumento",
+   "traduccion_local": "Identifica errores en el siguiente argumento",
+   "antes_bien": true
+  },
+  {
+   "pide": "revisar",
+   "es": "revisa este paper",
+   "traduccion_local": "revisa este paper",
+   "antes_bien": true
+  },
+  {
+   "pide": "revisar",
+   "es": "Detecta los errores de esta demostración por inducción",
+   "traduccion_local": "Detects the errors of this induction demonstration",
+   "antes_bien": false
+  },
+  {
+   "pide": "definir",
+   "es": "¿Qué es un grupo abeliano?",
+   "traduccion_local": "What is an Abelian group?",
+   "antes_bien": true
+  },
+  {
+   "pide": "definir",
+   "es": "Define espacio métrico",
+   "traduccion_local": "Define metric space",
+   "antes_bien": true
+  },
+  {
+   "pide": "definir",
+   "es": "Dame la definición de anillo conmutativo",
+   "traduccion_local": "Give me the definition of a commutative ring.",
+   "antes_bien": true
+  },
+  {
+   "pide": "definir",
+   "es": "Explícame qué es un funtor adjunto",
+   "traduccion_local": "Explain to me what an attached funtor is",
+   "antes_bien": false
+  },
+  {
+   "pide": "definir",
+   "es": "¿Qué significa que una función sea uniformemente continua?",
+   "traduccion_local": "What does it mean that a function is uniformly continuous?",
+   "antes_bien": true
+  },
+  {
+   "pide": "definir",
+   "es": "¿Qué son los números primos?",
+   "traduccion_local": "What are prime numbers?",
+   "antes_bien": true
+  },
+  {
+   "pide": "definir",
+   "es": "¿Cómo funciona la inducción?",
+   "traduccion_local": "How does induction work?",
+   "antes_bien": true
+  },
+  {
+   "pide": "definir",
+   "es": "Describe el grupo simétrico",
+   "traduccion_local": "Describe the symmetric group",
+   "antes_bien": true
+  },
+  {
+   "pide": "definir",
+   "es": "Explicar el concepto de límite",
+   "traduccion_local": "Explain the concept of limit",
+   "antes_bien": false
+  },
+  {
+   "pide": "definir",
+   "es": "Descripción de un espacio vectorial",
+   "traduccion_local": "Description of a vector space",
+   "antes_bien": false
+  },
+  {
+   "pide": "demostrar",
+   "es": "Demuestra que la raíz de 2 es irracional",
+   "traduccion_local": "It shows that the root of 2 is irrational.",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Demuestra que todo grupo de orden primo es cíclico",
+   "traduccion_local": "Proves that every prime order group is cyclic",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Prueba que la composición de funciones inyectivas es inyectiva",
+   "traduccion_local": "Proves that the composition of injective functions is injective",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Demuestra que hay infinitos números primos",
+   "traduccion_local": "Proves that there are infinite prime numbers",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Demuestra que un espacio métrico compacto es completo",
+   "traduccion_local": "Proves that a compact metric space is complete",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Calcula el límite de (1+1/n)^n",
+   "traduccion_local": "Calculates the limit of ( 1+1/n)^n",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Sea G un grupo. Demuestra que el centro de G es un subgrupo normal",
+   "traduccion_local": "Be G a group. It shows that the center of G is a normal subgroup.",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Demuestra que toda sucesión acotada y monótona converge",
+   "traduccion_local": "It shows that every narrow, monotonous succession converges.",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Demuestra el teorema de interpolación de Lagrange",
+   "traduccion_local": "Proves the interpolation theorem of Lagrange",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Demuestra que si f es continua en un compacto entonces alcanza su máximo",
+   "traduccion_local": "Proves that if f is continuous in a compact then it reaches its maximum",
+   "antes_bien": true
+  },
+  {
+   "pide": "demostrar",
+   "es": "Prueba que la intersección de subgrupos es un subgrupo",
+   "traduccion_local": "Proof that the intersection of subgroups is a subgroup",
+   "antes_bien": true
+  }
+ ]
+}

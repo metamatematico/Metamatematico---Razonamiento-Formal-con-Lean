@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-2165_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-2465_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -59,7 +59,7 @@ todo el aparato es inglés**, así que el flujo empieza y acaba en una frontera 
 idioma.
 
 <p align="center">
-  <img src="docs/img/00-flujo-real.svg" alt="Flujo del sistema de la entrada a la salida. La consulta entra en español o en inglés y cruza la frontera del idioma: si viene en español se traduce al inglés con un modelo local protegiendo la notación, y el inglés pasa directo. Después pasa por un clasificador que decide si es matemática; si no lo es va al LLM conversacional, que responde sin verificación formal. Si lo es, el grafo aporta al prompt los conceptos activados con sus nombres de Mathlib verificados. El LLM formaliza. Antes de verificar, la cabecera de imports lleva el módulo de cada nombre ofrecido. Lean verifica y abre cuatro caminos: si falta un módulo se repara el encabezado y se reintenta una vez; si el error es semántico el error vuelve al modelo, máximo dos rondas; si queda un sorry entra la cascada de doce tácticas, ordenadas por un clasificador de la forma del objetivo y probadas sobre una sesión viva de Lean; y si Lean acepta se pasa directo al veredicto. Los caminos confluyen en un veredicto final de ocho estados, que el LLM traduce antes de la respuesta, con el veredicto siempre delante del texto." width="100%">
+  <img src="docs/img/00-flujo-real.svg" alt="Flujo del sistema de la entrada a la salida. La consulta entra en español o en inglés y cruza la frontera del idioma: si viene en español se traduce al inglés para buscar —lo hace el modelo que la persona eligió; el local, de respaldo—, se formaliza lo que escribió la persona, y el inglés pasa directo. Después pasa por un clasificador que decide si es matemática; si no lo es va al LLM conversacional, que responde sin verificación formal. Si lo es, el grafo aporta al prompt los conceptos activados con sus nombres de Mathlib verificados. El LLM formaliza. Antes de verificar, la cabecera de imports lleva el módulo de cada nombre ofrecido. Lean verifica y abre cuatro caminos: si falta un módulo se repara el encabezado y se reintenta una vez; si el error es semántico el error vuelve al modelo, máximo dos rondas; si queda un sorry entra la cascada de doce tácticas, ordenadas por un clasificador de la forma del objetivo y probadas sobre una sesión viva de Lean; y si Lean acepta se pasa directo al veredicto. Los caminos confluyen en un veredicto final de ocho estados, que el LLM traduce antes de la respuesta, con el veredicto siempre delante del texto." width="100%">
 </p>
 
 | paso | quién | qué hace | ¿aporta? |
@@ -86,17 +86,39 @@ ingleses** — las 4 805 palabras clave del grafo, los 183 433 hechos de Mathlib
 los ejemplos few-shot de miniF2F y el propio Lean. Un alumno que escribe
 «¿Es 17 un número primo?» no toca ninguna de esas palabras.
 
-Así que la consulta se traduce **una vez, al entrar**, con un modelo local
-(`Helsinki-NLP/opus-mt-es-en`, 74 M de parámetros, sin API), y el inglés pasa
-directo.
+Así que la consulta se traduce **una vez, al entrar**, y el inglés pasa directo. Con
+dos reglas, desde el 19-12-2026:
 
-```
-                            antes    después
-activan algún concepto       9/24      11/24     ← 24 consultas reales
-abren alguna área            3/24       9/24
-```
+**La traducción sirve para buscar, y para nada más.** La leen el grafo, los mapas de
+Mathlib y los ejemplos. Lo que se formaliza es **lo que escribió la persona**, con la
+traducción detrás y rotulada como tal; y qué pide —demostrar, enunciar, definir, una
+prueba visual o que le revisen algo— se lee en sus palabras (`nucleo/peticion.py`).
+Antes se leía todo en la traducción: «Enuncia el teorema…» no se reconocía nunca, y un
+«cuerpo» traducido como *body* cambiaba lo que se demostraba. De 40 peticiones escritas
+como las de un alumno se entiende qué piden en las 40; antes, en 21.
 
-**La notación se protege, y no era opcional.** Medido sobre el modelo desnudo:
+**Traduce el modelo que la persona eligió**, con una llamada corta. El traductor local
+(`Helsinki-NLP/opus-mt-es-en`, 74 M de parámetros, sin API) queda de respaldo: si no hay
+clave o la llamada falla. Medido sin gastar:
+
+| quién traduce | la búsqueda llega a la declaración del tema, en 60 preguntas | le cambia las matemáticas al enunciado, en 100 de ProofNet |
+|---|---|---|
+| nadie: el español tal cual | 16 | — |
+| el traductor local | 44 | 27 |
+| una traducción correcta | **53** | — |
+| Claude Sonnet 5 | — | **0** |
+| Haiku 5.5, el de la app (20-12-2026) | **52** | **0** de los 27 que estropea el local |
+
+53 contra 44 son 9 a 0 en las preguntas en que difieren, *p* = 0,004
+(`scripts/buscar_segun_quien_traduce.py`). La traducción correcta está escrita a mano: es
+lo más que puede dar un modelo. Haiku se queda a una: en «cono saliente» dice *pointed
+cone*, un sinónimo, y Mathlib lo llama *salient*; contra el local, 8 a 0, *p* = 0,008. Las
+60 llamadas costaron 0,0013 $, y las 27 de los enunciados, 0,0015 $
+(`data/traductor_haiku_los_27.json`; el juicio, uno a uno contra el original, es de un solo
+lector). No se ha medido cuánto cambia lo que Lean acepta.
+
+**En el traductor local la notación se protege, y no es opcional.** Medido sobre el modelo
+desnudo:
 
 ```
 $x^2 - 5x + 6$          →  $x^2 - 5x + $6
@@ -110,11 +132,8 @@ preposición. Se saca la notación, se sustituye por marcas que sobreviven al
 tokenizador, y se devuelve a su sitio.
 
 **Y la frontera se cruza de vuelta.** Si preguntó en español, la respuesta sale
-en español — hay que fijarlo en el prompt, porque el enunciado que el modelo
-tiene delante ya está en inglés y una instrucción como «responde en el mismo
-idioma que el usuario» le haría contestar en inglés. Lo que se le enseña como
-«pregunta original» es **la suya**, no la traducción, y el historial guarda lo
-que él escribió.
+en español, fijado en el prompt. Lo que se le enseña como «pregunta original» es **la
+suya**, no la traducción, y el historial guarda lo que él escribió.
 
 ---
 
@@ -1124,7 +1143,9 @@ PDF, LaTeX, texto o `.lean`).
    corregir esa lectura en una tabla antes de seguir.
 3. Otra llamada, con el mismo reintento, escribe en Lean la proposición del
    enunciado y la de cada paso, en JSON y con las variables una sola vez; las
-   declaraciones las monta Python, con `autoImplicit` apagado.
+   declaraciones las monta Python, con `autoImplicit` apagado. Ahí el sistema
+   escribe también **hechos que el texto usa o da por sabidos** y no demuestra:
+   cada uno lleva su número (F1, F2…).
 4. Cada paso es **una declaración de Lean con lo que tiene delante** —lo que
    cita y, si hace falta, todo lo anterior—, y Lean decide: **se sigue** (con la
    táctica que lo cerró), **no se sigue** (solo con un contraejemplo compilado
@@ -1143,6 +1164,54 @@ pudo**; el enunciado, **verdadero**, **verdadero relativo** (a lo citado, a una
 estructura supuesta o a la aritmética de Lean), **falso**, **vacuo** o **no
 decidido**.
 
+**De qué depende cada paso (19-12-2026).** Los hechos que escribe el sistema entran en
+la declaración de cada paso como una hipótesis más. Lean los acepta y la auditoría de
+axiomas sale limpia, aunque el paso se apoye en uno que nadie ha comprobado. Verificar
+una demostración no es verificarla bajo hipótesis que puso la propia traducción, y el
+revisor no lo distinguía: en 93 revisiones grabadas, de 513 pasos que Lean había
+certificado, 325 dependían de algo que puso el sistema y solo 171 lo decían. Ahora cada
+paso que Lean cierra sale de una de estas maneras:
+
+| lo que se lee | qué quiere decir | de esos 513 |
+|---|---|---|
+| ✅ Se sigue | de lo que dice el texto y de lo que cita, sin nada del sistema | 181 |
+| 🟡 Se sigue si vale el hecho F4, que escribió el sistema | Lean comprobó la deducción, no el hecho | 247 |
+| ⚠️ No comprobado: el sistema lo tomó como hipótesis (el hecho F12) | el paso **es** ese hecho: Lean no comprobó nada | 78 |
+| ⚠️ No comprobado: quedó vacío al pasarlo a Lean | lo escrito es cierto por sí solo (`∃ C, x ≤ C`), diga lo que diga la frase | 6 |
+| ⚠️ Lo escrito en Lean dice menos que tu texto | el texto dice «C no depende de n» y en Lean puede depender | 1 |
+
+Quién usa qué lo dice Lean, no una lista de nombres (`nucleo/lean/hipotesis_usadas.py`):
+a cada prueba se le quitan las hipótesis que no hacen falta y **el núcleo de Lean
+comprueba el mismo teorema sin ellas**. Con eso, `nucleo/revisor/dependencias.py` sigue
+los pasos que se apoyan en otros. Una táctica puede usar un hecho sin necesitarlo, así
+que lo que cerró con algo del sistema delante se vuelve a intentar con eso borrado, y si
+sale se guarda esa prueba. «Se sigue si vale F4» quiere decir, pues, que no se encontró
+otra sin F4, no que no la haya. Una prueba con un paso «no comprobado» no sale «bien
+hecha», y los recuentos de la prueba y del documento van separados.
+
+**Las definiciones que además afirman algo.** «Sea k con n = 2k» dice que n es par; «sea
+n₀ el máximo de S», que lo hay. Antes salían «◇ Introduce un objeto» y los pasos de detrás
+usaban lo afirmado como dado. Ahora Lean decide si basta con dar nombre; si además afirma
+algo, se juzga, con la propia definición de testigo, y lo que no se deduce queda «Lean no
+lo decidió», nunca «no se sigue»: esa condición pudo añadirla la traducción.
+
+**Dónde está el fallo, y con qué cerró Lean.** Si Lean refuta el enunciado y lo demás se
+sigue, el revisor dice en qué paso está el fallo: entre los que Lean no confirmó y de los
+que sale la conclusión. Y cada «se sigue» dice con qué lo cerró Lean, en palabras («por
+pura lógica, encadenando lo que tiene delante (tauto)»).
+
+**Lo que falla por nuestra parte (20-12-2026).** Mirando las revisiones grabadas: de 110
+pasos que salieron «no se pudo escribir en Lean» desde el 28-11, 36 se escribían con
+Mathlib entera. Faltaba un módulo **nuestro** (la potencia real, los intervalos de
+enteros, un campo, notación como `ℕ∞` o `⌈x⌉`) y el error de Lean no lo nombra. Ahora, lo
+que no tipa se elabora con Mathlib entera en un proceso aparte, Lean dice de qué módulos
+salen sus piezas y se añaden; lo que ni así tipa se avisa como cosa de cómo se escribió.
+Cada cabecera nueva va en un proceso de Lean nuevo: volver a abrirla en el mismo copiaba
+Mathlib a la memoria (de 0,22 a 3,11 GB; una revisión llegó a 11,3). Si se acaba el
+tiempo, que los pasos den la conclusión, los casos y los absurdos se prueban igual con las
+tácticas rápidas. Y si se corta la red, la página para, guarda lo hecho y luego sigue sin
+repetirlo.
+
 **Criterio: cero afirmaciones falsas.** «No se sigue» solo con contraejemplo
 certificado, y «sin decidir» no acusa a la persona: dice hasta dónde llegan las
 tácticas. Quitar una hipótesis no fabrica un «se sigue» falso, pero sí un «no se
@@ -1155,7 +1224,11 @@ lee de lo que Lean **elaboró**: con ella nada positivo sale sin condición, y
 ninguna refutación sale de un convenio.
 
 **Lo que nadie comprueba:** que el paso escrito en Lean diga lo mismo que la
-frase de la persona. Por eso van juntos, en la página y en el PDF.
+frase de la persona (solo se caza el que quedó vacío o dice menos), ni que valgan los
+hechos que escribió el sistema. Por eso se enseñan, en la página y en el PDF: cada paso,
+su frase junto a lo que quedó en Lean; el enunciado, entero, lo que leyó el modelo junto a
+lo que quedó en Lean, con aviso si hay una hipótesis que la lectura no trae; y cada hecho,
+con los pasos que lo usan.
 
 **El camino Lean** (`.lean` o código pegado, sin modelo): se compila tal cual.
 Se rechaza lo que cambiaría el significado sin que la auditoría de axiomas lo
@@ -1179,13 +1252,14 @@ grupos abelianos, monoides y órdenes parciales —las estructuras de `ring` y
 | banco | qué | resultado |
 |---|---|---|
 | de verdad (`scripts/banco_revisor_texto.py`) | 15 pruebas con su verdad conocida | **0 afirmaciones falsas**; veredicto ideal de la prueba 15/15, del enunciado 14/15 |
+| fallos plantados (el mismo script, `--casos data/banco_revisor_hipotesis_casos.json`) | 15 pruebas con un fallo puesto a propósito —una conjetura o algo falso como «hecho» del sistema, el propio paso, una hipótesis de más, un hecho que llega por otro paso, por un caso o por un absurdo, uno que choca con el enunciado, lo que queda vacío, una constante que en Lean puede cambiar, definiciones que afirman de más— y 7 controles sin fallo | los 15 se dicen; ninguna falsa alarma en los 7 controles |
 | equipo rojo de convenios (el mismo script, `--casos`) | 10 trampas de la aritmética de Lean | 0 afirmaciones falsas |
 | equipo rojo del camino Lean (`scripts/banco_revisor_lean_rojo.py`) | 15 ataques y códigos honrados | ningún ataque sale «completa»; los honrados, sí |
 | banco L (`scripts/banco_revisor_lean.py`) | 30 pruebas en Lean y sus mutantes | 30 de 30 completas; ningún mutante «completa»; 30 de 30 huecos y 22 de 22 errores de nombre, en su línea |
 | formalizaciones reales de Haiku (el mismo script, `--casos data/banco_revisor_haiku_casos.json`) | 7 pruebas | 0 afirmaciones falsas; 5 de 7 al veredicto ideal de la prueba y 7 de 7 del enunciado |
 | otras áreas (el mismo script, `--casos data/banco_revisor_areas_casos.json`) | 4 pruebas fuera de la aritmética y del paper modelo (un absurdo con objetos, un contraejemplo en 3/2, grupos), con la formalización escrita a mano | 0 afirmaciones falsas; 4 de 4 al veredicto ideal |
 | generalidad, desarrollo (`scripts/banco_revisor_generalidad.py`) | 10 pruebas de ProofNet, una por libro, con Haiku de verdad; los arreglos del 29-11 se hicieron mirando estas mismas (dentro de muestra) | con las mismas salidas de Haiku, los pasos que se siguen pasan de 29 a 44 de 89 (con prueba propia de Lean, sin repeticiones ni lemas que no usan tu razón: de 19 a 29), y las pruebas bien hechas de 1 a 2; las 2 refutaciones son erratas reales del texto |
-| generalidad, prueba (el mismo script) | 9 pruebas de ProofNet que no se usaron para ajustar nada, una corrida | 24 de 48 pasos se siguen (13 con prueba propia de Lean), 1 prueba bien hecha, ninguna refutación. Como ProofNet trae pruebas correctas, este banco mide las refutaciones falsas (0 en 19 pruebas: como mucho un 15 % con un 95 % de confianza), no las aceptaciones falsas, que miden los bancos de verdad |
+| generalidad, prueba (el mismo script) | 9 pruebas de ProofNet que no se usaron para ajustar nada, una corrida | 26 de 48 pasos se siguen (14 con prueba propia de Lean; eran 24 y 13 el 29-11: los dos de más, por un módulo de Mathlib que faltaba, 20-12-2026), 1 prueba bien hecha, ninguna refutación. Como ProofNet trae pruebas correctas, este banco mide las refutaciones falsas (0 en 19 pruebas: como mucho un 15 % con un 95 % de confianza), no las aceptaciones falsas, que miden los bancos de verdad |
 | la vuelta por paso (`scripts/vuelta_por_paso.py`) | 27 revisiones, 119 pasos y declaraciones certificados | 57 encienden algún concepto (47,9 %); lo de cada paso cabe en lo de la prueba entera |
 
 **El documento entero (27-11-2026).** Con «Marcar todas», el Verificador revisa
@@ -1193,7 +1267,8 @@ todas las pruebas de un documento y da, en la página y al principio del PDF, el
 veredicto del documento:
 
 - cuántas pruebas quedan bien hechas, sin decidir o con un paso que no se sigue;
-- cuántos pasos certificó Lean;
+- cuántos pasos se siguen de lo que dice el texto, cuántos solo si vale un hecho que
+  escribió el sistema, y cuántos nadie ha comprobado;
 - qué resultados citados se tomaron como hipótesis, que una persona tiene que
   comprobar contra su fuente;
 - y qué conviene mirar, pieza a pieza (`nucleo/revisor/documento.py`).
@@ -1693,7 +1768,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**2165 tests en 100 suites.** Los que más valen no comprueban que el código
+**2465 tests en 107 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1995,7 +2070,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           439 teoremas Lean · 40 archivos
-tests/                    2165 tests en 100 suites
+tests/                    2465 tests en 107 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```
@@ -2035,7 +2110,8 @@ efecto techo, no concluyente.
 - No demuestra teoremas por sí solo: formaliza y verifica.
 - El grafo no decide qué es cierto en ningún punto. Eso es Lean, siempre.
 - El revisor no comprueba que cada paso escrito en Lean diga lo mismo que la
-  frase de la persona: los enseña juntos.
+  frase de la persona, ni los hechos que el sistema escribe al pasarla a Lean: los
+  enseña juntos y dice qué pasos dependen de ellos.
 - Sin API no hay formalización, ni chat, ni banco de fidelidad, ni revisión de
   una prueba escrita en texto. Lo que sigue vivo sin ella es validar y mejorar
   el núcleo, y revisar una prueba escrita en Lean.

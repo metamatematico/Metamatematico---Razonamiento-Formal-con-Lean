@@ -92,11 +92,9 @@ class TestCadaEnunciadoPorSuCuenta:
         import inspect
         from nucleo.core import Nucleo
         fuente = inspect.getsource(Nucleo._math_via_lean)
-        assert "if not solo_prueba and any(m in q_lower for m in _visual_only)" in fuente
-        assert "if not solo_prueba and any(m in q_lower for m in _review_markers)" in fuente
-        assert ("_is_definitional = (not solo_prueba\n"
-                "                            and any(m in q_lower for m in _definitional_markers))"
-                ) in fuente
+        assert "_pide = Peticion() if solo_prueba else que_pide(_escrito)" in fuente
+        assert "if _pide.clase == VISUAL:" in fuente and "if _pide.clase == REVISAR:" in fuente
+        assert "_is_definitional = _pide.clase == DEFINIR" in fuente
 
 
 def test_con_el_codigo_aceptado_no_se_dice_que_un_nombre_no_existe():

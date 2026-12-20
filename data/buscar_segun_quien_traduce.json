@@ -1,0 +1,1476 @@
+{
+ "fecha": "2026-12-20",
+ "n": 60,
+ "aciertos": {
+  "sin_traducir": 16,
+  "local": 44,
+  "correcta": 53,
+  "modelo": 52
+ },
+ "pares": {
+  "correcta contra local": {
+   "solo_la_primera": 9,
+   "solo_la_segunda": 0,
+   "p": 0.00391
+  },
+  "local contra sin_traducir": {
+   "solo_la_primera": 31,
+   "solo_la_segunda": 3,
+   "p": 0.0
+  },
+  "modelo contra local": {
+   "solo_la_primera": 8,
+   "solo_la_segunda": 0,
+   "p": 0.00781
+  },
+  "correcta contra modelo": {
+   "solo_la_primera": 1,
+   "solo_la_segunda": 0,
+   "p": 1.0
+  }
+ },
+ "modelo": "claude-haiku-5-5",
+ "modelo_que_contesto_el_local": 0,
+ "filas": [
+  {
+   "tema": "metric structure",
+   "es": "Demuestra que los números reales con la distancia |x-y| forman un espacio métrico",
+   "sin_traducir": {
+    "texto": "Demuestra que los números reales con la distancia |x-y| forman un espacio métrico",
+    "nombres": 4,
+    "acierta": false
+   },
+   "local": {
+    "texto": "It shows that real numbers with distance x-y form a metric space",
+    "nombres": 4,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove that the real numbers with the distance |x-y| form a metric space",
+    "nombres": 4,
+    "acierta": false
+   },
+   "modelo": {
+    "texto": "Prove that the real numbers with the distance |x-y| form a metric space",
+    "nombres": 4,
+    "acierta": false
+   }
+  },
+  {
+   "tema": "salient cone",
+   "es": "¿Qué es un cono saliente?",
+   "sin_traducir": {
+    "texto": "¿Qué es un cono saliente?",
+    "nombres": 2,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What's an outgoing cone?",
+    "nombres": 0,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "What is a salient cone?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is a pointed cone?",
+    "nombres": 1,
+    "acierta": false
+   }
+  },
+  {
+   "tema": "Knaster–Tarski theorem",
+   "es": "Demuestra el teorema de Knaster-Tarski",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de Knaster-Tarski",
+    "nombres": 1,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Prove the Knaster–Tarski theorem",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the Knaster-Tarski theorem",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Knaster-Tarski theorem",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Geometric series",
+   "es": "Demuestra que la serie geométrica converge si |r|<1",
+   "sin_traducir": {
+    "texto": "Demuestra que la serie geométrica converge si |r|<1",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves that the geometric series converges if r1",
+    "nombres": 6,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove that the geometric series converges if |r|<1",
+    "nombres": 6,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that the geometric series converges if |r|<1",
+    "nombres": 6,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Fatou's lemma",
+   "es": "Demuestra el lema de Fatou",
+   "sin_traducir": {
+    "texto": "Demuestra el lema de Fatou",
+    "nombres": 2,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Shows the motto of Fatou",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove Fatou's lemma",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove Fatou's lemma.",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "multiplicity",
+   "es": "¿Qué es la multiplicidad de una raíz de un polinomio?",
+   "sin_traducir": {
+    "texto": "¿Qué es la multiplicidad de una raíz de un polinomio?",
+    "nombres": 2,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is the multiplicity of a root of a polynomial?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is the multiplicity of a root of a polynomial?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is the multiplicity of a root of a polynomial?",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "unique factorisation domain (UFD)",
+   "es": "Demuestra que todo dominio de ideales principales es un dominio de factorización única",
+   "sin_traducir": {
+    "texto": "Demuestra que todo dominio de ideales principales es un dominio de factorización única",
+    "nombres": 3,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Proves that any mastery of major ideals is a single factoring domain",
+    "nombres": 3,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove that every principal ideal domain is a unique factorization domain",
+    "nombres": 5,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that every principal ideal domain is a unique factorization domain",
+    "nombres": 5,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "pullback of vector fields",
+   "es": "Define el pullback de campos vectoriales",
+   "sin_traducir": {
+    "texto": "Define el pullback de campos vectoriales",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Defines vector field pullback",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Define the pullback of vector fields",
+    "nombres": 7,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Define the pullback of vector fields",
+    "nombres": 7,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "algebraic elements",
+   "es": "¿Qué es un elemento algebraico sobre un cuerpo?",
+   "sin_traducir": {
+    "texto": "¿Qué es un elemento algebraico sobre un cuerpo?",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is an algebraic element on a body?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is an algebraic element over a field?",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is an algebraic element over a field?",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "the category of topological spaces",
+   "es": "¿Cómo se define la categoría de los espacios topológicos?",
+   "sin_traducir": {
+    "texto": "¿Cómo se define la categoría de los espacios topológicos?",
+    "nombres": 2,
+    "acierta": false
+   },
+   "local": {
+    "texto": "How is the category of topological spaces defined?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "How is the category of topological spaces defined?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "How is the category of topological spaces defined?",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "directional derivative",
+   "es": "¿Qué es la derivada direccional de una función?",
+   "sin_traducir": {
+    "texto": "¿Qué es la derivada direccional de una función?",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is the directional derivative of a function?",
+    "nombres": 5,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is the directional derivative of a function?",
+    "nombres": 5,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is the directional derivative of a function?",
+    "nombres": 5,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "change of variable",
+   "es": "Demuestra la fórmula del cambio de variable para integrales",
+   "sin_traducir": {
+    "texto": "Demuestra la fórmula del cambio de variable para integrales",
+    "nombres": 4,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves the variable change formula for integrals",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the change of variable formula for integrals",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the change of variables formula for integrals",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Fermat's theorem on sums of two squares",
+   "es": "Demuestra el teorema de Fermat sobre la suma de dos cuadrados",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de Fermat sobre la suma de dos cuadrados",
+    "nombres": 2,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Prove the Fermat's theorem on sums of two squares",
+    "nombres": 3,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove Fermat's theorem on sums of two squares",
+    "nombres": 3,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove Fermat's theorem on the sum of two squares",
+    "nombres": 3,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Cauchy sequence",
+   "es": "Demuestra que toda sucesión convergente es una sucesión de Cauchy",
+   "sin_traducir": {
+    "texto": "Demuestra que toda sucesión convergente es una sucesión de Cauchy",
+    "nombres": 3,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Proves that any converging succession is a succession of Cauchy",
+    "nombres": 3,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove that every convergent sequence is a Cauchy sequence",
+    "nombres": 3,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that every convergent sequence is a Cauchy sequence",
+    "nombres": 3,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "topology on a normed vector space",
+   "es": "Demuestra que en un espacio vectorial normado la suma y el producto por escalares son continuos",
+   "sin_traducir": {
+    "texto": "Demuestra que en un espacio vectorial normado la suma y el producto por escalares son continuos",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves that in a standard vector space the sum and product by scalars are continuous",
+    "nombres": 4,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove that in a normed vector space addition and scalar multiplication are continuous",
+    "nombres": 5,
+    "acierta": false
+   },
+   "modelo": {
+    "texto": "Prove that in a normed vector space the addition and the scalar multiplication are continuous.",
+    "nombres": 5,
+    "acierta": false
+   }
+  },
+  {
+   "tema": "Regularity lemma",
+   "es": "Enuncia el lema de regularidad de Szemerédi",
+   "sin_traducir": {
+    "texto": "Enuncia el lema de regularidad de Szemerédi",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Announce the motto of regularity of Szemerédi",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "State Szemerédi's regularity lemma",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "State the Szemerédi regularity lemma.",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "normal subgroup",
+   "es": "Demuestra que el núcleo de un homomorfismo es un subgrupo normal",
+   "sin_traducir": {
+    "texto": "Demuestra que el núcleo de un homomorfismo es un subgrupo normal",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves that the nucleus of a homomorphism is a normal subgroup",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove that the kernel of a homomorphism is a normal subgroup",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that the kernel of a homomorphism is a normal subgroup",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Sylvester's determinant theorem",
+   "es": "Demuestra la identidad de Sylvester para determinantes",
+   "sin_traducir": {
+    "texto": "Demuestra la identidad de Sylvester para determinantes",
+    "nombres": 5,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Demonstrates the identity of Sylvester for determinants",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove Sylvester's determinant identity",
+    "nombres": 7,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove Sylvester's determinant identity",
+    "nombres": 7,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "change of basis",
+   "es": "Demuestra la fórmula del cambio de base para la matriz de una aplicación lineal",
+   "sin_traducir": {
+    "texto": "Demuestra la fórmula del cambio de base para la matriz de una aplicación lineal",
+    "nombres": 7,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Shows the basic change formula for the matrix of a linear application",
+    "nombres": 4,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove the change of basis formula for the matrix of a linear map",
+    "nombres": 7,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the change of basis formula for the matrix of a linear map.",
+    "nombres": 7,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "ring morphisms",
+   "es": "¿Qué es un morfismo de anillos?",
+   "sin_traducir": {
+    "texto": "¿Qué es un morfismo de anillos?",
+    "nombres": 5,
+    "acierta": true
+   },
+   "local": {
+    "texto": "What is ring morphism?",
+    "nombres": 5,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is a ring homomorphism?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is a ring homomorphism?",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "orthogonal complement",
+   "es": "Demuestra que el complemento ortogonal de un subespacio es un subespacio",
+   "sin_traducir": {
+    "texto": "Demuestra que el complemento ortogonal de un subespacio es un subespacio",
+    "nombres": 4,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves that the orthogonal complement of a subspace is a subspace",
+    "nombres": 5,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove that the orthogonal complement of a subspace is a subspace",
+    "nombres": 5,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that the orthogonal complement of a subspace is a subspace",
+    "nombres": 5,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "higher-order derivatives of functions",
+   "es": "¿Cómo se definen las derivadas de orden superior de una función?",
+   "sin_traducir": {
+    "texto": "¿Cómo se definen las derivadas de orden superior de una función?",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "How are the higher-order derivatives of a function defined?",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "How are the higher-order derivatives of a function defined?",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "How are higher-order derivatives of a function defined?",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Chevalley-Warning theorem",
+   "es": "Demuestra el teorema de Chevalley-Warning",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de Chevalley-Warning",
+    "nombres": 2,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Prove the Chevalley-Warning theorem",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the Chevalley-Warning theorem",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Chevalley-Warning theorem",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "closed interval",
+   "es": "Demuestra que el intervalo cerrado [0,1] es compacto",
+   "sin_traducir": {
+    "texto": "Demuestra que el intervalo cerrado [0,1] es compacto",
+    "nombres": 5,
+    "acierta": false
+   },
+   "local": {
+    "texto": "It shows that the closed interval [0.1] is compact",
+    "nombres": 3,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove that the closed interval [0,1] is compact",
+    "nombres": 3,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that the closed interval [0,1] is compact",
+    "nombres": 3,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Lebesgue differentiation theorem",
+   "es": "Demuestra el teorema de diferenciación de Lebesgue",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de diferenciación de Lebesgue",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "It shows the differentiation theorem of Lebesgue",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the Lebesgue differentiation theorem",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Lebesgue differentiation theorem",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Vitali convergence theorem",
+   "es": "Enuncia el teorema de convergencia de Vitali",
+   "sin_traducir": {
+    "texto": "Enuncia el teorema de convergencia de Vitali",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Announce the convergence theorem of Vitali",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "State the Vitali convergence theorem",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "State the Vitali convergence theorem.",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "topological ring",
+   "es": "¿Qué es un anillo topológico?",
+   "sin_traducir": {
+    "texto": "¿Qué es un anillo topológico?",
+    "nombres": 6,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is a topological ring?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is a topological ring?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is a topological ring?",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Cantor’s Theorem",
+   "es": "Demuestra el teorema de Cantor: no hay función sobreyectiva de un conjunto en sus partes",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de Cantor: no hay función sobreyectiva de un conjunto en sus partes",
+    "nombres": 1,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Prove the Cantor's theorem : there is no superjective function of a set in its parts",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove Cantor's theorem: there is no surjective function from a set onto its power set",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove Cantor's theorem: there is no surjective function from a set to its power set.",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Carathéodory's theorem (measure theory)",
+   "es": "Demuestra el teorema de extensión de Carathéodory para medidas",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de extensión de Carathéodory para medidas",
+    "nombres": 6,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Prove the Carathéodory extension theorem for measurements",
+    "nombres": 3,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove the Carathéodory extension theorem for measures",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Carathéodory extension theorem for measures",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "omega-limit sets",
+   "es": "¿Qué es el conjunto omega-límite de un sistema dinámico?",
+   "sin_traducir": {
+    "texto": "¿Qué es el conjunto omega-límite de un sistema dinámico?",
+    "nombres": 1,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is the omega-limit set of a dynamic system?",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is the omega-limit set of a dynamical system?",
+    "nombres": 3,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is the omega-limit set of a dynamical system?",
+    "nombres": 3,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Distributions",
+   "es": "¿Qué es una distribución en el sentido de Schwartz?",
+   "sin_traducir": {
+    "texto": "¿Qué es una distribución en el sentido de Schwartz?",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is a distribution in the sense of Schwartz?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is a distribution in the sense of Schwartz?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is a distribution in the sense of Schwartz?",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "$C^k$ function",
+   "es": "¿Qué significa que una función sea de clase $C^k$?",
+   "sin_traducir": {
+    "texto": "¿Qué significa que una función sea de clase $C^k$?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "local": {
+    "texto": "What does it mean that a function is class $C^k$ ?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What does it mean for a function to be of class $C^k$?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What does it mean for a function to be of class $C^k$?",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "rank of a matrix",
+   "es": "Demuestra que el rango de una matriz es igual al de su traspuesta",
+   "sin_traducir": {
+    "texto": "Demuestra que el rango de una matriz es igual al de su traspuesta",
+    "nombres": 4,
+    "acierta": false
+   },
+   "local": {
+    "texto": "It shows that the range of a matrix is equal to that of its transposition.",
+    "nombres": 3,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove that the rank of a matrix equals that of its transpose",
+    "nombres": 5,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that the rank of a matrix is equal to that of its transpose",
+    "nombres": 5,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Descartes Rule of Signs",
+   "es": "Enuncia la regla de los signos de Descartes",
+   "sin_traducir": {
+    "texto": "Enuncia la regla de los signos de Descartes",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Announce the Descartes Signs Rule",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "State Descartes' rule of signs",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "State Descartes' rule of signs.",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Markov inequality",
+   "es": "Demuestra la desigualdad de Markov",
+   "sin_traducir": {
+    "texto": "Demuestra la desigualdad de Markov",
+    "nombres": 2,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Shows the inequality of Markov",
+    "nombres": 3,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove Markov's inequality",
+    "nombres": 3,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove Markov's inequality.",
+    "nombres": 3,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "smooth or analytic manifold (with boundary and corners)",
+   "es": "¿Qué es una variedad diferenciable?",
+   "sin_traducir": {
+    "texto": "¿Qué es una variedad diferenciable?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "local": {
+    "texto": "What is a Differentiable Variety?",
+    "nombres": 3,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "What is a differentiable manifold?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is a differentiable manifold?",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Kruskal–Katona theorem",
+   "es": "Demuestra el teorema de Kruskal-Katona",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de Kruskal-Katona",
+    "nombres": 1,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Prove the Kruskal-Katona theorem",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the Kruskal-Katona theorem",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Kruskal-Katona theorem",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Squeeze theorem",
+   "es": "Demuestra el teorema del sándwich para límites",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema del sándwich para límites",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Shows the Squeeze theorem for limits",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the squeeze theorem for limits",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the squeeze theorem for limits",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "LYM inequality",
+   "es": "Demuestra la desigualdad LYM",
+   "sin_traducir": {
+    "texto": "Demuestra la desigualdad LYM",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Shows inequality LYM",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the LYM inequality",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the LYM inequality",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Cantor's isomorphism theorem",
+   "es": "Demuestra que dos órdenes densos numerables sin extremos son isomorfos",
+   "sin_traducir": {
+    "texto": "Demuestra que dos órdenes densos numerables sin extremos son isomorfos",
+    "nombres": 1,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves that two numerable dense commands without extremes are isomorphic",
+    "nombres": 1,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove that any two countable dense orders without endpoints are isomorphic",
+    "nombres": 2,
+    "acierta": false
+   },
+   "modelo": {
+    "texto": "Prove that any two countable dense linear orders without endpoints are isomorphic.",
+    "nombres": 5,
+    "acierta": false
+   }
+  },
+  {
+   "tema": "orthogonality of characters",
+   "es": "Demuestra la ortogonalidad de los caracteres irreducibles de un grupo finito",
+   "sin_traducir": {
+    "texto": "Demuestra la ortogonalidad de los caracteres irreducibles de un grupo finito",
+    "nombres": 4,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Shows the orthogonality of the irreducible characters of a finite group",
+    "nombres": 6,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the orthogonality of the irreducible characters of a finite group",
+    "nombres": 6,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the orthogonality of the irreducible characters of a finite group",
+    "nombres": 6,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Kleene fixed-point theorem",
+   "es": "Demuestra el teorema del punto fijo de Kleene",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema del punto fijo de Kleene",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Prove the fixed point theorem of Kleene",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the Kleene fixed-point theorem",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Kleene fixed-point theorem",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "permutation group of a type",
+   "es": "¿Qué es el grupo de permutaciones de un conjunto?",
+   "sin_traducir": {
+    "texto": "¿Qué es el grupo de permutaciones de un conjunto?",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is the group of permutations of a set?",
+    "nombres": 4,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "What is the permutation group of a set?",
+    "nombres": 4,
+    "acierta": false
+   },
+   "modelo": {
+    "texto": "What is the permutation group of a set?",
+    "nombres": 4,
+    "acierta": false
+   }
+  },
+  {
+   "tema": "Fréchet-Riesz representation of the dual of a Hilbert space",
+   "es": "Demuestra el teorema de representación de Riesz en espacios de Hilbert",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de representación de Riesz en espacios de Hilbert",
+    "nombres": 6,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Displays the Riesz representation theorem in Hilbert spaces",
+    "nombres": 7,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the Riesz representation theorem in Hilbert spaces",
+    "nombres": 7,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Riesz representation theorem in Hilbert spaces",
+    "nombres": 7,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Schroeder-Bernstein Theorem",
+   "es": "Demuestra el teorema de Cantor-Schröder-Bernstein",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de Cantor-Schröder-Bernstein",
+    "nombres": 1,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Prove the Cantor's theorem -Schröder-Bernstein",
+    "nombres": 1,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove the Cantor–Schröder–Bernstein theorem",
+    "nombres": 1,
+    "acierta": false
+   },
+   "modelo": {
+    "texto": "Prove the Cantor-Schröder-Bernstein theorem",
+    "nombres": 1,
+    "acierta": false
+   }
+  },
+  {
+   "tema": "Borel-Cantelli lemma (difficult direction)",
+   "es": "Demuestra el lema de Borel-Cantelli",
+   "sin_traducir": {
+    "texto": "Demuestra el lema de Borel-Cantelli",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Shows the motto of Borel-Cantelli",
+    "nombres": 3,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove the Borel-Cantelli lemma",
+    "nombres": 3,
+    "acierta": false
+   },
+   "modelo": {
+    "texto": "Prove the Borel-Cantelli lemma",
+    "nombres": 3,
+    "acierta": false
+   }
+  },
+  {
+   "tema": "Heine–Cantor theorem",
+   "es": "Demuestra que toda función continua en un compacto es uniformemente continua",
+   "sin_traducir": {
+    "texto": "Demuestra que toda función continua en un compacto es uniformemente continua",
+    "nombres": 2,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves that every continuous function in a compact is uniformly continuous",
+    "nombres": 3,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "Prove that every continuous function on a compact set is uniformly continuous",
+    "nombres": 3,
+    "acierta": false
+   },
+   "modelo": {
+    "texto": "Prove that every continuous function on a compact set is uniformly continuous",
+    "nombres": 3,
+    "acierta": false
+   }
+  },
+  {
+   "tema": "direct product of groups",
+   "es": "Demuestra que el producto directo de dos grupos es un grupo",
+   "sin_traducir": {
+    "texto": "Demuestra que el producto directo de dos grupos es un grupo",
+    "nombres": 3,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves that the direct product of two groups is a group",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove that the direct product of two groups is a group",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that the direct product of two groups is a group",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "field of fractions of an integral domain",
+   "es": "¿Qué es el cuerpo de fracciones de un dominio de integridad?",
+   "sin_traducir": {
+    "texto": "¿Qué es el cuerpo de fracciones de un dominio de integridad?",
+    "nombres": 2,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is the body of fractions of a domain of integrity?",
+    "nombres": 0,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "What is the field of fractions of an integral domain?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is the field of fractions of an integral domain?",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "implicit function theorem",
+   "es": "Demuestra el teorema de la función implícita",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de la función implícita",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Prove the Implicit function theorem",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the implicit function theorem",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the implicit function theorem",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "group action",
+   "es": "¿Qué es una acción de un grupo sobre un conjunto?",
+   "sin_traducir": {
+    "texto": "¿Qué es una acción de un grupo sobre un conjunto?",
+    "nombres": 5,
+    "acierta": true
+   },
+   "local": {
+    "texto": "What is a group action on a set?",
+    "nombres": 5,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is a group action on a set?",
+    "nombres": 5,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is an action of a group on a set?",
+    "nombres": 5,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Lagrange's theorem (group theory)",
+   "es": "Demuestra el teorema de Lagrange para grupos finitos",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de Lagrange para grupos finitos",
+    "nombres": 6,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Prove the Lagrange theorem for finite groups",
+    "nombres": 7,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove Lagrange's theorem for finite groups",
+    "nombres": 7,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Lagrange theorem for finite groups",
+    "nombres": 7,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Fundamental theorem of algebra",
+   "es": "Demuestra el teorema fundamental del álgebra",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema fundamental del álgebra",
+    "nombres": 2,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Prove the Fundamental theorem of algebra",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the fundamental theorem of algebra",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the fundamental theorem of algebra",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "adjunction",
+   "es": "¿Qué es una adjunción entre funtores?",
+   "sin_traducir": {
+    "texto": "¿Qué es una adjunción entre funtores?",
+    "nombres": 3,
+    "acierta": true
+   },
+   "local": {
+    "texto": "What is an attachment between funtors?",
+    "nombres": 0,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "What is an adjunction between functors?",
+    "nombres": 3,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is an adjunction between functors?",
+    "nombres": 3,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "definable set",
+   "es": "¿Qué es un conjunto definible en lógica de primer orden?",
+   "sin_traducir": {
+    "texto": "¿Qué es un conjunto definible en lógica de primer orden?",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is a set definable in first order logic?",
+    "nombres": 2,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is a definable set in first-order logic?",
+    "nombres": 2,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is a definable set in first-order logic?",
+    "nombres": 2,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "unitary group",
+   "es": "Demuestra que las matrices unitarias forman un grupo",
+   "sin_traducir": {
+    "texto": "Demuestra que las matrices unitarias forman un grupo",
+    "nombres": 6,
+    "acierta": false
+   },
+   "local": {
+    "texto": "Proves that unitary matrices form a group",
+    "nombres": 7,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove that the unitary matrices form a group",
+    "nombres": 7,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove that the unitary matrices form a group",
+    "nombres": 7,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "measurable spaces",
+   "es": "¿Qué es un espacio medible?",
+   "sin_traducir": {
+    "texto": "¿Qué es un espacio medible?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "local": {
+    "texto": "What is a measurable space?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is a measurable space?",
+    "nombres": 4,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is a measurable space?",
+    "nombres": 4,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "arithmetic functions",
+   "es": "¿Qué es una función aritmética?",
+   "sin_traducir": {
+    "texto": "¿Qué es una función aritmética?",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What is an arithmetic function?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "What is an arithmetic function?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is an arithmetic function?",
+    "nombres": 1,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "Heine-Borel theorem (proper metric space version)",
+   "es": "Demuestra el teorema de Heine-Borel",
+   "sin_traducir": {
+    "texto": "Demuestra el teorema de Heine-Borel",
+    "nombres": 5,
+    "acierta": true
+   },
+   "local": {
+    "texto": "Prove the Heine–Borel theorem",
+    "nombres": 5,
+    "acierta": true
+   },
+   "correcta": {
+    "texto": "Prove the Heine-Borel theorem",
+    "nombres": 5,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "Prove the Heine-Borel theorem",
+    "nombres": 5,
+    "acierta": true
+   }
+  },
+  {
+   "tema": "W type",
+   "es": "¿Qué es un tipo W?",
+   "sin_traducir": {
+    "texto": "¿Qué es un tipo W?",
+    "nombres": 0,
+    "acierta": false
+   },
+   "local": {
+    "texto": "What's a W guy?",
+    "nombres": 0,
+    "acierta": false
+   },
+   "correcta": {
+    "texto": "What is a W type?",
+    "nombres": 1,
+    "acierta": true
+   },
+   "modelo": {
+    "texto": "What is a W-type?",
+    "nombres": 1,
+    "acierta": true
+   }
+  }
+ ]
+}

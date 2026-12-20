@@ -255,7 +255,9 @@ class TestRefutacion:
         import inspect
         fuente = inspect.getsource(Nucleo._math_via_lean)
         i = fuente.index('verification_status = "sin_teorema"')
-        bloque = fuente[i:i + 400]
+        # el bloque, hasta su última asignación: con una ventana fija de 400 caracteres, alargar
+        # la nota (19-12-2026: dice si se pidió una definición) dejaba la confianza fuera
+        bloque = fuente[i:fuente.index("\n", fuente.index("success_value", i))]
         assert "confidence    = 0.30" in bloque
         assert "success_value = 0.0" in bloque
 

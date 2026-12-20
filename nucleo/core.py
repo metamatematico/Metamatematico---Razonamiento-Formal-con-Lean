@@ -22,8 +22,10 @@ data/descartado.json.
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import re
 import logging
+import weakref
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional, Any, Callable
@@ -487,6 +489,29 @@ def _mathlib_ref_for(texto_normalizado: str) -> str:
             return ref
     return ""
 
+class _DeEstaConsulta:
+    """Un atributo del `Nucleo` que cada consulta ve por su cuenta.
+
+    EL NÚCLEO ES UNO PARA TODAS LAS PESTAÑAS (`st.cache_resource`), y cada consulta corre en
+    su hilo. Con un atributo corriente, el Verificador recorriendo un documento y el chat
+    abierto a la vez se pisaban «lo que escribió la persona»: uno podía acabar formalizando el
+    enunciado del otro, y el sello de Lean saldría en la pregunta equivocada (19-12-2026, la
+    revisión adversarial). Con una variable de contexto, cada hilo y cada tarea tienen la suya."""
+
+    def __init__(self, nombre: str, defecto=""):
+        self._valor = contextvars.ContextVar(nombre, default=None)
+        self._defecto = defecto
+
+    def __get__(self, nucleo, _clase=None):
+        if nucleo is None:
+            return self
+        v = self._valor.get()
+        return v[1] if v is not None and v[0]() is nucleo else self._defecto
+
+    def __set__(self, nucleo, valor) -> None:
+        self._valor.set((weakref.ref(nucleo), valor))
+
+
 class Nucleo:
     """
     Nucleo Logico Evolutivo.
@@ -510,6 +535,12 @@ class Nucleo:
         )
         print(response.content)
     """
+
+    #: lo que escribió la persona, quién lo tradujo y en qué idioma se le contesta: de cada
+    #: consulta, no del núcleo, que es uno para todas (`_DeEstaConsulta`)
+    _consulta_original = _DeEstaConsulta("consulta_original")
+    _traductor = _DeEstaConsulta("traductor")
+    _respuesta_en_espanol = _DeEstaConsulta("respuesta_en_espanol", False)
 
     def __init__(self, config: Optional[NucleoConfig] = None):
         """
@@ -1299,32 +1330,12 @@ class Nucleo:
             await self.initialize()
 
         # ── LA FRONTERA DEL IDIOMA ────────────────────────────────────────
-        # Los alumnos preguntan en español y TODO el aparato es inglés: las
-        # 3 839 palabras clave del grafo, los 183 433 hechos de Mathlib, los
-        # ejemplos few-shot de miniF2F y el propio Lean. La pregunta se traduce
-        # UNA VEZ, aquí, y de aquí en adelante el sistema trabaja en un idioma.
-        #
-        # Antes esto estaba a medias —el grafo veía inglés y el LLM seguía
-        # viendo español— y eso es peor que cualquiera de las dos opciones
-        # enteras: el bloque de contexto salía de una lectura inglesa de una
-        # pregunta que el modelo leía en español.
-        #
-        # El inglés pasa directo, y la notación va protegida: sin protección el
-        # traductor convierte `\sin x` en `\without x`, porque «sin» en español
-        # es una preposición.
+        # Los alumnos preguntan en español, y lo que se busca —los 183 433 hechos
+        # de Mathlib, sus mapas, los ejemplos few-shot de miniF2F— está en inglés.
+        # La pregunta se traduce UNA VEZ, más abajo (`_leer_en_ingles`), y SOLO PARA
+        # BUSCAR: qué se pide y qué se demuestra se lee en lo que escribió la persona.
         self._consulta_original = input_text
-        self._respuesta_en_espanol = False
-        try:
-            from nucleo.graph.traductor import al_ingles
-            input_text, _traducida = al_ingles(input_text)
-            self._respuesta_en_espanol = _traducida
-            if _traducida:
-                logger.info("consulta traducida es→en para el pipeline")
-        except Exception as exc:                  # noqa: BLE001
-            logger.debug("traductor no disponible: %s", exc)
 
-        # Actualizar contexto
-        self._state.context = input_text
         self._state.history.append({
             "role": "user",
             # el historial guarda LO QUE EL ALUMNO ESCRIBIO, no la traducción
@@ -1353,6 +1364,13 @@ class Nucleo:
         # llamadas al modelo; ver `nucleo/llm/contador.py::Gasto`.
         from nucleo.llm.contador import gasto_de_la_consulta
         with gasto_de_la_consulta() as _gasto:
+            # traducirla es parte de lo que cuesta atenderla
+            # (en una conversación, o con código Lean pegado, no hay nada que buscar
+            # que valga una llamada: la traduce el local)
+            input_text = await self._leer_en_ingles(
+                input_text, con_modelo=(accion is ActionType.RESPONSE
+                                        and self._is_mathematical(input_text)))
+            self._state.context = input_text
             response = await self._execute_action(Action(action_type=accion), input_text)
 
         # Actualizar historial
@@ -1381,6 +1399,32 @@ class Nucleo:
 
         self._apuntar_el_gasto(response, _gasto, _gasto_despues)
         return response
+
+    async def _leer_en_ingles(self, texto: str, con_modelo: bool = True) -> str:
+        """La consulta en inglés, PARA BUSCAR en lo que está en inglés. Deja en
+        `_traductor` quién la tradujo: el nombre de un modelo, "local" o "" (nadie).
+
+        Con `con_modelo` la traduce el que eligió la persona, en una llamada corta
+        (19-12-2026, propuesta del usuario; la medida, en `nucleo/graph/traductor.py`); sin
+        él, sin clave o si falla, el local. Se guarda: repetir la pregunta no la repite."""
+        from nucleo.graph import traductor as T
+        self._respuesta_en_espanol = T.es_espanol(texto)
+        self._traductor = ""
+        llm = self._llm if con_modelo and not getattr(self._llm, "is_demo", True) else None
+        clave = (texto, getattr(getattr(llm, "config", None), "model", ""))
+        hechas = self.__dict__.setdefault("_traducciones", {})
+        if clave not in hechas:
+            try:
+                hechas[clave] = await T.al_ingles_con(llm, texto)
+            except Exception as exc:              # noqa: BLE001
+                logger.debug("traductor no disponible: %s", exc)
+                return texto
+            while len(hechas) > 200:
+                hechas.pop(next(iter(hechas)))
+        ingles, self._traductor = hechas[clave]
+        if self._traductor:
+            logger.info("consulta traducida es→en para buscar (%s)", self._traductor)
+        return ingles
 
     @staticmethod
     def _apuntar_el_gasto(response, gasto, despues) -> None:
@@ -2132,7 +2176,13 @@ class Nucleo:
             content=resp.content,
             action_type=ActionType.ASSIST,
             confidence=0.85,
-            metadata={"mode": "document_review"},
+            # es la opinión del modelo: la página tiene que decirlo, como en la otra
+            # ruta sin Lean, y decir dónde la comprueba Lean
+            metadata={"mode": "document_review", "sin_verificacion_lean": True,
+                      "aviso_sin_lean": (
+                          "Es la lectura del modelo: Lean no comprobó ninguno de estos "
+                          "juicios. Para que Lean revise tu demostración paso a paso, usa "
+                          "**Revisar una demostración** en la página **Verificador**.")},
         )
 
     async def _math_via_lean(self, input_text: str,
@@ -2303,53 +2353,25 @@ class Nucleo:
 
         logger.debug(f"_math_via_lean: area={_area!r}, domain_tactic={_domain_tactic!r}")
 
-        # ── Clasificación del tipo de query ───────────────────────────────────
-        # Lean es siempre la fuente de verdad. Solo bypass para demostraciones
-        # EXPLÍCITAMENTE geométricas/visuales donde no hay código que verificar.
-        q_lower = self._normalize_text(input_text)
-
-        _visual_only = (
-            "demostracion geometrica", "demostracion visual", "prueba visual",
-            "prueba geometrica", "como lo haria euclides", "al estilo euclides",
-            "geometricamente como", "prueba sin palabras",
-        )
-        # `solo_prueba`: un enunciado sacado de un documento (`demostrar`) se
-        # formaliza y se demuestra siempre; las palabras de la frase no lo
-        # desvían a una explicación, a una revisión ni a un `#check`.
-        if not solo_prueba and any(m in q_lower for m in _visual_only):
-            return await self._math_educational_explanation(input_text, context)
-
-        # Peticion de revision de documento/paper ("encuentra los errores", etc.):
-        # NO es un objetivo unico para formalizar — es una revision sobre TODO
-        # el texto adjunto. Forzar _math_via_lean aqui hace que el LLM invente
-        # un unico teorema (a veces ajeno al pedido) y lo intente formalizar,
-        # en vez de listar los errores reales del documento completo.
-        _review_markers = (
-            "encuentra los errores", "encuentra errores", "busca los errores",
-            "busca errores", "errores que encuentres", "señala los errores",
-            "señala errores", "identifica los errores", "identifica errores",
-            "detecta los errores", "detecta errores", "que errores tiene",
-            "revisa el documento", "revisa el paper", "revisa el archivo",
-            "revisa este documento", "revisa este paper", "revisa este archivo",
-            "encuentra los fallos", "encuentra fallos", "encuentra problemas",
-            "find the errors", "find errors", "review this paper",
-            "review this document", "what errors",
-        )
-        if not solo_prueba and any(m in q_lower for m in _review_markers):
-            return await self._review_document_for_errors(input_text, context)
-
-        # Detectar queries definitionales: "qué es X", "define X", "explícame X"
+        # ── Qué se pide, leído en LO QUE ESCRIBIÓ LA PERSONA (19-12-2026) ─────
+        # Desde que la consulta se traduce (03-09-2026), las listas de palabras que
+        # había aquí —en español— se miraban sobre la traducción: «enuncia…» y
+        # «demostración visual» no casaban nunca. La regla y su medida, en
+        # `nucleo/peticion.py`. Un enunciado sacado de un documento (`solo_prueba`) se
+        # demuestra siempre: las palabras de la frase no lo desvían.
+        from nucleo.peticion import (DEFINIR, ENUNCIAR, REVISAR, VISUAL, Peticion,
+                                     que_pide)
+        _escrito = (getattr(self, "_consulta_original", "") or input_text or "").strip()
+        _pide = Peticion() if solo_prueba else que_pide(_escrito)
+        # una prueba dibujada no se formaliza: la explica el modelo, y se avisa
+        if _pide.clase == VISUAL:
+            return await self._math_educational_explanation(_escrito, context)
+        # revisar un texto no es UN objetivo que formalizar: por aquí el modelo inventaba
+        # un teorema, a veces ajeno a lo pedido, en vez de listar los errores
+        if _pide.clase == REVISAR:
+            return await self._review_document_for_errors(_escrito, context)
         # → Lean formaliza la DEFINICIÓN (no una prueba): #check, structure, class
-        _definitional_markers = (
-            "que es", "que son", "define ", "definicion de", "definir ",
-            "explicame", "explicar ", "que significa", "como funciona",
-            "que es un", "que es una", "que es el", "que es la",
-            "que son los", "que son las", "describe ", "descripcion de",
-            "what is", "what are", "definition of", "explain what",
-            "what does", "how does", "describe ",
-        )
-        _is_definitional = (not solo_prueba
-                            and any(m in q_lower for m in _definitional_markers))
+        _is_definitional = _pide.clase == DEFINIR
 
         # ── Paso 1: LLM formaliza → Lean 4 ──────────────────────────────────
         # Construir ejemplos few-shot relevantes (miniF2F)
@@ -2364,27 +2386,18 @@ class Nucleo:
             if _ref else ""
         )
 
-        # Detectar si el usuario solo quiere el enunciado (no la prueba)
-        _enunciar = any(w in q_norm for w in ("enuncia", "enunciar", "enunciado", "que dice", "que establece", "que afirma"))
-        _solo_enunciar_hint = (
-            "- The user only asks to STATE it, not to prove it. Write ONLY the `theorem` with `sorry` as the body; do not attempt a proof.\n"
-            if _enunciar else ""
-        )
-
-        # LO QUE EL ALUMNO ESCRIBIO, AL LADO DE LA TRADUCCION. El formalizador
-        # solo veia la traduccion automatica, y cuando esta se rompe no hay de
-        # donde recuperarlo: «Demiuestra el teorema de interpolación de
-        # lagranje» llego como «Demiisters the interpolation theorem of the
-        # farm» y el modelo contesto el teorema chino del resto (18-10-2026).
-        # El contexto del grafo se sigue construyendo sobre la traduccion; el
-        # original es solo para leer bien lo que se pregunta.
-        _original = (getattr(self, "_consulta_original", "") or "").strip()
-        _linea_original = (
-            f"The student's own words, before machine translation: «{_original}»\n"
-            "The statement above is a machine translation of them, and it can "
-            "break on names and misspelled words. If a word above makes no "
-            "mathematical sense, read the original.\n\n"
-            if _original and _original != (input_text or "").strip() else "")
+        # EL ENUNCIADO ES EL QUE ESCRIBIÓ LA PERSONA; LA TRADUCCIÓN, UNA AYUDA
+        # (19-12-2026). Iba al revés: primero la traducción como «Statement» y detrás sus
+        # palabras, «por si» la otra no tenía sentido. El modelo lee español, y la
+        # traducción local cambia las matemáticas en 27 de 100 enunciados («grupo de orden
+        # par» → «pair-order group»): se formalizaba eso. Antes aún, hasta el 18-10, solo
+        # veía la traducción, y «lagranje» llegó como «the farm».
+        _linea_traduccion = (
+            "Machine translation of it, made only to search the library: "
+            f"«{input_text}»\n"
+            "It may be wrong. Wherever the two disagree, the statement above is the "
+            "right one.\n\n"
+            if _escrito != (input_text or "").strip() else "")
 
         # ── Paso 1: Prompt de formalización — diferente para definiciones vs pruebas
         if _is_definitional:
@@ -2393,8 +2406,8 @@ class Nucleo:
             formalize_prompt = (
                 "Your only task is to write ONE Lean 4 code block that "
                 "formalizes the DEFINITION or shows the concept in Mathlib.\n\n"
-                f"Query: {input_text}\n\n"
-                + _linea_original
+                f"Query: {_escrito}\n\n"
+                + _linea_traduccion
                 + (f"Mathlib references for this topic:\n```lean\n{extra_ref}\n```\n\n"
                    if extra_ref else "")
                 + "MANDATORY instructions:\n"
@@ -2414,8 +2427,8 @@ class Nucleo:
             formalize_prompt = (
                 "Your only task is to write ONE Lean 4 code block (not several) "
                 "formalizing the following mathematical statement or question.\n\n"
-                f"Statement: {input_text}\n\n"
-                + _linea_original
+                f"Statement: {_escrito}\n\n"
+                + _linea_traduccion
                 + extra_ref
                 + (
                     f"Reference examples in Lean 4 (LeanWorkbook, real proofs):\n"
@@ -2427,7 +2440,6 @@ class Nucleo:
                 "- The code must be self-contained (with the required imports).\n"
                 "- If it is a claim, write it as a `theorem` or `lemma`.\n"
                 + _INSTRUCCION_SORRY
-                + _solo_enunciar_hint
                 + "- FORBIDDEN: taking the main claim as a hypothesis and concluding it trivially.\n"
                 "  FORBIDDEN EXAMPLE: `(h : a^2+b^2=c^2) : c^2=a^2+b^2 := h.symm` — a tautology.\n"
                 "- FORBIDDEN: a statement whose conclusion is `True`. It compiles and proves\n"
@@ -2688,6 +2700,8 @@ class Nucleo:
             from nucleo.grabacion import grabar
             grabar(consulta=input_text, codigo=lean_code, area=_area,
                    skills=(context or {}).get("relevant_skills", ()),
+                   extra={"original": _escrito[:1000],
+                          "traductor": getattr(self, "_traductor", "")},
                    # el que formalizó de verdad, no el de la configuración
                    modelo=getattr(getattr(self._llm, "config", None), "model", "")
                    or getattr(self.config.llm, "model", ""))
@@ -2911,6 +2925,11 @@ class Nucleo:
             # correcto. La unica lectura honesta es que no hay prueba.
             verification_status = "sin_teorema"
             verification_note = (
+                # se pidió una definición y al modelo se le pide que no pruebe nada: lo
+                # que Lean comprueba es que el concepto existe y de qué tipo es
+                "Lean aceptó el código: lo que nombra existe en Mathlib, con el tipo "
+                "que se ve. No hay ningún teorema porque no se pidió demostrar nada."
+                if _is_definitional else
                 "El código generado no contiene ningún teorema: Lean lo aceptó "
                 "porque es sintácticamente válido, pero no demuestra nada."
             )
@@ -3092,7 +3111,11 @@ class Nucleo:
                 # que hizo el verificador. Eso último interesa después, y en
                 # tres líneas.
                 "Escribe tu explicación con estas secciones, EN ESTE ORDEN:\n\n"
-                "## La demostración\n"
+                + ("## El enunciado\n"
+                   "[ES LO QUE TE PIDEN: el enunciado completo, con todas sus "
+                   "hipótesis, en notación matemática $...$, y después dicho en una "
+                   "frase.]\n\n" if _pide.clase == ENUNCIAR else "")
+                + "## La demostración\n"
                 "[EL ARGUMENTO MATEMÁTICO, paso a paso, como se lo explicarías "
                 "a alguien en una pizarra. Es la sección principal y la más "
                 "larga.\n"
@@ -3141,7 +3164,7 @@ class Nucleo:
                 "parcial":       f"**Lean 4 ~ — definición formalizada (parcial)** · área: `{_area}`",
                 "no_verificado": f"**Lean 4 ↯ — definición pendiente de ajuste Mathlib** · área: `{_area}`",
                 "refutado":      f"**Lean 4 ✓ — se verificó la NEGACIÓN del enunciado** · área: `{_area}`",
-                "sin_teorema":   f"**Lean 4 ⊘ — el código no contiene ningún teorema** · área: `{_area}`",
+                "sin_teorema":   f"**Lean 4 ✓ — el concepto existe en Mathlib; no hay nada demostrado** · área: `{_area}`",
                 "vacuo":         f"**Lean 4 ⊘ — el enunciado no dice nada (`True`)** · área: `{_area}`",
             }.get(verification_status,
                   f"**Lean 4 — {verification_status}** · área: `{_area}`")
@@ -3197,7 +3220,9 @@ class Nucleo:
                          "`True`: Lean lo acepta porque es verdadero, pero no "
                          "afirma nada sobre lo que preguntaste. Un sello de "
                          "verificado aquí sería engañoso.",
-                "sin_teorema": "❌ **No hay prueba.** El código generado no "
+                "sin_teorema": "ℹ️ **Pediste una definición, y una definición no se "
+                               "demuestra.**" if _is_definitional else
+                               "❌ **No hay prueba.** El código generado no "
                                "contiene ningún teorema — Lean lo aceptó por "
                                "ser sintácticamente válido, pero no demuestra "
                                "nada. Lo que sigue no tiene respaldo formal.",
@@ -3356,7 +3381,9 @@ class Nucleo:
                 # que hubo que reparar antes de compilar y los nombres que no
                 # estan en Mathlib.
                 consulta_original=getattr(self, "_consulta_original", "") or "",
-                traducida=bool(getattr(self, "_respuesta_en_espanol", False)),
+                traducida=bool(getattr(self, "_traductor", "")),
+                traductor=getattr(self, "_traductor", ""),
+                peticion=_pide,
                 modulos=list(mods or []),
                 reparacion=_reparacion_hecha,
                 # SI LEAN ACEPTÓ EL CÓDIGO, SUS NOMBRES EXISTEN (17-11-2026). El
@@ -5060,16 +5087,9 @@ class Nucleo:
         if not self._initialized:
             await self.initialize()
         self._consulta_original = enunciado
-        self._respuesta_en_espanol = False
-        texto = enunciado
-        try:
-            from nucleo.graph.traductor import al_ingles
-            texto, _traducida = al_ingles(enunciado)
-            self._respuesta_en_espanol = _traducida
-        except Exception as exc:                  # noqa: BLE001
-            logger.debug("traductor no disponible: %s", exc)
         from nucleo.llm.contador import Gasto, gasto_de_la_consulta
         with gasto_de_la_consulta() as _gasto:
+            texto = await self._leer_en_ingles(enunciado)
             response = await self._math_via_lean(texto, solo_prueba=True)
         self._apuntar_el_gasto(response, _gasto, Gasto())
         return response
@@ -5224,23 +5244,32 @@ class Nucleo:
     def traza_de_la_busqueda(self, texto: str) -> dict:
         """Lo que la búsqueda en el grafo hace con un texto, SIN modelo y SIN Lean.
 
-        Son los pasos del camino servido antes de la primera llamada al
-        modelo, en el mismo orden y con las mismas funciones: la traducción de
-        entrada (`al_ingles`), el área (`classify_query`), la revisión de la
+        Son los pasos del camino servido antes de la formalización, en el mismo
+        orden y con las mismas funciones: la traducción de entrada, el área (`classify_query`), la revisión de la
         notación, el decisor, la búsqueda en el grafo (`_find_relevant_context`)
         y, si el decisor la deja correr, los mapas de Mathlib. La página de
         visualizaciones la usa para enseñar «qué haría el sistema con este
         texto»: hasta el 14-11-2026 llamaba al emparejador con el texto SIN
         traducir, así que enseñaba una búsqueda que el chat no hace.
 
+        LA TRADUCCIÓN (19-12-2026): la del chat, si esta pregunta ya se hizo en la
+        sesión; si no, la del traductor local, que es gratis y peor que la del modelo.
+        `traductor` dice cuál, y la página lo enseña.
+
         Lo que viene después —la formalización, Lean y lo que Lean usó— no
         está aquí, porque no ha pasado: eso solo lo tiene una consulta real.
         """
         original = (texto or "").strip()
-        leida, traducida = original, False
+        leida, traductor = original, ""
         try:
-            from nucleo.graph.traductor import al_ingles
-            leida, traducida = al_ingles(original)
+            from nucleo.graph.traductor import LOCAL, al_ingles
+            leida, traductor = next(
+                (v for (t, _m), v in reversed(list(
+                    self.__dict__.get("_traducciones", {}).items()))
+                 if t.strip() == original and v[1]), (original, ""))
+            if not traductor:
+                leida, hecha = al_ingles(original)
+                traductor = LOCAL if hecha else ""
         except Exception as e:                                  # noqa: BLE001
             logger.debug("traductor no disponible: %s", e)
         from nucleo.multi_agent.specialized_agent import classify_query
@@ -5263,7 +5292,8 @@ class Nucleo:
         if "mapas_de_mathlib_en_el_prompt" in corre:
             self._con_mapas_de_mathlib(context, leida)
         return {
-            "original": original, "leida": leida, "traducida": bool(traducida),
+            "original": original, "leida": leida, "traducida": bool(traductor),
+            "traductor": traductor,
             "area": area, "contexto": context, "corre": sorted(corre),
             "grafos": self.grafos_de_la_consulta(context, None),
         }

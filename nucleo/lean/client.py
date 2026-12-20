@@ -27,6 +27,7 @@ from typing import Optional, Any
 import logging
 
 from nucleo.lean import constantes_usadas as _constantes_usadas
+from nucleo.lean import hipotesis_usadas as _hipotesis_usadas
 
 logger = logging.getLogger(__name__)
 
@@ -180,7 +181,7 @@ def _auditar_axiomas(result: "LeanResult", desde: int,
         linea = (m.get("pos") or {}).get("line", 0)
         (auditoria if linea >= desde else propios).append(m)
     completa = False
-    de_la_orden = []
+    de_la_orden, de_hipotesis = [], []
     for m in auditoria:
         texto = " ".join((m.get("data") or "").split())
         a = _AXIOMAS_DE.match(texto)
@@ -193,11 +194,15 @@ def _auditar_axiomas(result: "LeanResult", desde: int,
             result.rangos[r.group(1)] = (int(r.group(2)), int(r.group(3)))
         elif _constantes_usadas.es_de_la_orden(texto):
             de_la_orden.append(texto)
+        elif _hipotesis_usadas.es_de_la_orden(texto):
+            de_hipotesis.append(texto)
     result.auditoria_completa = completa
     # Lo que Lean usó, para decodificarlo al grafo. No toca el veredicto: si
     # la orden falla, el alumno pierde ese paso del panel y nada más.
     if de_la_orden:
         result.constantes = _constantes_usadas.leer(de_la_orden)
+    if de_hipotesis:
+        result.hipotesis = _hipotesis_usadas.leer(de_hipotesis)
     result.messages = propios
     errores_propios = any(m.get("severity") == "error" for m in propios)
     if (result.status == LeanResultStatus.ERROR and not errores_propios
@@ -279,6 +284,9 @@ class LeanResult:
     #: (10-11-2026; ver `nucleo/lean/constantes_usadas.py`). Lo decodifica al
     #: grafo `nucleo/graph/codificacion.py`. Vacío si la orden no corrió.
     constantes: dict[str, Any] = field(default_factory=dict)
+    #: qué hipótesis usó la prueba de cada teorema, por su sitio (19-12-2026; ver
+    #: `nucleo/lean/hipotesis_usadas.py`). Solo si se pidió; vacío si la orden no corrió
+    hipotesis: dict[str, Any] = field(default_factory=dict)
     #: si la auditoría de axiomas llegó a su marca final (20-11-2026). Sin ella,
     #: `axiomas` puede estar incompleto: una declaración que no aparece ahí no
     #: es una declaración sin axiomas, es una que no se miró.
@@ -1336,7 +1344,8 @@ class LeanClient:
         return code
 
     async def check_code(self, code: str, exigir_teorema: bool = True,
-                         mathlib_entero: bool = False, fiel: bool = False) -> LeanResult:
+                         mathlib_entero: bool = False, fiel: bool = False,
+                         hipotesis: bool = False) -> LeanResult:
         """
         Verificar codigo Lean arbitrario.
 
@@ -1354,6 +1363,9 @@ class LeanClient:
                 imports, añade `open Real` y mueve líneas. En el modo fiel solo
                 se añaden, al final, la auditoría, la orden de constantes y la
                 de rangos: las líneas de los mensajes son las de la persona.
+            hipotesis: preguntar además qué hipótesis usa la prueba de cada
+                teorema (19-12-2026, el revisor de pruebas). Va la última: si
+                falla, ni la auditoría ni las constantes se pierden.
 
         Returns:
             LeanResult con el estado de verificacion
@@ -1361,7 +1373,7 @@ class LeanClient:
         if mathlib_entero and not _MATHLIB_ENTERO.get():
             with con_mathlib_entero():
                 return await self.check_code(code, exigir_teorema=exigir_teorema,
-                                             fiel=fiel)
+                                             fiel=fiel, hipotesis=hipotesis)
         import time
         start = time.perf_counter()
 
@@ -1395,6 +1407,8 @@ class LeanClient:
         texto = compilado + "\n" + _AUDITORIA + "\n" + _constantes_usadas.ORDEN
         if fiel:
             texto += "\n" + _RANGOS
+        if hipotesis:
+            texto += "\n" + _hipotesis_usadas.ORDEN
 
         # Crear archivo temporal con el codigo, con saltos LF y escrito TAL CUAL
         # (`newline="\n"`): en modo texto, Windows añade un CR a cada salto, y un

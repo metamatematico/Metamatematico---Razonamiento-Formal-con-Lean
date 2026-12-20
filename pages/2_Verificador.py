@@ -50,7 +50,9 @@ def _cifras_del_grafo() -> dict:
 # ─── Estilo ───────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-.block-container { padding-top: 1.5rem; }
+/* ancha: aquí se compara tu frase con lo que dice Lean, lado a lado (19-12-2026: en los
+   700 px de siempre, la columna «Lo que dijo Lean» quedaba fuera de la vista) */
+[data-testid="stMainBlockContainer"].block-container { padding-top: 1.5rem; max-width: 1180px; }
 h1, h2, h3 { color: #c9d1d9; }
 .result-box {
     background: #131c2e; border: 1px solid #30363d;
@@ -403,6 +405,12 @@ def _pinta_dibujo_de_lean(dibujo: str) -> None:
         st.code(dibujo, language="dot")
 
 
+def _en_md(texto) -> str:
+    """Un texto que no es nuestro, dentro de Markdown: tal cual. `x_1 * x_2` salía en
+    cursiva y `$…$`, como una fórmula."""
+    return re.sub(r"([\\`*_{}\[\]<>()#+!|$~:-])", r"\\\1", str(texto or ""))
+
+
 _MODO_REVISAR = "Revisar una demostración"
 
 
@@ -428,7 +436,10 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
         llamada por prueba, como mucho dos; puedes corregir la lectura), otra
         llamada (como mucho dos) escribe en Lean la proposición de cada paso,
         Python monta las declaraciones y Lean dice si se sigue, si hay un
-        contraejemplo o si no lo decidió (los matices, en decidir.ESTADOS).
+        contraejemplo o si no lo decidió (los matices, en decidir.ESTADOS);
+      · al pasar la prueba a Lean, el sistema escribe hechos que el texto usa sin
+        demostrarlos: cada paso dice si depende de alguno y de cuál (19-12-2026,
+        `revisor/dependencias.py`; las tablas, en `revisor/presentar.py`).
     Todo acaba en un informe en PDF. El diseño: tmp/revisor_diseno.md."""
     import hashlib
     from datetime import datetime as _dt
@@ -437,8 +448,7 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
     from nucleo.explicabilidad import coste_en_palabras
     from nucleo.revisor import lectura as _lec
     from nucleo.revisor import pruebas_del_documento as _pdd
-    from nucleo.revisor.decidir import ESTADOS as _EST
-    from nucleo.revisor.decidir import frase_de_estructura as _frase_de_estructura
+    from nucleo.revisor import presentar as _pre
     from nucleo.revisor.informe import (VEREDICTO_ENUNCIADO, VEREDICTO_LEAN,
                                         VEREDICTO_PRUEBA, pdf_de_la_revision)
 
@@ -535,18 +545,29 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
     else:
         st.markdown(
             "Encontré **%d** enunciados con su prueba, sin usar ningún modelo. Marca los que "
-            "quieras revisar. Para cada uno: **1** · el modelo lee los pasos de la prueba "
-            "(una llamada; como mucho otra si su respuesta no sirve) y tú puedes corregir "
-            "esa lectura; **2** · otra llamada, con el mismo reintento, escribe en Lean lo "
-            "que dice cada paso, el revisor monta cada declaración con lo que el paso tiene "
-            "delante y Lean dice si se sigue, si encontró un contraejemplo o si no lo pudo "
-            "decidir; la tabla da los matices (por ejemplo, «no se sigue de lo que citas» o "
-            "«vacuo»). Si un paso sobre nociones que Mathlib no tiene no se sigue, una llamada "
-            "más (y otra solo si ese hecho no sirvió) escribe el hecho que tu texto usa ahí para unirlo con lo anterior; ese hecho "
-            "sale en el informe para que lo compruebes. Lean solo puede usar lo que Mathlib "
-            "tiene: un paso que se apoya en una "
-            "teoría que Mathlib no tiene puede salir «no se pudo escribir en Lean» o «Lean no "
-            "lo decidió», y eso no es un juicio sobre la prueba." % len(piezas))
+            "quieras revisar. Para cada uno:\n"
+            "1. **Leer.** El modelo saca de tu texto las hipótesis, lo que se quiere probar y "
+            "los pasos (una llamada; como mucho otra si su respuesta no sirve). Tú lo ves y lo "
+            "corriges antes de seguir.\n"
+            "2. **Escribir en Lean y comprobar.** Otra llamada, con el mismo reintento, escribe "
+            "en Lean lo que dice cada paso. El revisor monta cada declaración con lo que el paso "
+            "tiene delante, y Lean dice si se sigue, si encontró un contraejemplo o si no lo "
+            "pudo decidir; la tabla da los matices (por ejemplo, «no se sigue de lo que citas» "
+            "o «vacuo»).\n"
+            "3. **De qué depende.** Al pasar la prueba a Lean, el sistema escribe también los "
+            "hechos que tu texto usa o da por sabidos sin demostrarlos (F1, F2…). Lean los toma "
+            "como hipótesis y **nadie los comprueba**. Por eso cada paso dice de qué sale: «Se "
+            "sigue», «Se sigue si vale el hecho F2, que escribió el sistema» o «No comprobado», "
+            "si el paso es uno de esos hechos." % len(piezas))
+        with st.expander("Cuándo se hace otra llamada, y qué no puede decidir Lean"):
+            st.markdown(
+                "- Si un paso sobre nociones que Mathlib no tiene no se sigue, una llamada más "
+                "(y otra solo si ese hecho no sirvió) escribe el hecho que tu texto usa ahí "
+                "para unirlo con lo anterior. Sale en el informe, con su número, para que lo "
+                "compruebes.\n"
+                "- Lean solo puede usar lo que Mathlib tiene: un paso que se apoya en una teoría "
+                "que Mathlib no tiene puede salir «no se pudo escribir en Lean» o «Lean no lo "
+                "decidió», y eso no es un juicio sobre la prueba.")
         if ext == ".pdf":
             st.caption("Del PDF se lee texto plano: los exponentes y los subíndices se pierden "
                        "(x² puede salir «x2»). Si tienes el .tex, súbelo.")
@@ -591,6 +612,31 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
     def _texto_de(p: dict) -> str:
         return ("%s\n\nDemostración:\n%s" % (p["enunciado"], p["prueba"])).strip()
 
+    # SI SE CORTA LA RED, SE PARA (20-12-2026, el «visor»: el 18-12, con la red caída diez minutos,
+    # 47 pruebas seguidas salieron «Connection error.» y la página siguió con todas). Lo hecho se
+    # guarda; al pulsar otra vez el mismo botón se sigue por lo que falta, sin repetir lo hecho.
+    # Con `getattr`: una app que ya corría con la versión anterior de `lectura` no se cae
+    _corte = getattr(_lec, "es_corte_de_red", lambda _e: False)
+
+    def _de_red(r: dict) -> bool:
+        """¿Esta revisión no se hizo porque se cortó la conexión con el modelo?"""
+        return (r or {}).get("veredicto_prueba") == "no_se_pudo" and any(
+            _corte(((r or {}).get(c) or {}).get("error")) for c in ("lectura", "formal"))
+
+    def _aviso_de_corte(que: str) -> None:
+        c = estado.get("cortada") or {}
+        if c.get("que") != que:
+            return
+        n = int(c.get("faltan") or 0)
+        st.warning(
+            "**Se cortó la conexión con el modelo** al %s la prueba %s (%s). Para no gastar turnos "
+            "en vano, la página paró ahí, y lo hecho hasta entonces está guardado. Cuando vuelva la "
+            "conexión, pulsa otra vez «%s»: seguirá por %s, sin repetir lo hecho."
+            % ("leer" if que == "lectura" else "escribir en Lean", c.get("en"),
+               " ".join(str(c.get("error") or "")[:160].split()),
+               "1 · Leer los pasos" if que == "lectura" else "2 · Escribir en Lean y comprobar",
+               "la que falta" if n == 1 else "las %d que faltan" % n))
+
     # LO QUE YA SE REVISÓ Y SE PERDIÓ DE LA PÁGINA (07-12-2026). Cada revisión se graba
     # en disco al terminar (`texto._grabar`), pero la página solo enseñaba las de ESTA
     # sesión: un documento de 24 pruebas tardó 2 h 15 min, el navegador perdió la
@@ -632,6 +678,7 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                          key="_rev_recuperar_%s" % clave[:10]):
                 for n, (_ts, _r) in _guardadas.items():
                     estado["revisiones"][str(n)] = _r
+                    estado.setdefault("fechas", {})[str(n)] = _cuando(_ts)
                 st.session_state["_rev_estado"] = estado
                 st.rerun()
 
@@ -650,10 +697,19 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
     if st.button("📖 1 · Leer los pasos de las %d marcadas" % len(marcadas),
                  disabled=sin_modelo or not marcadas, key="_rev_leer",
                  help="Una llamada al modelo por prueba (como mucho dos, si la primera "
-                      "respuesta no sirve). Luego puedes corregir la lectura."):
+                      "respuesta no sirve, y una más si se corta la conexión). Luego puedes "
+                      "corregir la lectura."):
         nucleo = _nucleo_listo()
         barra = st.progress(0.0)
+        # SI LA VEZ ANTERIOR SE CORTÓ LA RED, SE SIGUE: se saltan las leídas EN ESA TANDA, no las de
+        # antes (la persona pudo cambiar algo entre medias; los revisores, 20-12-2026)
+        _seguir = (estado.get("cortada") or {}).get("que") == "lectura"
+        if not _seguir:
+            estado["tanda_lectura"] = []
+        estado.pop("cortada", None)
         for k, p in enumerate(marcadas):
+            if _seguir and str(p["numero"]) in estado.get("tanda_lectura", []):
+                continue                    # leída en esta tanda, antes del corte
             barra.progress(k / len(marcadas), text="Leyendo la prueba %d…" % p["numero"])
             # LO QUE VA DELANTE EN EL DOCUMENTO (28-11-2026): sus definiciones y supuestos
             # generales no están en la pieza. Desde el 29-11, también el principio del
@@ -663,9 +719,17 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
             lect = _lec.leer_sync(nucleo, _texto_de(p), "%s · %s" % (fname, p["titulo"]),
                                   contexto=_lec.contexto_de(
                                       _pdd.texto_limpio(texto, es_latex), _ini))
+            if _corte(lect.error):
+                # un corte no trae nada: no pisa la lectura que hubiera
+                estado["cortada"] = {"que": "lectura", "en": p["numero"], "error": lect.error,
+                                     "faltan": len(marcadas) - k}
+                break
             estado["lecturas"][str(p["numero"])] = lect.a_dict()
-        barra.progress(1.0, text="Leídas.")
+            estado.setdefault("tanda_lectura", []).append(str(p["numero"]))
+        barra.progress(1.0, text="Parada: se cortó la conexión." if estado.get("cortada")
+                       else "Leídas.")
         st.session_state["_rev_estado"] = estado
+    _aviso_de_corte("lectura")
 
     listas = [p for p in marcadas if str(p["numero"]) in estado["lecturas"]]
     corregidas = {}
@@ -675,27 +739,52 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
         if lect.get("error"):
             st.error(lect["error"])
             continue
-        st.caption("Así leyó el modelo tu prueba. Corrige lo que no diga lo que escribiste "
-                   "—la clase, lo que afirma, tu razón, qué usa— antes de mandarla a Lean. "
-                   "«Supone» abre un caso, un absurdo o la hipótesis de inducción y no se juzga.")
+        # EL ENUNCIADO, ANTES QUE LOS PASOS (19-12-2026): lo que se demuestra es lo que se
+        # leyó. Con una hipótesis de menos, «verdadero» era de otro enunciado, y la página
+        # no lo enseñaba. Las claves llevan la lectura: si se lee otra vez, lo corregido
+        # sobre la de antes no se aplica a la nueva
+        _que = hashlib.sha1(repr([lect.get("hipotesis"), lect.get("conclusion"),
+                                  lect["pasos"]]).encode("utf-8")).hexdigest()[:8]
+        _clave_de = "%s_%s_%s" % (clave[:10], p["numero"], _que)
+        st.caption("**El enunciado, tal como lo leyó el modelo.** Es lo que se va a escribir en "
+                   "Lean y a demostrar: si falta una hipótesis, añádela en la última fila; si "
+                   "una no dice lo que escribiste, corrígela; si sobra, vacíala.")
+        _hips = st.data_editor(
+            _pd_.DataFrame([{"id": h["id"], "dice": h["dice"],
+                             "sale de": _lec.de_donde_sale(h)}
+                            for h in lect.get("hipotesis") or []],
+                           columns=["id", "dice", "sale de"], dtype="object"),
+            key="_rev_hips_" + _clave_de, hide_index=True, width="stretch", num_rows="dynamic",
+            disabled=["id", "sale de"],
+            column_config={"dice": st.column_config.TextColumn("hipótesis", width="large")})
+        _concl = st.text_area("Lo que se quiere probar", value=lect.get("conclusion") or "",
+                              key="_rev_concl_" + _clave_de, height=80)
+        st.caption("**Los pasos.** Corrige lo que no diga lo que escribiste —la clase, lo que "
+                   "afirma, tu razón, qué usa— antes de mandarla a Lean. «Supone» abre un caso, "
+                   "un absurdo o la hipótesis de inducción y no se juzga. «Queda sin decir» es "
+                   "lo que el modelo echó en falta al leer: si el paso lo necesita, escríbelo en "
+                   "«hechos»; si no, puede que lo escriba el sistema.")
         df = _pd_.DataFrame([{
             "id": x["id"], "clase": x["clase"], "dentro_de": x.get("dentro_de", ""),
             "afirma": x["afirma"], "porque": x.get("porque", ""),
             "hechos": "; ".join(x.get("hechos") or []), "usa": ", ".join(x.get("usa") or []),
+            "queda sin decir": x.get("implicito", ""),
             "cita": x.get("cita", ""), "avisos": " | ".join(x.get("problemas") or [])}
             for x in lect["pasos"]])
         editado = st.data_editor(
-            df, key="_rev_editor_%s_%s" % (clave[:10], p["numero"]), hide_index=True,
-            width="stretch", disabled=["id", "cita", "avisos"],
+            df, key="_rev_editor_" + _clave_de, hide_index=True,
+            width="stretch", disabled=["id", "queda sin decir", "cita", "avisos"],
             column_config={"clase": st.column_config.SelectboxColumn(
                 "clase", options=list(_lec.CLASES), required=True)})
         # cada paso parte del original: la tabla no tiene su subclase (absurdo,
         # caso…), y rehacerlo desde ella la perdía (la revisión adversarial, 21-11)
-        corregidas[str(p["numero"])] = _lec.corregida(lect, editado.to_dict("records"))
+        corregidas[str(p["numero"])] = _lec.corregida(lect, editado.to_dict("records"),
+                                                      _hips.to_dict("records"), _concl)
 
     if listas and st.button("🔬 2 · Escribir en Lean y comprobar", type="primary",
                             key="_rev_comprobar", disabled=sin_modelo,
-                            help="Una llamada al modelo por prueba (como mucho dos) para "
+                            help="Una llamada al modelo por prueba (como mucho dos, y una más "
+                                 "si se corta la conexión) para "
                                  "escribir en Lean lo que dice cada paso; el revisor monta las "
                                  "declaraciones y Lean las decide. Si un paso sobre nociones "
                                  "abstractas no se sigue, una llamada más escribe el hecho "
@@ -705,9 +794,15 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
         from nucleo.revisor.texto import revisar_texto_sync
         nucleo = _nucleo_listo()
         barra = st.progress(0.0)
+        _seguir = (estado.get("cortada") or {}).get("que") == "comprobar"
+        if not _seguir:
+            estado["tanda_comprobar"] = []
+        estado.pop("cortada", None)
         for k, p in enumerate(listas):
             if str(p["numero"]) not in corregidas:
                 continue
+            if _seguir and str(p["numero"]) in estado.get("tanda_comprobar", []):
+                continue                    # comprobada en esta tanda, antes del corte
             barra.progress(k / len(listas),
                            text="Prueba %d: escribiendo los pasos en Lean y comprobando…"
                                 % p["numero"])
@@ -719,13 +814,34 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                                          lectura=lect, citables=_pdd.enunciados_citados(
                                              p.get("prueba") or "", piezas, p))
             except Exception as e:                              # noqa: BLE001
+                if _corte(e):
+                    estado["cortada"] = {"que": "comprobar", "en": p["numero"], "error": str(e),
+                                         "faltan": len(listas) - k}
+                    break
                 # una prueba que falla no se lleva las demás (la revisión adversarial)
                 st.error("Prueba %d: la revisión falló (%s). Sigo con las demás."
                          % (p["numero"], " ".join(str(e).split())[:200]))
                 continue
-            estado["revisiones"][str(p["numero"])] = rev.a_dict()
-        barra.progress(1.0, text="Hecho.")
+            _r = rev.a_dict()
+            if _de_red(_r):
+                # un corte no trae nada: no pisa la revisión que hubiera (ni la tapa al recuperar)
+                estado["cortada"] = {"que": "comprobar", "en": p["numero"], "faltan": len(listas) - k,
+                                     "error": ((_r.get("formal") or {}).get("error")
+                                               or (_r.get("lectura") or {}).get("error"))}
+                break
+            estado["revisiones"][str(p["numero"])] = _r
+            estado.setdefault("tanda_comprobar", []).append(str(p["numero"]))
+            _enl = [a for a in (_r.get("formal") or {}).get("avisos") or []
+                    if str(a).startswith("No se escribieron los hechos que unen") and _corte(a)]
+            if _enl:
+                # G12: la revisión vale, pero la red se cortó en la pasada de enlace: se para aquí
+                estado["cortada"] = {"que": "comprobar", "en": p["numero"],
+                                     "faltan": len(listas) - k - 1, "error": _enl[0]}
+                break
+        barra.progress(1.0, text="Parada: se cortó la conexión." if estado.get("cortada")
+                       else "Hecho.")
         st.session_state["_rev_estado"] = estado
+    _aviso_de_corte("comprobar")
 
     hechas = [(p, estado["revisiones"][str(p["numero"])]) for p in piezas
               if str(p["numero"]) in estado["revisiones"]]
@@ -733,7 +849,46 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
         return
     st.markdown("### Lo que dijo Lean")
     st.caption("Lo que está comprobado es el código de Lean. Que cada paso escrito en Lean "
-               "diga lo mismo que tu frase no lo comprueba nadie: compáralos en la tabla.")
+               "diga lo mismo que tu frase no lo comprueba nadie: compáralos en la tabla. "
+               "Tampoco los hechos que escribió el sistema (F1, F2…): cada paso dice si depende "
+               "de alguno.")
+    # LO REVISADO ANTES DEL 19-12-2026 no dice de qué depende cada paso. Se lee en el fichero
+    # que Lean ya comprobó: ni el modelo ni la API intervienen
+    from nucleo.revisor.texto import por_leer as _por_leer
+    _viejas = [(p, r) for p, r in hechas if _por_leer(r)]
+    if _viejas:
+        with st.container(border=True):
+            st.markdown(
+                "**%s no dice%s si un paso se apoya en un hecho que escribió el sistema** (%s de "
+                "antes del 19-12-2026, o Lean no terminó esa lectura). Lean lo puede leer en el "
+                "fichero que ya comprobó: no usa ningún modelo ni gasta API, y tarda de 15 a 40 "
+                "segundos por prueba."
+                % (("Una de estas revisiones", "", "es") if len(_viejas) == 1 else
+                   ("%d de estas revisiones" % len(_viejas), "n", "son")))
+            if st.button("🔎 Leer de qué depende cada paso (%d)" % len(_viejas),
+                         key="_rev_releer_%s" % clave[:10]):
+                from nucleo.revisor.texto import releer_sync
+                barra, _sin = st.progress(0.0), []
+                for k, (p, r) in enumerate(_viejas):
+                    barra.progress(k / len(_viejas),
+                                   text="Lean está leyendo la prueba %d…" % p["numero"])
+                    try:
+                        _nueva = releer_sync(
+                            r, _texto_de(p), "%s · %s" % (fname, p["titulo"]),
+                            de=(estado.get("fechas") or {}).get(str(p["numero"]), ""))
+                    except Exception as e:                      # noqa: BLE001
+                        logging.getLogger(__name__).warning("releer: %s", e)
+                        _nueva = None
+                    if _nueva is None:
+                        _sin.append(p["titulo"] or "Prueba %d" % p["numero"])
+                    else:
+                        estado["revisiones"][str(p["numero"])] = _nueva.a_dict()
+                estado["sin_releer"] = _sin
+                st.session_state["_rev_estado"] = estado
+                st.rerun()
+    if estado.get("sin_releer"):
+        st.warning("Lean no terminó de leer %s: queda como estaba, sin decir de qué depende "
+                   "cada paso. Puedes volver a intentarlo." % ", ".join(estado["sin_releer"]))
     if len(hechas) > 1:
         # el veredicto del documento, desde las decisiones de Lean (`revisor/documento.py`).
         # CON OTRO NOMBRE (28-11-2026): como `_doc` pisaba al `nucleo.documento` del principio
@@ -747,10 +902,9 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                 st.markdown("- " + _fr)
             st.dataframe(_pd_.DataFrame([{
                 "Prueba": f["titulo"],
-                "Pasos que se siguen": "%d de %d%s" % (
-                    f["certificados"], f["pasos"],
-                    " (%d con un hecho de enlace)" % len(f["con_enlace"])
-                    if f.get("con_enlace") else ""),
+                # separados (19-12-2026): los que salen de tu texto, los que valen si vale un
+                # hecho del sistema y los que SON uno de esos hechos
+                "Pasos que se siguen": _docrev.en_palabras(f),
                 # el mismo título que el PDF y el recuadro de la prueba (29-11-2026)
                 "La prueba": (_docrev.titulo_condicionado(f)
                               or VEREDICTO_PRUEBA.get(f["prueba"], ("—",)))[0],
@@ -764,87 +918,109 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                     st.markdown("- **%s**: %s" % (_t, _f))
     from nucleo.revisor.informe import titulo_de_la_prueba as _titulo_de_la_prueba
     for p, rev in hechas:
-        titulo, _c = _titulo_de_la_prueba(rev)
-        pinta = {"bien_hecha": st.success, "no_se_sigue": st.info}.get(
-            rev["veredicto_prueba"], st.warning)
-        # «bien hecha» SOLO gracias a hechos de enlace: en ámbar y con la condición delante
-        from nucleo.revisor.documento import hechos_de as _hechos_de
-        con_hechos = rev["veredicto_prueba"] == "bien_hecha" and _hechos_de(rev)
-        if con_hechos:
-            pinta = st.warning
-        # el título con su condición, si la tiene («relativa a lo que cita…», 29-11-2026)
-        con_condicion = con_hechos or (rev["veredicto_prueba"] == "bien_hecha" and titulo
-                                       != VEREDICTO_PRUEBA["bien_hecha"][0])
+        # el título y su color, los del PDF: «bien hecha» que solo lo es si vale un hecho del
+        # sistema, en ámbar y con la condición delante
+        titulo, _color = _titulo_de_la_prueba(rev)
+        pinta = {"verde": st.success, "azul": st.info}.get(_color, st.warning)
         with st.container(border=True):
             st.markdown("**%s**" % p["titulo"])
-            pinta(("**%s.** " % titulo if con_condicion else "") + rev["resumen"])
+            _dicho = _pre.frases_del_resumen(rev)
+            _primera = _dicho[0] if _dicho else ""
+            # «Un paso no se sigue. Un paso no se sigue: el p1…»: el título, una vez
+            pinta(_en_md(_primera) if _primera.startswith(titulo) else
+                  "**%s.** %s" % (_en_md(titulo), _en_md(_primera)))
+            if _dicho[1:]:
+                st.markdown("\n".join("- " + _en_md(x) for x in _dicho[1:]))
             st.markdown("**El enunciado:** %s." % VEREDICTO_ENUNCIADO.get(
                 rev["veredicto_enunciado"], "—"))
             _f = rev.get("formal") or {}
             for _a in _f.get("avisos") or []:
                 st.warning(_a)
-            if _f.get("citados") or _f.get("abstractos"):
-                from nucleo.revisor.enlace import es_hecho as _es_hecho
-                _n_enl = sum(1 for _c in _f.get("citados") or []
-                             if _es_hecho(_c[0], _c[2] if len(_c) > 2 else ""))
-                with st.expander("Lo que la prueba toma de fuera (%d nociones abstractas, "
-                                 "%d resultados citados%s)" % (
-                                     len(_f.get("abstractos") or []),
-                                     len(_f.get("citados") or []) - _n_enl,
-                                     ", %d hechos escritos por el sistema" % _n_enl
-                                     if _n_enl else ""),
-                                 expanded=bool(_n_enl)):
-                    st.caption("Mathlib no tiene estas nociones: aquí son abstractas, y lo "
-                               "citado entra como hipótesis. Lean comprueba la lógica de la "
-                               "prueba relativa a ellas, no los resultados citados."
-                               + (" Los «hecho del texto», «hecho estándar» y «enlace de pX» "
-                                  "los escribió el sistema desde tu texto: Lean no los "
-                                  "comprueba; comprueba tú que dicen lo que el texto quería."
-                                  if _n_enl else ""))
-                    st.dataframe(_pd_.DataFrame(
-                        [{"Nombre": a["nombre"], "En Lean": a["tipo"], "Qué es": "noción abstracta"}
-                         for a in _f.get("abstractos") or []]
-                        + [{"Nombre": c[0], "En Lean": c[1],
-                            "Qué es": (c[2] if len(c) > 2 and c[2] else "citado")}
-                           for c in _f.get("citados") or []]),
-                        hide_index=True, width="stretch")
+            # EL ENUNCIADO, LADO A LADO (19-12-2026): lo que Lean demuestra es lo de la derecha
+            _lado = _pre.enunciado(rev)
+            for _a in _lado["avisos"]:
+                st.warning(_a)
+            if _lado["filas"]:
+                with st.expander("El enunciado: el tuyo y el de Lean",
+                                 expanded=bool(_lado["avisos"]) or len(hechas) == 1):
+                    st.caption("Lean comprueba lo de la derecha. Que diga lo mismo que tu texto no "
+                               "lo comprueba nadie: compáralos tú.")
+                    for _x in _lado["filas"]:
+                        _izq, _der = st.columns(2)
+                        _izq.markdown("**%s**" % _x["id"])
+                        _izq.text(_x["tuyo"] or "— %s" % _x["aviso"])
+                        if _x["lean"]:
+                            _der.code(_x["lean"], language="lean", wrap_lines=True)
+                        else:
+                            _der.warning(_x["aviso"])
+            # LO QUE SE TOMA SIN COMPROBAR, CON SU LEAN ENTERO: una tabla lo cortaba, y es lo
+            # que una persona tiene que leer para saber qué vale
+            _fuera = _pre.de_fuera(rev)
+            _hechos = [x for x in _fuera if x["clase"] in ("hecho", "de_mas")]
+            _usados = [x for x in _hechos if x["lo_usan"] is None or x["lo_usan"]]
+            _citas = [x for x in _fuera if x["clase"] == "cita"]
+            _supuestas = [x for x in _fuera if x["clase"] == "estructura"]
+            _nociones = [x for x in _fuera if x["clase"] == "abstracta"]
+            if _fuera:
+                with st.expander(
+                        "Lo que la prueba toma de fuera sin comprobar (%s)" % ", ".join(
+                            "%d %s" % (len(xs), uno if len(xs) == 1 else varios)
+                            for xs, uno, varios in (
+                                (_usados, "hecho que escribió el sistema", "hechos que escribió "
+                                 "el sistema"), (_citas, "resultado citado", "resultados citados"),
+                                (_supuestas, "estructura supuesta", "estructuras supuestas"),
+                                (_nociones, "noción abstracta", "nociones abstractas")) if xs),
+                        expanded=bool(_usados)):
+                    for _cab, _xs in (
+                            ("**Los escribió el sistema al pasar tu prueba a Lean.** Comprueba que "
+                             "dicen lo que tu texto quería: si uno no vale, lo que sale de él "
+                             "tampoco.", _usados),
+                            ("**Los cita tu prueba.** La cita es tuya, pero cómo está escrita en "
+                             "Lean lo puso el sistema: compárala con su fuente.", _citas),
+                            ("**Las supuso el sistema.** Sin ellas tu prueba no se podía ni "
+                             "escribir en Lean; tu texto no las nombra.", _supuestas)):
+                        if _xs:
+                            st.markdown(_cab)
+                        for _x in _xs:
+                            st.markdown("**%s** %s  \n_%s · lo usa: %s_" % (
+                                _en_md(_x["numero"] or "·"), _en_md(_x["dice"]),
+                                _en_md(_x["que"]), _en_md(_pre.quien_lo_usa(_x))))
+                            st.code(_x["lean"], language="lean", wrap_lines=True)
+                    _sobran = [x for x in _hechos if x not in _usados]
+                    if _sobran:
+                        st.caption("También escribió, y ningún paso que se siga %s usa (no hace "
+                                   "falta comprobarlo%s): %s." % (
+                                       "lo" if len(_sobran) == 1 else "los",
+                                       "" if len(_sobran) == 1 else "s", "; ".join(
+                                           "%s, %s" % (x["numero"], _en_md(x["dice"]))
+                                           for x in _sobran)))
+                    if _nociones:
+                        st.markdown("**Nociones que Mathlib no tiene.** Aquí son abstractas —un "
+                                    "nombre y un tipo, sin definición—: Lean comprueba la lógica "
+                                    "de la prueba, no lo que son.")
+                        st.dataframe(_pd_.DataFrame(
+                            [{"Noción": x["nombre"], "En Lean": x["lean"]} for x in _nociones]),
+                            hide_index=True, width="stretch")
                     _rech = _f.get("enlaces_rechazados") or []
                     if _rech:
                         st.caption("Hechos que el sistema propuso para unir pasos y **no "
                                    "entraron**, con su motivo: "
                                    + " · ".join("%s: %s" % (x[0], " ".join(str(x[1]).split())[:200])
                                                 for x in _rech[:12]))
-            props = {k: (v.get("prop") if isinstance(v, dict) else "")
-                     for k, v in ((rev.get("formal") or {}).get("pasos") or {}).items()}
-            frases = {x["id"]: (x.get("cita") or x.get("afirma") or "")
-                      for x in (rev.get("lectura") or {}).get("pasos") or []}
-            filas = []
-            for pid, d in (rev.get("decisiones") or {}).items():
-                icono, rotulo = _EST.get(d["estado"], ("", d["estado"]))
-                porque = []
-                if d.get("testigo"):
-                    porque.append("contraejemplo: " + ", ".join(
-                        "%s = %s" % kv for kv in d["testigo"].items()))
-                if d.get("tactica") and d["estado"] != "no_decidido":
-                    porque.append("cerró con " + " ".join(d["tactica"].split()))
-                if d.get("nota"):
-                    porque.append(d["nota"])
-                # el pegamento, la inducción, el cierre de un caso: no son frases
-                # tuyas, y se dice qué son (antes, su id y «Tu frase» vacía)
-                filas.append({"Paso": pid,
-                              "Tu frase": (_frase_de_estructura(pid)
-                                           or frases.get(pid.partition(".r")[0], "")),
-                              "En Lean": props.get(pid, "") or (
-                                  (rev.get("formal") or {}).get("conclusion", "")
-                                  if pid == "pegamento" else
-                                  ((d.get("declaracion") or {}).get("prop") or "")),
-                              "Lo que dijo Lean": "%s %s%s" % (
-                                  icono, rotulo, " ✓" if d.get("certificado") else ""),
-                              "Por qué": "; ".join(porque),
-                              # la vuelta por paso (21-11-2026): solo de lo certificado
-                              "Conceptos del grafo": _conceptos_es(d.get("conceptos"))})
+            filas = [{"Paso": x["id"], "Tu frase": x["frase"], "En Lean": x["lean"],
+                      "Lo que dijo Lean": "%s %s" % (x["icono"], x["dicho"]),
+                      "De qué sale": x["sale_de"], "Por qué": x["por_que"],
+                      # la vuelta por paso (21-11-2026): solo de lo certificado
+                      "Conceptos del grafo": _conceptos_es(x["conceptos"])}
+                     for x in _pre.pasos(rev)]
             if filas:
-                st.dataframe(_pd_.DataFrame(filas), hide_index=True, width="stretch")
+                st.dataframe(
+                    _pd_.DataFrame(filas), hide_index=True, width="stretch", row_height=88,
+                    column_config={c: st.column_config.TextColumn(width=w) for c, w in (
+                        ("Paso", 95), ("Tu frase", 210), ("En Lean", 220),
+                        ("Lo que dijo Lean", 200), ("De qué sale", 190), ("Por qué", 260),
+                        ("Conceptos del grafo", 180))})
+                st.caption(_pre.leyenda(rev))
             _pinta_dibujo_de_lean(rev.get("dibujo") or "")
             if rev.get("fichero"):
                 with st.expander("El fichero que comprobó Lean"):

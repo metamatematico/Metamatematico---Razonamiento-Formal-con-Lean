@@ -1580,7 +1580,7 @@ with tab_estado:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "2165", "100 suites")
+    col3.metric("Tests", "2465", "107 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
@@ -1618,7 +1618,7 @@ with tab_consulta:
     elif _tr7:
         _graf7 = _tr7.get("grafos") or {}
         _entr7 = {"original": _tr7["original"], "leida": _tr7["leida"],
-                  "traducida": _tr7["traducida"]}
+                  "traducida": _tr7["traducida"], "traductor": _tr7.get("traductor", "")}
         _completa7 = False
     else:
         _graf7 = None
@@ -1640,8 +1640,14 @@ with tab_consulta:
                 "consulta en el chat y vuelve aquí para verla entera.")
     else:
         if _entr7.get("traducida") and _entr7.get("leida"):
-            st.markdown("**Escribiste:** %s  \n**El sistema leyó:** %s"
+            from nucleo.explicabilidad import quien_traduce as _quien7
+            st.markdown("**Escribiste:** %s  \n**Para buscar se leyó:** %s"
                         % (_entr7.get("original", ""), _entr7.get("leida", "")))
+            st.caption("Lo tradujo %s.%s"
+                       % (_quien7(_entr7.get("traductor", "")),
+                          "" if _completa7 or _entr7.get("traductor") != "local" else
+                          " Aquí no se gasta: en el chat traduce el modelo que elijas, así "
+                          "que la búsqueda puede encontrar más."))
         _b7 = _graf7.get("busqueda") or {}
         if not _dibuja7(_b7, "1 · La búsqueda: lo que activaron tus palabras",
                         "Los nodos que nombran tus palabras y los que el grafo les pone "

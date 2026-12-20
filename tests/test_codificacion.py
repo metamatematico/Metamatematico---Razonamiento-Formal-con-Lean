@@ -168,6 +168,19 @@ class TestLeerLaOrden:
         assert c["lemas"] == {"Subgroup.card_subgroup_dvd_card": ["Group", "Subgroup", "Nat"]}
         assert c["clases"] == {"Group": "I"}
 
+    def test_el_lema_que_simp_guarda_con_otro_nombre(self):
+        """`simp` usa `Nat.cast_nonneg` y en la prueba queda `Nat.cast_nonneg._simp_1`, un
+        nombre interno: se descartaba, y la prueba parecía no usar ningún teorema. La orden lo
+        pasa a su lema; lo auxiliar del propio fichero conserva su nombre, para mirarlo por
+        dentro."""
+        c = cu.leer([
+            {"data": "NLE-USA t := T | [Nat] | [Nat.cast_nonneg._simp_1, Nat.cast_nonneg,\n t._simp_1]"},
+            {"data": "NLE-USA t._simp_1 := T | [Nat] | [le_refl]"},
+            {"data": "NLE-LEMA Nat.cast_nonneg := [Nat]"},
+            {"data": "NLE-DECODIFICACION-FIN"}])
+        assert c["declaraciones"]["t"]["prueba"] == ["Nat.cast_nonneg", "t._simp_1"]
+        assert "_simp_" in cu.ORDEN
+
     def test_de_los_mensajes_al_grafo(self):
         d = cod.decodificar(cu.leer(self.MENSAJES))
         assert set(d["enunciado"]) >= {"group-theory"} and d["portadores"] == ["Nat"]

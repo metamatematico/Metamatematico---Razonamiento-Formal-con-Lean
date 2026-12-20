@@ -642,12 +642,31 @@ def veredicto_de_un_enunciado(veredicto: str) -> str:
     return t
 
 
+def quien_traduce(traductor: str) -> str:
+    """Quién tradujo la consulta, dicho para el alumno (el chat, el PDF y la página)."""
+    return ("un traductor local, que no cuesta nada y se equivoca más"
+            if traductor in ("", "local") else
+            "%s, el modelo que elegiste, en una llamada corta que va en el coste"
+            % traductor)
+
+
+#: lo que se pide, dicho para el alumno, y lo que cambia en el camino
+_PEDISTE = {
+    "demostrar": "pediste una demostración",
+    "enunciar": "pediste un enunciado: se formaliza y se comprueba igual, y la respuesta "
+                "empieza por él",
+    "definir": "pediste una definición: Lean comprueba que el concepto existe, y no se "
+               "demuestra nada",
+}
+
+
 def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
              contexto: Optional[dict] = None, plan: Any = None,
              revision: Any = None, rondas: int = 0,
              estado_lean: str = "", error_lean: str = "",
              veredicto: str = "",
              consulta_original: str = "", traducida: bool = False,
+             traductor: str = "", peticion: Any = None,
              modulos: Optional[list] = None,
              reparacion: str = "", nombres_dudosos: Optional[list] = None,
              nombres_desmentidos: Optional[list] = None,
@@ -683,47 +702,75 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
         "original": (consulta_original or consulta or "").strip(),
         "leida": (consulta or "").strip(),
         "traducida": bool(traducida and consulta_original),
+        "traductor": traductor,
         "lectura": lectura or "",
         "area": area or "",
     }
 
     # ── 0 · la frontera del idioma, a la entrada ────────────────────────
     #
-    # ES EL PRIMER PASO Y EL MAS INVISIBLE. Si preguntaste en castellano, lo
-    # que el resto del sistema leyo NO fue tu frase: fue una traduccion. Un
-    # panel que empieza en «que entendi» se salta el punto exacto donde se
-    # pudo perder algo, y es el punto donde mas facil es perderlo.
+    # ES EL PRIMER PASO Y EL MAS INVISIBLE. Si preguntaste en castellano, la
+    # busqueda NO lee tu frase: lee una traduccion. Un panel que empieza en
+    # «que entendi» se salta un punto donde se pudo perder algo.
+    #
+    # QUIEN TRADUJO Y PARA QUE (19-12-2026): la hace el modelo que eligio el
+    # alumno, o el local si no hay clave o falla, y solo sirve para buscar. Lo
+    # que se formaliza son sus palabras (`core._math_via_lean`).
     if traducida and consulta_original:
+        from nucleo.cifras import busqueda_segun_quien_traduce
+        local = traductor in ("", "local")
         e.pasos.append(Paso(
-            "idioma", "Lo primero: tu pregunta se tradujo al inglés",
-            detalle=("todo el aparato es inglés —las palabras clave del grafo, "
-                     "los 183 433 hechos de Mathlib y el propio Lean—, así que "
-                     "la consulta se traduce **una sola vez, al entrar**, con "
-                     "un modelo local que no cuesta nada por consulta. La "
-                     "notación matemática se extrae antes y se vuelve a poner "
-                     "después, porque un traductor general convierte `\\sin x` "
-                     "en `\\without x`."),
+            "idioma", "Lo primero: tu pregunta se tradujo al inglés, para buscar",
+            detalle=("los 183 433 hechos de Mathlib, sus mapas y los ejemplos están en "
+                     "inglés, así que para buscar en ellos la consulta se traduce **una "
+                     "sola vez, al entrar**. La tradujo %s. **Lo que se formaliza no es la "
+                     "traducción: es lo que tú escribiste**, con ella al lado.%s"
+                     % (quien_traduce(traductor),
+                        " La notación matemática se extrae antes y se vuelve a poner "
+                        "después, porque un traductor general convierte `\\sin x` en "
+                        "`\\without x`." if local else "")),
             items=(["escribiste: %s" % consulta_original.strip()[:160],
-                    "el sistema leyó: %s" % (consulta or "").strip()[:160]]
+                    "para buscar se leyó: %s" % (consulta or "").strip()[:160]]
                    + (["tu pregunta no traía notación, así que no hubo nada que "
-                       "proteger"] if con_notacion is False else [])),
+                       "proteger"] if local and con_notacion is False else [])),
             # LA CIFRA DE LA PROTECCIÓN, SOLO SI HUBO QUÉ PROTEGER. Salía en
             # una pregunta sin una sola fórmula, dos veces en el mismo
             # informe, respaldando un paso que no había ocurrido (15-11-2026).
-            respaldo=("sobre 200 enunciados con notación se protegieron 15 014 "
-                      "caracteres y se expusieron 653, con hueco en 21 de los "
-                      "200: la protección no es perfecta y por eso se dice"
-                      if con_notacion is not False else ""),
+            respaldo=(("sobre 200 enunciados con notación se protegieron 15 014 "
+                       "caracteres y se expusieron 653, con hueco en 21 de los "
+                       "200: la protección no es perfecta y por eso se dice"
+                       if con_notacion is not False else "") if local else
+                      busqueda_segun_quien_traduce()),
         ))
     elif consulta_original:
-        e.pasos.append(Paso(
-            "idioma", "Tu pregunta no se tradujo",
-            detalle=("entró ya en inglés, que es el idioma en el que trabajan "
-                     "el grafo, Mathlib y Lean, así que pasó directa."),
-        ))
+        from nucleo.graph.traductor import es_espanol
+        if es_espanol(consulta_original):
+            # sin clave y sin el traductor local no hay con qué: decía «entró ya en inglés»
+            # (19-12-2026, la revisión adversarial)
+            from nucleo.cifras import busqueda_segun_quien_traduce
+            e.pasos.append(Paso(
+                "idioma", "Tu pregunta no se pudo traducir para buscar",
+                detalle=("Mathlib y sus mapas están en inglés, y en esta instalación no hubo "
+                         "con qué traducir tu pregunta: ni un modelo con clave ni el "
+                         "traductor local. **Se buscó con tus palabras en español, y así se "
+                         "encuentra mucho menos.** Lo que se formaliza es, como siempre, lo "
+                         "que tú escribiste."),
+                respaldo=busqueda_segun_quien_traduce()))
+        else:
+            e.pasos.append(Paso(
+                "idioma", "Tu pregunta no se tradujo",
+                detalle=("entró ya en inglés, que es el idioma en el que trabajan "
+                         "el grafo, Mathlib y Lean, así que pasó directa."),
+            ))
 
     # ── 1 · qué entendí de tu consulta ──────────────────────────────────
     partes = []
+    clase = getattr(peticion, "clase", "")
+    if clase in _PEDISTE:
+        por = getattr(peticion, "por", "")
+        partes.append("%s%s" % (_PEDISTE[clase],
+                                " (lo dice tu «%s»)" % por if por else
+                                " (nada en tu texto pide otra cosa)"))
     if area:
         partes.append("la coloqué en **%s**" % AREA_ES.get(area, area))
     if lectura:

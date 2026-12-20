@@ -6,6 +6,9 @@ informe en PDF las ponía en fila. Faltaba lo que pide quien revisa un artículo
 
   · un VEREDICTO DEL DOCUMENTO en pocas frases;
   · cuántos pasos de cada prueba certificó Lean, y cuáles no decidió;
+  · de esos, cuántos salen de lo que dice el texto, cuántos solo si vale un hecho que
+    escribió el sistema, y cuántos no comprobó nadie: los que SON uno de esos hechos y los
+    que quedaron vacíos al pasarlos a Lean (19-12-2026, `dependencias.py`);
   · qué resultados CITADOS se tomaron como hipótesis: son lo que una persona tiene que
     comprobar contra su fuente, porque el sistema no lo hace;
   · qué conviene mirar, pieza a pieza.
@@ -19,6 +22,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
+from nucleo.revisor import dependencias as dep
 from nucleo.revisor.decidir import BIEN, frase_de_estructura
 
 #: estados que no son un juicio sobre un paso: un supuesto abre un caso o un absurdo,
@@ -74,6 +78,18 @@ def hechos_de(rev: dict) -> list:
     return out
 
 
+def hechos_con_numero(rev: dict) -> list:
+    """[{id, numero, paso, fuente}] de lo que puso el sistema: los hechos, con el número con
+    que los nombran los rótulos («F2»), y las hipótesis que tu enunciado no trae."""
+    from nucleo.revisor.presentar import de_fuera
+    paso = {e.get("id"): e.get("paso", "") for e in (rev.get("formal") or {}).get("enlaces") or []
+            if isinstance(e, dict)}
+    return [{"id": x["nombre"], "numero": x["numero"], "paso": paso.get(x["nombre"], ""),
+             "fuente": x["dice"] if x["clase"] == "hecho" else
+             "%s (%s)" % (x["dice"], x["lean"][:120])}
+            for x in de_fuera(rev) if x["clase"] in ("hecho", "de_mas")]
+
+
 def citas_de(rev: dict) -> list:
     """Las fuentes de los resultados que la prueba CITA, en su orden y sin repetir (sin los
     hechos que escribió el sistema: van en `hechos_de`)."""
@@ -90,7 +106,9 @@ def citas_de(rev: dict) -> list:
 
 def fila(pieza: dict, rev: dict) -> dict:
     """Lo que dice de UNA prueba su revisión, contado."""
-    dec = rev.get("decisiones") or {}
+    dec = dep.de_la_revision(rev)
+    rec = dep.recuento(dec)
+    usados = dep.uso_de_los_hechos(dict(rev, decisiones=dec))
     pasos = {k: d for k, d in dec.items() if _es_paso(k, d)}
 
     def suelto(d):
@@ -105,7 +123,10 @@ def fila(pieza: dict, rev: dict) -> dict:
         return sorted((k for k, d in pasos.items()
                        if d.get("estado") in estados and not suelto(d)), key=_orden)
 
+    from nucleo.revisor.formal import es_estructura
+    from nucleo.revisor.presentar import lo_que_puede_cambiar
     formal = rev.get("formal") or {}
+    seguidos = [k for c in (dep.LIMPIO, dep.SI_VALE, dep.NO_SE_SABE) for k in rec[c]]
     return {
         "titulo": pieza.get("titulo") or "Prueba",
         "prueba": rev.get("veredicto_prueba") or "no_se_pudo",
@@ -115,6 +136,13 @@ def fila(pieza: dict, rev: dict) -> dict:
         # sonaba a que todo se seguía (27-11-2026)
         "certificados": sum(1 for d in pasos.values()
                             if d.get("certificado") and d.get("estado") in SE_SIGUEN),
+        # LOS CERTIFICADOS, REPARTIDOS (19-12-2026): de qué dependen. Los «no comprobados»
+        # son un hecho del sistema: no se dice que se sigan
+        "reparto": rec,
+        "se_siguen": sum(len(ks) for c, ks in rec.items() if c not in dep.SIN_COMPROBAR),
+        # lo que puso el sistema y algún paso USA; None si no se leyó (una revisión de
+        # antes): entonces pueden contar todos los que escribió
+        "usados": None if usados is None else sorted(usados),
         "refutados": sum(1 for d in pasos.values()
                          if d.get("certificado") and d.get("estado") in REFUTADOS
                          and not suelto(d)),
@@ -131,18 +159,26 @@ def fila(pieza: dict, rev: dict) -> dict:
         # todo lo que escribió el sistema y Lean toma sin comprobar (enlaces y hechos de
         # la formalización), aparte de lo que la prueba cita
         "enlaces": hechos_de(rev),
+        "hechos": hechos_con_numero(rev),
         "con_enlace": sorted((k for k, d in pasos.items()
                               if d.get("estado") == "se_sigue_con_enlace"
                               and d.get("certificado")), key=_orden),
         "sin_tu_razon": sorted((k for k, d in pasos.items()
                                 if d.get("estado") == "cierto_biblioteca"
                                 and d.get("certificado")), key=_orden),
-        "abstractos": len(formal.get("abstractos") or []),
+        "abstractos": sum(1 for a in formal.get("abstractos") or []
+                          if not es_estructura((a or {}).get("nombre"))),
+        # los que se siguen de algo que Lean no confirmó (19-12-2026)
+        "apoyados": [k for k in seguidos if dec[k].get("sin_confirmar")],
+        # una constante que el texto dice que no depende de algo, y en Lean puede
+        "cambian": {k: [x for x in xs if x[2]]
+                    for k, xs in lo_que_puede_cambiar(rev).items() if any(x[2] for x in xs)},
         # lo demás de lo que depende lo comprobado (29-11-2026): los supuestos que la
         # lectura tomó del documento y las estructuras que se supusieron
         "del_documento": [h.get("dice", "") for h in
                           (rev.get("lectura") or {}).get("hipotesis") or []
-                          if isinstance(h, dict) and h.get("del_contexto")],
+                          if isinstance(h, dict) and h.get("del_contexto")
+                          and h.get("en_el_documento") is not False],
         "supuestas": [v.get("tipo", "") for v in formal.get("abstractos") or []
                       if isinstance(v, dict) and str(v.get("nombre", "")).startswith("inst_nle_")],
         # «verdadero con la aritmética de Lean» (resta truncada, división entera): el
@@ -150,6 +186,29 @@ def fila(pieza: dict, rev: dict) -> dict:
         "aritmetica": "aritmética de Lean" in (rev.get("resumen") or ""),
         "segundos": round(float(rev.get("segundos") or 0)),
     }
+
+
+def cuantos_hechos(f: dict) -> int:
+    """Cuántas cosas que puso el sistema cuentan en esta prueba: las que se USAN si Lean lo
+    leyó; si no, todas las que escribió."""
+    u = f.get("usados")
+    return len(f.get("enlaces") or []) if u is None else len(u)
+
+
+def en_palabras(f: dict) -> str:
+    """Los pasos que se siguen, para una casilla: «9 de 14 (5, solo si valen hechos del
+    sistema); 2, sin comprobar»."""
+    rec = f.get("reparto") or {}
+    si_vale, no_se = (len(rec.get(c) or []) for c in (dep.SI_VALE, dep.NO_SE_SABE))
+    sin = sum(len(rec.get(c) or []) for c in dep.SIN_COMPROBAR)
+    todos = si_vale == f.get("se_siguen", f["certificados"])     # «2 de 2 (2, solo si…)» sobra
+    matices = (["%ssolo si vale%s del sistema" % ("" if todos else "%d, " % si_vale,
+                                                  " un hecho" if si_vale == 1 else "n hechos")]
+               if si_vale else []) + (
+        ["%d, sin leer de qué depende%s" % (no_se, "" if no_se == 1 else "n")] if no_se else [])
+    return "%d de %d%s%s" % (f["se_siguen"] if "se_siguen" in f else f["certificados"],
+                             f["pasos"], " (%s)" % "; ".join(matices) if matices else "",
+                             "; %d, sin comprobar" % sin if sin else "")
 
 
 def titulo_condicionado(f: dict):
@@ -161,7 +220,7 @@ def titulo_condicionado(f: dict):
     if f.get("prueba") != "bien_hecha":
         return None
     rel = relativa_a(f)
-    n = len(f.get("enlaces") or [])
+    n = cuantos_hechos(f)
     if n:
         return ("La prueba se sigue, si %s que escribió el sistema%s"
                 % ("vale el hecho" if n == 1 else "valen los %d hechos" % n,
@@ -185,7 +244,7 @@ def de_lo_que_depende(f: dict) -> list:
     """Lo que una prueba toma de fuera sin comprobarlo, en palabras: lo citado, los hechos
     que escribió el sistema, los supuestos del documento y las estructuras supuestas."""
     return ((["los resultados citados"] if f.get("citas") else [])
-            + (["los hechos que escribió el sistema"] if f.get("enlaces") else [])
+            + (["los hechos que escribió el sistema"] if cuantos_hechos(f) else [])
             + (["los supuestos del documento"] if f.get("del_documento") else [])
             + (["las estructuras supuestas"] if f.get("supuestas") else [])
             + (["la aritmética de Lean"] if f.get("aritmetica") else []))
@@ -204,6 +263,12 @@ def resumen(revisiones: list) -> dict:
         "por_enunciado": Counter(f["enunciado"] for f in filas),
         "pasos": sum(f["pasos"] for f in filas),
         "certificados": sum(f["certificados"] for f in filas),
+        "se_siguen": sum(f["se_siguen"] for f in filas),
+        "reparto": {c: [k for f in filas for k in f["reparto"][c]]
+                    for c in (dep.LIMPIO, dep.SI_VALE, dep.NO_SE_SABE) + dep.SIN_COMPROBAR},
+        # los que se usan, de todas las pruebas; None si de alguna no se leyó
+        "usados": (None if any(f["usados"] is None and f["enlaces"] for f in filas) else
+                   sum(len(f["usados"] or []) for f in filas)),
         "refutados": sum(f["refutados"] for f in filas),
         "huecos": sum(len(f["huecos_de_cita"]) for f in filas),
         "sueltos": sum(len(f["sueltos"]) for f in filas),
@@ -252,26 +317,62 @@ def frases(res: dict) -> list:
     out.append("De %s, %s." % (_n(res["n"], "prueba revisada", "pruebas revisadas"),
                                ", ".join(partes[:-1]) + (" y " if len(partes) > 1 else "")
                                + partes[-1]))
-    # LOS QUE SOLO SE SIGUEN CON UN HECHO DE ENLACE, aparte: dependen de algo que Lean no
-    # comprobó (el guardián del camino, 28-11-2026)
-    con_enlace = res.get("con_enlace") or 0
+    # DE QUÉ SALEN LOS QUE SE SIGUEN, aparte (19-12-2026): los limpios, los que solo valen
+    # si vale un hecho que escribió el sistema, y los que SON uno de esos hechos, que no
+    # se siguen de nada. Antes se decía solo de los de la pasada de enlace
     sin_razon = res.get("sin_tu_razon") or 0
-    matices = (["%s, solo con un hecho de enlace que nadie ha comprobado"
-                % ("uno de ellos" if con_enlace == 1 else "%d de ellos" % con_enlace)]
-               if con_enlace else []) + (
-               ["%s, con un lema de Mathlib que no comprueba tu razón"
-                % ("uno" if sin_razon == 1 else "%d" % sin_razon)] if sin_razon else [])
-    out.append("Lean comprobó que se siguen %d de los %d pasos de esas pruebas%s%s%s."
-               % (res["certificados"], res["pasos"],
-                  " (%s)" % "; ".join(matices) if matices else "",
-                  "; en %s encontró un contraejemplo: no se sigue%s"
-                  % (_n(res["refutados"], "paso", "pasos"),
-                     "" if res["refutados"] == 1 else "n") if res["refutados"] else "",
-                  "; en %s certificó que no se sigue%s de lo que cita%s"
-                  % (_n(res.get("huecos") or 0, "paso", "pasos"),
-                     "" if res.get("huecos") == 1 else "n",
-                     "" if res.get("huecos") == 1 else "n")
-                  if res.get("huecos") else ""))
+    partido = dep.reparto(res["reparto"], nombrar=False)
+    out.append("Lean comprobó que se siguen %d de los %d pasos de esas pruebas%s."
+               % (res["se_siguen"], res["pasos"], (": " + partido) if partido else ""))
+    apoyados = sum(len(f["apoyados"]) for f in res["filas"])
+    if apoyados:
+        out.append("De ellos, %s de algo que Lean no confirmó, directamente o por otros pasos: "
+                   "está%s bien deducido%s, pero eso queda por comprobar."
+                   % (_n(apoyados, "sale", "salen"), "" if apoyados == 1 else "n",
+                      "" if apoyados == 1 else "s"))
+    if sin_razon:
+        # iba entre paréntesis detrás de «y 1, solo si vale algún hecho…»: parecía hablar
+        # de ese mismo paso
+        out.append("%s cerró con un lema de Mathlib: %s, pero eso no comprueba tu razón."
+                   % (("1 de los que se siguen lo", "es cierto") if sin_razon == 1 else
+                      ("%d de los que se siguen los" % sin_razon, "son ciertos")))
+    if res["refutados"]:
+        out.append("En %s encontró un contraejemplo: no se sigue%s."
+                   % (_n(res["refutados"], "paso", "pasos"),
+                      "" if res["refutados"] == 1 else "n"))
+    if res.get("huecos"):
+        out.append("En %s certificó que no se sigue%s de lo que cita%s."
+                   % (_n(res["huecos"], "paso", "pasos"), "" if res["huecos"] == 1 else "n",
+                      "" if res["huecos"] == 1 else "n"))
+    sin = len(res["reparto"][dep.NO_COMPROBADO])
+    if sin:
+        out.append("%s: lo que afirma%s es un hecho que el sistema escribió al pasar el texto a "
+                   "Lean, y Lean lo tomó como hipótesis. No quiere decir que esté%s mal."
+                   % ("Otro paso no está comprobado" if sin == 1 else
+                      "Otros %d pasos no están comprobados" % sin,
+                      "" if sin == 1 else " cada uno", "" if sin == 1 else "n"))
+    vacios = len(res["reparto"][dep.VACIO])
+    if vacios:
+        out.append("%s al pasarlo%s a Lean: lo que quedó escrito es cierto por sí solo, así que "
+                   "nadie ha comprobado lo que dice%s. Es un fallo de la traducción, no del texto."
+                   % (("1 paso quedó vacío", "", "") if vacios == 1 else
+                      ("%d pasos quedaron vacíos" % vacios, "s", "n")))
+    menos = len(res["reparto"][dep.MAS_DEBIL])
+    if menos:
+        out.append("En %s, lo escrito en Lean dice menos que el texto: el texto dice que una "
+                   "constante no depende de algo, y en Lean puede. Eso no está comprobado."
+                   % _n(menos, "paso", "pasos"))
+    # LO QUE QUEDA, CONTADO TAMBIÉN: sin esto, «se siguen 127» escondía los otros 129
+    quedan = sum(len(f["sin_decidir"]) for f in res["filas"])
+    sin_escribir = sum(len(f["no_formalizados"]) for f in res["filas"])
+    if quedan or sin_escribir:
+        out.append("%s%s%s." % (
+            "%s Lean no lo%s decidió" % ("En 1 paso más" if quedan == 1 else
+                                         "Otros %d pasos" % quedan, "" if quedan == 1 else "s")
+            if quedan else "", "; y " if quedan and sin_escribir else "",
+            "%s no se %s escribir en Lean" % (_n(sin_escribir, "paso", "pasos"),
+                                              "pudo" if sin_escribir == 1 else "pudieron")
+            if sin_escribir else ""))
     if res.get("sueltos"):
         out.append("En %s, lo que se afirma usa una noción que nada de lo de delante "
                    "menciona: el hecho que lo une con lo anterior no quedó escrito en Lean. "
@@ -312,16 +413,21 @@ def frases(res: dict) -> list:
                    "se les atribuye lo tiene que comprobar una persona contra su fuente."
                    % _n(len(res["citas"]), "resultado", "resultados distintos"))
     if res.get("enlaces"):
-        uno = res["enlaces"] == 1
+        uno, u = res["enlaces"] == 1, res.get("usados")
         out.append("El sistema escribió desde el texto %s que las pruebas usan sin demostrar "
                    "(hechos del texto o estándar; %s). Lean %s toma como hipótesis: %s en el "
                    "informe de cada prueba y una persona tiene que comprobar que %s lo que el "
-                   "texto quería."
+                   "texto quería.%s"
                    % (_n(res["enlaces"], "hecho", "hechos"),
                       "a veces, para unir un paso con lo anterior" if uno else
                       "algunos, para unir un paso con lo anterior",
                       "lo" if uno else "los", "está" if uno else "están",
-                      "dice" if uno else "dicen"))
+                      "dice" if uno else "dicen",
+                      "" if u is None or u >= res["enlaces"] else
+                      " Ningún paso de los que se siguen lo usa." if not u and uno else
+                      " Ningún paso de los que se siguen usa ninguno." if not u else
+                      " De ellos, los pasos que se siguen usan %d: son los que hace falta "
+                      "mirar." % u))
     if res["con_abstractos"]:
         out.append("En %s hay nociones que Mathlib no tiene y que entraron como abstractas: "
                    "ahí Lean comprueba la lógica de la prueba, no esas nociones."
@@ -366,12 +472,35 @@ def para_revisar(res: dict) -> list:
             k = f["dependen_de_falso"]
             out.append((t, "%s se %s en un paso que no se sigue."
                            % (", ".join(k), "apoya" if uno(k) else "apoyan")))
-        if f.get("enlaces"):
+        sin = (f.get("reparto") or {}).get(dep.NO_COMPROBADO) or []
+        if sin:
+            out.append((t, "%s no está%s comprobado%s: %s que escribió el sistema, no algo que "
+                           "Lean dedujera. Si es un resultado conocido, cítalo por su nombre; "
+                           "si no, escribe por qué vale."
+                           % (", ".join(sin), "" if uno(sin) else "n", "" if uno(sin) else "s",
+                              "es un hecho" if uno(sin) else "son hechos")))
+        vacios = (f.get("reparto") or {}).get(dep.VACIO) or []
+        if vacios:
+            out.append((t, "%s %s a Lean: lo escrito es cierto por sí solo y no dice lo que dice "
+                           "el texto. Compara las dos cosas."
+                           % (", ".join(vacios), "quedó vacío al pasarlo" if uno(vacios)
+                              else "quedaron vacíos al pasarlos")))
+        if f.get("cambian"):
+            from nucleo.revisor.cuantificadores import en_palabras as _dicho
+            out += [(t, "En %s, %s." % ("la conclusión" if k == "conclusión" else k,
+                                        _dicho(xs, "el texto", minuscula=True)))
+                    for k, xs in f["cambian"].items()]
+        # SOLO LO QUE SE USA, si Lean lo leyó: lo demás no sostiene nada (19-12-2026)
+        hechos = [x for x in f.get("hechos") or [] if f.get("usados") is None
+                  or x["id"] in f["usados"]]
+        if hechos:
             out.append((t, "Comprueba %s que escribió el sistema desde el texto y que Lean "
                            "toma sin comprobar: %s."
-                           % ("el hecho" if len(f["enlaces"]) == 1 else
-                              "los %d hechos" % len(f["enlaces"]),
-                              "; ".join("%s (%s)" % (fu, p) if p else fu for p, fu in f["enlaces"]))))
+                           % ("el hecho" if len(hechos) == 1 else
+                              "los %d hechos" % len(hechos),
+                              "; ".join("%s%s%s" % (
+                                  "%s, " % x["numero"] if x["numero"] else "", x["fuente"],
+                                  " (%s)" % x["paso"] if x["paso"] else "") for x in hechos))))
         if f.get("del_documento"):
             # LOS SUPUESTOS DEL DOCUMENTO, también aquí: lo comprobado vale con ellos
             k = f["del_documento"]

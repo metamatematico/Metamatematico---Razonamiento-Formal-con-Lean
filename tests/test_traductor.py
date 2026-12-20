@@ -51,6 +51,24 @@ class TestDeteccion:
         """
         assert not es_espanol(texto)
 
+    @pytest.mark.parametrize("texto", [
+        "Prove Szemerédi's regularity lemma",
+        "Prove the Carathéodory extension theorem for measures",
+        "State the Fréchet–Riesz theorem",
+    ])
+    def test_la_tilde_de_un_nombre_propio_no_es_castellano(self, texto):
+        """Se «traducían» de inglés a inglés, y una buena traducción del modelo con uno de
+        estos nombres se habría rechazado por «seguir en español» (19-12-2026)."""
+        assert not es_espanol(texto)
+
+    @pytest.mark.parametrize("texto", [
+        "Enuncia el lema de regularidad de Szemerédi", "Índice de un subgrupo",
+        "Álgebra de Boole", "¿Qué es un funtor?", "grupo abeliano", "límite de una sucesión",
+        "lema de Urysohn para el espacio X",
+    ])
+    def test_y_el_castellano_se_sigue_reconociendo(self, texto):
+        assert es_espanol(texto)
+
     def test_una_senal_fuerte_basta(self):
         r"""`Calcula $\int...$` se quedaba sin traducir.
 
@@ -174,15 +192,18 @@ class TestFronteraDelIdioma:
     comprueban sobre el código y sobre el estado que deja la frontera.
     """
 
-    def test_el_formalizador_ve_lo_que_escribio_el_alumno(self):
+    def test_lo_que_se_formaliza_es_lo_que_escribio_el_alumno(self):
         """El formalizador solo veía la traducción, y cuando esta se rompe no
         tenía de dónde recuperarla: «…of the farm» acabó en el teorema chino
-        del resto. Los dos prompts de formalización llevan el original."""
+        del resto. Desde el 19-12-2026 el enunciado es el del alumno y la traducción
+        va detrás, rotulada (el prompt entero, en tests/test_peticion.py)."""
         import inspect
         from nucleo.core import Nucleo
         fuente = inspect.getsource(Nucleo._math_via_lean)
-        assert "The student's own words, before machine translation" in fuente
-        assert fuente.count("+ _linea_original") == 2
+        assert 'f"Statement: {_escrito}\\n\\n"' in fuente
+        assert 'f"Query: {_escrito}\\n\\n"' in fuente
+        assert "Statement: {input_text}" not in fuente
+        assert fuente.count("+ _linea_traduccion") == 2
 
     def test_la_respuesta_se_fija_en_espanol_si_se_tradujo(self):
         """`edu_prompt` decía «Responde en el mismo idioma que el usuario».

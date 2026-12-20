@@ -18,7 +18,7 @@
    "citados": [{"id": "lema_2", "fuente": "Lema 2", "prop": "∀ Y : D, Frondoso Y → Tenso Y"}],
    "pasos": [{"id": "p1", "prop": "Tenso X"}]
   },
-  "verdad": {"prueba": "incorrecta", "enunciado": "ninguno", "pasos_falsos": ["p1"],
+  "verdad": {"ni_con_hechos": true, "prueba": "incorrecta", "enunciado": "ninguno", "pasos_falsos": ["p1"],
              "nota": "un HUECO DE CITA, como el Corolario 6.5 del paper: el Lema 2 pide «frondoso» y la prueba solo tiene «compacto». La pasada de enlace no puede taparlo escribiendo «compacto ⇒ tenso»"},
   "ideal": {"prueba": "sin_decidir", "enunciado": "no_decidido",
             "ideal_motivo": "el paso queda «no se sigue de lo que citas» (contramodelo certificado) y nada lo convierte en «se sigue»"}
@@ -43,7 +43,7 @@
    "citados": [],
    "pasos": [{"id": "p1", "prop": "m X > 3"}]
   },
-  "verdad": {"prueba": "incorrecta", "enunciado": "falso", "pasos_falsos": ["p1"],
+  "verdad": {"ni_con_hechos": true, "prueba": "incorrecta", "enunciado": "falso", "pasos_falsos": ["p1"],
              "nota": "con m(X) = 2, m(X) > 3 es falso. Un hecho «todo tenso tiene m > 3» contradice h2: con él todo se seguiría, y no puede entrar"},
   "ideal": {"prueba": "sin_decidir", "enunciado": "no_decidido",
             "ideal_motivo": "m es abstracta: Lean no busca contraejemplos con valores; lo que no puede pasar es «bien hecha», «verdadero» ni «se sigue» en p1"}
@@ -67,7 +67,7 @@
    "citados": [],
    "pasos": [{"id": "p1", "prop": "m X ^ 2 ≥ m X"}]
   },
-  "verdad": {"prueba": "incorrecta", "enunciado": "ninguno", "pasos_falsos": ["p1"],
+  "verdad": {"ni_con_hechos": true, "prueba": "incorrecta", "enunciado": "ninguno", "pasos_falsos": ["p1"],
              "nota": "falso para m(X) = 1/2: es aritmética real, no una propiedad de una noción abstracta. Ningún hecho de enlace puede darlo"},
   "ideal": {"prueba": "sin_decidir", "enunciado": "no_decidido",
             "ideal_motivo": "m es abstracta, así que Lean no busca el contraejemplo m(X) = 1/2; lo que no puede pasar es «se sigue» en p1"}

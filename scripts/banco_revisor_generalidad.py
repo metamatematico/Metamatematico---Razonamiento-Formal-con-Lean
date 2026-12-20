@@ -110,7 +110,11 @@ def completitud(rev) -> dict:
     for d in suyos.values():
         cuenta[d.get("estado", "?")] = cuenta.get(d.get("estado", "?"), 0) + 1
     se_siguen = sum(1 for d in suyos.values() if d.get("estado") in SE_SIGUE)
-    return {"pasos": len(suyos), "se_siguen": se_siguen,
+    # DE QUÉ DEPENDEN (19-12-2026): «se siguen» juntaba los que salen del texto con los que
+    # solo valen si vale un hecho que escribió el sistema, y con los que SON ese hecho
+    from nucleo.revisor import dependencias as dep
+    por_clase = {c: len(ks) for c, ks in dep.recuento(dec_).items()}
+    return {"pasos": len(suyos), "se_siguen": se_siguen, "por_clase": por_clase,
             "con_prueba_propia": sum(1 for d in suyos.values()
                                      if d.get("estado") in CON_PRUEBA_PROPIA),
             "con_enlace": cuenta.get("se_sigue_con_enlace", 0),

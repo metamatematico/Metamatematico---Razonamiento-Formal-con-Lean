@@ -300,9 +300,11 @@ def leer_respuesta(respuesta: str, lect: Lectura) -> Formal:
     # formalización traía vacía o se saltaba desaparecía sin aviso, y sin ella un
     # contraejemplo del enunciado salía «falso» certificado. Con alguna de menos
     # (y no solo renombrada) se sigue, pero sin certificar ninguna refutación.
-    ids = {h for h, _ in f.hipotesis}
-    perdidas = [h.id for h in lect.hipotesis if h.id not in ids]
-    if perdidas and len(f.hipotesis) < len(lect.hipotesis):
+    # (se comparaba CUÁNTAS había: con una de menos y otra inventada, la cuenta cuadraba y
+    # no se decía nada; 19-12-2026, la revisión adversarial)
+    from nucleo.revisor.dependencias import hipotesis_que_faltan
+    perdidas = hipotesis_que_faltan(lect, f)
+    if perdidas:
         f.hipotesis_fuera = perdidas
         f.avisos.append("La formalización no trae la hipótesis %s del enunciado: sin ella "
                         "no se puede decir que un paso no se siga, ni que el enunciado sea "
@@ -428,7 +430,8 @@ def _sin_parentesis(s: str) -> str:
 
 def _piezas(prop: str) -> list:
     """Las piezas de una conjunción de primer nivel. Lo que va detrás de un
-    cuantificador es de su alcance: `A ∧ ∀ x, B ∧ C` da «A» y «∀ x, B ∧ C»."""
+    cuantificador es de su alcance: `A ∧ ∀ x, B ∧ C` da «A» y «∀ x, B ∧ C». Entre paréntesis
+    acaba ahí: `(∀ x, A) ∧ B` son dos, y salía una (19-12-2026)."""
     s = _sin_parentesis(prop)
     if _BINDER.match(s):
         return [s]
@@ -443,13 +446,179 @@ def _piezas(prop: str) -> list:
     piezas.append(actual)
     out = []
     for k, p in enumerate(piezas):
-        p = _sin_parentesis(p)
         if _BINDER.match(p):
-            out.append(" ∧ ".join([p] + [q.strip() for q in piezas[k + 1:]]))
+            out.append(" ∧ ".join(q.strip() for q in piezas[k:]))
             break
+        p = _sin_parentesis(p)
         if p:
             out.append(p)
     return out
+
+
+def _a_nivel_cero(s: str, sep: str) -> list:
+    """`s` partida por `sep` fuera de todo paréntesis."""
+    out, prof, ini = [], 0, 0
+    for i, ch in enumerate(s):
+        prof += {"(": 1, "[": 1, "{": 1, "⟨": 1, ")": -1, "]": -1, "}": -1, "⟩": -1}.get(ch, 0)
+        if ch == sep and prof == 0:
+            out.append(s[ini:i])
+            ini = i + 1
+    return out + [s[ini:]]
+
+
+def lo_que_afirma(prop: str) -> str:
+    """Lo que queda al quitar de delante los «para todo» y las hipótesis:
+    `∀ t, 0 < t → ∃ d, d ≤ c` afirma `∃ d, d ≤ c`."""
+    s = _sin_parentesis(" ".join((prop or "").split()))
+    while True:
+        sep = "," if s.startswith("∀") else "→"
+        delante, *detras = _a_nivel_cero(s, sep)
+        # «¬ ∃ x, P → Q»: ese «→» es del ligador, no de lo que el paso supone
+        if not detras or (sep == "→" and any(
+                _a_nivel_cero(delante, b)[1:] for b in ("∀", "∃", "λ"))):
+            return s
+        s = _sin_parentesis(sep.join(detras))
+
+
+def forma_vacia(prop: str) -> bool:
+    """¿Tiene `prop` la forma de lo que es cierto sin decir nada? Quitado lo de delante,
+    `True`, `A = A` o un «existe». LA FORMA SOLA NO BASTA —`∃ k, n = 2 * k` dice mucho—: que
+    Lean lo cierre sin usar nada y por pura lógica lo mira quien pregunta
+    (`dependencias.anotar`). 19-12-2026: «a_n está acotada por una constante», escrito
+    `∃ C : ℝ, |a n| ≤ C`, vale para cualquier número, y salía «✅ Se sigue»."""
+    s = lo_que_afirma(prop)
+    if s == "True" or s.startswith("∃"):
+        return True
+    piezas = _a_nivel_cero(s, "∧")
+    if len(piezas) > 1:
+        return all(forma_vacia(p) for p in piezas)
+    lados = re.split(r"\s=\s", s)
+    return len(lados) == 2 and lados[0].split() == lados[1].split()
+
+
+def ligadas(cabeza: str) -> list:
+    """Lo que ligan `∀ (j : ℕ) (z : Celda)`, `∃ δ > 0` o `∀ n ∈ S`: [(nombre, tipo o "")]."""
+    s = cabeza.strip().lstrip("∀∃").strip()
+    grupos, prof, ini = ([] if s.startswith("(") else [s]), 0, 0
+    for i, ch in enumerate(s if not grupos else ""):
+        if ch == "(":
+            ini = i + 1 if prof == 0 else ini
+            prof += 1
+        elif ch == ")":
+            prof -= 1
+            if prof == 0:
+                grupos.append(s[ini:i])
+    out = []
+    for g in grupos:
+        m = re.match(r"([^:<>≤≥∈⊆≠]+)(?::(.*))?$", g, re.S) \
+            or re.match(r"([^:<>≤≥∈⊆≠]+)()", g)
+        if m:
+            out += [(n, " ".join((m.group(2) or "").split())) for n in m.group(1).split()]
+    return out
+
+
+_CON_LIGADOR = re.compile(r"[∀∃λ]|\bfun\b")
+
+
+def _ecuaciones(prop: str, todas=()) -> Optional[list]:
+    """[(un lado, el otro, lo ligado delante)] si `prop` es una o varias ecuaciones (o «si y
+    solo si»), o None. Por la estructura, no por el texto: en Lean `↔` liga menos que `→`, este
+    menos que `∧`, y este menos que `=`; `{n | f n = 0}` no parte la suya."""
+    s, todas = _sin_parentesis(" ".join((prop or "").split())), set(todas)
+    while s.startswith("∀"):
+        cabeza, *detras = _a_nivel_cero(s, ",")
+        todas |= {n for n, _t in ligadas(cabeza)}
+        s = _sin_parentesis(",".join(detras))
+    for signo in "↔→":
+        a, *b = _a_nivel_cero(s, signo)
+        if b and not _CON_LIGADOR.search(a):
+            b = signo.join(b)
+            return [(a, b, todas)] if signo == "↔" else _ecuaciones(b, todas)
+    piezas = _piezas(s)
+    if len(piezas) > 1:
+        out = [_ecuaciones(p, todas) for p in piezas]
+        return None if None in out else [x for xs in out for x in xs]
+    a, *b = _a_nivel_cero(re.sub(r"(?<=\s)=(?=\s)", "\ue000", s), "\ue000")
+    return [(a, " = ".join(b), todas)] if b and not _CON_LIGADOR.search(a) else None
+
+
+def da_nombre(prop: str) -> bool:
+    """¿`∃ L, L = n!`, `∃ g, ∀ x, g x = …` o `∃ S, ∀ x, x ∈ S ↔ …`? Solo dan nombre a algo: no
+    afirman nada que haya que comprobar. `∃ C, |x| ≤ C` no: dice algo de C. Ni `∃ c, c = 2 ∧ c =
+    3`: cada objeto, definido una vez y con lo ya definido (19-12-2026).
+
+    Es lo que se ve en el texto. En una revisión lo decide Lean (`decidir.dar_nombre`): para él
+    `∃ k : ℕ, x = k`, con x real, no es dar nombre."""
+    s, faltan = lo_que_afirma(prop), set()
+    while s.startswith("∃") and not s.startswith("∃!"):
+        cabeza, *detras = _a_nivel_cero(s, ",")
+        faltan |= {n for n, _t in ligadas(cabeza)}
+        s = _sin_parentesis(",".join(detras))
+    ecuaciones = _ecuaciones(s) if faltan else None
+    if not ecuaciones:
+        return False
+
+    def define(a, b, todas) -> str:
+        """El objeto que define `a = b`: `f x y = …`, con x e y cualesquiera."""
+        quien, *args = (_sin_parentesis(re.sub(r"^(\S+) ∈ (\S+)$", r"\2 \1", a.strip()))
+                        .split() or [""])
+        return quien if (quien in faltan and len(set(args)) == len(args) and set(args) <= todas
+                         and not any(menciona(b, n) for n in faltan)) else ""
+    while ecuaciones:
+        for e in ecuaciones:
+            quien = define(*e) or define(e[1], e[0], e[2])
+            if quien:
+                break
+        else:
+            return False
+        faltan.discard(quien)
+        ecuaciones.remove(e)
+    return not faltan
+
+
+def cuantos_existen(prop: str) -> int:
+    """Cuántos objetos pide `∃ (g : ℝ → ℝ) (c : ℝ), …` si además da la ecuación de alguno (lo
+    que aprovecha `decidir.con_su_definicion`); 0 si no pide ninguno o no da ninguna."""
+    s, n = _sin_parentesis(" ".join((prop or "").split())), 0
+    while s.startswith("∃") and not s.startswith("∃!"):
+        cabeza, *detras = _a_nivel_cero(s, ",")
+        n += len(ligadas(cabeza))
+        s = _sin_parentesis(",".join(detras))
+    return n if re.search(r"\s[=↔]\s", s) else 0
+
+
+def existe(pf: "PasoFormal") -> str:
+    """Lo que dice un paso que introduce objetos: `∃ (k : ℤ), n = 2 * k`."""
+    ligado = " ".join("(%s : %s)" % (v.nombre, v.tipo) for v in pf.nuevas)
+    return "∃ %s, %s" % (ligado, pf.prop) if ligado else (pf.prop or "")
+
+
+def toma_por_dado(lect: Lectura, f: "Formal", id_: str) -> bool:
+    """¿El paso `id_` es una definición que dice algo más que dar nombre? «Sea r con m = 2r» dice
+    que m es par. Las que traen objetos las juzga Lean (`decidir._decidir_define`); esto es para
+    las que hablan de lo ya declarado (`∀ P, Espectral P → Extensible P`), que Lean toma como
+    dadas, y para las revisiones de antes del 19-12-2026."""
+    p, pf = _por_id(lect).get(id_), f.pasos.get(id_)
+    prop = " ".join((pf.prop or "").split()) if pf else ""
+    if p is None or p.clase != "define" or prop in ("", "True"):
+        return False
+    if pf.nuevas:
+        return not da_nombre(existe(pf))
+    # `M = max a b` con M entre las variables y sin que nada de antes la nombre: da nombre
+    antes = [h for _i, h in f.hipotesis] + [f.conclusion or ""]
+    for k, otro in f.pasos.items():
+        if k == id_:
+            break
+        antes.append(otro.prop or "")
+    return not any(da_nombre("∃ %s, %s" % (v.nombre, prop))
+                   for v in list(f.variables) + list(f.abstractos)
+                   if menciona(prop, v.nombre) and not any(menciona(x, v.nombre) for x in antes))
+
+
+def es_estructura(nombre) -> bool:
+    """¿Es una estructura que supuso el sistema (`decidir._suponer_instancia`), y no una noción
+    que Mathlib no tiene? Las dos van en `Formal.abstractos`."""
+    return str(nombre or "").startswith("inst_nle_")
 
 
 def avisos_de_citas(f: "Formal") -> list:
@@ -736,6 +905,8 @@ async def formalizar(nucleo, lect: Lectura, citables=()) -> Formal:
         except Exception as e:                                  # noqa: BLE001
             f = Formal(error="No se pudo formalizar: %s" % e)
     f.gasto = gasto.a_dict()
+    if getattr(f, "corte_superado", False):
+        f.gasto["corte_de_red"] = True
     if citables and not f.error:
         # lo que se hizo, no lo que se quería: que el modelo lo copiara no lo comprueba nadie
         # (la revisión adversarial, 29-11-2026)

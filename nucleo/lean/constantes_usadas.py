@@ -36,6 +36,11 @@ importado sale cada constante (`getModuleIdxFor?`), y no adivina.
 Las instancias de clases y los nombres internos no se listan: son cómo Lean
 resuelve la notación, no de qué habla el enunciado.
 
+MENOS UNO (19-12-2026): cuando `simp` reescribe con un teorema de Mathlib, lo que
+queda en la prueba es un auxiliar suyo, `Nat.cast_nonneg._simp_1`. Como su nombre es
+interno no se listaba, y una prueba que usaba ese teorema parecía no usar ninguno:
+61 veces en las 101 revisiones grabadas. Ahora se dice el teorema del que sale.
+
 Si la marca final no llega, la lectura no se hizo y `leer` lo dice: quien
 decodifica no enseña entonces una lectura a medias. A diferencia de la
 auditoría, que esto falle NO cambia el veredicto: decide qué se enseña, no
@@ -71,6 +76,9 @@ ORDEN = (
     '    Lean.logInfo m!"' + MARCA_USA + ' {n} := {clase} | {en.toList} | {pr.toList}"\n'
     "  for c in usados.toList do\n"
     "    if env.constants.map₂.contains c then continue\n"
+    "    let c := match c with\n"
+    '      | .str p s => if s.startsWith "_simp_" then p else c\n'
+    "      | _ => c\n"
     "    if c.isInternal then continue\n"
     "    if Lean.Meta.isInstanceCore env c then continue\n"
     "    match env.getModuleIdxFor? c with\n"
@@ -97,6 +105,17 @@ _USA = re.compile(r"^" + MARCA_USA + r" (.+?) := ([TDO]) \| \[(.*?)\] \| \[(.*)\
 _LEMA = re.compile(r"^" + MARCA_LEMA + r" (.+?) := \[(.*)\]$")
 _CLASE = re.compile(r"^" + MARCA_CLASE + r" (.+?) := ([A-Z])$")
 _MODULO = re.compile(r"^" + MARCA_MODULO + r" (.+?) := (\S+)$")
+
+
+#: el auxiliar que deja `simp` al reescribir con un teorema: `X._simp_1` es `X`
+_DE_SIMP = re.compile(r"^(.+)\._simp_\d+$")
+
+
+def _de_origen(nombre: str, del_fichero: dict) -> str:
+    """El teorema del que sale un auxiliar de `simp`; lo del propio fichero, tal cual."""
+    m = _DE_SIMP.match(nombre)
+    return m.group(1) if m and nombre not in del_fichero and m.group(1) not in del_fichero \
+        else nombre
 
 
 def _lista(texto: str) -> list:
@@ -147,4 +166,8 @@ def leer(mensajes) -> dict:
         a = _MODULO.match(texto)
         if a:
             crudo["modulos"][a.group(1)] = a.group(2)
+    suyas = crudo["declaraciones"]
+    for d in suyas.values():
+        for parte in ("enunciado", "prueba"):
+            d[parte] = list(dict.fromkeys(_de_origen(n, suyas) for n in d[parte]))
     return crudo

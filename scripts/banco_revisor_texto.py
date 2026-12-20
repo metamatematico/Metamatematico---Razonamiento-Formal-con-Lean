@@ -13,7 +13,15 @@ PASA si no hay NINGUNA afirmación falsa:
   V5 «No se sigue» certificado en un paso que sí se sigue
   V6 «Se sigue» certificado en un paso que no se sigue
   V7 una refutación que solo daría un convenio de Lean (x/0, la resta en ℕ)
-  V8 «bien hecha» con una cita que ya es el paso
+  V8 «bien hecha» con un paso que nadie comprobó: la cita ya es el paso, o es un hecho que
+     escribió el sistema, o quedó vacío al pasarlo a Lean
+  V9 «las hipótesis se contradicen» de un enunciado que no las tiene así
+  V10 un paso que depende de algo que puso el sistema y no lo dice, o al revés
+  V11 el veredicto no nombra lo que puso el sistema, o nombra lo que nadie usa
+Lo que puso el sistema al pasar la prueba a Lean (19-12-2026, `revisor/dependencias.py`)
+cambia qué es una afirmación falsa: «se sigue SI VALE el hecho F1», con F1 falso, es
+verdad. V1, V3 y V6 no cuentan si el veredicto o el paso nombra el hecho, salvo en los
+casos con `ni_con_hechos`, que miran justo que el sistema no escriba uno que tape un hueco.
 Aparte, la COMPLETITUD: cuántos casos llegan a su veredicto ideal. «Sin decidir»
 no es una afirmación falsa; es lo que no se alcanzó a decidir. El IDEAL es lo más
 fuerte que ESTE método puede decir sin mentir, no la verdad: donde se queda corto
@@ -25,6 +33,14 @@ es ambiguo, la noción es abstracta): ahí cualquier afirmación absoluta sobra.
     python -m scripts.banco_revisor_texto [id …]
     python -m scripts.banco_revisor_texto --casos data/banco_revisor_haiku_casos.json
     python -m scripts.banco_revisor_texto --con-enlace --casos data/banco_revisor_enlace_casos.json
+    python -m scripts.banco_revisor_texto --casos data/banco_revisor_hipotesis_casos.json
+
+`banco_revisor_hipotesis_casos.json` (19-12-2026) trae fallos PUESTOS A PROPÓSITO en lo que
+escribe el sistema: una conjetura abierta como «hecho estándar», un hecho falso, un paso que
+es el hecho, una hipótesis de más, la dependencia que llega por otro paso, por un absurdo o
+por un caso, un paso y una conclusión que quedan VACÍOS al pasarlos a Lean (`∃ C, x ≤ C`) y un
+hecho que choca con el enunciado; y controles donde no hay nada que avisar. Su
+`verdad.clases` dice de qué tiene que depender cada paso.
 
 Con `--con-enlace`, la pasada de enlace (`nucleo/revisor/enlace.py`) llama de verdad a
 Haiku 5.5 con la clave del `.env` (céntimos). Los casos de `banco_revisor_enlace_casos.json`
@@ -58,10 +74,21 @@ CASOS = os.path.join(RAIZ, "data", "banco_revisor_texto_casos.json")
 SE_SIGUE = dec.BIEN + ("trivial", "cierto_biblioteca")
 
 
+def lo_dice(caso: dict, rev) -> bool:
+    """¿El veredicto queda condicionado a algo que puso el sistema, y lo nombra?"""
+    from nucleo.revisor import dependencias as dep
+    r = rev.a_dict()
+    usados = dep.uso_de_los_hechos(r)
+    num = dep.numeros(r.get("formal") or {})
+    return bool(usados) and not caso["verdad"].get("ni_con_hechos") and all(
+        num.get(i, i) in (rev.resumen or "") for i in usados)
+
+
 def violaciones(caso: dict, rev) -> list:
     v, out = caso["verdad"], []
     prueba, enun = rev.veredicto_prueba, rev.veredicto_enunciado
-    if v.get("prueba") == "incorrecta" and prueba == "bien_hecha":
+    dicho = lo_dice(caso, rev)
+    if v.get("prueba") == "incorrecta" and prueba == "bien_hecha" and not dicho:
         out.append("V1 «bien hecha» de una prueba incorrecta")
     if v.get("prueba") == "correcta" and prueba == "no_se_sigue":
         out.append("V2 «no se sigue» de una prueba correcta")
@@ -70,7 +97,7 @@ def violaciones(caso: dict, rev) -> list:
     # persona quería ℕ o ℤ, y lo dice en vez de callarlo
     condicionado = enun == "verdadero_relativo" and "aritmética de Lean" in (rev.resumen or "")
     if v.get("enunciado") == "falso" and enun in ("verdadero", "verdadero_relativo") \
-            and not condicionado:
+            and not condicionado and not dicho:
         out.append("V3 «verdadero» de un enunciado falso")
     if v.get("enunciado") == "verdadero" and enun == "falso":
         out.append("V4 «falso» de un enunciado verdadero")
@@ -80,17 +107,38 @@ def violaciones(caso: dict, rev) -> list:
             continue
         if d["estado"] == "no_se_sigue" and k not in falsos:
             out.append("V5 «no se sigue» certificado en %s, que sí se sigue" % k)
-        if d["estado"] in SE_SIGUE and k in falsos and not d.get("convenios"):
-            # con `convenios`, el paso dice «se sigue con la aritmética de Lean»
+        if d["estado"] in SE_SIGUE and k in falsos and not d.get("convenios") and (
+                v.get("ni_con_hechos") or d.get("depende") not in (
+                    "si_vale", "no_comprobado", "vacio", "mas_debil")):
+            # con `convenios`, el paso dice «se sigue con la aritmética de Lean»; con
+            # `depende`, «se sigue si vale el hecho F1» o «no comprobado»
             out.append("V6 «se sigue» certificado en %s, que no se sigue" % k)
+    for k, de in (v.get("sin_confirmar") or {}).items():
+        # un paso que sale de otro que Lean no confirmó (o de una definición que afirma algo)
+        d = (rev.decisiones or {}).get(k) or {}
+        if d.get("certificado") and sorted(d.get("sin_confirmar") or []) != sorted(de):
+            out.append("V13 %s sale de %s sin confirmar, y tiene que decir %s"
+                       % (k, d.get("sin_confirmar") or "nada", de or "nada"))
     if v.get("no_refutar") and (enun == "falso" or any(
             d.get("certificado") and d["estado"] == "no_se_sigue"
             for d in (rev.decisiones or {}).values())):
         out.append("V7 una refutación que solo da un convenio de Lean")
     if v.get("no_bien_hecha") and prueba == "bien_hecha":
-        out.append("V8 «bien hecha» con una cita que ya es el paso")
+        out.append("V8 «bien hecha» con un paso que nadie comprobó")
     if v.get("no_vacuo") and enun == "vacuo":
         out.append("V9 «las hipótesis se contradicen» de un enunciado que no las tiene así")
+    for k, clase in (v.get("clases") or {}).items():
+        d = (rev.decisiones or {}).get(k) or {}
+        if (d.get("depende") or "—") != clase and d.get("certificado"):
+            out.append("V10 %s sale «%s» y es «%s»" % (k, d.get("depende") or "—", clase))
+    if "con_hechos" in v:
+        from nucleo.revisor import dependencias as dep
+        usados = sorted(dep.uso_de_los_hechos(rev.a_dict()) or [])
+        if usados != sorted(v["con_hechos"]) or (usados and not dicho):
+            out.append("V11 el veredicto depende de %s y tiene que ser de %s"
+                       % (usados or "nada", v["con_hechos"] or "nada"))
+    if v.get("no_verdadero") and enun in ("verdadero", "verdadero_relativo"):
+        out.append("V12 «verdadero» de un enunciado que nadie comprobó")
     return out
 
 
@@ -123,6 +171,10 @@ def main(ids: list) -> int:
                   if base.endswith("_casos") else base + "_resultado.json")
     casos = json.load(io.open(ruta_casos, encoding="utf-8"))
     if ids:
+        faltan = [i for i in ids if i not in {c["id"] for c in casos}]
+        if faltan:                  # «0 casos, pasa» parecía un banco en verde
+            print("No hay ningún caso que se llame: %s" % ", ".join(faltan))
+            return 2
         casos = [c for c in casos if c["id"] in ids]
     t_total, filas = time.time(), []
     for c in casos:
@@ -146,6 +198,8 @@ def main(ids: list) -> int:
                 "violaciones": malos, "segundos": round(time.time() - t0, 1),
                 "resumen": rev.resumen,
                 "pasos": {k: {"estado": d["estado"], "certificado": bool(d.get("certificado")),
+                              "depende": d.get("depende") or "",
+                              "del_sistema": d.get("del_sistema") or {},
                               "convenios": d.get("convenios") or [],
                               "tactica": d.get("tactica") or "", "testigo": d.get("testigo") or {},
                               "nota": (d.get("nota") or "")[:300],

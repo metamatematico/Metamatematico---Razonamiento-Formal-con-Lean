@@ -112,11 +112,65 @@ def es_enlace(c_id: str) -> bool:
     return str(c_id or "").startswith(PREFIJO)
 
 
+#: la fuente de una cita que la formalización trae y el texto no nombra
+PUESTO = "resultado que puso el sistema"
+
+
 def es_hecho(c_id: str, fuente: str) -> bool:
     """¿Lo escribió el sistema desde el texto (un hecho de enlace, o un «hecho del texto» o
     «hecho estándar» de la formalización), y no es un resultado que la prueba cite?"""
     return es_enlace(c_id) or " ".join((fuente or "").split()).lower().startswith(
-        ("hecho del texto", "hecho estándar", "hecho estandar"))
+        ("hecho del texto", "hecho estándar", "hecho estandar", PUESTO))
+
+
+_FAMILIA = (r"(?:teorema|theorem|thm|lema|lemma|lem|proposici[oó]n|proposition|prop|corolario|"
+            r"corollary|cor|definici[oó]n|definition|def|observaci[oó]n|observation|remark|"
+            r"nota|ejemplo|example|ejercicio|exercise|secci[oó]n|section|ecuaci[oó]n|equation|eq)")
+#: lo que NO cambia al traducir el nombre de un resultado: «4.3», «[12», y el número o la
+#: letra que lleva detrás de «Teorema»
+_DECIMAL = re.compile(r"\d+(?:\.\d+)+")
+_REFERENCIA = re.compile(r"\[\s*([A-Z]*\d+|[A-Z][A-Za-z+]*\d*)(?=[\],;:\s])")
+#: el punto, solo detrás de una abreviatura («Thm. A»): en «a theorem. A set» no es «Teorema A»
+_ETIQUETA = re.compile(r"\b(?i:(?:thm|lem|prop|cor|def|eq)s?\.|%ss?)[\s~]*\(?"
+                       r"(\d+(?!\d|\.\d)|[A-Z](?!\w|\.\w))" % _FAMILIA)
+#: «por el teorema anterior», «the lemma above»: cita sin número
+_EL_DE_ANTES = re.compile(
+    r"\b(?:previous|preceding|above|foregoing|last|anterior(?:es)?|previ[oa]s?|precedente)\W+"
+    r"(?:\w+\W+){0,2}?(?:%(f)s|result|resultado)|\b(?:%(f)s|result|resultado)s?\W+"
+    r"(?:\w+\W+){0,2}?(?:above|anterior(?:es)?|previ[oa]s?|precedente)" % {"f": _FAMILIA}, re.I)
+
+
+def la_nombra(fuente: str, texto: str) -> Optional[bool]:
+    """¿El texto nombra el resultado que la formalización dice que cita? Se mira lo que no
+    cambia de un idioma a otro (el texto puede estar en inglés y la fuente en español): sus
+    números, su referencia y la letra de «Teorema A». None si no hay con qué saberlo
+    («teorema chino del resto») o si el texto dice «el lema anterior»: entonces no se acusa."""
+    texto, hay = texto or "", []
+    for x in _DECIMAL.findall(fuente or ""):
+        hay.append(re.search(r"(?<![\d.])%s(?![\d])" % re.escape(x), texto) is not None)
+    for x in _REFERENCIA.findall(fuente or ""):
+        hay.append(re.search(r"\[[^\]]*(?<!\w)%s(?!\w)" % re.escape(x), texto) is not None)
+    for x in _ETIQUETA.findall(fuente or ""):
+        hay.append(any(y == x for y in _ETIQUETA.findall(texto)))
+    if not hay or not texto.strip():
+        return None
+    if any(hay):
+        return True
+    return None if _EL_DE_ANTES.search(texto) else False
+
+
+def citas_que_el_texto_no_nombra(f: Formal, texto: str) -> list:
+    """UNA CITA QUE LA PERSONA NO HIZO (19-12-2026): la formalización trae un «Teorema 4.4»
+    que el texto de la prueba no nombra. Es una hipótesis que puso el sistema, no un
+    resultado citado: se dice en su fuente, y desde ahí cuenta como los demás hechos que
+    escribió (`es_hecho`). Medido: 2 de las 158 citas grabadas. Devuelve los ids."""
+    cambiadas = []
+    for k, (c_id, prop, fuente) in enumerate(f.citados):
+        if not es_hecho(c_id, fuente) and la_nombra(fuente, texto) is False:
+            f.citados[k] = (c_id, prop, "%s: %s, que tu texto no nombra"
+                            % (PUESTO, " ".join((fuente or "").split())))
+            cambiadas.append(c_id)
+    return cambiadas
 
 
 def hechos_con_objetos_de_pasos(f: Formal) -> list:
@@ -345,7 +399,8 @@ def huecos(lect: Lectura, f: Formal, decisiones: dict) -> list:
             continue
         padre = por_id.get(pid.partition(".r")[0])
         if pid != "pegamento":
-            if padre is None or padre.clase not in ("afirma", "casos", "obtiene", "sea"):
+            if padre is None or padre.clase not in ("afirma", "casos", "obtiene", "sea",
+                                                    "define"):
                 continue
             if numerado(" ".join([padre.porque or ""] + list(padre.hechos or []))):
                 continue                    # un hueco de cita: lo ve la persona
@@ -679,8 +734,9 @@ def aplicar(sesion, env, lect: Lectura, f: Formal, decisiones: dict, r: Respuest
     for pid in ids:
         if time.time() > limite:
             break
-        if por_id.get(pid) is not None and por_id[pid].clase in ("obtiene", "sea"):
-            nueva = dec._decidir_obtiene(sesion, env, lect, f, pid)
+        if por_id.get(pid) is not None and por_id[pid].clase in ("obtiene", "sea", "define"):
+            nueva = (dec._decidir_define if por_id[pid].clase == "define" else
+                     dec._decidir_obtiene)(sesion, env, lect, f, pid)
         else:
             d_rapida, t_rapida = cierra_rapido(sesion, env, lect, f, pid)
             if t_rapida:

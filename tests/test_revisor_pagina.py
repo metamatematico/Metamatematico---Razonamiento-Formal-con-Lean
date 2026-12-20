@@ -130,8 +130,13 @@ class TestElInforme:
         tex = InformeDeRevision("p.pdf", [({"titulo": "Lema 1"}, rev)]).tex()
         assert "El caso p4 llega a lo que dan todos los casos" in tex
         assert "si vale para un número, vale para el siguiente" in tex
+        # la página pinta las mismas filas que el PDF (19-12-2026, `revisor/presentar.py`)
+        from nucleo.revisor import presentar as pre
+        por = {x["id"]: x for x in pre.pasos(rev)}
+        assert por["cierre:p4"]["frase"].startswith("El caso p4 llega")
+        assert por["induccion_paso"]["lean"] == "C (n + 1)"
         fuente = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
-        assert "_frase_de_estructura(pid)" in fuente
+        assert "_pre.pasos(rev)" in fuente
 
     def test_el_informe_dice_lo_que_uso_lean_paso_a_paso_y_lo_dibuja(self):
         """La vuelta por paso (21-11-2026): la tabla de conceptos de cada paso
@@ -158,7 +163,8 @@ class TestElInforme:
 
     def test_la_pagina_ensena_los_conceptos_y_el_dibujo_en_los_dos_caminos(self):
         f = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
-        assert f.count('"Conceptos del grafo": _conceptos_es(d.get("conceptos"))') == 2
+        assert '"Conceptos del grafo": _conceptos_es(d.get("conceptos"))' in f
+        assert '"Conceptos del grafo": _conceptos_es(x["conceptos"])' in f
         assert '_pinta_dibujo_de_lean(r.get("dibujo") or "")' in f
         assert '_pinta_dibujo_de_lean(rev.get("dibujo") or "")' in f
 
@@ -240,7 +246,8 @@ class TestLaTablaNoPierdeNada:
 
     def test_la_pagina_usa_la_correccion_y_no_aborta_el_lote(self):
         fuente = (RAIZ / "pages" / "2_Verificador.py").read_text(encoding="utf-8")
-        assert "_lec.corregida(lect, editado.to_dict(\"records\"))" in fuente
+        assert "_lec.corregida(lect, editado.to_dict(\"records\")," in fuente
+        assert "_hips.to_dict(\"records\"), _concl)" in fuente, "y el enunciado (19-12-2026)"
         assert "Sigo con las demás" in fuente
 
 

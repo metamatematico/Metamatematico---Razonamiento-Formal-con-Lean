@@ -112,6 +112,27 @@ def medida(capacidad: str) -> tuple:
         return None, None
 
 
+def busqueda_segun_quien_traduce() -> str:
+    """La frase que respalda quién traduce la pregunta, leída de su medición
+    (`scripts/buscar_segun_quien_traduce.py`); vacía si no se puede leer.
+
+    POR QUÉ SE LEE (19-12-2026). Se escribió a mano «41 con el traductor local»
+    y esa misma tarde eran 44: se había corregido la tabla de nombres que usa.
+    """
+    import json
+    try:
+        with io.open(RAIZ / "data" / "buscar_segun_quien_traduce.json",
+                     encoding="utf-8") as f:
+            d = json.load(f)
+        a = d["aciertos"]
+        return ("en %d preguntas sobre temas de Mathlib sacados al azar, la búsqueda "
+                "encontró la declaración del tema en %d con una traducción correcta, en "
+                "%d con el traductor local y en %d sin traducir"
+                % (d["n"], a["correcta"], a["local"], a["sin_traducir"]))
+    except Exception:                                           # noqa: BLE001
+        return ""
+
+
 def porcentaje(x) -> str:
     """21.5307 -> «21,5 %»; 1.452 -> «1,45 %»: una cifra decimal por encima de
     10 y dos por debajo, que es como lo publican los documentos vigilados."""

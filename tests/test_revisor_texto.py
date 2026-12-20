@@ -88,19 +88,23 @@ class SesionFingida:
             return Respuesta(clase="progresa", env=9, mensajes=[
                 {"severity": "warning", "data": "declaration uses `sorry`"}])
         tac = cuerpo.split(":= by\n  ", 1)[1]
+        antes = ""                  # «clear F1 h2» delante del intento
+        if tac.startswith("clear "):
+            antes, _, tac = tac.partition("\n  ")
+            antes += "\n"
         # `first | (t1; done; trace "NLE-GANA 0") | …`: cierra si cierra alguna de
         # sus ramas, y la que gana se nombra con su marca, como en Lean
         if tac.startswith("first\n"):
             ramas = [re.sub(r'; done; trace "NLE-GANA \d+"$', "", r.strip()[3:-1]).replace("; ", "\n")
                      for r in tac.split("\n")[1:] if r.strip().startswith("| (")]
         else:
-            ramas = [tac]
+            ramas = [tac.replace("\n  ", "\n")]     # sin la sangría con que se escribió
         cierran = self.vacuos if nombre.endswith("_vacuo") else self.cierra
         # MONOTONÍA, como en Lean: más hipótesis no impiden cerrar; lo que cierra
         # con lo citado también cierra con todo lo anterior (`_max`)
         bases = [nombre] + ([nombre[:-len("_max")]] if nombre.endswith("_max") else [])
         for k, r in enumerate(ramas):
-            if any((b, r) in cierran for b in bases):
+            if any((b, antes + r) in cierran for b in bases):
                 if len(ramas) > 1 or tac.startswith("first\n"):
                     return Respuesta(clase="progresa", env=7, mensajes=[
                         {"severity": "information", "data": "NLE-GANA %d" % k}])
@@ -566,7 +570,7 @@ def test_de_punta_a_punta_con_modelo_y_lean_fingidos(tmp_path):
     assert rev.veredicto_prueba == "no_se_sigue" and "el p2.r1" in rev.resumen
     assert rev.decisiones["p2.r1"]["testigo"] == {"n": "1"}
     (codigo, k), = compilados
-    assert k == {"exigir_teorema": True, "fiel": True}
+    assert k == {"exigir_teorema": True, "fiel": True, "hipotesis": True}
     assert "set_option autoImplicit false" in codigo
     assert "theorem paso_p2_r1_max_falla : ¬ (type_of% @paso_p2_r1_max)" in codigo
 
@@ -1877,3 +1881,154 @@ def test_con_una_cita_fuera_de_la_base_no_se_refuta_nada(monkeypatch):
     assert [x[:2] for x in rev.formal["fuera_de_la_base"]] == [["externo", "ley_de_B"]]
     assert refutados == [] and buscadas == 0
     assert rev.veredicto_enunciado != "falso"
+
+
+class TestSinLoQuePusoElSistema:
+    """Lean dice qué USA la prueba que encontró, no qué hace falta: lo que cierra se vuelve a
+    intentar con lo del sistema borrado (19-12-2026, `decidir.sin_lo_del_sistema`)."""
+
+    def _caso(self, citados=(), de_mas=()):
+        from nucleo.revisor.formal import leer_respuesta as lf
+        from nucleo.revisor.lectura import leer_respuesta as ll
+        lect = ll(json.dumps({"enunciado": {"hipotesis": [{"id": "h1", "dice": "1 ≤ x"}],
+                                            "conclusion": "x ≤ x²"},
+                              "pasos": [{"id": "p1", "clase": "afirma", "afirma": "x ≤ x²",
+                                         "usa": ["h1"]}]}))
+        f = lf(json.dumps({"variables": [{"nombre": "x", "tipo": "ℝ"}],
+                           "hipotesis": [{"id": "h1", "prop": "1 ≤ x"}]
+                           + [{"id": i, "prop": p} for i, p in de_mas],
+                           "conclusion": "x ≤ x ^ 2",
+                           "citados": [{"id": i, "prop": p, "fuente": "hecho del texto: " + i}
+                                       for i, p in citados],
+                           "pasos": [{"id": "p1", "prop": "x ≤ x ^ 2"}]}), lect)
+        return lect, f
+
+    def _p1(self, lect, f, tactica="nlinarith", estado="se_sigue"):
+        from dataclasses import asdict
+        from nucleo.revisor.decidir import Decision
+        from nucleo.revisor.formal import declaracion
+        return {"p1": Decision("p1", estado, tactica, declaracion=asdict(declaracion(lect, f, "p1")))}
+
+    def test_si_cierra_sin_ello_se_guarda_esa_prueba(self):
+        from nucleo.revisor.decidir import sin_lo_del_sistema, tactica_de
+        lect, f = self._caso(citados=[("algo", "0 < x")], de_mas=[("h2", "0 < x")])
+        dd = self._p1(lect, f)
+        antes = dict(dd["p1"].declaracion)
+        s = SesionFingida(cierra={("paso_p1", "clear h2 algo\nnlinarith")})
+        assert sin_lo_del_sistema(s, 1, lect, f, dd) == ["p1"]
+        assert dd["p1"].tactica == "clear h2 algo\nnlinarith"
+        assert tactica_de(dd["p1"].tactica) == ("nlinarith", ["h2", "algo"])
+        assert dd["p1"].declaracion == antes, "el enunciado del paso no cambia"
+        assert len(s.pedidos) == 1, "la táctica con que cerró va la primera"
+
+    def test_si_no_cierra_se_queda_como_estaba(self):
+        from nucleo.revisor.decidir import sin_lo_del_sistema
+        lect, f = self._caso(citados=[("algo", "0 < x")])
+        dd = self._p1(lect, f)
+        assert sin_lo_del_sistema(SesionFingida(), 1, lect, f, dd) == []
+        assert (dd["p1"].tactica, dd["p1"].estado) == ("nlinarith", "se_sigue")
+        assert dd["p1"].sin_ello == "no", "y se dice que se intentó"
+
+    def test_no_se_mira_lo_que_no_hace_falta(self):
+        """Sin nada del sistema delante, o si el paso no se seguía sin su hecho de enlace, ni un
+        comando; y con el plazo agotado, tampoco."""
+        from nucleo.revisor.decidir import sin_lo_del_sistema
+        lect, f = self._caso()
+        s = SesionFingida()
+        assert sin_lo_del_sistema(s, 1, lect, f, self._p1(lect, f)) == [] and not s.pedidos
+        lect, f = self._caso(citados=[("algo", "0 < x")])
+        assert sin_lo_del_sistema(s, 1, lect, f, self._p1(
+            lect, f, estado="se_sigue_con_enlace")) == [] and not s.pedidos
+        dd = self._p1(lect, f)
+        assert sin_lo_del_sistema(s, 1, lect, f, dd, limite=1) == [] and not s.pedidos
+        assert dd["p1"].sin_ello == "tiempo", "lo que no dio tiempo a intentar queda dicho"
+
+    def test_lo_que_cerro_la_biblioteca_se_busca_otra_vez_en_ella(self):
+        """Antes no se reintentaba, y la explicación decía que todo sí."""
+        from nucleo.revisor.decidir import sin_lo_del_sistema
+        lect, f = self._caso(citados=[("algo", "0 < x")])
+        dd = self._p1(lect, f, "exact foo h1 algo", "se_sigue_con_lema")
+        s = SesionFingida(cierra={("paso_p1", "clear algo\naesop")})
+        assert sin_lo_del_sistema(s, 1, lect, f, dd) == ["p1"]
+        assert dd["p1"].tactica == "clear algo\naesop" and not dd["p1"].sin_ello
+        assert dd["p1"].estado == "cierto_biblioteca", "aesop no dice que usara lo tuyo"
+        # un término a la vista que no nombra el hecho no lo usa: ni un comando
+        dd, s = self._p1(lect, f, "exact foo h1", "se_sigue_con_lema"), SesionFingida()
+        assert sin_lo_del_sistema(s, 1, lect, f, dd) == [] and not s.pedidos
+        assert dd["p1"].sin_ello == ""
+
+    def test_una_arriesgada_va_sola_y_no_tumba_a_las_demas(self):
+        from nucleo.revisor.decidir import sin_lo_del_sistema
+        lect, f = self._caso(citados=[("algo", "0 < x")])
+        dd = self._p1(lect, f, "simp_all")
+        s = SesionFingida(cierra={("paso_p1", "clear algo\nlinarith")})
+        assert sin_lo_del_sistema(s, 1, lect, f, dd) == ["p1"]
+        assert "simp_all" in s.pedidos[0] and "first" not in s.pedidos[0]
+        assert not any("simp_all" in x for x in s.pedidos[1:])
+
+    def test_repetir_un_hecho_y_seguirse_sin_el_no_es_trivial(self):
+        from nucleo.revisor.decidir import sin_lo_del_sistema
+        lect, f = self._caso(citados=[("algo", "x ≤ x ^ 2")])
+        dd = self._p1(lect, f, "assumption", "trivial")
+        s = SesionFingida(cierra={("paso_p1", "clear algo\nnlinarith")})
+        assert sin_lo_del_sistema(s, 1, lect, f, dd) == ["p1"] and dd["p1"].estado == "se_sigue"
+
+
+class TestLaGuardaTermina:
+
+    def test_si_lean_no_dice_quien_choca_no_se_toca_nada(self, monkeypatch):
+        """Con topes de tiempo, Lean puede contestar dos cosas: sin culpable, el bucle no
+        acababa nunca."""
+        from nucleo.revisor import decidir as dec
+        lect, f = TestSinLoQuePusoElSistema()._caso(citados=[("algo", "x < 0")])
+        monkeypatch.setattr(dec, "_prueba", lambda *a, **k: ("linarith", None))
+        monkeypatch.setattr(dec, "sin_ellas", lambda *a, **k: "")
+        monkeypatch.setattr(dec, "culpables", lambda *a, **k: [])
+        dec.quitar_lo_que_choca(SesionFingida(), 1, lect, f)
+        assert [c[0] for c in f.citados] == ["algo"]
+
+
+class TestLoQueChocaLoPusoElSistema:
+    """«Las hipótesis de tu enunciado se contradicen» no puede culpar a la persona de un hecho
+    que escribió el sistema."""
+
+    _caso = TestSinLoQuePusoElSistema._caso
+
+    def test_el_hecho_que_choca_se_quita_antes_de_decidir(self):
+        from nucleo.revisor.decidir import quitar_lo_que_choca
+        lect, f = self._caso(citados=[("bueno", "0 < x"), ("malo", "x < 1")])
+        # se contradice con todo y sin «bueno»; sin «malo», no
+        s = SesionFingida(cierra={("base_contradictoria", "linarith"),
+                                  ("base_contradictoria", "clear bueno\nlinarith")})
+        s_malo = s.comando
+
+        def comando(texto, env=None):
+            # quitado «malo» de la base, ya no hay contradicción
+            return s_malo(texto, env) if "x < 1" in texto or "theorem" not in texto \
+                else Respuesta(clase="error", mensajes=[{"severity": "error", "data": "no"}])
+        s.comando = comando
+        assert quitar_lo_que_choca(s, 1, lect, f) == ["malo"]
+        assert [c[0] for c in f.citados] == ["bueno"]
+        assert "«x < 1»" in f.avisos[-1] and "No es un fallo de tu prueba" in f.avisos[-1]
+        # y no queda el aviso de una cita que ya no está: el de «bueno», sí
+        citas = [a for a in f.avisos if a.startswith("El resultado citado")]
+        assert len(citas) == 1 and "«bueno»" in citas[0]
+
+    def test_si_se_contradice_lo_de_la_persona_no_se_toca_nada(self):
+        from nucleo.revisor.decidir import quitar_lo_que_choca
+        lect, f = self._caso(citados=[("bueno", "0 < x")])
+        s = SesionFingida(cierra={("base_contradictoria", "linarith"),
+                                  ("base_contradictoria", "clear bueno\nlinarith")})
+        antes = list(f.avisos)
+        assert quitar_lo_que_choca(s, 1, lect, f) == []
+        assert len(f.citados) == 1 and f.avisos == antes
+
+    def test_un_paso_con_un_hecho_que_choca_no_sale_vacuo(self):
+        from nucleo.revisor.decidir import decidir_afirmacion
+        lect, f = self._caso(citados=[("malo", "x < 1")])
+        s = SesionFingida(vacuos={("paso_p1_max_vacuo", "linarith")})
+        d = decidir_afirmacion(s, 1, lect, f, "p1")
+        assert d.estado == "no_decidido" and "el hecho F1, que escribió el sistema" in d.nota
+        s = SesionFingida(vacuos={("paso_p1_max_vacuo", "linarith"),
+                                  ("paso_p1_max_vacuo", "clear malo\nlinarith")})
+        assert decidir_afirmacion(s, 1, lect, f, "p1").estado == "vacuo"

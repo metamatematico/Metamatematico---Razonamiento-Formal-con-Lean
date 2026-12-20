@@ -1,0 +1,317 @@
+{
+ "fecha": "2026-12-20",
+ "modelo": "claude-haiku-5-5",
+ "que": "Los 27 enunciados de ProofNet (de los 100 de data/traductor_local_contra_claude.json) a los que el traductor local les cambia las matemáticas, traducidos con Haiku por el camino de la app (nucleo.graph.traductor.al_ingles_con). Juicio, uno a uno contra el original inglés: Claude Opus 5.5, un solo lector.",
+ "resultado": "Haiku no le cambia las matemáticas a ninguno de los 27",
+ "gasto": {
+  "medido": true,
+  "llamadas": 27,
+  "entrada": 5004,
+  "salida": 2022,
+  "dolares": 0.001511,
+  "modelos": {
+   "claude-haiku-5-5": 27
+  },
+  "compilados": 0,
+  "segundos_lean": 0.0
+ },
+ "filas": [
+  {
+   "i": 3,
+   "id": "Munkres|exercise_27_4",
+   "ingles": "Show that a connected metric space having more than one point is uncountable.",
+   "es": "Demuestra que un espacio métrico conexo que tiene más de un punto es no numerable.",
+   "local": "It shows that a related metric space that has more than one point is non-numerable.",
+   "claude": "Prove that a connected metric space that has more than one point is uncountable.",
+   "haiku": "Prove that a connected metric space with more than one point is uncountable.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 60,
+   "id": "Axler|exercise_6_7",
+   "ingles": "Prove that if $V$ is a complex inner-product space, then $\\langle u, v\\rangle=\\frac{\\|u+v\\|^{2}-\\|u-v\\|^{2}+\\|u+i v\\|^{2} i-\\|u-i v\\|^{2} i}{4}$ for all $u, v \\in V$.",
+   "es": "Demuestra que si $V$ es un espacio con producto interno complejo, entonces $\\langle u, v\\rangle=\\frac{\\|u+v\\|^{2}-\\|u-v\\|^{2}+\\|u+i v\\|^{2} i-\\|u-i v\\|^{2} i}{4}$ para todos $u, v \\in V$.",
+   "local": "It shows that if $V$ is a space with complex internal product, then $\\langle u, v\\rangle=\\frac{\\|u+v\\|^{2}-\\|u-v\\|^{2}+\\|u+i v\\|^{2} i-\\|u-i v\\|^{2} i}{4}$ for all $u, v \\in V$.",
+   "claude": "Prove that if $V$ is a complex inner product space, then $\\langle u, v\\rangle=\\frac{\\|u+v\\|^{2}-\\|u-v\\|^{2}+\\|u+i v\\|^{2} i-\\|u-i v\\|^{2} i}{4}$ for all $u, v \\in V$.",
+   "haiku": "Prove that if $V$ is a complex inner product space, then $\\langle u, v\\rangle=\\frac{\\|u+v\\|^{2}-\\|u-v\\|^{2}+\\|u+i v\\|^{2} i-\\|u-i v\\|^{2} i}{4}$ for all $u, v \\in V$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 4,
+   "id": "Axler|exercise_7_10",
+   "ingles": "Suppose $V$ is a complex inner-product space and $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and $T^{2}=T$.",
+   "es": "Supón que $V$ es un espacio con producto interno complejo y que $T \\in \\mathcal{L}(V)$ es un operador normal tal que $T^{9}=T^{8}$. Demuestra que $T$ es autoadjunto y que $T^{2}=T$.",
+   "local": "Suppose that $V$ is a space with complex internal product and that $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$ . Proves that $T$ is autoattached and that $T^{2}=T$ .",
+   "claude": "Suppose $V$ is a complex inner product space and $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and that $T^{2}=T$.",
+   "haiku": "Suppose that $V$ is a complex inner product space and that $T \\in \\mathcal{L}(V)$ is a normal operator such that $T^{9}=T^{8}$. Prove that $T$ is self-adjoint and that $T^{2}=T$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 7,
+   "id": "Herstein|exercise_2_7_7",
+   "ingles": "If $\\varphi$ is a homomorphism of $G$ onto $G'$ and $N \\triangleleft G$, show that $\\varphi(N) \\triangleleft G'$.",
+   "es": "Si $\\varphi$ es un homomorfismo de $G$ sobre $G'$ y $N \\triangleleft G$, demuestra que $\\varphi(N) \\triangleleft G'$.",
+   "local": "If $\\varphi$ is a homomorphism of $G$ over $G'$ and $N \\triangleleft G$, it shows that $\\varphi(N) \\triangleleft G'$.",
+   "claude": "If $\\varphi$ is a homomorphism from $G$ onto $G'$ and $N \\triangleleft G$, prove that $\\varphi(N) \\triangleleft G'$.",
+   "haiku": "If $\\varphi$ is a homomorphism of $G$ onto $G'$ and $N \\triangleleft G$, prove that $\\varphi(N) \\triangleleft G'$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 8,
+   "id": "Rudin|exercise_5_17",
+   "ingles": "Suppose $f$ is a real, three times differentiable function on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
+   "es": "Supón que $f$ es una función real tres veces derivable en $[-1,1]$, tal que $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Demuestra que $f^{(3)}(x) \\geq 3$ para algún $x \\in(-1,1)$.",
+   "local": "Suppose that $f$ is a three-fold derivation function in $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Proves that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
+   "claude": "Suppose $f$ is a real function three times differentiable on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
+   "haiku": "Suppose $f$ is a real function that is three times differentiable on $[-1,1]$, such that $f(-1)=0, \\quad f(0)=0, \\quad f(1)=1, \\quad f^{\\prime}(0)=0 .$ Prove that $f^{(3)}(x) \\geq 3$ for some $x \\in(-1,1)$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 9,
+   "id": "Artin|exercise_2_11_3",
+   "ingles": "Prove that a group of even order contains an element of order $2 .$",
+   "es": "Demuestra que un grupo de orden par contiene un elemento de orden $2 .$",
+   "local": "Proves that a pair-order group contains an $2 .$ command element",
+   "claude": "Prove that a group of even order contains an element of order $2$.",
+   "haiku": "Prove that a group of even order contains an element of order $2 .$",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 11,
+   "id": "Artin|exercise_3_7_2",
+   "ingles": "Let $V$ be a vector space over an infinite field $F$. Prove that $V$ is not the union of finitely many proper subspaces.",
+   "es": "Sea $V$ un espacio vectorial sobre un cuerpo infinito $F$. Demuestra que $V$ no es la unión de una cantidad finita de subespacios propios.",
+   "local": "Be $V$ a vector space over an infinite body $F$ . Prove that $V$ is not the union of a finite amount of its own subspaces.",
+   "claude": "Let $V$ be a vector space over an infinite field $F$. Prove that $V$ is not the union of a finite number of proper subspaces.",
+   "haiku": "Let $V$ be a vector space over an infinite field $F$. Prove that $V$ is not the union of a finite number of proper subspaces.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 16,
+   "id": "Rudin|exercise_5_3",
+   "ingles": "Suppose $g$ is a real function on $R^{1}$, with bounded derivative (say $\\left|g^{\\prime}\\right| \\leq M$ ). Fix $\\varepsilon>0$, and define $f(x)=x+\\varepsilon g(x)$. Prove that $f$ is one-to-one if $\\varepsilon$ is small enough.",
+   "es": "Supón que $g$ es una función real sobre $R^{1}$, con derivada acotada (digamos $\\left|g^{\\prime}\\right| \\leq M$ ). Fija $\\varepsilon>0$ y define $f(x)=x+\\varepsilon g(x)$. Demuestra que $f$ es inyectiva si $\\varepsilon$ es suficientemente pequeño.",
+   "local": "Suppose that $g$ is a real function over $R^{1}$ , with narrowed derivative (say $\\left|g^{\\prime}\\right| \\leq M$ ). Sets $\\varepsilon>0$ and defines $f(x)=x+\\varepsilon g(x)$ . Proves that $f$ is injective if $\\varepsilon$ is small enough.",
+   "claude": "Suppose $g$ is a real function on $R^{1}$, with bounded derivative (say $\\left|g^{\\prime}\\right| \\leq M$). Fix $\\varepsilon>0$ and define $f(x)=x+\\varepsilon g(x)$. Prove that $f$ is injective if $\\varepsilon$ is sufficiently small.",
+   "haiku": "Suppose that $g$ is a real function on $R^{1}$, with bounded derivative (say $\\left|g^{\\prime}\\right| \\leq M$). Fix $\\varepsilon>0$ and define $f(x)=x+\\varepsilon g(x)$. Prove that $f$ is injective if $\\varepsilon$ is sufficiently small.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 17,
+   "id": "Herstein|exercise_4_5_23",
+   "ingles": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ be in $F[x]$. Show that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic.",
+   "es": "Sea $F = \\mathbb{Z}_7$ y sean $p(x) = x^3 - 2$ y $q(x) = x^3 + 2$ en $F[x]$. Demuestra que $p(x)$ y $q(x)$ son irreducibles en $F[x]$ y que los cuerpos $F[x]/(p(x))$ y $F[x]/(q(x))$ son isomorfos.",
+   "local": "Be $F = \\mathbb{Z}_7$ and be $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ in $F[x]$ . Prove that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that $F[x]/(p(x))$ and $F[x]/(q(x))$ bodies are isomorphic.",
+   "claude": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ in $F[x]$. Prove that $p(x)$ and $q(x)$ are irreducible in $F[x]$ and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic.",
+   "haiku": "Let $F = \\mathbb{Z}_7$ and let $p(x) = x^3 - 2$ and $q(x) = x^3 + 2$ in $F[x]$. Prove that $p(x)$ and $q(x)$ are irreducible in $F[x]$, and that the fields $F[x]/(p(x))$ and $F[x]/(q(x))$ are isomorphic.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 21,
+   "id": "Munkres|exercise_20_2",
+   "ingles": "Show that $\\mathbb{R} \\times \\mathbb{R}$ in the dictionary order topology is metrizable.",
+   "es": "Demuestra que $\\mathbb{R} \\times \\mathbb{R}$ con la topología del orden lexicográfico (orden del diccionario) es metrizable.",
+   "local": "It shows that $\\mathbb{R} \\times \\mathbb{R}$ with the topology of the lexicographic order (order of the dictionary) is methodable.",
+   "claude": "Prove that $\\mathbb{R} \\times \\mathbb{R}$ with the lexicographic order topology (dictionary order) is metrizable.",
+   "haiku": "Prove that $\\mathbb{R} \\times \\mathbb{R}$ with the topology of the lexicographic order (dictionary order) is metrizable.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 22,
+   "id": "Herstein|exercise_2_9_2",
+   "ingles": "If $G_1$ and $G_2$ are cyclic groups of orders $m$ and $n$, respectively, prove that $G_1 \\times G_2$ is cyclic if and only if $m$ and $n$ are relatively prime.",
+   "es": "Si $G_1$ y $G_2$ son grupos cíclicos de órdenes $m$ y $n$, respectivamente, demuestra que $G_1 \\times G_2$ es cíclico si y sólo si $m$ y $n$ son primos relativos.",
+   "local": "If $G_1$ and $G_2$ are cyclic groups of $m$ and $n$ commands, respectively, it demonstrates that $G_1 \\times G_2$ is cyclic if and only if $m$ and $n$ are relative primes.",
+   "claude": "If $G_1$ and $G_2$ are cyclic groups of orders $m$ and $n$, respectively, prove that $G_1 \\times G_2$ is cyclic if and only if $m$ and $n$ are relatively prime.",
+   "haiku": "If $G_1$ and $G_2$ are cyclic groups of orders $m$ and $n$, respectively, prove that $G_1 \\times G_2$ is cyclic if and only if $m$ and $n$ are relatively prime.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 25,
+   "id": "Herstein|exercise_2_3_16",
+   "ingles": "If a group $G$ has no proper subgroups, prove that $G$ is cyclic of order $p$, where $p$ is a prime number.",
+   "es": "Si un grupo $G$ no tiene subgrupos propios, demuestra que $G$ es cíclico de orden $p$, donde $p$ es un número primo.",
+   "local": "If an $G$ group does not have its own subgroups, it shows that $G$ is cyclic in order $p$ , where $p$ is a prime number.",
+   "claude": "If a group $G$ has no proper subgroups, prove that $G$ is cyclic of order $p$, where $p$ is a prime number.",
+   "haiku": "If a group $G$ has no proper subgroups, prove that $G$ is cyclic of order $p$, where $p$ is a prime number.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 32,
+   "id": "Munkres|exercise_21_6b",
+   "ingles": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the equation $f_{n}(x)=x^{n}$. Show that the sequence $\\left(f_{n}\\right)$ does not converge uniformly.",
+   "es": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ mediante la ecuación $f_{n}(x)=x^{n}$. Demuestra que la sucesión $\\left(f_{n}\\right)$ no converge uniformemente.",
+   "local": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ using the $f_{n}(x)=x^{n}$ equation. It shows that the $\\left(f_{n}\\right)$ succession does not converge evenly.",
+   "claude": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the equation $f_{n}(x)=x^{n}$. Prove that the sequence $\\left(f_{n}\\right)$ does not converge uniformly.",
+   "haiku": "Define $f_{n}:[0,1] \\rightarrow \\mathbb{R}$ by the equation $f_{n}(x)=x^{n}$. Prove that the sequence $\\left(f_{n}\\right)$ does not converge uniformly.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 38,
+   "id": "Herstein|exercise_2_5_44",
+   "ingles": "Prove that a group of order $p^2$, $p$ a prime, has a normal subgroup of order $p$.",
+   "es": "Demuestra que un grupo de orden $p^2$, con $p$ primo, tiene un subgrupo normal de orden $p$.",
+   "local": "It shows that a $p^2$ command group, with $p$ prime, has a normal $p$ order subgroup.",
+   "claude": "Prove that a group of order $p^2$, with $p$ prime, has a normal subgroup of order $p$.",
+   "haiku": "Prove that a group of order $p^2$, with $p$ prime, has a normal subgroup of order $p$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 42,
+   "id": "Dummit-Foote|exercise_4_5_33",
+   "ingles": "Let $P$ be a normal Sylow $p$-subgroup of $G$ and let $H$ be any subgroup of $G$. Prove that $P \\cap H$ is the unique Sylow $p$-subgroup of $H$.",
+   "es": "Sea $P$ un $p$-subgrupo de Sylow normal de $G$ y sea $H$ un subgrupo cualquiera de $G$. Demuestra que $P \\cap H$ es el único $p$-subgrupo de Sylow de $H$.",
+   "local": "Be $P$ a $p$ -normal Sylow subgroup of $G$ and be $H$ a subset of any $G$. Prove that $P \\cap H$ is the only $p$ - Sylow subgroup of $H$.",
+   "claude": "Let $P$ be a normal Sylow $p$-subgroup of $G$ and let $H$ be any subgroup of $G$. Prove that $P \\cap H$ is the unique Sylow $p$-subgroup of $H$.",
+   "haiku": "Let $P$ be a normal $p$-Sylow subgroup of $G$ and let $H$ be any subgroup of $G$. Prove that $P \\cap H$ is the unique $p$-Sylow subgroup of $H$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 50,
+   "id": "Munkres|exercise_28_5",
+   "ingles": "Show that X is countably compact if and only if every nested sequence $C_1 \\supset C_2 \\supset \\cdots$ of closed nonempty sets of X has a nonempty intersection.",
+   "es": "Demuestra que X es numerablemente compacto si y sólo si toda sucesión encajada $C_1 \\supset C_2 \\supset \\cdots$ de conjuntos cerrados no vacíos de X tiene intersección no vacía.",
+   "local": "It shows that X is numerably compact if and only if any embedded $C_1 \\supset C_2 \\supset \\cdots$ sequence of non-empty closed sets of X has non-empty intersection.",
+   "claude": "Prove that X is countably compact if and only if every nested sequence $C_1 \\supset C_2 \\supset \\cdots$ of nonempty closed subsets of X has nonempty intersection.",
+   "haiku": "Prove that X is countably compact if and only if every nested sequence $C_1 \\supset C_2 \\supset \\cdots$ of nonempty closed subsets of X has nonempty intersection.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 51,
+   "id": "Ireland-Rosen|exercise_4_5",
+   "ingles": "Consider a prime $p$ of the form $4 t+3$. Show that $a$ is a primitive root modulo $p$ iff $-a$ has order $(p-1) / 2$.",
+   "es": "Considera un primo $p$ de la forma $4 t+3$. Demuestra que $a$ es una raíz primitiva módulo $p$ si y sólo si $-a$ tiene orden $(p-1) / 2$.",
+   "local": "Consider a $p$ prime in the $4 t+3$ form. Prove that $a$ is a primitive $p$ module root if and only if $-a$ has $(p-1) / 2$ command.",
+   "claude": "Consider a prime $p$ of the form $4t+3$. Prove that $a$ is a primitive root modulo $p$ if and only if $-a$ has order $(p-1)/2$.",
+   "haiku": "Consider a prime $p$ of the form $4 t+3$. Prove that $a$ is a primitive root modulo $p$ if and only if $-a$ has order $(p-1) / 2$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 54,
+   "id": "Axler|exercise_5_12",
+   "ingles": "Suppose $T \\in \\mathcal{L}(V)$ is such that every vector in $V$ is an eigenvector of $T$. Prove that $T$ is a scalar multiple of the identity operator.",
+   "es": "Supón que $T \\in \\mathcal{L}(V)$ es tal que todo vector de $V$ es un vector propio de $T$. Demuestra que $T$ es un múltiplo escalar del operador identidad.",
+   "local": "Suppose that $T \\in \\mathcal{L}(V)$ is such that every vector of $V$ is a vector proper to $T$ . Proves that $T$ is a multiple scalar of the identity operator.",
+   "claude": "Suppose $T \\in \\mathcal{L}(V)$ is such that every vector of $V$ is an eigenvector of $T$. Prove that $T$ is a scalar multiple of the identity operator.",
+   "haiku": "Suppose that $T \\in \\mathcal{L}(V)$ is such that every vector in $V$ is an eigenvector of $T$. Prove that $T$ is a scalar multiple of the identity operator.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 55,
+   "id": "Ireland-Rosen|exercise_3_1",
+   "ingles": "Show that there are infinitely many primes congruent to $-1$ modulo 6 .",
+   "es": "Demuestra que hay infinitos primos congruentes con $-1$ módulo 6.",
+   "local": "It shows that there are infinite primes congruent with $-1$ module 6.",
+   "claude": "Prove that there are infinitely many primes congruent to $-1$ modulo 6.",
+   "haiku": "Prove that there are infinitely many primes congruent to $-1$ modulo 6.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 57,
+   "id": "Artin|exercise_6_4_3",
+   "ingles": "Prove that no group of order $p^2 q$, where $p$ and $q$ are prime, is simple.",
+   "es": "Demuestra que ningún grupo de orden $p^2 q$, donde $p$ y $q$ son primos, es simple.",
+   "local": "It shows that no $p^2 q$ command group, where $p$ and $q$ are primes, is simple.",
+   "claude": "Prove that no group of order $p^2 q$, where $p$ and $q$ are primes, is simple.",
+   "haiku": "Prove that no group of order $p^2 q$, where $p$ and $q$ are primes, is simple.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 70,
+   "id": "Herstein|exercise_4_5_16",
+   "ingles": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is a prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Show that $F[x]/(q(x))$ is a field having at exactly $p^n$ elements.",
+   "es": "Sea $F = \\mathbb{Z}_p$ el cuerpo de los enteros $\\mod p$, donde $p$ es primo, y sea $q(x) \\in F[x]$ irreducible de grado $n$. Demuestra que $F[x]/(q(x))$ es un cuerpo que tiene exactamente $p^n$ elementos.",
+   "local": "Be $F = \\mathbb{Z}_p$ the body of the $\\mod p$ integers, where $p$ is prime, and be $q(x) \\in F[x]$ degree irreducible $n$. Prove that $F[x]/(q(x))$ is a body that has exactly $p^n$ elements.",
+   "claude": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Prove that $F[x]/(q(x))$ is a field having exactly $p^n$ elements.",
+   "haiku": "Let $F = \\mathbb{Z}_p$ be the field of integers $\\mod p$, where $p$ is prime, and let $q(x) \\in F[x]$ be irreducible of degree $n$. Prove that $F[x]/(q(x))$ is a field that has exactly $p^n$ elements.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 71,
+   "id": "Rudin|exercise_4_5b",
+   "ingles": "Show that there exist a set $E \\subset \\mathbb{R}$ and a real continuous function $f$ defined on $E$, such that there does not exist a continuous real function $g$ on $\\mathbb{R}$ such that $g(x)=f(x)$ for all $x \\in E$.",
+   "es": "Demuestra que existen un conjunto $E \\subset \\mathbb{R}$ y una función real continua $f$ definida en $E$ tales que no existe ninguna función real continua $g$ en $\\mathbb{R}$ con $g(x)=f(x)$ para todo $x \\in E$.",
+   "local": "It shows that there is an $E \\subset \\mathbb{R}$ set and a real continuous $f$ function defined in $E$ such that there is no actual $g$ continuous function in $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$ .",
+   "claude": "Prove that there exist a set $E \\subset \\mathbb{R}$ and a continuous real function $f$ defined on $E$ such that there is no continuous real function $g$ on $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$.",
+   "haiku": "Prove that there exist a set $E \\subset \\mathbb{R}$ and a continuous real function $f$ defined on $E$ such that there is no continuous real function $g$ on $\\mathbb{R}$ with $g(x)=f(x)$ for all $x \\in E$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 75,
+   "id": "Munkres|exercise_23_2",
+   "ingles": "Let $\\left\\{A_{n}\\right\\}$ be a sequence of connected subspaces of $X$, such that $A_{n} \\cap A_{n+1} \\neq \\varnothing$ for all $n$. Show that $\\bigcup A_{n}$ is connected.",
+   "es": "Sea $\\left\\{A_{n}\\right\\}$ una sucesión de subespacios conexos de $X$ tal que $A_{n} \\cap A_{n+1} \\neq \\varnothing$ para todo $n$. Demuestra que $\\bigcup A_{n}$ es conexo.",
+   "local": "Be $\\left\\{A_{n}\\right\\}$ a succession of related subspaces of $X$ such that $A_{n} \\cap A_{n+1} \\neq \\varnothing$ for all $n$. Proves that $\\bigcup A_{n}$ is related.",
+   "claude": "Let $\\left\\{A_{n}\\right\\}$ be a sequence of connected subspaces of $X$ such that $A_{n} \\cap A_{n+1} \\neq \\varnothing$ for all $n$. Prove that $\\bigcup A_{n}$ is connected.",
+   "haiku": "Let $\\left\\{A_{n}\\right\\}$ be a sequence of connected subspaces of $X$ such that $A_{n} \\cap A_{n+1} \\neq \\varnothing$ for all $n$. Prove that $\\bigcup A_{n}$ is connected.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 79,
+   "id": "Herstein|exercise_4_1_34",
+   "ingles": "Let $T$ be the group of $2\\times 2$ matrices $A$ with entries in the field $\\mathbb{Z}_2$ such that $\\det A$ is not equal to 0. Prove that $T$ is isomorphic to $S_3$, the symmetric group of degree 3.",
+   "es": "Sea $T$ el grupo de las matrices $2\\times 2$ $A$ con entradas en el cuerpo $\\mathbb{Z}_2$ tales que $\\det A$ no es igual a 0. Demuestra que $T$ es isomorfo a $S_3$, el grupo simétrico de grado 3.",
+   "local": "Be $T$ the group of $2\\times 2$ $A$ matrices with entries in the $\\mathbb{Z}_2$ body such that $\\det A$ is not equal to 0. It shows that $T$ is isomorphous to $S_3$ , the symmetric group of degree 3.",
+   "claude": "Let $T$ be the group of $2\\times 2$ matrices $A$ with entries in the field $\\mathbb{Z}_2$ such that $\\det A$ is not equal to 0. Prove that $T$ is isomorphic to $S_3$, the symmetric group of degree 3.",
+   "haiku": "Let $T$ be the group of $2\\times 2$ matrices $A$ with entries in the field $\\mathbb{Z}_2$ such that $\\det A$ is not equal to 0. Prove that $T$ is isomorphic to $S_3$, the symmetric group of degree 3.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 90,
+   "id": "Shakarchi|exercise_5_1",
+   "ingles": "Prove that if $f$ is holomorphic in the unit disc, bounded and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
+   "es": "Demuestra que si $f$ es holomorfa en el disco unidad, acotada y no idénticamente nula, y $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ son sus ceros $\\left(\\left|z_{k}\\right|<1\\right)$, entonces $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
+   "local": "It shows that if $f$ is holomorphic on drive disk, bounded and not identically null, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its $\\left(\\left|z_{k}\\right|<1\\right)$ zeros, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
+   "claude": "Prove that if $f$ is holomorphic on the unit disk, bounded, and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
+   "haiku": "Prove that if $f$ is holomorphic in the unit disk, bounded, and not identically zero, and $z_{1}, z_{2}, \\ldots, z_{n}, \\ldots$ are its zeros $\\left(\\left|z_{k}\\right|<1\\right)$, then $\\sum_{n}\\left(1-\\left|z_{n}\\right|\\right)<\\infty$.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 91,
+   "id": "Munkres|exercise_26_11",
+   "ingles": "Let $X$ be a compact Hausdorff space. Let $\\mathcal{A}$ be a collection of closed connected subsets of $X$ that is simply ordered by proper inclusion. Then $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is connected.",
+   "es": "Sea $X$ un espacio compacto de Hausdorff. Sea $\\mathcal{A}$ una colección de subconjuntos cerrados y conexos de $X$ que está simplemente ordenada por inclusión propia. Demuestra que $Y=\\bigcap_{A \\in \\mathcal{A}} A$ es conexo.",
+   "local": "Be $X$ a compact Hausdorff space. Be $\\mathcal{A}$ a collection of closed and related $X$ subsets that is simply ordered by own inclusion. Prove that $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is related.",
+   "claude": "Let $X$ be a compact Hausdorff space. Let $\\mathcal{A}$ be a collection of closed, connected subsets of $X$ that is simply ordered by proper inclusion. Prove that $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is connected.",
+   "haiku": "Let $X$ be a compact Hausdorff space. Let $\\mathcal{A}$ be a collection of closed and connected subsets of $X$ that is totally ordered by proper inclusion. Prove that $Y=\\bigcap_{A \\in \\mathcal{A}} A$ is connected.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  },
+  {
+   "i": 97,
+   "id": "Dummit-Foote|exercise_4_4_2",
+   "ingles": "Prove that if $G$ is an abelian group of order $p q$, where $p$ and $q$ are distinct primes, then $G$ is cyclic.",
+   "es": "Demuestra que si $G$ es un grupo abeliano de orden $p q$, donde $p$ y $q$ son primos distintos, entonces $G$ es cíclico.",
+   "local": "It shows that if $G$ is an Abelian group of order $p q$ , where $p$ and $q$ are distinct cousins, then $G$ is cyclic.",
+   "claude": "Prove that if $G$ is an abelian group of order $p q$, where $p$ and $q$ are distinct primes, then $G$ is cyclic.",
+   "haiku": "Prove that if $G$ is an abelian group of order $p q$, where $p$ and $q$ are distinct primes, then $G$ is cyclic.",
+   "quien": "claude-haiku-5-5",
+   "haiku_cambia_las_matematicas": false
+  }
+ ]
+}

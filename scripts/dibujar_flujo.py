@@ -3,10 +3,11 @@
 
 QUE CAMBIO EN ESTA VERSION. El sistema tiene ahora una FRONTERA DE IDIOMA, y
 sin ella el dibujo contaba una arquitectura que ya no es. Los alumnos preguntan
-en español y todo el aparato es ingles —las 3 839 palabras clave del grafo, los
+en español y todo el aparato es ingles —las palabras clave del grafo, los
 183 433 hechos de Mathlib, los ejemplos de miniF2F y el propio Lean—, asi que la
-consulta se traduce UNA VEZ al entrar y la respuesta vuelve en el idioma en que
-se pregunto.
+consulta se traduce UNA VEZ al entrar, PARA BUSCAR, y la respuesta vuelve en el
+idioma en que se pregunto. Desde el 19-12-2026 traduce el modelo que eligio la
+persona (el local, de respaldo) y lo que se formaliza es lo que ella escribio.
 
 Las fronteras no llevan numero, y es a proposito: los seis pasos numerados son
 lo que el sistema HACE con la consulta; las fronteras son sus bordes.
@@ -157,8 +158,10 @@ def chip(x, y, s, cls="bg"):
 ARIA = (
     "El flujo de la consulta a la respuesta. La consulta entra por la interfaz "
     "en español o en inglés y cruza la frontera del idioma: si viene en español "
-    "se traduce al inglés con un modelo local, protegiendo la notación, porque "
-    "todo el aparato del sistema es inglés; el inglés pasa directo. Un "
+    "se traduce al inglés para buscar, porque todo el aparato del sistema es "
+    "inglés. La traduce el modelo que eligió la persona, con el traductor local "
+    "de respaldo, y lo que se formaliza es lo que ella escribió; el inglés pasa "
+    "directo. Un "
     "clasificador decide entonces si es matemática; si no lo es va al modelo "
     "conversacional, que responde sin verificación formal. Si lo es, el grafo "
     "prepara el prompt con nombres de Mathlib comprobados, y la cabecera de "
@@ -177,9 +180,9 @@ ARIA = (
 )
 
 NOTA = [
-    ["Los co-reguladores deciden antes y la",
-     "memoria MES registra después: ninguno",
-     "formaliza ni verifica."],
+    ["El decisor dice antes qué piezas corren",
+     "en cada consulta: las que tienen medida",
+     "y las que son gratis. No verifica."],
     ["Los dos reintentos sólo se aceptan si",
      "MEJORAN. Nunca se sustituye un",
      "resultado por otro peor."],
@@ -194,9 +197,9 @@ NOTA = [
      "veredicto de Lean, y el paso siguiente",
      "sabe por qué— está construido y fuera",
      "de la cadena hasta su puerta con modelo."],
-    ["Los nombres de los 125 nodos generados",
-     "no se inyectan: están deducidos, y 95",
-     "de 447 no existen en Mathlib."],
+    ["Los nombres de los nodos generados no",
+     "se inyectan: con los viejos la precisión",
+     "caía por debajo del azar."],
 ]
 
 RAMAS = [
@@ -239,11 +242,11 @@ def main(_):
     # ── la frontera del idioma ─────────────────────────────────────────────
     p.append(caja("frontera", 170, 104, 574, 88, "id"))
     p.append(txt(186, 127, "LA FRONTERA DEL IDIOMA", "b"))
-    p.append(txt(186, 148, "el alumno pregunta en español y TODO el aparato es "
-                           "inglés: las 3 839 palabras", "s"))
-    p.append(txt(186, 166, "clave, los 183 433 hechos, los ejemplos de miniF2F "
-                           "y el propio Lean", "s"))
-    p.append(txt(186, 184, "traductor local de 74 M · la notación va protegida "
+    p.append(txt(186, 148, "TODO el aparato es inglés: el grafo, los 183 433 "
+                           "hechos, los ejemplos y Lean", "s"))
+    p.append(txt(186, 166, "para BUSCAR se traduce una vez: el modelo elegido; "
+                           "el local, de respaldo", "s"))
+    p.append(txt(186, 184, "lo que se formaliza es lo que escribió la persona "
                            "· el inglés pasa directo", "s"))
     p.append(ruta((290, 192), (290, 204)))
 

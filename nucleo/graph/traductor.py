@@ -11,9 +11,28 @@ con MATH, que es inglés. Medido:
 
 Así que el español se traduce ANTES de entrar, y el inglés pasa directo.
 
-EL TRADUCTOR ES LOCAL. `Helsinki-NLP/opus-mt-es-en`, 74 M de parámetros,
-preparado por `scripts/preparar_traductor.py`. Sin API, sin coste por consulta,
-sin red una vez convertido.
+PARA QUÉ SIRVE LA TRADUCCIÓN, Y PARA QUÉ NO (19-12-2026). Para BUSCAR: los nombres de
+Mathlib, sus mapas y los ejemplos están en inglés. El enunciado que se formaliza y lo que
+se entiende que pide la persona se leen en SU texto (`core._math_via_lean`,
+`nucleo/peticion.py`): una traducción que cambia «cuerpo» por «body» no puede cambiar lo
+que se demuestra.
+
+QUIÉN TRADUCE: EL MODELO QUE LA PERSONA ELIGIÓ, y si no hay clave o falla, el local.
+Lo propuso el usuario el 19-12-2026 y se midió sin gastar:
+  · leyendo 100 enunciados de ProofNet, el local cambia las matemáticas en 27 («orden» ->
+    command, «cuerpo» -> body, «conexo» -> related, «primos» -> cousins) y Claude en 0;
+  · en 60 preguntas de alumno sobre temas de los mapas de Mathlib sacados al azar, la
+    declaración del tema llega al formalizador en 53 con una traducción correcta, en 44 con
+    el local y en 16 con el español sin traducir (53 contra 44: 9 a 0, p = 0,004). Se
+    repite gratis con `scripts/buscar_segun_quien_traduce.py`;
+  · con Haiku 5.5, el de la app (20-12-2026, 0,003 $): 52 de las 60 (8 a 0 contra el local,
+    p = 0,008; la que falta, «cono saliente» → pointed cone, un sinónimo), y ninguno de los 27
+    enunciados que estropea el local (`data/traductor_haiku_los_27.json`).
+Cuesta una llamada corta por consulta. Va con la misma petición que se midió el 18-10.
+
+EL LOCAL: `Helsinki-NLP/opus-mt-es-en`, 74 M de parámetros, preparado por
+`scripts/preparar_traductor.py`. Sin API, sin coste por consulta, sin red una vez
+convertido. No está en el repositorio (555 MB): sin prepararlo, no hay respaldo.
 
 LA NOTACION SE PROTEGE, Y NO ES OPCIONAL. Medido sobre el modelo desnudo:
 
@@ -35,6 +54,18 @@ import re
 from typing import Optional
 
 logger = logging.getLogger(__name__)
+
+#: La petición al modelo. Es la que se midió el 18-10-2026 (`scripts/
+#: traductor_local_contra_claude.py`, que la toma de aquí): si se cambia, la medida no vale.
+SISTEMA_TRADUCTOR = ("You translate mathematics questions from Spanish to "
+                     "English for a formalization pipeline.")
+PEDIR_TRADUCCION = (
+    "Translate this question into English. Keep every piece of LaTeX or "
+    "mathematical notation exactly as written. Write mathematicians' names "
+    "with their correct spelling, even if the student misspelled them. "
+    "Output only the translation.\n\n{texto}")
+#: quién tradujo, cuando fue el de este módulo
+LOCAL = "local"
 
 MODELO = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), "data", "traductor-es-en")
@@ -72,8 +103,12 @@ _RESTO_RE = re.compile(r"M+T+H+\d*|M*T*H+\d+M*T*H*")
 #: FUERTES: no existen en inglés, y una sola basta. Hizo falta separarlas
 #: porque `Calcula $\int_0^\infty ...$` se quedaba sin traducir — al quitar la
 #: notación sólo sobrevivía una palabra y el umbral de dos no se alcanzaba.
+#:
+#: LA TILDE DE UN NOMBRE PROPIO NO CUENTA (19-12-2026): «Szemerédi» y «Carathéodory» la
+#: llevan también en inglés, y «Prove Szemerédi's regularity lemma» se tomaba por español
+#: y se «traducía» de inglés a inglés. Cuenta en una palabra que empieza en minúscula.
 _ES_FUERTE = re.compile(
-    r"[¿¡ñáéíóúÁÉÍÓÚÑ]"
+    r"[¿¡]|(?-i:(?<!\w)(?=[a-zñáéíóúü])\w*[ñáéíóú]|^\W*[ÁÍÓÚ])"
     r"|\b(?:demuestra|demostrar|demuestre|prueba|probar|pruebe|calcula"
     r"|calcular|calcule|encuentra|encontrar|halla|hallar|resuelve|resolver"
     r"|cuantos|cuantas|cuales|donde|entonces|numero|numeros|grupo|grupos"
@@ -326,6 +361,55 @@ def al_ingles(texto: str) -> tuple[str, bool]:
     if not fuera:
         return texto, False
     return fuera, True
+
+
+def _vale_como_traduccion(original: str, fuera: str) -> bool:
+    """¿Es una traducción y no otra cosa? Un modelo puede contestar la pregunta en vez de
+    traducirla, dejarla en español o devolver el texto de la demo."""
+    return bool(fuera) and not es_espanol(fuera) \
+        and ("```" not in fuera or "```" in (original or "")) \
+        and len(fuera) <= 3 * len(original) + 80
+
+
+def _lo_que_no_volvio(original: str, fuera: str) -> list[str]:
+    """Las fórmulas delimitadas del original que la traducción no trae (sin mirar espacios)."""
+    plano = re.sub(r"\s+", "", fuera)
+    return [m.group(0) for m in NOTACION.finditer(original or "")
+            if m.group(0).startswith(("$", "\\[", "\\("))
+            and re.sub(r"\s+", "", m.group(0)).strip("$") not in plano]
+
+
+async def al_ingles_con(llm, texto: str) -> tuple[str, str]:
+    """(el texto en inglés, quién lo tradujo): el modelo de `llm` o, si no hay o falla, el
+    local. "" si no se tradujo: ya venía en inglés, o no hay con qué.
+
+    LA NOTACIÓN NO SE SACA: un modelo de lenguaje distingue `\\sin` de «sin». Lo que se
+    comprueba es que vuelva; la fórmula que falte se añade detrás, como en `restaurar`.
+
+    CON UN ARCHIVO CARGADO el modelo traduce la PREGUNTA; el archivo, el local, que no cuesta.
+    Iba todo en la llamada, se pagaba y se tiraba siempre (traía ```; 19-12-2026)."""
+    from nucleo.peticion import TRAS_EL_ARCHIVO
+    archivo, marca, pregunta = (texto or "").rpartition(TRAS_EL_ARCHIVO)
+    if marca:
+        en_ingles, quien = await al_ingles_con(llm, pregunta.strip())
+        return "%s%s %s" % (al_ingles(archivo)[0], marca, en_ingles), quien
+    if not es_espanol(texto):
+        return texto, ""
+    if llm is not None and not getattr(llm, "is_demo", False):
+        try:
+            r = await llm.generate(PEDIR_TRADUCCION.format(texto=texto),
+                                   system=SISTEMA_TRADUCTOR, sin_historial=True)
+            fuera = (getattr(r, "content", "") or "").strip()
+            if _vale_como_traduccion(texto, fuera):
+                faltan = _lo_que_no_volvio(texto, fuera)
+                return (" ".join([fuera] + faltan),
+                        getattr(getattr(llm, "config", None), "model", "") or "modelo")
+            logger.info("la traducción del modelo no vale; traduce el local")
+        except Exception as exc:                  # noqa: BLE001
+            logger.info("el modelo no pudo traducir (%s); traduce el local",
+                        type(exc).__name__)
+    fuera, traducida = al_ingles(texto)
+    return fuera, LOCAL if traducida else ""
 
 
 def disponible() -> bool:
