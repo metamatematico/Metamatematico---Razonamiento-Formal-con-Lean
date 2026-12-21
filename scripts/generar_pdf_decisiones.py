@@ -314,7 +314,7 @@ add(Spacer(1, 14))
 add(Paragraph(
     "Metamatemático &#183; generado el 27 de agosto de 2026 &#183; "
     "rama <font face=\"Courier\">emergencia-colimites</font>, commit "
-    "<font face=\"Courier\">dd6b049</font>", NOTA))
+    "<font face=\"Courier\">e301755</font>", NOTA))
 
 doc = SimpleDocTemplate(
     SALIDA, pagesize=A4,
