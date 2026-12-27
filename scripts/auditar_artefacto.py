@@ -403,7 +403,7 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "frente al 40,9 % del grafo", "40,9 % vs 33,3 %",
           "frente al 38,9 % del grafo", "38,9 % vs 33,3 %",
           "exactitud equilibrada 38,9 %", "30,4 % | 38,9 %",
-          # «687» era el recuento de dependencias de una etiqueta (33dd996); a
+          # «687» era el recuento de dependencias de una etiqueta (ea76a98); a
           # secas saltaba con «1 687 morfismos» (04-10-2026)
           "352 nodos", "1 578", "1 585", "1 349", "1 356", "687 dependencias",
           "DEPENDENCY · 687", "535",
@@ -579,7 +579,7 @@ VIEJAS = ["58,7 %", "61,2 %", "14 de 20", "18 frente a 14",
           "1494 tests", "1 494 tests", "1 494 tests", "80 suites", "en 35 archivos,",
           # antes de la campaña con Haiku y del carcaj en Cat (25-10-2026). La
           # forma con espacio de 1508 NO va: la nota fechada del diagnóstico
-          # describe 8466f10 con «1 508 tests», y es verdad de ese commit
+          # describe dc14834 con «1 508 tests», y es verdad de ese commit
           "1508 tests", "81 suites", "1515 tests", "1 515 tests", "82 suites",
           "429 teoremas Lean", "19 ARCHIVOS · 221",
           # antes del censo de la transición (26-10-2026)
