@@ -19,6 +19,7 @@ LAS TABLAS de los pasos, del enunciado y de lo que la prueba toma de fuera salen
 from __future__ import annotations
 
 import logging
+import os
 from datetime import datetime
 from typing import Optional
 
@@ -208,7 +209,11 @@ class InformeDeRevision:
         titulo = pieza.get("titulo") or "Prueba %d" % k
         out = ["\\section{%s}" % texto(titulo)]
         if pieza.get("enunciado"):
-            out.append("Lo que dice el documento:")
+            # es el texto que se sacó del fichero, no el documento tal cual: en un PDF, los
+            # símbolos pueden salir mal leídos (20-12-2026)
+            out.append(texto("Lo que dice el documento, tal como se sacó del fichero%s:" % (
+                " (de un PDF los símbolos pueden salir mal leídos)"
+                if str(self.adjunto or "").lower().endswith(".pdf") else "")))
             out.append("\\begin{cita}\n%s\n\\end{cita}" % texto(_corta(pieza["enunciado"], 1200)))
         tp, color = titulo_de_la_prueba(rev)
         # el veredicto, y debajo lo demás en lista: eran hasta diez frases en un párrafo
@@ -217,15 +222,17 @@ class InformeDeRevision:
         if frases[1:]:
             cuerpo += "\n\\begin{itemize}\n%s\n\\end{itemize}\n" % "\n".join(
                 "\\item %s" % c.en_linea(x) for x in frases[1:])
-        cuerpo += "\\par\\smallskip\\textbf{El enunciado:} %s." % texto(
-            VEREDICTO_ENUNCIADO.get(rev.get("veredicto_enunciado"), "—"))
+        # lo del enunciado ya va en la lista: «El enunciado: Lean no lo decidió» lo repetía
+        # debajo (20-12-2026). El contraejemplo, que la lista no trae, sí
         if rev.get("testigo_del_enunciado"):
-            cuerpo += " Contraejemplo: %s." % texto(_testigo(rev["testigo_del_enunciado"]))
+            cuerpo += "\\par\\smallskip\\textbf{Contraejemplo del enunciado:} %s." % texto(
+                _testigo(rev["testigo_del_enunciado"]))
         out.append(self._caja(tp, color, cuerpo))
-        formal = rev.get("formal") or {}
-        if formal.get("avisos"):
+        # los avisos de la formalización, en llano (los grabados traían «vuelve a ligar»)
+        avisos_formales = pre.avisos(rev)
+        if avisos_formales:
             out.append("\\begin{itemize}\n%s\n\\end{itemize}" % "\n".join(
-                "\\item \\textbf{Ojo:} %s" % texto(a) for a in formal["avisos"]))
+                "\\item \\textbf{Ojo:} %s" % texto(a) for a in avisos_formales))
         # EL ENUNCIADO, LADO A LADO (19-12-2026): lo que se demuestra es lo que está en Lean
         lado = pre.enunciado(rev)
         if lado["filas"]:
@@ -269,16 +276,13 @@ class InformeDeRevision:
                     "\\footnotesize", (0.35, 0.65), ("Noción abstracta", "En Lean"),
                     ["%s & %s \\\\" % (codigo_en_linea(x["nombre"]), codigo_en_linea(x["lean"]))
                      for x in nociones]))
-            rech = formal.get("enlaces_rechazados") or []
-            if rech:
-                out.append("{\\footnotesize\\color{tinta2}%s\\par}" % texto(
-                    "Hechos que el sistema propuso para unir pasos y no entraron, con su "
-                    "motivo: " + "; ".join("%s: %s" % (x[0], _corta(x[1], 200))
-                                           for x in rech[:12]) + "."))
+            # los hechos que la pasada de enlace descartó iban aquí, en gris y con «regla 4» y
+            # «pegamento» (20-12-2026): lo que el modelo vio en el texto va ahora en la fila de
+            # su paso (`presentar.lo_que_apunto_el_modelo`); lo demás, en la explicabilidad
         filas = []
         for x in pre.pasos(rev):
             filas.append("%s & %s & %s & %s & %s \\\\" % (
-                texto(x["id"]), texto(_corta(x["frase"], 320)),
+                texto(x["paso"]), texto(_corta(x["frase"], 320)),
                 codigo_en_linea(_corta(x["lean"], 600)),
                 texto(x["dicho"]),
                 texto(_corta(". ".join(y for y in (x["sale_de"], x["por_que"]) if y), 480))))
@@ -298,21 +302,70 @@ class InformeDeRevision:
             out.append("\\subsection*{Lo que usó Lean, paso a paso, en el grafo de conceptos}")
             out.append(texto(self._LA_VUELTA))
             if con_conceptos:
+                # las filas iguales, juntas, y «la conclusión», no «pegamento» (20-12-2026)
+                from nucleo.revisor import dependencias as dep
+                juntas: dict = {}
+                for pid, d in con_conceptos:
+                    juntas.setdefault(self._conceptos(d.get("conceptos")), []).append(
+                        pre.nombre_de_fila(pid))
                 out.append(_tabla_larga(
-                    "\\footnotesize", (0.12, 0.88), ("Paso", "Conceptos del grafo"),
-                    ["%s & %s \\\\" % (texto(pid), texto(self._conceptos(d.get("conceptos"))))
-                     for pid, d in con_conceptos]))
+                    "\\footnotesize", (0.22, 0.78), ("Pasos", "Conceptos del grafo"),
+                    ["%s & %s \\\\" % (texto(dep._y(ids)), texto(cs))
+                     for cs, ids in juntas.items()]))
             out.append(self._figura(rev.get("en_el_grafo"), "r%d" % k,
                                     "La prueba dentro del grafo de conceptos: lo que usó Lean en "
                                     "lo certificado, con las flechas curadas que hay entre esos "
                                     "conceptos.", altos, sin_figura))
         if rev.get("fichero"):
             out.append("\\subsection*{El fichero que comprobó Lean}")
-            out.append("Cada paso es una declaración con lo que tiene delante; cada "
-                       "contraejemplo, la negación de esa declaración. Está tal cual: "
-                       "puedes compilarlo tú.")
-            out.append(bloque_de_codigo(rev["fichero"], "lean", numerado=True))
+            compacto, quitadas = pre.fichero_compacto(rev["fichero"])
+            adjunto = self._adjunta(rev["fichero"], "prueba_%d.lean" % k)
+            if quitadas:
+                # 16 de 35 páginas eran el mismo contexto repetido (20-12-2026)
+                out.append(texto(
+                    "Cada paso es una declaración con lo que tiene delante; cada contraejemplo, "
+                    "la negación de esa declaración. Lo que todas tienen delante —%d piezas: "
+                    "objetos, nociones, hipótesis y citas— va escrito una vez arriba, y en "
+                    "cada declaración pone "
+                    "%s: así se lee, pero no compila. %s"
+                    % (quitadas, pre.CONTEXTO_COMUN,
+                       "El fichero exacto va adjunto a este PDF (%s; se ve en el panel de "
+                       "adjuntos de lectores como Adobe Reader o Firefox) y se descarga en la "
+                       "página de la revisión." % adjunto[1] if adjunto else
+                       "El fichero exacto se descarga en la página de la revisión.")))
+                out.append(adjunto[0] if adjunto else "")
+                out.append(bloque_de_codigo(compacto, "lean", numerado=True))
+            else:
+                # ADJUNTO TAMBIÉN AQUÍ (21-12-2026, probando la app): solo iba con el compacto, y
+                # un documento de 5 pruebas salía con 3 adjuntos. Copiar Lean de un PDF rompe
+                # las líneas y algún símbolo: el adjunto es el que compila
+                out.append(texto(
+                    "Cada paso es una declaración con lo que tiene delante; cada contraejemplo, "
+                    "la negación de esa declaración. Está tal cual: puedes compilarlo tú%s"
+                    % (" (va adjunto a este PDF como %s)." % adjunto[1] if adjunto else ".")))
+                out.append(adjunto[0] if adjunto else "")
+                out.append(bloque_de_codigo(rev["fichero"], "lean", numerado=True))
         return out
+
+    def _adjunta(self, contenido: str, nombre: str):
+        """(LaTeX que adjunta `contenido` al PDF como `nombre`, nombre), o None si no se pudo
+        escribir. Va a una carpeta temporal propia: LaTeX la lee al componer."""
+        import hashlib
+        import tempfile
+        try:
+            carpeta = os.path.join(tempfile.gettempdir(), "metamatematico_adjuntos")
+            os.makedirs(carpeta, exist_ok=True)
+            ruta = os.path.join(carpeta, "%s_%s" % (
+                hashlib.sha1(contenido.encode("utf-8")).hexdigest()[:12], nombre))
+            with open(ruta, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(contenido)
+        except OSError:
+            return None
+        ruta = ruta.replace("\\", "/")
+        if any(c in ruta for c in " %#{}~^&$"):
+            return None
+        return ("\\embedfile[filespec=%s,desc={El fichero que compiló Lean}]{%s}"
+                % (nombre, ruta), nombre)
 
     def _modelos(self) -> str:
         """Los modelos que MIDIÓ el gasto de las revisiones, la lectura incluida; si no
@@ -340,17 +393,31 @@ class InformeDeRevision:
         modelo = self._modelos()
         if modelo:
             datos.append("%s: %s" % ("modelos" if ", " in modelo else "modelo", texto(modelo)))
-        n = len(self.revisiones) + (1 if self.lean else 0)
-        datos.append("%d %s" % (n, "revisión" if n == 1 else "revisiones"))
+        # «2 revisiones» parecía decir que se revisó dos veces: son dos pruebas (20-12-2026)
+        n = len(self.revisiones)
+        if n:
+            datos.append("%d %s" % (n, "prueba" if n == 1 else "pruebas"))
+        if self.lean:
+            datos.append("1 demostración en Lean")
+        # `embedfile`: el fichero exacto de Lean va adjunto al PDF (20-12-2026, `_adjunta`)
         out = [_PREAMBULO.replace("@@RESPALDO@@", _fuentes_de_respaldo())
+               .replace("\\usepackage{fvextra}", "\\usepackage{fvextra}\n\\usepackage{embedfile}")
                .replace("@@GRAFOS@@", gt.PREAMBULO)
                .replace("@@PIE@@", texto("revisión de %s" % (self.adjunto or "una prueba"))),
                "{\\sffamily\\bfseries\\LARGE\\color{marca}METAMATEMÁTICO}\\par\\vspace{-3pt}\n"
                "{\\sffamily\\large\\color{tinta2}Revisión de demostraciones}\\par\\vspace{1pt}\n"
                "{\\sffamily\\footnotesize\\color{tinta3}%s}\\par\n\\raya\n"
                % " \\ · \\ ".join(datos),
-               "Fichero revisado: %s." % codigo_en_linea(self.adjunto or "—"),
-               self._caja("Qué se comprobó y qué no", "gris", texto(_AVISO))]
+               "Fichero revisado: %s." % codigo_en_linea(self.adjunto or "—")]
+        # LO QUE NECESITA QUIEN LEE, PRIMERO (20-12-2026, el usuario: «que la respuesta pueda
+        # entenderse»). Antes abría un párrafo de doce líneas sobre rótulos que a veces ni
+        # salían; ahora va el veredicto, lo que conviene mirar y el resumen, y después «Cómo
+        # leer este informe», con solo lo que sale en él (`presentar.como_leer`)
+        from nucleo.revisor import presentar as _pre
+        leer = self._caja("Cómo leer este informe", "gris", "\\begin{itemize}\n%s\n\\end{itemize}"
+                          % "\n".join("\\item %s" % texto(x)
+                                      for x in _pre.como_leer(self.revisiones))) \
+            if self.revisiones else self._caja("Qué se comprobó y qué no", "gris", texto(_AVISO))
         if self.revisiones:
             # EL DOCUMENTO ENTERO (27-11-2026): con varias pruebas, el veredicto del
             # documento, los pasos que certificó Lean, lo citado que hay que comprobar
@@ -364,6 +431,13 @@ class InformeDeRevision:
                 out.append(self._caja("Veredicto del documento", "gris",
                                       "\\par\\smallskip ".join(texto(f)
                                                                for f in _doc.frases(res))))
+            # lo que conviene mirar, justo después del veredicto: es lo que hay que hacer
+            mirar = _doc.para_revisar(res) if varias else []
+            if mirar:
+                out.append("\\section*{Lo que conviene mirar}")
+                out.append("\\begin{itemize}\n" + "\n".join(
+                    "\\item \\textbf{%s}: %s" % (texto(t), texto(fr)) for t, fr in mirar)
+                    + "\n\\end{itemize}")
             filas = []
             for k, ((pieza, rev), f) in enumerate(zip(self.revisiones, res["filas"]), 1):
                 filas.append("%d & %s & %s & %s & %s \\\\" % (
@@ -383,12 +457,7 @@ class InformeDeRevision:
                                  "una persona contra su fuente."))
                 out.append(_tabla_larga("\\small", (0.05, 0.30, 0.65),
                                         ("Nº", "Prueba", "Resultados citados"), citan))
-            mirar = _doc.para_revisar(res) if varias else []
-            if mirar:
-                out.append("\\section*{Lo que conviene mirar}")
-                out.append("\\begin{itemize}\n" + "\n".join(
-                    "\\item \\textbf{%s}: %s" % (texto(t), texto(fr)) for t, fr in mirar)
-                    + "\n\\end{itemize}")
+        out.append(leer)
         if self.lean:
             out += self._seccion_lean(altos, sin_figura)
         for k, (pieza, rev) in enumerate(self.revisiones, 1):
@@ -442,12 +511,21 @@ class InformeDeRevision:
                                     ["%d & %s & %s \\\\" % (i, texto(q), texto(s))
                                      for i, (q, s) in enumerate(ORDEN_EN_PALABRAS, 1)]))
             varias = len(self.revisiones) > 1
+            # LO GENERAL, UNA VEZ (20-12-2026): con dos pruebas eran 9 páginas casi iguales.
+            # Lo que se explica igual en todas va en la primera; en las demás, sus datos
+            dichos: set = set()
+            primera = ""
             for k, (pieza, rev) in enumerate(self.revisiones, 1):
                 e = ex.explicar_revision(rev, pieza)
+                titulo = pieza.get("titulo") or "la prueba %d" % k
+                primera = primera or titulo
                 out.append("\\subsection{%s}" % texto(
-                    "Lo que se hizo con %s" % (pieza.get("titulo") or "la prueba %d" % k)
-                    if varias else "Lo que se hizo con tu prueba"))
-                out.append(pasos_tex(c, e["pasos"]))
+                    "Lo que se hizo con %s" % titulo if varias else "Lo que se hizo con tu prueba"))
+                pasos, quitados = _sin_lo_ya_dicho(e["pasos"], dichos)
+                if quitados:
+                    out.append(texto("Cómo se hace cada etapa está explicado en «Lo que se hizo "
+                                     "con %s»; aquí va solo lo de esta prueba." % primera))
+                out.append(pasos_tex(c, pasos))
                 propias = _aparte(e["apagadas"])
                 if propias:
                     out.append("\\subsubsection{%s}" % texto("Lo que no se hizo con esta prueba, "
@@ -475,6 +553,25 @@ class InformeDeRevision:
         out.append("\\subsection{Palabras de este informe}")
         out.append(glosario_tex(c, ex.GLOSARIO))
         return out
+
+
+def _sin_lo_ya_dicho(pasos: list, dichos: set) -> tuple:
+    """(los pasos de la explicabilidad sin el detalle ni el respaldo que ya salieron, tal
+    cual, en otra prueba; cuántos se quitaron). `dichos` se va llenando."""
+    out, quitados = [], 0
+    for p in pasos or []:
+        p = dict(p)
+        for campo in ("detalle", "respaldo"):
+            clave = (p.get("clave"), campo, p.get(campo) or "")
+            if not p.get(campo):
+                continue
+            if clave in dichos:
+                p[campo] = ""
+                quitados += 1
+            else:
+                dichos.add(clave)
+        out.append(p)
+    return out, quitados
 
 
 def pdf_de_la_revision(adjunto: str, revisiones: list, lean: Optional[dict] = None,
@@ -557,7 +654,7 @@ def _pdf_sencillo(adjunto: str, revisiones: list, lean: Optional[dict] = None) -
         for x in pre.pasos(rev):
             dicho = InformeDeRevision._conceptos(x["conceptos"])
             lineas += textwrap.wrap(" · ".join(y for y in (
-                x["id"], x["rotulo"], x["sale_de"],
+                x["paso"], x["rotulo"], x["sale_de"],
                 "conceptos: %s" % dicho if dicho else "") if y), 96,
                 initial_indent="   ", subsequent_indent="     ")
         lineas.append("")

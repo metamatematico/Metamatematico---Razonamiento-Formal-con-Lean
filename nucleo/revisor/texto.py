@@ -271,7 +271,9 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
     af = _afirmaciones(decisiones)
     # «tus N pasos» son los de la persona: el pegamento, la base y el paso de una
     # inducción y el cierre de un caso son piezas de la estructura (21-11-2026)
-    tuyos = [k for k in af if not dec.frase_de_estructura(k)]
+    # (20-12-2026) ni las razones de dentro de un paso («p3.r1»): «10 de tus 21 pasos» en una
+    # prueba de 17. Lo que se dice de ellas va aparte y con su nombre
+    tuyos = [k for k in af if not dec.frase_de_estructura(k) and not dec.es_razon(k)]
     n = len(tuyos)
     # UN PASO QUE ES UN HECHO DEL SISTEMA (19-12-2026) no lo comprobó nadie: Lean lo tomó
     # como hipótesis y se lo devolvió a sí mismo. Es lo que ya se hacía con la cita que
@@ -363,6 +365,9 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
         frases.append("%s no se sigue: %s. Lean encontró un caso en que lo de delante, tal "
                       "como está escrito en Lean, se cumple y %s no." % (
                           ("Un paso", "el " + malos[0], "el paso") if malos[0] in tuyos else
+                          ("Una razón que das", "la %s, dentro de %s"
+                           % (malos[0], malos[0].rpartition(".r")[0]), "esa razón")
+                          if dec.es_razon(malos[0]) else
                           ("Algo de la estructura", _nombre_de(malos[0]), "eso")))
         sin_mirar = [k for k, d in af.items() if d.estado == "no_se_miro"]
         if sin_mirar:
@@ -380,7 +385,8 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
         # veredicto del documento (`documento.fila`)
         # solo los pasos de la persona: el pegamento y los cierres siguen con su frase
         # («ni que tus pasos den la conclusión»)
-        sueltas = [k for k in nd if k in tuyos and getattr(af[k], "sueltas", None)
+        sueltas = [k for k in nd if (k in tuyos or dec.es_razon(k))
+                   and getattr(af[k], "sueltas", None)
                    and af[k].estado in ("no_decidido", "no_se_sigue_de_lo_citado")]
         de_lo_citado = [k for k in nd if af[k].estado == "no_se_sigue_de_lo_citado"
                         and af[k].certificado and k not in sueltas]
@@ -391,13 +397,20 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
         sigue = [k for k in af if k not in nd and k in tuyos]
 
         def _nombres(ks):
-            return ", ".join(k if k in tuyos else _nombre_de(k) for k in ks)
+            # «p3, p4, p7 y p8», como se escribe una lista (20-12-2026)
+            return dep._y(k if k in tuyos else _nombre_de(k) for k in ks)
         if resto:
             resto_tuyos = [k for k in resto if k in tuyos]
             partes = (["%d de tus %d pasos (%s)" % (len(resto_tuyos), n,
                                                     ", ".join(resto_tuyos))]
                       if resto_tuyos else [])
-            partes += [_nombre_de(k) for k in resto if k not in tuyos]
+            razones = [k for k in resto if dec.es_razon(k)]
+            if razones:
+                de = list(dict.fromkeys(k.rpartition(".r")[0] for k in razones))
+                partes.append("%s que das dentro de %s (%s)" % (
+                    "la razón" if len(razones) == 1 else "%d razones" % len(razones),
+                    dep._y(de), ", ".join(razones)))
+            partes += [_nombre_de(k) for k in resto if k not in tuyos and k not in razones]
             frases.append("Lean no decidió %s%s.%s%s"
                           % (" ni ".join(partes),
                              "; lo demás se sigue" if sigue and not otros else "",
@@ -410,6 +423,8 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                              % motivo_sin_composicion if motivo_sin_composicion else ""))
         if sueltas:
             uno = len(sueltas) == 1
+            # sin «No es un límite de las tácticas ni dice que tu prueba esté mal» (20-12-2026:
+            # va una vez, en la leyenda de la tabla) ni «en la lectura», que es jerga
             frases.append(
                 ("El %s usa una noción que nada de lo de delante menciona: lo que la une con lo "
                  "anterior —una cita, un hecho del texto o lo que dice su definición— no quedó "
@@ -418,8 +433,17 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                  "une con lo anterior —una cita, un hecho del texto o lo que dice su "
                  "definición— no quedó escrito en Lean, y sin eso lo escrito no los da.")
                 % _nombres(sueltas)
-                + " No es un límite de las tácticas ni dice que tu prueba esté mal: añade ese "
-                  "hecho a la razón del paso en la lectura y vuelve a comprobar.")
+                + " Escríbelo en la razón del paso y vuelve a comprobar.")
+        # LA CONCLUSIÓN SUELTA (20-12-2026): si lo que usa la conclusión no lo nombra ningún paso,
+        # la conclusión y los pasos quedaron sin conectar al pasarlos a Lean; no es que falte un
+        # hecho en un paso
+        pg = af.get("pegamento")
+        if pg is not None and pg.estado == "no_decidido" and getattr(pg, "sueltas", None):
+            frases.append(
+                "La conclusión, tal como quedó escrita en Lean, usa %s, que ningún paso nombra: "
+                "la conclusión y los pasos quedaron sin conectar al pasarlos a Lean. Es un fallo "
+                "de la traducción, no necesariamente de tu prueba: compara la conclusión de Lean "
+                "con la tuya." % dep._y("«%s»" % s for s in pg.sueltas))
         # EL CONTRAMODELO (27-11-2026) se prueba con TODO lo anterior delante: su frase
         # no puede decir «con todo lo anterior delante no lo decidió» (la revisión
         # adversarial de los cambios de ese día)
@@ -496,7 +520,8 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                 ks, decisiones, num)), (dep.VACIO, dep.frase_de_vacios),
                 (dep.MAS_DEBIL, lambda ks: " ".join("En %s, %s." % (k, cuantificadores.en_palabras(
                     negadas.get(k) or [], minuscula=True)) for k in ks))):
-            ks = [k for k in sin_comprobar if k in tuyos and af[k].depende == clase]
+            ks = [k for k in sin_comprobar if (k in tuyos or dec.es_razon(k))
+                  and af[k].depende == clase]
             if ks:
                 frases.append(frase(ks))
     # SE SIGUE DE LO QUE LEAN NO CONFIRMÓ (19-12-2026, la revisión adversarial): les pasaba a 42
@@ -599,18 +624,22 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                  "contraejemplo y lo comprobó. Compáralo con el tuyo.",
         "vacuo": "Ojo: las hipótesis del enunciado se contradicen, así que cualquier cosa "
                  "se sigue de ellas.",
-        "no_decidido": "Si el enunciado es verdadero, Lean no lo decidió."
+        # «Si el enunciado es verdadero, Lean no lo decidió» se leía como una condición, y no
+        # lo es (20-12-2026, el usuario con el PDF del paper: «que la respuesta pueda entenderse»)
+        "no_decidido": "Lean no decidió si el enunciado es verdadero."
         if (hechos or {}).get("enunciado_comprobado") is not False else
-        "Si el enunciado es verdadero, Lean no lo decidió: lo que hay escrito en Lean dice menos "
+        "Lean no decidió si el enunciado es verdadero: lo que hay escrito en Lean dice menos "
         "que el tuyo. %s." % cuantificadores.en_palabras(negadas["conclusión"], "tu enunciado")
         if negadas.get("conclusión") else
-        "Si el enunciado es verdadero, Lean no lo decidió: su conclusión quedó vacía al "
-        "pasarla a Lean, y lo escrito es cierto por sí solo. Es un fallo de la traducción, no "
-        "tuyo: compárala con la tuya."
+        "Lean no decidió si el enunciado es verdadero: su conclusión quedó vacía al pasarla a "
+        "Lean, y lo escrito es cierto por sí solo. Es un fallo de la traducción, no tuyo: "
+        "compárala con la tuya."
         if not de_enunciado else
-        "Si el enunciado es verdadero, Lean no lo decidió: su conclusión es un hecho que "
-        "escribió el sistema%s, y Lean lo tomó como hipótesis."
-        % dep.entre_parentesis(de_enunciado, num),
+        "Lean no decidió si el enunciado es verdadero: lo que dice su conclusión %s que escribió "
+        "el sistema%s, y Lean %s tomó como hipótesis."
+        % (("lo dice ya un hecho", dep.entre_parentesis(de_enunciado, num), "lo")
+           if len(de_enunciado) == 1 else
+           ("lo dicen ya hechos", dep.entre_parentesis(de_enunciado, num), "los")),
     }[enun])
     fallo = [_nombre_de(k) for k in dep.donde_falla(
         decisiones, enun, (hechos or {}).get("sin_juzgar") or ())] if prueba == "sin_decidir" else []
@@ -795,10 +824,8 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
         # que el enunciado supone de ella no le llega (27-11-2026)
         religa = religadas_en_el_enunciado(formal)
         if religa:
-            aviso = ("La conclusión vuelve a ligar «%s», que el enunciado ya tenía: lo que el "
-                     "enunciado supone de %s no le llega, así que no se buscan "
-                     "contraejemplos del enunciado." % (", ".join(religa),
-                                                        "ella" if len(religa) == 1 else "ellas"))
+            from nucleo.revisor.formal import aviso_de_religadas
+            aviso = aviso_de_religadas(religa)
             if aviso not in formal.avisos:
                 formal.avisos.append(aviso)
         testigo, falla = ({}, "") if (t_directo or abstracto or not a_tiempo

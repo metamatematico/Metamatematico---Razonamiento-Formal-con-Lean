@@ -567,7 +567,9 @@ def test_de_punta_a_punta_con_modelo_y_lean_fingidos(tmp_path):
 
     rev = asyncio.run(T.revisar_texto(nucleo, TEXTO_B, "b.txt", cliente=Cliente(), sesion=s,
                                       grabar=False))
-    assert rev.veredicto_prueba == "no_se_sigue" and "el p2.r1" in rev.resumen
+    # una razón de dentro de un paso no es un paso (20-12-2026)
+    assert rev.veredicto_prueba == "no_se_sigue" and (
+        "Una razón que das no se sigue: la p2.r1, dentro de p2" in rev.resumen)
     assert rev.decisiones["p2.r1"]["testigo"] == {"n": "1"}
     (codigo, k), = compilados
     assert k == {"exigir_teorema": True, "fiel": True, "hipotesis": True}
@@ -1068,7 +1070,8 @@ def test_repetir_lo_comprobado_y_un_teorema_de_mathlib_valen_para_bien_hecha():
     prueba, _e, resumen = veredictos(dd, {"auditoria_completa": True}, False,
                                      motivo_sin_composicion="la prueba va por inducción")
     assert prueba == "sin_decidir" and "no que juntos den la conclusión" in resumen
-    assert "no decidió" not in resumen
+    # (lo del enunciado se dice aparte: «Lean no decidió si el enunciado es verdadero»)
+    assert "no decidió" not in resumen.replace("no decidió si el enunciado", "")
     # una cita que ya es el paso sigue bloqueando
     assert veredictos(dd, cert, False, citas_sin_hipotesis=("Prop. 1",))[0] == "sin_decidir"
 

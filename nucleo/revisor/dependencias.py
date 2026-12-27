@@ -20,7 +20,9 @@ apoya en un hecho del sistema, p5 también. Con eso, cada paso que se sigue es
   limpio          nada de lo que puso el sistema
   si_vale         depende de algo que puso el sistema: se sigue SI eso vale
   no_comprobado   SOLO usa lo que puso el sistema, y por pura lógica: el paso es ese
-                  hecho (o sale de él sin más). Lean no comprobó nada del texto
+                  hecho (o sale de él sin más). Lean no comprobó nada del texto. O
+                  (20-12-2026) el hecho dice ya el paso para sus mismos objetos, con lo de
+                  delante como premisas: Lean solo comprobó que eso encaja (`lo_afirma`)
   vacio           lo que quedó escrito en Lean es cierto por sí solo (`∃ C, … ≤ C`): Lean
                   lo cierra sin usar nada y por pura lógica. Lo que decía el paso se perdió
                   al pasarlo. 5 pasos de los 577 que había certificados el 19-12-2026
@@ -223,6 +225,156 @@ def solo_logica(nombre: str, constantes: Optional[dict], tactica: str = "") -> b
     return True
 
 
+# ── EL HECHO QUE YA DICE EL PASO (20-12-2026) ───────────────────────────────
+#: Un hecho que el sistema escribió para LOS MISMOS objetos del paso, con lo de delante como
+#: premisas («EsProducto Y S → P (Y ^ n) = n * w Y»), es el paso dicho otra vez: Lean solo
+#: comprueba que lo de delante encaja en él. Salía «🟡 Se sigue si vale F4 (certificado)»: 69 de
+#: los 275 «si vale» de 101 revisiones de tres artículos de áreas distintas. Un paso que es un
+#: caso de una ley general (`∀ m, Even m → 2 < m → …` aplicada a n) sigue siendo «se sigue si
+#: vale»: es lo que hace `formal.citas_que_no_valen` con lo que cita la persona (una cita
+#: escrita para los objetos de la prueba no vale; una general aplicada a ellos, sí)
+_ABRE, _CIERRA = "([{⟨⦃", ")]}⟩⦄"
+_LIGA = ("∃", "fun ", "λ", "∑", "∏", "⋃", "⋂", "⨆", "⨅")
+_ID = re.compile(r"[^\W\d][\w'₀-₉]*")
+
+
+def _normal(s) -> str:
+    """Sin espacios de más, y «∀ (n : ℕ), P» como «∀ n : ℕ, P»."""
+    return re.sub(r"∀ \(([^()]*)\),", r"∀ \1,", " ".join(str(s or "").split()))
+
+
+def _a_nivel_cero(s: str, que: str, desde: int = 0) -> Optional[int]:
+    """Dónde está el primer `que` fuera de todo paréntesis, desde `desde`; None si no está."""
+    prof = 0
+    for i in range(desde, len(s)):
+        if s[i] in _ABRE:
+            prof += 1
+        elif s[i] in _CIERRA:
+            prof -= 1
+        elif prof == 0 and s.startswith(que, i):
+            return i
+    return None
+
+
+def _sin_parentesis(s: str) -> str:
+    """`s` sin los paréntesis que lo envuelven entero."""
+    s = s.strip()
+    while s.startswith("(") and s.endswith(")"):
+        prof, i = 0, 0
+        for i, c in enumerate(s):
+            prof += (c in _ABRE) - (c in _CIERRA)
+            if prof == 0:
+                break
+        if i != len(s) - 1:
+            return s
+        s = s[1:-1].strip()
+    return s
+
+
+def _ligadas(binder: str) -> list:
+    """Los nombres que liga «∀ <binder>,»: los de antes de «:», «∈» o una relación, en cada
+    grupo entre paréntesis si los hay («(x y : T) {z}», «x ∈ S», «ε > 0»)."""
+    b, grupos = binder.strip(), []
+    if b[:1] in _ABRE:
+        prof, ini = 0, 0
+        for i, c in enumerate(b):
+            if c in _ABRE:
+                ini = i + 1 if prof == 0 else ini
+                prof += 1
+            elif c in _CIERRA:
+                prof -= 1
+                if prof == 0:
+                    grupos.append(b[ini:i])
+    else:
+        grupos = [b]
+    return [n for g in grupos for n in _ID.findall(re.split(r":|∈|∉|⊆|⊂|<|≤|>|≥|≠", g, 1)[0])]
+
+
+def _forma(s) -> str:
+    """Para comparar: sin espacios de más y sin los paréntesis que lo envuelven."""
+    return _normal(_sin_parentesis(_normal(s)))
+
+
+def premisas(prop) -> list:
+    """Las premisas de delante de `prop` («A → B → C» da A y B), quitados sus ∀ si lo que
+    ligan no sale en ellas, en la forma con que se comparan."""
+    out, s, ligadas = [], _normal(prop), []
+    while s:
+        t = _sin_parentesis(s)
+        if t.startswith("∀"):
+            i = _a_nivel_cero(t, ",", 1)
+            if i is None:
+                break
+            ligadas += _ligadas(t[1:i])
+            s = _normal(t[i + 1:])
+            continue
+        if t.startswith(_LIGA):
+            break
+        j = _a_nivel_cero(t, "→")
+        if j is None:
+            break
+        p = _forma(t[:j])
+        if not any(_nombra(p, v) for v in ligadas):
+            out.append(p)
+        s = _normal(t[j + 1:])
+    return out
+
+
+def dice_ya(hecho, paso) -> bool:
+    """¿El hecho dice ya `paso` para sus mismos objetos (`lo_que_dice_de_los_suyos`)?"""
+    p = _forma(paso)
+    return bool(p) and p in lo_que_dice_de_los_suyos(hecho)
+
+
+def _nombra(s: str, nombre: str) -> bool:
+    return re.search(r"(?<![\w'.])%s(?![\w'₀-₉])" % re.escape(nombre), s) is not None
+
+
+def _partes_y(s: str) -> list:
+    """Las partes de una conjunción: «A ∧ B ∧ C» da A, «B ∧ C», B y C. Nada si empieza por un
+    ligador, o si a nivel cero hay un →, un ↔ o un ∨, que atan menos que ∧."""
+    s = _sin_parentesis(s)
+    if s.startswith(("∀",) + _LIGA) or any(_a_nivel_cero(s, x) is not None
+                                          for x in ("→", "↔", "∨")):
+        return []
+    i = _a_nivel_cero(s, "∧")
+    if i is None:
+        return []
+    der = _normal(_sin_parentesis(s[i + 1:]))
+    return [_normal(_sin_parentesis(s[:i])), der] + _partes_y(der)
+
+
+def lo_que_dice_de_los_suyos(prop) -> set:
+    """Lo que un hecho afirma de SUS objetos por pura lógica: él mismo, lo que queda al
+    quitarle una a una sus premisas (o sus ∀, si lo que ligan no sale en lo que queda), y las
+    partes de cada cosa de esas separadas por ∧. Lo que nombra una variable de un ∀ que se
+    quitó es un caso de una ley general: no está."""
+    out, s, ligadas = set(), _normal(prop), []
+    while s:
+        if not any(_nombra(s, v) for v in ligadas):
+            out.add(_forma(s))
+            out.update(p for p in _partes_y(s) if not any(_nombra(p, v) for v in ligadas))
+        t = _sin_parentesis(s)
+        if t.startswith("∀"):
+            i = _a_nivel_cero(t, ",", 1)
+            if i is None:
+                break
+            ligadas += _ligadas(t[1:i])
+            t = t[i + 1:]
+        elif t.startswith(_LIGA):
+            break
+        else:
+            j = _a_nivel_cero(t, "→")
+            if j is None:
+                break
+            t = t[j + 1:]
+        t = _normal(t)
+        if not t or t == s:
+            break
+        s = t
+    return out
+
+
 NOTA_VACIO = ("Lo que quedó escrito en Lean es cierto por sí solo, diga lo que diga tu prueba "
               "(Lean lo cierra sin usar nada de lo que tiene delante): lo que afirma tu paso se "
               "perdió al pasarlo. Compara tu frase con lo de Lean; no es un fallo tuyo.")
@@ -313,6 +465,7 @@ def anotar(decisiones: dict, lect, f, hipotesis: Optional[dict] = None,
     valen = {}
     for k, d in decisiones.items():
         d.usa, d.del_sistema, d.depende, d.sin_confirmar = None, {}, "", []
+        d.lo_afirma = []
         if d.certificado and d.declaracion and d.estado in SE_SIGUEN + ("depende_de_falso",):
             d.usa = _usadas(d.declaracion, teoremas, fuentes, lect)
             valen[k] = d
@@ -382,6 +535,21 @@ def anotar(decisiones: dict, lect, f, hipotesis: Optional[dict] = None,
                 return False
         return solo_logica(d.declaracion["nombre"], constantes, d.tactica)
 
+    props = {c[0]: (c[1] if len(c) > 1 else "") for c in f.citados}
+    for h_id, prop in f.hipotesis:
+        props.setdefault(h_id, prop)
+
+    def lo_afirma(k: str, c: dict) -> list:
+        """Lo que puso el sistema y dice YA el paso `k` para sus mismos objetos, si Lean lo
+        cerró por pura lógica (`lo_que_dice_de_los_suyos`). `c`: su `cierre`, porque le puede
+        llegar por otro paso («la conclusión» que solo repite un paso que es el hecho)."""
+        d = valen[k]
+        p = d.declaracion.get("prop")
+        if not p or not d.usa or d.estado not in SE_SIGUEN \
+                or not solo_logica(d.declaracion["nombre"], constantes, d.tactica):
+            return []
+        return [n for n, (seguro, _por) in c.items() if seguro and dice_ya(props.get(n), p)]
+
     apoyos: dict = {}
     sin_juzgar = dados(decisiones, lect, f)
 
@@ -410,6 +578,9 @@ def anotar(decisiones: dict, lect, f, hipotesis: Optional[dict] = None,
             d.depende = VACIO
         elif c and solo_del_sistema(k):
             d.depende = NO_COMPROBADO
+        elif c and lo_afirma(k, c):
+            # el hecho ya dice el paso, con lo de delante como premisas (20-12-2026)
+            d.depende, d.lo_afirma = NO_COMPROBADO, lo_afirma(k, c)
         elif ("conclusión" if k == "pegamento" else k) in niega and d.estado in SE_SIGUEN:
             d.depende = MAS_DEBIL
         elif not c:
@@ -437,7 +608,9 @@ def del_enunciado(decisiones: dict, cert: dict, lect, f, hipotesis: Optional[dic
     caminos = []                                    # [(lo que pide, ¿comprueba algo?)]
     if cert.get("composicion_certificada"):
         pg = decisiones.get("pegamento")
-        caminos.append((list(pg.del_sistema), pg.depende not in SIN_COMPROBAR)
+        # si un hecho ya dice la conclusión (`lo_afirma`), se nombra ese y no todo lo de detrás
+        caminos.append((list(getattr(pg, "lo_afirma", None) or pg.del_sistema),
+                        pg.depende not in SIN_COMPROBAR)
                        if pg is not None and pg.depende else (todo, True))
     if cert.get("enunciado_directo_certificado"):
         h = hipotesis or {}
@@ -450,7 +623,16 @@ def del_enunciado(decisiones: dict, cert: dict, lect, f, hipotesis: Optional[dic
         else:
             suyos = [n for n, quien, _d in usa if quien in DEL_SISTEMA]
             nada = len(suyos) == len(usa) and (suyos or forma_vacia(f.conclusion))
-            caminos.append((suyos, not (nada and solo_logica("enunciado_directo", constantes))))
+            solo = solo_logica("enunciado_directo", constantes)
+            # LA MISMA REGLA QUE EN LOS PASOS (B1, 20-12-2026): un hecho del sistema que dice ya
+            # la conclusión para sus mismos objetos, con las hipótesis como premisas, no deja
+            # nada comprobado aunque la prueba directa use también una hipótesis tuya. El
+            # banco lo cazó: «Even n → Even (n ^ 2)» escrito para el mismo n daba «verdadero si
+            # vale F1» de «n² es par», y F1 es el enunciado (V12)
+            props = {c[0]: (c[1] if len(c) > 1 else "") for c in f.citados}
+            afirman = [n for n in suyos if dice_ya(props.get(n), f.conclusion)]
+            caminos.append((afirman, False) if afirman and solo else
+                           (suyos, not (nada and solo)))
     if not caminos:
         return [], True
     if lect is not None and "conclusión" in las_que_niega(lect, f):
@@ -481,7 +663,8 @@ def de_la_revision(rev: dict) -> dict:
         anotar(ds, Lectura.de_dict(rev.get("lectura") or {}),
                Formal.de_dict(rev.get("formal") or {}))
         return {k: {**dec[k], **{c: v for c, v in asdict(d).items()
-                                 if c in ("usa", "del_sistema", "depende", "sin_confirmar")}}
+                                 if c in ("usa", "del_sistema", "depende", "sin_confirmar",
+                                          "lo_afirma")}}
                 for k, d in ds.items()}
     except Exception:                                           # noqa: BLE001
         return dec
@@ -530,8 +713,16 @@ def etiqueta(d: dict, num: Optional[dict] = None) -> tuple:
     estado = d.get("estado") or ""
     icono, rotulo = ESTADOS.get(estado, ("", estado))
     que, suyos = d.get("depende"), list(d.get("del_sistema") or {})
+    if estado == "no_decidido":
+        # TRES COSAS CON UN RÓTULO (20-12-2026): las tácticas no llegaron, falta lo que une el
+        # paso con lo anterior, o habla de nociones abstractas sin caso en contra
+        return sin_decidir(d)
     if not d.get("certificado") or not que or estado == "depende_de_falso":
         return icono, rotulo
+    if que == NO_COMPROBADO and d.get("lo_afirma"):
+        afirma = list(d["lo_afirma"])
+        return "⚠️", ("No comprobado: lo afirma %s, que %s el sistema" % (
+            _nombrados(afirma, num)[0], "escribió" if all(i in num for i in afirma) else "puso"))
     if que == NO_COMPROBADO:
         return "⚠️", ("No comprobado: el sistema lo tomó como hipótesis (%s)"
                       % _nombrados(suyos, num)[0])
@@ -556,14 +747,38 @@ def etiqueta(d: dict, num: Optional[dict] = None) -> tuple:
     return icono, rotulo
 
 
+#: los rótulos de un paso que Lean no decidió (20-12-2026: los tres decían «Lean no lo decidió»)
+FALTA_LO_QUE_LO_UNE = "Falta lo que lo une con lo anterior"
+NO_DECIDIDO_ABSTRACTAS = "Lean no lo decidió (nociones abstractas)"
+
+
+def _con_abstractas(d: dict) -> bool:
+    return any((b or {}).get("rol") == "abstracto"
+               for b in ((d or {}).get("declaracion") or {}).get("binders") or [])
+
+
+def sin_decidir(d: dict) -> tuple:
+    """(icono, rótulo) de un paso que Lean no decidió: usa una noción que nada de lo de delante
+    menciona (`sueltas`), habla de nociones abstractas, o las tácticas no llegaron."""
+    from nucleo.revisor.decidir import ESTADOS
+    if (d or {}).get("sueltas"):
+        return "🧩", FALTA_LO_QUE_LO_UNE
+    if _con_abstractas(d):
+        return ESTADOS["no_decidido"][0], NO_DECIDIDO_ABSTRACTAS
+    return ESTADOS["no_decidido"]
+
+
 def rotulo_general(d: dict) -> str:
     """El rótulo sin nombrar los hechos, para contar cuántos pasos hay de cada clase."""
     from nucleo.revisor.decidir import ESTADOS
     d = d or {}
     estado, que = d.get("estado") or "", d.get("depende")
+    if estado == "no_decidido":
+        return sin_decidir(d)[1]
     if d.get("certificado") and que and estado != "depende_de_falso":
         if que == NO_COMPROBADO:
-            return "No comprobado: es un hecho que escribió el sistema"
+            return ("No comprobado: lo afirma un hecho que escribió el sistema"
+                    if d.get("lo_afirma") else "No comprobado: es un hecho que escribió el sistema")
         if que == VACIO:
             return "No comprobado: quedó vacío al pasarlo a Lean"
         if que == MAS_DEBIL:
@@ -648,18 +863,19 @@ def uso_de_los_hechos(rev: dict) -> Optional[dict]:
     return out
 
 
-def recuento(decisiones: dict) -> dict:
+def recuento(decisiones: dict, razones: bool = False) -> dict:
     """Los pasos de la PERSONA que Lean cerró, según de qué dependen: {clase: [ids]}. Se
     siguen los de `LIMPIO`, `SI_VALE` y `NO_SE_SABE`; los de `SIN_COMPROBAR` van aparte.
-    Una decisión sin anotar cuenta como siempre: limpia, salvo la de un hecho de enlace."""
-    from nucleo.revisor.decidir import frase_de_estructura
+    Una decisión sin anotar cuenta como siempre: limpia, salvo la de un hecho de enlace.
+    Las razones de dentro de un paso («p3.r1») no son pasos: solo con `razones`."""
+    from nucleo.revisor.decidir import es_razon, frase_de_estructura
     from nucleo.revisor.documento import SE_SIGUEN, _orden
     out: dict = {LIMPIO: [], SI_VALE: [], NO_COMPROBADO: [], VACIO: [], MAS_DEBIL: [],
                  NO_SE_SABE: []}
     for k, d in (decisiones or {}).items():
         d = d if isinstance(d, dict) else vars(d)
         if not d.get("certificado") or d.get("estado") not in SE_SIGUEN \
-                or frase_de_estructura(k):
+                or frase_de_estructura(k) or (es_razon(k) and not razones):
             continue
         out[d.get("depende") or (SI_VALE if d["estado"] == "se_sigue_con_enlace"
                                  else LIMPIO)].append(k)
@@ -695,19 +911,55 @@ def frase_sin_comprobar(ks: list, decisiones: dict, num: dict) -> str:
     """Los pasos que son un hecho del sistema: qué quiere decir y qué se puede hacer."""
     if not ks:
         return ""
-    ids: list = []
-    for k in ks:
+    num = num or {}
+
+    def _d(k):
         d = decisiones[k]
-        ids += [i for i in (d if isinstance(d, dict) else vars(d)).get("del_sistema") or {}
-                if i not in ids]
-    uno, num = len(ks) == 1, num or {}
-    return ("%s: lo que afirma%s %s que el sistema escribió al pasar tu prueba a Lean%s, y Lean "
-            "%s tomó como hipótesis. No es un fallo de tu prueba ni dice que sea falso: si es un "
-            "resultado conocido, cítalo por su nombre en el texto; si no, escribe por qué vale."
-            % ("El paso %s no está comprobado" % ks[0] if uno else
-               "Los pasos %s no están comprobados" % _y(ks),
-               "" if uno else "n", "es un hecho" if len(ids) == 1 else "son hechos",
-               entre_parentesis(ids, num), "lo" if len(ids) == 1 else "los"))
+        return d if isinstance(d, dict) else vars(d)
+
+    def _ids(kk, campo):
+        out: list = []
+        for k in kk:
+            out += [i for i in _d(k).get(campo) or {} if i not in out]
+        return out
+
+    def _quien(kk):
+        # las razones de dentro de un paso («p3.r1») no son pasos (20-12-2026)
+        from nucleo.revisor.decidir import es_razon
+        pasos, razones = [k for k in kk if not es_razon(k)], [k for k in kk if es_razon(k)]
+        if not razones:
+            return ("El paso %s no está comprobado" % kk[0] if len(kk) == 1 else
+                    "Los pasos %s no están comprobados" % _y(kk))
+        if not pasos:
+            return ("La razón %s no está comprobada" % kk[0] if len(kk) == 1 else
+                    "Las razones %s no están comprobadas" % _y(kk))
+        return "%s y %s no están comprobados" % (
+            "El paso %s" % pasos[0] if len(pasos) == 1 else "Los pasos %s" % _y(pasos),
+            "la razón %s" % razones[0] if len(razones) == 1 else "las razones %s" % _y(razones))
+    queda = ("No es un fallo de tu prueba ni dice que sea falso: si es un resultado conocido, "
+             "cítalo por su nombre en el texto; si no, escribe por qué vale.")
+    # el hecho escrito para los mismos objetos del paso (20-12-2026): Lean comprobó algo, que lo
+    # de delante encaja en él, y eso se dice
+    afirman = [k for k in ks if _d(k).get("lo_afirma")]
+    otros = [k for k in ks if k not in afirman]
+    frases = []
+    if otros:
+        ids, uno = _ids(otros, "del_sistema"), len(otros) == 1
+        frases.append("%s: lo que afirma%s %s que el sistema escribió al pasar tu prueba a "
+                      "Lean%s, y Lean %s tomó como hipótesis."
+                      % (_quien(otros), "" if uno else "n",
+                         "es un hecho" if len(ids) == 1 else "son hechos",
+                         entre_parentesis(ids, num), "lo" if len(ids) == 1 else "los"))
+    if afirman:
+        ids, uno = _ids(afirman, "lo_afirma"), len(afirman) == 1
+        cuales, solo = _nombrados(ids, num, 9)
+        frases.append("%s: lo que afirma%s ya lo dice%s %s, que %s el sistema al pasar tu prueba "
+                      "a Lean, con lo de delante como premisas; Lean solo comprobó que lo de "
+                      "delante encaja en %s."
+                      % (_quien(afirman), "" if uno else "n", "" if solo else "n", cuales,
+                         "escribió" if all(i in num for i in ids) else "puso",
+                         "él" if solo else "ellos"))
+    return " ".join(frases + [queda])
 
 
 def frase_de_vacios(ks: list) -> str:

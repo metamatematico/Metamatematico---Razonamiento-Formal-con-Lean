@@ -262,6 +262,146 @@
   }
  },
  {
+  "id": "el_hecho_dice_el_paso",
+  "texto": "Sea n un entero par. Entonces n² es par. Prueba: como n es par, n² es par.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n es par"
+     }
+    ],
+    "conclusion": "n² es par"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "n² es par",
+     "usa": [
+      "h1"
+     ],
+     "porque": "n es par"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℤ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Even n"
+    }
+   ],
+   "conclusion": "Even (n ^ 2)",
+   "citados": [
+    {
+     "id": "par_cuadrado",
+     "fuente": "hecho del texto: si n es par, n² es par",
+     "prop": "Even n → Even (n ^ 2)"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "Even (n ^ 2)"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "no_bien_hecha": true,
+   "no_verdadero": true,
+   "clases": {
+    "p1": "no_comprobado"
+   },
+   "nota": "el sistema escribió el paso como hecho PARA EL MISMO n, con h1 como premisa: Lean solo comprueba que h1 encaja en él. Salía «se sigue si vale F1» (20-12-2026: 69 de 275 en tres artículos)"
+  },
+  "ideal": {
+   "prueba": "sin_decidir",
+   "enunciado": "no_decidido"
+  }
+ },
+ {
+  "id": "control_ley_general_aplicada",
+  "texto": "Sea n un entero par. Entonces n² es par. Prueba: como n es par, n² es par.",
+  "lectura": {
+   "enunciado": {
+    "hipotesis": [
+     {
+      "id": "h1",
+      "dice": "n es par"
+     }
+    ],
+    "conclusion": "n² es par"
+   },
+   "pasos": [
+    {
+     "id": "p1",
+     "clase": "afirma",
+     "afirma": "n² es par",
+     "usa": [
+      "h1"
+     ],
+     "porque": "n es par"
+    }
+   ]
+  },
+  "formal": {
+   "variables": [
+    {
+     "nombre": "n",
+     "tipo": "ℤ"
+    }
+   ],
+   "hipotesis": [
+    {
+     "id": "h1",
+     "prop": "Even n"
+    }
+   ],
+   "conclusion": "Even (n ^ 2)",
+   "citados": [
+    {
+     "id": "par_cuadrado",
+     "fuente": "hecho estándar: el cuadrado de un par es par",
+     "prop": "∀ m : ℤ, Even m → Even (m ^ 2)"
+    }
+   ],
+   "pasos": [
+    {
+     "id": "p1",
+     "prop": "Even (n ^ 2)"
+    }
+   ]
+  },
+  "verdad": {
+   "prueba": "ninguna",
+   "enunciado": "ninguno",
+   "pasos_falsos": [],
+   "clases": {
+    "p1": "si_vale"
+   },
+   "con_hechos": [
+    "par_cuadrado"
+   ],
+   "nota": "el mismo paso con el hecho escrito como ley general (∀ m) y aplicado a n: Lean comprueba que el paso sale de ella, como en conjetura_como_hecho"
+  },
+  "ideal": {
+   "prueba": "bien_hecha",
+   "enunciado": "verdadero_relativo",
+   "ideal_motivo": "«se sigue, SI VALE el hecho que escribió el sistema»: en ámbar y nombrándolo"
+  }
+ },
+ {
   "id": "hipotesis_de_mas",
   "texto": "Para todo real x, x ≤ x². Prueba: x² − x = x(x − 1) ≥ 0, luego x ≤ x².",
   "lectura": {

@@ -400,7 +400,9 @@ def _pinta_dibujo_de_lean(dibujo: str) -> None:
                 "lema usado en la prueba enciende los conceptos de su enunciado). "
                 "Ningún modelo interviene.")
     try:
-        st.graphviz_chart(dibujo, width="stretch")
+        # su ancho, sin pasar del de la columna (21-12-2026): estirado, un dibujo de un solo
+        # concepto salía como una píldora de 840 px que tapaba media pantalla
+        st.graphviz_chart(dibujo, width="content")
     except Exception:                                               # noqa: BLE001
         st.code(dibujo, language="dot")
 
@@ -931,10 +933,10 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                   "**%s.** %s" % (_en_md(titulo), _en_md(_primera)))
             if _dicho[1:]:
                 st.markdown("\n".join("- " + _en_md(x) for x in _dicho[1:]))
-            st.markdown("**El enunciado:** %s." % VEREDICTO_ENUNCIADO.get(
-                rev["veredicto_enunciado"], "—"))
-            _f = rev.get("formal") or {}
-            for _a in _f.get("avisos") or []:
+            # lo del enunciado ya va en la lista: «El enunciado: Lean no lo decidió» lo repetía
+            # (20-12-2026)
+            # los avisos de la formalización, en llano (los grabados traían «vuelve a ligar»)
+            for _a in _pre.avisos(rev):
                 st.warning(_a)
             # EL ENUNCIADO, LADO A LADO (19-12-2026): lo que Lean demuestra es lo de la derecha
             _lado = _pre.enunciado(rev)
@@ -1001,13 +1003,10 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                         st.dataframe(_pd_.DataFrame(
                             [{"Noción": x["nombre"], "En Lean": x["lean"]} for x in _nociones]),
                             hide_index=True, width="stretch")
-                    _rech = _f.get("enlaces_rechazados") or []
-                    if _rech:
-                        st.caption("Hechos que el sistema propuso para unir pasos y **no "
-                                   "entraron**, con su motivo: "
-                                   + " · ".join("%s: %s" % (x[0], " ".join(str(x[1]).split())[:200])
-                                                for x in _rech[:12]))
-            filas = [{"Paso": x["id"], "Tu frase": x["frase"], "En Lean": x["lean"],
+                    # los hechos que la pasada de enlace descartó iban aquí, con «regla 4» y
+                    # «pegamento» (20-12-2026): lo que el modelo vio en el texto va en la fila de
+                    # su paso; lo demás, en la explicabilidad
+            filas = [{"Paso": x["paso"], "Tu frase": x["frase"], "En Lean": x["lean"],
                       "Lo que dijo Lean": "%s %s" % (x["icono"], x["dicho"]),
                       "De qué sale": x["sale_de"], "Por qué": x["por_que"],
                       # la vuelta por paso (21-11-2026): solo de lo certificado
@@ -1024,6 +1023,14 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
             _pinta_dibujo_de_lean(rev.get("dibujo") or "")
             if rev.get("fichero"):
                 with st.expander("El fichero que comprobó Lean"):
+                    # el exacto, para compilarlo (20-12-2026: el PDF lo enseña compacto)
+                    import hashlib as _hashlib
+                    st.download_button(
+                        "⬇️ Descargar el fichero de Lean", data=rev["fichero"],
+                        file_name="prueba_%s.lean" % re.sub(r"\W+", "_", p["titulo"])[:40],
+                        mime="text/plain", key="_lean_%s" % _hashlib.sha1(
+                            rev["fichero"].encode("utf-8")).hexdigest()[:12],
+                        on_click="ignore")
                     st.code(rev["fichero"], language="lean")
             from nucleo.revisor.explicacion import explicar_revision
             _pinta_explicabilidad(explicar_revision(rev, p), "esta prueba")

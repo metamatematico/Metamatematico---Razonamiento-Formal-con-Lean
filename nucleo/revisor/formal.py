@@ -496,6 +496,24 @@ def forma_vacia(prop: str) -> bool:
     return len(lados) == 2 and lados[0].split() == lados[1].split()
 
 
+def partes_vacias(prop: str) -> list:
+    """Las partes de lo que afirma `prop` (unidas por ∧) que son ciertas sin decir nada:
+    `A = A` o `True`. El «existe», no: una parte `∃ k, n = 2 * k` dice mucho. Solo con dos
+    partes o más: un paso entero vacío lo mira `forma_vacia`, con lo que Lean usó.
+    20-12-2026: un paso de una revisión quedó en Lean como `… ∧ φ = φ`; lo que el texto
+    decía en esa parte se perdió al pasarlo, y la tabla no lo decía."""
+    piezas = _a_nivel_cero(lo_que_afirma(prop), "∧")
+    if len(piezas) < 2:
+        return []
+    out = []
+    for p in piezas:
+        s = _sin_parentesis(" ".join(p.split()))
+        lados = re.split(r"\s=\s", s)
+        if s == "True" or (len(lados) == 2 and lados[0].split() == lados[1].split()):
+            out.append(s)
+    return out
+
+
 def ligadas(cabeza: str) -> list:
     """Lo que ligan `∀ (j : ℕ) (z : Celda)`, `∃ δ > 0` o `∀ n ∈ S`: [(nombre, tipo o "")]."""
     s = cabeza.strip().lstrip("∀∃").strip()
@@ -710,9 +728,7 @@ def normalizar_objetos(f: "Formal", lect: Lectura, texto: str = "") -> "Formal":
         pf = f.pasos.get(p.id)
         if p.clase == "afirma" and pf and pf.nuevas and (pf.prop or "").strip():
             p.clase = "obtiene"
-            aviso = ("El paso %s introduce %s: se lee como «existe %s con lo que dice»."
-                     % (p.id, ", ".join(v.nombre for v in pf.nuevas),
-                        ", ".join(v.nombre for v in pf.nuevas)))
+            aviso = aviso_de_introduce(p.id, [v.nombre for v in pf.nuevas])
             if aviso not in f.avisos:
                 f.avisos.append(aviso)
     clases = {p.id: p.clase for p in lect.pasos}
@@ -911,10 +927,10 @@ async def formalizar(nucleo, lect: Lectura, citables=()) -> Formal:
         # lo que se hizo, no lo que se quería: que el modelo lo copiara no lo comprueba nadie
         # (la revisión adversarial, 29-11-2026)
         uno = len(citables) == 1
-        f.avisos.append("La prueba cita del propio documento %s: al modelo se le dio %s tal "
+        f.avisos.append("La prueba cita del propio documento %s: al modelo se le %s tal "
                         "como %s el documento. Compara en la tabla que %s lo mismo."
                         % (", ".join(t for t, _e in citables),
-                           "su enunciado" if uno else "sus enunciados",
+                           "dio su enunciado" if uno else "dieron sus enunciados",
                            "lo escribe" if uno else "los escribe",
                            "la cita dice" if uno else "las citas dicen"))
     return f
@@ -1520,3 +1536,25 @@ def convenios(declaracion_: Declaracion) -> dict:
                      or (naturales and bool(_RESTA.search(texto)))
                      or _division_compleja(texto),
     }
+
+
+def aviso_de_introduce(pid: str, nombres: list) -> str:
+    """Un «afirma» que introduce objetos se lee como «obtiene». Decía «se lee como «existe …
+    con lo que dice»» y nada más (20-12-2026): lo que pierde quien lee es la definición."""
+    cuales = ", ".join(nombres)
+    return ("El paso %s introduce %s: en Lean queda «existe %s con lo que dice el paso». Si tu "
+            "texto %s define, esa definición tiene que estar en lo que dice el paso; si no, lo que "
+            "dependa de ella no puede salir." % (pid, cuales, cuales,
+                                                 "lo" if len(nombres) == 1 else "los"))
+
+
+def aviso_de_religadas(religa: list) -> str:
+    """La conclusión vuelve a cuantificar una letra del enunciado. Decía «vuelve a ligar», que
+    es jerga (20-12-2026)."""
+    uno = len(religa) == 1
+    return ("La conclusión vuelve a cuantificar «%s» («para todo…»), y el enunciado ya tenía %s: "
+            "dentro de la conclusión %s, y lo que el enunciado supone de %s no %s llega. Por eso no "
+            "se buscan contraejemplos del enunciado."
+            % (", ".join(religa), "esa letra" if uno else "esas letras",
+               "es otra" if uno else "son otras", "la suya" if uno else "las suyas",
+               "le" if uno else "les"))

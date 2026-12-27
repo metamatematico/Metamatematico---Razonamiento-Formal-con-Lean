@@ -106,10 +106,15 @@ def citas_de(rev: dict) -> list:
 
 def fila(pieza: dict, rev: dict) -> dict:
     """Lo que dice de UNA prueba su revisión, contado."""
+    from nucleo.revisor.decidir import es_razon
     dec = dep.de_la_revision(rev)
     rec = dep.recuento(dec)
     usados = dep.uso_de_los_hechos(dict(rev, decisiones=dec))
-    pasos = {k: d for k, d in dec.items() if _es_paso(k, d)}
+    # LO QUE SE CUENTA SON LOS PASOS QUE ESCRIBIÓ LA PERSONA (20-12-2026): las razones de
+    # dentro de un paso («p3.r1») salían como pasos («10 de los 21» en una prueba de 17). Las
+    # listas de lo que hay que mirar sí las llevan: allí no se pierde nada
+    todos = {k: d for k, d in dec.items() if _es_paso(k, d)}
+    pasos = {k: d for k, d in todos.items() if not es_razon(k)}
 
     def suelto(d):
         # LAS NOCIONES SUELTAS (28-11-2026): el paso usa una noción que nada de lo de
@@ -120,7 +125,7 @@ def fila(pieza: dict, rev: dict) -> dict:
                                                                "no_se_sigue_de_lo_citado")
 
     def con(*estados):
-        return sorted((k for k, d in pasos.items()
+        return sorted((k for k, d in todos.items()
                        if d.get("estado") in estados and not suelto(d)), key=_orden)
 
     from nucleo.revisor.formal import es_estructura
@@ -140,18 +145,39 @@ def fila(pieza: dict, rev: dict) -> dict:
         # son un hecho del sistema: no se dice que se sigan
         "reparto": rec,
         "se_siguen": sum(len(ks) for c, ks in rec.items() if c not in dep.SIN_COMPROBAR),
+        # las razones que Lean cerró sin comprobar lo que dicen, por clase: las cuentas no las
+        # llevan, lo que hay que mirar sí (20-12-2026)
+        "razones": {c: [k for k in ks if es_razon(k)]
+                    for c, ks in dep.recuento(dec, razones=True).items()
+                    if c in dep.SIN_COMPROBAR},
         # lo que puso el sistema y algún paso USA; None si no se leyó (una revisión de
         # antes): entonces pueden contar todos los que escribió
         "usados": None if usados is None else sorted(usados),
-        "refutados": sum(1 for d in pasos.values()
+        "refutados": sum(1 for d in todos.values()
                          if d.get("certificado") and d.get("estado") in REFUTADOS
                          and not suelto(d)),
-        "sueltos": sorted((k for k, d in pasos.items() if suelto(d)), key=_orden),
+        # de ellos, los que son una razón: el veredicto los dice aparte (21-12-2026)
+        "refutados_razones": sum(1 for k, d in todos.items()
+                                 if es_razon(k) and d.get("certificado")
+                                 and d.get("estado") in REFUTADOS and not suelto(d)),
+        "sueltos": sorted((k for k, d in todos.items() if suelto(d)), key=_orden),
         "no_se_siguen": con("no_se_sigue"),
         "huecos_de_cita": con("no_se_sigue_de_lo_citado"),
         "sin_decidir": con("no_decidido", "no_se_miro"),
         "no_formalizados": con("no_formalizado"),
         "dependen_de_falso": con("depende_de_falso"),
+        # LO QUE NO ENTRA EN «N de M» (21-12-2026, probando la app con un documento de libro): una
+        # razón de dentro de un paso o una pieza de la estructura (la contradicción de un absurdo,
+        # la conclusión) que Lean no decidió, o una razón que no se sigue. Sin decirlo, la tabla
+        # ponía «1 de 1» al lado de «Lean no decidió todos los pasos»
+        "fuera_de_la_cuenta": {
+            "sin decidir": sorted((k for k, d in dec.items()
+                                   if (es_razon(k) or frase_de_estructura(k))
+                                   and d.get("estado") in ("no_decidido", "no_se_miro")),
+                                  key=_orden),
+            "no se sigue": sorted((k for k, d in todos.items() if es_razon(k)
+                                   and d.get("estado") in REFUTADOS + ("no_se_sigue_de_lo_citado",)
+                                   and not suelto(d)), key=_orden)},
         "estructura_sin_certificar": sorted(
             (k for k, d in dec.items() if frase_de_estructura(k) and not d.get("certificado")),
             key=_orden),
@@ -160,10 +186,10 @@ def fila(pieza: dict, rev: dict) -> dict:
         # la formalización), aparte de lo que la prueba cita
         "enlaces": hechos_de(rev),
         "hechos": hechos_con_numero(rev),
-        "con_enlace": sorted((k for k, d in pasos.items()
+        "con_enlace": sorted((k for k, d in todos.items()
                               if d.get("estado") == "se_sigue_con_enlace"
                               and d.get("certificado")), key=_orden),
-        "sin_tu_razon": sorted((k for k, d in pasos.items()
+        "sin_tu_razon": sorted((k for k, d in todos.items()
                                 if d.get("estado") == "cierto_biblioteca"
                                 and d.get("certificado")), key=_orden),
         "abstractos": sum(1 for a in formal.get("abstractos") or []
@@ -206,9 +232,39 @@ def en_palabras(f: dict) -> str:
                                                   " un hecho" if si_vale == 1 else "n hechos")]
                if si_vale else []) + (
         ["%d, sin leer de qué depende%s" % (no_se, "" if no_se == 1 else "n")] if no_se else [])
-    return "%d de %d%s%s" % (f["se_siguen"] if "se_siguen" in f else f["certificados"],
-                             f["pasos"], " (%s)" % "; ".join(matices) if matices else "",
-                             "; %d, sin comprobar" % sin if sin else "")
+    fuera = "".join("; %s: %s" % (que, _lo_de_fuera(ks))
+                    for que, ks in (f.get("fuera_de_la_cuenta") or {}).items() if ks)
+    return "%d de %d%s%s%s" % (f["se_siguen"] if "se_siguen" in f else f["certificados"],
+                               f["pasos"], " (%s)" % "; ".join(matices) if matices else "",
+                               "; %d, sin comprobar" % sin if sin else "", fuera)
+
+
+def _lo_de_fuera(ks) -> str:
+    """«la razón p1.r1», «las razones p1.r1 y p2.r1», «la contradicción de la reducción al
+    absurdo p1»: con las palabras del resumen de la prueba (`texto._nombre_de`)."""
+    from nucleo.revisor.decidir import es_razon
+    from nucleo.revisor.texto import _nombre_de
+    razones = [k for k in ks if es_razon(k)]
+    return dep._y((["la razón %s" % razones[0]] if len(razones) == 1 else
+                   ["las razones %s" % dep._y(razones)] if razones else [])
+                  + [_nombre_de(k) for k in ks if not es_razon(k)])
+
+
+def _pasos_y_razones(ks) -> tuple:
+    """(cuántos pasos, cuántas razones de dentro de un paso) de una lista de ids."""
+    from nucleo.revisor.decidir import es_razon
+    ks = list(ks or [])
+    r = sum(1 for k in ks if es_razon(k))
+    return len(ks) - r, r
+
+
+def _en_unidades(pasos: int, razones: int) -> str:
+    """«2 pasos y 1 razón dentro de un paso». LO QUE SE CUENTA, CON SU NOMBRE (21-12-2026,
+    probando la app): el total cuenta solo pasos y los «no decidió» llevaban también las
+    razones; «se siguen 8 de 10, 1 contraejemplo y otros 2 sin decidir» sumaba 11."""
+    return dep._y(([_n(pasos, "paso", "pasos")] if pasos else []) + (
+        [_n(razones, "razón dentro de un paso", "razones dentro de los pasos")]
+        if razones else []))
 
 
 def titulo_condicionado(f: dict):
@@ -330,24 +386,41 @@ def frases(res: dict) -> list:
                    "está%s bien deducido%s, pero eso queda por comprobar."
                    % (_n(apoyados, "sale", "salen"), "" if apoyados == 1 else "n",
                       "" if apoyados == 1 else "s"))
+    # CADA CUENTA, CON SU UNIDAD (21-12-2026): el total («de los 10 pasos») cuenta solo pasos;
+    # las razones de dentro de un paso van aparte, con su nombre
+    def _de_todas(campo):
+        return _pasos_y_razones(k for f in res["filas"] for k in f.get(campo) or [])
+
+    def _partido(total, campo):
+        """(pasos, razones) de un total ya contado: las razones, de las listas de cada prueba."""
+        r = _de_todas(campo)[1]
+        return max(0, (total or 0) - r), r
+
+    sin_razon, sin_razon_r = _partido(sin_razon, "sin_tu_razon")
     if sin_razon:
         # iba entre paréntesis detrás de «y 1, solo si vale algún hecho…»: parecía hablar
         # de ese mismo paso
         out.append("%s cerró con un lema de Mathlib: %s, pero eso no comprueba tu razón."
                    % (("1 de los que se siguen lo", "es cierto") if sin_razon == 1 else
                       ("%d de los que se siguen los" % sin_razon, "son ciertos")))
-    if res["refutados"]:
+    if sin_razon_r:
+        out.append("Lean cerró con un lema de Mathlib %s: %s, pero eso no comprueba tu razón."
+                   % (_en_unidades(0, sin_razon_r),
+                      "es cierta" if sin_razon_r == 1 else "son ciertas"))
+    ref_r = sum(f.get("refutados_razones") or 0 for f in res["filas"])
+    ref_p = res["refutados"] - ref_r
+    if ref_p or ref_r:
         out.append("En %s encontró un contraejemplo: no se sigue%s."
-                   % (_n(res["refutados"], "paso", "pasos"),
-                      "" if res["refutados"] == 1 else "n"))
-    if res.get("huecos"):
+                   % (_en_unidades(ref_p, ref_r), "" if ref_p + ref_r == 1 else "n"))
+    hue_p, hue_r = _partido(res.get("huecos"), "huecos_de_cita")
+    if hue_p or hue_r:
         out.append("En %s certificó que no se sigue%s de lo que cita%s."
-                   % (_n(res["huecos"], "paso", "pasos"), "" if res["huecos"] == 1 else "n",
-                      "" if res["huecos"] == 1 else "n"))
+                   % (_en_unidades(hue_p, hue_r), "" if hue_p + hue_r == 1 else "n",
+                      "" if hue_p + hue_r == 1 else "n"))
     sin = len(res["reparto"][dep.NO_COMPROBADO])
     if sin:
-        out.append("%s: lo que afirma%s es un hecho que el sistema escribió al pasar el texto a "
-                   "Lean, y Lean lo tomó como hipótesis. No quiere decir que esté%s mal."
+        out.append("%s: lo que afirma%s lo dice ya un hecho que el sistema escribió al pasar el "
+                   "texto a Lean, y Lean lo tomó como hipótesis. No quiere decir que esté%s mal."
                    % ("Otro paso no está comprobado" if sin == 1 else
                       "Otros %d pasos no están comprobados" % sin,
                       "" if sin == 1 else " cada uno", "" if sin == 1 else "n"))
@@ -363,21 +436,32 @@ def frases(res: dict) -> list:
                    "constante no depende de algo, y en Lean puede. Eso no está comprobado."
                    % _n(menos, "paso", "pasos"))
     # LO QUE QUEDA, CONTADO TAMBIÉN: sin esto, «se siguen 127» escondía los otros 129
-    quedan = sum(len(f["sin_decidir"]) for f in res["filas"])
-    sin_escribir = sum(len(f["no_formalizados"]) for f in res["filas"])
-    if quedan or sin_escribir:
+    quedan, quedan_r = _de_todas("sin_decidir")
+    sin_escribir, sin_escribir_r = _de_todas("no_formalizados")
+    if quedan or quedan_r or sin_escribir or sin_escribir_r:
+        decidio = (("%s Lean no lo%s decidió" % ("En 1 paso más" if quedan == 1 else
+                                                 "Otros %d pasos" % quedan,
+                                                 "" if quedan == 1 else "s")
+                    + (", ni %s%s" % ("en " if quedan == 1 else "",
+                                      _en_unidades(0, quedan_r)) if quedan_r else ""))
+                   if quedan else
+                   "Lean no decidió %s" % _en_unidades(0, quedan_r) if quedan_r else "")
+        n_esc = sin_escribir + sin_escribir_r
         out.append("%s%s%s." % (
-            "%s Lean no lo%s decidió" % ("En 1 paso más" if quedan == 1 else
-                                         "Otros %d pasos" % quedan, "" if quedan == 1 else "s")
-            if quedan else "", "; y " if quedan and sin_escribir else "",
-            "%s no se %s escribir en Lean" % (_n(sin_escribir, "paso", "pasos"),
-                                              "pudo" if sin_escribir == 1 else "pudieron")
-            if sin_escribir else ""))
-    if res.get("sueltos"):
-        out.append("En %s, lo que se afirma usa una noción que nada de lo de delante "
-                   "menciona: el hecho que lo une con lo anterior no quedó escrito en Lean. "
-                   "No es un límite de Lean ni dice que la prueba esté mal."
-                   % _n(res["sueltos"], "paso", "pasos"))
+            decidio, "; y " if decidio and n_esc else "",
+            "%s no se %s escribir en Lean" % (_en_unidades(sin_escribir, sin_escribir_r),
+                                              "pudo" if n_esc == 1 else "pudieron")
+            if n_esc else ""))
+    suel_p, suel_r = _partido(res.get("sueltos"), "sueltos")
+    n_suel = suel_p + suel_r
+    if n_suel:
+        # sin la coletilla «No es un límite de Lean…»: va una vez, en «Cómo leer» (20-12-2026)
+        out.append("En %s falta lo que %s une con lo anterior: lo que %s usa una noción que "
+                   "nada de lo de delante menciona, y el hecho que %s une no quedó escrito en Lean."
+                   % (_en_unidades(suel_p, suel_r),
+                      "lo" if n_suel == 1 else "los",
+                      "afirma" if n_suel == 1 else "afirman",
+                      "lo" if n_suel == 1 else "los"))
     enun = []
     if e["verdadero"]:
         enun.append("%s (Lean los demostró)" % _n(e["verdadero"], "verdadero", "verdaderos"))
@@ -429,9 +513,11 @@ def frases(res: dict) -> list:
                       " De ellos, los pasos que se siguen usan %d: son los que hace falta "
                       "mirar." % u))
     if res["con_abstractos"]:
-        out.append("En %s hay nociones que Mathlib no tiene y que entraron como abstractas: "
-                   "ahí Lean comprueba la lógica de la prueba, no esas nociones."
-                   % _n(res["con_abstractos"], "prueba", "pruebas"))
+        # EL ALCANCE, ARRIBA (20-12-2026): iba lo último, y cambia cómo se lee todo lo demás
+        out.insert(1, "%s nociones que Mathlib no tiene y que entraron como abstractas: ahí "
+                      "Lean comprueba cómo encajan los pasos, no lo que esas nociones son."
+                      % ("La prueba usa" if res["n"] == 1 and res["con_abstractos"] == 1 else
+                         "En %s hay" % _n(res["con_abstractos"], "prueba", "pruebas")))
     return out
 
 
@@ -447,44 +533,65 @@ def para_revisar(res: dict) -> list:
         if f["no_se_siguen"]:
             k = f["no_se_siguen"]
             out.append((t, "Lean encontró un contraejemplo para %s: %s." % (
-                ", ".join(k), "el paso no se sigue de lo que tiene delante" if uno(k)
+                dep._y(k), "el paso no se sigue de lo que tiene delante" if uno(k)
                 else "esos pasos no se siguen de lo que tienen delante")))
         if f["huecos_de_cita"]:
             k = f["huecos_de_cita"]
             out.append((t, "%s no se %s de lo que cita: falta una cita o una definición "
-                           "que lo dé." % (", ".join(k), "sigue" if uno(k) else "siguen")))
+                           "que lo dé." % (dep._y(k), "sigue" if uno(k) else "siguen")))
         if f["no_formalizados"]:
             k = f["no_formalizados"]
             out.append((t, "%s no se %s escribir en Lean: revisa la lectura de %s."
-                           % (", ".join(k), "pudo" if uno(k) else "pudieron",
+                           % (dep._y(k), "pudo" if uno(k) else "pudieron",
                               "ese paso" if uno(k) else "esos pasos")))
         if f["sin_decidir"]:
             k = f["sin_decidir"]
             out.append((t, "Lean no decidió %s: las tácticas automáticas no llegaron; no dice "
-                           "que %s mal." % (", ".join(k), "el paso esté" if uno(k)
+                           "que %s mal." % (dep._y(k), "el paso esté" if uno(k)
                                             else "los pasos estén")))
         if f.get("sueltos"):
-            out.append((t, "%s %s una noción que nada de lo de delante menciona: añade a la "
-                           "razón del paso, en la lectura, el hecho que la une con lo anterior."
-                           % (", ".join(f["sueltos"]), "usa" if len(f["sueltos"]) == 1
-                              else "usan")))
+            # sin «en la lectura», que es de la página (20-12-2026): qué escribir y dónde
+            k = f["sueltos"]
+            out.append((t, "%s %s una noción que nada de lo de delante menciona: escribe en la "
+                           "razón %s lo que la une con lo anterior (una cita, un hecho del texto "
+                           "o lo que dice su definición)."
+                           % (dep._y(k), "usa" if uno(k) else "usan",
+                              "del paso" if uno(k) else "de cada uno")))
         if f["dependen_de_falso"]:
             k = f["dependen_de_falso"]
             out.append((t, "%s se %s en un paso que no se sigue."
-                           % (", ".join(k), "apoya" if uno(k) else "apoyan")))
-        sin = (f.get("reparto") or {}).get(dep.NO_COMPROBADO) or []
+                           % (dep._y(k), "apoya" if uno(k) else "apoyan")))
+        razones = f.get("razones") or {}
+
+        def _con_razones(pasos, rs) -> str:
+            # «p1, p4 y p9, y la razón p5.r2»: una razón no es un paso (20-12-2026)
+            razon = ("la razón " if len(rs) == 1 else "las razones ") + dep._y(rs) if rs else ""
+            if not pasos:
+                return razon[:1].upper() + razon[1:]
+            return dep._y(pasos) + (", y " + razon if rs else "")
+
+        def _o(pasos, ks) -> str:
+            """La terminación: «comprobado», «comprobada» (solo razones), «comprobados»…"""
+            return ("o" if pasos else "a") + ("" if uno(ks) else "s")
+        sin_p = (f.get("reparto") or {}).get(dep.NO_COMPROBADO) or []
+        sin_r = razones.get(dep.NO_COMPROBADO) or []
+        sin = sin_p + sin_r
         if sin:
-            out.append((t, "%s no está%s comprobado%s: %s que escribió el sistema, no algo que "
-                           "Lean dedujera. Si es un resultado conocido, cítalo por su nombre; "
-                           "si no, escribe por qué vale."
-                           % (", ".join(sin), "" if uno(sin) else "n", "" if uno(sin) else "s",
-                              "es un hecho" if uno(sin) else "son hechos")))
-        vacios = (f.get("reparto") or {}).get(dep.VACIO) or []
+            out.append((t, "%s no está%s comprobad%s: lo que dice%s lo dice ya un hecho que "
+                           "escribió el sistema, no algo que Lean dedujera. Si es un resultado "
+                           "conocido, cítalo por su nombre; si no, escribe por qué vale."
+                           % (_con_razones(sin_p, sin_r), "" if uno(sin) else "n",
+                              _o(sin_p, sin), "" if uno(sin) else "n")))
+        vac_p = (f.get("reparto") or {}).get(dep.VACIO) or []
+        vac_r = razones.get(dep.VACIO) or []
+        vacios = vac_p + vac_r
         if vacios:
-            out.append((t, "%s %s a Lean: lo escrito es cierto por sí solo y no dice lo que dice "
-                           "el texto. Compara las dos cosas."
-                           % (", ".join(vacios), "quedó vacío al pasarlo" if uno(vacios)
-                              else "quedaron vacíos al pasarlos")))
+            out.append((t, "%s %s vací%s al %s a Lean: lo escrito es cierto por sí solo y no "
+                           "dice lo que dice el texto. Compara las dos cosas."
+                           % (_con_razones(vac_p, vac_r), "quedó" if uno(vacios) else "quedaron",
+                              _o(vac_p, vacios), "pasarlo" if uno(vacios) and vac_p else
+                              "pasarla" if uno(vacios) else "pasarlos" if vac_p else
+                              "pasarlas")))
         if f.get("cambian"):
             from nucleo.revisor.cuantificadores import en_palabras as _dicho
             out += [(t, "En %s, %s." % ("la conclusión" if k == "conclusión" else k,
@@ -494,13 +601,16 @@ def para_revisar(res: dict) -> list:
         hechos = [x for x in f.get("hechos") or [] if f.get("usados") is None
                   or x["id"] in f["usados"]]
         if hechos:
-            out.append((t, "Comprueba %s que escribió el sistema desde el texto y que Lean "
-                           "toma sin comprobar: %s."
-                           % ("el hecho" if len(hechos) == 1 else
-                              "los %d hechos" % len(hechos),
-                              "; ".join("%s%s%s" % (
-                                  "%s, " % x["numero"] if x["numero"] else "", x["fuente"],
-                                  " (%s)" % x["paso"] if x["paso"] else "") for x in hechos))))
+            # UNA LÍNEA POR HECHO, en el orden de los pasos (20-12-2026): iban todos en un
+            # párrafo, «F1, …; F2, …; …», y no se veía cuál era de qué paso
+            hechos = sorted(hechos, key=lambda x: (not x["paso"], _orden(x["paso"] or ""),
+                                                   _orden(x["numero"] or "")))
+            out += [(t, "Comprueba %s, que escribió el sistema%s y Lean toma sin comprobar: %s."
+                        % (x["numero"] or "esta hipótesis",
+                           " para unir %s con lo anterior" % (
+                               "la conclusión" if x["paso"] == "pegamento" else x["paso"])
+                           if x["paso"] else "", x["fuente"]))
+                    for x in hechos]
         if f.get("del_documento"):
             # LOS SUPUESTOS DEL DOCUMENTO, también aquí: lo comprobado vale con ellos
             k = f["del_documento"]
@@ -513,6 +623,6 @@ def para_revisar(res: dict) -> list:
             k = f["sin_tu_razon"]
             out.append((t, "%s se %s con un lema de Mathlib que no dice qué usó: %s, "
                            "pero tu razón no se comprobó."
-                           % (", ".join(k), "cerró" if uno(k) else "cerraron",
+                           % (dep._y(k), "cerró" if uno(k) else "cerraron",
                               "es cierto" if uno(k) else "son ciertos")))
     return out

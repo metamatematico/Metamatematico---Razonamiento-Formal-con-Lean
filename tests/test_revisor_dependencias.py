@@ -405,7 +405,9 @@ class TestLosVeredictos:
         r = _dictada("el_paso_es_el_hecho", {"p1": ["gemelos"], "pegamento": ["c_p1"]})
         assert (r["veredicto_prueba"], r["veredicto_enunciado"]) == ("sin_decidir", "no_decidido")
         assert "El paso p1 no está comprobado" in r["resumen"]
-        assert "su conclusión es un hecho que escribió el sistema (F1)" in r["resumen"]
+        assert ("Lean no decidió si el enunciado es verdadero: lo que dice su conclusión lo dice "
+                "ya un hecho que escribió el sistema (F1)") in r["resumen"]
+        assert "Si el enunciado es verdadero" not in r["resumen"], "se leía como una condición"
         # y en la fila no se dice «certificado» de lo que no se comprobó
         p1 = next(x for x in pre.pasos(r) if x["id"] == "p1")
         assert p1["icono"] == "⚠️" and "certificado" not in p1["dicho"]
@@ -450,6 +452,88 @@ class TestLosVeredictos:
         assert len(frases) > 1 and all(x.endswith(".") for x in frases)
         # las grabadas antes traen un párrafo: sale entero, en una
         assert pre.frases_del_resumen({"resumen": "Una cosa. Y otra."}) == ["Una cosa. Y otra."]
+
+
+class TestElHechoQueYaDiceElPaso:
+    """20-12-2026: un hecho que el sistema escribió para LOS MISMOS objetos del paso, con lo de
+    delante como premisas («Even n → Even (n ^ 2)»), es el paso dicho otra vez, y salía «🟡 Se
+    sigue si vale F1 (certificado)»: 69 de los 275 «si vale» de 101 revisiones. Una ley general
+    aplicada a ellos (`∀ m, …`) sigue siendo «si vale», como `conjetura_como_hecho`."""
+    USA = {"p1": ["h1", "par_cuadrado"], "pegamento": ["c_p1"]}
+
+    @staticmethod
+    def _directo(prop_del_hecho: str) -> tuple:
+        """`del_enunciado` por la prueba DIRECTA, que usa h1 y el hecho."""
+        from nucleo.revisor.formal import Formal, enunciado
+        from nucleo.revisor.lectura import Lectura
+        f = Formal.de_dict({"variables": [{"nombre": "n", "tipo": "ℤ"}],
+                            "hipotesis": [["h1", "Even n"]], "conclusion": "Even (n ^ 2)",
+                            "citados": [["par_cuadrado", prop_del_hecho,
+                                         "hecho del texto: si n es par, n² es par"]]})
+        lect = Lectura.de_dict({"hipotesis": [{"id": "h1", "dice": "n es par"}],
+                                "conclusion": "n² es par", "pasos": []})
+        nombres = [asdict(b)["nombre"] for b in enunciado(f).binders]
+        teoremas = {"enunciado_directo": {"usadas": [[nombres.index("h1"), "h1"],
+                                                     [nombres.index("par_cuadrado"),
+                                                      "par_cuadrado"]]}}
+        constantes = {"completa": True, "lemas": {}, "modulos": {},
+                      "declaraciones": {"enunciado_directo": {"prueba": []}}}
+        return dep.del_enunciado({}, {"enunciado_directo_certificado": True}, lect, f,
+                                 {"completa": True, "teoremas": teoremas}, constantes)
+
+    def test_la_prueba_directa_tampoco_comprueba_lo_que_el_hecho_ya_dice(self):
+        """El banco lo cazó (V12): la prueba directa usa h1 Y el hecho, así que «todo lo que
+        usa lo puso el sistema» no saltaba, y salía «verdadero si vale F1» de «n² es par»."""
+        assert self._directo("Even n → Even (n ^ 2)") == (["par_cuadrado"], False)
+        # una ley general aplicada a n sí deja el enunciado «verdadero si vale» esa ley
+        assert self._directo("∀ m : ℤ, Even m → Even (m ^ 2)") == (["par_cuadrado"], True)
+
+    def test_el_hecho_para_el_mismo_n_no_esta_comprobado(self):
+        _l, f, dd = _anotadas("el_hecho_dice_el_paso", self.USA)
+        assert dd["p1"].depende == dep.NO_COMPROBADO and dd["p1"].lo_afirma == ["par_cuadrado"]
+        assert dd["pegamento"].depende == dep.NO_COMPROBADO, "la conclusión solo repite p1"
+        num = dep.numeros({"citados": f.citados})
+        assert dep.etiqueta(asdict(dd["p1"]), num) == (
+            "⚠️", "No comprobado: lo afirma el hecho F1, que escribió el sistema")
+        frase = dep.frase_sin_comprobar(["p1"], {k: asdict(d) for k, d in dd.items()}, num)
+        assert frase.startswith("El paso p1 no está comprobado: lo que afirma ya lo dice el hecho "
+                                "F1, que escribió el sistema")
+        assert "Lean solo comprobó que lo de delante encaja en él" in frase
+
+    def test_una_ley_general_aplicada_sigue_siendo_si_vale(self):
+        _l, _f, dd = _anotadas("control_ley_general_aplicada", self.USA)
+        assert dd["p1"].depende == dep.SI_VALE and dd["p1"].lo_afirma == []
+
+    def test_si_la_prueba_calcula_algo_es_si_vale(self):
+        _l, _f, dd = _anotadas("el_hecho_dice_el_paso", self.USA, calcula=("p1",))
+        assert dd["p1"].depende == dep.SI_VALE
+
+    def test_los_veredictos(self):
+        r = _dictada("el_hecho_dice_el_paso", self.USA)
+        assert (r["veredicto_prueba"], r["veredicto_enunciado"]) == ("sin_decidir", "no_decidido")
+        assert "ya lo dice el hecho F1" in r["resumen"]
+        p1 = next(x for x in pre.pasos(r) if x["id"] == "p1")
+        assert p1["icono"] == "⚠️" and "certificado" not in p1["dicho"]
+        r = _dictada("control_ley_general_aplicada", self.USA)
+        assert (r["veredicto_prueba"], r["veredicto_enunciado"]) == ("bien_hecha",
+                                                                     "verdadero_relativo")
+
+    @pytest.mark.parametrize("hecho, paso, dice", [
+        ("Even n → Even (n ^ 2)", "Even (n ^ 2)", True),
+        ("∀ m : ℤ, Even m → Even (m ^ 2)", "Even (n ^ 2)", False),
+        ("∀ m : ℤ, Even m → Even (m ^ 2)", "Even (m ^ 2)", False),    # m ligada: ley general
+        ("∀ ε > 0, 0 < ε → 0 < x", "0 < x", True),     # el ∀ no liga nada de lo que queda
+        ("Even n → Even (n ^ 2) ∧ 0 ≤ n ^ 2", "0 ≤ n ^ 2", True),
+        ("Even n → Even (n ^ 2) ∨ 0 ≤ n ^ 2", "0 ≤ n ^ 2", False),
+        ("(Even n ∧ 0 < n) → Even (n ^ 2)", "Even (n ^ 2)", True),
+        ("Even n ∧ 0 < n → Even (n ^ 2)", "0 < n", False),     # ∧ ata más que →: es premisa
+        ("∀ (S' : Finset ℕ), S ⊆ S' → S.card ≤ S'.card", "S.card ≤ S'.card", False),
+        ("∃ k, n = 2 * k", "n = 2 * k", False),
+        ("Even n ↔ Even (n ^ 2)", "Even (n ^ 2)", False),
+        ("Even n → (Even (n ^ 2))", "Even (n ^ 2)", True),
+    ])
+    def test_la_forma(self, hecho, paso, dice):
+        assert dep.dice_ya(hecho, paso) == dice
 
 
 class TestLaTraduccionVacia:

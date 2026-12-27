@@ -198,6 +198,22 @@ def _n(k: int, uno: str, varios: str) -> str:
     return "%d %s" % (k, uno if k == 1 else varios)
 
 
+#: cómo empieza la nota de lo que la sesión halló y el fichero no confirmó (`decidir`)
+_NO_CONFIRMADO = "La sesión lo encontró, pero el compilado final no lo confirmó"
+
+
+def _pieza(k: str) -> str:
+    """Una pieza de la estructura de la prueba, dicha con su artículo: «la conclusión»."""
+    fijas = {"pegamento": "la conclusión", "induccion_base": "la base de la inducción",
+             "induccion_paso": "el paso de inducción"}
+    if k in fijas:
+        return fijas[k]
+    for prefijo, nombre in (("cierre:", "el cierre de %s"), ("contradiccion:", "el absurdo de %s")):
+        if k.startswith(prefijo):
+            return nombre % k[len(prefijo):]
+    return k
+
+
 def _corta(s: str, n: int = 160) -> str:
     s = " ".join(str(s or "").split())
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " …"
@@ -206,7 +222,8 @@ def _corta(s: str, n: int = 160) -> str:
 def _lista(xs, tope: int = 6) -> str:
     xs = [str(x) for x in xs if x]
     if len(xs) <= tope:
-        return ", ".join(xs)
+        # «p1, p4 y p9», como se escribe una lista (20-12-2026)
+        return " y ".join([", ".join(xs[:-1]), xs[-1]]) if len(xs) > 1 else "".join(xs)
     return "%s y %d más" % (", ".join(xs[:tope]), len(xs) - tope)
 
 
@@ -430,8 +447,13 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
         items = ["Entró, para %s: %s" % (e.get("paso", "?"),
                                          _corta(e.get("cita") or e.get("prop"), 160))
                  for e in f.get("enlaces") or []]
-        items += ["No entró, para %s: %s" % (x[0], _corta(x[1], 160))
-                  for x in (f.get("enlaces_rechazados") or [])[:8]]
+        # sin «pegamento» ni «regla 4» (20-12-2026): lo mismo que dice la tabla de los pasos
+        from nucleo.revisor.presentar import motivo_en_llano, nombre_de_fila
+        items += ["No entró, para %s: %s" % (
+                      _pieza(str(x[0])) if str(x[0]) == "pegamento" else nombre_de_fila(str(x[0])),
+                      _corta(motivo_en_llano(x[1], tecnico=True), 160))
+                  for x in (f.get("enlaces_rechazados") or [])[:8]
+                  if isinstance(x, (list, tuple)) and len(x) > 1]
         items += [a for a in f.get("avisos") or []
                   if str(a).startswith("No se escribieron los hechos que unen")]
         pasos.append(_paso(
@@ -468,8 +490,26 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
         juzgados = {k: d for k, d in decs.items() if d.get("estado") not in _SIN_JUZGAR}
         # por RÓTULO y no por estado: «Se sigue» juntaba lo que sale de tu texto con lo que
         # solo vale si vale un hecho del sistema (19-12-2026)
-        cuenta = Counter(dep.rotulo_general(d) for d in juzgados.values())
-        items = ["%d · %s" % (k, e) for e, k in cuenta.most_common()]
+        # «8 · Lean no lo decidió» se leía como el paso 8 de la lista numerada, y contaba juntos
+        # los pasos, las razones y la conclusión (20-12-2026): una línea por rótulo, con su unidad
+        from nucleo.revisor.decidir import es_razon, frase_de_estructura
+        por_rotulo: dict = {}
+        for k, d in juzgados.items():
+            g = por_rotulo.setdefault(dep.rotulo_general(d), {"pasos": 0, "razones": 0,
+                                                              "piezas": []})
+            if es_razon(k):
+                g["razones"] += 1
+            elif frase_de_estructura(k):
+                g["piezas"].append(_pieza(k))
+            else:
+                g["pasos"] += 1
+        items = []
+        for r, g in sorted(por_rotulo.items(),
+                           key=lambda x: -(x[1]["pasos"] + x[1]["razones"] + len(x[1]["piezas"]))):
+            partes = (([_n(g["pasos"], "paso", "pasos")] if g["pasos"] else [])
+                      + ([_n(g["razones"], "razón dentro de un paso", "razones dentro de los pasos")]
+                         if g["razones"] else []) + g["piezas"])
+            items.append("«%s»: %s" % (r, dep._y(partes)))
         sin = len(decs) - len(juzgados)
         if sin:
             items.append("%s, que no se juzgan" % _n(sin, "suposición u objeto",
@@ -501,8 +541,20 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
                            detalle, items, respaldo))
 
         # ── 4 · certificar ────────────────────────────────────────────────
+        # «1 de 9 decisiones confirmadas» contaba en el total lo que la sesión ni halló
+        # (20-12-2026): lo que el fichero no confirmó lleva esa nota (`decidir.certificar`)
         conf = sum(1 for d in juzgados.values() if d.get("certificado"))
-        items = ["%d de %d decisiones confirmadas por el fichero" % (conf, len(juzgados))]
+        bajados = sum(1 for d in juzgados.values()
+                      if (d.get("nota") or "").startswith(_NO_CONFIRMADO))
+        if not conf + bajados:
+            items = ["La sesión no halló nada que confirmar"]
+        elif not bajados:
+            items = ["El fichero confirmó %s de la sesión" % (
+                "el único hallazgo" if conf == 1 else "los %d hallazgos" % conf)]
+        else:
+            items = ["El fichero confirmó %d de los %d hallazgos de la sesión; %s a «Lean no lo "
+                     "decidió»" % (conf, conf + bajados, "el otro bajó" if bajados == 1 else
+                                   "los otros %d bajaron" % bajados)]
         if rev.get("motivo_composicion"):
             items.append("La prueba entera no se pudo montar en Lean: %s"
                          % _corta(rev["motivo_composicion"], 200))
@@ -554,8 +606,9 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
                 "De lo confirmado, cada constante de Mathlib que usó Lean se llevó al concepto "
                 "del grafo que la nombra, con dos reglas exactas: el nombre en Lean de un "
                 "concepto lo enciende, y un lema usado enciende los conceptos de su enunciado. "
-                "Ningún modelo interviene. %s tocan %s del grafo."
+                "Ningún modelo interviene. %s %s %s del grafo."
                 % (_n(len(con), "paso confirmado", "pasos confirmados").capitalize(),
+                   "toca" if len(con) == 1 else "tocan",
                    _n(len(nodos), "concepto", "conceptos")),
                 [_lista(nombres, 10)]))
         elif conf:
@@ -575,15 +628,16 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
             elif f.get("fuera_de_la_base"):
                 motivo = ("una pieza común a todos los pasos no tipaba: sin ella, un "
                           "contraejemplo no lo sería")
-            elif any("vuelve a ligar" in str(a) for a in f.get("avisos") or []):
-                motivo = "la conclusión vuelve a ligar una variable que el enunciado ya tenía"
+            elif any("vuelve a ligar" in str(a) or "vuelve a cuantificar" in str(a)
+                     for a in f.get("avisos") or []):
+                motivo = "la conclusión vuelve a cuantificar una letra que el enunciado ya tenía"
             else:
                 motivo = ""
             if motivo:
                 apagadas.append({"nombre": "Buscar un contraejemplo del enunciado",
                                  "que_hace": "prueba valores pequeños y comprueba en Lean si "
                                              "el enunciado falla",
-                                 "por_que": "no se buscó: " + motivo})
+                                 "por_que": motivo})
         tarde = [k for k, d in juzgados.items() if d.get("estado") == "no_se_miro"]
         if tarde:
             apagadas.append({"nombre": "Mirar %s" % _lista(tarde),
@@ -618,14 +672,15 @@ def _de_que_sale(pasos: list, apagadas: list, rev: dict, decs: dict, f: dict, de
              "no usan nada que pusiera el sistema"),
             (dep.SI_VALE, "vale solo si vale algo que escribió el sistema",
              "valen solo si vale algo que escribió el sistema"),
-            (dep.NO_COMPROBADO, "es un hecho que escribió el sistema: no está comprobado",
-             "son un hecho que escribió el sistema: no están comprobados"),
-            (dep.VACIO, "quedó vacío al pasarlo a Lean (lo escrito es cierto por sí solo): no "
-                        "está comprobado",
-             "quedaron vacíos al pasarlos a Lean (lo escrito es cierto por sí solo): no están "
-             "comprobados"),
-            (dep.MAS_DEBIL, "dice en Lean menos que en tu texto: no está comprobado",
-             "dicen en Lean menos que en tu texto: no están comprobados"),
+            # sin «…: no están comprobados: p1…», con dos «:» seguidos (20-12-2026)
+            (dep.NO_COMPROBADO, "no está comprobado (lo que afirma lo escribió el sistema)",
+             "no están comprobados (lo que afirman lo escribió el sistema)"),
+            (dep.VACIO, "no está comprobado (quedó vacío al pasarlo a Lean: lo escrito es "
+                        "cierto por sí solo)",
+             "no están comprobados (quedaron vacíos al pasarlos a Lean: lo escrito es cierto "
+             "por sí solo)"),
+            (dep.MAS_DEBIL, "no está comprobado (dice en Lean menos que en tu texto)",
+             "no están comprobados (dicen en Lean menos que en tu texto)"),
             (dep.NO_SE_SABE, "queda sin leer", "quedan sin leer")):
         ks = rec[clase]
         if ks:
@@ -692,7 +747,8 @@ def explicar_revision_lean(r: dict) -> dict:
                        list(r.get("avisos") or [])))
     if decl:
         cuenta = Counter(d.get("estado") for d in decl)
-        items = ["%d · %s" % (k, ESTADOS.get(e, e or "?")) for e, k in cuenta.most_common()]
+        items = ["«%s»: %s" % (ESTADOS.get(e, e or "?"), _n(k, "declaración", "declaraciones"))
+                 for e, k in cuenta.most_common()]
         if r.get("errores"):
             items.append(_n(len(r["errores"]), "error de Lean, con su línea y su meta",
                             "errores de Lean, con su línea y su meta"))

@@ -238,6 +238,13 @@ def en_palabras(tactica: str) -> str:
     return "%s (%s)" % (dicho, corta)
 
 
+def es_razon(pid: str) -> bool:
+    """¿Es «pX.rK», un hecho de la razón que la persona da DENTRO de su paso pX? No es un paso
+    más: el informe decía «10 de los 21 pasos» de una prueba de 17 (20-12-2026)."""
+    cabeza, sep, k = (pid or "").rpartition(".r")
+    return bool(sep and cabeza and k.isdigit())
+
+
 def frase_de_estructura(pid: str) -> str:
     """Lo que dice, en español, una decisión que NO es un paso de la persona (el
     pegamento, la base y el paso de una inducción, el cierre de un caso); "" si lo
@@ -305,6 +312,9 @@ class Decision:
     #: «limpio», «si_vale», «no_comprobado», «vacio» o «no_se_sabe» (las clases de
     #: `dependencias.py`); "" si no es un paso que se siga
     depende: str = ""
+    #: lo que puso el sistema y dice YA el paso para sus mismos objetos, con lo de delante como
+    #: premisas (20-12-2026, `dependencias.lo_que_dice_de_los_suyos`): por eso no está comprobado
+    lo_afirma: list = field(default_factory=list)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -1897,6 +1907,18 @@ NOTA_CONTRAMODELO = (
     "este paso tiene delante —las hipótesis, los pasos anteriores y lo citado— y el paso "
     "no: lo escrito no lo da. Falta algo —una cita, o lo que dice la definición de una de "
     "esas nociones, que aquí son abstractas—. No es un contraejemplo al resultado.")
+#: un paso sobre nociones abstractas que Lean no dedujo, con el contramodelo BUSCADO y sin
+#: hallar (20-12-2026: la nota decía «no puede buscar contraejemplos», y lo acababa de buscar)
+NOTA_ABSTRACTAS_BUSCADO = (
+    "Habla de nociones que aquí son abstractas (Mathlib no las tiene): Lean no lo dedujo de lo "
+    "que tiene delante, ni encontró un caso de esas nociones en que eso se cumpla y el paso no. "
+    "Para decidirlo hace falta lo que dicen sus definiciones.")
+#: y donde no se busca: dentro de un absurdo, con algo excluido delante, o en una pieza de la
+#: estructura
+NOTA_ABSTRACTAS = (
+    "Habla de nociones que aquí son abstractas (Mathlib no las tiene): Lean no lo dedujo de lo "
+    "que tiene delante, y aquí no se busca un caso en contra. Para decidirlo hace falta lo que "
+    "dicen sus definiciones.")
 
 _IDENT = re.compile(r"[^\W\d][\w'.₀-₉]*")
 
@@ -1926,14 +1948,15 @@ def nociones_sueltas(f: Formal, d: Declaracion) -> list:
 
 
 def nota_de_sueltas(sueltas: list) -> str:
+    """La nota de la fila: corta (20-12-2026). Lo de «no es un límite de las tácticas ni dice
+    que el paso esté mal» salía en cada fila; va una vez, en la leyenda de la tabla
+    (`presentar.SIN_DECIDIR`)."""
     marcadas = ["«%s»" % s for s in sueltas]
     nombres = (marcadas[0] if len(marcadas) == 1
                else ", ".join(marcadas[:-1]) + " y " + marcadas[-1])
-    return ("Lo que afirma usa %s, que no %s en nada de lo que tiene delante (ni en las "
-            "hipótesis, ni en lo citado, ni en los pasos anteriores): lo que lo une con lo "
-            "anterior —una cita, un hecho del texto o lo que dice su definición— no quedó "
-            "escrito en Lean. No es un límite de las tácticas, y no quiere decir que tu paso "
-            "esté mal." % (nombres, "aparece" if len(sueltas) == 1 else "aparecen"))
+    return ("Usa %s, que nada de lo que tiene delante menciona (ni las hipótesis, ni lo citado, "
+            "ni los pasos anteriores): falta escribir lo que lo une con lo anterior —una cita, un "
+            "hecho del texto o lo que dice su definición—." % nombres)
 
 
 def locales_para(d: Declaracion) -> tuple:
@@ -2058,7 +2081,8 @@ def decidir_afirmacion(sesion, env, lect: Lectura, f: Formal, id_: str,
         # y nunca en un cierre ni en una contradicción (`refutar` apagado): su meta
         # la eligió el revisor, no la persona
         sueltas = nociones_sueltas(f, dm)
-        if refutar and not absurdo and not excluidos_delante(lect, f, id_):
+        buscado = refutar and not absurdo and not excluidos_delante(lect, f, id_)
+        if buscado:
             tac = contramodelo(sesion, env, dm)
             if tac:
                 return Decision(id=id_, estado="no_se_sigue_de_lo_citado",
@@ -2068,11 +2092,9 @@ def decidir_afirmacion(sesion, env, lect: Lectura, f: Formal, id_: str,
         if sueltas:
             return Decision(id=id_, estado="no_decidido", declaracion=asdict(d0),
                             sueltas=sueltas, nota=nota_de_sueltas(sueltas))
+        # decía «no puede buscar contraejemplos» justo después de buscar uno (20-12-2026)
         return Decision(id=id_, estado="no_decidido", declaracion=asdict(d0),
-                        nota="Este paso habla de nociones que Mathlib no tiene y que "
-                             "aquí son abstractas: Lean comprueba si se sigue de lo "
-                             "anterior y de lo citado, pero no puede buscar "
-                             "contraejemplos. No quiere decir que el paso esté mal.")
+                        nota=NOTA_ABSTRACTAS_BUSCADO if buscado else NOTA_ABSTRACTAS)
     if absurdo:
         return Decision(id=id_, estado="no_decidido", declaracion=asdict(d0),
                         nota="Dentro de una reducción al absurdo lo que el paso tiene delante "

@@ -74,9 +74,14 @@ class TestLaExplicacionDeUnaRevision:
         assert "1 hipótesis" in por["lectura"]["detalle"] and "2 pasos" in por["lectura"]["detalle"]
         assert any("la cita no está tal cual" in x for x in por["lectura"]["items"])
         assert any("Contraejemplo en p2: k = 1" == x for x in por["decidir"]["items"])
-        assert any("1 · No se sigue: hay un contraejemplo" == x for x in por["decidir"]["items"])
+        # una línea por rótulo, con su unidad: «8 · Lean no lo decidió» parecía el paso 8
+        # (20-12-2026)
+        assert "«No se sigue: hay un contraejemplo»: 1 paso" in por["decidir"]["items"]
+        assert not any(re.match(r"\d+ · ", x) for x in por["decidir"]["items"])
         assert any("que no se juzgan" in x for x in por["decidir"]["items"])
-        assert "2 de 2 decisiones confirmadas" in por["certificar"]["items"][0]
+        # de lo que halló la sesión, no de todo (20-12-2026)
+        assert por["certificar"]["items"][0] == ("El fichero confirmó los 2 hallazgos de la "
+                                                 "sesión")
         assert "42 s" in por["decidir"]["respaldo"]
 
     def test_lo_que_no_se_hizo_va_con_su_motivo(self):

@@ -65,7 +65,10 @@ def test_el_veredicto_del_documento_dice_lo_que_decidio_lean():
     # «bien hecha» de una prueba que cita va con su «relativa» (28-11-2026)
     assert fr[0] == ("De 2 pruebas revisadas, 1 está bien hecha (relativa a lo que toma de "
                      "fuera) y 1 queda sin decidir del todo.")
-    assert fr[1] == "Lean comprobó que se siguen 4 de los 6 pasos de esas pruebas."
+    # el alcance va arriba (20-12-2026): antes de las cifras, hasta dónde llega Lean
+    assert fr[1].startswith("En 1 prueba hay nociones que Mathlib no tiene")
+    assert "no lo que esas nociones son" in fr[1]
+    assert fr[2] == "Lean comprobó que se siguen 4 de los 6 pasos de esas pruebas."
     assert "En 1 paso certificó que no se sigue de lo que cita." in fr
     junto = " ".join(fr)
     assert "1 verdadero si lo es lo que toma de fuera (los resultados citados)" in junto
@@ -483,7 +486,32 @@ def test_el_resumen_no_culpa_a_las_tacticas_de_las_nociones_sueltas():
     assert prueba == "sin_decidir"
     assert "El p2 usa una noción que nada de lo de delante menciona" in resumen
     assert "Lean no decidió 1 de tus 3 pasos (p3)" in resumen     # p2, aparte
-    assert "añade ese hecho a la razón del paso en la lectura" in resumen
+    # (20-12-2026) sin «en la lectura», que es jerga, ni la coletilla, que va en la leyenda
+    assert "Escríbelo en la razón del paso y vuelve a comprobar" in resumen
+    assert "No es un límite de las tácticas" not in resumen
+
+
+def test_la_conclusion_suelta_es_un_fallo_de_la_traduccion():
+    """20-12-2026: si la conclusión usa nociones que ningún paso nombra, conclusión y pasos
+    quedaron sin conectar; no es que falte un hecho en un paso."""
+    from nucleo.revisor.decidir import Decision
+    from nucleo.revisor.texto import veredictos
+    dd = {"p1": Decision("p1", "se_sigue", certificado=True),
+          "pegamento": Decision("pegamento", "no_decidido", sueltas=["Acotada"])}
+    _p, _e, resumen = veredictos(dd, {"auditoria_completa": True}, False)
+    assert ("La conclusión, tal como quedó escrita en Lean, usa «Acotada», que ningún paso "
+            "nombra") in resumen and "fallo de la traducción" in resumen
+
+
+def test_tres_rotulos_para_lo_que_lean_no_decidio():
+    """20-12-2026: «Lean no lo decidió» decía tres cosas distintas."""
+    from nucleo.revisor import dependencias as dep
+    abstracta = {"declaracion": {"binders": [{"nombre": "Acotada", "rol": "abstracto"}]}}
+    assert dep.etiqueta({"estado": "no_decidido"})[1] == "Lean no lo decidió"
+    assert dep.etiqueta({"estado": "no_decidido", "sueltas": ["Acotada"], **abstracta})[1] == (
+        "Falta lo que lo une con lo anterior")
+    assert dep.etiqueta({"estado": "no_decidido", **abstracta})[1] == (
+        "Lean no lo decidió (nociones abstractas)")
 
 
 def test_el_documento_cuenta_aparte_las_nociones_sueltas():
@@ -502,9 +530,12 @@ def test_el_documento_cuenta_aparte_las_nociones_sueltas():
     res = doc.resumen([({"titulo": "Proposición 4.1"}, rev)])
     junto = " ".join(doc.frases(res))
     assert "En 1 paso certificó que no se sigue" in junto
-    assert "En 2 pasos, lo que se afirma usa una noción que nada de lo de delante" in junto
+    assert ("En 2 pasos falta lo que los une con lo anterior: lo que afirman usa una noción "
+            "que nada de lo de delante menciona" in junto)
+    assert "No es un límite" not in junto            # va una vez, en «Cómo leer» (20-12-2026)
     mirar = dict((frase[:2], frase) for _t, frase in doc.para_revisar(res))
-    assert any("p2, p3 usan una noción" in m for m in mirar.values())
+    assert any("p2 y p3 usan una noción" in m and "en la lectura" not in m
+               for m in mirar.values())
 
 
 def test_el_resumen_de_la_prueba_tambien_aparta_las_sueltas_con_modelo():

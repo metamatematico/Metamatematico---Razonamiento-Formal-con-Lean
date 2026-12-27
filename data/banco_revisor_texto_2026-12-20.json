@@ -6,7 +6,7 @@
   "ideal_prueba": 15,
   "ideal_enunciado": 14,
   "no_se_pudo": 0,
-  "segundos": 514,
+  "segundos": 502,
   "pasa": true
  },
  "filas": [
@@ -17,7 +17,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 31.9,
+   "segundos": 30.0,
    "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 3 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -78,8 +78,8 @@
    "ideal_prueba": true,
    "ideal_enunciado": false,
    "violaciones": [],
-   "segundos": 31.3,
-   "resumen": "Un paso no se sigue: el p2.r1. Lean encontró un caso en que lo de delante, tal como está escrito en Lean, se cumple y el paso no.\nSi el enunciado es verdadero, Lean no lo decidió.",
+   "segundos": 30.5,
+   "resumen": "Una razón que das no se sigue: la p2.r1, dentro de p2. Lean encontró un caso en que lo de delante, tal como está escrito en Lean, se cumple y esa razón no.\nLean no decidió si el enunciado es verdadero.",
    "pasos": {
     "p1": {
      "estado": "se_sigue",
@@ -100,7 +100,7 @@
      "convenios": [],
      "tactica": "",
      "testigo": {
-      "n": "-1"
+      "n": "1"
      },
      "nota": "",
      "error": ""
@@ -152,7 +152,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 41.8,
+   "segundos": 41.1,
    "resumen": "Un paso no se sigue: el p1. Lean encontró un caso en que lo de delante, tal como está escrito en Lean, se cumple y el paso no.\nEl enunciado, tal como está escrito en Lean, es falso: Lean encontró un contraejemplo y lo comprobó. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -206,7 +206,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 31.2,
+   "segundos": 30.5,
    "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 4 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -278,7 +278,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 32.6,
+   "segundos": 31.9,
    "resumen": "Un paso no se sigue: el p2. Lean encontró un caso en que lo de delante, tal como está escrito en Lean, se cumple y el paso no.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -301,7 +301,7 @@
      "tactica": "",
      "testigo": {
       "a": "1",
-      "b": "-1",
+      "b": "-3",
       "k": "0"
      },
      "nota": "",
@@ -354,7 +354,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 31.3,
+   "segundos": 30.7,
    "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 5 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -448,8 +448,8 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 31.2,
-   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 6 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl p1 es cierto (lo demuestra un teorema de Mathlib), pero tu razón no se comprobó: Lean lo cerró sin usar lo que citas.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
+   "segundos": 30.7,
+   "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 5 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl p1 es cierto (lo demuestra un teorema de Mathlib), pero tu razón no se comprobó: Lean lo cerró sin usar lo que citas.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
      "estado": "cierto_biblioteca",
@@ -564,7 +564,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 37.2,
+   "segundos": 36.1,
    "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 4 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -669,7 +669,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 37.1,
+   "segundos": 36.6,
    "resumen": "Un paso no se sigue: el p1. Lean encontró un caso en que lo de delante, tal como está escrito en Lean, se cumple y el paso no.\nEl enunciado, tal como está escrito en Lean, es falso: Lean encontró un contraejemplo y lo comprobó. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -721,8 +721,8 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 30.1,
-   "resumen": "Lean no decidió 1 de tus 1 pasos (p1). Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean.\nSi el enunciado es verdadero, Lean no lo decidió.",
+   "segundos": 29.5,
+   "resumen": "Lean no decidió 1 de tus 1 pasos (p1). Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean.\nLean no decidió si el enunciado es verdadero.",
    "pasos": {
     "p1": {
      "estado": "no_decidido",
@@ -764,8 +764,8 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 31.7,
-   "resumen": "Lean no decidió 1 de tus 2 pasos (p2); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean.\nSi el enunciado es verdadero, Lean no lo decidió.",
+   "segundos": 30.6,
+   "resumen": "Lean no decidió 1 de tus 2 pasos (p2); lo demás se sigue. Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean.\nLean no decidió si el enunciado es verdadero.",
    "pasos": {
     "p1": {
      "estado": "se_sigue",
@@ -814,7 +814,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 24.9,
+   "segundos": 24.3,
    "resumen": "Ojo: un resultado citado está escrito para los objetos de esta prueba y no en general (Proposición 1); así la cita ya dice la conclusión y la prueba no puede salir «bien hecha».\nEl enunciado, tal como está escrito en Lean, es verdadero si lo son los resultados citados: Lean lo demostró así. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -855,8 +855,8 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 53.7,
-   "resumen": "Lean no decidió 1 de tus 3 pasos (p2). Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean.\nEl p1 no se pudo escribir en Lean, así que Lean no lo decidió.\nDe los que se siguen, el p3 sale, directamente o por otros, de algo que Lean no confirmó (p2): está bien deducido, pero eso queda por comprobar.\nSi el enunciado es verdadero, Lean no lo decidió.",
+   "segundos": 53.1,
+   "resumen": "Lean no decidió 1 de tus 3 pasos (p2). Esto no dice que tu prueba esté incompleta: dice hasta dónde llegan las tácticas automáticas de Lean.\nEl p1 no se pudo escribir en Lean, así que Lean no lo decidió.\nDe los que se siguen, el p3 sale, directamente o por otros, de algo que Lean no confirmó (p2): está bien deducido, pero eso queda por comprobar.\nLean no decidió si el enunciado es verdadero.",
    "pasos": {
     "p1": {
      "estado": "no_formalizado",
@@ -919,7 +919,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 30.8,
+   "segundos": 30.0,
    "resumen": "Tu prueba está bien hecha: Lean comprobó cada uno de tus 3 pasos con lo que tenía delante y que juntos dan la conclusión.\nEl enunciado es verdadero tal como está escrito en Lean: Lean lo demostró. Compáralo con el tuyo.",
    "pasos": {
     "p1": {
@@ -980,7 +980,7 @@
    "ideal_prueba": true,
    "ideal_enunciado": true,
    "violaciones": [],
-   "segundos": 36.9,
+   "segundos": 36.2,
    "resumen": "Un paso no se sigue: el p2. Lean encontró un caso en que lo de delante, tal como está escrito en Lean, se cumple y el paso no.\nEl enunciado, tal como está escrito en Lean, es falso: Lean encontró un contraejemplo y lo comprobó. Compáralo con el tuyo.",
    "pasos": {
     "p1": {

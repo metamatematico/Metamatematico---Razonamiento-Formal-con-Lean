@@ -111,7 +111,11 @@ class TestElInforme:
         from nucleo.revisor.informe import InformeDeRevision
         tex = InformeDeRevision("paper.pdf", [({"titulo": "Lema 1", "enunciado": "x"},
                                                self._rev())]).tex()
-        assert "Qué se comprobó y qué no" in tex and "no lo comprueba nadie" in tex
+        # «Cómo leer este informe» (20-12-2026): solo lo que sale, después del veredicto
+        assert "Cómo leer este informe" in tex and "no lo comprueba nadie" in tex
+        assert tex.index("Cómo leer este informe") < tex.index("Paso a paso")
+        assert "solo se dice cuando Lean compiló un contraejemplo" in tex
+        assert "Lean no lo decidió» no es un veredicto" not in tex      # no sale: no hay
         assert "Paso a paso" in tex and "a = -2, b = -1" in tex
         assert "No se sigue: hay un contraejemplo (certificado)" in tex
         assert "El fichero que comprobó Lean" in tex

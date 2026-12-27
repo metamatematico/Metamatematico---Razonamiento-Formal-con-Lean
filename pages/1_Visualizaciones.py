@@ -1580,7 +1580,7 @@ with tab_estado:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "2465", "107 suites")
+    col3.metric("Tests", "2514", "108 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 

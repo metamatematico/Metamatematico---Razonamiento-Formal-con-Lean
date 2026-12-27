@@ -406,7 +406,9 @@ def test_el_documento_separa_los_hechos_de_enlace_de_lo_citado():
     assert fr[0] == "De 1 prueba revisada, 1 está bien hecha (relativa a lo que toma de fuera)."
     # lo que toma de fuera, nombrado (29-11-2026: también supuestos y estructuras)
     assert any("y los hechos que escribió el sistema" in x for x in fr)
-    assert any("Comprueba el hecho" in t for _t, t in D.para_revisar(res))
+    # una línea por hecho, con su número y su paso (20-12-2026)
+    assert ("Lema", "Comprueba F1, que escribió el sistema para unir p2 con lo anterior y Lean "
+                    "toma sin comprobar: x.") in D.para_revisar(res)
 
 
 def test_tiene_hipotesis_mira_el_cuerpo_y_no_los_tipos():
