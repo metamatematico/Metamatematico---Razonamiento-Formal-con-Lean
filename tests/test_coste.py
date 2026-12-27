@@ -150,15 +150,15 @@ class TestElGastoDeUnaConsulta:
         Contador.registrar("claude-haiku-5-5", 10, 10)
         assert gasto_en_curso() is None
 
-    def test_el_nucleo_mide_la_respuesta_y_aparte_lo_de_despues(self):
-        """`process` cuenta la respuesta y, por separado, el llenado de huecos,
-        que gasta DESPUÉS de responder; y el cliente de Lean apunta cada
-        fichero que compila."""
+    def test_el_nucleo_mide_la_respuesta(self):
+        """`process` cuenta la respuesta, y el cliente de Lean apunta cada fichero
+        que compila. Después de responder ya no se gasta nada: el llenado de
+        huecos se quitó el 27-12-2026."""
         import inspect
         from nucleo.core import Nucleo
         from nucleo.lean.client import LeanClient
         fuente = inspect.getsource(Nucleo.process)
-        assert fuente.count("gasto_de_la_consulta()") == 2
+        assert fuente.count("gasto_de_la_consulta()") == 1
         assert "_apuntar_el_gasto" in fuente
         assert "apuntar_compilado" in inspect.getsource(LeanClient.check_code)
 
@@ -168,11 +168,9 @@ class TestElGastoDeUnaConsulta:
         from nucleo.llm.contador import Gasto
         r = types.SimpleNamespace(metadata={"explicabilidad": {"pasos": [{"clave": "x"}],
                                                                 "coste": {"local": 8}}})
-        Nucleo._apuntar_el_gasto(r, Gasto(llamadas=2, compilados=2),
-                                 Gasto(llamadas=1, compilados=1))
+        Nucleo._apuntar_el_gasto(r, Gasto(llamadas=2, compilados=2))
         coste = r.metadata["explicabilidad"]["coste"]
         assert coste["medido"] and coste["llamadas"] == 2 and "local" not in coste
-        assert coste["despues"]["llamadas"] == 1
         assert r.metadata["gasto"] == coste
 
 

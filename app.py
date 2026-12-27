@@ -494,17 +494,6 @@ INTEGRIDAD MATEMATICA — CRITICO:
 
 Responde de forma concisa y estructurada."""
 
-# ── El informe en PDF ─────────────────────────────────────────────────────────
-
-def _boton_pdf(**kw):
-    """El botón del informe en PDF: el mismo para el chat, el Verificador y
-    Consultores Avanzados (`nucleo/utils/panel_app.py::boton_pdf`). Antes se
-    generaba un PDF por cada respuesta del historial en cada redibujado; ahora
-    LaTeX lo compone al pulsar."""
-    from nucleo.utils.panel_app import boton_pdf
-    boton_pdf(**kw)
-
-
 # ── Clasificacion ligera ──────────────────────────────────────────────────────
 
 def classify(query: str) -> dict:
@@ -1480,41 +1469,13 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
         "Demo (sin API key)": "demo",
     }
 
+    from nucleo.utils.chat_app import pinta_respuesta
     for _hist_idx, item in enumerate(reversed(st.session_state.history)):
         with st.chat_message("user", avatar="🧑‍💻"):
             st.markdown(item["q"])
         with st.chat_message("assistant", avatar="🧮"):
-            st.markdown(item["a"])
-            # POR QUE PLEGADO Y NO ABIERTO. El alumno vino a por una
-            # demostracion; el proceso es lo segundo. Pero tiene que ESTAR, y
-            # a un clic: hasta ahora este rastro solo existia en la pagina de
-            # analisis, que nadie abre despues de preguntar.
-            # EL PANEL Y SU GRAFO salen de `nucleo/utils/panel_app.py`, el mismo
-            # para el chat, el Verificador y Consultores Avanzados: lo que
-            # activaron las palabras frente a lo que Lean usó, y dónde vive en
-            # Mathlib (15-11-2026).
-            from nucleo.utils.panel_app import pinta_explicacion
-            pinta_explicacion(item.get("explic") or {})
-            tok_str = (f' · {item["in_tok"]}→{item["out_tok"]} tok'
-                       if item.get("in_tok") else "")
-            _cap_c, _pdf_c = st.columns([8, 2])
-            with _cap_c:
-                st.caption(f'◆ {item["model"]} · {item["t"]}s{tok_str}')
-            with _pdf_c:
-                try:
-                    _boton_pdf(
-                        consulta=item["q"], respuesta=item["a"],
-                        explic=item.get("explic") or {},
-                        veredicto=item.get("vstatus", ""), area=item.get("area", ""),
-                        modelo=item.get("modelo", ""), lean_code=item.get("lean", ""),
-                        momento=datetime.strptime(
-                            datetime.now().strftime(f"%Y%m%d {item.get('ts','00:00')}"),
-                            "%Y%m%d %H:%M"),
-                        segundos=item.get("t"),
-                        clave=f"_pdf_hist_{_hist_idx}",
-                        fichero=f"metamat_hist_{_hist_idx}.pdf")
-                except Exception:
-                    pass
+            pinta_respuesta(item, _hist_idx,
+                            ultima=_hist_idx == len(st.session_state.history) - 1)
 
     # Botón de visualizaciones (si hay consulta activa)
     if st.session_state.get("current_query"):
@@ -1523,14 +1484,6 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                      width="stretch", key="_viz_btn"):
             st.switch_page("pages/1_Visualizaciones.py")
         st.markdown('</div>', unsafe_allow_html=True)
-
-    # ── Aplicar feedback pendiente ────────────────────────────────────────────
-    if st.session_state.get("_pending_feedback") is not None:
-        _nucleo_fb = _get_nucleo()
-        if _nucleo_fb is not None:
-            _nucleo_fb.apply_feedback(st.session_state.pop("_pending_feedback"))
-        else:
-            st.session_state.pop("_pending_feedback", None)
 
     # ── Adjuntar archivo (📎 paperclip) ─────────────────────────────────────
     st.markdown('<div class="file-attach">', unsafe_allow_html=True)
@@ -1615,14 +1568,20 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
         res = None
         elapsed = 0.0
 
-        # El Nucleo puede seguir arrancando: los imports de torch tardan ~25 s
-        # en frio. No es un fallo — se avisa y se reintenta, en vez de caer al
-        # camino "sin NLE" y responder como si el nucleo no existiera.
+        def _falla(mensaje: str) -> None:
+            """Apunta el fallo con su pregunta y repinta: se ve con un botón para
+            volver a intentarlo, y no se pierde lo escrito."""
+            st.session_state.history.insert(0, {
+                "ts": datetime.now().strftime("%H:%M"), "q": _display_query,
+                "a": mensaje, "prompt": prompt, "fallo": True})
+            st.rerun()
+
+        # El Nucleo puede seguir arrancando. No es un fallo — se avisa y se
+        # espera, en vez de caer al camino «sin núcleo».
         if nucleo is None and _nucleo_arrancando():
             st.info(
-                "**El Núcleo Lógico Evolutivo está arrancando** (carga de "
-                "PyTorch y del grafo, ~25 s la primera vez). Tu consulta se "
-                "enviará en cuanto esté listo.",
+                "**El sistema está arrancando.** Tu consulta se enviará en "
+                "cuanto esté listo.",
                 icon="⏳",
             )
             with st.spinner("Iniciando Núcleo Lógico Evolutivo…"):
@@ -1660,14 +1619,11 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                 _warm_listo = os.path.exists(os.path.join(_proj_dir, ".lean_warm"))
 
             if not _warm_listo:
-                st.warning(
+                _falla(
                     "**Mathlib no terminó de cargar.** El precalentamiento agotó "
                     "su tiempo, así que la verificación fallaría igualmente.\n\n"
                     "Revisa el estado de Lean en la barra lateral antes de "
-                    "reintentar.",
-                    icon="⏳",
-                )
-                st.stop()
+                    "reintentar.")
 
         if nucleo is not None:
             try:
@@ -1722,14 +1678,16 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                         "quieres una prueba verificada con Mathlib."
                     )
 
-                # Extraer lean_code del contenido para el PDF
+                # El código, para el PDF: el núcleo lo da aparte (27-12-2026); de
+                # las rutas que no lo dan, se saca del texto.
                 import re as _re
                 # La etiqueta se consume ENTERA: `lean`, `lean4`, `Lean 4`…
                 # Buscar «```lean\n» a pelo no reconoce «```lean4» y dejaba el
                 # PDF sin código. Mismo criterio que `_extract_lean_code`.
                 _lean_match = _re.search(r'```[ \t]*lean[ \t]*[0-9]*[^\n]*\n(.*?)```',
                                          nr.content, _re.DOTALL | _re.IGNORECASE)
-                _lean_code  = _lean_match.group(1).strip() if _lean_match else ""
+                _lean_code  = ((nr.metadata or {}).get("codigo_lean", "")
+                               or (_lean_match.group(1).strip() if _lean_match else ""))
                 _conf       = getattr(nr, "confidence", 0.0)
                 _area       = (nr.metadata.get("area", "") if hasattr(nr, "metadata") else "")
                 _vstatus    = (nr.metadata.get("verification_status", "") if hasattr(nr, "metadata") else "")
@@ -1746,6 +1704,9 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                     "_conf":      _conf,
                     "_area":      _area,
                     "_vstatus":   _vstatus,
+                    "_id_prueba": (nr.metadata or {}).get("id_prueba", ""),
+                    "_opinion":   (True if (nr.metadata or {}).get("de_memoria") == "pregunta"
+                                   and (nr.metadata or {}).get("ya_dijo_que_si") else None),
                     # EL RASTRO DEL PROCESO. Lo monta `nucleo/explicabilidad.py`
                     # con lo que el pipeline ya calculaba y tiraba: que
                     # capacidades corrieron, cuales estan apagadas por medir
@@ -1759,19 +1720,11 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                 logging.getLogger(__name__).warning(
                     f"Nucleo.process_sync falló: {_nucleo_err}\n{traceback.format_exc()}"
                 )
-                _msg, _es_de_cuenta = _explica_error_proveedor(_nucleo_err)
-                # Si el fallo es de saldo/clave/permisos, el reintento de abajo
-                # llamaria al MISMO proveedor y devolveria el MISMO error: se
-                # mostraba dos veces y en JSON crudo. Se corta aqui.
-                if _es_de_cuenta:
-                    with st.chat_message("assistant", avatar="🧮"):
-                        st.error(_msg)
-                    st.session_state.history.append(
-                        {"role": "assistant", "content": _msg,
-                         "model": model, "t": 0.0}
-                    )
-                    st.stop()
-                st.warning(f"⚠ {_msg}", icon="⚠️")
+                # NO SE PREGUNTA OTRA VEZ POR DETRÁS (27-12-2026). Si el núcleo
+                # fallaba por algo que no fuera la cuenta, aquí se llamaba al
+                # modelo directamente: se pagaba dos veces y la respuesta salía
+                # sin Lean y sin decirlo.
+                _falla(_explica_error_proveedor(_nucleo_err)[0])
 
         if res is None:
             info   = classify(prompt)
@@ -1792,75 +1745,43 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                     res = call_demo(prompt, info)
                 elapsed = time.time() - t0
             res.setdefault("_meta", model)
-
-        # Mostrar respuesta del asistente
-        with st.chat_message("assistant", avatar="🧮"):
             if res.get("error"):
-                # Traducir tambien los errores de la ruta directa (sin Nucleo),
-                # para no volcar el JSON de la API al usuario.
-                st.error(_explica_error_proveedor(res["error"])[0])
-            else:
-                st.markdown(res["content"])
-                tok_str = (f' · {res["in_tok"]}→{res["out_tok"]} tok'
-                           if res.get("in_tok") else "")
-                st.caption(f'◆ {res.get("_meta", model)} · {elapsed:.1f}s{tok_str}')
+                # se traduce: el JSON de la API no se le vuelca a nadie
+                _falla(_explica_error_proveedor(res["error"])[0])
+            if provider != "Demo (sin API key)":
+                res["content"] = (
+                    "> ⚠️ **Sin Lean.** El sistema no pudo arrancar, así que esto lo "
+                    "escribió el modelo solo: nada de lo que sigue está comprobado. "
+                    "Reinicia la aplicación para recuperar el verificador.\n\n---\n\n"
+                    + (res.get("content") or ""))
+                res["_meta"] += " · ⚠ sin Lean"
 
-                # Feedback + descarga PDF
-                _fb_key = len(st.session_state.history)
-                fb_c1, fb_c2, _, pdf_col = st.columns([1, 1, 6, 3])
-                with fb_c1:
-                    if st.button("👍", key=f"_fb_pos_{_fb_key}", help="Útil"):
-                        st.session_state["_pending_feedback"] = 1.0
-                with fb_c2:
-                    if st.button("👎", key=f"_fb_neg_{_fb_key}", help="No útil"):
-                        st.session_state["_pending_feedback"] = -0.5
-                with pdf_col:
-                    try:
-                        _boton_pdf(
-                            consulta=_display_query, respuesta=res["content"],
-                            explic=res.get("_explic") or {},
-                            veredicto=res.get("_vstatus", ""), area=res.get("_area", ""),
-                            modelo=model, lean_code=res.get("_lean_code", ""),
-                            confianza=res.get("_conf", 0.0), segundos=elapsed,
-                            clave=f"_pdf_{_fb_key}",
-                            fichero=f"metamat_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf")
-                    except Exception as _pdf_err:
-                        st.caption(f"PDF: {_pdf_err}")
-
-            if not res.get("error"):
-                st.session_state["current_query"]    = prompt
-                st.session_state["current_response"] = res["content"]
-                # lo que la pestaña «Tu consulta en el grafo» dibuja entero:
-                # la búsqueda, las tácticas, lo que usó Lean y dónde vive en
-                # Mathlib, tal como pasó en ESTA consulta
-                st.session_state["ultima_explicacion"] = res.get("_explic") or {}
-
-                # Guardar en historial para persistir al navegar
-                st.session_state.history.insert(0, {
-                    "ts":     datetime.now().strftime("%H:%M"),
-                    "q":      _display_query,   # nombre de archivo o texto original
-                    "a":      res["content"],
-                    "model":  res.get("_meta", model),
-                    "in_tok": res.get("in_tok", 0),
-                    "out_tok":res.get("out_tok", 0),
-                    "t":      round(elapsed, 1),
-                    "explic": res.get("_explic", {}),
-                    # Lo que el informe en PDF necesita y antes solo tenía la
-                    # respuesta recién dada: desde el historial el PDF salía
-                    # sin veredicto, sin área y sin el código aparte.
-                    "vstatus": res.get("_vstatus", ""),
-                    "area":    res.get("_area", ""),
-                    "modelo":  model,
-                    "lean":    res.get("_lean_code", ""),
-                })
-
-        # Botón de visualizaciones tras la nueva respuesta
-        if not res.get("error"):
-            st.markdown('<div class="viz-btn" style="margin-top:.5rem">', unsafe_allow_html=True)
-            if st.button("📊  Ver esta consulta en el grafo de conceptos →",
-                         width="stretch", key="_viz_btn_new"):
-                st.switch_page("pages/1_Visualizaciones.py")
-            st.markdown('</div>', unsafe_allow_html=True)
+        # GUARDAR Y REPINTAR: la pinta `pinta_respuesta`, como a las demás
+        st.session_state["current_query"]    = prompt
+        st.session_state["current_response"] = res["content"]
+        # lo que la pestaña «Tu consulta en el grafo» dibuja entero: la búsqueda, las
+        # tácticas, lo que usó Lean y dónde vive en Mathlib, tal como pasó en ESTA consulta
+        st.session_state["ultima_explicacion"] = res.get("_explic") or {}
+        st.session_state.history.insert(0, {
+            "ts":     datetime.now().strftime("%H:%M"),
+            "q":      _display_query,   # nombre de archivo o texto original
+            "prompt": prompt,           # lo que se mandó, para poder repetirlo
+            "a":      res["content"],
+            "model":  res.get("_meta", model),
+            "in_tok": res.get("in_tok", 0),
+            "out_tok": res.get("out_tok", 0),
+            "t":      round(elapsed, 1),
+            "explic": res.get("_explic", {}),
+            # lo que necesita el informe en PDF
+            "vstatus": res.get("_vstatus", ""),
+            "area":    res.get("_area", ""),
+            "modelo":  model,
+            "lean":    res.get("_lean_code", ""),
+            "conf":    res.get("_conf", 0.0),
+            "id_prueba": res.get("_id_prueba", ""),
+            "opinion": res.get("_opinion"),
+        })
+        st.rerun()
 
 
 # ── Navegacion ────────────────────────────────────────────────────────────────

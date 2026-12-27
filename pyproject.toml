@@ -1,14 +1,14 @@
 [project]
 name = "nucleo-logico-evolutivo"
 version = "0.1.0"
-description = "Nucleo Logico Evolutivo: Interfaz Adaptativa entre LLM, Lean 4 y Grafo Categorico de Skills"
+description = "Metamatemático: un modelo de lenguaje formaliza en Lean 4, el kernel verifica y un grafo de conceptos nombra"
 authors = [
     { name = "Leonardo Jiménez Martínez", email = "leonardo@unam.mx" }
 ]
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
-keywords = ["theorem-proving", "lean4", "reinforcement-learning", "category-theory"]
+keywords = ["theorem-proving", "lean4", "mathlib", "category-theory"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -20,35 +20,48 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 
+# Las mismas que `requirements.txt`, y solo las que el código importa: lo comprueba
+# `tests/test_dependencias.py`. Hasta el 27-12-2026 esta lista pedía torch,
+# torch-geometric, gymnasium y stable-baselines3 —la red neuronal que se quitó el
+# 21-09-2026— y no pedía Streamlit, que es la interfaz.
 dependencies = [
-    # Core
-    "pydantic>=2.0",
-    "typing-extensions>=4.0",
-
-    # ML/RL
-    "torch>=2.0",
-    "torch-geometric>=2.3",
-    "gymnasium>=0.29",
-    "stable-baselines3>=2.0",
-
-    # LLM Integration
-    "anthropic>=0.18",
-
-    # Graph Processing
+    "streamlit>=1.40.0",
+    "pymupdf>=1.24.0",
+    "anthropic>=0.36.0",
+    "groq>=0.11.0",
+    "google-genai>=1.0.0",
+    "openai>=1.0.0",
+    "numpy>=1.24.0",
+    "sympy>=1.12.0",
+    "matplotlib>=3.7.0",
+    "pandas>=2.0.0",
     "networkx>=3.0",
-    "numpy>=1.24",
-
-    # Utilities
-    "rich>=13.0",
+    "scikit-learn>=1.3.0",
+    "python-dotenv>=1.0.0",
     "pyyaml>=6.0",
-    "aiofiles>=23.0",
+    "rich>=13.0.0",
+    "psutil>=5.9",
+    "fpdf2>=2.7.9",
+    "fonttools>=4.40.0",
 ]
 
 [project.optional-dependencies]
+# El traductor local, que solo se usa si no hay modelo al que pedírselo.
+traductor = [
+    "torch>=2.0",
+    "transformers>=4.40",
+    "sentencepiece>=0.2",
+]
+# Los scripts optativos de los candidatos de «Consultores Avanzados».
+solvers = [
+    "ortools>=9.10.0",
+]
+# Los informes en PDF que generan algunos `scripts/`.
+informes = [
+    "reportlab>=4.0",
+]
 dev = [
     "pytest>=7.0",
-    "pytest-asyncio>=0.21",
-    "pytest-cov>=4.0",
     "black>=23.0",
     "ruff>=0.1",
     "mypy>=1.0",
@@ -91,6 +104,4 @@ warn_return_any = true
 warn_unused_configs = true
 
 [tool.pytest.ini_options]
-asyncio_mode = "auto"
 testpaths = ["tests"]
-addopts = "-v --cov=nucleo --cov-report=term-missing"

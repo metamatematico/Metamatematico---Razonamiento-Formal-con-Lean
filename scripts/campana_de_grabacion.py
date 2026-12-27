@@ -548,13 +548,6 @@ async def main(n_casos, configs, ejecutar: bool, tope: float,
                   % getattr(n._llm.config, "model", "?"))
             return 1
 
-        # EL GRAFO NO PUEDE CAMBIAR ENTRE RAMAS. Cada cinco consultas el Núcleo
-        # intenta llenar un hueco conceptual —una llamada más y, si Lean lo
-        # verifica, un nodo nuevo—, así que dos ramas podían medirse sobre
-        # grafos distintos. La campaña de los mapas ya lo apagaba (23-10-2026).
-        async def _nada():
-            return None
-        n._intentar_llenar_hueco = _nada
         restaurar = _apagar(n, config)
         try:
             grabacion.activar(config)

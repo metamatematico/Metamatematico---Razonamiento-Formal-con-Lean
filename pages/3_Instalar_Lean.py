@@ -254,9 +254,11 @@ st.markdown("""
 st.markdown("""
 ```bash
 # Dentro del directorio del repositorio:
-lake update              # configura las dependencias (~1 min)
-lake exe cache get       # descarga Mathlib precompilado (~500 MB, ~5-10 min)
+lake exe cache get       # baja Mathlib ya compilada, en la versión que fija el proyecto
 ```
+
+No hace falta actualizar nada: el proyecto fija su versión de Mathlib, y con otra
+algunos lemas cambian de nombre.
 """)
 
 st.markdown("""

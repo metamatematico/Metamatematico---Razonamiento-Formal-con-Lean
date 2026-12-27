@@ -359,7 +359,96 @@ def _si_actuo(nombre: str, *, hechos: dict, contexto: dict, con_notacion,
         return ("sin_trabajo", "Lean no llegó a decir qué usó") if estado_lean else (None, "")
     if nombre == "verificacion_con_lean":
         return ("actuo", "") if estado_lean else (None, "")
+    if nombre == "varios_intentos":
+        n = hechos.get("intentos")
+        if n is None:
+            return None, ""
+        return ("actuo", "") if n > 1 else (
+            "sin_trabajo", "el primer intento ya valía" if n else
+            "la prueba ya estaba guardada")
+    if nombre == "busqueda_en_toda_mathlib":
+        if hechos.get("en_toda_mathlib") is not None:
+            return "actuo", ""
+        return (None, "") if hechos.get("intentos") is None else (
+            "sin_trabajo", "no quedó ningún enunciado con la prueba sin hacer")
+    if nombre == "aviso_de_fidelidad":
+        if "dictamen" not in hechos:
+            return None, ""
+        return ("actuo", "") if hechos["dictamen"] else (
+            "sin_trabajo", "no quedó ninguna prueba verificada que comparar con tu "
+            "pregunta, o tu proveedor no es con el que se calibró")
     return None, ""
+
+
+def _pasos_de_los_intentos(intentos: list, entregado: dict) -> list:
+    """Cuántas veces se intentó y si el teorema es lo preguntado (27-12-2026)."""
+    from nucleo.intento import CORTA, VIAS
+    pasos = []
+    if (entregado or {}).get("de_memoria") == "pregunta":
+        return [Paso(
+            "intentos", "De dónde salió la prueba",
+            detalle="esta misma pregunta ya se había demostrado aquí, así que no se "
+                    "preguntó al modelo: Lean comprobó otra vez la prueba guardada.")]
+    if len(intentos) > 1:
+        como = []
+        for i in intentos:
+            fue = ("verificado" + (", pero no era lo preguntado" if i.get("fiel") is False else "")
+                   if i.get("verifica") else
+                   _ESTADO_ES.get(i.get("estado", ""), i.get("estado", "")))
+            n = i.get("numero", 0)
+            via = " (con otro prompt, más corto)" if VIAS[n - 1:n] == (CORTA,) else ""
+            como.append("intento %d%s: %s" % (n, via, fue))
+        pasos.append(Paso(
+            "intentos", "Cuántas veces se intentó",
+            detalle="el primer intento no bastó y el modelo lo escribió otra vez desde "
+                    "cero. Se entrega el intento %d de %d." % (
+                        (entregado or {}).get("numero", 1), len(intentos)),
+            items=como, respaldo=_respaldo_de_los_intentos()))
+    if (entregado or {}).get("de_memoria") == "enunciado":
+        pasos.append(Paso(
+            "memoria", "De dónde salió la prueba",
+            detalle="el modelo escribió el enunciado y dejó la prueba sin hacer; ese "
+                    "enunciado ya se había demostrado aquí, se le puso aquella prueba y "
+                    "Lean la aceptó."))
+    halladas = (entregado or {}).get("en_toda_mathlib")
+    if halladas:
+        pasos.append(Paso(
+            "en_toda_mathlib", "Quién encontró la prueba",
+            detalle="el modelo escribió el enunciado y no la prueba. Tras el último intento, "
+                    "el sistema probó sus tácticas con toda Mathlib delante, y no solo con "
+                    "los módulos que la consulta necesitaba. Cerró con esto, y Lean lo "
+                    "volvió a comprobar:",
+            items=list(halladas)))
+    fiel = (entregado or {}).get("fiel")
+    if (entregado or {}).get("verifica") and fiel is not None:
+        from nucleo.respuesta import acierto_del_juez
+        a = acierto_del_juez()
+        motivo = ((entregado or {}).get("motivo") or "").strip().rstrip(".")
+        pasos.append(Paso(
+            "fidelidad", "¿Es lo que preguntaste?",
+            detalle=("un segundo modelo leyó tu pregunta y el teorema, sin saber qué "
+                     "había dicho Lean, y %s. Esto Lean no lo puede comprobar."
+                     % ("no vio diferencia" if fiel else
+                        "vio una diferencia" + (": «%s»" % motivo if motivo else ""))),
+            respaldo=("frente a una revisión a mano, ese segundo modelo acertó en %d de "
+                      "%d: es un aviso, no un veredicto" % a if a else "")))
+    return pasos
+
+
+def _respaldo_de_los_intentos() -> str:
+    """Las cifras, leídas de su fichero (`scripts/varios_intentos.py`)."""
+    import json
+    from nucleo.rutas import RAIZ
+    try:
+        d = json.loads((RAIZ / "data" / "varios_intentos_2026-12-27.json")
+                       .read_text(encoding="utf-8"))
+        o = d["ordenes"]["29-10 primero"]
+        return ("sobre %d consultas grabadas, con un intento salen %d verificadas y fieles, "
+                "y con hasta tres, %d. Repetir no cuela una prueba falsa: quien "
+                "acepta es siempre Lean"
+                % (d["consultas"], o["uno"]["fieles"], o["tres_con_juez"]["fieles"]))
+    except Exception:                                           # noqa: BLE001
+        return ""
 
 
 def _motivo_medido(cap, veredicto) -> str:
@@ -589,8 +678,9 @@ def _respaldo_de_la_ida_y_vuelta(_cod) -> str:
 #: respuesta no es una opinión». Lo primero solo se sabe si el formalizador
 #: marca su enunciado como refutación (`-- REFUTATION:`), y lo segundo no lo
 #: comprueba nadie: que el teorema de Lean sea la pregunta del alumno lo
-#: decide el modelo al formalizar, y en el camino servido no hay juez de
-#: fidelidad. Se dice lo que Lean garantiza y lo que deja en manos del modelo.
+#: decide el modelo al formalizar. Desde el 27-12-2026 un segundo modelo lo
+#: compara y avisa (paso «fidelidad»), pero tampoco lo garantiza. Se dice lo que
+#: Lean garantiza y lo que deja en manos del modelo.
 VEREDICTO = {
     "verificado": ("Lean compiló la formalización contra Mathlib y la aceptó: "
                    "el teorema del código está demostrado, sin `sorry` y sin "
@@ -674,7 +764,9 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
              lo_que_lean_uso: Optional[dict] = None,
              dibujo: str = "", grafos: Optional[dict] = None,
              actuaron: Optional[dict] = None,
-             mathlib_entero: bool = False) -> Explicacion:
+             mathlib_entero: bool = False,
+             intentos: Optional[list] = None,
+             entregado: Optional[dict] = None) -> Explicacion:
     """Monta la explicación del proceso con lo que el pipeline ya tiene.
 
     Todos los argumentos son opcionales a propósito: este módulo se llama
@@ -690,7 +782,11 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
     seguir el hilo de la propia pregunta de principio a fin.
     """
     ctx = contexto or {}
-    hechos = actuaron or {}
+    hechos = dict(actuaron or {})
+    if intentos is not None:
+        hechos["intentos"] = (0 if (entregado or {}).get("de_memoria") == "pregunta"
+                              else len(intentos))
+        hechos["dictamen"] = any(i.get("fiel") is not None for i in intentos)
     rasgos = getattr(revision, "rasgos", None) or {}
     #: ¿traía notación la pregunta? None si no se sabe (no hubo revisión)
     con_notacion = (None if revision is None else
@@ -1043,6 +1139,9 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
                       "`refutado`— nombran casos en que Lean acepta el archivo "
                       "y aun así no se demostró lo que preguntaste"),
         ))
+
+    # ── 5a · cuántos intentos, y si el teorema es lo preguntado ─────────
+    e.pasos += _pasos_de_los_intentos(intentos or [], entregado or {})
 
     # ── 5b · qué usó Lean de verdad, decodificado al grafo ──────────────
     #

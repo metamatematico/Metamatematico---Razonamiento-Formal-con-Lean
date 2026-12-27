@@ -79,7 +79,7 @@ class TestQuePromptVaEnCadaPaso:
     def test_ningun_paso_de_lean_se_quedo_con_el_castellano(self):
         """El cuerpo de los prompts, no sólo el prompt de sistema."""
         for etiqueta, ini, fin in (
-            ("formalizacion", "formalize_prompt = (", "lean_gen = await"),
+            ("formalizacion", "formalize_prompt = (", "def _uno(n: int):"),
             ("reintento", "retry_prompt = (", "lean_gen2 = await"),
             ("revision", "revise_prompt = (", "gen = await"),
         ):
@@ -90,6 +90,22 @@ class TestQuePromptVaEnCadaPaso:
             malas = [l for l in lineas if _es_castellano(l)]
             assert not malas, "%s sigue en castellano: %s" % (etiqueta, malas[:3])
 
+    def test_el_prompt_corto_y_lo_rechazado_tambien_van_en_ingles(self):
+        """Los dos se añadieron el 27-12-2026 fuera de `core.py`."""
+        from nucleo.intento import VIA_CORTA, VIA_CORTA_SISTEMA
+        from nucleo.memoria_de_pruebas import bloque_de_rechazados
+        for texto in (VIA_CORTA % "", VIA_CORTA_SISTEMA,
+                      bloque_de_rechazados(["theorem t : 1 = 1"])):
+            assert texto.strip() and not _es_castellano(texto), texto
+
+    def test_el_prompt_corto_es_el_que_se_midio(self):
+        """Con ESTE texto de segundo intento se llega a 175 de 392
+        (`data/varios_intentos_2026-12-27.json`). Cambiarlo es otra vía: se mide."""
+        import hashlib
+        from nucleo.intento import VIA_CORTA, VIA_CORTA_SISTEMA
+        huella = hashlib.sha256((VIA_CORTA_SISTEMA + "\0" + VIA_CORTA).encode()).hexdigest()
+        assert huella[:16] == "467cd562b6fd5976"
+
 
 class TestElMarcadorDeRefutacion:
 
@@ -98,7 +114,8 @@ class TestElMarcadorDeRefutacion:
         `REFUTACION`. Un detector que dejara de reconocerlo devolvería en
         silencio el fallo que este canal existe para evitar: Lean verifica la
         negación y la insignia dice «verificado»."""
-        assert "REFUTATION" in CORE and "REFUTACI[OÓ]N" in CORE
-        i = CORE.index('re.search(r"REFUTATION')
-        patron = CORE[i:i + 120]
-        assert "REFUTATION" in patron and "REFUTACI" in patron
+        from nucleo.lean.forma import es_refutacion
+        for marca in ("REFUTATION:", "REFUTACION:", "REFUTACIÓN:"):
+            assert es_refutacion("-- %s the statement is false\ntheorem t : 1 = 1 := rfl" % marca)
+        assert not es_refutacion("theorem t : 1 = 1 := rfl")
+        assert "es_refutacion(" in CORE

@@ -80,12 +80,12 @@ class TestLeerElDocumento:
 
 class TestCadaEnunciadoPorSuCuenta:
 
-    def test_demostrar_no_toca_historial_ni_huecos_y_siempre_prueba(self):
+    def test_demostrar_no_toca_el_historial_y_siempre_prueba(self):
         import inspect
         from nucleo.core import Nucleo
         fuente = inspect.getsource(Nucleo.demostrar)
         assert "_math_via_lean(texto, solo_prueba=True)" in fuente
-        assert "_intentar_llenar_hueco" not in fuente and "history" not in fuente
+        assert "history" not in fuente
         assert "gasto_de_la_consulta" in fuente
 
     def test_solo_prueba_apaga_los_desvios(self):

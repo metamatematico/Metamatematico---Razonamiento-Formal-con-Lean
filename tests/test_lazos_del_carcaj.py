@@ -3,14 +3,15 @@
 
 `data/lazos_del_carcaj_2026-11-10.json` dice qué escribe el sistema tras el
 veredicto de Lean y quién lo lee. Son afirmaciones sobre el código, y el código
-cambia: si alguien cablea la memoria, guarda la táctica que cerró o hace que el
-pulgar del alumno llegue a algún sitio, lo publicado pasa a ser falso sin que
+cambia: si alguien cablea la memoria, guarda la táctica que cerró o hace que la
+opinión de la persona llegue a otro sitio, lo publicado pasa a ser falso sin que
 ninguna cifra se mueva. Este test vuelve a leer el código y falla en ese
 momento, que es cuando hay que volver a correr la medición y rehacer el texto.
 """
 import io
 import json
 import os
+import re
 
 import pytest
 
@@ -34,7 +35,7 @@ def vivo():
 def test_la_vuelta_publicada_es_la_del_codigo(guardado, vivo):
     """Las líneas se mueven; lo que no puede cambiar en silencio es el veredicto."""
     for clave in ("C1_memoria_de_experiencias", "C2_tactica_aprendida",
-                  "C3_pulgar_del_alumno", "C5_medicion_decisor", "C6_lo_que_lean_uso"):
+                  "C3_opinion_de_la_persona", "C5_medicion_decisor", "C6_lo_que_lean_uso"):
         assert guardado["parte_c"][clave]["veredicto"] == vivo[clave]["veredicto"], clave
     assert (guardado["parte_c"]["C4_escrituras_en_el_grafo_tras_el_veredicto"]
             == vivo["C4_escrituras_en_el_grafo_tras_el_veredicto"])
@@ -46,6 +47,12 @@ def test_la_memoria_sigue_sin_lector(vivo):
     assert not c1["se_guarda_en_disco_desde"] and not c1["la_lee_el_camino_servido_desde"], (
         "la memoria ya tiene lector o se guarda: volver a correr"
         " scripts.lazos_del_carcaj y rehacer la sección de los lazos")
+
+
+def test_la_opinion_de_la_persona_se_guarda_y_se_lee(vivo):
+    """27-12-2026: sustituye al 👍/👎, que cambiaba un registro que nadie leía."""
+    c3 = vivo["C3_opinion_de_la_persona"]
+    assert c3["se_guarda_en_disco"] and c3["la_lee_el_camino_servido_desde"]
 
 
 def test_lo_que_lean_uso_vuelve_al_alumno_y_a_ningun_modelo(vivo):
@@ -62,13 +69,15 @@ def test_lo_que_lean_uso_vuelve_al_alumno_y_a_ningun_modelo(vivo):
         " del decisor con su nulo, y hay que rehacer la sección de los lazos")
 
 
-def test_lo_aprendido_es_la_tactica_del_area(vivo):
-    c2 = vivo["C2_tactica_aprendida"]
-    assert c2["variable_que_se_apunta_como_la_que_funciono"] == "_domain_tactic"
-    assert c2["esa_variable_es_la_tactica_por_defecto_del_area"]
-    ej = c2["ejecutado"]
-    assert ej["antes_de_apuntar"] is None
-    assert ej["despues_de_apuntar"] == ej["por_defecto_del_area"]
+def test_la_tactica_aprendida_ya_no_esta(vivo):
+    """Apuntaba la táctica por defecto del área como si hubiera cerrado la prueba.
+    Quien la reponga tiene que apuntar la que cerró, y medirla antes."""
+    import json
+    from pathlib import Path
+    assert vivo["C2_tactica_aprendida"]["en_el_camino_servido"] == []
+    registro = json.loads((Path(__file__).resolve().parent.parent / "data"
+                           / "descartado.json").read_text(encoding="utf-8"))
+    assert any(c["nombre"] == "tactica_aprendida" for c in registro["capacidades"])
 
 
 def test_el_contexto_del_grafo_lo_gobierna_el_decisor():
@@ -79,13 +88,19 @@ def test_el_contexto_del_grafo_lo_gobierna_el_decisor():
     from scripts.lazos_del_carcaj import _fuente, _funcion
     nombre = "contexto_del_grafo_en_el_sistema"
     assert nombre in _TODAS_LAS_GOBERNADAS
-    via = _funcion(_fuente("nucleo/core.py"), "_math_via_lean")
+    core = _fuente("nucleo/core.py")
+    via = _funcion(core, "_math_via_lean")
+    # desde el 27-12-2026, los pasos 1 a 3 son una función aparte que se repite
+    uno = _funcion(core, "_un_intento")
     assert '"%s" in _corre' % nombre in via
-    assert "context=context" not in via, (
-        "una llamada al modelo vuelve a llevar el contexto del grafo sin pasar"
-        " por el decisor")
-    assert via.count("context=_ctx_modelo") >= 3
-    assert "lean_system, _ctx_modelo" in via
+    for f in (via, uno):
+        assert "generate(" in f and "context=_ctx_modelo" in f
+        assert re.findall(r"generate\([^)]*context=context\b", f) == [], (
+            "una llamada al modelo vuelve a llevar el contexto del grafo sin pasar"
+            " por el decisor")
+    assert (via + uno).count("context=_ctx_modelo") >= 3
+    # la vía corta va sin grafo a propósito: es la otra mitad de la apuesta
+    assert "None if corta else _ctx_modelo" in via and "lean_system, _ctx_modelo" in uno
     cap = next(c for c in CAPACIDADES if c.nombre == nombre)
     assert cap.evidencia is None and cap.sin_evidencia_porque
     # corre porque es gratis y corría ya; quitarlo es cosa de una medición

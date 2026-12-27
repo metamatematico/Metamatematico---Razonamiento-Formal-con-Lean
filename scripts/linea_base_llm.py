@@ -67,19 +67,8 @@ MAX_TOKENS = 4096
 TOPE_VIEJO = 2048
 INTENTOS = 3
 
-SISTEMA = (
-    "You are a Lean 4 expert working with Mathlib. "
-    "You formalize mathematical statements and prove them."
-)
-
-PLANTILLA = (
-    "Formalize and prove the following statement in Lean 4 with Mathlib.\n\n"
-    "STATEMENT: %s\n\n"
-    "Write ONLY ONE Lean 4 code block. Nothing else.\n"
-    "The code must be self-contained, with the imports it needs.\n"
-    "Write the claim as a `theorem` or `lemma`.\n"
-    "If you do not know the full proof, use `sorry` as a placeholder."
-)
+# el camino servido lo usa como segunda vía desde el 27-12-2026: un solo texto
+from nucleo.intento import VIA_CORTA as PLANTILLA, VIA_CORTA_SISTEMA as SISTEMA  # noqa: E402
 
 
 def cortada(fila: dict) -> bool:

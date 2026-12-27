@@ -142,8 +142,8 @@ class TestElDecisorGobiernaLoQueDice:
         import re
         from nucleo.core import _TODAS_LAS_GOBERNADAS
         s = _fuente("nucleo/core.py")
-        # los `"nombre" in _corre` que hay de verdad en el codigo
-        usados = set(re.findall(r'"([a-z_]+)" in _corre', s))
+        # los `"nombre" in _corre` (y `not in`) que hay de verdad en el codigo
+        usados = set(re.findall(r'"([a-z_]+)" (?:not )?in _corre', s))
         assert usados, "ya no hay ninguna capacidad gobernada por el decisor"
         faltan = usados - set(_TODAS_LAS_GOBERNADAS)
         assert not faltan, (

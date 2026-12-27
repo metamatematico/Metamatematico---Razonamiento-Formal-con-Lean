@@ -31,6 +31,10 @@ enlace, sin decidir, y cuántas pruebas llegan a «bien hecha».
     python -m scripts.banco_revisor_generalidad --casos data/banco_revisor_generalidad_desarrollo_casos.json
     python -m scripts.banco_revisor_generalidad --casos … --repetir data/banco_revisor_generalidad_desarrollo_2026-11-29.json
     python -m scripts.banco_revisor_generalidad --casos … --sin-enlace [id …]
+    python -m scripts.banco_revisor_generalidad --casos … --repetir … --mas-tacticas "grind|field_simp; ring"
+
+`--mas-tacticas` (27-12-2026) añade tácticas a las locales del revisor, solo en esa
+corrida: con `--repetir`, lo que cierren de más es suyo.
 """
 import copy
 import io
@@ -136,13 +140,22 @@ def main(argv: list) -> int:
         previo = json.load(io.open(ids[k + 1], encoding="utf-8"))
         grabado = {f["id"]: f["grabado"] for f in previo["filas"] if f.get("grabado")}
         ids = ids[:k] + ids[k + 2:]
+    mas = ()
+    if "--mas-tacticas" in ids:
+        k = ids.index("--mas-tacticas")
+        mas = tuple(t.strip().replace("; ", "\n") for t in ids[k + 1].split("|"))
+        ids = ids[:k] + ids[k + 2:]
+        # `grind` puede gastar los latidos de todas: aparte, con las arriesgadas
+        dec.LOCALES = dec.LOCALES + mas
+        dec._ARRIESGADAS = dec._ARRIESGADAS | {t for t in mas if "grind" in t}
     casos = json.load(io.open(ruta_casos, encoding="utf-8"))
     if ids:
         casos = [c for c in casos if c["id"] in ids]
     base = os.path.splitext(ruta_casos)[0]
     base = base[:-len("_casos")] if base.endswith("_casos") else base
     sello = datetime.now().strftime("%Y-%m-%d_%H%M")
-    salida = "%s_%s%s.json" % (base, sello, "_repetido" if grabado else "")
+    salida = "%s_%s%s%s.json" % (base, sello, "_repetido" if grabado else "",
+                                 "_mas_tacticas" if mas else "")
     nucleo = _nucleo()
     t_total, filas = time.time(), []
     for c in casos:

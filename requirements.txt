@@ -1,35 +1,34 @@
-# ── Web / UI ──────────────────────────────────────────────────────────
-streamlit>=1.40.0
-plotly>=5.18.0
-pymupdf>=1.24.0          # PDF extraction (paperclip upload)
+# Lo que el código importa, ni más ni menos: `tests/test_dependencias.py` compara
+# esta lista con los `import` y con `pyproject.toml`.
 
-# ── LLM providers ─────────────────────────────────────────────────────
+# ── Interfaz ─────────────────────────────────────────────────────────
+streamlit>=1.40.0
+pymupdf>=1.24.0          # leer los PDF que sube la persona
+
+# ── Proveedores del modelo ───────────────────────────────────────────
 anthropic>=0.36.0
 groq>=0.11.0
 google-genai>=1.0.0
+openai>=1.0.0
 
-# ── Math / Science ────────────────────────────────────────────────────
+# ── Cálculo y datos ──────────────────────────────────────────────────
 numpy>=1.24.0
-scipy>=1.11.0
 sympy>=1.12.0
 matplotlib>=3.7.0
 pandas>=2.0.0
-
-# ── Graph / Categorical structure ─────────────────────────────────────
 networkx>=3.0
-
-# ── Machine Learning ──────────────────────────────────────────────────
 scikit-learn>=1.3.0
-# torch y torch-geometric son opcionales (GNN/PPO).
-# En Streamlit Cloud se omiten (límite 1 GB RAM); el sistema degrada graciosamente.
-# Para instalación local/VPS: pip install torch>=2.1.0 torch-geometric>=2.4.0
 
-# ── Optimización (Consultores Avanzados) ──────────────────────────────
-ortools>=9.10.0        # Google OR-Tools: LP, MIP, routing, scheduling
-
-# ── Utils ─────────────────────────────────────────────────────────────
+# ── Utilidades ───────────────────────────────────────────────────────
 python-dotenv>=1.0.0
-requests>=2.31.0
 pyyaml>=6.0
-rich>=13.0.0               # CLI interactivo (python -m nucleo chat)
-fpdf2>=2.7.9            # paquete "fpdf" original solo llega a 1.7.2 en PyPI; fpdf2 es el fork activo (mismo import "fpdf")
+rich>=13.0.0             # python -m nucleo chat
+psutil>=5.9              # memoria libre y procesos de Lean
+fpdf2>=2.7.9             # se importa como «fpdf»; el paquete «fpdf» es otro, parado en 1.7.2
+fonttools>=4.40.0        # qué letras tiene cada tipo, para el PDF
+
+# ── Optativas: el sistema funciona sin ellas ─────────────────────────
+# Traductor local (si no hay modelo al que pedírselo):
+#   pip install torch transformers sentencepiece
+# Scripts de los candidatos de «Consultores Avanzados»:
+#   pip install ortools

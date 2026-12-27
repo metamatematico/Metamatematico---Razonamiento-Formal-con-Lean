@@ -25,8 +25,9 @@ import asyncio
 import contextvars
 import re
 import logging
+import time
 import weakref
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Optional, Any, Callable
 from datetime import datetime
@@ -50,6 +51,12 @@ from nucleo.lean.parser import LeanParser, parse_error_structured
 from nucleo.mes.patterns import PatternManager, ColimitBuilder
 from nucleo.mes.memory import MESMemory
 from nucleo.lean.codigo import codigo_lean, trae_codigo_lean
+from nucleo.lean.forma import (clave_del_enunciado, con_la_prueba_de, enunciado_vacuo,
+                               es_refutacion as _es_refutacion,
+                               es_trivial as _is_trivial_lean, pide_mathlib_entero,
+                               prueba_algo as _prueba_algo)
+from nucleo.intento import (CORTA, TOPE_PARA_REPETIR_S, VIA_CORTA, VIA_CORTA_SISTEMA, VIAS,
+                            Intento, el_mejor)
 from nucleo.pillars.math_domains import load_math_domains
 from nucleo.eval.math_evaluator import MathEvaluator, EvaluationResult
 
@@ -173,55 +180,6 @@ class NucleoResponse:
 
 
 
-def enunciado_vacuo(code: str) -> bool:
-    """¿La conclusión del teorema es literalmente `True`?
-
-    EL AGUJERO QUE TAPA. `_prueba_algo` exige una declaración con
-    cuerpo, y `theorem t : True := trivial` la tiene. Lean lo compila
-    con exit 0 y sin una sola línea de salida, así que el pipeline lo
-    tomaba por SUCCESS y estampaba «prueba verificada formalmente»
-    sobre un enunciado que no dice nada. Comprobado ejecutándolo.
-
-    Con hipótesis es peor todavía: `theorem t (h : 2+2=5) : True` sale
-    verificado y encima parece que habla del problema.
-
-    LA REGLA ES ESTRECHA A PROPÓSITO: sólo cuando la conclusión es
-    EXACTAMENTE `True`. `∃ (n : Nat), True` NO es vacuo —lo que afirma
-    es la existencia de `n`, y el `True` es relleno del cuerpo—, y
-    rechazarlo sería tumbar formalizaciones legítimas. Se prefiere
-    dejar pasar un vacuo raro antes que rechazar una prueba buena.
-
-    LO QUE NO CUBRE: `True ∧ True`, `P → True` y demás disfraces. Se
-    dice para que nadie lea esto como una garantía de no-vacuidad.
-    """
-    import re as _re
-    limpio = _re.sub(r"/-[\s\S]*?-/", " ", code)
-    limpio = _re.sub(r"--[^\n]*", " ", limpio)
-    _ABRE, _CIERRA = "([{⟨", ")]}⟩"
-    for m in _re.finditer(r"\b(?:theorem|lemma|example)\b", limpio):
-        # la cabecera va del nombre hasta el `:=` del cuerpo
-        fin = limpio.find(":=", m.end())
-        if fin == -1:
-            continue
-        cabecera = limpio[m.end():fin]
-        # el ULTIMO `:` a profundidad cero separa hipótesis de tesis;
-        # los `:` de `(n : Nat)` van a profundidad uno y no cuentan
-        prof, corte = 0, -1
-        for i, c in enumerate(cabecera):
-            if c in _ABRE:
-                prof += 1
-            elif c in _CIERRA:
-                prof -= 1
-            elif c == ":" and prof == 0:
-                corte = i
-        if corte == -1:
-            continue
-        tesis = cabecera[corte + 1:].strip().strip("()").strip()
-        if tesis == "True":
-            return True
-    return False
-
-
 #: Palabras que salen en media biblioteca y no distinguen nada. Un
 #: solapamiento que consista SOLO en estas no es una coincidencia: es ruido.
 #:
@@ -248,6 +206,9 @@ _TODAS_LAS_GOBERNADAS = frozenset({
     "mapas_de_mathlib_en_el_prompt",
     "mathlib_entero_ante_error",
     "lo_que_lean_uso_en_el_grafo",
+    "varios_intentos",
+    "aviso_de_fidelidad",
+    "busqueda_en_toda_mathlib",
 })
 
 
@@ -514,17 +475,16 @@ class _DeEstaConsulta:
 
 class Nucleo:
     """
-    Nucleo Logico Evolutivo.
+    El orquestador: de la consulta a la respuesta.
 
-    Sistema adaptativo que coordina:
-    - LLM (Claude) para procesamiento de lenguaje
-    - Red de Co-reguladores (Dinamica Global) para decisiones
-    - Grafo categorico de skills
-    - Verificador Lean 4
+    Coordina:
+    - el modelo de lenguaje, que formaliza y explica;
+    - el grafo de conceptos, que da nombres de Mathlib;
+    - Lean 4, que decide si la prueba es correcta;
+    - la memoria de pruebas ya verificadas, si la app la enciende.
 
-    La Dinamica Global (Seccion 8, paper v7.0) reemplaza al agente RL
-    con 4 co-reguladores autonomos que operan a diferentes escalas
-    temporales y niveles jerarquicos.
+    Qué se hace con cada consulta lo decide la forma del texto
+    (`nucleo/lean/codigo.py`, `nucleo/peticion.py`), y qué piezas corren, el decisor.
 
     Example:
         nucleo = Nucleo()
@@ -585,6 +545,10 @@ class Nucleo:
         # Consultores Avanzados (optional module)
         self._consultores: Optional["ConsultoresModule"] = None
 
+        # Las pruebas ya verificadas y lo que la persona dijo de ellas. Apagada
+        # salvo en la app (`recordar_pruebas`).
+        self._pruebas = None
+
         # Huecos conceptuales: patrones con co-conos pero sin co-cono limite.
         # Los llena build_hierarchy_to_fixpoint en initialize().
         self._concept_gaps: list = []
@@ -621,8 +585,7 @@ class Nucleo:
         Inicializar todos los componentes.
 
         Carga:
-        - Grafo de skills
-        - Red de co-reguladores (Dinamica Global)
+        - Grafo de conceptos
         - Cliente LLM
         - Cliente Lean
         - Memoria persistente (si existe)
@@ -792,9 +755,9 @@ class Nucleo:
                 from nucleo.graph.no_delgado import Congruencia
                 self._congruencia = Congruencia()
 
-        # Los huecos señalan donde falta el concepto que unifica un patron;
-        # `_intentar_llenar_hueco` los trabaja (ver tambien
-        # `_complexificar_hasta_punto_fijo`).
+        # Los huecos señalan donde falta el concepto que unifica un patron. Se
+        # enseñan en Visualizaciones; llenarlos es curación, y la hace una
+        # persona (ver `llenado_de_huecos` en data/descartado.json).
 
         # LA RED NEURONAL SE RETIRO. Ver `ARQUITECTURA.md`.
         #
@@ -1390,14 +1353,7 @@ class Nucleo:
         # Registrar en memoria MES
         self._record_experience(input_text, accion, success)
 
-        # Llenado de un hueco conceptual: donde a un patron le falta el
-        # concepto que lo unifica, el LLM lo propone y Lean lo verifica.
-        # Gasta DESPUÉS de responder, y se cuenta aparte: no es parte de la
-        # respuesta, pero sí de lo que costó atender esta consulta.
-        with gasto_de_la_consulta() as _gasto_despues:
-            await self._intentar_llenar_hueco()
-
-        self._apuntar_el_gasto(response, _gasto, _gasto_despues)
+        self._apuntar_el_gasto(response, _gasto)
         return response
 
     async def _leer_en_ingles(self, texto: str, con_modelo: bool = True) -> str:
@@ -1410,6 +1366,9 @@ class Nucleo:
         from nucleo.graph import traductor as T
         self._respuesta_en_espanol = T.es_espanol(texto)
         self._traductor = ""
+        # si la prueba de esta pregunta está guardada no hace falta pagar por buscar
+        if con_modelo and self._pruebas is not None:
+            con_modelo = self._pruebas.de_la_pregunta(texto) is None
         llm = self._llm if con_modelo and not getattr(self._llm, "is_demo", True) else None
         clave = (texto, getattr(getattr(llm, "config", None), "model", ""))
         hechas = self.__dict__.setdefault("_traducciones", {})
@@ -1427,15 +1386,13 @@ class Nucleo:
         return ingles
 
     @staticmethod
-    def _apuntar_el_gasto(response, gasto, despues) -> None:
+    def _apuntar_el_gasto(response, gasto) -> None:
         """Lo medido, en el rastro que ven el panel y el informe en PDF."""
         try:
             md = getattr(response, "metadata", None)
             if md is None:
                 return
             coste = gasto.a_dict()
-            if despues.llamadas or despues.compilados:
-                coste["despues"] = despues.a_dict()
             md["gasto"] = coste
             explic = md.get("explicabilidad")
             if isinstance(explic, dict) and explic.get("pasos"):
@@ -1805,17 +1762,18 @@ class Nucleo:
 
         Excluye frases puramente conversacionales como saludo/despedida.
         """
+        # El saludo no decide: se quita, y se mira lo que queda. Si no queda
+        # nada, era solo un saludo.
+        from nucleo.peticion import sin_cortesia
+        text = sin_cortesia(text)
         low = text.lower()
         # Versión sin acentos para matching más robusto
         normalized = self._normalize_text(text)
 
-        # Frases puramente conversacionales → no matematico
-        conversational_starters = (
-            "hola", "buenos", "buenas", "gracias", "adios", "hasta",
-            "como estas", "como te llamas", "que eres", "quien eres",
-            "hi ", "hello", "thanks", "bye",
-        )
-        if any(normalized.strip().startswith(s) for s in conversational_starters):
+        if not normalized.strip(" .,;:!?¡¿"):
+            return False
+        # preguntas sobre el propio sistema
+        if re.match(r"[\s¿?¡!]*(?:como te llamas|(?:que|quien) eres)\b", normalized):
             return False
 
         # Simbolos matematicos Unicode
@@ -2185,6 +2143,391 @@ class Nucleo:
                           "**Revisar una demostración** en la página **Verificador**.")},
         )
 
+    async def _un_intento(
+        self, formalize_prompt: str, lean_system: str, _ctx_modelo: Optional[dict],
+        _corre, *, input_text: str = "", _escrito: str = "", _area: str = "",
+        context: Optional[dict] = None, numero: int = 1,
+    ) -> Optional[Intento]:
+        """Los pasos 1 a 3: el modelo formaliza, Lean comprueba, se repara y la
+        cascada va a por los `sorry`. Devuelve lo que salió, o None si el cliente
+        del modelo resultó ser el de demostración.
+
+        Es una función aparte desde el 27-12-2026 porque ahora se puede repetir
+        (`nucleo/intento.py`)."""
+        lean_gen = await self._llm.generate(
+            formalize_prompt, system=lean_system, context=_ctx_modelo
+        , sin_historial=True)
+        # Si DemoLLMClient fue usado (race condition con reconfigure()),
+        # la respuesta no contiene código Lean — abortar el pipeline aquí.
+        from nucleo.llm.client import DemoLLMClient as _DemoClientPipe
+        if (
+            isinstance(self._llm._get_client(), _DemoClientPipe)
+            or "Modo demo activo" in lean_gen.content
+        ):
+            return None
+        lean_code = self._extract_lean_code(lean_gen.content)
+        if not lean_code:
+            lean_code = lean_gen.content.strip()
+
+        # ── Formalización trivial → regenerar (`nucleo/lean/forma.py`) ─────
+        if _is_trivial_lean(lean_code):
+            # Regenerar diciendo QUE esta mal, no QUE MATEMATICAS usar.
+            #
+            # El reintento llevaba cableado un dominio concreto —«usa la
+            # geometria euclidiana o espacios con producto interior, con
+            # inner_mul_le_norm_sq o norm_add_sq_real»—, escrito para un caso
+            # de Pitagoras y aplicado a TODA consulta que disparase el
+            # detector. Con el falso positivo de arriba, eso significaba que
+            # «¿cuanto es 127 + 458?» se formalizaba como un teorema sobre
+            # vectores ortogonales: Lean lo verificaba, la insignia decia
+            # VERIFICADO, y el teorema no era el que nadie habia preguntado.
+            #
+            # Un reintento no debe elegir la matematica. Debe decir cual es el
+            # defecto y devolver el problema al enunciado original.
+            retry_prompt = (
+                f"{formalize_prompt}\n\n"
+                "WARNING: your previous answer was a TAUTOLOGY — it took the "
+                "claim as a hypothesis and returned it as the proof, so it "
+                "proves nothing.\n"
+                "Formalize the ORIGINAL statement as it stands: the theorem must "
+                "say what the question asks, with no hypothesis that already "
+                "contains the conclusion. Do not change the subject nor move it "
+                "to another branch of mathematics. If you do not know the proof, "
+                "write the correct statement and close with `sorry`."
+            )
+            lean_gen2 = await self._llm.generate(
+                retry_prompt, system=lean_system, context=_ctx_modelo
+            , sin_historial=True)
+            lean_code2 = self._extract_lean_code(lean_gen2.content) or lean_gen2.content.strip()
+            if not _is_trivial_lean(lean_code2):
+                lean_code = lean_code2
+
+        # ── Paso 2: Lean verifier ─────────────────────────────────────────
+        # LA FRONTERA: aqui el codigo del LLM esta terminado y Lean aun no lo
+        # ha visto. Todo lo de abajo —imports, reparaciones, cascada,
+        # premisas— es del sistema y se puede volver a ejecutar sin pagar.
+        #
+        # Grabar aqui convierte cualquier medicion posterior en gratuita: el
+        # modelo formaliza una vez y el resto se reprueba cuantas veces haga
+        # falta con `scripts/replay.py`. Apagado por defecto; se enciende con
+        # METAMAT_GRABAR=1.
+        try:
+            from nucleo.grabacion import grabar
+            grabar(consulta=input_text, codigo=lean_code, area=_area,
+                   skills=(context or {}).get("relevant_skills", ()),
+                   extra={"original": _escrito[:1000], "intento": numero,
+                          "traductor": getattr(self, "_traductor", "")},
+                   # el que formalizó de verdad, no el de la configuración
+                   modelo=getattr(getattr(self._llm, "config", None), "model", "")
+                   or getattr(self.config.llm, "model", ""))
+        except Exception:
+            logger.debug("grabacion no disponible", exc_info=True)
+
+        # ── Paso 2a: cualificar los nombres ANTES de gastar un compilado ────
+        #
+        # El modelo escribía `Basis.exists_basis`, que no resuelve —en Mathlib
+        # actual es `Module.Basis.exists_basis`— y el sistema lo descubría
+        # GASTANDO un compilado de Lean y, después, una ronda de revisión con
+        # el modelo. Tres veces seguidas sobre la misma consulta.
+        #
+        # El repositorio sabía la respuesta todo el rato: 217 419 nombres en un
+        # `set`. Comprobarlo cuesta microsegundos.
+        #
+        # SÓLO SE TOCA LO QUE NO ADMITE OTRA LECTURA. Medido sobre las 241
+        # pruebas reales de `data/lean_examples.json`: 0 modificadas. Un
+        # reparador que rompe código bueno sería peor que no tenerlo.
+        _cambios_nombres, _desconocidos = [], []
+        # QUE SE REPARO, EN UNA FRASE, PARA EL PANEL DEL ALUMNO. Se inicializa
+        # aqui y no dentro del `if` porque el panel se monta seiscientas lineas
+        # mas abajo y una variable que solo existe en una rama es una variable
+        # que el panel a veces no tiene: el hueco saldria como fallo del
+        # modulo en vez de como «no hizo falta reparar nada».
+        _reparacion_hecha = ""
+        try:
+            from nucleo.lean import nombres as _nom_lean
+            _rep, _cambios_nombres = _nom_lean.reparar_codigo(lean_code)
+            if _cambios_nombres:
+                logger.info(
+                    "Lean: nombres cualificados antes de compilar: %s",
+                    ", ".join("%s -> %s" % (a, b) for a, b in _cambios_nombres))
+                lean_code = _rep
+            # LA NOTACION DE PUNTO NO ES UN NOMBRE INVENTADO, Y SE LE ESTABA
+            # ENSEÑANDO AL ALUMNO COMO SI LO FUERA.
+            #
+            # En Lean, si `hf : Continuous f`, escribir `hf.continuous`
+            # resuelve a `Continuous.continuous hf`. El nombre `hf.continuous`
+            # no esta en el indice de Mathlib y no tiene por que estarlo: es
+            # idiomatico. Pero `revisar_codigo` lo marcaba como desconocido, no
+            # le encontraba sugerencia, y de ahi salia al panel como
+            # «identificador que no aparece en el indice».
+            #
+            # MEDIDO sobre las 66 formalizaciones grabadas
+            # (`scripts/techo_de_la_restriccion.py`): 33 de los nombres
+            # marcados son notacion de punto y 26 son invenciones de verdad.
+            # Mas falsos positivos que verdaderos — y el falso positivo aqui
+            # es caro, porque le dice al alumno que algo correcto esta mal.
+            #
+            # La distincion la sabe el propio indice: si lo que va antes del
+            # primer punto NO es un espacio de nombres conocido, es una
+            # variable local.
+            def _es_punto_local(nom: str) -> bool:
+                if "." not in (nom or ""):
+                    return False
+                try:
+                    return not _nom_lean.existe_namespace(nom.split(".")[0])
+                except Exception:                              # noqa: BLE001
+                    return False
+
+            _desconocidos = [f for f in _nom_lean.revisar_codigo(lean_code)
+                             if not f["sugerencia"]
+                             and not _es_punto_local(f.get("nombre", ""))]
+            if _desconocidos:
+                logger.warning(
+                    "Lean: nombres que NO estan en Mathlib y no se pueden "
+                    "cualificar solos: %s",
+                    ", ".join(f["nombre"] for f in _desconocidos[:6]))
+        except Exception as e:                                  # noqa: BLE001
+            logger.debug(f"reparacion de nombres no disponible: {e}")
+
+        result = await self._lean.check_code(lean_code)
+
+        # ── Paso 2b: reparacion de imports y reintento ────────────────────
+        # El fallo mas comun de un LLM escribiendo Lean es usar un lema que
+        # existe pero cuyo modulo no importa. En vez de mantener parches por
+        # area, se busca la declaracion en las fuentes de Mathlib (~2 s) y se
+        # reintenta. Solo se acepta el reintento si mejora: no se sustituye un
+        # resultado por otro peor.
+        #
+        # HASTA TRES RONDAS: un nombre resuelto deja a Lean seguir leyendo, y
+        # lo siguiente puede ser otro nombre real de OTRO modulo. Y los nombres
+        # que se intentaron se apuntan: si Lean sigue sin resolverlos, el error
+        # deja de ser «mecanico» y va a revision (paso 2c).
+        _nombres_intentados: set = set()
+        #: QUÉ ACTUÓ DE VERDAD EN ESTA CONSULTA (15-11-2026). El decisor dice
+        #: qué está ENCENDIDO; esto dice qué HIZO algo. El panel listaba la
+        #: cascada y el orden de sus tácticas como «corrieron» en una prueba
+        #: sin un solo `sorry`, donde la cascada no llega a empezar.
+        _actuaron: dict = {"reparacion": [], "entero_probado": False,
+                           "cascada": False}
+        lean_code, result, _reparacion_hecha = await self._reparar_imports(
+            lean_code, result, _nombres_intentados,
+            registro=_actuaron["reparacion"])
+
+        # ── Paso 2b': Mathlib entero, antes de gastar en la revisión ───────
+        # La cabecera recortada no trae todo: una instancia (`UniformSpace ℝ`)
+        # o una notación (`∫`) que falta da un error que no nombra nada, así
+        # que ni la reparación de imports ni el modelo pueden arreglarlo, y la
+        # revisión gastaba llamadas en balde. Si con `import Mathlib` entero el
+        # código compila sin errores (SUCCESS o SORRY), se queda eso, y la
+        # consulta sigue —cascada incluida— con Mathlib entero. Medido el
+        # 07-11-2026 sobre los 40 ERROR de la campaña del 29-10: compilan sin
+        # errores 20 con el reintento y 3 sin él; 5 pasan a prueba completa
+        # (ver `client.con_mathlib_entero`). Lo gobierna el decisor
+        # (`mathlib_entero_ante_error`).
+        _mathlib_entero = False
+        _con_entero = "mathlib_entero_ante_error" in _corre
+        if _con_entero and result.status == LeanResultStatus.ERROR:
+            _actuaron["entero_probado"] = True
+            lean_code, result, _mathlib_entero = await self._mathlib_entero_si_compila(
+                lean_code, result)
+
+        # ── Paso 2c: revision con el veredicto de Lean como realimentacion ──
+        # Triaje por severidad. repair_imports solo arregla errores MECANICOS
+        # (modulo que falta). Si el error es SEMANTICO —type mismatch, tactic
+        # failed, unsolved goals— hay que reformular la prueba, y para eso el
+        # generador necesita ver lo que Lean dijo.
+        #
+        # Antes ese diagnostico se calculaba y solo se imprimia para el usuario;
+        # el intento moria ahi. Ahora vuelve al LLM, acotado a 2 rondas y
+        # aceptando la revision solo si mejora.
+        _rondas_revision = 0
+        if result.status == LeanResultStatus.ERROR:
+            _es_mecanico = self._es_error_mecanico(result)
+            # LO QUE LA REPARACION YA INTENTO NO ES MECANICO. «Mecanico»
+            # significa «repair_imports lo arregla solo»; si ya lo intento y
+            # Lean sigue sin el nombre, saltarse la revision dejaba la consulta
+            # en un callejon: el alumno recibia «lo que falta es ese import»
+            # de un import que el sistema ya habia puesto (Lagrange,
+            # 18-10-2026).
+            _sin_resolver = self._nombres_desconocidos(result) & _nombres_intentados
+            if _es_mecanico and _sin_resolver:
+                logger.info("Lean: la reparacion de imports ya intento %s y "
+                            "Lean sigue sin resolverlo; va a revision",
+                            ", ".join(sorted(_sin_resolver)))
+                _es_mecanico = False
+            if not _es_mecanico:
+                _antes_de_revisar = lean_code
+                lean_code, result, _rondas_revision = await self._revisar_con_lean(
+                    lean_code, result, formalize_prompt, lean_system, _ctx_modelo
+                )
+                # lo que la revisión escribió puede necesitar, a su vez, algo
+                # que la cabecera recortada no trae
+                if (_con_entero and result.status == LeanResultStatus.ERROR
+                        and lean_code != _antes_de_revisar):
+                    _actuaron["entero_probado"] = True
+                    lean_code, result, _mathlib_entero = await self._mathlib_entero_si_compila(
+                        lean_code, result)
+
+        # ── Paso 3: la cascada sobre los sorry, ANTES del veredicto ─────────
+        # Si la cascada cierra todos, la prueba compuesta se compila otra vez
+        # ENTERA en modo estricto (I2) y, si pasa, ES el resultado: el
+        # veredicto de abajo la clasifica como a cualquier prueba —vacua,
+        # refutación o verificada—. Hasta el 07-11-2026 se quedaba en
+        # «parcial», con un mensaje que decía que la prueba entera no se había
+        # verificado, cuando la sesión sí la había verificado.
+        _compuesta = None
+        _por_la_cascada = False
+        _sorry_msg, _conf_sorry, _val_sorry = "", 0.3, -0.3
+        if result.status == LeanResultStatus.SORRY:
+            _actuaron["cascada"] = True
+            from nucleo.lean.client import con_mathlib_entero as _entero_ctx
+            with _entero_ctx(_mathlib_entero):
+                _sorry_msg, _conf_sorry, _val_sorry, _compuesta = await self._try_solve_sorries(
+                    lean_code, result, area_premisas=_area,
+                    por_estado="cascada_por_estado" in _corre,
+                )
+                _r_comp = (await self._lean.check_code(_compuesta)
+                           if _compuesta else None)
+            if _r_comp is not None and _r_comp.is_success:
+                lean_code = _r_comp.codigo_verificado or _compuesta
+                result, _por_la_cascada = _r_comp, True
+            elif _compuesta:
+                _compuesta = None
+                _sorry_msg = ("La cascada cerró cada `sorry`, pero la prueba "
+                              "completa no pasó la verificación.")
+
+        # ── La prueba guardada de este mismo enunciado (27-12-2026) ─────────
+        # Si el modelo llega a un enunciado que ya se demostró y esta vez no
+        # sabe probarlo, se le pone la prueba de entonces. La decide Lean.
+        _de_memoria, _fila = "", {}
+        if result.status == LeanResultStatus.SORRY and self._pruebas is not None:
+            try:
+                _fila = self._pruebas.del_enunciado(lean_code) or {}
+                _con = con_la_prueba_de(lean_code, _fila["codigo"]) if _fila else ""
+                if _con:
+                    # la prueba guardada pudo necesitar Mathlib entero
+                    _e = _mathlib_entero or pide_mathlib_entero(_fila["codigo"])
+                    _r_mem = await self._lean.check_code(_con, mathlib_entero=_e)
+                    if _r_mem.is_success:
+                        lean_code, _mathlib_entero = _r_mem.codigo_verificado or _con, _e
+                        result, _de_memoria = _r_mem, "enunciado"
+            except Exception:                                   # noqa: BLE001
+                logger.debug("memoria de pruebas no disponible", exc_info=True)
+
+        return Intento(
+            codigo=lean_code, result=result, numero=numero,
+            mathlib_entero=_mathlib_entero, rondas=_rondas_revision,
+            compuesta=_compuesta, por_la_cascada=_por_la_cascada,
+            sorry=(_sorry_msg, _conf_sorry, _val_sorry),
+            reparacion=_reparacion_hecha, desconocidos=_desconocidos,
+            actuaron=_actuaron, de_memoria=_de_memoria)
+
+    async def _lo_ya_probado(self, pregunta: str) -> Optional[Intento]:
+        """La prueba guardada de esta misma pregunta, comprobada OTRA VEZ por Lean.
+        None si no hay, si la persona dijo que no era eso o si ya no compila."""
+        if self._pruebas is None:
+            return None
+        try:
+            fila = self._pruebas.de_la_pregunta(pregunta)
+            if not fila:
+                return None
+            entero = pide_mathlib_entero(fila["codigo"])
+            r = await self._lean.check_code(fila["codigo"], mathlib_entero=entero)
+            if not r.is_success:
+                logger.info("la prueba guardada %s ya no compila: se formaliza", fila["id"])
+                return None
+            return Intento(codigo=r.codigo_verificado or fila["codigo"], result=r,
+                           numero=0, de_memoria="pregunta", recordado=fila,
+                           mathlib_entero=entero,
+                           fiel=(True if fila.get("es_lo_que_pregunte") else fila.get("fiel")),
+                           actuaron={"reparacion": [], "entero_probado": False,
+                                     "cascada": False})
+        except Exception:                                       # noqa: BLE001
+            logger.debug("memoria de pruebas no disponible", exc_info=True)
+            return None
+
+    async def _dictamen(self, intento: Intento, pregunta: str, _corre) -> None:
+        """¿El teorema que Lean aceptó es lo que se preguntó? Lo mira un segundo
+        modelo (`nucleo/fidelidad.py`) y se apunta en el intento.
+
+        AVISA Y PIDE OTRO INTENTO; NO DECIDE. Coincidió con la revisión a mano en
+        17 de 20 y en los casos límite cambia de opinión. Lean no puede ayudar aquí:
+        comprueba el teorema escrito, no que sea el preguntado. Solo con clave de
+        Anthropic, que es con lo que se calibró."""
+        if "aviso_de_fidelidad" not in _corre or not intento.se_puede_juzgar:
+            return
+        try:
+            from nucleo.llm.client import LLMProvider
+            if self._llm.config.provider != LLMProvider.ANTHROPIC:
+                return
+            from nucleo import fidelidad
+            intento.fiel, intento.motivo = await fidelidad.juzgar(
+                fidelidad.cliente(api_key=self._llm._effective_api_key()),
+                pregunta, intento.codigo)
+        except Exception as e:                                  # noqa: BLE001
+            # sin dictamen no se avisa, pero la prueba verificada se entrega
+            logger.info("sin dictamen de fidelidad: %s", e)
+
+    async def _buscar_en_toda_mathlib(self, intentos: list, _corre) -> Optional[Intento]:
+        """La última búsqueda, si lo mejor que hay es un enunciado sin prueba: las mismas
+        tácticas con Mathlib ENTERA, sobre los enunciados distintos de todos los intentos.
+
+        `exact?` solo encuentra lo que está importado, y la consulta compila con una
+        cabecera recortada para ir rápido (`nucleo/lean/busqueda_amplia.py`)."""
+        if "busqueda_en_toda_mathlib" not in _corre or self._lean is None:
+            return None
+        pendientes = {}
+        for i in intentos:
+            if i.result.status == LeanResultStatus.SORRY:
+                pendientes.setdefault(clave_del_enunciado(i.codigo) or i.numero, i)
+        pendientes = list(pendientes.values())
+        try:
+            from nucleo.lean import busqueda_amplia
+            hallado = await busqueda_amplia.cerrar(self._lean, [i.codigo for i in pendientes])
+        except Exception:                                       # noqa: BLE001
+            logger.warning("la búsqueda en toda Mathlib falló", exc_info=True)
+            return None
+        if hallado is None:
+            return None
+        k, result, tacticas = hallado
+        return replace(pendientes[k], codigo=result.codigo_verificado, result=result,
+                       mathlib_entero=True, compuesta=result.codigo_verificado,
+                       por_la_cascada=True, en_toda_mathlib=list(tacticas))
+
+    async def _intentar(self, pregunta: str, _corre, uno) -> tuple[Optional[Intento], list]:
+        """(el mejor intento, todos). `uno(n)` hace el intento n.
+
+        Otro intento, hasta tres, si Lean no verificó o si lo verificado no es lo
+        preguntado a juicio del segundo modelo (`nucleo/intento.py`, con la medida)."""
+        t0 = time.monotonic()
+        guardado = await self._lo_ya_probado(pregunta)
+        if guardado is not None:
+            return guardado, [guardado]
+        intentos: list = []
+        for n in range(1, 1 + (len(VIAS) if "varios_intentos" in _corre else 1)):
+            if intentos and (not el_mejor(intentos).pide_otro
+                             or time.monotonic() - t0 > TOPE_PARA_REPETIR_S):
+                break
+            try:
+                i = await uno(n)
+            except Exception:
+                if not intentos:
+                    raise
+                # lo anterior ya está hecho y pagado: que falle este no lo tira
+                logger.warning("el intento %d falló; se entrega el anterior", n, exc_info=True)
+                break
+            if i is None:
+                break
+            await self._dictamen(i, pregunta, _corre)
+            intentos.append(i)
+        if intentos and el_mejor(intentos).result.status == LeanResultStatus.SORRY:
+            i = await self._buscar_en_toda_mathlib(intentos, _corre)
+            if i is not None:
+                await self._dictamen(i, pregunta, _corre)
+                intentos = [i if x.numero == i.numero else x for x in intentos]
+            el_mejor(intentos).actuaron["en_toda_mathlib"] = i is not None
+        return (el_mejor(intentos) if intentos else None), intentos
+
     async def _math_via_lean(self, input_text: str,
                              solo_prueba: bool = False) -> "NucleoResponse":
         """
@@ -2213,7 +2556,6 @@ class Nucleo:
             return self._demo_educational_response(input_text)
 
         from nucleo.multi_agent.specialized_agent import classify_query
-        from nucleo.multi_agent.colimit_agents import domain_default_tactic
 
         # ── La sintaxis del enunciado, ANTES de gastar nada ──────────────────
         #
@@ -2322,36 +2664,7 @@ class Nucleo:
         if "mapas_de_mathlib_en_el_prompt" in _corre:
             self._con_mapas_de_mathlib(context, input_text)
 
-        # `_domain_tactic` NO llega a la cascada —ahí va `_tactica_aprendida`,
-        # ver la llamada a `_try_solve_sorries`—: es la etiqueta con que se
-        # reporta el resultado a la memoria de aprendizaje.
-        _domain_tactic = domain_default_tactic(_area)
-        # Vacia mientras no haya experiencia real. Se rellena abajo solo si el
-        # agente especializado recuerda una tactica que YA funciono aqui; solo
-        # entonces adelanta al orden medido.
-        _tactica_aprendida = ""
-
-        # Si el sistema multi-agente esta activo, preferir una tactica
-        # aprendida de exito real en esta categoria (memoria procedimental
-        # del agente especializado) sobre el valor estatico por defecto.
-        # query_best_tactic nunca inventa: si no hay experiencia previa
-        # suficiente devuelve None y _domain_tactic no cambia.
-        if self._multi_agent_orchestrator is not None:
-            try:
-                _learned = self._multi_agent_orchestrator.mes_bridge.query_best_tactic(
-                    _area, input_text
-                )
-                if _learned:
-                    logger.debug(
-                        f"_math_via_lean: tactica aprendida '{_learned}' "
-                        f"reemplaza default '{_domain_tactic}' para area={_area!r}"
-                    )
-                    _domain_tactic = _learned
-                    _tactica_aprendida = _learned
-            except Exception as e:
-                logger.debug(f"query_best_tactic error (no bloqueante): {e}")
-
-        logger.debug(f"_math_via_lean: area={_area!r}, domain_tactic={_domain_tactic!r}")
+        logger.debug("_math_via_lean: area=%r", _area)
 
         # ── Qué se pide, leído en LO QUE ESCRIBIÓ LA PERSONA (19-12-2026) ─────
         # Desde que la consulta se traduce (03-09-2026), las listas de palabras que
@@ -2508,146 +2821,6 @@ class Nucleo:
                 "- Use the appropriate Mathlib types and theorems.\n"
                 "- Do not put explanations outside the code block."
             )
-        lean_gen = await self._llm.generate(
-            formalize_prompt, system=lean_system, context=_ctx_modelo
-        , sin_historial=True)
-        # Si DemoLLMClient fue usado (race condition con reconfigure()),
-        # la respuesta no contiene código Lean — abortar el pipeline aquí.
-        from nucleo.llm.client import DemoLLMClient as _DemoClientPipe
-        if (
-            isinstance(self._llm._get_client(), _DemoClientPipe)
-            or "Modo demo activo" in lean_gen.content
-        ):
-            return self._demo_educational_response(input_text)
-        lean_code = self._extract_lean_code(lean_gen.content)
-        if not lean_code:
-            lean_code = lean_gen.content.strip()
-
-        # ── ¿El código DEMUESTRA algo, o Lean acepta un archivo vacío? ────
-        def _prueba_algo(code: str) -> bool:
-            """Un archivo sin proposiciones no puede estar «verificado».
-
-            Lean procesa sin errores un archivo que solo tiene `import` y
-            `#check`, y devuelve SUCCESS. El pipeline lo tomaba por bueno y
-            estampaba la insignia. Medido en el banco de fidelidad, sobre
-            «demuestra que la unión de dos abiertos es abierta»:
-
-                import Mathlib
-                #check @GrothendieckGroup
-                #check @CategoryTheory.Limits.HasZeroMorphisms
-                #check @Module.Projective
-                #check @FredholmOperator
-
-            Cero teoremas, cero relación con la pregunta, y respuesta con sello
-            de verificada. `#check` consulta un tipo; no demuestra nada.
-
-            Se exige una declaracion con CUERPO: `theorem`/`lemma`/`example`
-            seguidos, mas adelante, de `:=`. Un `theorem ... := by sorry` sí
-            cuenta aqui — que quede un `sorry` lo detecta el estado `parcial`,
-            que es harina de otro costal.
-            """
-            import re
-            # Fuera comentarios: un `-- theorem ...` o un docstring que hable
-            # de teoremas no es un teorema. Y fuera la exigencia de inicio de
-            # linea, que fallaba sobre codigo real por razones tontas
-            # —indentacion, `namespace`, una declaracion partida—.
-            limpio = re.sub(r"/-[\s\S]*?-/", " ", code)
-            limpio = re.sub(r"--[^\n]*", " ", limpio)
-            return bool(re.search(r"\b(theorem|lemma|example)\b[\s\S]*?:=",
-                                  limpio))
-
-
-        # ── ¿Lean va a verificar la NEGACIÓN de lo preguntado? ────────────
-        def _es_refutacion(code: str) -> bool:
-            """El formalizador marca los enunciados falsos con un comentario.
-
-            Es un canal explicito para algo que el modelo ya hacia por su
-            cuenta —escribir en un comentario que el enunciado propuesto era
-            falso— y que el pipeline no leia: veia SUCCESS y estampaba la
-            insignia de verificado sobre una respuesta a otra pregunta.
-
-            SE ACEPTAN LAS DOS GRAFIAS. El prompt pide ahora `REFUTATION` en
-            ingles —lo que va al elaborador va en ingles— pero el marcador
-            castellano tiene que seguir valiendo: hay codigo grabado con el, y
-            un detector que dejara de reconocerlo devolveria en silencio el
-            fallo que este canal existe para evitar.
-            """
-            import re
-            return bool(re.search(r"REFUTATION\s*:|REFUTACI[OÓ]N\s*:",
-                                  code, re.I))
-
-        # ── Detección de formalización trivial → regenerar ─────────────────
-        def _is_trivial_lean(code: str) -> bool:
-            """
-            Detecta la tautologia real: la conclusion se prueba DEVOLVIENDO una
-            hipotesis.
-
-            LA VERSION ANTERIOR SE DISPARABA CASI SIEMPRE. Uno de sus patrones
-            casaba con la forma `:= by` al final de linea —
-            el idioma normal de Lean para una prueba tactica multilinea. Medido:
-            `theorem add_127_458 : 127 + 458 = 585 := by norm_num` salia
-            marcado como trivial, y no tiene ni una sola hipotesis.
-
-            Ahora se exige lo que la palabra significa: que exista una hipotesis
-            con nombre y que el CUERPO de la prueba sea exactamente ese nombre
-            (o `h.symm`, o `by exact h`). Una prueba por tacticas nunca lo es.
-            """
-            import re
-
-            cuerpo = code
-            # nombres de hipotesis: los binders `(h : ...)` y `{h : ...}`
-            hipotesis = set(re.findall(r"[({]\s*(\w+)\s*:", cuerpo))
-            if not hipotesis:
-                return False          # sin hipotesis no puede haber tautologia
-
-            # el termino de prueba: lo que va tras el ULTIMO `:=`
-            trozo = cuerpo.rsplit(":=", 1)
-            if len(trozo) != 2:
-                return False
-            prueba = trozo[1].strip()
-
-            # una prueba por tacticas no es una tautologia por devolver h
-            if prueba.startswith("by"):
-                cuerpo_tactico = prueba[2:].strip()
-                m = re.fullmatch(r"exact\s+(\w+)(?:\.symm)?", cuerpo_tactico)
-                return bool(m and m.group(1) in hipotesis)
-
-            m = re.fullmatch(r"(\w+)(?:\.symm)?", prueba)
-            return bool(m and m.group(1) in hipotesis)
-
-        if _is_trivial_lean(lean_code):
-            # Regenerar diciendo QUE esta mal, no QUE MATEMATICAS usar.
-            #
-            # El reintento llevaba cableado un dominio concreto —«usa la
-            # geometria euclidiana o espacios con producto interior, con
-            # inner_mul_le_norm_sq o norm_add_sq_real»—, escrito para un caso
-            # de Pitagoras y aplicado a TODA consulta que disparase el
-            # detector. Con el falso positivo de arriba, eso significaba que
-            # «¿cuanto es 127 + 458?» se formalizaba como un teorema sobre
-            # vectores ortogonales: Lean lo verificaba, la insignia decia
-            # VERIFICADO, y el teorema no era el que nadie habia preguntado.
-            #
-            # Un reintento no debe elegir la matematica. Debe decir cual es el
-            # defecto y devolver el problema al enunciado original.
-            retry_prompt = (
-                f"{formalize_prompt}\n\n"
-                "WARNING: your previous answer was a TAUTOLOGY — it took the "
-                "claim as a hypothesis and returned it as the proof, so it "
-                "proves nothing.\n"
-                "Formalize the ORIGINAL statement as it stands: the theorem must "
-                "say what the question asks, with no hypothesis that already "
-                "contains the conclusion. Do not change the subject nor move it "
-                "to another branch of mathematics. If you do not know the proof, "
-                "write the correct statement and close with `sorry`."
-            )
-            lean_gen2 = await self._llm.generate(
-                retry_prompt, system=lean_system, context=_ctx_modelo
-            , sin_historial=True)
-            lean_code2 = self._extract_lean_code(lean_gen2.content) or lean_gen2.content.strip()
-            if not _is_trivial_lean(lean_code2):
-                lean_code = lean_code2
-
-        # ── Paso 2: Lean verifier ─────────────────────────────────────────
         # OFRECER UN NOMBRE Y PODER IMPORTARLO SON EL MISMO ACTO.
         #
         # Esto estaba partido en dos capacidades que el decisor gobernaba por
@@ -2688,202 +2861,36 @@ class Nucleo:
         except Exception:
             logger.debug("no se pudieron sugerir imports", exc_info=True)
 
-        # LA FRONTERA: aqui el codigo del LLM esta terminado y Lean aun no lo
-        # ha visto. Todo lo de abajo —imports, reparaciones, cascada,
-        # premisas— es del sistema y se puede volver a ejecutar sin pagar.
-        #
-        # Grabar aqui convierte cualquier medicion posterior en gratuita: el
-        # modelo formaliza una vez y el resto se reprueba cuantas veces haga
-        # falta con `scripts/replay.py`. Apagado por defecto; se enciende con
-        # METAMAT_GRABAR=1.
-        try:
-            from nucleo.grabacion import grabar
-            grabar(consulta=input_text, codigo=lean_code, area=_area,
-                   skills=(context or {}).get("relevant_skills", ()),
-                   extra={"original": _escrito[:1000],
-                          "traductor": getattr(self, "_traductor", "")},
-                   # el que formalizó de verdad, no el de la configuración
-                   modelo=getattr(getattr(self._llm, "config", None), "model", "")
-                   or getattr(self.config.llm, "model", ""))
-        except Exception:
-            logger.debug("grabacion no disponible", exc_info=True)
+        # ── Pasos 1 a 3, y otra vez si el primero no vale (`_intentar`) ─────
+        _rechazados = ""
+        if self._pruebas is not None and not _is_definitional:
+            # LO QUE LA PERSONA YA RECHAZÓ no se le vuelve a dar (27-12-2026)
+            from nucleo.memoria_de_pruebas import bloque_de_rechazados
+            _rechazados = bloque_de_rechazados(self._pruebas.rechazados(_escrito))
 
-        # ── Paso 2a: cualificar los nombres ANTES de gastar un compilado ────
-        #
-        # El modelo escribía `Basis.exists_basis`, que no resuelve —en Mathlib
-        # actual es `Module.Basis.exists_basis`— y el sistema lo descubría
-        # GASTANDO un compilado de Lean y, después, una ronda de revisión con
-        # el modelo. Tres veces seguidas sobre la misma consulta.
-        #
-        # El repositorio sabía la respuesta todo el rato: 217 419 nombres en un
-        # `set`. Comprobarlo cuesta microsegundos.
-        #
-        # SÓLO SE TOCA LO QUE NO ADMITE OTRA LECTURA. Medido sobre las 241
-        # pruebas reales de `data/lean_examples.json`: 0 modificadas. Un
-        # reparador que rompe código bueno sería peor que no tenerlo.
-        _cambios_nombres, _desconocidos = [], []
-        # QUE SE REPARO, EN UNA FRASE, PARA EL PANEL DEL ALUMNO. Se inicializa
-        # aqui y no dentro del `if` porque el panel se monta seiscientas lineas
-        # mas abajo y una variable que solo existe en una rama es una variable
-        # que el panel a veces no tiene: el hueco saldria como fallo del
-        # modulo en vez de como «no hizo falta reparar nada».
-        _reparacion_hecha = ""
-        try:
-            from nucleo.lean import nombres as _nom_lean
-            _rep, _cambios_nombres = _nom_lean.reparar_codigo(lean_code)
-            if _cambios_nombres:
-                logger.info(
-                    "Lean: nombres cualificados antes de compilar: %s",
-                    ", ".join("%s -> %s" % (a, b) for a, b in _cambios_nombres))
-                lean_code = _rep
-            # LA NOTACION DE PUNTO NO ES UN NOMBRE INVENTADO, Y SE LE ESTABA
-            # ENSEÑANDO AL ALUMNO COMO SI LO FUERA.
-            #
-            # En Lean, si `hf : Continuous f`, escribir `hf.continuous`
-            # resuelve a `Continuous.continuous hf`. El nombre `hf.continuous`
-            # no esta en el indice de Mathlib y no tiene por que estarlo: es
-            # idiomatico. Pero `revisar_codigo` lo marcaba como desconocido, no
-            # le encontraba sugerencia, y de ahi salia al panel como
-            # «identificador que no aparece en el indice».
-            #
-            # MEDIDO sobre las 66 formalizaciones grabadas
-            # (`scripts/techo_de_la_restriccion.py`): 33 de los nombres
-            # marcados son notacion de punto y 26 son invenciones de verdad.
-            # Mas falsos positivos que verdaderos — y el falso positivo aqui
-            # es caro, porque le dice al alumno que algo correcto esta mal.
-            #
-            # La distincion la sabe el propio indice: si lo que va antes del
-            # primer punto NO es un espacio de nombres conocido, es una
-            # variable local.
-            def _es_punto_local(nom: str) -> bool:
-                if "." not in (nom or ""):
-                    return False
-                try:
-                    return not _nom_lean.existe_namespace(nom.split(".")[0])
-                except Exception:                              # noqa: BLE001
-                    return False
-
-            _desconocidos = [f for f in _nom_lean.revisar_codigo(lean_code)
-                             if not f["sugerencia"]
-                             and not _es_punto_local(f.get("nombre", ""))]
-            if _desconocidos:
-                logger.warning(
-                    "Lean: nombres que NO estan en Mathlib y no se pueden "
-                    "cualificar solos: %s",
-                    ", ".join(f["nombre"] for f in _desconocidos[:6]))
-        except Exception as e:                                  # noqa: BLE001
-            logger.debug(f"reparacion de nombres no disponible: {e}")
-
-        result = await self._lean.check_code(lean_code)
-
-        # ── Paso 2b: reparacion de imports y reintento ────────────────────
-        # El fallo mas comun de un LLM escribiendo Lean es usar un lema que
-        # existe pero cuyo modulo no importa. En vez de mantener parches por
-        # area, se busca la declaracion en las fuentes de Mathlib (~2 s) y se
-        # reintenta. Solo se acepta el reintento si mejora: no se sustituye un
-        # resultado por otro peor.
-        #
-        # HASTA TRES RONDAS: un nombre resuelto deja a Lean seguir leyendo, y
-        # lo siguiente puede ser otro nombre real de OTRO modulo. Y los nombres
-        # que se intentaron se apuntan: si Lean sigue sin resolverlos, el error
-        # deja de ser «mecanico» y va a revision (paso 2c).
-        _nombres_intentados: set = set()
-        #: QUÉ ACTUÓ DE VERDAD EN ESTA CONSULTA (15-11-2026). El decisor dice
-        #: qué está ENCENDIDO; esto dice qué HIZO algo. El panel listaba la
-        #: cascada y el orden de sus tácticas como «corrieron» en una prueba
-        #: sin un solo `sorry`, donde la cascada no llega a empezar.
-        _actuaron: dict = {"reparacion": [], "entero_probado": False,
-                           "cascada": False}
-        lean_code, result, _reparacion_hecha = await self._reparar_imports(
-            lean_code, result, _nombres_intentados,
-            registro=_actuaron["reparacion"])
-
-        # ── Paso 2b': Mathlib entero, antes de gastar en la revisión ───────
-        # La cabecera recortada no trae todo: una instancia (`UniformSpace ℝ`)
-        # o una notación (`∫`) que falta da un error que no nombra nada, así
-        # que ni la reparación de imports ni el modelo pueden arreglarlo, y la
-        # revisión gastaba llamadas en balde. Si con `import Mathlib` entero el
-        # código compila sin errores (SUCCESS o SORRY), se queda eso, y la
-        # consulta sigue —cascada incluida— con Mathlib entero. Medido el
-        # 07-11-2026 sobre los 40 ERROR de la campaña del 29-10: compilan sin
-        # errores 20 con el reintento y 3 sin él; 5 pasan a prueba completa
-        # (ver `client.con_mathlib_entero`). Lo gobierna el decisor
-        # (`mathlib_entero_ante_error`).
-        _mathlib_entero = False
-        _con_entero = "mathlib_entero_ante_error" in _corre
-        if _con_entero and result.status == LeanResultStatus.ERROR:
-            _actuaron["entero_probado"] = True
-            lean_code, result, _mathlib_entero = await self._mathlib_entero_si_compila(
-                lean_code, result)
-
-        # ── Paso 2c: revision con el veredicto de Lean como realimentacion ──
-        # Triaje por severidad. repair_imports solo arregla errores MECANICOS
-        # (modulo que falta). Si el error es SEMANTICO —type mismatch, tactic
-        # failed, unsolved goals— hay que reformular la prueba, y para eso el
-        # generador necesita ver lo que Lean dijo.
-        #
-        # Antes ese diagnostico se calculaba y solo se imprimia para el usuario;
-        # el intento moria ahi. Ahora vuelve al LLM, acotado a 2 rondas y
-        # aceptando la revision solo si mejora.
-        _rondas_revision = 0
-        if result.status == LeanResultStatus.ERROR:
-            _es_mecanico = self._es_error_mecanico(result)
-            # LO QUE LA REPARACION YA INTENTO NO ES MECANICO. «Mecanico»
-            # significa «repair_imports lo arregla solo»; si ya lo intento y
-            # Lean sigue sin el nombre, saltarse la revision dejaba la consulta
-            # en un callejon: el alumno recibia «lo que falta es ese import»
-            # de un import que el sistema ya habia puesto (Lagrange,
-            # 18-10-2026).
-            _sin_resolver = self._nombres_desconocidos(result) & _nombres_intentados
-            if _es_mecanico and _sin_resolver:
-                logger.info("Lean: la reparacion de imports ya intento %s y "
-                            "Lean sigue sin resolverlo; va a revision",
-                            ", ".join(sorted(_sin_resolver)))
-                _es_mecanico = False
-            if not _es_mecanico:
-                _antes_de_revisar = lean_code
-                lean_code, result, _rondas_revision = await self._revisar_con_lean(
-                    lean_code, result, formalize_prompt, lean_system, _ctx_modelo
-                )
-                # lo que la revisión escribió puede necesitar, a su vez, algo
-                # que la cabecera recortada no trae
-                if (_con_entero and result.status == LeanResultStatus.ERROR
-                        and lean_code != _antes_de_revisar):
-                    _actuaron["entero_probado"] = True
-                    lean_code, result, _mathlib_entero = await self._mathlib_entero_si_compila(
-                        lean_code, result)
-
-        # ── Paso 3: la cascada sobre los sorry, ANTES del veredicto ─────────
-        # domain_tactic: táctica por defecto del ColimitAgent del área
-        # detectada, colocada primera en la cascada (paper §3.5).
-        #
-        # Si la cascada cierra todos, la prueba compuesta se compila otra vez
-        # ENTERA en modo estricto (I2) y, si pasa, ES el resultado: el
-        # veredicto de abajo la clasifica como a cualquier prueba —vacua,
-        # refutación o verificada—. Hasta el 07-11-2026 se quedaba en
-        # «parcial», con un mensaje que decía que la prueba entera no se había
-        # verificado, cuando la sesión sí la había verificado.
-        _compuesta = None
-        _por_la_cascada = False
-        _sorry_msg, _conf_sorry, _val_sorry = "", 0.3, -0.3
-        if result.status == LeanResultStatus.SORRY:
-            _actuaron["cascada"] = True
-            from nucleo.lean.client import con_mathlib_entero as _entero_ctx
-            with _entero_ctx(_mathlib_entero):
-                _sorry_msg, _conf_sorry, _val_sorry, _compuesta = await self._try_solve_sorries(
-                    lean_code, result, domain_tactic=_tactica_aprendida,
-                    area_premisas=_area,
-                    por_estado="cascada_por_estado" in _corre,
-                )
-                _r_comp = (await self._lean.check_code(_compuesta)
-                           if _compuesta else None)
-            if _r_comp is not None and _r_comp.is_success:
-                lean_code = _r_comp.codigo_verificado or _compuesta
-                result, _por_la_cascada = _r_comp, True
-            elif _compuesta:
-                _compuesta = None
-                _sorry_msg = ("La cascada cerró cada `sorry`, pero la prueba "
-                              "completa no pasó la verificación.")
+        def _uno(n: int):
+            corta = VIAS[n - 1] == CORTA
+            return self._un_intento(
+                (VIA_CORTA % _escrito if corta else formalize_prompt)
+                + ("\n" + _rechazados if _rechazados else ""),
+                VIA_CORTA_SISTEMA if corta else lean_system,
+                None if corta else _ctx_modelo, _corre,
+                input_text=input_text, _escrito=_escrito, _area=_area,
+                context=context, numero=n)
+        if _is_definitional:
+            # enseñar una definición no es una apuesta: no se repite ni se juzga
+            _hecho = await _uno(1)
+            _intentos = [_hecho] if _hecho is not None else []
+        else:
+            _hecho, _intentos = await self._intentar(_escrito, _corre, _uno)
+        if _hecho is None:
+            return self._demo_educational_response(input_text)
+        lean_code, result = _hecho.codigo, _hecho.result
+        _mathlib_entero, _rondas_revision = _hecho.mathlib_entero, _hecho.rondas
+        _compuesta, _por_la_cascada = _hecho.compuesta, _hecho.por_la_cascada
+        _sorry_msg, _conf_sorry, _val_sorry = _hecho.sorry
+        _reparacion_hecha, _desconocidos = _hecho.reparacion, _hecho.desconocidos
+        _actuaron = dict(_hecho.actuaron)
 
         if result.status == LeanResultStatus.NOT_AVAILABLE:
             # lake no instalado (despliegue en la nube) — no es un error de lógica
@@ -2891,8 +2898,8 @@ class Nucleo:
             verification_note   = (
                 "Lean 4 no está disponible en este servidor. "
                 "El código fue generado por el NLE pero no ejecutado. "
-                "Para verificarlo localmente: `lake init my_project && lake update`, "
-                "luego pega el código en un archivo `.lean` del proyecto."
+                "Para comprobarlo en tu equipo, sigue la página «Instalar Lean» y "
+                "pega el código en un archivo `.lean` del proyecto."
             )
             confidence    = 0.75
             success_value = 0.5
@@ -2960,6 +2967,9 @@ class Nucleo:
             verification_note = (
                 "La prueba fue verificada formalmente por Lean 4 sin errores."
                 if not _por_la_cascada else
+                "El modelo escribió el enunciado sin la prueba; el sistema la "
+                "encontró buscando en toda Mathlib y Lean 4 la verificó sin errores."
+                if _hecho.en_toda_mathlib else
                 "El modelo dejó pasos en `sorry`; la cascada de tácticas los "
                 "cerró y Lean 4 verificó la prueba completa sin errores."
             )
@@ -3019,17 +3029,6 @@ class Nucleo:
                 " Se compiló con `import Mathlib` entero: la cabecera recortada "
                 "que el sistema usa para ir más rápido no traía algo que el "
                 "código necesita.")
-
-        # Cerrar el ciclo con el sistema multi-agente: sin esto, report_lean_result
-        # existia pero nunca se llamaba, la memoria procedimental por categoria
-        # se quedaba vacia para siempre y query_best_tactic() (arriba) jamas
-        # tenia nada que devolver. "sin_entorno" se omite: no es un intento real.
-        if self._multi_agent_orchestrator is not None and verification_status != "sin_entorno":
-            _lean_outcome = {
-                "verificado": "success",
-                "parcial": "partial",
-            }.get(verification_status, "failed")
-            self.report_lean_result(input_text, _domain_tactic, _lean_outcome, success_value)
 
         # ── SE ENSEÑA EL CODIGO QUE LEAN VIO, NO EL QUE SE LE PASO ──────────
         #
@@ -3136,7 +3135,13 @@ class Nucleo:
             )
         # Re-verificar que el cliente sigue siendo real antes de la traducción
         # (guard contra race condition con reconfigure() de otra sesión Streamlit)
-        if isinstance(self._llm._get_client(), _DemoClientPipe):
+        _recordada = _hecho.recordado
+        if (_hecho.de_memoria == "pregunta" and _recordada.get("explicacion")
+                and _recordada.get("veredicto") == verification_status):
+            # la misma pregunta y la misma prueba, que Lean acaba de comprobar
+            # otra vez: su explicación también vale, y no se paga dos veces
+            _translation_text = _recordada["explicacion"]
+        elif isinstance(self._llm._get_client(), _DemoClient):
             _translation_text = verification_note
         else:
             # EL PROMPT DEL ALUMNO, NO EL DE LEAN. Este paso es el opuesto
@@ -3207,9 +3212,33 @@ class Nucleo:
         # motivo se muestra.
         _verificado = verification_status == "verificado"
 
+        # LO QUE SE PREGUNTÓ Y LO QUE LEAN COMPROBÓ, JUNTOS Y LO PRIMERO
+        # (27-12-2026, `nucleo/respuesta.py`). Lo que dice el teorema en palabras
+        # lo escribía ya el modelo, en medio de la respuesta: se sube.
+        from nucleo import respuesta as _resp
+        _arriba, _cuerpo = "", _translation_text
+        if not _is_definitional and verification_status in ("verificado", "refutado", "parcial"):
+            _en_palabras, _cuerpo = _resp.separa_seccion(_translation_text)
+            _dijo_que_si = bool(_recordada.get("es_lo_que_pregunte"))
+            _arriba = _resp.lo_preguntado_y_lo_comprobado(
+                _escrito, lean_code, verification_status, _en_palabras,
+                aviso=(_resp.aviso_de_fidelidad(
+                    _hecho.fiel, _hecho.motivo, _dijo_que_si,
+                    "el enunciado del documento" if solo_prueba else "tu pregunta")
+                    if verification_status != "parcial" else ""),
+                de_documento=solo_prueba)
+            if not _arriba:
+                _cuerpo = _translation_text
+            elif _hecho.de_memoria == "pregunta":
+                _arriba = ("♻️ Esto ya se había demostrado: no se ha vuelto a preguntar al "
+                           "modelo, y Lean ha comprobado la prueba otra vez ahora.\n\n"
+                           + _arriba)
+        _arriba = _arriba + "\n\n---\n\n" if _arriba else ""
+
         if _verificado:
             content = (
-                f"{_translation_text}\n\n"
+                f"{_arriba}"
+                f"{_cuerpo}\n\n"
                 f"---\n\n"
                 f"{status_badge}\n\n"
                 f"```lean\n{lean_code}\n```"
@@ -3246,13 +3275,24 @@ class Nucleo:
                 f"{_titulo}\n\n"
                 f"> {verification_note}\n\n"
                 f"---\n\n"
-                f"{_translation_text}\n\n"
+                f"{_arriba}"
+                f"{_cuerpo}\n\n"
                 f"---\n\n"
                 f"{status_badge}\n\n"
                 f"```lean\n{lean_code}\n```"
             )
 
         self._record_lean_experience("lean-tactics", success_value)
+
+        # RECORDAR LA PRUEBA (27-12-2026, `nucleo/memoria_de_pruebas.py`): si la
+        # pregunta se repite, Lean la comprueba otra vez y no se paga al modelo.
+        _id_prueba = _recordada.get("id", "")
+        if (self._pruebas is not None and not _id_prueba and not _is_definitional
+                and verification_status in ("verificado", "refutado")):
+            _id_prueba = self._pruebas.guarda(
+                pregunta=_escrito, codigo=lean_code, veredicto=verification_status,
+                explicacion=_translation_text, fiel=_hecho.fiel, area=_area or "",
+                modelo=getattr(getattr(self._llm, "config", None), "model", "") or "")
 
         # El aviso de sintaxis va DELANTE de todo, incluso de un «verificado».
         # Es el único sitio donde tiene sentido: si el enunciado que Lean
@@ -3339,6 +3379,9 @@ class Nucleo:
                 _cod.apuntar(input_text, verification_status, _mostrado,
                              _lo_que_lean_uso,
                              extra={"area": _area or "",
+                                    "intentos": len(_intentos),
+                                    "de_memoria": _hecho.de_memoria,
+                                    "fiel": _hecho.fiel,
                                     "por_la_cascada": bool(_por_la_cascada),
                                     "mathlib_entero": bool(_mathlib_entero),
                                     "rondas": _rondas_revision})
@@ -3401,6 +3444,8 @@ class Nucleo:
                 grafos=_grafos,
                 actuaron=_actuaron,
                 mathlib_entero=bool(_mathlib_entero),
+                intentos=[i.en_breve() for i in _intentos],
+                entregado=_hecho.en_breve(),
             ).a_dict()
         except Exception as e:                                  # noqa: BLE001
             logger.debug("explicabilidad no disponible: %s", e)
@@ -3420,6 +3465,16 @@ class Nucleo:
                 "por_la_cascada": _por_la_cascada,
                 # Si se compiló con `import Mathlib` entero (paso 2b').
                 "mathlib_entero": _mathlib_entero,
+                # El código que Lean vio, para quien lo quiera sin buscarlo en
+                # el texto; y los intentos, con lo que vio el segundo modelo.
+                "codigo_lean": lean_code,
+                "intentos": [i.en_breve() for i in _intentos],
+                "de_memoria": _hecho.de_memoria,
+                "fiel": _hecho.fiel,
+                # Para guardar lo que se conteste a «¿es lo que preguntaste?»;
+                # vacío si la memoria de pruebas está apagada.
+                "id_prueba": _id_prueba,
+                "ya_dijo_que_si": bool(_recordada.get("es_lo_que_pregunte")),
                 # La revisión de la notación: qué tramos se reconocieron, cuál
                 # es la relación principal, y si algo estaba mal escrito. Se
                 # guarda siempre, se enseña casi nunca (ver nucleo/sintaxis).
@@ -4222,80 +4277,6 @@ class Nucleo:
             "revisa la sintaxis Lean 4 y los imports de Mathlib.",
         )
 
-    #: Una consulta de cada N intenta llenar un hueco. Cada intento cuesta una
-    #: llamada al LLM mas una verificacion de Lean (~20 s), asi que no puede ir
-    #: en todas: la respuesta del usuario ya se envio, pero el proceso sigue
-    #: ocupado y la siguiente consulta esperaria.
-    _CADA_CUANTAS_INTERACCIONES_LLENAR = 5
-
-    async def _intentar_llenar_hueco(self) -> None:
-        """
-        Intenta convertir UN hueco conceptual en conocimiento verificado.
-
-        Se ejecuta despues de responder, con el mismo criterio que la
-        complexificacion: la consulta actual se resuelve sobre un grafo estable
-        y los cambios benefician a las siguientes.
-
-        Elige el hueco con mas co-conos: es donde mas cotas superiores hay sin
-        una minima, o sea donde mas evidente resulta que falta el concepto.
-
-        Nunca bloquea ni propaga: si el LLM no lo reconoce, si Lean lo rechaza o
-        si el nodo no resulta ser el colimite, el hueco simplemente sigue
-        abierto. Eso es un resultado honesto, no un error.
-        """
-        if not self._concept_gaps:
-            return
-        self._interacciones_desde_llenado = getattr(
-            self, "_interacciones_desde_llenado", 0
-        ) + 1
-        if self._interacciones_desde_llenado < self._CADA_CUANTAS_INTERACCIONES_LLENAR:
-            return
-        self._interacciones_desde_llenado = 0
-
-        # Sin LLM no hay concepto que proponer; no gastar el turno.
-        if self._llm is None or self._llm.is_demo:
-            return
-
-        intentados = getattr(self, "_huecos_intentados", None)
-        if intentados is None:
-            intentados = self._huecos_intentados = set()
-
-        pendientes = [
-            g for g in self._concept_gaps
-            if frozenset(g.component_ids) not in intentados
-        ]
-        if not pendientes:
-            return
-
-        gap = max(pendientes, key=lambda g: g.n_cocones)
-        intentados.add(frozenset(gap.component_ids))
-
-        try:
-            res = await self.llenar_hueco_conceptual(gap)
-        except Exception as e:
-            logger.debug(f"_intentar_llenar_hueco: {type(e).__name__}: {e}")
-            return
-
-        if res.get("ok"):
-            # El grafo cambio: el hueco dejo de serlo y puede haber colimites
-            # nuevos. Se recalcula el orden de complejidad.
-            self._concept_gaps = [
-                g for g in self._concept_gaps
-                if frozenset(g.component_ids) != frozenset(gap.component_ids)
-            ]
-            try:
-                from nucleo.graph.complexity import compute_complexity_order
-                cn = compute_complexity_order(self._graph, self._colimit_builder)
-                self._graph.apply_complexity_order(cn)
-            except Exception as e:
-                logger.debug(f"recalculo de cn tras llenar hueco: {e}")
-            logger.info(
-                f"Hueco cerrado: {res['skill_id']} ('{res['nombre']}'), "
-                f"quedan {len(self._concept_gaps)}"
-            )
-        else:
-            logger.info(f"Hueco no cerrado: {res.get('motivo', '')}")
-
     def _log_motivo_demo(self, compuerta: str) -> None:
         """
         Registra POR QUE se entro en modo demo.
@@ -4558,194 +4539,6 @@ class Nucleo:
 
         return mejor_code, mejor_res, hechas
 
-
-    # =========================================================================
-    # COMPLEXIFICACION QUE PRODUCE CONOCIMIENTO
-    # =========================================================================
-
-    async def llenar_hueco_conceptual(self, gap) -> dict:
-        """
-        Llena un hueco conceptual con un concepto matematico REAL.
-
-        Un ConceptGap es un patron con co-conos pero sin co-cono limite: existen
-        cotas superiores de las componentes pero ninguna es minimal, asi que el
-        colimite no existe en G_n. Falta el concepto que las unifica.
-
-        Ciclo (esto es lo que convierte la complexificacion en conocimiento en
-        vez de topologia):
-
-          1. El LLM PROPONE el concepto: nombre, definicion y su enunciado en
-             Lean 4. No inventa un nodo "A + B" — nombra la matematica que
-             realmente unifica las componentes.
-          2. Lean VERIFICA que el concepto existe en Mathlib o que la definicion
-             tipa. Si no verifica, no entra: el hueco sigue abierto, y eso es un
-             resultado honesto.
-          3. El nodo entra CON CONTENIDO (definicion + codigo Lean verificado) y
-             con los morfismos DEPENDENCY del co-cono desde cada componente.
-          4. Se RE-TESTEA el colimite con find_colimit. Si el nodo nuevo no
-             resulta ser el co-cono limite, se REVIERTE: la propiedad universal
-             es un test, y un nodo que no la cumple no se queda "por si acaso".
-
-        Returns:
-            dict con ok, motivo, skill_id, nombre, lean_code, lean_status.
-        """
-        from nucleo.graph.complexity import find_colimit
-        from nucleo.llm.client import LLMClient as _LLMC, DemoLLMClient as _Demo
-        from nucleo.types import Skill as _Skill, MorphismType as _MT
-        import re
-
-        comps = list(gap.component_ids)
-        nombres = [
-            (self._graph.get_skill(c).name if self._graph.get_skill(c) else c)
-            for c in comps
-        ]
-        res = {
-            "ok": False, "motivo": "", "skill_id": None, "nombre": None,
-            "lean_code": None, "lean_status": None, "componentes": comps,
-        }
-
-        if self._llm is None or self._llm.is_demo or isinstance(
-            self._llm._get_client(), _Demo
-        ):
-            res["motivo"] = "sin API key: el concepto lo debe proponer el LLM"
-            return res
-
-        # -- Paso 1: el LLM propone el concepto --------------------------------
-        lineas = [
-            "En un grafo de conocimiento matematico, estas areas forman un "
-            "patron sin concepto unificador registrado:",
-            "",
-        ]
-        lineas += [f"  - {n}" for n in nombres]
-        lineas += [
-            "",
-            "Nombra la teoria matematica ESTABLECIDA que las unifica: la que un "
-            "matematico reconoceria como el lugar donde estas areas convergen. "
-            "Debe ser un area real y estandar, no un nombre inventado ni una "
-            "yuxtaposicion de las anteriores.",
-            "",
-            "Responde EXACTAMENTE en este formato, sin nada mas:",
-            "NOMBRE: <nombre del area>",
-            "ID: <identificador-en-kebab-case>",
-            "DEFINICION: <una frase: que estudia y por que unifica a las anteriores>",
-            "LEAN:",
-            "```lean",
-            "<imports de Mathlib y un #check de una definicion central del area>",
-            "```",
-            "",
-            "Si NO existe una teoria establecida que las unifique, responde "
-            "unicamente: NINGUNA",
-        ]
-        prompt = "\n".join(lineas)
-
-        # Sin historial: en la app esto corre cada cinco consultas, y se
-        # llevaba el chat entero, como la revision (ver `_revisar_con_lean`).
-        try:
-            gen = await self._llm.generate(prompt, system=_LLMC.LEAN_SYSTEM_PROMPT,
-                                           sin_historial=True)
-        except Exception as e:
-            res["motivo"] = f"fallo del LLM: {e}"
-            return res
-
-        texto = gen.content.strip()
-        if "NINGUNA" in texto[:40].upper():
-            res["motivo"] = "el LLM no reconoce una teoria establecida que unifique"
-            return res
-
-        def _campo(clave: str) -> str:
-            m = re.search(r"^" + clave + r":\s*(.+)$", texto, re.MULTILINE)
-            return m.group(1).strip() if m else ""
-
-        nombre = _campo("NOMBRE")
-        sid = _campo("ID").lower().replace(" ", "-")
-        definicion = _campo("DEFINICION")
-        lean_code = self._extract_lean_code(texto)
-
-        if not (nombre and sid and lean_code):
-            res["motivo"] = "respuesta del LLM incompleta (falta NOMBRE/ID/LEAN)"
-            return res
-        if self._graph.get_skill(sid) is not None:
-            res["motivo"] = f"el skill '{sid}' ya existe en el grafo"
-            return res
-
-        res["nombre"] = nombre
-        res["lean_code"] = lean_code
-
-        # -- Paso 2: Lean verifica --------------------------------------------
-        # (un concepto nuevo es una definición, no una prueba)
-        try:
-            lean_res = await self._lean.check_code(lean_code, exigir_teorema=False)
-        except Exception as e:
-            res["motivo"] = f"fallo al verificar con Lean: {e}"
-            return res
-
-        res["lean_status"] = lean_res.status.name
-        if lean_res.status not in (
-            LeanResultStatus.SUCCESS, LeanResultStatus.SORRY
-        ):
-            primer = (lean_res.get_first_error() or "")[:120]
-            res["motivo"] = (
-                f"Lean rechazo el concepto ({lean_res.status.name}): {primer}. "
-                "El hueco sigue abierto."
-            )
-            return res
-
-        # -- Paso 3: el nodo entra CON CONTENIDO ------------------------------
-        try:
-            pilar = self._dominant_pillar(comps)
-        except Exception:
-            pilar = None
-        max_cn = max(
-            (self._graph.get_skill(c).cn for c in comps if self._graph.get_skill(c)),
-            default=0,
-        )
-        max_lv = max(
-            (self._graph.get_skill(c).level for c in comps if self._graph.get_skill(c)),
-            default=0,
-        )
-
-        nuevo = _Skill(
-            id=sid,
-            name=nombre,
-            description=definicion or ("Concepto que unifica " + ", ".join(nombres)),
-            pillar=pilar,
-            level=max_lv,
-            cn=max_cn + 1,
-            pattern_ids=list(comps),
-            content={"lean_code": lean_code, "lean_status": lean_res.status.name},
-            metadata={
-                "origen": "hueco_conceptual",
-                "componentes": list(comps),
-                "verificado_por_lean": True,
-            },
-        )
-        self._graph.add_skill(nuevo)
-        for c in comps:
-            self._graph.add_morphism(
-                c, sid, morphism_type=_MT.DEPENDENCY, weight=1.0,
-                metadata={"is_cocone": True, "origen": "hueco_conceptual"},
-            )
-
-        # -- Paso 4: re-testear el colimite; si no lo es, revertir -------------
-        apex = find_colimit(comps, self._graph, self._colimit_builder)
-        if apex != sid:
-            self._graph.remove_skill(sid)
-            res["motivo"] = (
-                f"'{nombre}' verifico en Lean pero NO resulta ser el co-cono "
-                f"limite del patron (find_colimit dio {apex!r}). Revertido: la "
-                "propiedad universal es un test, no una concesion."
-            )
-            return res
-
-        res["ok"] = True
-        res["skill_id"] = sid
-        res["motivo"] = f"'{nombre}' verificado por Lean y confirmado como colimite"
-        logger.info(
-            f"Hueco llenado: {sorted(comps)} -> {sid} ('{nombre}'), "
-            f"lean={lean_res.status.name}, cn={nuevo.cn}"
-        )
-        return res
-
     #: El bloque de código de la respuesta del modelo.
     #:
     #: LA ETIQUETA SE CONSUME ENTERA, hasta el salto de línea. La versión
@@ -4842,36 +4635,6 @@ class Nucleo:
                 success=(success > 0.5),
                 query_text=input_text,
             )
-
-    def report_lean_result(
-        self,
-        query: str,
-        tactic: str,
-        lean_result: str,
-        reward: float,
-    ) -> None:
-        """Reporta el resultado de Lean al sistema multi-agente (MES Bridge).
-
-        Debe llamarse tras cada verificación Lean para que los agentes
-        aprendan de las soluciones exitosas y detecten convergencias.
-
-        Args:
-            query:       Texto del problema
-            tactic:      Táctica Lean usada
-            lean_result: "success" | "partial" | "failed"
-            reward:      Recompensa (0.0 - 1.0)
-        """
-        if self._multi_agent_orchestrator is None:
-            return
-        try:
-            self._multi_agent_orchestrator.record_solution(
-                query=query,
-                tactic=tactic,
-                lean_result=lean_result,
-                reward=reward,
-            )
-        except Exception as e:
-            logger.debug(f"report_lean_result error: {e}")
 
     def set_multi_agent_orchestrator(self, orchestrator=None) -> None:
         """
@@ -5015,34 +4778,28 @@ class Nucleo:
             return
         from nucleo.llm.client import LLMMessage, LLMRole
         # Tomar los ultimos 5 turnos (10 mensajes: 5 user + 5 assistant)
-        recent = list(reversed(history))[-5:]
+        # (un aviso de error no es algo que el modelo dijera)
+        recent = [h for h in reversed(history) if not h.get("fallo")][-5:]
         self._llm._conversation.clear()
         for item in recent:
             self._llm._conversation.append(LLMMessage(LLMRole.USER, item["q"]))
             self._llm._conversation.append(LLMMessage(LLMRole.ASSISTANT, item["a"]))
 
-    def apply_feedback(self, score: float) -> None:
-        """
-        Aplicar feedback explícito del usuario a la última interacción.
+    def recordar_pruebas(self, ruta: Optional[str] = None) -> None:
+        """Enciende la memoria de pruebas (`nucleo/memoria_de_pruebas.py`).
 
-        score > 0  →  respuesta fue útil (👍)
-        score < 0  →  respuesta no fue útil (👎)
+        La enciende la app y nadie más: una campaña de medición que la leyera
+        mediría lo recordado y no el sistema."""
+        from nucleo.memoria_de_pruebas import MemoriaDePruebas
+        self._pruebas = MemoriaDePruebas(ruta)
 
-        Actualiza el registro en MESMemory y lanza un PPO update adicional
-        con la recompensa real.
-        """
-        if not self._memory or not self._last_experience_id:
-            return
+    def opinar(self, id_prueba: str, es_lo_que_pregunte: bool) -> bool:
+        """Lo que la persona contesta a «¿es lo que preguntaste?», guardado.
 
-        score = max(-1.0, min(1.0, score))
-
-        # Actualizar registro en memoria
-        record = self._memory.get_record(self._last_experience_id)
-        if record:
-            record.success_value = score
-            logger.info(
-                f"Feedback aplicado al registro {self._last_experience_id}: {score:+.1f}"
-            )
+        Sustituye a `apply_feedback` (👍/👎), que cambiaba un número en memoria
+        que nadie leía ni guardaba. True si quedó apuntado."""
+        return bool(self._pruebas is not None
+                    and self._pruebas.opina(id_prueba, es_lo_que_pregunte))
 
     def evaluate_answer(
         self,
@@ -5075,40 +4832,28 @@ class Nucleo:
         (`nucleo/documento.py`) y cada uno pasa por aquí.
 
         Es el camino del chat (`_math_via_lean`, con su reparación, Mathlib
-        entero, cascada, ocho veredictos y lo que usó Lean) con tres
-        diferencias, todas para que una tanda de enunciados no haga cosas que
-        nadie pidió:
+        entero, cascada, ocho veredictos y lo que usó Lean) con dos
+        diferencias, para que una tanda de enunciados no haga cosas que nadie
+        pidió:
           · siempre se formaliza y se demuestra (`solo_prueba`): una frase con
             «definición de» no se desvía a un `#check`;
-          · no entra en el historial de la conversación ni en la memoria;
-          · no dispara el llenado de huecos del grafo, que gasta una llamada y
-            un compilado cada cinco consultas.
+          · no entra en el historial de la conversación ni en la memoria.
         """
         if not self._initialized:
             await self.initialize()
         self._consulta_original = enunciado
-        from nucleo.llm.contador import Gasto, gasto_de_la_consulta
+        from nucleo.llm.contador import gasto_de_la_consulta
         with gasto_de_la_consulta() as _gasto:
             texto = await self._leer_en_ingles(enunciado)
             response = await self._math_via_lean(texto, solo_prueba=True)
-        self._apuntar_el_gasto(response, _gasto, Gasto())
+        self._apuntar_el_gasto(response, _gasto)
         return response
 
-    def _en_un_hilo(self, corrutina_de, timeout: float = 420):
-        """Corre una corrutina en un hilo con su propio bucle (ver `process_sync`)."""
-        import asyncio
-        import concurrent.futures
-
-        def _run_in_thread():
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            try:
-                return loop.run_until_complete(corrutina_de())
-            finally:
-                loop.close()
-
-        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-            return pool.submit(_run_in_thread).result(timeout=timeout)
+    @staticmethod
+    def _en_un_hilo(corrutina_de):
+        """Corre una corrutina en un hilo con su propio bucle (`nucleo/hilo.py`)."""
+        from nucleo.hilo import en_su_hilo
+        return en_su_hilo(corrutina_de)
 
     def demostrar_sync(self, enunciado: str) -> "NucleoResponse":
         """`demostrar`, para Streamlit."""
@@ -5118,24 +4863,12 @@ class Nucleo:
         """
         Wrapper síncrono de process() para uso en Streamlit.
 
-        Siempre crea un thread separado con su propio event loop para
-        evitar conflictos con el loop de Tornado/Streamlit que ya corre
-        en el hilo principal.
+        En un hilo aparte, con su propio bucle, para no chocar con el de
+        Streamlit. Sin plazo: el de 420 s que había no cortaba la consulta,
+        esperaba a que terminase y tiraba la respuesta ya pagada
+        (`nucleo/hilo.py`, 27-12-2026).
         """
-        import asyncio
-        import concurrent.futures
-
-        def _run_in_thread() -> "NucleoResponse":
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            try:
-                return loop.run_until_complete(self.process(input_text))
-            finally:
-                loop.close()
-
-        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-            future = pool.submit(_run_in_thread)
-            return future.result(timeout=420)  # 7 min: Lean cold-start puede tardar ~100s
+        return self._en_un_hilo(lambda: self.process(input_text))
 
     # =========================================================================
     # PROPIEDADES
@@ -6192,15 +5925,6 @@ class Nucleo:
             },
             "accion": accion.name if accion else "",
         }
-
-    def _save_memory(self) -> None:
-        """Persistir memoria y buffer de experiencias a disco."""
-        if self._memory:
-            memory_path = self.config.data_dir / "memory.json"
-            try:
-                self._memory.save(memory_path)
-            except OSError as e:
-                logger.warning(f"No se pudo guardar memoria: {e}")
 
     # =========================================================================
     # CALLBACKS

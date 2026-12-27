@@ -34,10 +34,8 @@ la persona se le enseña como «example de la línea N».
 """
 from __future__ import annotations
 
-import asyncio
 import logging
 import re
-import threading
 import time
 from dataclasses import asdict, dataclass, field
 from typing import Optional
@@ -568,16 +566,5 @@ async def revisar(codigo: str, cliente=None, con_metas: bool = True) -> Revision
 def revisar_sync(codigo: str, cliente=None, con_metas: bool = True) -> RevisionLean:
     """Para la página: corre `revisar` en su propio hilo con su propio bucle
     (Streamlit puede tener uno corriendo)."""
-    caja: dict = {}
-
-    def _corre():
-        try:
-            caja["r"] = asyncio.run(revisar(codigo, cliente=cliente, con_metas=con_metas))
-        except Exception as e:                                  # noqa: BLE001
-            caja["e"] = e
-    h = threading.Thread(target=_corre, daemon=True)
-    h.start()
-    h.join()
-    if "e" in caja:
-        raise caja["e"]
-    return caja["r"]
+    from nucleo.hilo import en_su_hilo
+    return en_su_hilo(lambda: revisar(codigo, cliente=cliente, con_metas=con_metas))

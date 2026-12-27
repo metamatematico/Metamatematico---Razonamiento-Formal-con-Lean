@@ -9,10 +9,8 @@ cada candidato sí se lleva al grafo y a Mathlib, en el panel y en el informe.
 """
 from __future__ import annotations
 
-import asyncio
 import io
 import json
-import sys
 import zipfile
 from pathlib import Path
 
@@ -264,17 +262,10 @@ run_btn = st.button("🚀 Generar artefactos", type="primary",
 # ─── Ejecución ────────────────────────────────────────────────────────────────
 
 def _run_async(coro):
-    """Run async coroutine in sync Streamlit context."""
-    try:
-        loop = asyncio.get_event_loop()
-        if loop.is_running():
-            import concurrent.futures
-            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-                future = pool.submit(asyncio.run, coro)
-                return future.result(timeout=300)
-        return loop.run_until_complete(coro)
-    except RuntimeError:
-        return asyncio.run(coro)
+    """En su hilo y sin plazo (`nucleo/hilo.py`): el que había, de 300 s, no
+    cortaba nada; esperaba igual y tiraba el resultado ya pagado."""
+    from nucleo.hilo import en_su_hilo
+    return en_su_hilo(lambda: coro)
 
 
 if run_btn and query.strip():

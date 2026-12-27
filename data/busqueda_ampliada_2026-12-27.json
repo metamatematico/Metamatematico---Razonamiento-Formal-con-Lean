@@ -1,0 +1,410 @@
+{
+ "fecha": "2026-12-27",
+ "gasto_api_usd": 0.0,
+ "campanas": {
+  "29-10": {
+   "casos": 191,
+   "familias": {
+    "grind": {
+     "rutas": [
+      [
+       "grind",
+       "grind"
+      ]
+     ],
+     "segundos": 63.6,
+     "sin_decidir": 0,
+     "casos": 191,
+     "cerrados": {}
+    },
+    "especialistas": {
+     "rutas": [
+      [
+       "infer_instance",
+       "infer_instance"
+      ],
+      [
+       "tauto",
+       "tauto"
+      ],
+      [
+       "positivity",
+       "positivity"
+      ],
+      [
+       "fun_prop",
+       "fun_prop"
+      ],
+      [
+       "abel",
+       "abel"
+      ],
+      [
+       "group",
+       "group"
+      ],
+      [
+       "gcongr",
+       "gcongr"
+      ],
+      [
+       "bound",
+       "bound"
+      ],
+      [
+       "order",
+       "order"
+      ],
+      [
+       "decide",
+       "decide"
+      ],
+      [
+       "simp_all",
+       "simp_all"
+      ],
+      [
+       "measurability",
+       "measurability"
+      ]
+     ],
+     "segundos": 139.7,
+     "sin_decidir": 0,
+     "casos": 191,
+     "cerrados": {
+      "caso-15": {
+       "ganadoras": [
+        "infer_instance"
+       ],
+       "encontro": []
+      },
+      "caso-23": {
+       "ganadoras": [
+        "infer_instance"
+       ],
+       "encontro": []
+      },
+      "Munkres|exercise_32_3": {
+       "ganadoras": [
+        "infer_instance"
+       ],
+       "encontro": []
+      },
+      "Munkres|exercise_27_4": {
+       "ganadoras": [
+        "measurability"
+       ],
+       "encontro": []
+      },
+      "Munkres|exercise_31_3": {
+       "ganadoras": [
+        "infer_instance"
+       ],
+       "encontro": []
+      }
+     }
+    },
+    "absurdo": {
+     "rutas": [
+      [
+       "by_contra",
+       "by_contra! hneg <;> (first | assumption | grind | omega | simp_all | nlinarith)"
+      ],
+      [
+       "intros-absurdo",
+       "intros <;> by_contra! hneg <;> (first | assumption | grind | omega | simp_all | nlinarith)"
+      ]
+     ],
+     "segundos": 114.1,
+     "sin_decidir": 0,
+     "casos": 191,
+     "cerrados": {
+      "Munkres|exercise_27_4": {
+       "ganadoras": [
+        "by_contra"
+       ],
+       "encontro": []
+      }
+     }
+    },
+    "induccion": {
+     "rutas": [
+      [
+       "induccion {n}",
+       "induction {n} <;> simp_all <;> (first | assumption | grind | omega | simp_all | nlinarith | ring_nf)"
+      ],
+      [
+       "induccion fuerte {n}",
+       "induction {n} using Nat.strong_induction_on <;> (first | assumption | grind | omega | simp_all)"
+      ]
+     ],
+     "segundos": 97.0,
+     "sin_decidir": 0,
+     "casos": 191,
+     "cerrados": {}
+    },
+    "contraejemplo": {
+     "rutas": [
+      [
+       "plausible",
+       "plausible"
+      ]
+     ],
+     "segundos": 31.8,
+     "sin_decidir": 58,
+     "casos": 191,
+     "cerrados": {}
+    },
+    "hoy": {
+     "rutas": [
+      [
+       "rfl",
+       "rfl"
+      ],
+      [
+       "simp",
+       "simp"
+      ],
+      [
+       "norm_num",
+       "norm_num"
+      ],
+      [
+       "ring",
+       "ring"
+      ],
+      [
+       "ring_nf",
+       "ring_nf"
+      ],
+      [
+       "field_simp",
+       "field_simp"
+      ],
+      [
+       "linarith",
+       "linarith"
+      ],
+      [
+       "nlinarith",
+       "nlinarith"
+      ],
+      [
+       "omega",
+       "omega"
+      ],
+      [
+       "exact?",
+       "exact?"
+      ],
+      [
+       "aesop",
+       "aesop"
+      ]
+     ],
+     "segundos": 795.7,
+     "sin_decidir": 0,
+     "casos": 191,
+     "cerrados": {
+      "caso-15": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact complete_of_compact"
+       ]
+      },
+      "caso-23": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact NumberField.RingOfIntegers.instIsDedekindDomain K"
+       ]
+      },
+      "Munkres|exercise_32_3": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space"
+       ]
+      },
+      "Munkres|exercise_27_4": {
+       "ganadoras": [
+        "aesop"
+       ],
+       "encontro": []
+      },
+      "Munkres|exercise_31_3": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact T35Space.instT3space.toRegularSpace"
+       ]
+      },
+      "Herstein|exercise_5_2_20": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact Submodule.exists_forall_notMem_of_forall_ne_top N hN"
+       ]
+      },
+      "Herstein|exercise_4_3_25": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact eq_bot_or_eq_top I"
+       ]
+      }
+     }
+    },
+    "partir": {
+     "rutas": [
+      [
+       "constructor",
+       "constructor <;> intros <;> (first | assumption | grind | omega | simp_all | exact?)"
+      ],
+      [
+       "refine-3",
+       "refine ⟨?_, ?_, ?_⟩ <;> intros <;> (first | assumption | grind | omega | simp_all | exact?)"
+      ],
+      [
+       "ext",
+       "ext <;> simp <;> (first | assumption | grind | omega | simp_all)"
+      ],
+      [
+       "ext-constructor",
+       "ext <;> constructor <;> intros <;> (first | assumption | grind | omega | simp_all)"
+      ]
+     ],
+     "segundos": 268.7,
+     "sin_decidir": 0,
+     "casos": 184,
+     "cerrados": {}
+    },
+    "abrir": {
+     "rutas": [
+      [
+       "obtain",
+       "rintro ⟨_, _⟩ <;> (first | assumption | grind | omega | simp_all | exact?)"
+      ],
+      [
+       "intros-exact",
+       "intros <;> simp_all <;> exact?"
+      ],
+      [
+       "intro-exact",
+       "intro x <;> simp at * <;> exact?"
+      ]
+     ],
+     "segundos": 368.5,
+     "sin_decidir": 0,
+     "casos": 184,
+     "cerrados": {}
+    }
+   },
+   "elaboran": 191
+  },
+  "27-10": {
+   "casos": 177,
+   "familias": {
+    "hoy": {
+     "rutas": [
+      [
+       "rfl",
+       "rfl"
+      ],
+      [
+       "simp",
+       "simp"
+      ],
+      [
+       "norm_num",
+       "norm_num"
+      ],
+      [
+       "ring",
+       "ring"
+      ],
+      [
+       "ring_nf",
+       "ring_nf"
+      ],
+      [
+       "field_simp",
+       "field_simp"
+      ],
+      [
+       "linarith",
+       "linarith"
+      ],
+      [
+       "nlinarith",
+       "nlinarith"
+      ],
+      [
+       "omega",
+       "omega"
+      ],
+      [
+       "exact?",
+       "exact?"
+      ],
+      [
+       "aesop",
+       "aesop"
+      ]
+     ],
+     "segundos": 573.1,
+     "sin_decidir": 0,
+     "casos": 177,
+     "cerrados": {
+      "caso-01": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact Subgroup.isCyclic H"
+       ]
+      },
+      "caso-17": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact Module.Free.exists_set K V"
+       ]
+      },
+      "Munkres|exercise_32_3": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space"
+       ]
+      },
+      "Munkres|exercise_27_4": {
+       "ganadoras": [
+        "aesop"
+       ],
+       "encontro": []
+      },
+      "Dummit-Foote|exercise_3_4_5a": {
+       "ganadoras": [
+        "exact?"
+       ],
+       "encontro": [
+        "Try this: [apply] exact subgroup_solvable_of_solvable H"
+       ]
+      }
+     }
+    }
+   },
+   "elaboran": 177
+  }
+ }
+}

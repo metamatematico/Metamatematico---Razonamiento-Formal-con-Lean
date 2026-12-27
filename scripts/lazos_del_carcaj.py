@@ -479,33 +479,19 @@ def vuelta() -> dict:
     escribe = [x for x in _llamadas("_record_lean_experience") + _llamadas("_record_experience")
                if x.startswith("nucleo/core")]
 
-    # C2 · la «táctica aprendida»: ¿qué se apunta como táctica que funcionó?
-    m = re.search(r"self\.report_lean_result\(\s*input_text\s*,\s*(\w+)", via)
-    apuntada = m.group(1) if m else None
-    es_la_del_area = bool(re.search(r"_domain_tactic\s*=\s*domain_default_tactic\(_area\)", via))
-
-    # …y se ejecuta, con el orquestador de verdad
-    from nucleo.multi_agent.orchestrator import MultiAgentOrchestrator
-    from nucleo.multi_agent.colimit_agents import domain_default_tactic
-    from nucleo.multi_agent.specialized_agent import classify_query
-    try:
-        orq = MultiAgentOrchestrator()
-    except TypeError:
-        orq = MultiAgentOrchestrator(None)
+    # C2 · la «táctica aprendida», quitada el 27-12-2026: apuntaba la táctica por
+    # defecto del área, no la que cerró la prueba, y no cambiaba el orden de la
+    # cascada en ninguno de los 191 enunciados (parte B)
+    aprendida = [n for n in ("report_lean_result", "query_best_tactic", "_tactica_aprendida")
+                 if n in core]
     q1 = "Demuestra que todo subgrupo de un grupo cíclico es cíclico"
-    q2 = "Demuestra que un grupo de orden primo es cíclico"
-    area = classify_query(q1)
-    por_defecto = domain_default_tactic(area)
-    antes = orq.mes_bridge.query_best_tactic(area, q2)
-    # lo que hace `_math_via_lean` tras un VERIFICADO: apunta la táctica del área
-    orq.record_solution(query=q1, tactic=por_defecto, lean_result="success", reward=1.0)
-    despues = orq.mes_bridge.query_best_tactic(classify_query(q2), q2)
-    persiste = any("mes_bridge" in x or "orchestrator" in x
-                   for x in _llamadas("save") if x.startswith("nucleo/multi_agent"))
 
-    # C3 · el pulgar del alumno
-    pulgar = _funcion(core, "apply_feedback")
-    pulgar_lee = "record.success_value = score" in pulgar
+    # C3 · lo que la persona contesta a «¿es lo que preguntaste?» (27-12-2026;
+    # hasta entonces, un 👍/👎 que cambiaba un registro de C1 que nadie leía)
+    opina = _funcion(_fuente("nucleo/memoria_de_pruebas.py"), "opina")
+    opinion_guardada = "self._apunta(" in opina and "opina(" in _funcion(core, "opinar")
+    opinion_leida = [x for x in _llamadas("de_la_pregunta") + _llamadas("rechazados")
+                     if x.startswith("nucleo/core")]
 
     # C4 · ¿algo vuelve a escribir en el grafo curado tras un veredicto?
     escribe_grafo = sorted(set(re.findall(r"self\._graph\.(add_\w+|remove_\w+)", via)))
@@ -533,16 +519,16 @@ def vuelta() -> dict:
             "veredicto": ("se escribe en memoria, no se guarda y nada del camino servido"
                           " la lee" if not guarda and not lee else "revisar")},
         "C2_tactica_aprendida": {
-            "variable_que_se_apunta_como_la_que_funciono": apuntada,
-            "esa_variable_es_la_tactica_por_defecto_del_area": es_la_del_area,
-            "ejecutado": {"area": area, "por_defecto_del_area": por_defecto,
-                          "antes_de_apuntar": antes, "despues_de_apuntar": despues},
-            "sobrevive_al_reinicio": persiste,
-            "veredicto": ("apunta la táctica por defecto del área, no la que cerró; lo"
-                          " «aprendido» es esa misma constante, y se pierde al reiniciar")},
-        "C3_pulgar_del_alumno": {
-            "cambia_un_registro_de_la_memoria": pulgar_lee,
-            "veredicto": "cambia un registro de la memoria de C1, que nadie lee"},
+            "en_el_camino_servido": aprendida,
+            "veredicto": ("quitada el 27-12-2026: solo podía aprender la táctica por"
+                          " defecto del área (data/descartado.json)"
+                          if not aprendida else "revisar")},
+        "C3_opinion_de_la_persona": {
+            "se_guarda_en_disco": opinion_guardada,
+            "la_lee_el_camino_servido_desde": opinion_leida,
+            "veredicto": ("se guarda con la prueba: decide si se vuelve a servir para esa"
+                          " pregunta y qué enunciado no repetir. No llega al grafo"
+                          if opinion_guardada and opinion_leida else "revisar")},
         "C4_escrituras_en_el_grafo_tras_el_veredicto": escribe_grafo,
         "C5_medicion_decisor": {
             "capacidades": len(CAPACIDADES),

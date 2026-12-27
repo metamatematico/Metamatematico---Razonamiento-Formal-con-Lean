@@ -475,7 +475,8 @@ def _cadenas_que_se_pintan(ruta):
             yield n.lineno, n.value
 
 
-@pytest.mark.parametrize("pagina", ["app.py", "pages/1_Visualizaciones.py", "pages/2_Verificador.py",
+@pytest.mark.parametrize("pagina", ["app.py", "nucleo/utils/chat_app.py",
+                                    "pages/1_Visualizaciones.py", "pages/2_Verificador.py",
                                     "pages/4_Consultores_Avanzados.py"])
 def test_la_app_no_dice_skills(pagina):
     """«Skill» salió del vocabulario el 26-10-2026: se dice nodo o concepto.

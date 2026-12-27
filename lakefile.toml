@@ -6,6 +6,7 @@ defaultTargets = ["MetamathProver"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "401ee04251820d5c3604d9fb076a31c70690eb55"
 
 [[lean_lib]]
 name = "MetamathProver"

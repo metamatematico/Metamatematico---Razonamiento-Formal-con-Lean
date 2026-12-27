@@ -26,7 +26,7 @@ LO QUE HACE
    formalizable, con su motivo.
 2. Cada enunciado marcado pasa por `Nucleo.demostrar`: el camino del chat
    —formalizar, Lean, reparación, Mathlib entero, cascada, ocho veredictos y
-   lo que usó Lean— sin historial ni llenado de huecos.
+   lo que usó Lean— sin historial.
 
 Lo que el modelo dice del documento es una lectura: el veredicto de cada
 enunciado lo da Lean, y la cita del documento va al lado para que se vea si el
@@ -209,6 +209,8 @@ async def extraer(nucleo, texto: str, nombre: str = "documento") -> Lectura:
     lectura = Lectura(leidos=leidos, total=len(texto or ""))
     if not getattr(nucleo, "_initialized", True):
         await nucleo.initialize()
+    from nucleo.revisor.lectura import paciencia
+    paciencia(nucleo)
     with gasto_de_la_consulta() as gasto:
         respuesta = await nucleo._llm.generate(prompt, system=SISTEMA_EXTRAER,
                                                sin_historial=True)

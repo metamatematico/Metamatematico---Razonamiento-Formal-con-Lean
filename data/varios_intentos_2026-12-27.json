@@ -1,0 +1,180 @@
+{
+ "fecha": "2026-12-27",
+ "que_es": "¿Qué ganan más intentos cuando el primero no vale? Con lo ya grabado, sin API.",
+ "consultas": 392,
+ "consultas_de_los_tres_iguales": 285,
+ "fuentes": {
+  "29-10": "comparacion_simetrica_banco_curado_2026-10-29.json",
+  "27-10": "comparacion_simetrica_banco_rb_2026-10-27.json",
+  "30-10": "comparacion_simetrica_sin_vocabulario_2026-10-30.json"
+ },
+ "usd_por_intento": {
+  "sistema": 0.00278,
+  "corto": 0.00126
+ },
+ "gasto_api_usd": 0.0,
+ "ordenes": {
+  "29-10 primero": {
+   "uno": {
+    "fieles": 153,
+    "infieles": 14,
+    "usos": [
+     392
+    ],
+    "intentos_por_consulta": 1.0,
+    "usd_por_consulta": 0.00278
+   },
+   "dos": {
+    "fieles": 175,
+    "infieles": 14,
+    "usos": [
+     392,
+     225
+    ],
+    "intentos_por_consulta": 1.57,
+    "usd_por_consulta": 0.0035
+   },
+   "tres": {
+    "fieles": 185,
+    "infieles": 14,
+    "usos": [
+     392,
+     225,
+     203
+    ],
+    "intentos_por_consulta": 2.09,
+    "usd_por_consulta": 0.00494
+   },
+   "tres_con_juez": {
+    "fieles": 192,
+    "infieles": 7,
+    "usos": [
+     392,
+     239,
+     212
+    ],
+    "intentos_por_consulta": 2.15,
+    "usd_por_consulta": 0.00505
+   },
+   "dos_iguales": {
+    "fieles": 177,
+    "infieles": 11,
+    "usos": [
+     392,
+     239
+    ],
+    "intentos_por_consulta": 1.61,
+    "usd_por_consulta": 0.00447
+   },
+   "uno_285": {
+    "fieles": 107,
+    "infieles": 11,
+    "usos": [
+     285
+    ],
+    "intentos_por_consulta": 1.0
+   },
+   "tres_iguales_285": {
+    "fieles": 133,
+    "infieles": 7,
+    "usos": [
+     285,
+     178,
+     163
+    ],
+    "intentos_por_consulta": 2.2
+   },
+   "tres_con_juez_285": {
+    "fieles": 135,
+    "infieles": 5,
+    "usos": [
+     285,
+     178,
+     159
+    ],
+    "intentos_por_consulta": 2.18
+   }
+  },
+  "27-10 primero": {
+   "uno": {
+    "fieles": 154,
+    "infieles": 10,
+    "usos": [
+     392
+    ],
+    "intentos_por_consulta": 1.0,
+    "usd_por_consulta": 0.00278
+   },
+   "dos": {
+    "fieles": 173,
+    "infieles": 10,
+    "usos": [
+     392,
+     228
+    ],
+    "intentos_por_consulta": 1.58,
+    "usd_por_consulta": 0.00351
+   },
+   "tres": {
+    "fieles": 188,
+    "infieles": 11,
+    "usos": [
+     392,
+     228,
+     209
+    ],
+    "intentos_por_consulta": 2.11,
+    "usd_por_consulta": 0.005
+   },
+   "tres_con_juez": {
+    "fieles": 192,
+    "infieles": 7,
+    "usos": [
+     392,
+     238,
+     216
+    ],
+    "intentos_por_consulta": 2.16,
+    "usd_por_consulta": 0.00508
+   },
+   "dos_iguales": {
+    "fieles": 177,
+    "infieles": 11,
+    "usos": [
+     392,
+     238
+    ],
+    "intentos_por_consulta": 1.61,
+    "usd_por_consulta": 0.00447
+   },
+   "uno_285": {
+    "fieles": 107,
+    "infieles": 8,
+    "usos": [
+     285
+    ],
+    "intentos_por_consulta": 1.0
+   },
+   "tres_iguales_285": {
+    "fieles": 133,
+    "infieles": 7,
+    "usos": [
+     285,
+     178,
+     163
+    ],
+    "intentos_por_consulta": 2.2
+   },
+   "tres_con_juez_285": {
+    "fieles": 135,
+    "infieles": 5,
+    "usos": [
+     285,
+     178,
+     161
+    ],
+    "intentos_por_consulta": 2.19
+   }
+  }
+ }
+}

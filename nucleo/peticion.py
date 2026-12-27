@@ -89,6 +89,30 @@ _EXPLICAR = re.compile(r"\bexpli(?:ca|came|que|queme|car)\b")
 TRAS_EL_ARCHIVO = "Pregunta del usuario sobre ese archivo:"
 
 
+#: el saludo, la despedida o las gracias que abren un mensaje
+_CORTESIA = re.compile(
+    r"^[\s¡!¿?.,;:…-]*(?:hola(?:\s+a\s+tod[oa]s)?|buen[oa]s?\s+(?:d[ií]as?|tardes?|noches?)|buenas|"
+    r"hey|oye|saludos|(?:muchas\s+|mil\s+)?gracias(?:\s+por\s+[^.,;:!?\n]*)?|adi[oó]s|chao|"
+    r"hasta\s+(?:luego|pronto|ma[nñ]ana|la\s+vista)|qu[eé]\s+tal(?:\s+est[aá]s?)?|"
+    r"c[oó]mo\s+est[aá]s?|por\s+favor|hi|hello|good\s+(?:morning|afternoon|evening)|"
+    r"thanks|thank\s+you|bye|please)(?!\w)", re.I)
+
+
+def sin_cortesia(texto: str) -> str:
+    """El mensaje sin el saludo ni las gracias del principio; "" si no había más.
+
+    POR QUÉ (27-12-2026). La puerta a Lean contestaba «no es matemática» a todo lo
+    que EMPEZARA por «hola», «buenos», «gracias» o «hasta», sin mirar el resto:
+    «Buenos días, demuestra que la raíz de 2 es irracional» recibía prosa sin
+    verificar. De diez consultas con saludo, cinco no llegaban a Lean."""
+    t = (texto or "").strip()
+    while True:
+        m = _CORTESIA.match(t)
+        if not m:
+            return t
+        t = t[m.end():].lstrip(" \t\n.,;:!¡…-")
+
+
 def lo_que_pregunta(texto: str) -> str:
     """Solo la petición: sin el archivo adjunto ni los bloques de código."""
     t = texto or ""

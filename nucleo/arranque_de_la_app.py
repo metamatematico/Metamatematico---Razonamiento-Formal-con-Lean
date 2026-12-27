@@ -66,6 +66,7 @@ def _init_nucleo():
             _cfg = (NucleoConfig.from_yaml(_cfg_yaml)
                     if os.path.exists(_cfg_yaml) else NucleoConfig())
             n = Nucleo(_cfg)
+            n.recordar_pruebas()       # solo la app: ver nucleo/memoria_de_pruebas.py
         except Exception:
             h["error"] = traceback.format_exc()
             log.warning("Nucleo no disponible:\n%s", h["error"])

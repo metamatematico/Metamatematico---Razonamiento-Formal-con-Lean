@@ -1,0 +1,133 @@
+{
+ "fecha": "2026-12-27",
+ "gasto_api_usd": 0.0,
+ "campanas": {
+  "29-10": {
+   "sin_prueba": 191,
+   "filas": [
+    {
+     "id": "Herstein|exercise_4_3_25",
+     "la_servida": false,
+     "segundos_servida": 68.1,
+     "con_toda_mathlib": true,
+     "segundos": 61.7,
+     "tacticas": [
+      "exact eq_bot_or_eq_top I"
+     ],
+     "prueba": "import Mathlib\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Todo ideal bilátero del anillo de matrices 2x2 sobre ℝ es trivial (I = 0 o I = R) | also: versión con ideales izquierdos (Ideal), que no es el caso tratado aquí\n\ntheorem matrix_two_sided_ideal_trivial\n    (I : TwoSidedIdeal (Matrix (Fin 2) (Fin 2) ℝ)) :\n    I = ⊥ ∨ I = ⊤ := by\n  (exact eq_bot_or_eq_top I)"
+    },
+    {
+     "id": "Herstein|exercise_5_2_20",
+     "la_servida": false,
+     "segundos_servida": 33.5,
+     "con_toda_mathlib": true,
+     "segundos": 62.6,
+     "tacticas": [
+      "exact Submodule.exists_forall_notMem_of_forall_ne_top N hN"
+     ],
+     "prueba": "import Mathlib\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Si V es un espacio vectorial sobre un cuerpo infinito F, V no es la unión de una familia finita de subespacios propios | also: versión con conjuntos finitos explícitos de subespacios; versión con V no nulo\n\ntheorem vector_space_not_finite_union_of_proper_subspaces\n    (F V : Type*) [Field F] [Infinite F] [AddCommGroup V] [Module F V]\n    {ι : Type*} [Fintype ι] (N : ι → Submodule F V) (hN : ∀ i, N i ≠ ⊤) :\n    ∃ v : V, ∀ i, v ∉ N i := by\n  (exact Submodule.exists_forall_notMem_of_forall_ne_top N hN)"
+    },
+    {
+     "id": "Munkres|exercise_27_4",
+     "la_servida": false,
+     "segundos_servida": 19.8,
+     "con_toda_mathlib": true,
+     "segundos": 112.2,
+     "tacticas": [
+      "aesop"
+     ],
+     "prueba": "import Mathlib\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Un espacio métrico conexo con al menos dos puntos es no numerable | also: ninguna otra lectura relevante\n\ntheorem connected_metric_more_than_one_point_uncountable\n    (α : Type*) [MetricSpace α] [ConnectedSpace α] (h : ∃ x y : α, x ≠ y) :\n    ¬ Countable α := by\n  obtain ⟨x, y, hxy⟩ := h\n  intro hc\n  have hcont : Continuous (fun z : α => dist z x) := continuous_id.dist continuous_const\n  have hpre : IsPreconnected (Set.range (fun z : α => dist z x)) := isPreconnected_range hcont\n  have hsub : Set.Icc (0 : ℝ) (dist y x) ⊆ Set.range (fun z : α => dist z x) :=\n    hpre.Icc_subset ⟨x, dist_self x⟩ ⟨y, rfl⟩\n  have hunc : ¬ (Set.Icc (0 : ℝ) (dist y x)).Countable := by\n    (aesop)\n  exact hunc (Set.Countable.mono hsub (Set.countable_range _))"
+    },
+    {
+     "id": "Munkres|exercise_31_3",
+     "la_servida": false,
+     "segundos_servida": 13.5,
+     "con_toda_mathlib": true,
+     "segundos": 59.8,
+     "tacticas": [
+      "exact T35Space.instT3space.toRegularSpace"
+     ],
+     "prueba": "import Mathlib\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Todo espacio con topología del orden (linealmente ordenado) es regular | also: ninguna otra lectura razonable\n\nuniverse u\n\ntheorem order_topology_regular (α : Type u) [LinearOrder α] [TopologicalSpace α]\n    [OrderTopology α] : RegularSpace α := by\n  (exact T35Space.instT3space.toRegularSpace)"
+    },
+    {
+     "id": "Munkres|exercise_32_3",
+     "la_servida": true,
+     "segundos_servida": 42.1
+    },
+    {
+     "id": "caso-15",
+     "la_servida": true,
+     "segundos_servida": 31.0
+    },
+    {
+     "id": "caso-23",
+     "la_servida": true,
+     "segundos_servida": 47.8
+    }
+   ],
+   "segundos_sin_encontrar": [
+    44.4,
+    42.2,
+    36.7
+   ]
+  },
+  "27-10": {
+   "sin_prueba": 177,
+   "filas": [
+    {
+     "id": "Dummit-Foote|exercise_3_4_5a",
+     "la_servida": true,
+     "segundos_servida": 36.7
+    },
+    {
+     "id": "Munkres|exercise_27_4",
+     "la_servida": false,
+     "segundos_servida": 17.0,
+     "con_toda_mathlib": true,
+     "segundos": 65.7,
+     "tacticas": [
+      "aesop"
+     ],
+     "prueba": "import Mathlib\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\ntheorem connected_metric_space_uncountable.{u} (X : Type u) [MetricSpace X] [ConnectedSpace X]\n    (h : ∃ x y : X, x ≠ y) : ¬ Countable X := by\n  obtain ⟨x, y, hxy⟩ := h\n  intro hc\n  have hcont : Continuous (fun z : X => dist x z) := continuous_const.dist continuous_id\n  have hpre : IsPreconnected (Set.range (fun z : X => dist x z)) := isPreconnected_range hcont\n  have h0 : (0:ℝ) ∈ Set.range (fun z : X => dist x z) := ⟨x, dist_self x⟩\n  have hd : dist x y ∈ Set.range (fun z : X => dist x z) := ⟨y, rfl⟩\n  have hsub := hpre.Icc_subset h0 hd\n  have hcount : (Set.range (fun z : X => dist x z)).Countable := Set.countable_range _\n  have hIcc : (Set.Icc (0:ℝ) (dist x y)).Countable := hcount.mono hsub\n  -- Contradiction: a nondegenerate closed interval of ℝ is uncountable.\n  (aesop)"
+    },
+    {
+     "id": "Munkres|exercise_32_3",
+     "la_servida": true,
+     "segundos_servida": 42.7
+    },
+    {
+     "id": "caso-01",
+     "la_servida": false,
+     "segundos_servida": 10.0,
+     "con_toda_mathlib": true,
+     "segundos": 58.5,
+     "tacticas": [
+      "exact Subgroup.isCyclic H"
+     ],
+     "prueba": "import Mathlib\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Todo subgrupo de un grupo cíclico es cíclico (para cualquier grupo G y subgrupo H de G) | also: versión con subgrupos de grupos cíclicos finitos únicamente\n\ntheorem subgroup_of_isCyclic_isCyclic (G : Type*) [Group G] [IsCyclic G] (H : Subgroup G) :\n    IsCyclic H := by\n  (exact Subgroup.isCyclic H)"
+    },
+    {
+     "id": "caso-17",
+     "la_servida": false,
+     "segundos_servida": 11.6,
+     "con_toda_mathlib": true,
+     "segundos": 59.4,
+     "tacticas": [
+      "exact Module.Free.exists_set K V"
+     ],
+     "prueba": "import Mathlib\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\nopen Real\nset_option relaxedAutoImplicit false\n-- READING: Todo espacio vectorial sobre un cuerpo admite una base (existencia de una base de Hamel) | also: versión con anillo de división arbitrario, o caracterización por lema de Zorn\ntheorem vector_space_has_basis.{u, v} (K : Type u) (V : Type v)\n    [Field K] [AddCommGroup V] [Module K V] :\n    ∃ s : Set V, Nonempty (Module.Basis s K V) := by\n  (exact Module.Free.exists_set K V)"
+    }
+   ],
+   "segundos_sin_encontrar": [
+    41.7,
+    38.7,
+    42.0
+   ]
+  }
+ },
+ "resumen": {
+  "sin_prueba": 368,
+  "la_servida": 5,
+  "con_toda_mathlib": 12
+ }
+}

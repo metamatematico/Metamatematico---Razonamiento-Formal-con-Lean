@@ -369,7 +369,10 @@ class TestGobernada:
         panel = io.open(RAIZ / "nucleo" / "utils" / "panel_app.py", encoding="utf-8").read()
         assert 'grafos.get("comparacion")' in panel and "st.graphviz_chart(" in panel
         assert 'ex["dibujo"]' in panel, "las respuestas viejas solo traen el DOT"
-        assert "pinta_explicacion(" in io.open(RAIZ / "app.py", encoding="utf-8").read()
+        # el chat pinta cada respuesta en un solo sitio desde el 27-12-2026
+        assert "pinta_respuesta(" in io.open(RAIZ / "app.py", encoding="utf-8").read()
+        assert "pinta_explicacion(" in io.open(RAIZ / "nucleo" / "utils" / "chat_app.py",
+                                               encoding="utf-8").read()
 
 
 # ── lo publicado ────────────────────────────────────────────────────────────

@@ -423,6 +423,14 @@ def es_corte_de_red(e) -> bool:
     return False
 
 
+def paciencia(nucleo) -> None:
+    """Que las llamadas de ESTE trabajo esperen a que vuelva la red (`llm/client.py`)."""
+    from nucleo.llm.client import ESPERAS_LARGAS, LLMClient
+    llm = getattr(nucleo, "_llm", None)
+    if isinstance(llm, LLMClient):
+        llm.esperas_sin_red = ESPERAS_LARGAS
+
+
 async def _generar(nucleo, prompt: str, sistema: str, tope: int, notas: list):
     """Una llamada al modelo; ante un corte de red, UNA vez más tras una pausa (y lo apunta)."""
     import asyncio
@@ -557,18 +565,5 @@ def en_su_ambito(pasos: list, id_: str) -> list:
 
 def leer_sync(nucleo, texto: str, nombre: str = "", contexto: str = "") -> Lectura:
     """`leer`, para la página: en su propio hilo y con su propio bucle."""
-    import asyncio
-    import threading
-    caja: dict = {}
-
-    def _corre():
-        try:
-            caja["r"] = asyncio.run(leer(nucleo, texto, nombre, contexto))
-        except Exception as e:                                  # noqa: BLE001
-            caja["e"] = e
-    h = threading.Thread(target=_corre, daemon=True)
-    h.start()
-    h.join()
-    if "e" in caja:
-        raise caja["e"]
-    return caja["r"]
+    from nucleo.hilo import en_su_hilo
+    return en_su_hilo(lambda: leer(nucleo, texto, nombre, contexto))

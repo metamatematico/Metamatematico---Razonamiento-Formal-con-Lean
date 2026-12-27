@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-2514_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-2605_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -1093,7 +1093,7 @@ caminos**, y cuatro de ellos siguen trabajando; sólo al final hay un veredicto.
 | falta un módulo | se repara el encabezado y se reintenta, **hasta tres rondas** |
 | un error que sigue | se compila otra vez con `import Mathlib` **entero**, antes de gastar en la revisión; si así compila, la consulta sigue con Mathlib entero |
 | error semántico | el error vuelve al LLM, **máximo 2 rondas**; si lo que escribe da error, otra vez con Mathlib entero |
-| queda un `sorry` | entra la cascada de 12 tácticas, sobre la sesión viva de Lean; si cierra **todos**, la prueba compuesta se compila entera y el veredicto sale de ella |
+| queda un `sorry` | entra la cascada de 12 tácticas, sobre la sesión viva de Lean; si cierra **todos**, la prueba compuesta se compila entera y el veredicto sale de ella. Si no, y tampoco lo arregla [otro intento](#otro-intento-un-aviso-y-memoria), una última búsqueda en **toda** Mathlib |
 | acepta el archivo | pasa directo al veredicto |
 
 Los reintentos **sólo se aceptan si mejoran**: nunca se sustituye un
@@ -1112,7 +1112,7 @@ veredicto final tiene ocho estados, y va **delante** del texto.
 
 | veredicto | qué significa |
 |---|---|
-| **`verificado`** | hay teorema, lo prueba, y es el que se preguntó; vale igual si los `sorry` del modelo los cerró la cascada y Lean compiló la prueba completa |
+| **`verificado`** | hay teorema y Lean acepta su prueba entera; vale igual si los `sorry` del modelo los cerró la cascada. Que ese teorema sea lo preguntado Lean no lo puede decir: [lo que sigue](#otro-intento-un-aviso-y-memoria) |
 | **`parcial`** | la estructura compila y queda algún `sorry` que la cascada no pudo cerrar |
 | **`refutado`** | Lean verificó la **negación** del enunciado |
 | **`sin_teorema`** | Lean aceptó el archivo, pero no contiene ningún teorema |
@@ -1127,6 +1127,63 @@ que se había pedido, y sobre `theorem t : True := trivial` — que compila con
 exit 0 y sin una sola línea de salida. Ninguna la encontraron los tests: las dos
 primeras las encontró correr el sistema contra un banco de consultas reales, y la
 tercera una auditoría del camino del veredicto.
+
+### Otro intento, un aviso y memoria
+
+Desde el 27-12-2026 una consulta no se acaba en el primer intento.
+
+**Hasta tres intentos, por dos vías.** En 182 de los 191 «parciales» de la campaña del
+29-10 el modelo había dejado la prueba entera en `sorry`: no se había equivocado, no lo
+había intentado. Ahora, si Lean no verifica, el modelo la escribe otra vez desde cero, y
+se entrega el mejor intento (`nucleo/intento.py`). Primero va el prompt del sistema;
+después uno de cinco líneas, sin nada del grafo; y si hace falta, otra vez el del sistema.
+Fallan distinto —204 `sorry` y 17 errores el primero, 122 y 122 el corto— y los errores
+son lo que el sistema sabe reparar. Repetir no puede colar una prueba falsa, porque quien
+acepta sigue siendo Lean.
+
+**Una última búsqueda, en toda Mathlib.** Si tras los intentos solo hay enunciados sin
+prueba, las mismas tácticas de la cascada los prueban otra vez con Mathlib entera
+(`nucleo/lean/busqueda_amplia.py`): `exact?` solo encuentra lo que está importado, y la
+consulta compila con una cabecera recortada para ir rápido. De 368 enunciados sin prueba
+de dos campañas, la cascada servida cierra 5 y con esto son **12** (de 3 a 7 el 29-10, de 2
+a 5 el 27-10; `data/busqueda_en_toda_mathlib_2026-12-27.json`). Es poco, y cuesta unos
+40 s cuando no encuentra nada: por eso va la última y una sola vez. Lo que **no** amplía la
+búsqueda son más tácticas: siete familias nuevas —`grind`, doce especialistas, reducción al
+absurdo, inducción, partir la meta, abrir las hipótesis y buscar contraejemplos— no
+cerraron ninguna de 191 que no cierren las de hoy (`scripts/busqueda_ampliada.py`). En el
+revisor de demostraciones, cinco tácticas más tampoco: 70 pasos de 137, los mismos que sin
+ellas.
+
+**Un aviso cuando el teorema puede no ser lo preguntado.** Un segundo modelo compara la
+pregunta con el teorema que Lean aceptó (`nucleo/fidelidad.py`). Si ve una diferencia, se
+pide otro intento; y si no sale nada mejor, se entrega lo mismo **con el aviso delante**.
+No decide nada: frente a la revisión a mano acertó en 17 de 20. Solo con la API de
+Anthropic, que es con la que se calibró.
+
+| sobre las mismas 392 consultas, con campañas ya grabadas | verificadas y fieles | verificadas y no fieles | intentos por consulta | coste por consulta |
+|---|---|---|---|---|
+| un intento | 153 y 154 | 14 y 10 | 1 | 0,0028 $ |
+| hasta tres, si Lean no verifica | 185 y 188 | 14 y 11 | 2,1 | 0,0050 $ |
+| hasta tres, también si no es lo preguntado | **192 y 192** | 7 y 7, con aviso | 2,2 | 0,0051 $ más el segundo modelo |
+
+Las dos cifras de cada casilla son los dos órdenes posibles de las campañas
+(`scripts/varios_intentos.py`, sin gastar API). Tres cautelas: no es una campaña corrida
+con el sistema nuevo; el modelo que cuenta las fieles es el mismo que avisa; y entre las
+dos campañas cambió algo de la curación, que por sí solo no mueve la cifra. Turnar los dos
+prompts no acierta más que repetir el del sistema —135 contra 133 en las 285 consultas
+donde se puede comparar—: lo que tiene a favor es que el corto cuesta menos de la mitad.
+
+**La respuesta empieza por lo que se preguntó y lo que Lean comprobó**, uno debajo del
+otro (`nucleo/respuesta.py`). Antes el enunciado exacto estaba al final, en el código.
+
+**Memoria de pruebas.** Cada prueba verificada se guarda con su pregunta
+(`nucleo/memoria_de_pruebas.py`). Si la pregunta se repite, Lean **comprueba otra vez** la
+prueba guardada y no se paga al modelo; si otro intento llega al mismo enunciado y no
+sabe probarlo, se le pone la prueba guardada, y también decide Lean. Con «¿Lo que
+comprobó Lean responde a lo que preguntaste?» la persona dice sí o no; con un «no», esa
+prueba no se vuelve a dar y al modelo se le dice qué enunciado no era. No entrena nada ni
+generaliza: una pregunta parecida no recibe la prueba de otra. El fichero vive en
+`data/grabaciones/`, que git ignora, y solo lo enciende la app.
 
 ### 5bis. El revisor de pruebas: la prueba de la persona, paso a paso
 
@@ -1331,6 +1388,8 @@ lo mismo acierta el 79 %.
 | Costura de **cobertura** contra el DAG<br><sub>10 aristas `concepto→módulo` medibles</sub> | 100 % confirmadas<br><sub>10/10</sub> | **100 %** | **1,00× · no dice nada** |
 | Orden de la cascada — el TacticRanker<br><sub>1 530 casos que no vio · n-gramas + 74 rasgos del estado</sub> | 1,57 posiciones | **2,44** | **aporta · 3,7× menos compilados** |
 | La cascada sobre la sesión de Lean<br><sub>30 casos · los 21 que no cierran</sub> | 40,4 s | 276 s | **aporta · mismos cierres** |
+| Las mismas tácticas, con toda Mathlib<br><sub>368 enunciados sin prueba de dos campañas · cada cierre, compilado solo y en estricto</sub> | 12 cierres | 5<br><sub>con la cabecera recortada</sub> | **aporta · poco, y sube en las dos campañas** |
+| Añadir siete familias de tácticas nuevas<br><sub>191 enunciados sin prueba · con toda Mathlib</sub> | 7 cierres | 7<br><sub>las tácticas de hoy</sub> | **no añaden ninguno · no se adoptan** |
 | Selección de premisas<br><sub>sin los `@[simp]`, que simp ya tiene</sub> | 14,0 % cobertura | 11,7 % | mejora pequeña |
 | Banco de fidelidad<br><sub>banco de 24 · corrida registrada: muestra rápida de 8</sub> | 8/8 medidos: 7 juzgados y 1 control sin código<br><sub>juez: el modelo del sistema, no el calibrado del 29-10</sub> | — | **0 infieles** |
 | Nombres de los nodos generados<br><sub>447 identificadores, preguntados al entorno de Lean</sub> | 221 existen | — | **226 no son un término** |
@@ -1648,11 +1707,14 @@ tiene una rama `sin-grafo` que quita todo lo que viene del grafo. No se ha
 corrido: gasta API.
 
 **La vuelta hacia los modelos no existe.** Tras el veredicto el sistema
-escribía tres cosas, y ninguna cierra un lazo: un registro de experiencia que
-nadie lee y que no se guarda en disco; una «táctica aprendida» que es la
+escribía tres cosas, y ninguna cerraba un lazo: un registro de experiencia que
+nadie lee y que no se guarda en disco; una «táctica aprendida» que era la
 táctica por defecto del área, no la que cerró la prueba; y el 👍 o 👎 del
-alumno, que cambia un registro de esa misma memoria. El único camino cerrado
-es el del decisor, y lo lanza una persona: se graba una campaña, se mide, y el
+alumno, que cambiaba un registro de esa misma memoria. Las dos últimas se
+quitaron el 27-12-2026. En su lugar, el sistema guarda la prueba verificada y
+la persona dice si responde a su pregunta: eso sí se lee
+([§5](#otro-intento-un-aviso-y-memoria)), pero por pregunta, no por concepto. El único camino cerrado que alcanza al grafo es el
+del decisor, y lo lanza una persona: se graba una campaña, se mide, y el
 decisor lee la cifra. Nada de lo que Lean decide cambia el grafo curado.
 
 **La vuelta hacia el alumno sí, desde el 10-11-2026: lo que Lean usó,
@@ -1768,7 +1830,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**2514 tests en 108 suites.** Los que más valen no comprueban que el código
+**2605 tests en 115 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -1863,6 +1925,11 @@ y existen 560 de 562.
 pruebas reales: contenido 0,6 % de cobertura, ofrecer siempre los 20 lemas más
 citados, 77 %. `sq_nonneg` no aparece en el enunciado ni tiene por qué — es una
 *herramienta*, no un concepto del que el problema hable. *(quitado)*
+
+**El llenado de huecos gastaba para nada que durase.** Cada cinco consultas, y antes de
+enseñar la respuesta, el sistema le pedía al modelo un concepto nuevo para el grafo. Lo que
+añadía se perdía al reiniciar, y el grafo solo crece por curación. *(quitado el 27-12-2026,
+con los botones 👍/👎, que cambiaban un número que nadie leía)*
 
 **La red neuronal aprendió una constante.** El GNN + PPO se entrenó hasta el
 «100 % de precisión» sobre el objetivo «todo problema matemático → ASSIST», que
@@ -2014,8 +2081,8 @@ git clone https://github.com/metamatematico/Metamatematico---Razonamiento-Formal
 cd Metamatematico---Razonamiento-Formal-con-Lean
 pip install -r requirements.txt
 
-# Lean 4 + Mathlib
-lake update && lake build          # 20-30 min la primera vez
+# Lean 4 + Mathlib, en la versión que fija lakefile.toml (no hay que actualizarla)
+lake exe cache get && lake build   # 20-30 min la primera vez
 
 # la clave de API, en .env (gitignored)
 echo "ANTHROPIC_API_KEY=sk-..." > .env
@@ -2051,6 +2118,7 @@ nucleo/
     sesion.py             el REPL que no se apaga — la sesión, que busca
     cascada_sesion.py     las 12 tácticas sobre la sesión
     solver_cascade.py     la cascada y el TacticRanker que la ordena
+    busqueda_amplia.py    la última búsqueda: las mismas tácticas, en toda Mathlib
     premisas.py           qué lemas citar cuando la táctica desnuda no basta
   lazo/                   el lazo por pasos: mediador, proponentes, φ
   sintaxis/               el árbol de la consulta, antes de gastar nada
@@ -2070,7 +2138,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           262 teoremas Lean · 32 archivos
-tests/                    2514 tests en 108 suites
+tests/                    2605 tests en 115 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```
@@ -2079,11 +2147,14 @@ data/                     índices derivados (los grandes van en .gitignore)
 
 ## 13. Lo que no está
 
-**Sin respuesta todavía.** Si el vocabulario del paso 1 se traduce en más
-verificaciones. Es la única pregunta que necesita llamar al modelo, y está
-bloqueada por presupuesto. Lo que hay: en 8 casos fáciles apagar el núcleo
-entero no cambia ningún veredicto y el sistema completo tarda más — n=8 con
-efecto techo, no concluyente.
+**Sin respuesta todavía.**
+
+- Qué aporta el contexto que el grafo pone en el prompt de sistema: va en todas las
+  campañas y nunca se ha quitado para comparar ([§6](#6quinquies-el-grafo-y-los-modelos-la-ida-y-la-vuelta)).
+  Del vocabulario del paso 1 sí se sabe: 107 contra 107 en 285 consultas, no sube la tasa.
+- Si el modelo acierta más pensando más: siempre trabaja con esfuerzo bajo.
+- Cuánto suben de verdad los intentos de más y el aviso: la cifra sale de campañas ya
+  grabadas, no de correr el sistema con ellos.
 
 **Identificado y sin arreglar.**
 

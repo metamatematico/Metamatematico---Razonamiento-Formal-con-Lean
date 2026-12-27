@@ -167,6 +167,61 @@
    "nulo": null,
    "por_que_se_quito": "no revisaban la prueba de la persona: Lean comprobaba la formalización que escribía el modelo, y el veredicto sobre «tu prueba» era la opinión del modelo. Desde el 20-11-2026 lo hace de verdad «Revisar una demostración» (banco de verdad del 21-11: 0 afirmaciones falsas en 15 casos). Quitados el 21-11-2026 a petición del usuario («continúa con los pendientes»).",
    "codigo_en_el_commit": "b31c967"
+  },
+  {
+   "nombre": "llenado_de_huecos",
+   "que_hacia": "cada cinco consultas con modelo, y antes de devolver la respuesta, le pedía al modelo el concepto que uniría un patrón del grafo sin colímite; si Lean aceptaba su código y el nodo resultaba ser el colímite, entraba en el grafo en memoria",
+   "donde_estaba": "nucleo/core.py (_intentar_llenar_hueco y llenar_hueco_conceptual)",
+   "metrica": "lo que quedaba para la consulta siguiente",
+   "contra": "no hacerlo",
+   "real": null,
+   "nulo": null,
+   "por_que_se_quito": "gastaba una llamada al modelo y un compilado de Lean sin pasar por el decisor, la quinta respuesta esperaba a que terminase, y el nodo que añadiera se perdía al reiniciar: el grafo se reconstruye desde el código y lo cura una persona. De los 4 huecos del grafo de octubre, 2 no eran huecos. Los huecos se siguen calculando y enseñando en la pestaña Colímites. Quitado el 27-12-2026 a petición del usuario",
+   "codigo_en_el_commit": "b1610ea8"
+  },
+  {
+   "nombre": "pulgar_del_alumno",
+   "que_hacia": "los botones 👍 y 👎 del chat cambiaban el valor del último registro de experiencia en memoria",
+   "donde_estaba": "app.py y nucleo/core.py (apply_feedback)",
+   "metrica": "quién leía ese valor",
+   "contra": "guardar con la prueba si responde a lo que se preguntó",
+   "real": null,
+   "nulo": null,
+   "por_que_se_quito": "nadie lo leía, no se guardaba en disco y el clic en la respuesta recién dada se perdía, porque el botón dejaba de existir al repintar. Lo sustituye «¿Lo que comprobó Lean responde a lo que preguntaste?», que se guarda con la prueba y decide si se vuelve a servir (nucleo/memoria_de_pruebas.py). Quitado el 27-12-2026 a petición del usuario",
+   "codigo_en_el_commit": "b1610ea8"
+  },
+  {
+   "nombre": "tactica_aprendida",
+   "que_hacia": "tras una prueba verificada apuntaba una táctica por área, y en la consulta siguiente la ponía la primera en la cascada",
+   "donde_estaba": "nucleo/core.py (report_lean_result, _tactica_aprendida); la memoria sigue en nucleo/multi_agent/mes_bridge.py",
+   "metrica": "enunciados, de 191, en que cambia el orden de la cascada servida",
+   "contra": "la misma cascada sin ella",
+   "real": 0,
+   "nulo": 0,
+   "por_que_se_quito": "apuntaba la táctica por defecto del área y no la que cerró la prueba, así que solo podía aprender esa constante; además se perdía al reiniciar (data/lazos_del_carcaj_2026-11-10.json, partes B y C). Lo que ahora se aprende con el uso es la prueba entera y lo que la persona dice de ella (nucleo/memoria_de_pruebas.py). Quitado el 27-12-2026",
+   "codigo_en_el_commit": "b1610ea8"
+  },
+  {
+   "nombre": "familias_de_tacticas_nuevas",
+   "que_hacia": "siete familias de tácticas detrás de las de la cascada: grind, doce especialistas, reducción al absurdo, inducción, partir la meta, abrir las hipótesis y buscar contraejemplos con plausible",
+   "donde_estaba": "nunca se conectó; la medida se repite con scripts/busqueda_ampliada.py",
+   "metrica": "enunciados sin prueba, de 191, que se cierran con toda Mathlib importada",
+   "contra": "las tácticas de la cascada servida, con la misma Mathlib entera",
+   "real": 7,
+   "nulo": 7,
+   "por_que_se_quito": "entre todas cierran 5, y las cinco las cierran ya las de hoy; las 58 que plausible dejó sin decidir no son contraejemplos, y no halló ninguno (data/busqueda_ampliada_2026-12-27.json). Lo que sí añade cierres es buscar en toda Mathlib: busqueda_en_toda_mathlib. Medido el 27-12-2026",
+   "codigo_en_el_commit": "no llegó a servirse: el guion sigue en scripts/busqueda_ampliada.py"
+  },
+  {
+   "nombre": "tacticas_nuevas_en_el_revisor",
+   "que_hacia": "cinco tácticas más para decidir cada paso de la prueba de la persona: grind, field_simp y ring, gcongr, fun_prop y order",
+   "donde_estaba": "nunca se conectó; se repite con scripts/banco_revisor_generalidad.py --mas-tacticas",
+   "metrica": "pasos que se siguen, de 137, en los 19 casos del banco de generalidad",
+   "contra": "las tácticas del revisor de hoy, sobre las mismas lecturas grabadas",
+   "real": 70,
+   "nulo": 70,
+   "por_que_se_quito": "la regla, escrita antes de ver el total, pedía subir en desarrollo y en prueba: fueron 45 frente a 44 y 25 frente a 26. De las cinco solo actuó grind; gana dos pasos y pierde dos, comprobado repitiendo esos casos con el mismo código sin ella (data/banco_revisor_generalidad_*_2026-12-27_*_mas_tacticas.json). Medido el 27-12-2026",
+   "codigo_en_el_commit": "no llegó a servirse: la opción sigue en scripts/banco_revisor_generalidad.py"
   }
  ]
 }

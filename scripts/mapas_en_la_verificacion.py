@@ -10,8 +10,8 @@ LOS PARES. Cada caso corre dos veces, intercaladas: con la capacidad
 `mapas_de_mathlib_en_el_prompt` (el sistema tal como sirve) y sin ella —el
 cuchillo fino: solo se apagan los mapas; carcaj, imports, reparacion, revision
 y cascada siguen igual—. Cada brazo en su propio Nucleo, para que la memoria
-de uno no cuente en el otro, y sin el llenado de huecos, que cambiaria el
-grafo entre consultas.
+de uno no cuente en el otro. (Cuando se corrio, apagaba ademas el llenado de
+huecos, que cambiaba el grafo entre consultas; se quito el 27-12-2026.)
 
 LOS CASOS, fijados antes de medir: las preguntas en español donde los mapas
 CAMBIAN el prompt —donde no, los dos brazos son la misma ejecucion y solo
@@ -120,9 +120,6 @@ async def _nucleo(clave: str):
     if getattr(n._llm.config, "model", "") != MODELO:
         raise SystemExit("no se pudo fijar el modelo %s" % MODELO)
 
-    async def _nada():
-        return None
-    n._intentar_llenar_hueco = _nada      # sin cambiar el grafo entre consultas
     return n
 
 

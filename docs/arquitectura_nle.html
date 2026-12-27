@@ -271,7 +271,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
     262 teoremas Lean · 0 sorry<br>
-    2514 tests · 108 suites
+    2605 tests · 115 suites
   </p>
 </nav>
 
@@ -315,7 +315,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
       <div><div class="n">262</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">2514</div><div class="l">tests en verde</div></div>
+      <div><div class="n">2605</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -974,6 +974,7 @@ svg .sLine{stroke:var(--muted); fill:none}
           <tr><td>bloque estructural<span class="sub">los mismos campos, rotulados, en el prompt de formalización</span></td><td><span class="pill a">no</span></td><td><code>contexto_estructural_en_el_prompt</code></td><td>sin evidencia — el decisor lo deja fuera</td></tr>
           <tr><td>lo que Lean usó, en el grafo<span class="sub">las constantes del enunciado y de la prueba, llevadas a los nodos que denotan: es lo que ve el alumno</span></td><td><span class="pill v">sí · desde el 10-11</span></td><td><code>lo_que_lean_uso_en_el_grafo</code><span class="sub">no compite por verificar más: decide qué se enseña</span></td><td>Lean conoce las 368 anclas con su nombre: 363 vuelven a su nodo y 5 son tipos de número (<a href="#decodificacion">§23</a>)</td></tr>
           <tr><td><strong>sesión de Lean</strong><span class="sub">la cascada, sobre la sesión viva</span></td><td><span class="pill v">sí · desde el 21-09</span></td><td><code>cascada_por_estado</code></td><td class="mono">mismos 9 cierres<br>fallos: 276 s → 40,4 s</td></tr>
+          <tr><td><strong>última búsqueda</strong><span class="sub">las mismas tácticas, con toda Mathlib, tras todos los intentos</span></td><td><span class="pill v">sí · desde el 27-12</span></td><td><code>busqueda_en_toda_mathlib</code></td><td class="mono">12 vs 5 cierres de 368</td></tr>
           <tr><td><strong>lazo por pasos</strong><span class="sub">mediador, proponentes, φ</span></td><td><span class="pill a">no</span></td><td><code>lazo_por_pasos</code></td><td>construido; su puerta con modelo no se ha corrido (<a href="#lazo">§19</a>)</td></tr>
         </tbody>
       </table>
@@ -3376,7 +3377,7 @@ nodos que alcanza la lógica            <b>366 de 367</b></pre>
           <tr><td><span class="pill">falta un módulo</span></td><td>se repara el encabezado y se reintenta, <strong>hasta tres rondas</strong></td></tr>
           <tr><td><span class="pill">un error que sigue</span></td><td>se compila otra vez con <code>import Mathlib</code> <strong>entero</strong>, antes de gastar en la revisión; si así compila, la consulta sigue con Mathlib entero, cascada incluida</td></tr>
           <tr><td><span class="pill">error semántico</span></td><td>el error estructurado vuelve al modelo, <strong>máximo 2 rondas</strong>; si lo que escribe el modelo da error, se prueba otra vez con Mathlib entero</td></tr>
-          <tr><td><span class="pill">queda un <code>sorry</code></span></td><td>entra la cascada de 12 tácticas; si cierra <strong>todos</strong>, la prueba compuesta se compila entera y el veredicto sale de ella</td></tr>
+          <tr><td><span class="pill">queda un <code>sorry</code></span></td><td>entra la cascada de 12 tácticas; si cierra <strong>todos</strong>, la prueba compuesta se compila entera y el veredicto sale de ella. Si no, y tampoco lo arregla otro intento del modelo, las mismas tácticas buscan una última vez con Mathlib entera</td></tr>
           <tr><td><span class="pill v">acepta el archivo</span></td><td>pasa directo al árbol de veredicto</td></tr>
         </tbody>
       </table>
@@ -4412,7 +4413,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <section id="tests">
     <div class="head"><span class="num">18</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>2 514 tests en 108 suites</strong>, verdes en los dos intérpretes
+    <p><strong>2 605 tests en 115 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>
@@ -5268,8 +5269,8 @@ constructor
         <thead><tr><th>qué se escribe</th><th>quién lo lee</th><th>¿cierra un lazo?</th></tr></thead>
         <tbody>
           <tr><td><strong>un registro de experiencia</strong><span class="sub">éxito o fracaso de cada consulta, en la memoria</span></td><td>Nadie. El camino servido no la consulta, y no se guarda en disco: el fichero de memoria es del 10-09.</td><td><span class="pill a">no</span></td></tr>
-          <tr><td><strong>la «táctica aprendida» del área</strong><span class="sub">la memoria de cada especialista</span></td><td>La cascada, como primera táctica. Pero lo que se apunta tras un éxito es la táctica por defecto del área, no la que cerró la prueba. Probado: antes de apuntar no devuelve nada; después devuelve <code>simp</code>, que es la de por defecto. Se pierde al reiniciar, y con el rankeador no cambia el orden en ninguno de los 191.</td><td><span class="pill a">no</span></td></tr>
-          <tr><td><strong>el 👍 o 👎 del alumno</strong></td><td>Cambia un registro de la primera memoria, que nadie lee.</td><td><span class="pill a">no</span></td></tr>
+          <tr><td><strong>la «táctica aprendida» del área</strong><span class="sub">quitada el 27-12</span></td><td>La leía la cascada, como primera táctica. Pero lo que se apuntaba tras un éxito era la táctica por defecto del área, no la que cerró la prueba. Se perdía al reiniciar, y con el rankeador no cambiaba el orden en ninguno de los 191.</td><td><span class="pill a">no</span></td></tr>
+          <tr><td><strong>la prueba verificada y lo que la persona dice de ella</strong><span class="sub">desde el 27-12: «¿responde a lo que preguntaste?», en vez del 👍 o 👎, que nadie leía</span></td><td>El sistema, si la pregunta se repite: Lean comprueba otra vez la prueba guardada; con un «no», esa prueba no se vuelve a dar y al modelo se le dice qué enunciado no era.</td><td><span class="pill v">sí</span><span class="sub">por pregunta; no por el grafo</span></td></tr>
           <tr><td><strong>la grabación de una campaña</strong><span class="sub">códigos y veredictos, en <code>data/</code></span></td><td>Las mediciones, y de ellas el decisor, en cada consulta (<a href="#decisor">§13</a>).</td><td><span class="pill v">sí</span><span class="sub">lo lanza una persona</span></td></tr>
           <tr><td><strong>lo que Lean usó, decodificado al grafo</strong><span class="sub">desde el 10-11: los nodos del enunciado y de la prueba, en la traza de cada consulta</span></td><td>El alumno, en el panel y en el dibujo de su consulta. La traza la lee el informe de curación. Ningún modelo (<a href="#decodificacion">§23</a>).</td><td><span class="pill v">sí</span><span class="sub">para el alumno; no para los modelos</span></td></tr>
         </tbody>
@@ -5281,8 +5282,9 @@ constructor
     existe vuelve con su pista del índice de Mathlib; el ERROR de la cabecera
     recortada vuelve como reintento con Mathlib entero; el SORRY va a la
     cascada (<a href="#lean">§11</a>, <a href="#cascada">§12</a>). Ninguna de
-    esas vueltas pasa por el grafo, y ninguna deja nada para la consulta
-    siguiente.</p>
+    esas vueltas pasa por el grafo. Desde el 27-12, si todo eso no basta, el
+    modelo lo intenta otra vez desde cero, hasta tres, y la prueba verificada queda para
+    cuando la pregunta se repita.</p>
 
     <h3>El lazo que sí pasaría por el grafo, medido antes de construirlo</h3>
 

@@ -32,7 +32,6 @@ import io
 import json
 import logging
 import os
-import threading
 import time
 from dataclasses import asdict, dataclass, field, fields
 from datetime import datetime
@@ -44,7 +43,7 @@ from nucleo.revisor import dependencias as dep
 from nucleo.revisor.formal import (Declaracion, Formal, enunciado, formalizar,
                                    religadas_en_el_enunciado)
 from nucleo.revisor import lectura as _lectura
-from nucleo.revisor.lectura import Lectura, leer
+from nucleo.revisor.lectura import Lectura, leer, paciencia
 
 #: con `getattr`: una app que ya corría y recarga este módulo sin recargar `lectura` no se cae
 es_corte_de_red = getattr(_lectura, "es_corte_de_red", lambda _e: False)
@@ -664,6 +663,9 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
     escribir esas citas como las dice el documento."""
     t0 = time.time()
     gasto = []
+    # una revisión dura horas: si se cae la red, se espera (27 de las 36 que no se
+    # pudieron hacer murieron por un corte; 27-12-2026)
+    paciencia(nucleo)
     if lectura is None:
         lectura = await leer(nucleo, texto, nombre)
         gasto.append(lectura.gasto)
@@ -1025,23 +1027,11 @@ def releer_sync(rev: dict, texto: str = "", nombre: str = "", **kw) -> Optional[
 
 
 def revisar_texto_sync(nucleo, texto: str, nombre: str = "", **kw) -> RevisionTexto:
-    """Para la página: en su propio hilo y con su propio bucle, SIN tope de
-    tiempo (el de `Nucleo._en_un_hilo` no corta: tira el resultado tras gastar)."""
+    """Para la página: en su propio hilo, con su propio bucle y sin tope de tiempo
+    (`nucleo/hilo.py`)."""
     return _en_su_hilo(lambda: revisar_texto(nucleo, texto, nombre, **kw))
 
 
 def _en_su_hilo(corrutina_de):
-    import asyncio
-    caja: dict = {}
-
-    def _corre():
-        try:
-            caja["r"] = asyncio.run(corrutina_de())
-        except Exception as e:                                  # noqa: BLE001
-            caja["e"] = e
-    h = threading.Thread(target=_corre, daemon=True)
-    h.start()
-    h.join()
-    if "e" in caja:
-        raise caja["e"]
-    return caja["r"]
+    from nucleo.hilo import en_su_hilo
+    return en_su_hilo(corrutina_de)

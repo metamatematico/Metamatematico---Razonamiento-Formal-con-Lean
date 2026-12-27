@@ -2,34 +2,31 @@
  "parte_c": {
   "C1_memoria_de_experiencias": {
    "se_escribe_en": [
-    "nucleo/core.py:1572",
-    "nucleo/core.py:3170",
-    "nucleo/core.py:1368"
+    "nucleo/core.py:1608",
+    "nucleo/core.py:3251",
+    "nucleo/core.py:1355"
    ],
    "se_guarda_en_disco_desde": [],
    "la_lee_el_camino_servido_desde": [],
    "veredicto": "se escribe en memoria, no se guarda y nada del camino servido la lee"
   },
   "C2_tactica_aprendida": {
-   "variable_que_se_apunta_como_la_que_funciono": "_domain_tactic",
-   "esa_variable_es_la_tactica_por_defecto_del_area": true,
-   "ejecutado": {
-    "area": "algebra",
-    "por_defecto_del_area": "simp",
-    "antes_de_apuntar": null,
-    "despues_de_apuntar": "simp"
-   },
-   "sobrevive_al_reinicio": false,
-   "veredicto": "apunta la táctica por defecto del área, no la que cerró; lo «aprendido» es esa misma constante, y se pierde al reiniciar"
+   "en_el_camino_servido": [],
+   "veredicto": "quitada el 27-12-2026: solo podía aprender la táctica por defecto del área (data/descartado.json)"
   },
-  "C3_pulgar_del_alumno": {
-   "cambia_un_registro_de_la_memoria": true,
-   "veredicto": "cambia un registro de la memoria de C1, que nadie lee"
+  "C3_opinion_de_la_persona": {
+   "se_guarda_en_disco": true,
+   "la_lee_el_camino_servido_desde": [
+    "nucleo/core.py:1372",
+    "nucleo/core.py:2432",
+    "nucleo/core.py:2838"
+   ],
+   "veredicto": "se guarda con la prueba: decide si se vuelve a servir para esa pregunta y qué enunciado no repetir. No llega al grafo"
   },
   "C4_escrituras_en_el_grafo_tras_el_veredicto": [],
   "C5_medicion_decisor": {
-   "capacidades": 17,
-   "con_evidencia_leida_de_fichero": 11,
+   "capacidades": 19,
+   "con_evidencia_leida_de_fichero": 13,
    "del_grafo": {
     "nombres_de_mathlib_en_el_prompt": "corre",
     "contexto_del_grafo_en_el_sistema": "corre",

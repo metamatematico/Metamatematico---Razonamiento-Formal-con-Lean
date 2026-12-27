@@ -581,6 +581,62 @@ CAPACIDADES: list[Capacidad] = [
             " enseña, y no se mide contra un nulo sino con la ida y vuelta por"
             " Lean de cada ancla (`data/lo_que_lean_uso_2026-11-10.json`)"),
     ),
+    # OTRO INTENTO, Y QUIÉN LO PIDE (27-12-2026). En 182 de los 191 parciales de
+    # la campaña del 29-10 el modelo dejaba la prueba entera en `sorry`: no se
+    # había equivocado, no lo había intentado. Volver a pedírselo desde cero es lo
+    # que más sube la tasa de todo lo medido. Con campañas ya grabadas sobre las
+    # mismas 392 consultas (`scripts/varios_intentos.py`).
+    Capacidad(
+        nombre="varios_intentos",
+        que_hace="si Lean no verifica, el modelo escribe la formalización otra vez"
+                 " desde cero, hasta tres intentos y con dos prompts distintos, y se"
+                 " entrega el mejor",
+        coste=LLAMADA,
+        donde="nucleo/core.py::_intentar · nucleo/intento.py",
+        evidencia=Evidencia(
+            fichero="varios_intentos_2026-12-27.json",
+            metrica="consultas verificadas y fieles, de 392",
+            ruta_real=("ordenes", "29-10 primero", "tres", "fieles"),
+            ruta_nulo=("ordenes", "29-10 primero", "uno", "fieles"),
+            contra="un solo intento"),
+    ),
+    # DÓNDE SE BUSCA, NO CON QUÉ. Siete familias de tácticas nuevas no cerraron nada que
+    # no cerraran las de hoy (`scripts/busqueda_ampliada.py`); las de hoy, con toda
+    # Mathlib importada, sí. Va detrás de todos los intentos y una sola vez, porque
+    # cargar Mathlib entera cuesta medio minuto.
+    Capacidad(
+        nombre="busqueda_en_toda_mathlib",
+        que_hace="si tras todos los intentos solo hay enunciados sin prueba, prueba"
+                 " las tácticas de la cascada con Mathlib entera, y no solo con los"
+                 " módulos de la consulta",
+        coste=COMPILADO,
+        donde="nucleo/core.py::_buscar_en_toda_mathlib · nucleo/lean/busqueda_amplia.py",
+        guarda=lambda ctx: ctx.hay_lean,
+        evidencia=Evidencia(
+            fichero="busqueda_en_toda_mathlib_2026-12-27.json",
+            metrica="pruebas sin hacer que se cierran, de las dos campañas",
+            ruta_real=("resumen", "con_toda_mathlib"),
+            ruta_nulo=("resumen", "la_servida"),
+            contra="la cascada con la cabecera recortada"),
+    ),
+    # EL JUEZ, DESPUÉS DE LEAN Y NO ANTES. `enunciado_primero` lo ponía delante,
+    # para rehacer el enunciado, y se quitó porque no llegó a actuar. Aquí solo
+    # mira lo que Lean ya verificó: si no le parece lo preguntado, pide otro
+    # intento y, si no hay nada mejor, se entrega lo mismo CON AVISO. Nunca puede
+    # quitar un resultado.
+    Capacidad(
+        nombre="aviso_de_fidelidad",
+        que_hace="un segundo modelo compara el teorema que Lean verificó con la"
+                 " pregunta: si ve una diferencia, avisa y pide otro intento",
+        coste=LLAMADA,
+        donde="nucleo/core.py::_dictamen · nucleo/fidelidad.py",
+        evidencia=Evidencia(
+            fichero="varios_intentos_2026-12-27.json",
+            metrica="consultas verificadas y fieles, de 392",
+            ruta_real=("ordenes", "29-10 primero", "tres_con_juez", "fieles"),
+            ruta_nulo=("ordenes", "29-10 primero", "tres", "fieles"),
+            contra="repetir solo cuando Lean no verifica"),
+    ),
     Capacidad(
         nombre="verificacion_con_lean",
         que_hace="formaliza el enunciado y lo verifica con Mathlib",

@@ -10,8 +10,12 @@ Componente L del sistema: Σ_t = (L, N_t, G_t, F)
 
 from __future__ import annotations
 
+import contextvars
+import copy
 import os
 import json
+import time
+import weakref
 from dataclasses import dataclass, field
 from typing import Optional, Any, AsyncIterator
 from enum import Enum, auto
@@ -45,6 +49,60 @@ def _parada_de_gemini(resp) -> Optional[str]:
         return None
     nombre = str(getattr(motivo, "name", motivo)).rpartition(".")[2]
     return "max_tokens" if nombre == "MAX_TOKENS" else nombre.lower()
+
+
+#: Esperas, en segundos, cuando no hay conexión con el proveedor. En las 98
+#: revisiones grabadas, 36 no se pudieron hacer, y 27 de ellas por un corte de
+#: red (27-12-2026): una revisión larga se perdía entera por unos segundos sin
+#: wifi. El SDK ya reintenta dos veces en menos de diez segundos; esto cubre los
+#: cortes de unos minutos. Solo se repite si la conexión no llegó a abrirse: esa
+#: petición no la vio nadie y no se cobra.
+#:
+#: En el chat, dos esperas cortas: quien pregunta está delante. Lo largo —revisar
+#: una prueba, recorrer un documento— pide `ESPERAS_LARGAS`.
+ESPERAS_SIN_RED = (5, 20)
+ESPERAS_LARGAS = (5, 20, 60, 120, 300)
+
+
+def _es_corte_de_red(e: BaseException) -> bool:
+    """¿No se llegó a CONECTAR? El SDK llama `APIConnectionError` también a un corte a
+    mitad de respuesta, y esa llamada pudo cobrarse: repetirla sería pagar dos veces.
+    Lo que los separa es la causa: `ConnectError` es que no se abrió la conexión."""
+    x, vistos = e, 0
+    while x is not None and vistos < 6:
+        if {c.__name__ for c in type(x).__mro__} & {"ConnectError", "ConnectTimeout"}:
+            return True
+        x, vistos = x.__cause__ or x.__context__, vistos + 1
+    return False
+
+
+def _con_paciencia(llamada, esperas=ESPERAS_SIN_RED):
+    """`llamada()`, y si no hay conexión, otra vez tras esperar."""
+    for s in esperas:
+        try:
+            return llamada()
+        except Exception as e:                                  # noqa: BLE001
+            if not _es_corte_de_red(e):
+                raise
+            logger.warning("sin conexión con el proveedor (%s); se reintenta en %d s",
+                           type(e).__name__, s)
+            time.sleep(s)
+    return llamada()
+
+
+@dataclass
+class _Estado:
+    """Con qué se llama al modelo: la configuración, el cliente del SDK ya
+    abierto y la conversación. Es de una SESIÓN, no del proceso."""
+    config: Any = None
+    client: Any = None
+    conversation: list = field(default_factory=list)
+    esperas: tuple = ESPERAS_SIN_RED
+
+
+#: {id del LLMClient: (referencia débil, _Estado)} de la sesión que corre
+_DE_ESTA_SESION: contextvars.ContextVar = contextvars.ContextVar(
+    "llm_de_esta_sesion", default=None)
 
 
 class LLMProvider(Enum):
@@ -205,7 +263,60 @@ Cuando expliques código Lean 4:
 
 Responde en el mismo idioma que el usuario."""
 
+    # EL MODELO, LA CLAVE Y LA CONVERSACIÓN SON DE CADA SESIÓN (27-12-2026).
+    #
+    # El `Nucleo` es uno para todas las pestañas y este cliente es uno para el
+    # núcleo. `reconfigure` cambiaba SU configuración, así que abrir el chat con
+    # Haiku mientras el Verificador revisaba un paper con Opus dejaba la
+    # revisión terminando con Haiku y con la otra clave, y la conversación del
+    # chat se mezclaba con la del documento. Comprobado con dos sesiones
+    # simuladas el 27-12-2026.
+    #
+    # Ahora `reconfigure` crea un estado nuevo y lo deja en el contexto de quien
+    # llama; los hilos lo heredan porque se lanzan con el contexto copiado
+    # (`nucleo/hilo.py`). El objeto sigue siendo el mismo, así que quien guarda
+    # una referencia —la cascada, el revisor, los consultores— no se entera.
+    # Sin estado propio (un guion, la consola) se usa el último configurado.
+    @property
+    def _estado(self) -> _Estado:
+        v = (_DE_ESTA_SESION.get() or {}).get(id(self))
+        return v[1] if v is not None and v[0]() is self else self._ultimo
+
+    @property
+    def config(self):
+        return self._estado.config
+
+    @config.setter
+    def config(self, valor) -> None:
+        self._estado.config = valor
+
+    @property
+    def _client(self):
+        return self._estado.client
+
+    @_client.setter
+    def _client(self, valor) -> None:
+        self._estado.client = valor
+
+    @property
+    def _conversation(self) -> list:
+        return self._estado.conversation
+
+    @_conversation.setter
+    def _conversation(self, valor) -> None:
+        self._estado.conversation = valor
+
+    @property
+    def esperas_sin_red(self) -> tuple:
+        """Cuánto espera esta sesión si se corta la red (ver `_con_paciencia`)."""
+        return self._estado.esperas
+
+    @esperas_sin_red.setter
+    def esperas_sin_red(self, valor) -> None:
+        self._estado.esperas = tuple(valor)
+
     def __init__(self, config: Optional[LLMConfig] = None):
+        self._ultimo = _Estado()
         self.config = config or LLMConfig()
         # EL ESTADO SE CREA AQUI, NO AL FINAL DE `_normalizar_config`.
         #
@@ -295,8 +406,17 @@ Responde en el mismo idioma que el usuario."""
         api_key: str,
         max_tokens: int = 1024,
     ) -> None:
-        """Cambiar proveedor/modelo/key en caliente (llamado desde Streamlit)."""
-        prev_provider = self.config.provider
+        """Con qué modelo y con qué clave llama ESTA sesión (ver `_estado`)."""
+        previo = self._estado
+        mia = (_DE_ESTA_SESION.get() or {}).get(id(self)) is not None
+        nuevo = _Estado(config=copy.copy(previo.config))
+        # La conversación sigue si es la de esta sesión y no cambia el proveedor
+        # (los formatos son incompatibles); la de otra pestaña no se hereda.
+        if mia and provider == previo.config.provider:
+            nuevo.conversation = previo.conversation
+        _DE_ESTA_SESION.set({**(_DE_ESTA_SESION.get() or {}),
+                             id(self): (weakref.ref(self), nuevo)})
+        self._ultimo = nuevo
         self.config.provider  = provider
         self.config.model     = model
         # EL CAMPO MANDA (27-11-2026). Era `api_key or self.config.api_key`: con
@@ -307,10 +427,6 @@ Responde en el mismo idioma que el usuario."""
         # proveedor ACTIVO ya la hace `_effective_api_key`.
         self.config.api_key   = api_key or ""
         self.config.max_tokens = max_tokens
-        self._client = None  # forzar re-init del cliente
-        # Si cambia el proveedor, limpiar conversacion (formatos incompatibles)
-        if provider != prev_provider:
-            self._conversation.clear()
 
     def _effective_api_key(self) -> str:
         """Retorna la API key efectiva: config > variable de entorno."""
@@ -457,10 +573,13 @@ Responde en el mismo idioma que el usuario."""
                     # streaming. `get_final_message()` devuelve el mismo Message
                     # que `create` (contenido, uso, stop_reason); los topes de
                     # siempre siguen por `create`, como estaban.
-                    with client.messages.stream(**_pide) as _flujo:
-                        resp = _flujo.get_final_message()
+                    def _por_flujo():
+                        with client.messages.stream(**_pide) as _flujo:
+                            return _flujo.get_final_message()
+                    resp = _con_paciencia(_por_flujo, self.esperas_sin_red)
                 else:
-                    resp = client.messages.create(**_pide)
+                    resp = _con_paciencia(lambda: client.messages.create(**_pide),
+                                          self.esperas_sin_red)
                 # resp.content mezcla bloques: con pensamiento adaptativo (activo
                 # por defecto en Sonnet 5 / Opus 5) el primero es un ThinkingBlock
                 # sin atributo .text. Hay que buscar el bloque de tipo "text".
@@ -483,7 +602,7 @@ Responde en el mismo idioma que el usuario."""
                 for msg in self._historia(sin_historial):
                     role = "user" if msg.role == LLMRole.USER else "model"
                     contents.append({"role": role, "parts": [{"text": msg.content}]})
-                resp = client.models.generate_content(
+                resp = _con_paciencia(lambda: client.models.generate_content(
                     model=model_name,
                     contents=contents,
                     config=gtypes.GenerateContentConfig(
@@ -491,7 +610,7 @@ Responde en el mismo idioma que el usuario."""
                         max_output_tokens=_tope,
                         temperature=self.config.temperature,
                     ),
-                )
+                ), self.esperas_sin_red)
                 content = resp.text or ""
                 parada = _parada_de_gemini(resp)
                 uso = getattr(resp, "usage_metadata", None)
@@ -502,12 +621,12 @@ Responde en el mismo idioma que el usuario."""
             elif provider == LLMProvider.GROQ:
                 messages = [{"role": "system", "content": sys_prompt}] + \
                            [m.to_dict() for m in self._historia(sin_historial)]
-                resp = client.chat.completions.create(
+                resp = _con_paciencia(lambda: client.chat.completions.create(
                     model=model_name,
                     messages=messages,
                     max_tokens=_tope,
                     temperature=self.config.temperature,
-                )
+                ), self.esperas_sin_red)
                 content = resp.choices[0].message.content or ""
                 parada = _parada_compatible(resp)
                 if resp.usage:
@@ -526,7 +645,8 @@ Responde en el mismo idioma que el usuario."""
                 )
                 if "reasoner" not in model_name:
                     kwargs["temperature"] = self.config.temperature
-                resp = client.chat.completions.create(**kwargs)
+                resp = _con_paciencia(lambda: client.chat.completions.create(**kwargs),
+                                      self.esperas_sin_red)
                 content = resp.choices[0].message.content or ""
                 parada = _parada_compatible(resp)
                 if resp.usage:

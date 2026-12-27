@@ -1580,7 +1580,7 @@ with tab_estado:
     # busca el patron `"Tests", "N", "M suites"` con una regex, y un f-string
     # no encaja, asi que el test pasaba a saltarse en silencio. Una cifra
     # viva que apaga su propio control es peor que una literal vigilada.
-    col3.metric("Tests", "2514", "108 suites")
+    col3.metric("Tests", "2605", "115 suites")
     col4.metric("Categorías matemáticas", "14", "4 niveles jerárquicos")
 
 
@@ -1771,10 +1771,7 @@ with tab_colim:
             "toca un nodo vecino de uno de ellos, el compuesto y sus componentes "
             "entran en el contexto que se le pasa al modelo "
             "(`contexto_del_grafo_en_el_sistema`, que corre sin medir).\n"
-            "3. Cada 5 consultas con modelo, después de responder, le pide al "
-            "modelo el concepto que falta en el hueco con más co-conos y Lean lo "
-            "comprueba. **Gasta una llamada al modelo y un compilado de Lean, y no "
-            "está en el catálogo del decisor.**"
+            "3. El grafo no cambia con las consultas: lo cura una persona."
             % (_compuestos, "nodo" if _compuestos == 1 else "nodos"))
 
         st.divider()
@@ -1862,11 +1859,8 @@ with tab_colim:
         st.caption(
             "Patrones con co-conos pero **ninguno minimal**: el colímite no existe en el grafo. "
             "No son errores — señalan dónde falta el concepto que unifica las componentes, "
-            "o una arista de orden en la base estructural. Lo que el sistema hace con ellos: "
-            "cada 5 consultas con modelo, después de responder, le pide al modelo el "
-            "concepto que falta en el hueco con más co-conos y Lean lo comprueba; si no "
-            "verifica, el hueco sigue abierto. Ese paso gasta una llamada al modelo y un "
-            "compilado de Lean, y no está en el catálogo del decisor."
+            "o una arista de orden en la base estructural. El sistema solo los enseña: "
+            "llenarlos es cosa de quien cura el grafo."
         )
         if not _em["huecos"]:
             st.success("Sin huecos: todo patrón de convergencia tiene su co-cono límite.")

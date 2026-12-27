@@ -28,17 +28,11 @@ from nucleo.core import Nucleo
 
 
 def _trivial(code: str) -> bool:
-    """Llama al detector, que vive dentro de `_math_via_lean`."""
-    import inspect
-    import re as _re
-    fuente = inspect.getsource(Nucleo._math_via_lean)
-    ini = fuente.index("def _is_trivial_lean")
-    fin = fuente.index("if _is_trivial_lean(lean_code):")
-    cuerpo = "\n".join(l[8:] if l.startswith(" " * 8) else l
-                       for l in fuente[ini:fin].splitlines())
-    ns: dict = {}
-    exec(cuerpo, {"re": _re}, ns)
-    return ns["_is_trivial_lean"](code)
+    """El detector que usa el camino servido (`nucleo/lean/forma.py`)."""
+    from nucleo import core
+    from nucleo.lean.forma import es_trivial
+    assert core._is_trivial_lean is es_trivial, "el camino servido usa otro detector"
+    return es_trivial(code)
 
 
 # ---------------------------------------------------------------------------
@@ -104,7 +98,7 @@ class TestElReintentoNoCambiaDeTema:
         """
         import ast
         import inspect
-        fuente = inspect.getsource(Nucleo._math_via_lean)
+        fuente = inspect.getsource(Nucleo._un_intento)
         arbol = ast.parse("if True:" + chr(10) + fuente)
         for nodo in ast.walk(arbol):
             if (isinstance(nodo, ast.Assign)
@@ -152,16 +146,12 @@ class TestRefutacion:
 
     @staticmethod
     def _detector():
-        import re as _re
-
-        def _p(code):
-            # Misma logica que `_prueba_algo` en `_math_via_lean`: fuera
-            # comentarios, y sin anclar en inicio de linea.
-            limpio = _re.sub(r"/-[\s\S]*?-/", " ", code)
-            limpio = _re.sub(r"--[^\n]*", " ", limpio)
-            return bool(_re.search(r"\b(theorem|lemma|example)\b[\s\S]*?:=",
-                                   limpio))
-        return _p
+        # el de verdad, y no una copia de su lógica (27-12-2026: salió de
+        # `_math_via_lean` a `nucleo/lean/forma.py`)
+        from nucleo import core
+        from nucleo.lean.forma import prueba_algo
+        assert core._prueba_algo is prueba_algo
+        return prueba_algo
 
 
     NO_PRUEBAN = [
