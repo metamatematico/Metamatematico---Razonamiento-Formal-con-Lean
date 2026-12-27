@@ -1,0 +1,11 @@
+# El proyecto de Lean de Metamatemático: la biblioteca MetamathProver, sobre Mathlib.
+name = "metamath_prover"
+version = "0.1.0"
+defaultTargets = ["MetamathProver"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+
+[[lean_lib]]
+name = "MetamathProver"

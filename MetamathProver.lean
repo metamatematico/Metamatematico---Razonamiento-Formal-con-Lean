@@ -1,4 +1,4 @@
--- This module serves as the root of the `MetamathProver` library.
+-- La raíz de la biblioteca `MetamathProver`: importa todo lo que compila `lake build`.
 --
 -- MATHEMATICAL FOUNDATIONS
 -- ========================

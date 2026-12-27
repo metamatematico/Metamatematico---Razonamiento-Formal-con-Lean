@@ -1357,12 +1357,12 @@ Todas sin API salvo las dos últimas, y las campañas que graban lo que formaliz
        (51 teoremas y 2 instancias; las otras 10 son definiciones, que
         fijan la noción y no demuestran nada)
     0  sorry en todo el corpus (preguntado al compilador, no con grep)
-  439  teoremas en 40 archivos Lean
+  262  teoremas en 32 archivos Lean
 ```
 
 `collectAxioms` confirma que ninguna constante depende de `sorryAx`.
 
-Esos 439 teoremas son los **generales**: valen para cualquier grafo y se
+Esos 262 teoremas son los **generales**: valen para cualquier grafo y se
 prueban una vez. No dicen si *este* nodo es colímite de *este* patrón en el
 grafo de hoy, que es una afirmación sobre una instancia finita — y por finita,
 **decidible**. Para eso está la confirmación con el kernel:
@@ -2069,7 +2069,7 @@ nucleo/
     grafo_curado.py       el grafo curado a solas, que miden los tests
 
 scripts/                  cada medición, con su método en el docstring
-MetamathProver/           439 teoremas Lean · 40 archivos
+MetamathProver/           262 teoremas Lean · 32 archivos
 tests/                    2465 tests en 107 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
