@@ -1,0 +1,1126 @@
+{
+ "que_es": "160 mensajes de los que se le escriben al chat, con lo que pide cada uno (`nucleo/peticion.py`) y si hay un archivo cargado. `parte`: las reglas se ajustaron con «desarrollo» y se midieron una vez con «prueba» (75 de 76; el que fallaba se arregló después). Las dos mitades las escribió quien escribió las reglas: dicen que las reglas hacen lo que se quiso, no con qué frecuencia aciertan con otra persona. `camino_antes`: por dónde iba hasta el 28-12-2026 —lean, conversa, revisar o visual—.",
+ "escritas": "2026-12-28",
+ "peticiones": [
+  {
+   "texto": "¿Puedes leer un PDF?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿En qué idiomas puedo preguntarte?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué puedes hacer?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "What can you do?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Quiero saber si dándote un paper puedes verificar si las pruebas son correctas o no",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué hace el Verificador?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Para qué sirve este programa?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "que sabes hacer",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué modelos puedo usar?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Ayuda",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Cómo funciona este sistema?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Aceptas fotos de mis apuntes?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Cuánto cuesta revisar un documento?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "si te paso un archivo de latex puedes revisar las demostraciones?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué significa que salga VERIFICADO?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Cómo te uso para revisar mi tesis?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Can you check the proofs in a paper if I upload it?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Puedes equivocarte?",
+   "con_archivo": false,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Oriéntame para probar que un grupo de orden primo es cíclico",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "No me des la solución, solo una idea para demostrar que √2 es irracional",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "una pista por favor",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué estrategia seguirías para demostrar el teorema de Bolzano?",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Ayúdame a demostrar que la suma de dos pares es par sin decirme la respuesta",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "me das una ayudita para empezar este ejercicio: probar que n^2+n es par",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Por dónde empiezo para probar que hay infinitos primos?",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cómo empezarías la demostración de la desigualdad de Cauchy-Schwarz?",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Give me a hint to prove that every finite integral domain is a field",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Dame una pista para demostrar el teorema de Lagrange",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "necesito una idea para demostrar que Z no es denso en R, no la prueba completa",
+   "con_archivo": false,
+   "pide": "pista",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿De dónde sale ese 2k?",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Explícalo más sencillo",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "No entendí lo que dijiste de los cosets",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué usaste para pasar de la tercera a la cuarta línea?",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Por qué en el segundo paso divides entre 2?",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Puedes explicar con más detalle el paso 2?",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Por qué puedes suponer que son coprimos en ese paso?",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "I don't understand step 3",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "No entiendo el paso 3 de la prueba anterior",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "me perdí en la segunda línea",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Explícame otra vez la última parte",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "no me queda claro el paso donde usas inducción",
+   "con_archivo": false,
+   "pide": "paso",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "ventajas de la integral de Lebesgue frente a la de Riemann",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cuál es la diferencia entre conjunto abierto y cerrado?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "diferencia entre supremo y maximo",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "What is the difference between a group and a monoid?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿En qué se diferencian continuidad y continuidad uniforme?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué diferencia hay entre un anillo y un cuerpo?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Es lo mismo compacto que cerrado y acotado?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué relación hay entre los espacios de Banach y los de Hilbert?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Compara la convergencia puntual con la uniforme",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cuáles son las diferencias entre ZFC y la teoría de tipos?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Para qué sirve el teorema de Bolzano?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "historia del axioma de elección",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cómo se le ocurrió a Cantor la diagonal?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Quién demostró el último teorema de Fermat?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "What is the intuition behind compactness?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Cuál es la intuición detrás del lema de Zorn?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿De dónde viene el nombre de anillo?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Por qué hace falta la hipótesis de compacidad en Heine-Borel?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué pasa si quitamos la hipótesis de continuidad?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Por qué se necesita que f sea acotada en ese teorema?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué aplicaciones tiene la teoría de grupos?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Por qué es importante el teorema de Galois?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Give me an exercise about metric spaces",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Ponme un ejercicio de inducción",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Me puedes hacer un examen de álgebra lineal?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "propon ejercicios sobre limites",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Invéntate un problema fácil de divisibilidad",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Quiero practicar demostraciones por contradicción",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Dame tres problemas de teoría de grupos para practicar",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué libro me recomiendas para aprender topología?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Recomiéndame un orden para estudiar análisis real",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué opinas de la hipótesis de Riemann?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué piensas del intuicionismo?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Qué debo saber antes de estudiar teoría de Galois?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué tema me conviene estudiar después de grupos?",
+   "con_archivo": false,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Is my proof correct? Let n be even.",
+   "con_archivo": false,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Está bien mi demostración? Sea n par, n = 2k, entonces n^2 = 4k^2 es par.",
+   "con_archivo": false,
+   "pide": "revisar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Corrige mi demostración: todo primo es impar porque...",
+   "con_archivo": false,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Ves algún fallo en este argumento? Por inducción, todos los caballos son del mismo color.",
+   "con_archivo": false,
+   "pide": "revisar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Es correcta esta prueba? Supongamos √2 = p/q...",
+   "con_archivo": false,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Dónde está el error en esta demostración de que 1 = 2?",
+   "con_archivo": false,
+   "pide": "revisar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Revisa mi razonamiento: si a divide a b y b divide a c, a divide a c",
+   "con_archivo": false,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Sea G un grupo. La diferencia entre dos elementos del centro está en el centro.",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Encuentra un contraejemplo de que toda función continua es derivable",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Calcula el resto de 2^100 entre 7",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cuánto es 127 + 458?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Puedes demostrar que hay infinitos primos?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Por qué la raíz de 2 es irracional?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Es 91 primo?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Resuelve x^2 - 5x + 6 = 0",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Explica paso a paso por qué la suma de los ángulos de un triángulo es 180",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Quiero que me demuestres la desigualdad triangular",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Buenas, me ayudas a demostrar que 3 divide a n^3 - n?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Dame un ejemplo de un grupo no abeliano",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Dos conjuntos con la misma diferencia simétrica con A son iguales",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Por qué todo cuerpo es un dominio íntegro?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "¿Es verdad que todo grupo de orden 4 es abeliano?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Demuestra que la raíz de 2 es irracional",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Podrías probar el teorema de Lagrange?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Can you prove that there are infinitely many primes?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Existe un primo par?",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "La diferencia de dos cuadrados consecutivos es impar",
+   "con_archivo": false,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "conversa"
+  },
+  {
+   "texto": "Define espacio compacto",
+   "con_archivo": false,
+   "pide": "definir",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué es un grupo?",
+   "con_archivo": false,
+   "pide": "definir",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Explícame qué es un funtor",
+   "con_archivo": false,
+   "pide": "definir",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Enuncia el teorema de Tychonoff",
+   "con_archivo": false,
+   "pide": "enunciar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué dice el teorema de Rolle?",
+   "con_archivo": false,
+   "pide": "enunciar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Hazme un resumen del documento",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué demuestra este artículo?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Dime las ideas más importantes",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿De qué trata?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cuál es el resultado principal?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "resume este paper",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Summarize this paper",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Es publicable?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Está bien escrita la introducción?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "What do you think of it?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué mejorarías del texto?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Dime qué piensas de lo escrito en este paper",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Es original esto?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué te parece?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué significa la notación del principio?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Dónde usa la hipótesis de compacidad?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cuántos teoremas tiene?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué necesito saber para leerlo?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué teoremas usa la prueba del Teorema 5?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Explícame la figura 2",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿El Lema 2 se usa en algún sitio?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué dice el Teorema 3?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Dame un ejemplo de la definición 2",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué parte es la más difícil?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Tradúceme el resumen al inglés",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cómo define el autor una señal?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Qué es el soporte?",
+   "con_archivo": true,
+   "pide": "conversar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "No entiendo la demostración del Teorema 3",
+   "con_archivo": true,
+   "pide": "paso",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿De dónde sale la última igualdad del Teorema 2?",
+   "con_archivo": true,
+   "pide": "paso",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Por qué dice que es inmediato en el Corolario 4?",
+   "con_archivo": true,
+   "pide": "paso",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Explícame el segundo paso de la prueba del Lema 1",
+   "con_archivo": true,
+   "pide": "paso",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Dame una pista para demostrar el Teorema 3 yo solo",
+   "con_archivo": true,
+   "pide": "pista",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Comprueba si el Teorema 5 está bien",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Está bien demostrado el Teorema 2?",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Son correctas las demostraciones?",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Verifica las pruebas de este documento",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "detecta fallos en el documento",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "revisar"
+  },
+  {
+   "texto": "¿Puedes verificar si las pruebas son correctas?",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Check whether the proofs are correct",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Hay algún error en el Lema 1?",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Revisa la prueba del Teorema 3",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "desarrollo",
+   "camino_antes": "revisar"
+  },
+  {
+   "texto": "Encuentra los errores",
+   "con_archivo": true,
+   "pide": "revisar",
+   "parte": "prueba",
+   "camino_antes": "revisar"
+  },
+  {
+   "texto": "Dame una demostración del Lema 2",
+   "con_archivo": true,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Prove Theorem 2",
+   "con_archivo": true,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Puedes demostrar el Corolario 4?",
+   "con_archivo": true,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Formaliza el Teorema 1",
+   "con_archivo": true,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Prueba el Lema 1 de otra forma",
+   "con_archivo": true,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Demuestra el Teorema 3",
+   "con_archivo": true,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Demuestra en Lean el Teorema 3",
+   "con_archivo": true,
+   "pide": "demostrar",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "Demuestra que la suma de dos pares es par",
+   "con_archivo": true,
+   "pide": "demostrar",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Puedes leer las figuras?",
+   "con_archivo": true,
+   "pide": "sistema",
+   "parte": "desarrollo",
+   "camino_antes": "lean"
+  },
+  {
+   "texto": "¿Cuánto texto lees de mi archivo?",
+   "con_archivo": true,
+   "pide": "sistema",
+   "parte": "prueba",
+   "camino_antes": "lean"
+  }
+ ]
+}

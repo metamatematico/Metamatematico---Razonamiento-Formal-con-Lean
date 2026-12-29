@@ -254,22 +254,6 @@ st.markdown(
 st.divider()
 
 
-# ─── Extracción de texto ──────────────────────────────────────────────────────
-
-def _extract_pdf(data: bytes) -> str:
-    try:
-        import fitz
-        doc = fitz.open(stream=data, filetype="pdf")
-        pages_text = [page.get_text("text") for page in doc]
-        doc.close()
-        # sin la cabecera y el pie de cada página (29-11-2026): de cualquier revista, no
-        # solo los en MAYÚSCULAS del paper modelo, que ya quitaba `de_texto`
-        from nucleo.revisor.pruebas_del_documento import sin_cabeceras_de_paginas
-        return "\n\n".join(sin_cabeceras_de_paginas(pages_text))
-    except Exception as e:
-        return f"[Error al leer el PDF: {e}]"
-
-
 _LATEX_ENVS = re.compile(
     r'\\begin\{(theorem|Theorem|lemma|Lemma|proposition|Proposition|'
     r'corollary|Corollary|definition|Definition|proof|Proof|'
@@ -299,9 +283,8 @@ def _strip_latex(tex: str) -> str:
 
 
 def _is_latex_content(text: str) -> bool:
-    markers = [r'\begin{', r'\end{', r'\frac', r'\forall', r'\exists',
-               r'\mathbb', r'\mathcal', r'\sum', r'\prod', r'\int']
-    return any(m in text for m in markers)
+    from nucleo.revisor.pruebas_del_documento import es_latex
+    return es_latex("", text)
 
 
 # ─── Nucleo — compartido con app.py via cache_resource ────────────────────────
@@ -426,6 +409,122 @@ def _es_codigo_lean(texto: str, ext: str) -> bool:
         bool(_re.search(r"(?m)^\s*import\s+Mathlib", texto or ""))
 
 
+def _clave_de_la_hoja(clave: str, hoja) -> str:
+    """La del recuadro donde se corrigen: otra en cuanto cambian, para que enseñe las de ahora."""
+    import hashlib
+    return "_rev_hoja_texto_%s_%s" % (clave[:10], hashlib.sha1(
+        hoja.para_corregir().encode("utf-8")).hexdigest()[:8])
+
+
+def _clave_de_usarlas(clave: str) -> str:
+    """La de la casilla con que la persona dice que las comparó."""
+    return "_rev_hoja_usar_%s" % clave[:10]
+
+
+def _tabla_de_definiciones(definiciones: list) -> None:
+    """Cada definición aceptada, al lado de la frase del documento, y lo que conviene mirar."""
+    from nucleo.revisor import presentar as _pre
+    for d in definiciones:
+        if not d.get("aceptada"):
+            continue
+        izq, der = st.columns([0.42, 0.58])
+        izq.text(d.get("frase") or "— sin frase del documento")
+        der.code(d.get("lean") or "", language="lean", wrap_lines=True)
+        for a in _pre.avisos_de_definicion(d):
+            der.caption("⚠️ %s" % a)
+
+
+def _pinta_definiciones(estado: dict, clave: str, sin_modelo: bool, limpio, escribe,
+                        apunta) -> None:
+    """Las definiciones del documento en Lean, para compararlas y corregirlas antes de seguir
+    (28-12-2026). `limpio()`: el texto del documento; `escribe(nucleo)`: pedirlas al modelo;
+    `apunta(hoja)`: guardarlas en la sesión.
+
+    SOLO SI SE PIDEN Y SE COMPARAN: que digan lo mismo que el texto no lo comprueba nadie, y en la
+    medida (`hoja.MEDIDA`) no se vio que con ellas vaya mejor."""
+    from nucleo.revisor import hoja as _hoja
+    from nucleo.revisor import presentar as _pre
+    with st.container(border=True):
+        st.markdown("#### Las definiciones de tu documento, en Lean")
+        if estado.get("hoja_error"):
+            st.warning("%s. Puedes volver a intentarlo; sin ellas, lo que tu documento define entra "
+                       "en Lean como un nombre sin definición." % estado["hoja_error"].rstrip("."))
+        if not estado.get("hoja"):
+            st.caption("**Es opcional.** Lo que tu documento define y Mathlib no tiene entra en Lean "
+                       "como un nombre sin definición, y Lean solo puede ver cómo encajan los pasos. "
+                       "Si lo pides, el modelo escribe esas definiciones en Lean, una vez para todas "
+                       "las pruebas (de una a tres llamadas), y tú las comparas con tu texto. Con "
+                       "ellas el sistema no añade hechos suyos, y lo que las tácticas no deciden lo "
+                       "intenta demostrar el modelo.\n\n"
+                       "No se hace solo porque no está demostrado que vaya mejor: %s." % _hoja.medida())
+            if st.button("📐 Escribir las definiciones de mi documento",
+                         key="_rev_hoja_%s" % clave[:10], disabled=sin_modelo):
+                with st.spinner("Escribiendo las definiciones y comprobándolas en Lean: carga "
+                                "Mathlib entera, tarda unos minutos…"):
+                    escribe(_nucleo_listo())
+                st.rerun()
+            return
+        h = _hoja.Hoja.de_dict(estado["hoja"])
+        ds = h.definiciones()
+        bien, mal = [d for d in ds if d["aceptada"]], [d for d in ds if not d["aceptada"]]
+        if not ds:
+            st.markdown("El modelo no encontró en tu documento nada que Mathlib no tenga: los pasos "
+                        "se escriben con Mathlib.")
+        elif len(bien) == 1:
+            st.markdown("**1** definición. Lean comprobó que está bien escrita; **que diga lo mismo "
+                        "que tu texto no lo comprueba nadie**: compárala antes de usarla, porque de "
+                        "ella dependería todo lo demás.")
+        else:
+            st.markdown("**%d** definiciones. Lean comprobó que están bien escritas; **que digan lo "
+                        "mismo que tu texto no lo comprueba nadie**: compáralas antes de usarlas, "
+                        "porque de ellas dependería todo lo demás." % len(bien))
+        if estado.get("hoja_de"):
+            st.caption("Ya estaban escritas en este equipo (%s): no se ha gastado nada."
+                       % estado["hoja_de"].replace("T", " ")[:16])
+        con_aviso = [d["nombre"] for d in bien if _pre.avisos_de_definicion(d)]
+        if con_aviso:
+            st.warning("Conviene mirar sobre todo %s." % ", ".join("`%s`" % n for n in con_aviso))
+        if bien:
+            with st.expander("Compararlas (%d)" % len(bien), expanded=not estado.get("revisiones")):
+                _tabla_de_definiciones(bien)
+        if mal:
+            with st.expander("Lean no aceptó %d: %s" % (
+                    len(mal), "no se usa" if len(mal) == 1 else "no se usan")):
+                for d in mal:
+                    st.code(d["lean"], language="lean", wrap_lines=True)
+                    st.caption(" ".join(str(d["error"]).split())[:400])
+        if h.sin_definir:
+            st.caption("El modelo contestó que con Mathlib no se puede definir: %s." % "; ".join(
+                _hoja.lo_que_no_se_definio(h.sin_definir)))
+        with st.expander("Corregirlas"):
+            st.caption("Cambia lo que no diga lo que dice tu texto, añade las que falten o quita las "
+                       "que sobren; delante de cada una, su frase entre `/--` y `-/`. Lean las "
+                       "comprueba en este equipo, sin gastar API.")
+            nuevo = st.text_area("Las definiciones, en Lean", height=360,
+                                 label_visibility="collapsed", value=h.para_corregir(),
+                                 key=_clave_de_la_hoja(clave, h))
+            if st.button("🔎 Comprobar en Lean lo que he cambiado",
+                         key="_rev_hoja_corrige_%s" % clave[:10]):
+                try:
+                    with st.spinner("Lean está leyendo tus definiciones: carga Mathlib entera, tarda "
+                                    "unos minutos…"):
+                        otra = _hoja.corregir(nuevo, h, limpio())
+                except Exception as e:                          # noqa: BLE001
+                    st.error("Lean no pudo comprobarlas: %s" % " ".join(str(e).split())[:300])
+                else:
+                    _hoja.guardar(otra, limpio())
+                    apunta(otra)
+                    st.rerun()
+        if bien:
+            estado["hoja_usar"] = st.checkbox(
+                "%s con mi texto: comprobar los pasos con %s" % (
+                    ("La he comparado", "ella") if len(bien) == 1 else ("Las he comparado", "ellas")),
+                value=bool(estado.get("hoja_usar")), key=_clave_de_usarlas(clave),
+                help="Sin marcarla, los pasos se comprueban como siempre y estas definiciones no se "
+                     "usan. Con ella, las razones que das dentro de un paso («como n es par») no se "
+                     "miran aparte.")
+
+
 def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> None:
     """Revisar la prueba DE LA PERSONA, no escribir otra (20-11-2026).
 
@@ -441,13 +540,18 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
         contraejemplo o si no lo decidió (los matices, en decidir.ESTADOS);
       · al pasar la prueba a Lean, el sistema escribe hechos que el texto usa sin
         demostrarlos: cada paso dice si depende de alguno y de cuál (19-12-2026,
-        `revisor/dependencias.py`; las tablas, en `revisor/presentar.py`).
+        `revisor/dependencias.py`; las tablas, en `revisor/presentar.py`);
+      · si la persona lo pide, el modelo escribe en Lean lo que el documento define, cada
+        definición al lado de su frase, y ella las compara; con ellas no hay hechos del
+        sistema, y lo que las tácticas no deciden lo demuestra el modelo, si Lean acepta la
+        prueba (28-12-2026, `revisor/hoja.py` y `revisor/probar.py`).
     Todo acaba en un informe en PDF. El diseño: tmp/revisor_diseno.md."""
     import hashlib
     from datetime import datetime as _dt
     import pandas as _pd_
     from nucleo import documento as _doc
     from nucleo.explicabilidad import coste_en_palabras
+    from nucleo.revisor import hoja as _hoja
     from nucleo.revisor import lectura as _lec
     from nucleo.revisor import pruebas_del_documento as _pdd
     from nucleo.revisor import presentar as _pre
@@ -494,6 +598,8 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
             "Tu archivo trae **código Lean**: se compila **tal cual** —sin reescribirlo— y "
             "Lean dice, declaración por declaración, si está completa, en qué línea falla y "
             "con qué meta, o qué hueco (`sorry`) deja. **No usa ningún modelo ni gasta API.** "
+            "Si trae algo que se ejecutaría en este ordenador al compilarlo (`#eval`, `IO`…), no "
+            "se compila, y se dice qué es. "
             "Con `import Mathlib` tarda unos minutos en este equipo (medido: de 2 a 5).")
         if st.button("🔬 Comprobar en Lean", type="primary", key="_rev_lean_btn"):
             with st.spinner("Lean está compilando tu código…"):
@@ -560,7 +666,11 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
             "hechos que tu texto usa o da por sabidos sin demostrarlos (F1, F2…). Lean los toma "
             "como hipótesis y **nadie los comprueba**. Por eso cada paso dice de qué sale: «Se "
             "sigue», «Se sigue si vale el hecho F2, que escribió el sistema» o «No comprobado», "
-            "si el paso es uno de esos hechos." % len(piezas))
+            "si el paso es uno de esos hechos.\n"
+            "4. **Con las definiciones de tu documento, si lo pides.** El modelo escribe en Lean lo "
+            "que tu documento define y Mathlib no tiene, y tú lo comparas con tu texto. Con ellas "
+            "no se añaden hechos, y lo que las tácticas no deciden lo intenta demostrar el modelo. "
+            "Todo depende entonces de que esas definiciones digan lo que las tuyas." % len(piezas))
         with st.expander("Cuándo se hace otra llamada, y qué no puede decidir Lean"):
             st.markdown(
                 "- Si un paso sobre nociones que Mathlib no tiene no se sigue, una llamada más "
@@ -569,10 +679,12 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                 "compruebes.\n"
                 "- Lean solo puede usar lo que Mathlib tiene: un paso que se apoya en una teoría "
                 "que Mathlib no tiene puede salir «no se pudo escribir en Lean» o «Lean no lo "
-                "decidió», y eso no es un juicio sobre la prueba.")
+                "decidió», y eso no es un juicio sobre la prueba.\n"
+                "- Con las definiciones de tu documento, lo que Lean no acepta vuelve al modelo con "
+                "su error: las definiciones y las pruebas, hasta dos veces; los pasos, una.")
         if ext == ".pdf":
-            st.caption("Del PDF se lee texto plano: los exponentes y los subíndices se pierden "
-                       "(x² puede salir «x2»). Si tienes el .tex, súbelo.")
+            st.caption("De un PDF las fórmulas se leen peor que de un .tex: las fracciones y los "
+                       "sumatorios pueden salir desordenados. Si lo tienes, sube el .tex.")
     marcadas = []
     _marcas = {p["numero"]: "_rev_marca_%s_%d" % (clave[:10], p["numero"]) for p in piezas}
     for _k in _marcas.values():
@@ -611,8 +723,7 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
     if len(piezas) > 1:
         st.caption("%d de %d marcadas." % (len(marcadas), len(piezas)))
 
-    def _texto_de(p: dict) -> str:
-        return ("%s\n\nDemostración:\n%s" % (p["enunciado"], p["prueba"])).strip()
+    _texto_de = _pdd.texto_para_revisar
 
     # SI SE CORTA LA RED, SE PARA (20-12-2026, el «visor»: el 18-12, con la red caída diez minutos,
     # 47 pruebas seguidas salieron «Connection error.» y la página siguió con todas). Lo hecho se
@@ -646,7 +757,7 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
     # Antes de pedir modelo o clave: recuperar no gasta nada.
     from nucleo.revisor.texto import revisiones_grabadas as _grabadas
     _guardadas = {n: v for n, v in _grabadas(
-        {p["numero"]: ("%s · %s" % (fname, p["titulo"]), _texto_de(p)) for p in piezas}
+        {p["numero"]: _pdd.clave_de_revision(fname, p) for p in piezas}
     ).items() if str(n) not in estado["revisiones"]}
     if _guardadas:
         _tss = sorted(ts for ts, _r in _guardadas.values())
@@ -783,6 +894,36 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
         corregidas[str(p["numero"])] = _lec.corregida(lect, editado.to_dict("records"),
                                                       _hips.to_dict("records"), _concl)
 
+    # ── LAS DEFINICIONES DEL DOCUMENTO (28-12-2026, `revisor/hoja.py`) ───────
+    # Sin ellas, lo que el documento define entra en Lean como un nombre sin definición. Se
+    # escriben si la persona lo pide, una vez, y se usan si dice que las comparó. Solo con un
+    # documento con enunciados: en un texto suelto no hay de dónde sacarlas
+    _con_definiciones = bool(listas) and any(p["tipo"] or p["nombre"] for p in piezas)
+    _hueco_definiciones = st.container()        # se pinta debajo, con lo que haya entonces
+
+    def _limpio() -> str:
+        return _pdd.texto_limpio(texto, es_latex)
+
+    def _apunta_hoja(h, de: str = "") -> None:
+        estado["hoja"], estado["hoja_de"] = h.a_dict(), de
+        estado.pop("hoja_error", None)
+        st.session_state["_rev_estado"] = estado
+
+    def _escribe_hoja(nucleo) -> None:
+        """Las pide, las guarda y las apunta; si no se pudo, queda dicho en `hoja_error`."""
+        h = _hoja.pedir_sync(nucleo, _limpio())
+        if h.error:
+            estado["hoja_error"] = h.error
+            return
+        _hoja.guardar(h, _limpio(), fname)
+        _apunta_hoja(h)
+
+    if _con_definiciones and not estado.get("hoja") and not estado.get("hoja_buscada"):
+        estado["hoja_buscada"] = True           # las que ya se escribieron no se pagan otra vez
+        _ts, _h = _hoja.guardada(_limpio())
+        if _h is not None:
+            _apunta_hoja(_h, _ts)
+
     if listas and st.button("🔬 2 · Escribir en Lean y comprobar", type="primary",
                             key="_rev_comprobar", disabled=sin_modelo,
                             help="Una llamada al modelo por prueba (como mucho dos, y una más "
@@ -791,8 +932,10 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                                  "declaraciones y Lean las decide. Si un paso sobre nociones "
                                  "abstractas no se sigue, una llamada más escribe el hecho "
                                  "del texto que lo une con lo anterior, y otra solo si ese "
-                                 "hecho no sirvió (cada una, como mucho dos). Unos "
-                                 "minutos por prueba."):
+                                 "hecho no sirvió (cada una, como mucho dos). Con las "
+                                 "definiciones de tu documento, si las marcaste, no hay hechos "
+                                 "que escribir: de una a tres llamadas para las pruebas que las "
+                                 "tácticas no encuentran. Unos minutos por prueba."):
         from nucleo.revisor.texto import revisar_texto_sync
         nucleo = _nucleo_listo()
         barra = st.progress(0.0)
@@ -800,49 +943,94 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
         if not _seguir:
             estado["tanda_comprobar"] = []
         estado.pop("cortada", None)
-        for k, p in enumerate(listas):
-            if str(p["numero"]) not in corregidas:
-                continue
-            if _seguir and str(p["numero"]) in estado.get("tanda_comprobar", []):
-                continue                    # comprobada en esta tanda, antes del corte
-            barra.progress(k / len(listas),
-                           text="Prueba %d: escribiendo los pasos en Lean y comprobando…"
-                                % p["numero"])
-            lect = _lec.Lectura.de_dict(corregidas[str(p["numero"])])
-            try:
-                # LO QUE LA PRUEBA CITA DEL PROPIO DOCUMENTO, con su enunciado (29-11-2026):
-                # así la cita se escribe como la dice el documento y un hueco de cita se ve
-                rev = revisar_texto_sync(nucleo, _texto_de(p), "%s · %s" % (fname, p["titulo"]),
-                                         lectura=lect, citables=_pdd.enunciados_citados(
-                                             p.get("prueba") or "", piezas, p))
-            except Exception as e:                              # noqa: BLE001
-                if _corte(e):
-                    estado["cortada"] = {"que": "comprobar", "en": p["numero"], "error": str(e),
-                                         "faltan": len(listas) - k}
+        _sesion, _defs, _tanda = None, None, listas
+        try:
+            if _con_definiciones and estado.get("hoja") and st.session_state.get(
+                    _clave_de_usarlas(clave), estado.get("hoja_usar")):
+                _defs = _hoja.Hoja.de_dict(estado["hoja"])
+                # UNA SESIÓN DE LEAN PARA TODAS LAS PRUEBAS (28-12-2026): con las definiciones hace
+                # falta Mathlib entera, y cargarla tarda de medio minuto a tres
+                try:
+                    from nucleo.lean.sesion import SesionLean
+                    _sesion = SesionLean().abrir()
+                except Exception as e:                          # noqa: BLE001
+                    logging.getLogger(__name__).warning("no se abrió la sesión de Lean: %s", e)
+                # lo que la persona cambió en el recuadro y no mandó a Lean: se manda ahora, no se
+                # deja atrás en silencio. Si Lean no lo acepta, se para antes de gastar
+                _suyo = st.session_state.get(_clave_de_la_hoja(clave, _defs))
+                if _suyo is not None and _suyo.strip() != _defs.para_corregir().strip():
+                    barra.progress(0.0, text="Lean está leyendo las definiciones que has cambiado…")
+                    try:
+                        _defs = _hoja.corregir(_suyo, _defs, _limpio(), _sesion)
+                    except Exception as e:                      # noqa: BLE001
+                        st.error("Lean no pudo comprobar las definiciones que has cambiado (%s): no se "
+                                 "ha comprobado ningún paso ni se ha gastado nada."
+                                 % " ".join(str(e).split())[:300])
+                        _tanda = []
+                    else:
+                        _hoja.guardar(_defs, _limpio(), fname)
+                        _apunta_hoja(_defs)
+                        if _defs.fuera:
+                            st.error("Lean no aceptó %s de las definiciones que has cambiado: %s "
+                                     "arriba, con su error. No se ha comprobado ningún paso ni se ha "
+                                     "gastado nada." % (("una", "está") if len(_defs.fuera) == 1 else
+                                                        (len(_defs.fuera), "están")))
+                            _tanda = []
+                if not _defs.trozos:            # las quitó todas: como siempre, cada una su sesión
+                    _defs = None
+                    if _sesion is not None:
+                        _sesion.cerrar()
+                        _sesion = None
+            for k, p in enumerate(_tanda):
+                if str(p["numero"]) not in corregidas:
+                    continue
+                if _seguir and str(p["numero"]) in estado.get("tanda_comprobar", []):
+                    continue                    # comprobada en esta tanda, antes del corte
+                barra.progress(k / len(listas),
+                               text="Prueba %d: escribiendo los pasos en Lean y comprobando…"
+                                    % p["numero"])
+                lect = _lec.Lectura.de_dict(corregidas[str(p["numero"])])
+                try:
+                    # LO QUE LA PRUEBA CITA DEL PROPIO DOCUMENTO, con su enunciado (29-11-2026):
+                    # así la cita se escribe como la dice el documento y un hueco de cita se ve
+                    rev = revisar_texto_sync(nucleo, _texto_de(p), "%s · %s" % (fname, p["titulo"]),
+                                             lectura=lect, citables=_pdd.enunciados_citados(
+                                                 p.get("prueba") or "", piezas, p),
+                                             hoja=_defs, sesion=_sesion)
+                except Exception as e:                              # noqa: BLE001
+                    if _corte(e):
+                        estado["cortada"] = {"que": "comprobar", "en": p["numero"], "error": str(e),
+                                             "faltan": len(listas) - k}
+                        break
+                    # una prueba que falla no se lleva las demás (la revisión adversarial)
+                    st.error("Prueba %d: la revisión falló (%s). Sigo con las demás."
+                             % (p["numero"], " ".join(str(e).split())[:200]))
+                    continue
+                _r = rev.a_dict()
+                if _de_red(_r):
+                    # un corte no trae nada: no pisa la revisión que hubiera (ni la tapa al recuperar)
+                    estado["cortada"] = {"que": "comprobar", "en": p["numero"], "faltan": len(listas) - k,
+                                         "error": ((_r.get("formal") or {}).get("error")
+                                                   or (_r.get("lectura") or {}).get("error"))}
                     break
-                # una prueba que falla no se lleva las demás (la revisión adversarial)
-                st.error("Prueba %d: la revisión falló (%s). Sigo con las demás."
-                         % (p["numero"], " ".join(str(e).split())[:200]))
-                continue
-            _r = rev.a_dict()
-            if _de_red(_r):
-                # un corte no trae nada: no pisa la revisión que hubiera (ni la tapa al recuperar)
-                estado["cortada"] = {"que": "comprobar", "en": p["numero"], "faltan": len(listas) - k,
-                                     "error": ((_r.get("formal") or {}).get("error")
-                                               or (_r.get("lectura") or {}).get("error"))}
-                break
-            estado["revisiones"][str(p["numero"])] = _r
-            estado.setdefault("tanda_comprobar", []).append(str(p["numero"]))
-            _enl = [a for a in (_r.get("formal") or {}).get("avisos") or []
-                    if str(a).startswith("No se escribieron los hechos que unen") and _corte(a)]
-            if _enl:
-                # G12: la revisión vale, pero la red se cortó en la pasada de enlace: se para aquí
-                estado["cortada"] = {"que": "comprobar", "en": p["numero"],
-                                     "faltan": len(listas) - k - 1, "error": _enl[0]}
-                break
+                estado["revisiones"][str(p["numero"])] = _r
+                estado.setdefault("tanda_comprobar", []).append(str(p["numero"]))
+                _enl = [a for a in (_r.get("formal") or {}).get("avisos") or []
+                        if str(a).startswith("No se escribieron los hechos que unen") and _corte(a)]
+                if _enl:
+                    # G12: la revisión vale, pero la red se cortó en la pasada de enlace: se para aquí
+                    estado["cortada"] = {"que": "comprobar", "en": p["numero"],
+                                         "faltan": len(listas) - k - 1, "error": _enl[0]}
+                    break
+        finally:
+            if _sesion is not None:
+                _sesion.cerrar()
         barra.progress(1.0, text="Parada: se cortó la conexión." if estado.get("cortada")
-                       else "Hecho.")
+                       else "Hecho." if _tanda else "Parada: mira las definiciones.")
         st.session_state["_rev_estado"] = estado
+    if _con_definiciones:
+        with _hueco_definiciones:
+            _pinta_definiciones(estado, clave, sin_modelo, _limpio, _escribe_hoja, _apunta_hoja)
     _aviso_de_corte("comprobar")
 
     hechas = [(p, estado["revisiones"][str(p["numero"])]) for p in piezas
@@ -891,6 +1079,12 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
     if estado.get("sin_releer"):
         st.warning("Lean no terminó de leer %s: queda como estaba, sin decir de qué depende "
                    "cada paso. Puedes volver a intentarlo." % ", ".join(estado["sin_releer"]))
+    # CON QUÉ DEFINICIONES SE COMPROBÓ (28-12-2026): las de cada revisión, que pueden no ser las de
+    # arriba (se cambiaron después, o la revisión se recuperó del disco)
+    for _h, _con in _pre.hojas(hechas):
+        with st.expander("Las definiciones de tu documento con que se comprobó %s" % (
+                ", ".join(_con) if len(_con) <= 3 else "%d pruebas" % len(_con))):
+            _tabla_de_definiciones(_h["definiciones"])
     if len(hechas) > 1:
         # el veredicto del documento, desde las decisiones de Lean (`revisor/documento.py`).
         # CON OTRO NOMBRE (28-11-2026): como `_doc` pisaba al `nucleo.documento` del principio
@@ -1020,6 +1214,14 @@ def _pinta_modo_revisar(texto: str, fname: str, ext: str, es_latex: bool) -> Non
                         ("Lo que dijo Lean", 200), ("De qué sale", 190), ("Por qué", 260),
                         ("Conceptos del grafo", 180))})
                 st.caption(_pre.leyenda(rev))
+            # LAS PRUEBAS QUE ESCRIBIÓ EL MODELO (28-12-2026), al lado de lo que dice cada paso
+            _suyas = [x for x in _pre.pasos(rev) if x["prueba"]]
+            if _suyas:
+                with st.expander("Las pruebas que escribió el modelo y Lean aceptó (%d)"
+                                 % len(_suyas)):
+                    for _x in _suyas:
+                        st.markdown("**%s** · %s" % (_en_md(_x["paso"]), _en_md(_x["frase"])))
+                        st.code(_x["prueba"], language="lean", wrap_lines=True)
             _pinta_dibujo_de_lean(rev.get("dibujo") or "")
             if rev.get("fichero"):
                 with st.expander("El fichero que comprobó Lean"):
@@ -1226,7 +1428,12 @@ with col_upload:
         help="Soporta texto plano (.txt), LaTeX (.tex / .latex), PDF (.pdf) y Lean (.lean)",
         label_visibility="collapsed",
     )
-    if not uploaded:
+    # el que ya está abierto en el chat, sin tener que subirlo otra vez (28-12-2026)
+    _del_chat = None if uploaded else (st.session_state.get("_active_file") or {})
+    if _del_chat and _del_chat.get("datos"):
+        st.info("Se usa **%s**, el archivo que tienes abierto en el chat. Para revisar otro, "
+                "cárgalo arriba." % _del_chat["name"])
+    elif not uploaded:
         st.markdown("""
         <div style="background:#0d1117;border:2px dashed #30363d;border-radius:12px;
                     padding:2rem;text-align:center;color:#6e7681;">
@@ -1252,32 +1459,32 @@ with col_config:
         max_chars = st.slider("max_chars", 500, 8000, 3000, 500, label_visibility="collapsed",
                               help="Caracteres máximos enviados al NLE (archivos grandes se truncan)")
 
-if not uploaded:
+if not uploaded and not (_del_chat or {}).get("datos"):
     st.stop()
 
 # ─── Procesar archivo ─────────────────────────────────────────────────────────
 
-raw_bytes = uploaded.read()
-fname     = uploaded.name
+raw_bytes = uploaded.getvalue() if uploaded else _del_chat["datos"]
+fname     = uploaded.name if uploaded else _del_chat["name"]
 ext       = Path(fname).suffix.lower()
 
+from nucleo.leer_pdf import NoSePudoLeer, leer_archivo                       # noqa: E402
+
 with st.spinner("Leyendo archivo…"):
-    if ext == ".pdf":
-        text_original = _extract_pdf(raw_bytes)
-        is_latex = False
-        latex_blocks: list[dict] = []
-    elif ext in (".tex", ".latex"):
-        text_original = raw_bytes.decode("utf-8", errors="replace")
-        latex_blocks  = _extract_latex_blocks(text_original)
-        is_latex      = True
-    else:
-        text_original = raw_bytes.decode("utf-8", errors="replace")
-        is_latex      = _is_latex_content(text_original)
-        latex_blocks  = _extract_latex_blocks(text_original) if is_latex else []
+    try:
+        text_original, avisos_de_lectura = leer_archivo(fname, raw_bytes)
+    except NoSePudoLeer as _e:
+        st.error(str(_e))
+        st.stop()
+    from nucleo.revisor.pruebas_del_documento import es_latex as _es_latex
+    is_latex = _es_latex(fname, text_original)
+    latex_blocks: list[dict] = _extract_latex_blocks(text_original) if is_latex else []
 
 # ─── Preview del archivo ──────────────────────────────────────────────────────
 
 st.markdown(f"### 📄 `{fname}`")
+for _aviso in avisos_de_lectura:
+    st.caption(_aviso)
 
 tab_preview, tab_bloques = st.tabs(["Vista del archivo", "Bloques matemáticos detectados"])
 
@@ -1428,7 +1635,9 @@ if run:
 
     try:
         with st.spinner("Verificando con Lean 4 + Mathlib…"):
-            nr = nucleo.process_sync(prompt)
+            # qué se pide lo dice el modo; dentro del encargo va el documento, y sus
+            # palabras no piden nada (28-12-2026)
+            nr = nucleo.process_sync(prompt, pide="demostrar")
         elapsed = time.time() - t0
         _lean_info.empty()
     except Exception as e:

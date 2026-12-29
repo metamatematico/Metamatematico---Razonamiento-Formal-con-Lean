@@ -31,6 +31,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Optional
 
+from nucleo.lean.filtro import se_ejecuta
 from nucleo.revisor.lectura import Lectura, _objeto, _plano, en_su_ambito
 
 SISTEMA_FORMALIZAR = ("Escribes proposiciones de Lean 4 con Mathlib. Respondes solo con "
@@ -248,6 +249,15 @@ def normalizar_letras(texto: str) -> tuple:
 _SOBRE_TODOS_LOS_TIPOS = re.compile(r"^\s*∀\s*[({⦃]?\s*[^,:()]*:\s*(?:Type|Sort)\b")
 
 
+def _lo_que_va_a_lean(f: Formal) -> list:
+    """Los trozos de una formalización que acaban en un fichero de Lean (la fuente de una cita,
+    no: es prosa y no llega)."""
+    vs = f.variables + f.abstractos + [v for p in f.pasos.values() for v in p.nuevas]
+    return ([x for v in vs for x in (v.nombre, v.tipo)] + [x for h in f.hipotesis for x in h]
+            + [x for c in f.citados for x in c[:2]] + [p.prop for p in f.pasos.values()]
+            + list(f.modulos) + [f.conclusion])
+
+
 def leer_respuesta(respuesta: str, lect: Lectura) -> Formal:
     respuesta, parecidas = normalizar_letras(respuesta)
     d = _objeto(respuesta)
@@ -268,6 +278,13 @@ def leer_respuesta(respuesta: str, lect: Lectura) -> Formal:
         if isinstance(p, dict) and _plano(p.get("id")):
             f.pasos[_plano(p["id"])] = PasoFormal(id=_plano(p["id"]), prop=_plano(p.get("prop")),
                                                   nuevas=_variables(p.get("nuevas")))
+    malo = se_ejecuta(_lo_que_va_a_lean(f))
+    if malo:
+        f = Formal(error="Lo que el modelo escribió en Lean trae %s: es código que se ejecuta en tu "
+                         "ordenador, no parte de un enunciado, y no se compila. Mira si tu documento "
+                         "trae texto dirigido a un modelo." % " y ".join(malo))
+        f.no_insistir = True
+        return f
     # UN OBJETO ESCRITO DENTRO DE UN ∃ (20-11-2026): en el Teorema A, Haiku escribió
     # «sea Δ0 libre de torsión…» como `∃ Δ0 : Set G, …` sin declarar Δ0 en
     # "nuevas", y los pasos siguientes, que hablan de Δ0, no tipaban. Si un paso que

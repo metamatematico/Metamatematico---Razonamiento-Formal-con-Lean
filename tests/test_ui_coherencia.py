@@ -67,6 +67,13 @@ class TestCifrasDeclaradas:
         if casos < 500:
             pytest.skip("sesion parcial (%d casos): no hay con que comparar"
                         % casos)
+        # POR PARTES (29-12-2026): la bateria se parte para que acabe antes, y
+        # entonces esto fallaba siempre; por eso el aviso de tres paginas con la
+        # cifra vieja se tomo por ruido. Si faltan ficheros, se cuenta aparte
+        if (len({i.path for i in request.session.items})
+                < len(list((RAIZ / "tests").glob("test_*.py")))):
+            from scripts.cifras_de_tests import contar
+            casos = contar()[0]
 
         declarados = []
         pagina = _metricas_fijas(_fuente_pagina()).get("Tests")

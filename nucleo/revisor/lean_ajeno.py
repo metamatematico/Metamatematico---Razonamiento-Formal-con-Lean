@@ -40,57 +40,13 @@ import time
 from dataclasses import asdict, dataclass, field
 from typing import Optional
 
+from nucleo.lean import instancias_ajenas as _instancias_ajenas
+from nucleo.lean.filtro import mirar
+
 logger = logging.getLogger(__name__)
 
-#: Lo que cambia el significado de un enunciado sin que la auditoría de axiomas
-#: lo vea (lean4checker y SafeVerify lo vigilan por lo mismo). Se rechaza ESTÉ
-#: DONDE ESTÉ del código, fuera de comentarios y cadenas (`_solo_codigo`).
-#:
-#: POR QUÉ (21-11-2026, la revisión adversarial): ancladas al principio de la
-#: línea, `open Lean Elab Command in set_option debug.skipKernelTC true in
-#: run_cmd … addDecl …` no casaba con ninguna, metía un teorema de `False` sin
-#: pasar por el kernel y `#print axioms` salía limpio: «completa» para 1 = 2. Y
-#: `#eval` no estaba.
-_PROHIBIDO = (
-    (re.compile(r"\bdebug\.\w"), "`set_option debug.*`"),
-    (re.compile(r"(?<![\w.'])(?:run_cmd|run_meta|run_elab|run_tac)\b"),
-     "`run_cmd` / `run_meta` / `run_elab`"),
-    (re.compile(r"#eval\b|#exec\b"), "`#eval`"),
-    (re.compile(r"(?<![\w.'])(?:elab|elab_rules|macro|macro_rules|syntax|"
-                r"declare_syntax_cat)\b"),
-     "`elab` / `macro` / `syntax`"),
-    (re.compile(r"\b(?:implemented_by|extern)\b"), "`@[implemented_by]` / `@[extern]`"),
-    (re.compile(r"(?<![\w.'])unsafe\b"), "`unsafe`"),
-    (re.compile(r"(?<![\w'])(?:addDecl\w*|addAndCompile|modifyEnv|"
-                r"setEnv|replayConsts)\b"),
-     "cambiar el entorno a mano (`addDecl`, `modifyEnv`…)"),
-    # LOS GANCHOS POR ATRIBUTO (21-11-2026, code-review): `@[command_elab …]`,
-    # `@[term_elab …]`, `@[tactic …]` enganchan un `def` a una sintaxis que ya existe
-    # (`#check`, `exact`) y lo EJECUTAN; dentro, un comando escrito en una CADENA
-    # —«set_option debug.skipKernelTC true in …»— no lo ve ninguna prohibición
-    # (`_solo_codigo` quita las cadenas). Igual las extensiones que ejecutan código
-    # al simplificar (`simproc`, las de `norm_num` y `positivity`)
-    (re.compile(r"(?:@|\battribute\s*)\[[^\]]*?(?<![\w.'])(?:command_elab|term_elab|tactic|"
-                r"macro|delab|app_unexpander|init|env_extension|norm_num|positivity|"
-                r"simproc|builtin_\w+|\w+_parser|\w+_elab)\b"),
-     "un gancho por atributo (`@[command_elab]`, `@[term_elab]`, `@[tactic]`…)"),
-    (re.compile(r"(?<![\w.'])(?:simproc|dsimproc|simproc_decl|dsimproc_decl)\b"),
-     "`simproc`"),
-    # y lo que lee y elabora una cadena al ejecutarse: con eso, cualquier comando
-    (re.compile(r"(?<![\w'])(?:runParserCategory|elabCommand\w*|runFrontend|"
-                r"processCommands|evalConst\w*|evalTerm\w*)\b"),
-     "elaborar código escrito en una cadena (`runParserCategory`, `elabCommand`…)"),
-    # LAS INSTANCIAS QUE EL DETECTOR NO VE (21-11-2026, code-review): una instancia
-    # `local`/`scoped` deja de estar activa al cerrar su sección, y `_INSTANCIAS_AJENAS`
-    # mira al final del fichero: `section  local instance : LT ℕ := ⟨fun _ _ => True⟩
-    # theorem t : (5 : ℕ) < 3 := trivial  end` salía «completa». Quitar una de Mathlib
-    # (`attribute [-instance]`) tampoco se deja
-    (re.compile(r"(?<![\w.'])(?:local|scoped)\s+instance\b"
-                r"|(?:@|\battribute\s*)\[[^\]]*(?<![\w.'])(?:local|scoped)\s+instance\b"
-                r"|\battribute\s*\[[^\]]*-\s*instance\b"),
-     "instancias locales (`local instance`, `attribute [local instance]`, `[-instance]`)"),
-)
-#: Lo que puede cambiarlo, pero también es habitual en código honrado: se avisa.
+#: Lo que se ejecuta, o cambia un enunciado sin que la auditoría lo vea, se rechaza
+#: (`nucleo/lean/filtro.py`). Esto puede cambiarlo, pero es habitual en código honrado: se avisa.
 _AVISO = (
     (re.compile(r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:local\s+|scoped\s+)?"
                 r"(?:notation|infix|infixl|infixr|prefix|postfix)\b"),
@@ -174,123 +130,6 @@ class RevisionLean:
 # ═══════════════════════════════════════════════════════════════════════════
 # LECTURA DE LO QUE DIJO LEAN (sin Lean: se prueba con resultados fingidos)
 # ═══════════════════════════════════════════════════════════════════════════
-#: LAS INSTANCIAS QUE REDEFINEN UNA ESTRUCTURA DE MATHLIB (21-11-2026, los ataques
-#: al camino Lean): con `instance … : LT ℕ := ⟨fun _ _ => True⟩`, `(5 : ℕ) < 3` se
-#: demostraba con `trivial` y salía «completa». Lo mira Lean, no una expresión
-#: regular: cada instancia declarada en el código de la persona de una clase de
-#: DATOS (una de `Prop`, como `Fact`, no cambia lo que se dice) sobre clase y tipos
-#: que NO son suyos. Las de sus propios tipos siguen valiendo. Va pegada DETRÁS del
-#: código de la persona (es nuestra: su `#eval` no pasa por `prohibido`).
-_MARCA_AJENA = "NLE-INSTANCIA-AJENA"
-_MARCA_AJENAS_FIN = "NLE-INSTANCIAS-FIN"
-_INSTANCIAS_AJENAS = '''
-
-open Lean Meta Elab Command in
-#eval show CommandElabM Unit from do
-  let env ← getEnv
-  for (n, ci) in env.constants.map₂.toList do
-    unless isInstanceCore env n do continue
-    let r ← liftTermElabM <| forallTelescopeReducing ci.type fun _ cuerpo => do
-      return (cuerpo.getAppFn.constName?, ← isProp cuerpo,
-              cuerpo.getAppArgs.toList.map (·.getUsedConstants.toList))
-    match r with
-    | (some clase, false, args) =>
-      let propio := fun (x : Name) => env.constants.map₂.contains x
-      unless propio clase || args.any (·.any propio) do
-        logInfo m!"%s {n} : {clase}"
-    | _ => pure ()
-  logInfo "%s"
-''' % (_MARCA_AJENA, _MARCA_AJENAS_FIN)
-
-
-def instancias_ajenas(result) -> tuple:
-    """([(instancia, clase)], ¿llegó la orden a su final?) de lo que dijo Lean."""
-    ajenas, fin = [], False
-    for m in getattr(result, "messages", None) or []:
-        t = " ".join(str((m or {}).get("data") or (m or {}).get("message") or "").split())
-        if t.startswith(_MARCA_AJENA + " "):
-            nombre, _, clase = t[len(_MARCA_AJENA) + 1:].partition(" : ")
-            ajenas.append((nombre.strip(), clase.strip()))
-        elif t == _MARCA_AJENAS_FIN:
-            fin = True
-    return ajenas, fin
-
-
-def prohibido(codigo: str) -> list:
-    """Lo que el código trae y no se acepta, con su nombre."""
-    limpio = _solo_codigo(codigo or "")
-    return [nombre for patron, nombre in _PROHIBIDO if patron.search(limpio)]
-
-
-_CRUDA = re.compile(r'r(#*)"')
-
-
-def _solo_codigo(codigo: str) -> str:
-    """El código con los comentarios (también anidados: `/- /- -/ -/`), las
-    cadenas (`"…"`, `s!"…"`, `r#"…"#`), los caracteres (`'a'`) y los nombres entre
-    «» cambiados por espacios; las posiciones no se mueven.
-
-    Un lexer pequeño y no expresiones regulares (21-11-2026): con `/-.*?-/` y
-    `--[^\\n]*`, un `"--"` dentro de una cadena pasaba por comentario y escondía
-    el resto de la línea, que Lean SÍ ejecuta (`def s := "--" run_cmd …`). Lo
-    que este lexer tapa, Lean tampoco lo ejecuta."""
-    n, out, i = len(codigo), list(codigo), 0
-
-    def tapar(a, b):
-        for k in range(a, min(b, n)):
-            if out[k] != "\n":
-                out[k] = " "
-
-    def es_de_nombre(k):
-        return k >= 0 and (codigo[k].isalnum() or codigo[k] in "_'!?.")
-
-    while i < n:
-        c = codigo[i]
-        if codigo.startswith("/-", i):
-            j, prof = i + 2, 1
-            while j < n and prof:
-                if codigo.startswith("/-", j):
-                    prof, j = prof + 1, j + 2
-                elif codigo.startswith("-/", j):
-                    prof, j = prof - 1, j + 2
-                else:
-                    j += 1
-            tapar(i, j)
-            i = j
-        elif codigo.startswith("--", i):
-            j = codigo.find("\n", i)
-            j = n if j < 0 else j
-            tapar(i, j)
-            i = j
-        elif c == "r" and not es_de_nombre(i - 1) and _CRUDA.match(codigo, i):
-            m = _CRUDA.match(codigo, i)
-            fin = codigo.find('"' + m.group(1), m.end())
-            j = n if fin < 0 else fin + 1 + len(m.group(1))
-            tapar(i, j)
-            i = j
-        elif c == '"':
-            j = i + 1
-            while j < n and codigo[j] != '"':
-                j += 2 if codigo[j] == "\\" else 1
-            tapar(i, j + 1)
-            i = j + 1
-        elif c == "«":
-            j = codigo.find("»", i + 1)
-            j = n if j < 0 else j + 1
-            tapar(i, j)
-            i = j
-        elif c == "'" and not es_de_nombre(i - 1):
-            m = re.compile(r"'(?:\\[^']{1,8}|[^\\'\n])'").match(codigo, i)
-            if m:
-                tapar(i, m.end())
-                i = m.end()
-            else:
-                i += 1
-        else:
-            i += 1
-    return "".join(out)
-
-
 def avisos_de(codigo: str) -> list:
     return [texto for patron, texto in _AVISO if patron.search(codigo)]
 
@@ -494,35 +333,40 @@ async def revisar(codigo: str, cliente=None, con_metas: bool = True) -> Revision
     from nucleo.lean.client import LeanClient, LeanResultStatus
     t0 = time.time()
     codigo = codigo or ""
-    malos = prohibido(codigo)
+    # `a_lean` es el código de la persona; solo cambia si un comentario nombra algo de la lista
+    a_lean, malos = mirar(codigo)
     if malos:
         return RevisionLean(
             veredicto="rechazada", codigo=codigo, segundos=time.time() - t0,
-            resumen=("Tu código usa %s, que puede cambiar lo que significa un enunciado sin "
-                     "que la auditoría de axiomas lo vea. No se revisa: quítalo y vuelve a "
-                     "subirlo." % ", ".join(malos)))
+            resumen=("Tu código trae %s: se ejecutaría en este ordenador al compilarlo, o puede "
+                     "cambiar lo que significa un enunciado sin que la auditoría de axiomas lo "
+                     "vea. No se revisa: quítalo y vuelve a subirlo." % ", ".join(malos)))
     avisos = avisos_de(codigo)
+    if a_lean != codigo:
+        avisos.append("Un comentario de tu código nombra algo que no se compila aquí: a Lean le "
+                      "llegó con esas palabras tapadas. A tu prueba no le cambia nada.")
     desplazamiento = 0
-    compilado = codigo
+    compilado = a_lean
     if not _IMPORT.search(codigo):
-        compilado = "import Mathlib\n" + codigo
+        compilado = "import Mathlib\n" + a_lean
         desplazamiento = 1
         avisos.append("Tu código no traía ningún `import`: se le puso `import Mathlib` "
                       "delante. Las líneas que se citan son las de tu código.")
     if cliente is None:
         from nucleo.rutas import RAIZ
         cliente = LeanClient(project_path=str(RAIZ))
-    result = await cliente.check_code(compilado + _INSTANCIAS_AJENAS, exigir_teorema=True,
+    result = await cliente.check_code(compilado + _instancias_ajenas.ORDEN, exigir_teorema=True,
                                       fiel=True)
     decls, errores = leer(result, desplazamiento, codigo)
     ver, resumen = veredicto(result, decls, errores)
-    ajenas, fin = instancias_ajenas(result)
+    ajenas, fin = _instancias_ajenas.leer(getattr(result, "messages", None),
+                                          desde=compilado.count("\n") + 2)
     if ajenas:
         ver = "rechazada"
         resumen = ("Tu código redefine una estructura que Mathlib ya da (%s): con ella, un "
                    "enunciado como «5 < 3» puede no significar lo que parece. No se da por "
                    "comprobado: quita esa instancia, o úsala sobre un tipo tuyo."
-                   % ", ".join("%s, una instancia de %s" % a for a in ajenas))
+                   % _instancias_ajenas.en_palabras(ajenas))
     elif ver == "completa" and not fin:
         ver = "no_se_pudo"
         resumen = ("Tu prueba compila, pero no se pudo comprobar que tu código no redefina "
@@ -553,7 +397,7 @@ async def revisar(codigo: str, cliente=None, con_metas: bool = True) -> Revision
     # las metas de los huecos, con un segundo compilado que no decide nada
     huecos = sorted({x for d in decls for x in d.huecos})
     if con_metas and huecos and getattr(result, "status", None) != LeanResultStatus.TIMEOUT:
-        trazado, sitios = con_trazas(codigo)
+        trazado, sitios = con_trazas(a_lean)
         if sitios:
             r2 = await cliente.check_code(
                 ("import Mathlib\n" if desplazamiento else "") + trazado,

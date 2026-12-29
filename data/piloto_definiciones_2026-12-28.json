@@ -1,0 +1,102 @@
+{
+ "fecha": "2026-12-28",
+ "pregunta": "¿Se demuestran más pasos si las definiciones del documento se escriben en Lean de verdad y lo que las tácticas no cierran lo demuestra el modelo?",
+ "modelo": "claude-haiku-5-5",
+ "sin_definiciones": "la ruta de siempre: lo que el documento define entra como un nombre sin definición, y el sistema escribe los hechos que el texto usa",
+ "con_definiciones": "`nucleo/revisor/hoja.py` y `nucleo/revisor/probar.py`: sin hechos del sistema",
+ "muestra": "7 enunciados de cada documento, al azar (semilla 28) entre los que tienen una prueba de 2 000 caracteres como mucho; la misma lectura en los dos casos. El artículo de arXiv lo eligió una regla escrita antes",
+ "cuenta": "un paso que afirma algo, que Lean acepta en el fichero final sin usar ningún hecho del sistema, y que en Lean dice lo que dice el texto, leído uno a uno; si usa una definición infiel, no cuenta. En la duda, a favor de la ruta de siempre",
+ "regla": "escrita antes de gastar: se queda si con definiciones se demuestran más pasos en los dos documentos",
+ "documentos": [
+  {
+   "documento": "arXiv:2612.38015v1, topología general",
+   "enunciados": 7,
+   "pasos": 38,
+   "sin_definiciones": {
+    "aceptados_por_lean": 5,
+    "cuentan": 5,
+    "llamadas": 25,
+    "dolares": 0.0916
+   },
+   "con_definiciones": {
+    "aceptados_por_lean": 13,
+    "cuentan": 6,
+    "de_ellos_con_la_prueba_del_modelo": 6,
+    "llamadas": 27,
+    "dolares": 0.1086
+   },
+   "por_enunciado": [
+    {
+     "pasos": 3,
+     "sin": 0,
+     "con": 0
+    },
+    {
+     "pasos": 8,
+     "sin": 0,
+     "con": 0
+    },
+    {
+     "pasos": 4,
+     "sin": 0,
+     "con": 0
+    },
+    {
+     "pasos": 3,
+     "sin": 1,
+     "con": 0
+    },
+    {
+     "pasos": 8,
+     "sin": 0,
+     "con": 1
+    },
+    {
+     "pasos": 9,
+     "sin": 3,
+     "con": 5
+    },
+    {
+     "pasos": 3,
+     "sin": 1,
+     "con": 0
+    }
+   ]
+  },
+  {
+   "documento": "un documento privado, de otra área",
+   "enunciados": 7,
+   "pasos": 25,
+   "sin_definiciones": {
+    "aceptados_por_lean": 2,
+    "cuentan": 1,
+    "llamadas": 21,
+    "dolares": 0.0552
+   },
+   "con_definiciones": {
+    "aceptados_por_lean": 14,
+    "cuentan": 2,
+    "de_ellos_con_la_prueba_del_modelo": 2,
+    "llamadas": 25,
+    "dolares": 0.0838
+   }
+  }
+ ],
+ "por_parejas": {
+  "solo_sin_definiciones": 5,
+  "solo_con_definiciones": 7,
+  "en_los_dos": 1,
+  "p_mcnemar_exacta": 0.77
+ },
+ "decision": "la regla se cumple, por un paso en cada documento, pero eso no demuestra que vaya mejor: se queda solo a petición de la persona, y con su visto bueno a las definiciones",
+ "lo_que_no_dice": [
+  "que las definiciones ayuden: los pasos que cuentan los cerró la prueba que escribió el modelo, y no se midió esa parte sola",
+  "que valga para otros documentos: son dos, y 63 pasos",
+  "la lectura de cada paso la hizo quien escribió el programa, no alguien ajeno",
+  "con definiciones, un enunciado del documento privado no se llegó a medir: el modelo agotó dos veces su respuesta sin escribir nada",
+  "la ruta de siempre perdió 5 pasos por errores de tipo, que ahí no vuelven al modelo; la otra, ninguno",
+  "con definiciones no se escribieron las citas a otros artículos, y sin ellas sí"
+ ],
+ "infidelidades": "en el documento privado, una definición salió sin una de las condiciones del texto: de los 14 pasos que Lean aceptó allí, 10 no cuentan por eso, y 2 porque se escribieron dando ya por hecho lo que afirman. Cuatro de los 10 tenían delante una cita que con esa definición es falsa; desde entonces se mira si la misma prueba demuestra `False` (`probar._demuestra_lo_contrario`)",
+ "gasto_total_en_dolares": 0.3582
+}

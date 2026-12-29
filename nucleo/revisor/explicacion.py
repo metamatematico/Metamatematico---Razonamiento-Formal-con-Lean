@@ -46,12 +46,20 @@ ETAPAS_TEXTO = (
      "pide no añadir hipótesis ni arreglar nada",
      "1 llamada (2 si la primera respuesta no sirve)"),
     ("Corregir esa lectura", "tú", "en la página, antes de mandarla a Lean", "no"),
+    # 28-12-2026 (`revisor/hoja.py`)
+    ("Escribir en Lean las definiciones de tu documento", "el modelo, y Lean las comprueba",
+     "solo si lo pides en la página, y una vez para todas sus pruebas: cada una al lado de la "
+     "frase de la que sale. Lean dice si están bien escritas, no si dicen lo mismo que tu texto: "
+     "eso lo miras tú, las puedes corregir, y no se usan hasta que digas que las has comparado",
+     "1 llamada por documento (y hasta 2 para arreglar las que Lean no acepta)"),
     ("Escribir cada paso en Lean", "el modelo",
-     "la proposición de cada paso, los resultados que citas y los hechos que tu texto usa o "
-     "da por sabidos (F1, F2…)", "1 llamada (2 si la primera respuesta no sirve)"),
+     "la proposición de cada paso y los resultados que citas. Sin las definiciones de tu "
+     "documento, también los hechos que tu texto usa o da por sabidos (F1, F2…)",
+     "1 llamada (2 si la primera respuesta no sirve)"),
     ("Montar cada declaración", "el programa",
-     "el paso con lo que tiene delante: las hipótesis, lo citado y los pasos que usa",
-     "no"),
+     "el paso con lo que tiene delante: las hipótesis, lo citado y los pasos que usa. Si lo "
+     "que escribió el modelo ejecutara algo en tu ordenador, leyera un fichero o saliera a la "
+     "red (`#eval`, `run_tac`…), no llega a Lean", "no"),
     ("Decidir cada paso", "Lean (una sesión abierta)",
      "prueba tácticas en un orden fijo y busca contraejemplos (con nociones abstractas, "
      "un contramodelo)", "no"),
@@ -62,6 +70,12 @@ ETAPAS_TEXTO = (
      "escribe el hecho que tu texto usa ahí; Lean vuelve a decidir con él. Solo si hace "
      "falta", "1 llamada más para todos esos pasos a la vez, y otra con lo que no "
      "sirvió (cada una, 2 si la respuesta no se puede leer)"),
+    # 28-12-2026 (`revisor/probar.py`)
+    ("Demostrar lo que las tácticas no deciden", "el modelo, y Lean lo acepta o no",
+     "solo si pediste las definiciones de tu documento y dijiste que las habías comparado: el "
+     "modelo escribe la prueba del paso; lo que el paso dice lo monta el programa, y el modelo no "
+     "lo puede cambiar. Ahí, las razones que das dentro de un paso no se miran aparte",
+     "1 llamada para todos esos pasos a la vez, y hasta 2 con lo que Lean no aceptó"),
     ("Confirmarlo todo", "Lean (un fichero)",
      "compila desde cero todo lo encontrado y audita los axiomas de cada declaración",
      "no"),
@@ -77,8 +91,9 @@ ETAPAS_TEXTO = (
 #: el camino de una prueba que ya viene en Lean (`revisor/lean_ajeno.py`): sin modelo
 ETAPAS_LEAN = (
     ("Mirar si el código cambia el significado", "el programa",
-     "rechaza lo que la auditoría de axiomas no ve (`set_option debug.*`, `#eval`, "
-     "`run_cmd`, instancias locales…)", "no"),
+     "rechaza lo que ejecutaría algo en tu ordenador o nombra lo que lo toca (`#eval`, "
+     "`run_cmd`, `IO`…), y lo que la auditoría de axiomas no ve (`set_option debug.*`, "
+     "instancias locales…)", "no"),
     ("Compilar tu código tal cual", "Lean",
      "sin reescribir nada: solo se añaden, al final, las órdenes que preguntan por los "
      "axiomas, las constantes y los rangos", "no"),
@@ -107,6 +122,12 @@ GLOSARIO = (
                    "axiomas de Lean. La sesión busca; el fichero confirma."),
     ("Contraejemplo", "unos valores con los que lo que el paso tiene delante se cumple y "
                       "el paso no. Lean comprueba que lo son."),
+    ("Definición de tu documento, en Lean",
+     "lo que tu documento define y Mathlib no tiene, escrito en Lean por un modelo. Lean "
+     "comprueba que está bien escrito, no que diga lo mismo que tu texto: compáralas."),
+    ("Se sigue, con una prueba que escribió el modelo",
+     "las tácticas automáticas no llegaban; el modelo escribió la prueba de ese paso y Lean la "
+     "aceptó. El paso sale de lo que tiene delante, pero no dice que salga por tu razón."),
     ("Noción abstracta", "una noción que Mathlib no tiene: entra con un nombre y un tipo, "
                          "sin definición."),
     ("Estructura supuesta", "una suma, una topología… que el sistema supone sobre una de esas "
@@ -153,6 +174,11 @@ _SIN_REPARAR = {
     "por_que": "aquí no se usan: cambiarían tu prueba por otra, y lo comprobado ya no "
                "sería lo que escribiste",
 }
+#: con las definiciones del documento, el modelo sí escribe pruebas: las de dentro de un paso
+_SIN_REPARAR_CON_HOJA = dict(
+    _SIN_REPARAR, por_que="aquí no se usan: tus pasos, lo que dice cada uno y su orden no se "
+                          "cambian. Donde las tácticas no llegan, el modelo escribe la prueba de "
+                          "ese paso, no otro paso")
 _SIN_MODELO = {
     "nombre": "Ningún modelo de lenguaje",
     "que_hace": "leer, escribir o corregir tu código",
@@ -168,7 +194,9 @@ INTRO_ORDEN = ("Para cada paso, Lean intenta esto en este orden y se queda con l
                "todas las pruebas. Solo cambia en los pasos que hablan de nociones "
                "abstractas, y sus filas (6 a 8) dicen cómo. Las filas 10 a 12 no son "
                "intentos de ese orden: dicen qué se hace después con lo que se siguió, con "
-               "las definiciones y cuando se acaba el tiempo.")
+               "las definiciones y cuando se acaba el tiempo. La 13 solo se hace si "
+               "pediste comprobar los pasos con las definiciones de tu documento: ahí la prueba la "
+               "escribe el modelo, y quien la acepta o no sigue siendo Lean.")
 
 _CLASES = {
     "afirma": ("afirmación", "afirmaciones"),
@@ -262,7 +290,18 @@ def gasto_de_todo(lecturas: dict, hechas) -> dict:
         if lect and lect != de_la_sesion and lect not in propio:
             tramos.append(lect)
         tramos += propio
-    return gasto_total(tramos)
+    return gasto_total(tramos + gasto_de_las_hojas(hechas))
+
+
+def gasto_de_las_hojas(hechas) -> list:
+    """Lo que costó escribir en Lean las definiciones del documento, UNA vez: cada prueba lleva
+    las suyas con su gasto, y se pagaron una sola vez para todas (28-12-2026)."""
+    from nucleo.revisor.presentar import hojas
+    out: list = []
+    for h, _titulos in hojas(hechas):
+        if h.get("gasto") and h["gasto"] not in out:
+            out.append(h["gasto"])
+    return out
 
 
 def _enlace_corrio(f: dict) -> bool:
@@ -299,7 +338,8 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
     lect, f = rev.get("lectura") or {}, rev.get("formal") or {}
     decs = dep.de_la_revision(rev)
     num = dep.numeros(f)
-    pasos, apagadas = [], [dict(_QUITADO), dict(_SIN_REPARAR)]
+    hoja = rev.get("hoja") or {}
+    pasos, apagadas = [], [dict(_QUITADO), dict(_SIN_REPARAR_CON_HOJA if hoja else _SIN_REPARAR)]
 
     # ── de dónde salió ────────────────────────────────────────────────────
     if pieza is not None:
@@ -355,6 +395,10 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
         pasos.append(_paso("lectura", "El modelo leyó tu prueba", detalle, items,
                            "cada paso lleva la frase de tu texto de la que sale (columna «Tu "
                            "frase» de la tabla), para que compares"))
+
+    # ── las definiciones del documento ────────────────────────────────────
+    if hoja:
+        pasos.append(_de_la_hoja(hoja))
 
     # ── 2 · la formalización ──────────────────────────────────────────────
     if f.get("error"):
@@ -431,13 +475,16 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
             "formalizacion", "El modelo escribió cada paso en Lean; el programa montó "
                              "las declaraciones",
             "Otra llamada al modelo dio la proposición en Lean de cada paso, del enunciado y "
-            "de lo que la prueba toma de fuera: los resultados que citas y los hechos que tu "
-            "texto usa o da por sabidos. Cada "
+            "de lo que la prueba toma de fuera: los resultados que citas%s. Cada "
             "declaración —el paso con lo que tiene delante: las hipótesis, lo citado y los "
             "pasos anteriores que usa— la monta el programa, no el modelo: así el modelo no "
             "puede soltar una hipótesis de un paso, cambiar ℝ por ℕ entre uno y otro ni dejar "
             "una variable sin declarar (que Lean tomaría como «cualquier valor»). Lo que sí "
-            "puede es añadir: por eso lo que pone se cuenta aparte, y cada paso dice si lo usa.",
+            "puede es añadir: por eso lo que pone se cuenta aparte, y cada paso dice si lo usa."
+            % (", con las definiciones de tu documento y sin añadir hechos suyos. Lo que Lean no "
+               "aceptó volvió una vez al modelo con su error. Las razones que das dentro de un "
+               "paso («como n es par») no van aparte: si una fuera falsa, aquí no se vería" if hoja else
+               " y los hechos que tu texto usa o da por sabidos"),
             items,
             "cada paso escrito en Lean va al lado de tu frase en la tabla (columna «En "
             "Lean»): que digan lo mismo no lo comprueba nadie, por eso van juntos"))
@@ -467,7 +514,10 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
             "F2»), y la tabla «Lo que la prueba toma de fuera» trae cada uno con la frase de "
             "tu texto de la que salió, si la hay"))
     elif f and not f.get("error"):
-        if not f.get("abstractos"):
+        if hoja:
+            motivo = ("las nociones de tu documento están definidas en Lean: lo que une un paso "
+                      "con lo anterior se demuestra, no se supone")
+        elif not f.get("abstractos"):
             motivo = ("tu prueba no usa nociones que Mathlib no tenga: sobre lo que Mathlib "
                       "tiene, decide Lean solo")
         else:
@@ -516,7 +566,10 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
                                                      "suposiciones u objetos"))
         from nucleo.revisor.decidir import en_palabras
         tacticas = Counter(en_palabras(d["tactica"]) for d in juzgados.values()
-                           if (d.get("tactica") or "").strip() and d.get("estado") != "no_decidido")
+                           if (d.get("tactica") or "").strip()
+                           # un vacuo no se cerró: lo que hay ahí es la prueba de `False`
+                           and d.get("estado") not in ("no_decidido", "se_sigue_con_prueba",
+                                                       "vacuo"))
         if tacticas:
             items.append("Cómo los cerró Lean: %s" % "; ".join(
                 "%d, %s" % (k, t) for t, k in tacticas.most_common(6)))
@@ -537,8 +590,16 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
                     "escribió un modelo, y por eso cada paso dice de qué sale")
         if rev.get("segundos"):
             respaldo += ". Escribir en Lean y comprobarlo todo tardó %s" % _segundos(rev["segundos"])
-        pasos.append(_paso("decidir", "Lean decidió cada paso, sin ningún modelo",
-                           detalle, items, respaldo))
+        pasos.append(_paso("decidir", "Lean decidió cada paso%s" % (
+            "" if rev.get("pruebas") else ", sin ningún modelo"), detalle, items, respaldo))
+        if rev.get("pruebas"):
+            pasos.append(_de_las_pruebas(rev["pruebas"], decs, dep))
+        elif hoja and any(d.get("estado") == "no_decidido" for d in decs.values()):
+            apagadas.append({"nombre": "Escribir la prueba de lo que quedó sin decidir",
+                             "que_hace": "el modelo escribe la prueba de un paso y Lean la acepta "
+                                         "o no",
+                             "por_que": "hace falta un modelo de verdad (en el modo demo no se "
+                                        "pide)"})
 
         # ── 4 · certificar ────────────────────────────────────────────────
         # «1 de 9 decisiones confirmadas» contaba en el total lo que la sesión ni halló
@@ -648,6 +709,87 @@ def explicar_revision(rev: dict, pieza: Optional[dict] = None) -> dict:
     return {"pasos": pasos, "apagadas": apagadas, "coste": _gasto(rev)}
 
 
+def _de_la_hoja(hoja: dict) -> dict:
+    """LAS DEFINICIONES DEL DOCUMENTO (28-12-2026, `hoja.py`): quién las escribió, cuántas
+    aceptó Lean, cuáles no y qué queda por comparar."""
+    from nucleo.revisor.hoja import lo_que_no_se_definio
+    ds = hoja.get("definiciones") or []
+    bien, mal = [d for d in ds if d.get("aceptada")], [d for d in ds if not d.get("aceptada")]
+    items = ["%s: %s" % (_n(len(bien), "definición que Lean acepta", "definiciones que Lean "
+                                                                     "acepta"),
+                         _lista([d.get("nombre") for d in bien], 30))]
+    if mal:
+        items.append("%s, y no se %s: %s" % (
+            _n(len(mal), "que Lean no acepta", "que Lean no acepta"),
+            "usó" if len(mal) == 1 else "usaron", _lista([d.get("nombre") for d in mal], 12)))
+    if hoja.get("sin_definir"):
+        items.append("Sin definir, porque el modelo contestó que con Mathlib no se puede: %s"
+                     % "; ".join(_corta(x, 120)
+                                 for x in lo_que_no_se_definio(hoja["sin_definir"][:8])))
+    con_aviso = [d for d in bien if d.get("avisos") or d.get("convenios")]
+    if con_aviso:
+        items.append("Conviene mirar %s: el informe dice por qué al lado de cada una"
+                     % _lista([d.get("nombre") for d in con_aviso], 12))
+    if hoja.get("corregida"):
+        items.append("Las corregiste tú en la página, y Lean las volvió a comprobar")
+    if (hoja.get("gasto") or {}).get("llamadas"):
+        from nucleo.explicabilidad import coste_en_palabras
+        items.append("Costó, una vez para todo el documento: %s" % coste_en_palabras(hoja["gasto"]))
+    veces = int(hoja.get("rondas") or 0)
+    return _paso(
+        "definiciones", "El modelo escribió en Lean las definiciones de tu documento",
+        "Mathlib no tiene las nociones que define tu documento. Una llamada al modelo —una para "
+        "todas sus pruebas— las escribió en Lean, cada una con la frase de la que sale%s. Lean las "
+        "compiló de una en una. Así los pasos hablan de esas nociones de verdad: sin ellas, serían "
+        "un nombre sin definición, y Lean solo podría comprobar cómo encajan." % (
+            "" if not veces else "; las que Lean no aceptó las corrigió %s"
+            % ("una vez" if veces == 1 else "%d veces" % veces)),
+        items,
+        "Lean dice que cada una está bien escrita. Que diga lo mismo que tu texto no lo comprueba "
+        "nadie: por eso van al lado de su frase")
+
+
+def _de_las_pruebas(pr: dict, decs: dict, dep) -> dict:
+    """LO QUE DEMOSTRÓ EL MODELO (28-12-2026, `probar.py`): qué se le pidió, qué aceptó Lean y
+    qué contestó que no se puede, que es su opinión."""
+    orden = {k: i for i, k in enumerate(decs)}
+
+    def _de(ks):                                    # en el orden de la prueba
+        return _lista([_pieza(k) for k in sorted(ks, key=lambda k: orden.get(k, len(orden)))], 12)
+    bien = [k for k in pr.get("cerrados") or []
+            if (decs.get(k) or {}).get("certificado")]
+    chocan = pr.get("contradichos") or []
+    no = [k for k in pr.get("pedidos") or [] if k not in bien and k not in chocan and k not in (
+        pr.get("imposibles") or {})]
+    pedidos = pr.get("pedidos") or []
+    items = ["Se le pidi%s %s: %s" % ("ó" if len(pedidos) == 1 else "eron",
+                                      _n(len(pedidos), "prueba", "pruebas"), _de(pedidos))]
+    items.append("Lean aceptó %d: %s" % (len(bien), _de(bien)) if bien else
+                 "Lean no aceptó ninguna que cuente" if chocan else "Lean no aceptó ninguna")
+    if no:
+        items.append("Queda%s sin decidir, sin una prueba que Lean acepte: %s"
+                     % ("" if len(no) == 1 else "n", _de(no)))
+    if chocan:
+        items.append("En %s, lo que hay delante se contradice: el modelo sacó de ahí `False`, y de "
+                     "ahí sale cualquier cosa, así que no cuenta%s. Si tu texto no se contradice, "
+                     "mira cómo quedaron en Lean sus citas y tus definiciones"
+                     % (_de(chocan), "" if len(chocan) == 1 else "n"))
+    for k, motivo in list((pr.get("imposibles") or {}).items())[:6]:
+        items.append("De %s, el modelo contestó que no se puede con lo que tiene delante%s: es su "
+                     "opinión, Lean no la comprobó"
+                     % (_pieza(k), ": «%s»" % _corta(motivo.rstrip("."), 200) if motivo else ""))
+    if pr.get("error"):
+        items.append("Se paró antes de acabar: %s" % _corta(pr["error"], 200))
+    return _paso(
+        "probar", "El modelo escribió la prueba de lo que las tácticas no decidieron",
+        "Las tácticas automáticas cierran lo que sale en una línea. Para lo demás se le pidió al "
+        "modelo la prueba de cada paso (%s). Lo que el paso dice y lo que tiene delante lo monta "
+        "el programa: el modelo entrega solo la prueba, y Lean la acepta o no."
+        % _n(int(pr.get("llamadas") or 0), "llamada", "llamadas"), items,
+        "que Lean la acepte dice que el paso sale de lo que tiene delante. No dice que salga por la "
+        "razón que da tu texto, ni que sea inmediato: la prueba está en el fichero de Lean")
+
+
 def _de_que_sale(pasos: list, apagadas: list, rev: dict, decs: dict, f: dict, dep) -> None:
     """DE QUÉ SALE CADA PASO, Y QUIÉN LO PUSO (19-12-2026, el usuario: «no distingue
     suficientemente entre verificar una demostración y verificar una demostración bajo
@@ -738,11 +880,14 @@ def explicar_revision_lean(r: dict) -> dict:
     if r.get("lineas_puestas"):
         detalle += (" Como tu fichero no traía ningún import, se puso delante "
                     "`import Mathlib` (%s)." % _n(int(r["lineas_puestas"]), "línea", "líneas"))
-    if r.get("veredicto") == "rechazada":
-        detalle = ("Antes de compilar, el programa miró si tu código usa algo que cambia el "
-                   "significado de un enunciado sin que la auditoría de axiomas lo vea "
-                   "(`set_option debug.*`, `#eval`, `run_cmd`, instancias locales…). Lo usa, "
-                   "y por eso no se revisa: «completa» no significaría nada.")
+    if r.get("veredicto") == "rechazada" and not decl:
+        detalle = ("Antes de compilar, el programa miró si tu código ejecutaría algo en este "
+                   "ordenador, o cambia el significado de un enunciado sin que la auditoría de "
+                   "axiomas lo vea (`#eval`, `run_cmd`, `IO`, `set_option debug.*`, instancias "
+                   "locales…). Lo hace, y por eso no se compila ni se revisa.")
+    elif r.get("veredicto") == "rechazada":
+        detalle += (" Y se le preguntó a Lean qué estructuras de Mathlib redefine: con esas, "
+                    "«completa» no significaría nada.")
     pasos.append(_paso("compilar", "Tu código, tal cual", detalle,
                        list(r.get("avisos") or [])))
     if decl:
@@ -792,7 +937,7 @@ def explicar_revision_lean(r: dict) -> dict:
             % _n(len(nodos), "concepto del grafo", "conceptos del grafo"),
             [_lista(nombres, 10)]))
     apagadas = [dict(_SIN_MODELO), dict(_SIN_REPARAR)]
-    compilados = (1 if r.get("veredicto") not in ("rechazada",) else 0) + (
+    compilados = (0 if r.get("veredicto") == "rechazada" and not decl else 1) + (
         1 if r.get("metas_de_huecos") else 0)
     coste = {"medido": True, "llamadas": 0, "compilados": compilados,
              "segundos_lean": float(r.get("segundos") or 0.0)}

@@ -26,6 +26,8 @@ import re
 from dataclasses import dataclass
 from typing import Optional
 
+from nucleo.lean.filtro import prohibido
+
 #: I6. Por palabra, no por subcadena: `sorry_lemma` no es `sorry`.
 _ATAJOS = re.compile(r"(?<![\w.'])(sorry|admit|axiom|native_decide|apply\?|rw\?|"
                      r"exact\?\s*says|decide\s*:=\s*true)(?![\w'])")
@@ -39,7 +41,7 @@ _HIPOTESIS = re.compile(r"^\s*([^\s:⊢][^:⊢]*?)\s*:", re.M)
 
 @dataclass
 class Rechazo:
-    motivo: str        # atajo · varias_lineas · vacio · nombre
+    motivo: str        # atajo · varias_lineas · vacio · se_ejecuta · nombre
     detalle: str = ""
 
 
@@ -69,6 +71,9 @@ def revisar(candidato: str, estado: str = "",
     m = _ATAJOS.search(c)
     if m:
         return Rechazo("atajo", m.group(1))
+    malo = prohibido(c)     # de aquí va a la sesión de Lean sin pasar por `check_code`
+    if malo:
+        return Rechazo("se_ejecuta", malo[0])
     if existe is not None:
         locales = locales_de(estado)
         for n in _CUALIFICADO.findall(c):

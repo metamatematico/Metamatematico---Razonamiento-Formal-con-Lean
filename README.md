@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-2605_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-3034_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -46,13 +46,15 @@ decide la verdad — eso es Lean, siempre.
 
 ## 1. El flujo, de la entrada a la salida
 
-Hay **tres entradas**, y las tres acaban en Lean:
+Hay **cuatro entradas**. Las tres primeras acaban en Lean; la cuarta es una conversación, y lo
+dice:
 
 | entrada | qué hace | por dónde pasa |
 |---|---|---|
 | **una consulta** (el chat) | el **demostrador**: formaliza la pregunta en Lean 4, Lean la verifica y la respuesta se traduce | `Nucleo.process(texto)` — el flujo de esta sección |
 | **un documento** (Verificador) | el mismo demostrador, **enunciado por enunciado**: saca los enunciados del documento entero, formaliza y demuestra cada uno, y da un PDF con todos | `Nucleo.demostrar`, sin historial |
 | **una prueba escrita por la persona** (Verificador · «Revisar una demostración») | el **revisor**: no escribe otra prueba; Lean decide **cada paso de la suya** | `nucleo/revisor/` — [sección 5bis](#5bis-el-revisor-de-pruebas-la-prueba-de-la-persona-paso-a-paso) |
+| **una duda** (el chat, con un archivo abierto o sin él) | **conversa**: explica, da una pista sin la solución, aclara un paso, cuenta qué dice el archivo. Lean no interviene, y la respuesta empieza por decirlo | `nucleo/conversacion.py` — [más abajo](#no-todo-es-un-teorema) |
 
 La consulta pasa por `Nucleo.process(texto)`. **Los alumnos preguntan en español y
 todo el aparato es inglés**, así que el flujo empieza y acaba en una frontera de
@@ -78,6 +80,29 @@ frontera —proponer módulos vecinos, ordenar las tácticas por área— se mid
 batió a su nulo y **ya no está en el código**. El detalle está en la
 [sección 6](#6-lo-que-está-medido) y los negativos, con su cifra, en la
 [9](#9-lo-que-se-midió-y-se-quitó).
+
+### No todo es un teorema
+
+Hasta el 28-12-2026 el chat tomaba por un enunciado casi todo lo que se le escribía. «Dame una
+pista, no la solución» o «¿qué falla en la demostración del Lema 2?», con el archivo abierto,
+acababan en un teorema de Lean que nadie había pedido. Ahora lo primero es leer **qué se pide**,
+en las palabras de la persona y sin modelo (`nucleo/peticion.py`):
+
+| lo que se escribe | lo que pasa |
+|---|---|
+| «Demuestra que…», «Calcula…», «¿Es 17 primo?» | lo de siempre: el demostrador, con Lean |
+| «Demuestra el Teorema 3», con un archivo abierto | se busca ese enunciado en el archivo, por su número o por su nombre, y va a Lean con las definiciones y supuestos que tiene delante. La respuesta enseña **lo que dice el archivo** al lado de lo que Lean comprobó |
+| «Dame una pista», «no entiendo este paso» | una pista y no la solución; o ese paso, explicado |
+| «¿De qué trata?», «¿qué falla en el Lema 2?» | el modelo lee el archivo entero y contesta. Lo que Lean comprobó de él, si se revisó en el Verificador, sale aparte y lo escribe el código desde el registro: el modelo no puede decir que Lean aprobó algo |
+| «¿Qué sabes hacer?», «¿dónde reviso mi tarea?» | la ficha de lo que hace cada página |
+
+En la duda, sin archivo se formaliza y con archivo se conversa. El archivo viaja aparte y no se
+queda en el historial. Toda respuesta sin Lean empieza diciendo que nada de ella está verificado.
+
+**Medido.** De 160 peticiones escritas como las de un alumno (`data/peticiones_2026-12-28.json`),
+antes iban por el buen camino 72 y ahora las 160. La mitad se guardó para el final: a la primera
+fueron 75 de 76. Cautela: la lista y las reglas las escribió la misma mano. En el otro sentido, de
+12 874 problemas de un banco que piden demostrar o calcular, uno se iría a conversar.
 
 ### La frontera del idioma
 
@@ -1117,7 +1142,7 @@ veredicto final tiene ocho estados, y va **delante** del texto.
 | **`refutado`** | Lean verificó la **negación** del enunciado |
 | **`sin_teorema`** | Lean aceptó el archivo, pero no contiene ningún teorema |
 | **`vacuo`** | hay teorema y compila, pero su conclusión es `True`: no dice nada |
-| `no_verificado` | Lean rechazó y los reintentos no lo arreglaron |
+| `no_verificado` | Lean lo rechazó, o el sistema no lo mandó o no lo dio por bueno, y los reintentos no lo arreglaron |
 | `timeout` | Lean no terminó dentro del límite |
 | `sin_entorno` | no hay `lake` instalado — no es un fallo de lógica |
 
@@ -1127,6 +1152,13 @@ que se había pedido, y sobre `theorem t : True := trivial` — que compila con
 exit 0 y sin una sola línea de salida. Ninguna la encontraron los tests: las dos
 primeras las encontró correr el sistema contra un banco de consultas reales, y la
 tercera una auditoría del camino del veredicto.
+
+**Y lo que Lean acepta sin que quiera decir lo que parece (29-12-2026).** Hasta ese día
+el chat habría dado por `verificado` que 5 < 3 de tres maneras: apagando el núcleo
+(`set_option debug.skipKernelTC`), con una `local instance` de `<`, o con una `instance` a
+la vista. Lo encontró un ataque a propósito; en lo grabado no aparece ninguna (0 de 2 950
+códigos). Las dos primeras ya no llegan a Lean, y la tercera la ve Lean: están en «lo que no
+se manda a Lean», en [el revisor de pruebas](#5bis-el-revisor-de-pruebas-la-prueba-de-la-persona-paso-a-paso).
 
 ### Otro intento, un aviso y memoria
 
@@ -1194,7 +1226,11 @@ PDF, LaTeX, texto o `.lean`).
 **El camino de texto.**
 
 1. Del documento se sacan, sin modelo, los enunciados con su prueba
-   (`pruebas_del_documento.py`), y la persona marca cuáles revisar.
+   (`pruebas_del_documento.py`), y la persona marca cuáles revisar. El texto de un PDF
+   se lee en el orden de la página, sin figuras ni cabeceras (`nucleo/leer_pdf.py`).
+   Desde el 28-12-2026 se reconocen «Dem.», «Preuve», «Beweis» o la orden que el propio
+   LaTeX haya definido para abrir una prueba: en nueve artículos de arXiv que no se
+   miraron hasta el final, 79 de 80 pruebas (antes, 50) y 227 de 228 enunciados (antes, 167).
 2. Un modelo lee la prueba en pasos (una llamada; como mucho otra si la
    respuesta no sirve: cortada, sin JSON o incompleta), y la persona puede
    corregir esa lectura en una tabla antes de seguir.
@@ -1218,8 +1254,8 @@ PDF, LaTeX, texto o `.lean`).
 
 La prueba sale **bien hecha**, **no se sigue**, **sin decidir** o **no se
 pudo**; el enunciado, **verdadero**, **verdadero relativo** (a lo citado, a una
-estructura supuesta o a la aritmética de Lean), **falso**, **vacuo** o **no
-decidido**.
+estructura supuesta, a las definiciones del documento escritas en Lean o a la
+aritmética de Lean), **falso**, **vacuo** o **no decidido**.
 
 **De qué depende cada paso (19-12-2026).** Los hechos que escribe el sistema entran en
 la declaración de cada paso como una hipótesis más. Lean los acepta y la auditoría de
@@ -1287,12 +1323,46 @@ su frase junto a lo que quedó en Lean; el enunciado, entero, lo que leyó el mo
 lo que quedó en Lean, con aviso si hay una hipótesis que la lectura no trae; y cada hecho,
 con los pasos que lo usan.
 
-**El camino Lean** (`.lean` o código pegado, sin modelo): se compila tal cual.
-Se rechaza lo que cambiaría el significado sin que la auditoría de axiomas lo
-vea —`debug.*`, `run_cmd`, `#eval`, `elab`/`macro`/`syntax`, `unsafe`, ganchos
-por atributo, elaborar código escrito en cadenas, instancias locales— y se
-detectan las instancias que redefinen estructuras de Mathlib. Cada declaración
-sale con sus axiomas, y cada hueco, con su meta.
+**El camino Lean** (`.lean` o código pegado, sin modelo): se compila tal cual, si no
+trae nada de la lista que sigue. Cada declaración sale con sus axiomas, y cada hueco,
+con su meta.
+
+**Lo que no se manda a Lean** (`nucleo/lean/filtro.py`). Compilar un fichero es ejecutar
+lo que traiga, y el código puede ser de otro: lo pega una persona, o lo escribe un modelo
+que ha leído un documento ajeno, con texto dirigido a él. Desde el 29-12-2026 hay una sola
+lista para todas las entradas: el chat, el código pegado, el Lean de Consultores, y los
+pasos, los hechos, las definiciones y las pruebas de un documento. Trae tres cosas:
+
+- lo que hace correr algo al compilar: `#eval`, `run_cmd`, `run_tac`, `by_elab`,
+  `elab`/`macro`/`syntax`, `unsafe…`, ganchos por atributo, código escrito en cadenas;
+- los **nombres** de lo que toca el ordenador —`IO`, `Lean.Elab…`, `runST`,
+  `LeanSearchClient`…—, porque un gancho siempre puede faltar, y sin nombrarlo no tiene con
+  qué hacer daño. Están contrastados con Lean: se siguieron las 211 678 definiciones de Lean
+  y Mathlib hasta las que abren un fichero, lanzan un programa o salen a la red;
+- lo que cambia lo que dice un enunciado sin que la auditoría de axiomas lo vea: `debug.*`,
+  que puede apagar el núcleo, y las instancias `local`.
+
+Se mira el texto tal cual y, además, como lo lee Lean, sin comentarios ni cadenas: cada
+mirada ve lo que a la otra se le escapa. Lo que no pasa no llega a Lean, y se dice por qué.
+Probado con Lean: de 15 formas que ejecutaban algo —las 15 pasaban el filtro del día
+anterior, que era solo del Verificador— no pasa ninguna. Y no corta nada de lo grabado: 2 950
+códigos del chat, 188 revisiones, y las 129 definiciones y 33 pruebas del piloto. **Es una
+lista de lo que se conoce, no un recinto cerrado**: para eso, Lean tendría que correr sin
+permiso para escribir ni para salir a la red. Y el Python que el modelo escribe en
+Consultores se ejecuta cuando la persona pulsa «Ejecutar solver».
+
+**Y lo que no se manda a LaTeX.** El informe en PDF lo compone LuaLaTeX, que también ejecuta
+código si el texto se lo pide. Fuera de las fórmulas todo se escapa; dentro solo valen las
+órdenes de una lista cerrada (`nucleo/utils/ordenes_de_formula.py`: lo que compone la pantalla
+y define el informe), y cualquier otra sale escrita como código. Hasta el 29-12-2026 la lista
+era de lo prohibido, y doce formas ejecutaban algo al descargar el informe: bastaba con que
+vinieran en un documento ajeno. Ya no lo hace ninguna, y de las 21 207 fórmulas distintas
+que hay grabadas no se pierde ninguna que saliera bien.
+
+**Lo que Lean compila y no cuenta** (`nucleo/lean/instancias_ajenas.py`): con una `instance`
+de `<` propia sobre ℕ, «5 < 3» se demuestra. Lean dice qué definiciones del código son una
+estructura de Mathlib sobre tipos de Mathlib y están activas o aparecen en un enunciado; con
+una de esas, ni el chat ni el Verificador lo dan por comprobado. Las de un tipo propio valen.
 
 **La vuelta por paso: el revisor y el grafo.** En cada paso certificado se dice
 qué conceptos del grafo usó Lean, con las dos reglas exactas de la
@@ -1363,6 +1433,43 @@ Los ejemplos de los prompts son de varias áreas. El banco de generalidad
 (ProofNet), elegidas con una regla fija, por el mismo camino que la página y con Haiku de
 verdad. Graba lo que leyó el modelo, y `--repetir` mide un cambio del código sobre las
 mismas salidas, sin el ruido de que Haiku varíe de una corrida a otra.
+
+**Las definiciones del documento, en Lean, si la persona las pide (28-12-2026).** Lo que un
+documento define y Mathlib no tiene entra en Lean como un nombre sin definición. La página
+ofrece escribirlas de verdad:
+
+1. el modelo las escribe **una vez para todas las pruebas**, cada una con la frase de la que
+   sale; Lean las compila de una en una y lo que no acepta vuelve al modelo con su error
+   (`nucleo/revisor/hoja.py`). Se guardan: el mismo documento no las paga dos veces;
+2. la persona las compara con su texto y las puede corregir, y **solo se usan si marca que las
+   ha comparado**. El sistema avisa de lo que se ve sin leerlas: una condición que se cumple
+   siempre o nunca, una frase que no está en el documento, algo que Lean define por convenio;
+3. los pasos se dicen con ellas, y el sistema no pone ningún hecho suyo. Lo que las tácticas no
+   cierran lo demuestra el modelo, con los errores de Lean delante (`nucleo/revisor/probar.py`).
+   El enunciado del paso lo monta el programa: el modelo entrega solo la prueba, y sale «✅ Se
+   sigue, con una prueba que escribió el modelo».
+
+Tres cosas se vigilan porque pasaron al medirlo. Si la **misma prueba demuestra `False`**, el
+paso sale «vacuo», se dice con qué cita y se mira en los demás. Los convenios de Lean se buscan
+también dentro de las definiciones. Y una respuesta cortada y vacía no se pide otra vez, porque
+se cobraría de nuevo. El título nunca es «bien hecha», sino «se sigue, si las definiciones
+escritas en Lean dicen lo que las de tu documento». **Lo que se pierde:** las razones de dentro
+de un paso («como n es par») no se miran aparte, y se dice.
+
+**Por qué no se hace solo** (`data/piloto_definiciones_2026-12-28.json`). Con Haiku 5.5, en 14
+pruebas de dos documentos y leyendo uno a uno cada paso que Lean aceptó, salieron demostrados
+tal como los dice el texto:
+
+| documento | pasos | sin definiciones | con ellas | coste por prueba, sin y con |
+|---|---|---|---|---|
+| un artículo de arXiv, de topología general | 38 | 5 | 6 | 0,013 y 0,016 $ |
+| un documento privado | 25 | 1 | 2 | 0,008 y 0,012 $ |
+
+Sube en los dos, que era la regla escrita antes de medir, pero por un paso en cada uno: 5
+salieron solo sin definiciones y 7 solo con ellas (p = 0,77). No se puede decir que vaya mejor,
+así que ni se gasta sin pedirlo ni se usa sin que una persona compare. En el documento privado
+una definición salió sin una de las condiciones del texto, y por eso no cuentan 10 de los 14
+pasos que Lean aceptó.
 
 **Lo que no está:** la razón de la persona como premisas de Lean («se sigue por
 tu razón»); la ida desde el grafo (los módulos de cada paso, sacados del grafo); un
@@ -1830,7 +1937,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**2605 tests en 115 suites.** Los que más valen no comprueban que el código
+**3034 tests en 123 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -2107,6 +2214,9 @@ lake exe graph --to Mathlib data/mathlib_imports.dot
 ```
 nucleo/
   core.py                 el orquestador: Nucleo.process()
+  peticion.py             qué se pide: demostrar, una pista, una duda, algo del archivo
+  conversacion.py         lo que se contesta sin Lean, y lo que se toma del archivo
+  leer_pdf.py             el texto de un PDF, en el orden de la página
   decisor.py              qué capacidad corre, leyendo su medición
   rutas.py                dónde está cada cosa, sin rutas absolutas
   graph/                  la categoría de conceptos
@@ -2115,6 +2225,8 @@ nucleo/
     estados.py            la categoría de estados de prueba
   lean/
     client.py             habla con Lean — el fichero, que es quien decide
+    filtro.py             lo que no se manda a Lean, venga de donde venga
+    instancias_ajenas.py  lo que Lean compila y no cuenta: otro `<` con el mismo nombre
     sesion.py             el REPL que no se apaga — la sesión, que busca
     cascada_sesion.py     las 12 tácticas sobre la sesión
     solver_cascade.py     la cascada y el TacticRanker que la ordena
@@ -2128,6 +2240,8 @@ nucleo/
     lectura.py            la prueba en pasos (una llamada al modelo; como mucho, dos)
     formal.py             cada paso en Lean, con lo que tiene delante
     decidir.py            Lean decide cada paso; la composición
+    hoja.py               las definiciones del documento, en Lean, si se piden
+    probar.py             con ellas, la prueba de un paso, escrita por el modelo
     texto.py              el camino de texto entero, y la vuelta por paso
     lean_ajeno.py         el camino Lean: el código de la persona, tal cual
     informe.py            el PDF de la revisión
@@ -2138,7 +2252,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           262 teoremas Lean · 32 archivos
-tests/                    2605 tests en 115 suites
+tests/                    3034 tests en 123 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```
@@ -2155,6 +2269,9 @@ data/                     índices derivados (los grandes van en .gitignore)
 - Si el modelo acierta más pensando más: siempre trabaja con esfuerzo bajo.
 - Cuánto suben de verdad los intentos de más y el aviso: la cifra sale de campañas ya
   grabadas, no de correr el sistema con ellos.
+- Si las definiciones del documento en Lean ayudan: 8 pasos de 63 contra 6 no lo dice, ni qué
+  parte sería de ellas y qué parte de que el modelo escriba las pruebas
+  ([§5bis](#5bis-el-revisor-de-pruebas-la-prueba-de-la-persona-paso-a-paso)).
 
 **Identificado y sin arreglar.**
 

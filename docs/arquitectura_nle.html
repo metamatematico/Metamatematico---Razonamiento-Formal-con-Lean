@@ -271,7 +271,7 @@ svg .sLine{stroke:var(--muted); fill:none}
     183 433 hechos de Mathlib<br>
     217 419 nombres indexados<br>
     262 teoremas Lean · 0 sorry<br>
-    2605 tests · 115 suites
+    3034 tests · 123 suites
   </p>
 </nav>
 
@@ -315,7 +315,7 @@ svg .sLine{stroke:var(--muted); fill:none}
       <div><div class="n">183 433</div><div class="l">hechos de Mathlib</div></div>
       <div><div class="n">217 419</div><div class="l">nombres indexados</div></div>
       <div><div class="n">262</div><div class="l">teoremas Lean, 0 sorry</div></div>
-      <div><div class="n">2605</div><div class="l">tests en verde</div></div>
+      <div><div class="n">3034</div><div class="l">tests en verde</div></div>
     </div>
   </header>
 
@@ -4413,7 +4413,7 @@ clasificador entrenado      1,06          95,9 %       99,4 %</pre>
   <section id="tests">
     <div class="head"><span class="num">18</span><h2>Tests y <span class="g">guardianes</span></h2></div>
 
-    <p><strong>2 605 tests en 115 suites</strong>, verdes en los dos intérpretes
+    <p><strong>3 034 tests en 123 suites</strong>, verdes en los dos intérpretes
     con los que se trabaja. Los que más valen no comprueban que el código
     funcione: comprueban que el sistema <strong>no pueda volver a afirmar más de
     lo que sabe</strong>.</p>
@@ -5685,9 +5685,9 @@ El enunciado habla de group theory, subgroups cosets.
     </ol>
     <p>La prueba sale <em>bien hecha</em>, <em>no se sigue</em>, <em>sin
     decidir</em> o <em>no se pudo</em>; el enunciado, <em>verdadero</em>,
-    <em>verdadero relativo</em> (a lo citado, a una estructura supuesta o a la
-    aritmética de Lean), <em>falso</em>, <em>vacuo</em> o <em>no
-    decidido</em>.</p>
+    <em>verdadero relativo</em> (a lo citado, a una estructura supuesta, a las
+    definiciones del documento escritas en Lean o a la aritmética de Lean),
+    <em>falso</em>, <em>vacuo</em> o <em>no decidido</em>.</p>
 
     <h3>De qué depende cada paso</h3>
     <p>Los hechos que escribe el sistema entran en la declaración de cada paso como una
@@ -5767,14 +5767,38 @@ El enunciado habla de group theory, subgroups cosets.
     </div>
 
     <h3>El camino Lean</h3>
-    <p>Un <code>.lean</code> o código pegado se compila tal cual, sin modelo.
-    Se rechaza lo que cambiaría el significado sin que la auditoría de axiomas
-    lo vea —<code>debug.*</code>, <code>run_cmd</code>, <code>#eval</code>,
-    <code>elab</code>/<code>macro</code>/<code>syntax</code>,
-    <code>unsafe</code>, ganchos por atributo, elaborar código escrito en
-    cadenas, instancias locales— y se detectan las instancias que redefinen
-    estructuras de Mathlib. Cada declaración sale con sus axiomas, y cada
+    <p>Un <code>.lean</code> o código pegado se compila tal cual, sin modelo, si no
+    trae nada de la lista que sigue. Cada declaración sale con sus axiomas, y cada
     hueco, con su meta.</p>
+
+    <h3>Lo que no se manda a Lean</h3>
+    <p>Compilar un fichero es ejecutar lo que traiga, y el código puede ser de
+    otro: lo pega una persona, o lo escribe un modelo que ha leído un documento
+    ajeno. Desde el 29-12-2026 hay una sola lista
+    (<code>nucleo/lean/filtro.py</code>) para todas las entradas: el chat, el código
+    pegado, el Lean de Consultores, y los pasos, los hechos, las definiciones y las
+    pruebas de un documento. Trae lo que hace correr algo al compilar
+    (<code>#eval</code>, <code>run_tac</code>, <code>by_elab</code>,
+    <code>macro</code>, <code>unsafe…</code>, ganchos por atributo); los nombres de lo
+    que toca el ordenador (<code>IO</code>, <code>Lean.Elab…</code>,
+    <code>runST</code>…), por si falta un gancho, contrastados siguiendo las
+    211&#8239;678 definiciones de Lean y Mathlib; y lo que cambia lo que dice un
+    enunciado sin que la auditoría de axiomas lo vea (<code>debug.*</code>, instancias
+    <code>local</code>).</p>
+    <p>Se mira el texto tal cual y como lo lee Lean: cada mirada ve lo que a la otra se
+    le escapa. De 15 formas que ejecutaban algo no pasa ninguna, y no corta ninguno de los
+    2&#8239;950 códigos grabados en el chat. Es una lista de lo que se conoce, no un
+    recinto cerrado.</p>
+    <p>El informe en PDF lo compone LuaLaTeX, que también ejecuta código si el texto se lo
+    pide. Ahí la lista sí es cerrada (<code>nucleo/utils/ordenes_de_formula.py</code>): fuera de
+    las fórmulas todo se escapa, y dentro solo valen las órdenes de matemáticas que componen la
+    pantalla y el informe. De las 21&#8239;207 fórmulas distintas grabadas no se pierde ninguna
+    que saliera bien.</p>
+    <p>Y hay algo que Lean compila y no cuenta
+    (<code>nucleo/lean/instancias_ajenas.py</code>): con una <code>instance</code> de
+    <code>&lt;</code> propia sobre ℕ, «5 &lt; 3» se demuestra. Lean dice qué definiciones del
+    código son una estructura de Mathlib sobre tipos de Mathlib y están activas o aparecen en un
+    enunciado; con una de esas, ni el chat ni el Verificador lo dan por comprobado.</p>
 
     <h3>La vuelta por paso: el revisor y el grafo</h3>
     <p>En cada paso certificado se dice qué conceptos del grafo usó Lean, con
@@ -5840,6 +5864,17 @@ El enunciado habla de group theory, subgroups cosets.
     modelo, los pasos que se siguen pasan de 29 a 44 de 89. En las 9 de prueba, que no
     se usaron para ajustar nada, se siguen 26 de 48 (24 el 29-11; los dos de más, por un módulo de
     Mathlib que faltaba, 20-12-2026), sin ninguna refutación falsa.</p>
+    <p><strong>Las definiciones del documento, en Lean, si la persona las pide
+    (28-12-2026).</strong> Lo que un documento define y Mathlib no tiene entra como un nombre
+    sin definición. La página ofrece escribirlo de verdad: el modelo escribe las definiciones
+    una vez para todas las pruebas, cada una con la frase de la que sale
+    (<code>hoja.py</code>); la persona las compara con su texto, las corrige si hace falta, y
+    solo se usan si marca que las ha comparado. Con ellas el sistema no pone hechos suyos, y lo
+    que las tácticas no cierran lo demuestra el modelo, si Lean acepta la prueba
+    (<code>probar.py</code>). El título de la prueba lleva la condición: «se sigue, si las
+    definiciones escritas en Lean dicen lo que las de tu documento». No se hace solo porque no
+    está demostrado que vaya mejor: de 63 pasos de dos documentos salieron demostrados 8 con
+    ellas y 6 sin ellas (<code>data/piloto_definiciones_2026-12-28.json</code>).</p>
 
     <h3>Lo que no está</h3>
     <ul>
@@ -5860,7 +5895,8 @@ El enunciado habla de group theory, subgroups cosets.
       <b>Dónde está cada cosa</b>
       <p>El revisor: <code>nucleo/revisor/</code>
       (<code>pruebas_del_documento.py</code>, <code>lectura.py</code>,
-      <code>formal.py</code>, <code>decidir.py</code>, <code>dependencias.py</code>,
+      <code>formal.py</code>, <code>hoja.py</code>, <code>decidir.py</code>,
+      <code>probar.py</code>, <code>dependencias.py</code>,
       <code>cuantificadores.py</code>, <code>texto.py</code>, <code>presentar.py</code>,
       <code>lean_ajeno.py</code>, <code>informe.py</code>). La vuelta por paso:
       <code>texto.la_vuelta</code> y
@@ -5870,10 +5906,12 @@ El enunciado habla de group theory, subgroups cosets.
       <code>tests/test_revisor_texto.py</code>,
       <code>tests/test_revisor_dependencias.py</code>,
       <code>tests/test_revisor_definiciones.py</code>,
+      <code>tests/test_revisor_hoja.py</code>,
       <code>tests/test_revisor_cabecera.py</code>,
       <code>tests/test_revisor_red.py</code>,
       <code>tests/test_hipotesis_usadas.py</code>,
-      <code>tests/test_revisor_lean.py</code> y
+      <code>tests/test_revisor_lean.py</code>,
+      <code>tests/test_filtro_de_lean.py</code> y
       <code>tests/test_revisor_pagina.py</code>.</p>
     </div>
   </section>

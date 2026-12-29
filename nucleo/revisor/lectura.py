@@ -494,6 +494,8 @@ async def pedir_json(nucleo, prompt: str, sistema: str, lector):
                 # se dice en la revisión: la llamada cortada pudo cobrarse sin que conste
                 res.corte_superado = True
             return res
+        if getattr(res, "no_insistir", False):
+            return res                      # se leyó, y no se acepta: pedirlo otra vez no lo cambia
         crudo = texto[:6000]
         if getattr(r, "stop_reason", None) == "max_tokens" and tope < tope_maximo:
             notas.append("la respuesta se cortó al llegar al tope de %d tokens" % tope)

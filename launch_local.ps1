@@ -18,6 +18,9 @@ Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinu
 
 Start-Sleep -Seconds 2
 
+# El registro del arranque anterior se guarda (env_local.ps1)
+Save-PreviousLog -Paths $log, "$appDir\logs\streamlit_error.log"
+
 # Lanzar Streamlit
 $proc = Start-Process -FilePath $python `
     -ArgumentList "-u -m streamlit run $appFile --server.port=$port --server.address=localhost --server.headless=true" `

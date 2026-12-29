@@ -93,6 +93,7 @@ VEREDICTOS = {
     "lean_acepta": ("Lean aceptó este candidato", "verde"),
     "lean_sorry": ("El candidato compila, con huecos (sorry)", "ambar"),
     "lean_rechaza": ("Lean rechazó este candidato", "rojo"),
+    "sin_llegar": ("Este candidato no llegó a Lean", "rojo"),
 }
 
 _PORTADOR = {"Real": "ℝ", "Nat": "ℕ", "Int": "ℤ", "Rat": "ℚ", "Complex": "ℂ",
@@ -664,7 +665,8 @@ class Informe:
             intro = ("Este es el código que Lean aceptó. Demuestra la negación de lo que "
                      "preguntaste.")
         elif self.veredicto:
-            intro = "Este es el código que se le dio a Lean. Lean no lo dio por bueno entero."
+            intro = ("Este es el código que se quiso comprobar con Lean. No quedó comprobado "
+                     "entero.")
         else:
             intro = "Este es el código que acompaña a la respuesta."
         out = ["\\section{El código de Lean}", texto(intro)]

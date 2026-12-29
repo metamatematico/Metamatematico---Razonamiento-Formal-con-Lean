@@ -45,8 +45,9 @@ st.title("🔭 Consultores Avanzados")
 st.markdown(
     "**Una sola llamada al modelo** escribe **N candidatos**: cada uno con su archivo "
     "`.lean`, una estrategia de prueba en palabras y, si el problema lo pide, un script "
-    "de Python. **Lean compila cada `.lean`**; los scripts de Python solo se ejecutan "
-    "si pulsas «Ejecutar solver». Los candidatos se ordenan con una fórmula fija.\n\n"
+    "de Python. **Lean compila cada `.lean`**, salvo el que ejecutaría algo en este "
+    "ordenador; los scripts de Python solo se ejecutan si pulsas «Ejecutar solver». Los "
+    "candidatos se ordenan con una fórmula fija.\n\n"
     "A diferencia del chat, aquí el modelo escribe **sin el grafo de conceptos**, sin "
     "traducir la pregunta y sin rondas de reparación con el error de Lean. Lo que Lean "
     "usó de cada candidato sí se lleva al grafo y a Mathlib: lo ves en el panel de cada "
@@ -360,7 +361,7 @@ for tab, rc in zip(tabs, result.ranked_candidates):
         )
 
         if cand.lean_errors:
-            with st.expander("⚠️ Errores Lean"):
+            with st.expander("⚠️ Por qué no se dio por bueno"):
                 for err in cand.lean_errors:
                     st.code(err, language="text")
 

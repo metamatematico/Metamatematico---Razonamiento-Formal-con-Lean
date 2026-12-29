@@ -105,11 +105,12 @@ class _Modelo:
             self.vistos.append(("traducir", prompt))
             if self.falla:
                 raise RuntimeError("sin red")
-            return types.SimpleNamespace(content=self.traduccion)
+            return types.SimpleNamespace(content=self.traduccion, model="", stop_reason="end_turn")
         self.vistos.append(("otra", prompt))
         if len([v for v in self.vistos if v[0] == "otra"]) >= self.hasta:
             raise _Basta()
-        return types.SimpleNamespace(content="Respuesta del modelo.")
+        return types.SimpleNamespace(content="Respuesta del modelo.", model="modelo-de-prueba",
+                                     stop_reason="end_turn")
 
     def prompts(self, cual):
         return [p for c, p in self.vistos if c == cual]
@@ -154,7 +155,7 @@ def test_en_ingles_no_se_traduce_ni_se_habla_de_traduccion(nucleo):
 
 @pytest.mark.parametrize("texto,modo,aviso", [
     ("Dame una demostración visual de la infinitud de los primos", "educational_explanation", ""),
-    ("Encuentra los errores: sea p primo; entonces p es impar", "document_review", "Verificador"),
+    ("Encuentra los errores: sea p primo; entonces p es impar", "conversation", "Verificador"),
 ])
 def test_las_rutas_sin_lean_reciben_lo_escrito_y_lo_avisan(nucleo, texto, modo, aviso):
     """Recibían la traducción: «the infinitude of the cousins»."""
@@ -252,10 +253,17 @@ class TestQuienTraduce:
                               "proof") and texto.startswith("LOCAL(")
         assert "Demuestra que todo es uno" not in str(m.vistos[0]), "el archivo no se paga"
 
-    def test_la_marca_del_archivo_es_la_que_escribe_el_chat(self):
-        from nucleo.peticion import TRAS_EL_ARCHIVO
-        from nucleo.rutas import RAIZ
-        assert TRAS_EL_ARCHIVO in (RAIZ / "app.py").read_text(encoding="utf-8")
+    def test_lo_que_va_delante_del_enunciado_no_se_busca(self, monkeypatch):
+        """Son páginas de definiciones: el local tardaría, y no dicen qué se busca (28-12-2026)."""
+        from nucleo.graph import traductor as T
+        from nucleo.peticion import sobre_el_archivo
+        locales = []
+        monkeypatch.setattr(T, "al_ingles", lambda t: (locales.append(t), ("LOCAL", True))[1])
+        orden = sobre_el_archivo("a.tex", "de él se nombra esto", "Teorema 3. ENUNCIADO", "demuestra el Teorema 3",
+                                 "DEFINICIONES")
+        texto, _ = asyncio.run(T.al_ingles_con(_Modelo("prove Theorem 3"), orden))
+        assert "ENUNCIADO" in str(locales) and "DEFINICIONES" not in str(locales)
+        assert texto.endswith("prove Theorem 3")
 
 
 def test_dos_consultas_a_la_vez_no_se_pisan(nucleo):

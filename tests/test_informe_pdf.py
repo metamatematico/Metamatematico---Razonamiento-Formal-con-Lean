@@ -9,7 +9,8 @@ Lo que se fija aquí:
   · el rastro en Mathlib sale del módulo que dice Lean y sigue las reglas con
     que el grafo creó sus áreas y sus módulos
   · el conversor de Markdown a LaTeX no deja pasar órdenes que no son de
-    matemáticas, ni una fórmula rota
+matemáticas, ni una fórmula rota
+  · nada de lo que viene de fuera se ejecuta al componer el PDF
   · el trazado no pone una caja encima de otra ni una flecha por un nodo
   · el informe compila con LaTeX, dice las cosas en español y, si una fórmula
     está rota, la escribe literal en vez de no salir
@@ -163,6 +164,20 @@ class TestMarkdownALatex:
         for f in (r"\input{secreto}", r"\directlua{os.exit()}", r"\def\x{1}",
                   r"\write18{rm -rf}", r"\openout\f=x", r"\csname x\endcsname"):
             assert formula_segura(f) is None, f
+
+    def test_la_lista_de_ordenes_es_cerrada(self):
+        """Hasta el 29-12-2026 se decía lo prohibido, y siempre faltaba algo."""
+        from nucleo.utils.md_a_latex import formula_segura
+        from nucleo.utils.ordenes_de_formula import ENTORNOS, ORDENES
+        for f in (r"\ordenquenoexiste{x}", r"\alpha\show\alpha", r"\begin{tabbing}x\end{tabbing}",
+                  r"\begin{{directlua}}x\end{{directlua}}", r"\bgroup x\egroup"):
+            assert formula_segura(f) is None, f
+        # pegado a un salto de fila no hay ninguna orden: TeX lee `\\\\` y después una `x`
+        f = r"\begin{cases}a\\x\end{cases} \iff \forall \varepsilon > 0,\; \operatorname{rk} A \neq 5\%"
+        assert formula_segura(f) == f
+        assert not {"def", "let", "csname", "input", "write", "char", "href", "catcode",
+                    "directlua", "ExplSyntaxOn", "UseName", "empty", "show", "relax"} & ORDENES
+        assert all(e.isalpha() for e in ENTORNOS | ORDENES)
 
     def test_una_formula_rota_sale_literal(self):
         from nucleo.utils.md_a_latex import formula_segura
@@ -337,6 +352,90 @@ class TestElInformeDiceLoQuePaso:
 
 
 # ── el informe entero, con LaTeX ────────────────────────────────────────────
+# ── lo que viene de fuera no ejecuta nada (29-12-2026) ──────────────────────
+LUA = 'local f=io.open("%s.txt","w") f:write("x") f:close()'
+#: LuaLaTeX ejecuta Lua, y con cada una de estas se ejecutaba al componer el informe: bastaba con
+#: que la fórmula, el enlace o el código vinieran en el documento de otra persona
+SE_EJECUTABAN = {
+    "la barra dicha con acentos": r"\(^^5cdirectlua{LUA} x\)",
+    "una letra dicha con acentos": r"\(\d^^69rectlua{LUA} x\)",
+    "con cuatro acentos": r"\(^^^^005cdirectlua{LUA} x\)",
+    "en una fórmula aparte": r"$$^^5cdirectlua{LUA} x$$",
+    "de entorno": r"\(\begin{directlua}{LUA}\end{directlua} x\)",
+    "de entorno, disfrazado": r"\(\begin{\empty directlua}{LUA}\end{\empty directlua} x\)",
+    "la sintaxis de expl3": r"\(\ExplSyntaxOn\lua_now:n{LUA}\ExplSyntaxOff x\)",
+    "por su nombre": r"\(\UseName{directlua}{LUA} x\)",
+    # se miraba antes de quitar lo que LaTeX no entiende, y al quitarlo se juntaba
+    "partida por una etiqueta": r"\(\dir\label{a}ectlua{LUA} x\)",
+    "partida por un `\\notag`": r"\(^\notag^5cdirectlua{LUA} x\)",
+    "en la dirección de un enlace": "[aquí](https://a.b/%s)" % "".join(
+        "^^%02x" % ord(c) if c in "\\{}() \"" else c for c in "\\directlua{LUA}"),
+    "cerrando el código antes": "```lean\n\\end\x01{Verbatim}\n\\directlua{LUA}\n```",
+}
+#: todo lo que un texto podría traer, y cómo se vería si llegara sin escapar
+CANARIO = (r"^^5cCANARIO \CANARIO $\CANARIO$ $^^5cCANARIO$ \(\begin{CANARIO}x\end{CANARIO}\) "
+           r"[x](https://a.b/^^5cCANARIO) `\CANARIO` } { % # & ~ _"
+           "\n\\end\x01{Verbatim}\\end{Verbatim}\\CANARIO")
+
+
+def _crudo(tex: str) -> list:
+    fuera = re.sub(r"\\begin\{Verbatim\}.*?\\end\{Verbatim\}", "", tex, flags=re.S)
+    return re.findall(r"\^\^|\\CANARIO|\\(?:begin|end)\s*\{CANARIO\}", fuera)
+
+
+def _con_canario(x):
+    """El canario en cada texto; las claves del sistema (`verificado`, `p2`) son una palabra."""
+    if isinstance(x, dict):
+        return {k: _con_canario(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return type(x)(_con_canario(v) for v in x)
+    return x + CANARIO if isinstance(x, str) and re.search(r"[^\w.\-/]", x) else x
+
+
+class TestLoDeFueraNoEjecutaNada:
+    @pytest.mark.parametrize("forma", SE_EJECUTABAN)
+    def test_ninguna_forma_llega_cruda(self, forma):
+        from nucleo.utils.md_a_latex import Conversor
+        tex = Conversor().convertir(SE_EJECUTABAN[forma])
+        fuera = re.sub(r"\\begin\{Verbatim\}.*?\\end\{Verbatim\}", "", tex, flags=re.S)
+        assert "LUA" in tex, "se enseña como texto, no se esconde"
+        assert not re.search(r"\^\^|\\(?:directlua|dir\b|ExplSyntaxOn|UseName|begin\{[^}]*lua)", fuera)
+
+    def test_el_canario_no_llega_crudo_al_informe_de_una_consulta(self):
+        from nucleo.utils import informe_pdf as ip
+        d = _caso("espectral")
+        for origen in ("chat", "verificador", "consultores", "documento"):
+            tex = ip.Informe(d["consulta"] + CANARIO, d["respuesta"] + "\n\n" + CANARIO,
+                             explic=_con_canario(d["explic"]), veredicto=d["veredicto"],
+                             lean_code="theorem t : True := trivial" + CANARIO, area="x" + CANARIO,
+                             modelo="m" + CANARIO, origen=origen, encargo="e" + CANARIO,
+                             adjunto="a.pdf" + CANARIO, pie="p" + CANARIO, cita="c" + CANARIO,
+                             donde="Def. 1" + CANARIO).tex()
+            assert "CANARIO" in tex and not _crudo(tex), origen
+
+    def test_ni_al_de_un_documento_ni_al_de_una_revision(self):
+        from datetime import datetime
+        from nucleo.revisor.informe import InformeDeRevision
+        from nucleo.utils.informe_pdf import ResumenDelDocumento
+        from tests.test_explicabilidad_en_los_pdf import _LEAN, _rev
+        tex = ResumenDelDocumento(
+            "a.pdf" + CANARIO,
+            _con_canario([{"enunciado": {"numero": 1, "enunciado": "x es y", "cita": "c d",
+                                         "donde": "Def. 1"}, "veredicto": "verificado"},
+                          {"enunciado": {"numero": 2, "enunciado": "z es y"}, "error": "se cayó"}]),
+            _con_canario([{"donde": "Def. 1", "enunciado": "y es z", "nota": "sin definir"}]),
+            "m" + CANARIO, datetime(2026, 12, 29), {"medido": True, "llamadas": 2}, {"1": 2}).tex()
+        assert "CANARIO" in tex and not _crudo(tex)
+        pieza = {"titulo": "Lema 1", "tipo": "lema", "nombre": "1", "enunciado": "x es y"}
+        lean = dict(_LEAN, avisos=["un aviso"], errores=[
+            {"linea": 3, "declaracion": "uno" + CANARIO, "texto": "un error", "meta": "⊢ True"}])
+        lean["declaraciones"] = [dict(lean["declaraciones"][0], visible="uno" + CANARIO)]
+        for revisiones, l in (([(_con_canario(pieza), _con_canario(_rev())),
+                                (_con_canario(pieza), _rev())], None), ([], _con_canario(lean))):
+            tex = InformeDeRevision("a.pdf" + CANARIO, revisiones, l, modelo="m" + CANARIO).tex()
+            assert "CANARIO" in tex and not _crudo(tex)
+
+
 def _hay_latex() -> bool:
     from nucleo.utils.informe_pdf import lualatex
     return bool(lualatex())
@@ -406,14 +505,29 @@ class TestElInformeCompila:
                     "ERROR -> SUCCESS", "admitía varias lecturas"):
             assert mal not in t, mal
 
+    def test_nada_de_fuera_se_ejecuta_al_componer(self, tmp_path):
+        """Con LuaLaTeX de verdad. La última es la orden a pelo: si su fichero no sale, es que la
+        prueba no prueba nada."""
+        from nucleo.utils import informe_pdf as ip
+        from nucleo.utils.md_a_latex import Conversor
+        cuerpo = "\n\n".join(Conversor().convertir(f.replace("LUA", LUA % ("f%d" % i)))
+                             for i, f in enumerate(SE_EJECUTABAN.values()))
+        tex = ip.Informe("x", "y").tex()
+        assert tex.count("\\end{document}") == 1
+        ip._compila(tex.replace("\\end{document}", cuerpo + "\n\n\\directlua{%s}\n\\end{document}"
+                                % (LUA % "control")), str(tmp_path))
+        assert sorted(p.name for p in tmp_path.glob("*.txt")) == ["control.txt"]
+
     def test_una_formula_rota_se_escribe_literal_y_el_informe_sale(self, tmp_path):
         from nucleo.utils import informe_pdf as ip
         d = _caso("triangulo")
-        rota = "Una fórmula rota: $\\noexiste{x}+1$ y otra bien: $x^2$.\n\n" + d["respuesta"]
+        # `\noexiste` no está en la lista y no llega a LaTeX; la otra llega, y LaTeX la rechaza
+        rota = ("Una fórmula rota: $\\noexiste{x}+1$, otra: $x^2^3$, y otra bien: $x^2$.\n\n"
+                + d["respuesta"])
         inf = ip.Informe(d["consulta"], rota, explic=d["explic"], veredicto=d["veredicto"])
         pdf, resumen = ip.componer(inf, guardar_en=str(tmp_path))
         assert pdf.startswith(b"%PDF")
-        assert resumen["formulas_literales"] and not resumen["todo_literal"], resumen
+        assert len(resumen["formulas_literales"]) == 1 and not resumen["todo_literal"], resumen
 
 
 def test_sin_latex_sale_el_pdf_sencillo(monkeypatch):

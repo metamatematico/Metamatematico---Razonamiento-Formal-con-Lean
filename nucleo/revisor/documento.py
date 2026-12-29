@@ -163,7 +163,17 @@ def fila(pieza: dict, rev: dict) -> dict:
         "sueltos": sorted((k for k, d in todos.items() if suelto(d)), key=_orden),
         "no_se_siguen": con("no_se_sigue"),
         "huecos_de_cita": con("no_se_sigue_de_lo_citado"),
-        "sin_decidir": con("no_decidido", "no_se_miro"),
+        # con un «vacuo» que el compilado final no confirmó, que tampoco está decidido
+        "sin_decidir": sorted(con("no_decidido", "no_se_miro")
+                              + [k for k in con("vacuo") if not todos[k].get("certificado")],
+                              key=_orden),
+        # LOS VACUOS, CONTADOS (28-12-2026, leyendo un PDF): el veredicto del documento explicaba 4
+        # pasos de 8 y callaba los otros 4, que son los que dicen que algo quedó mal en Lean
+        "vacuos": [k for k in con("vacuo") if todos[k].get("certificado")],
+        # lo que contestó el modelo al pedirle su prueba (`probar.py`): su opinión, paso a paso
+        "segun_el_modelo": {k: str(v or "") for k, v in
+                            ((rev.get("pruebas") or {}).get("imposibles") or {}).items()
+                            if (dec.get(k) or {}).get("estado") == "no_decidido"},
         "no_formalizados": con("no_formalizado"),
         "dependen_de_falso": con("depende_de_falso"),
         # LO QUE NO ENTRA EN «N de M» (21-12-2026, probando la app con un documento de libro): una
@@ -192,6 +202,17 @@ def fila(pieza: dict, rev: dict) -> dict:
         "sin_tu_razon": sorted((k for k, d in todos.items()
                                 if d.get("estado") == "cierto_biblioteca"
                                 and d.get("certificado")), key=_orden),
+        # la prueba del paso la escribió el modelo (28-12-2026, `probar.py`)
+        "con_prueba": sorted((k for k, d in todos.items()
+                              if d.get("estado") == "se_sigue_con_prueba"
+                              and d.get("certificado")), key=_orden),
+        # las definiciones del documento con que se revisó (`hoja.py`)
+        "definiciones": sum(1 for d in (rev.get("hoja") or {}).get("definiciones") or []
+                            if d.get("aceptada")),
+        # con ellas, las razones de dentro de los pasos no van aparte a Lean: no se miraron
+        "razones_sin_mirar": sum(len(p.get("hechos") or []) for p in
+                                 (rev.get("lectura") or {}).get("pasos") or []
+                                 if isinstance(p, dict)) if rev.get("hoja") else 0,
         "abstractos": sum(1 for a in formal.get("abstractos") or []
                           if not es_estructura((a or {}).get("nombre"))),
         # los que se siguen de algo que Lean no confirmó (19-12-2026)
@@ -224,6 +245,8 @@ def cuantos_hechos(f: dict) -> int:
 def en_palabras(f: dict) -> str:
     """Los pasos que se siguen, para una casilla: «9 de 14 (5, solo si valen hechos del
     sistema); 2, sin comprobar»."""
+    if not f.get("pasos") and f.get("prueba") == "no_se_pudo":
+        return "—"                          # «0 de 0» no dice nada
     rec = f.get("reparto") or {}
     si_vale, no_se = (len(rec.get(c) or []) for c in (dep.SI_VALE, dep.NO_SE_SABE))
     sin = sum(len(rec.get(c) or []) for c in dep.SIN_COMPROBAR)
@@ -272,6 +295,8 @@ def titulo_condicionado(f: dict):
     FUNCIÓN para el PDF, la página y la tabla del documento (la revisión de los mensajes,
     29-11-2026: los tres lo decían de tres maneras, y el ámbar callaba las citas):
       · con hechos que escribió el sistema, ámbar: «se sigue, si valen…»;
+      · con las definiciones del documento, que las escribió un modelo y nadie ha comparado,
+        ámbar también (28-12-2026): es lo mismo;
       · con citas, supuestos del documento o estructuras supuestas, verde y relativa."""
     if f.get("prueba") != "bien_hecha":
         return None
@@ -281,6 +306,9 @@ def titulo_condicionado(f: dict):
         return ("La prueba se sigue, si %s que escribió el sistema%s"
                 % ("vale el hecho" if n == 1 else "valen los %d hechos" % n,
                    " (y es relativa a %s)" % rel if rel else ""), "ambar")
+    if f.get("definiciones"):
+        return ("La prueba se sigue, si las definiciones escritas en Lean dicen lo que las de tu "
+                "documento%s" % (" (y es relativa a %s)" % rel if rel else ""), "ambar")
     if rel:
         return ("La prueba está bien hecha, relativa a %s" % rel, "verde")
     return None
@@ -298,9 +326,12 @@ def relativa_a(f: dict) -> str:
 
 def de_lo_que_depende(f: dict) -> list:
     """Lo que una prueba toma de fuera sin comprobarlo, en palabras: lo citado, los hechos
-    que escribió el sistema, los supuestos del documento y las estructuras supuestas."""
+    que escribió el sistema, sus definiciones escritas en Lean, los supuestos del documento y
+    las estructuras supuestas."""
     return ((["los resultados citados"] if f.get("citas") else [])
             + (["los hechos que escribió el sistema"] if cuantos_hechos(f) else [])
+            + (["las definiciones de tu documento tal como están en Lean"]
+               if f.get("definiciones") else [])
             + (["los supuestos del documento"] if f.get("del_documento") else [])
             + (["las estructuras supuestas"] if f.get("supuestas") else [])
             + (["la aritmética de Lean"] if f.get("aritmetica") else []))
@@ -309,6 +340,10 @@ def de_lo_que_depende(f: dict) -> list:
 def resumen(revisiones: list) -> dict:
     """`revisiones`: [(pieza, revisión)], como las recibe el informe en PDF."""
     filas = [fila(p, r) for p, r in revisiones]
+    # donde Lean llegó a mirar algo: sin eso, «Lean lo comprobó con las 23 definiciones» salía
+    # también cuando no se había podido revisar ninguna (28-12-2026)
+    miradas = [f for f in filas if f["prueba"] != "no_se_pudo" or f["enunciado"] != "no_decidido"]
+    con_ellas = [f for f in miradas if f["definiciones"]]
     citas = []
     for f in filas:
         citas += [c for c in f["citas"] if c not in citas]
@@ -335,6 +370,10 @@ def resumen(revisiones: list) -> dict:
         "con_enlace": sum(len(f.get("con_enlace") or []) for f in filas),
         "citas": citas,
         "con_abstractos": sum(1 for f in filas if f["abstractos"]),
+        "definiciones": max([f["definiciones"] for f in con_ellas] or [0]),
+        "con_definiciones": len(con_ellas),
+        "miradas": len(miradas),
+        "razones_sin_mirar": sum(f["razones_sin_mirar"] for f in con_ellas),
     }
 
 
@@ -378,8 +417,9 @@ def frases(res: dict) -> list:
     # se siguen de nada. Antes se decía solo de los de la pasada de enlace
     sin_razon = res.get("sin_tu_razon") or 0
     partido = dep.reparto(res["reparto"], nombrar=False)
-    out.append("Lean comprobó que se siguen %d de los %d pasos de esas pruebas%s."
-               % (res["se_siguen"], res["pasos"], (": " + partido) if partido else ""))
+    if res["pasos"]:
+        out.append("Lean comprobó que se siguen %d de los %d pasos de esas pruebas%s."
+                   % (res["se_siguen"], res["pasos"], (": " + partido) if partido else ""))
     apoyados = sum(len(f["apoyados"]) for f in res["filas"])
     if apoyados:
         out.append("De ellos, %s de algo que Lean no confirmó, directamente o por otros pasos: "
@@ -407,6 +447,11 @@ def frases(res: dict) -> list:
         out.append("Lean cerró con un lema de Mathlib %s: %s, pero eso no comprueba tu razón."
                    % (_en_unidades(0, sin_razon_r),
                       "es cierta" if sin_razon_r == 1 else "son ciertas"))
+    con_p, con_r = _de_todas("con_prueba")
+    if con_p or con_r:
+        out.append("En %s las tácticas automáticas no llegaban y la prueba la escribió el modelo: "
+                   "Lean la aceptó, pero eso no dice que %s por tu razón."
+                   % (_en_unidades(con_p, con_r), "salga" if con_p + con_r == 1 else "salgan"))
     ref_r = sum(f.get("refutados_razones") or 0 for f in res["filas"])
     ref_p = res["refutados"] - ref_r
     if ref_p or ref_r:
@@ -435,6 +480,17 @@ def frases(res: dict) -> list:
         out.append("En %s, lo escrito en Lean dice menos que el texto: el texto dice que una "
                    "constante no depende de algo, y en Lean puede. Eso no está comprobado."
                    % _n(menos, "paso", "pasos"))
+    dep_p, dep_r = _de_todas("dependen_de_falso")
+    if dep_p or dep_r:
+        out.append("%s se apoya%s en un paso que no se sigue." % (
+            _en_unidades(dep_p, dep_r)[:1].upper() + _en_unidades(dep_p, dep_r)[1:],
+            "" if dep_p + dep_r == 1 else "n"))
+    vacu_p, vacu_r = _de_todas("vacuos")
+    if vacu_p or vacu_r:
+        uno = vacu_p + vacu_r == 1
+        out.append("En %s, lo que %s delante se contradice: de ahí sale cualquier cosa, así que no "
+                   "cuenta%s. Si tu texto no se contradice, algo quedó mal escrito en Lean."
+                   % (_en_unidades(vacu_p, vacu_r), "tiene" if uno else "tienen", "" if uno else "n"))
     # LO QUE QUEDA, CONTADO TAMBIÉN: sin esto, «se siguen 127» escondía los otros 129
     quedan, quedan_r = _de_todas("sin_decidir")
     sin_escribir, sin_escribir_r = _de_todas("no_formalizados")
@@ -512,6 +568,19 @@ def frases(res: dict) -> list:
                       " Ningún paso de los que se siguen usa ninguno." if not u else
                       " De ellos, los pasos que se siguen usan %d: son los que hace falta "
                       "mirar." % u))
+    if res.get("definiciones"):
+        # con las definiciones del documento en Lean (28-12-2026): de ellas depende todo lo demás
+        uno = res["definiciones"] == 1
+        out.insert(1, "%sLean lo comprobó con %s de tu documento que escribió un modelo: que diga%s "
+                      "lo mismo que tu texto no lo comprueba nadie. Compárala%s.%s"
+                   % ("" if res["con_definiciones"] == res["miradas"] else
+                      "En %s, " % _n(res["con_definiciones"], "prueba", "pruebas"),
+                      "la definición" if uno else "las %d definiciones" % res["definiciones"],
+                      "" if uno else "n", "" if uno else "s",
+                      "" if not res["razones_sin_mirar"] else
+                      " Con definiciones, las razones que das dentro de un paso (aquí, %d) no se "
+                      "miran aparte: si alguna fuera falsa, no se vería."
+                      % res["razones_sin_mirar"]))
     if res["con_abstractos"]:
         # EL ALCANCE, ARRIBA (20-12-2026): iba lo último, y cambia cómo se lee todo lo demás
         out.insert(1, "%s nociones que Mathlib no tiene y que entraron como abstractas: ahí "
@@ -539,13 +608,29 @@ def para_revisar(res: dict) -> list:
             k = f["huecos_de_cita"]
             out.append((t, "%s no se %s de lo que cita: falta una cita o una definición "
                            "que lo dé." % (dep._y(k), "sigue" if uno(k) else "siguen")))
+        if f.get("vacuos"):
+            k = f["vacuos"]
+            out.append((t, "Lo que %s delante %s se contradice, y de ahí sale cualquier cosa. Si tu "
+                           "texto no se contradice, una cita, un hecho o una definición no quedó en "
+                           "Lean como la dices: en la tabla de esa prueba se ve con qué."
+                           % ("tiene" if uno(k) else "tienen", dep._y(k))))
         if f["no_formalizados"]:
             k = f["no_formalizados"]
             out.append((t, "%s no se %s escribir en Lean: revisa la lectura de %s."
                            % (dep._y(k), "pudo" if uno(k) else "pudieron",
                               "ese paso" if uno(k) else "esos pasos")))
-        if f["sin_decidir"]:
-            k = f["sin_decidir"]
+        dicho = f.get("segun_el_modelo") or {}
+        for k, motivo in sorted(dicho.items(), key=lambda x: _orden(x[0])):
+            # LO QUE EL MODELO VE QUE FALTA (28-12-2026): en el piloto era una condición que la
+            # definición se había dejado, y solo se leía en la nota de cada paso
+            out.append((t, "De %s, el modelo dice que con lo escrito en Lean no se puede demostrar%s. "
+                           "Es su opinión; si tu texto sí lo da, mira cómo quedaron las definiciones y "
+                           "las citas que usa." % (
+                               "la conclusión" if k == "pegamento" else k,
+                               ": «%s»" % motivo.rstrip(".") if motivo else "")))
+        quedan = [k for k in f["sin_decidir"] if k not in dicho]
+        if quedan:
+            k = quedan
             out.append((t, "Lean no decidió %s: las tácticas automáticas no llegaron; no dice "
                            "que %s mal." % (dep._y(k), "el paso esté" if uno(k)
                                             else "los pasos estén")))

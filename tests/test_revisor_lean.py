@@ -20,6 +20,8 @@ import inspect
 import pathlib
 from types import SimpleNamespace
 
+import pytest
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 CODIGO = """import Mathlib.Tactic.Ring
@@ -192,12 +194,12 @@ class TestVeredicto:
 class TestLoQueNoSeRevisa:
 
     def test_la_metaprogramacion_se_rechaza_y_la_notacion_se_avisa(self):
-        from nucleo.revisor.lean_ajeno import avisos_de, prohibido
+        from nucleo.lean.filtro import mirar, prohibido;  from nucleo.revisor.lean_ajeno import avisos_de
         assert prohibido("run_cmd Lean.logInfo 1\ntheorem t : 1 = 1 := rfl")
         assert prohibido("set_option debug.skipKernelTC true")
         assert prohibido("macro \"x\" : term => `(1)")
         assert prohibido("@[implemented_by f] def g := 1")
-        assert not prohibido("-- aquí no hay macro ni elab\ntheorem t : 1 = 1 := rfl")
+        assert not mirar("-- aquí no hay macro ni elab\ntheorem t : 1 = 1 := rfl")[1]
         assert avisos_de("local notation \"‖\" x \"‖\" => x") and avisos_de(
             "instance : LT ℝ := ⟨fun _ _ => True⟩")
 
@@ -257,10 +259,30 @@ def test_lo_prohibido_se_busca_en_cualquier_sitio_del_codigo():
     """21-11-2026, la revisión adversarial: ancladas al principio de la línea, la
     línea `open … in set_option debug.skipKernelTC true in run_cmd … addDecl …`
     metía un `False` sin pasar por el kernel, y `#eval` no estaba en la lista."""
-    from nucleo.revisor.lean_ajeno import prohibido
+    from nucleo.lean.filtro import mirar, prohibido
     ataque = ("open Lean Elab Command in set_option debug.skipKernelTC true in "
               "run_cmd liftCoreM <| addDecl x\ntheorem uno : (1:ℕ) = 2 := trampa.elim")
-    assert len(prohibido(ataque)) == 3
+    assert len(prohibido(ataque)) == 4      # y `open Lean`, desde el 29-12-2026
+    # las dos que van DENTRO de una prueba (28-12-2026: `by_elab` pasaba)
+    assert prohibido("theorem t : 1 = 1 := by\n  run_tac pure ()\n  rfl")
+    assert prohibido("theorem t : 1 = 1 := by_elab do return x")
+
+
+@pytest.mark.parametrize("codigo", [
+    "theorem t : 1 = 1 := by\n  simp (config := unsafeBaseIO (do return {}))",
+    "theorem t : 1 = 1 := by\n  simp (maxSteps := Foo.unsafeCast x)",
+    "theorem t : include_str \"C:/algo.txt\" = \"\" := by decide",
+    "theorem t : 1 = 1 := by\n  #statesearch\n  rfl", "example : 1 = 1 := by #loogle Nat.add",
+    "theorem t (x y : ℚ) (h : x = y) : x = y := by polyrith",
+    "theorem t : 1 = 1 := by\n  conv => run_conv pure ()", "theorem t : 1 = 1 := by_elabq do x",
+    "set_option sat.solver \"C:/algo.exe\" in theorem t : 1 = 1 := by bv_decide",
+    "theorem t : 1 = 1 := by\n  set_option aesop.stats.file \"C:/algo\" in aesop",
+    "#clear_deprecations \"2024-01-01\" \"2026-01-01\" really"])
+def test_lo_que_toca_el_ordenador_o_sale_a_la_red_sin_parecerlo(codigo):
+    """28-12-2026: leído en la fuente de Lean y comprobado con él. La configuración de una táctica
+    se evalúa con lo inseguro permitido, y la lista solo cortaba la palabra `unsafe` suelta."""
+    from nucleo.lean.filtro import mirar, prohibido
+    assert prohibido(codigo)
     assert prohibido("#eval show CommandElabM Unit from do pure ()")
     assert prohibido("example := Lean.addDecl d")
     # lo de detrás de un "--" que NO es comentario (cadena, cadena cruda, «nombre»)
@@ -269,17 +291,17 @@ def test_lo_prohibido_se_busca_en_cualquier_sitio_del_codigo():
         assert prohibido(c), c
     # y lo honrado sigue pasando
     for c in ("/- /- run_cmd -/ #eval -/ theorem t : 1 = 1 := rfl",
-              'example : String := "macro syntax #eval"',
+              "theorem t : Foo.elab = Foo.macro := rfl",
               "theorem h' (x' : ℕ) : x' = x' := rfl -- 'a'",
-              "open Lean.Elab in theorem t : 1 = 1 := rfl"):
-        assert not prohibido(c), c
+              "open Foo.elab in theorem t : 1 = 1 := rfl"):
+        assert not mirar(c)[1], c
 
 
 def test_los_ganchos_por_atributo_y_las_instancias_locales_no_pasan():
     """21-11-2026, code-review: `@[command_elab …]` ejecuta un `def` al escribir
     `#check`, y dentro un comando en una cadena no lo ve nadie; `local instance :
     LT ℕ` deja de estar activa al cerrar la sección y el detector mira al final."""
-    from nucleo.revisor.lean_ajeno import prohibido
+    from nucleo.lean.filtro import mirar, prohibido
     for c in ("@[command_elab Lean.Parser.Command.check] def h : CommandElab := fun _ => pure ()",
               "@[term_elab foo] def h := 1", "@[aesop safe tactic] def t := 1",
               "attribute [command_elab Lean.Parser.Command.check] h",
@@ -301,7 +323,7 @@ def test_los_ganchos_por_atributo_y_las_instancias_locales_no_pasan():
               "@[norm_cast, push_cast] theorem c : ((1 : ℕ) : ℤ) = 1 := rfl",
               "instance : Inhabited Foo := ⟨⟨⟩⟩", "attribute [instance] miInstancia",
               "-- un @[command_elab] en un comentario no cuenta\ntheorem t : 1 = 1 := rfl"):
-        assert not prohibido(c), c
+        assert not mirar(c)[1], c
 
 
 class TestInstanciasAjenas:

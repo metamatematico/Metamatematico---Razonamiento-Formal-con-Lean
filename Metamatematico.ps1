@@ -49,6 +49,9 @@ if (-not (Test-AppUp)) {
         exit 1
     }
 
+    # El registro del arranque anterior se guarda (env_local.ps1)
+    Save-PreviousLog -Paths "$appDir\logs\streamlit_local.log", "$appDir\logs\streamlit_error.log"
+
     Start-Process -FilePath $python `
         -ArgumentList "-u -m streamlit run app.py --server.port=$port --server.address=localhost --server.headless=true" `
         -WorkingDirectory $appDir `

@@ -33,6 +33,8 @@ class TestFiltros:
 
     def test_una_palabra_que_contiene_sorry_no_es_un_atajo(self):
         assert filtros.revisar("exact my_sorry_lemma") is None
+        # y lo que se ejecutaría al probarlo: de aquí va a la sesión sin pasar por `check_code`
+        assert filtros.revisar("run_tac foo").motivo == "se_ejecuta"
 
     def test_una_tactica_por_linea(self):
         assert filtros.revisar("intro h\nsimp").motivo == "varias_lineas"

@@ -178,9 +178,11 @@ def _es_id_de_nodo(etiqueta):
 def ids_retirados_vivos(retirados):
     """CHEQUEO 1 · un id retirado consultado desde codigo vivo."""
     fallos, avisos = [], []
-    for base, _dirs, ficheros in os.walk(RAIZ):
-        if any(p in base for p in (".lake", ".git", "__pycache__", "node_modules")):
-            continue
+    for base, dirs, ficheros in os.walk(RAIZ):
+        # sin bajar a ellas: `.lake` son miles de carpetas en un disco lento, y en `tmp` (fuera
+        # de git) hay copias y borradores, no codigo vivo (28-12-2026)
+        dirs[:] = [d for d in dirs if not d.startswith(".git")
+                   and d not in (".lake", "__pycache__", "node_modules", "tmp")]
         for f in ficheros:
             if not f.endswith(".py"):
                 continue

@@ -85,6 +85,30 @@ def test_lo_que_conviene_mirar_va_pieza_a_pieza():
     assert "no dice que el paso esté mal" in mirar[1][1]
 
 
+def test_el_veredicto_del_documento_no_calla_ningun_paso():
+    """Leyendo un PDF (28-12-2026): de 8 pasos explicaba 4 y callaba los otros 4, que eran vacuos.
+    Un paso en cada estado que hay, y cada uno en un montón y solo en uno."""
+    from nucleo.revisor.decidir import ESTADOS
+    sin_lean = ("no_decidido", "no_formalizado", "no_se_miro")
+    decs = {"p%d" % k: {"id": "p%d" % k, "estado": e, "certificado": e not in sin_lean,
+                        "depende": "limpio" if e in doc.SE_SIGUEN else "", "nota": ""}
+            for k, e in enumerate([e for e in ESTADOS if e not in doc.NO_SE_JUZGAN], 1)}
+    # y un vacuo que el compilado final no confirmó: no está decidido
+    decs["p90"] = {"id": "p90", "estado": "vacuo", "certificado": False, "nota": ""}
+    rev = {"veredicto_prueba": "no_se_sigue", "decisiones": decs, "lectura": {}, "formal": {}}
+    f = doc.fila({"titulo": "Lema 1"}, rev)
+    montones = [k for ks in f["reparto"].values() for k in ks] + [
+        k for c in ("no_se_siguen", "huecos_de_cita", "dependen_de_falso", "vacuos", "sin_decidir",
+                    "no_formalizados", "sueltos") for k in f[c]]
+    assert sorted(montones) == sorted(decs) and f["pasos"] == len(decs)
+    dicho = " ".join(doc.frases(doc.resumen([({"titulo": "Lema 1"}, rev)])))
+    assert "En 1 paso, lo que tiene delante se contradice" in dicho
+    assert "1 paso se apoya en un paso que no se sigue" in dicho
+    vacuo = f["vacuos"][0]
+    assert any("Lo que tiene delante %s se contradice" % vacuo in x
+               for _t, x in doc.para_revisar(doc.resumen([({"titulo": "Lema 1"}, rev)])))
+
+
 def test_sin_pruebas_lo_dice():
     assert doc.frases(doc.resumen([])) == ["No se revisó ninguna prueba."]
 

@@ -388,9 +388,11 @@ async def al_ingles_con(llm, texto: str) -> tuple[str, str]:
 
     CON UN ARCHIVO CARGADO el modelo traduce la PREGUNTA; el archivo, el local, que no cuesta.
     Iba todo en la llamada, se pagaba y se tiraba siempre (traía ```; 19-12-2026)."""
-    from nucleo.peticion import TRAS_EL_ARCHIVO
+    from nucleo.peticion import ANTES_EN_EL_ARCHIVO, TRAS_EL_ARCHIVO
     archivo, marca, pregunta = (texto or "").rpartition(TRAS_EL_ARCHIVO)
     if marca:
+        # se busca por el enunciado, no por las páginas que lleva delante (28-12-2026)
+        archivo = archivo.split(ANTES_EN_EL_ARCHIVO)[0]
         en_ingles, quien = await al_ingles_con(llm, pregunta.strip())
         return "%s%s %s" % (al_ingles(archivo)[0], marca, en_ingles), quien
     if not es_espanol(texto):

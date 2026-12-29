@@ -457,6 +457,15 @@ class TestComposicionYFichero:
         for t in ("simp", "aesop", "exact?", "omega"):
             assert t not in texto.split(":= by", 1)[1]
 
+    def test_con_un_paso_vacuo_no_se_monta_y_se_dice(self):
+        """Su declaración dice `False`: el teorema no tipaba y el fichero que se descarga daba error."""
+        from nucleo.revisor.decidir import Decision, composicion
+        lect, f = _b()
+        assert composicion(lect, f, {"p1": Decision("p1", "vacuo")}) == (
+            "", "lo que tiene delante p1 se contradice")
+        dos = {"p1": Decision("p1", "vacuo"), "p2": Decision("p2", "vacuo")}
+        assert composicion(lect, f, dos)[1] == "lo que tienen delante p1 y p2 se contradice"
+
     def test_casos_e_induccion_se_dicen_no_se_inventan(self):
         from nucleo.revisor.decidir import composicion
         from nucleo.revisor.lectura import Paso
@@ -1864,12 +1873,19 @@ def test_con_una_cita_fuera_de_la_base_no_se_refuta_nada(monkeypatch):
                     "Unknown identifier `B` Note: It is not possible to treat `B`")}])
             return super().comando(texto, env)
 
+    class Cliente:                              # sin él compilaba con Lean de verdad (35 s)
+        async def check_code(self, codigo, **k):
+            return SimpleNamespace(auditoria_completa=True, constantes={}, axiomas={
+                "paso_p1": ["propext"], "paso_p2_r1_max_falla": ["propext"],
+                "paso_p2": ["sorryAx"], "paso_p3": ["propext"]})
+
     def revisar(prop_de_la_cita):
         lect, f = _b()
         f.citados.append(("ley_de_B", prop_de_la_cita, "hecho del texto"))
         llamadas.clear()
         rev = asyncio.run(T.revisar_texto(
             SimpleNamespace(_initialized=True), TEXTO_B, "b.txt", lectura=lect, formal=f,
+            cliente=Cliente(),
             sesion=Sesion(cierra={("paso_p1", "ring"), ("paso_p2", "simp_all"),
                                   ("paso_p3", "assumption"), ("pegamento", "assumption")},
                           negaciones={("paso_p2_r1_max", "refine ⟨1, ?_⟩")}), grabar=False))
@@ -2035,3 +2051,26 @@ class TestLoQueChocaLoPusoElSistema:
         s = SesionFingida(vacuos={("paso_p1_max_vacuo", "linarith"),
                                   ("paso_p1_max_vacuo", "clear malo\nlinarith")})
         assert decidir_afirmacion(s, 1, lect, f, "p1").estado == "vacuo"
+
+
+@pytest.mark.parametrize("cambio", [
+    {"conclusion": "True := trivial\n#eval 1\ntheorem x : True"},
+    {"variables": [{"nombre": "n", "tipo": "ℕ := by_elab do return x"}]},
+    {"hipotesis": [{"id": "h1", "prop": "(by run_tac pure ())"}]},
+    {"pasos": [{"id": "p1", "prop": "1 = 1 := rfl run_cmd pure ()"}]},
+    # abiertas en un trozo y cerradas en otro: lo de en medio sí lo ejecutaría Lean
+    {"pasos": [{"id": "p1", "prop": "\" #eval 1"}]}])
+def test_lo_que_se_ejecuta_no_llega_a_lean(cambio):
+    """28-12-2026. El modelo ha leído un documento que puede ser de otra persona, y Lean corre en
+    el ordenador de quien lo sube. Se dice, y no se pide otra vez: ya se leyó."""
+    from nucleo.revisor.formal import formalizar
+    pedidos = []
+
+    async def generate(prompt, **_k):
+        pedidos.append(prompt)
+        return SimpleNamespace(content=json.dumps({**FORMAL_B, **cambio}), stop_reason="end_turn")
+    nucleo = SimpleNamespace(_initialized=True, _llm=SimpleNamespace(
+        generate=generate, config=SimpleNamespace(provider="anthropic", max_tokens=8192, model="m")))
+    f = asyncio.run(formalizar(nucleo, _b()[0]))
+    assert "código que se ejecuta" in f.error and "no era el JSON" not in f.error
+    assert len(pedidos) == 1 and not f.pasos

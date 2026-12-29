@@ -51,6 +51,7 @@ import time
 from dataclasses import asdict
 from typing import Optional
 
+from nucleo.lean.filtro import se_ejecuta
 from nucleo.revisor.formal import Formal, _sin_parentesis, normalizar_letras
 from nucleo.revisor.lectura import Lectura, _objeto, _plano
 
@@ -488,6 +489,9 @@ def leer_respuesta(respuesta: str, f: Formal, ids: list, texto: str) -> Respuest
         paso, prop = _plano(x.get("paso")), _plano(x.get("prop"))
         fuente, cita = _plano(x.get("fuente")), _plano(x.get("cita"))
         if paso not in ids or not prop:
+            continue
+        if se_ejecuta([prop]):              # 28-12-2026: no es un hecho, y correría aquí
+            r.rechazados.append((paso, "trae código que se ejecuta, y no se compila: %s" % prop[:160]))
             continue
         propios = (set(_IDENT.findall(prop)) & objetos_desde(f, paso)) - ligadas(prop)
         if propios:

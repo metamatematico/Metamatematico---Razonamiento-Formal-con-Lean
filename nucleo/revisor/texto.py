@@ -8,6 +8,11 @@
     5 dictaminar    sin modelo: qué hipótesis usa cada prueba y quién las puso
                     (`dependencias.py`), y dos veredictos separados: la prueba y el enunciado
 
+CON LAS DEFINICIONES DEL DOCUMENTO, SI LA PERSONA LAS PIDE (28-12-2026, `hoja=`, `hoja.py`).
+Se escriben en Lean una vez para todas las pruebas de un documento. El paso 2 las usa en vez de
+dejar esas nociones abstractas, no se añade ningún hecho del sistema, y lo que las tácticas no
+deciden lo demuestra el modelo, con Lean delante (`probar.py`). Sin `hoja`, todo como siempre.
+
 LOS DOS VEREDICTOS
 ------------------
 La prueba:   bien_hecha   cada paso se sigue con tácticas locales y la
@@ -32,7 +37,9 @@ import io
 import json
 import logging
 import os
+import re
 import time
+import unicodedata
 from dataclasses import asdict, dataclass, field, fields
 from datetime import datetime
 from typing import Optional
@@ -74,6 +81,10 @@ class RevisionTexto:
     dibujo: str = ""
     #: la hora de la revisión de la que sale, si esta es la misma leída otra vez (`releer`)
     releida_de: str = ""
+    #: las definiciones del documento con que se revisó (`hoja.Hoja.para_la_revision`), o None
+    hoja: Optional[dict] = None
+    #: los pasos cuya prueba se le pidió al modelo (`probar.escribir`), o None
+    pruebas: Optional[dict] = None
 
     def a_dict(self) -> dict:
         return asdict(self)
@@ -117,12 +128,16 @@ def _ruta_grabacion() -> str:
     return os.path.join(str(RAIZ), "data", "grabaciones", "revisiones_de_pruebas.jsonl")
 
 
+#: caracteres del texto que se guardan con cada revisión
+_SE_GRABA = 20000
+
+
 def _grabar(rev: RevisionTexto, texto: str, nombre: str) -> None:
     try:
         ruta = _ruta_grabacion()
         os.makedirs(os.path.dirname(ruta), exist_ok=True)
         fila = {"ts": datetime.now().isoformat(timespec="seconds"), "nombre": nombre,
-                "texto": texto[:20000], **rev.a_dict()}
+                "texto": texto[:_SE_GRABA], **rev.a_dict()}
         with io.open(ruta, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(fila, ensure_ascii=False) + "\n")
     except Exception as e:                                      # noqa: BLE001
@@ -133,12 +148,37 @@ def _grabar(rev: RevisionTexto, texto: str, nombre: str) -> None:
 _DE_LA_FILA = ("ts", "nombre", "texto")
 
 
+def _huella(texto: str, con_marcas: bool = True) -> str:
+    """El texto sin lo que depende de cómo se leyó: los espacios, los saltos, los acentos
+    sueltos y las marcas de fin de prueba. Los signos y las mayúsculas se quedan: «x < y»
+    y «x ≤ y» son dos textos."""
+    from nucleo.leer_pdf import letras_enteras
+    t = unicodedata.normalize("NFC", letras_enteras(texto or ""))
+    return re.sub(r"[\s□∎◻■▪▢%s]+" % ("" if con_marcas else r"\^_{}"), "", t)
+
+
+def _mismo_texto(grabado: str, ahora: str) -> bool:
+    """¿Es lo grabado este texto, aunque se leyera del PDF de otra forma?
+
+    POR QUÉ (28-12-2026): el lector de PDF escribe desde entonces los exponentes y los
+    acentos, y con la comparación letra por letra la página dejaba de encontrar 76 de las
+    79 revisiones ya pagadas de tres documentos. Los exponentes solo dejan de contar si lo
+    grabado no los tenía: en una revisión de ahora, x^2 y x_2 son distintos."""
+    marcas = "^" in grabado or "_" in grabado
+    a, b = _huella(grabado, marcas), _huella(ahora, marcas)
+    if max(len(grabado), len(ahora)) >= _SE_GRABA:      # se cortó al grabarlo
+        n = min(len(a), len(b))
+        return n > _SE_GRABA // 2 and a[:n] == b[:n]
+    return a == b
+
+
 def revisiones_grabadas(pedidas: dict, ruta: Optional[str] = None) -> dict:
     """{clave: (ts, revisión)}: la ÚLTIMA revisión grabada de cada (nombre, texto).
 
     `pedidas` es {clave: (nombre, texto)} con el mismo nombre y el mismo texto que
     recibió `revisar_texto`; `revisión` es un `RevisionTexto.a_dict()`. Solo cuenta
-    una grabación con el MISMO texto: si el documento cambió, la de antes no vale.
+    una grabación con el MISMO texto (`_mismo_texto`): si el documento cambió, la de antes
+    no vale.
     No llama al modelo ni a Lean.
 
     POR QUÉ (07-12-2026): cada revisión se graba al terminar, pero la página solo
@@ -153,7 +193,7 @@ def revisiones_grabadas(pedidas: dict, ruta: Optional[str] = None) -> dict:
     # se relee solo si cambió el fichero o lo pedido
     est = os.stat(ruta)
     clave = (ruta, est.st_mtime_ns, est.st_size,
-             tuple(sorted((str(k), n, t[:20000]) for k, (n, t) in pedidas.items())))
+             tuple(sorted((str(k), n, t[:_SE_GRABA]) for k, (n, t) in pedidas.items())))
     # UNA sola tupla, que se lee y se reemplaza de una vez: cada sesión de Streamlit
     # corre en su hilo, y con «clave» y «valor» por separado un clear() de otra
     # pestaña entre las dos lecturas daba KeyError (11-12-2026)
@@ -169,14 +209,15 @@ _CACHE_GRABADAS: dict = {}
 
 
 def _leer_grabadas(pedidas: dict, ruta: str) -> dict:
-    # cada fila se escribió con `json.dumps(..., ensure_ascii=False)`: su nombre sale
-    # tal cual en la línea, y así solo se decodifican las de este documento
+    # cada fila se escribió con `json.dumps(..., ensure_ascii=False)`: el nombre del fichero
+    # sale tal cual en la línea, y así solo se decodifican las de este documento
     # un nombre puede ser de varias piezas («d.pdf» con dos pruebas sin título, dos
     # «Lema» sin número): hasta el 10-12-2026 la última pisaba a las demás, y lo
     # grabado de las otras no se recuperaba nunca. Se decide por el texto.
-    marcas: dict = {}
+    marcas: set = {json.dumps(n.split(" · ")[0], ensure_ascii=False)[:-1] for n, _t in pedidas.values()}
+    por_nombre: dict = {}
     for k, (n, _t) in pedidas.items():
-        marcas.setdefault(json.dumps(n, ensure_ascii=False), []).append(k)
+        por_nombre.setdefault(_huella(n), []).append(k)
     out: dict = {}
     try:
         # errors="replace": una línea cortada a mitad de un carácter de varios bytes
@@ -192,8 +233,8 @@ def _leer_grabadas(pedidas: dict, ruta: str) -> dict:
                 except ValueError:
                     continue                   # una línea a medio escribir
                 ts = str(fila.get("ts", ""))
-                for k in marcas.get(json.dumps(fila.get("nombre", ""), ensure_ascii=False)) or []:
-                    if fila.get("texto") != pedidas[k][1][:20000]:
+                for k in por_nombre.get(_huella(str(fila.get("nombre") or ""))) or []:
+                    if not _mismo_texto(str(fila.get("texto") or ""), pedidas[k][1][:_SE_GRABA]):
                         continue
                     # UNA QUE NO SE PUDO HACER NO TAPA A UNA HECHA, aunque sea posterior
                     # (20-12-2026, el «visor»: una revisión cortada por la red, grabada después,
@@ -249,8 +290,12 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                citas_sin_hipotesis: tuple = (), supuestas: tuple = (),
                motivo_sin_composicion: str = "", riesgos: tuple = (),
                enlaces: tuple = (), del_documento: tuple = (),
-               hechos: Optional[dict] = None, cambian: Optional[dict] = None) -> tuple:
+               hechos: Optional[dict] = None, cambian: Optional[dict] = None,
+               definiciones: int = 0) -> tuple:
     """(veredicto de la prueba, del enunciado, resumen en español).
+
+    `definiciones`: cuántas del documento están escritas en Lean (`hoja.py`). Lo comprobado lo
+    está con ellas, y que digan lo mismo que las del documento no lo comprueba nadie.
 
     `hechos`: lo que puso el sistema y Lean dijo que se USA (`dictaminar`): {"num": los
     números con que se nombran, "pasos": [ids de los que usa algún paso], "enunciado": [ids
@@ -258,6 +303,7 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
     de `enlaces`, que es lo que hay cuando Lean no lo leyó.
 
     `hechos["sin_juzgar"]`: las definiciones que se toman como dadas (`dependencias.dados`).
+    `hechos["razones_sin_mirar"]`: cuántas razones de dentro de un paso no fueron a Lean.
 
     `cambian`: las constantes que el texto dice que no dependen de algo y en Lean pueden
     (`cuantificadores.las_que_niega`), para decirlo con sus nombres.
@@ -316,7 +362,7 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
         # con supuestos que la lectura tomó del documento, el enunciado demostrado lleva
         # esas hipótesis de más: verdadero CON ELLAS (29-11-2026, el guardián del camino)
         enun = "verdadero_relativo" if (citados or de_enunciado or supuestas or aritmetica
-                                        or del_documento) else "verdadero"
+                                        or del_documento or definiciones) else "verdadero"
     elif cert.get("enunciado_falso_certificado"):
         enun = "falso"
     else:
@@ -355,9 +401,12 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                          "tu único paso" if n == 1 else "cada uno de tus %d pasos" % n,
                          " y ".join(partes), "da" if n == 1 else "juntos dan"))
     elif prueba == "bien_hecha":
-        frases.append("Tu prueba está bien hecha: Lean comprobó %s con lo que tenía delante "
+        frases.append("Tu prueba %s: Lean comprobó %s con lo que tenía delante "
                       "y que %s la conclusión."
-                      % ("tu único paso" if n == 1 else "cada uno de tus %d pasos" % n,
+                      % ("está bien hecha" if not definiciones else
+                         "se sigue, si las definiciones escritas en Lean dicen lo que las de tu "
+                         "documento",
+                         "tu único paso" if n == 1 else "cada uno de tus %d pasos" % n,
                          "da" if n == 1 else "juntos dan"))
     elif prueba == "no_se_sigue":
         malos = [k for k, d in af.items() if d.estado == "no_se_sigue" and d.certificado]
@@ -415,7 +464,10 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
                              "; lo demás se sigue" if sigue and not otros else "",
                              # con el enunciado refutado, sí dice algo: `donde_falla`, abajo
                              " Esto no dice que tu prueba esté incompleta: dice hasta dónde "
-                             "llegan las tácticas automáticas de Lean." if enun != "falso" else "",
+                             "llegan %s." % (
+                                 "las tácticas automáticas de Lean" if not definiciones else
+                                 "las tácticas automáticas y las pruebas que intentó el modelo")
+                             if enun != "falso" else "",
                              # antes, «(una definición de varios objetos a la vez.)» sin
                              # decir de qué era (la simulación de la Prop. 4.1, 28-11)
                              " La prueba entera no se pudo montar en Lean: %s."
@@ -571,6 +623,33 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
     if con_usa and prueba in ("bien_hecha", "sin_decidir"):
         frases.append("%s cierto, pero Lean lo cerró buscando por su cuenta (aesop) y no "
                       "siguiendo tu razón: en «De qué sale» está lo que usó." % _quien(con_usa))
+    # LA PRUEBA LA ESCRIBIÓ EL MODELO (28-12-2026): dice que el paso sale, no por qué razón
+    del_modelo = [k for k in tuyos if af[k].estado == "se_sigue_con_prueba" and af[k].certificado
+                  and af[k].depende not in dep.SIN_COMPROBAR]
+    if del_modelo and prueba != "no_se_pudo":
+        uno = len(del_modelo) == 1
+        frases.append("En %s las tácticas automáticas no llegaban y la prueba la escribió el "
+                      "modelo. Lean la aceptó: %s de lo que tiene%s delante, pero eso no dice que "
+                      "salga%s por la razón que das."
+                      % (del_modelo[0] if uno else "%d de tus pasos (%s)"
+                         % (len(del_modelo), dep._y(del_modelo)),
+                         "el paso sale" if uno else "salen", "" if uno else "n",
+                         "" if uno else "n"))
+    if definiciones and prueba != "no_se_pudo":
+        frases.append("Se comprobó con %s de tu documento tal como está%s en Lean: si "
+                      "%s no dice lo que dice tu texto, lo comprobado con ella no es de tu "
+                      "documento."
+                      % ("la definición" if definiciones == 1 else "las %d definiciones"
+                         % definiciones, "" if definiciones == 1 else "n",
+                         "esa definición" if definiciones == 1 else "alguna"))
+    # UNA RAZÓN FALSA NO SE VERÍA (28-12-2026): sin las definiciones, «como n es par» se juzga
+    # aparte; con ellas no va a Lean, y «bien hecha» no puede callarlo
+    razones = (hechos or {}).get("razones_sin_mirar") or 0
+    if razones and prueba != "no_se_pudo":
+        frases.append("%s dentro de un paso no se %s aparte: Lean mira si cada paso sale de lo que "
+                      "tiene delante, no si es por eso. Si %s fuera falsa, aquí no se vería."
+                      % (("La razón que das", "miró", "esa razón") if razones == 1 else
+                         ("Las %d razones que das" % razones, "miraron", "alguna")))
     if del_documento:
         # LOS SUPUESTOS DEL DOCUMENTO (28-11-2026) son parte de lo que se comprobó: se dicen
         frases.append("Del documento se %s que el enunciado no dice y la prueba usa: "
@@ -610,6 +689,7 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
     condiciones = (["si lo son los resultados citados"] if citados else []) + (
         ([dep.quien_vale(de_enunciado, num)] if hechos else
          ["si lo son los hechos que unen los pasos"]) if de_enunciado else []) + (
+        ["si las definiciones de Lean dicen lo que las de tu documento"] if definiciones else []) + (
         ["con los supuestos del documento"] if del_documento else []) + (
         ["con las estructuras supuestas"] if supuestas else []) + (
         ["con la aritmética de Lean (%s)" % ", ".join(aritmetica)] if aritmetica else [])
@@ -654,13 +734,15 @@ def veredictos(decisiones: dict, cert: dict, vacuo: bool, citados: tuple = (),
 async def revisar_texto(nucleo, texto: str, nombre: str = "",
                         lectura: Optional[Lectura] = None, formal: Optional[Formal] = None,
                         cliente=None, sesion=None, grabar: bool = True,
-                        enlazar: bool = True, citables=()) -> RevisionTexto:
+                        enlazar: bool = True, citables=(), hoja=None) -> RevisionTexto:
     """`enlazar`: la pasada de enlace (`revisor/enlace.py`), una llamada más al modelo
     con los pasos sobre nociones abstractas que no se siguieron. Sin modelo de verdad
     (los bancos, el modo demo) no se hace. `citables`: [(título, enunciado)] de los
     resultados del propio documento que la prueba cita (29-11-2026,
     `pruebas_del_documento.enunciados_citados`): la formalización los recibe para
-    escribir esas citas como las dice el documento."""
+    escribir esas citas como las dice el documento. `hoja`: las definiciones del documento
+    en Lean (`hoja.Hoja`); sin ninguna aceptada, todo va como sin ella. Con la misma
+    `sesion` para todas las pruebas, Mathlib se carga una vez."""
     t0 = time.time()
     gasto = []
     # una revisión dura horas: si se cae la red, se espera (27 de las 36 que no se
@@ -677,12 +759,41 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
         if grabar and not es_corte_de_red(lectura.error):
             _grabar(rev, texto, nombre)
         return rev
+    resto = (nucleo, texto, nombre, lectura, formal, cliente, grabar, enlazar, citables, gasto, t0)
+    if hoja is None or not hoja.trozos:
+        return await _escribir_y_revisar(*resto, sesion=sesion)
+    from nucleo.revisor.hoja import lista
+    try:
+        with lista(sesion, hoja) as (abierta, env):
+            return await _escribir_y_revisar(*resto, sesion=abierta, hoja=hoja, env=env)
+    except Exception as e:                                      # noqa: BLE001
+        # lo de dentro no lanza: es Lean, que no pudo cargar las definiciones
+        logger.exception("revisor: no se cargaron las definiciones del documento")
+        return RevisionTexto("no_se_pudo", "no_decidido",
+                             "No se pudo revisar: Lean no cargó las definiciones de tu documento "
+                             "(fallo nuestro, no de la prueba): %s" % " ".join(str(e).split())[:300],
+                             lectura=lectura.a_dict(), hoja=hoja.para_la_revision(), gasto=gasto,
+                             segundos=round(time.time() - t0, 1))
+
+
+async def _escribir_y_revisar(nucleo, texto: str, nombre: str, lectura: Lectura,
+                              formal: Optional[Formal], cliente, grabar: bool, enlazar: bool,
+                              citables, gasto: list, t0: float, sesion=None, hoja=None,
+                              env=None) -> RevisionTexto:
+    """Lo de después de leer: escribirla en Lean, decidirla y dictaminar. Con `hoja`, en `env`,
+    el entorno de `sesion` que ya tiene sus definiciones."""
     if formal is None:
-        formal = await formalizar(nucleo, lectura, citables)
+        if hoja is not None:
+            from nucleo.revisor.hoja import formalizar as con_definiciones
+            formal = await con_definiciones(nucleo, sesion, env, lectura, hoja, citables, texto)
+        else:
+            formal = await formalizar(nucleo, lectura, citables)
         gasto.append(formal.gasto)
+    de_la_hoja = hoja.para_la_revision() if hoja is not None else None
     if formal.error:
         rev = RevisionTexto("no_se_pudo", "no_decidido", formal.error,
-                            lectura=lectura.a_dict(), formal=formal.a_dict(), gasto=gasto)
+                            lectura=lectura.a_dict(), formal=formal.a_dict(), gasto=gasto,
+                            hoja=de_la_hoja)
         if grabar and not es_corte_de_red(formal.error):
             _grabar(rev, texto, nombre)
         return rev
@@ -697,7 +808,7 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
     try:
         return await _revisar_con_lean(lectura, formal, texto, nombre, gasto, t0, cliente,
                                        sesion, grabar, grafo=getattr(nucleo, "_graph", None),
-                                       nucleo=nucleo if enlazar else None)
+                                       nucleo=nucleo if enlazar else None, hoja=hoja, env=env)
     except Exception as e:                                      # noqa: BLE001
         # 21-11-2026 (la revisión adversarial): si algo lanzaba aquí —la sesión de
         # Lean muerta a mitad, un fallo nuestro al montar el fichero—, no se
@@ -707,7 +818,7 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
                             "No se pudo revisar: falló la parte de Lean (fallo nuestro, no de "
                             "la prueba): %s" % " ".join(str(e).split())[:300],
                             lectura=lectura.a_dict(), formal=formal.a_dict(), gasto=gasto,
-                            segundos=round(time.time() - t0, 1))
+                            hoja=de_la_hoja, segundos=round(time.time() - t0, 1))
         if grabar:
             _grabar(rev, texto, nombre)
         return rev
@@ -715,10 +826,17 @@ async def revisar_texto(nucleo, texto: str, nombre: str = "",
 
 async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre: str,
                             gasto: list, t0: float, cliente, sesion, grabar: bool,
-                            grafo=None, nucleo=None) -> RevisionTexto:
+                            grafo=None, nucleo=None, hoja=None, env=None) -> RevisionTexto:
     """Todo lo de después de formalizar: la base, la pasada previa, cada paso, el
     enunciado y el fichero final. Con UN plazo para todo (21-11-2026: el de
-    `decidir` dejaba fuera la pasada previa y el enunciado)."""
+    `decidir` dejaba fuera la pasada previa y el enunciado).
+
+    Con `hoja`, `env` ya tiene Mathlib entera y las definiciones del documento, y la
+    formalización se comprobó con ellas: no hay cabecera que reparar ni completar."""
+    leida = lectura                     # la entera: la que se guarda
+    if hoja is not None:
+        from nucleo.revisor.hoja import sin_razones
+        lectura = sin_razones(leida)
     from nucleo.revisor.formal import normalizar_objetos, supuestos_que_repiten_hipotesis
     # con el texto de la persona: lo que el modelo volvió a introducir y ella no
     # (el «mismo k» del 21-11-2026) habla del objeto que ya había
@@ -732,7 +850,9 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
                                        hechos_con_objetos_de_pasos)
     hechos_con_objetos_de_pasos(formal)
     citas_que_el_texto_no_nombra(formal, texto)
-    modulos = dec.modulos_que_existen(dec.MODULOS_BASE + list(formal.modulos))
+    from nucleo.revisor.hoja import MODULOS as MATHLIB_ENTERA
+    modulos = (list(MATHLIB_ENTERA) if hoja is not None else
+               dec.modulos_que_existen(dec.MODULOS_BASE + list(formal.modulos)))
     avisos = [m for m in formal.modulos if m not in modulos]
     if avisos:
         avisos = ["La formalización pidió módulos que esta Mathlib no tiene: %s."
@@ -742,13 +862,15 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
         from nucleo.lean.sesion import SesionLean
         sesion = SesionLean().abrir()
     try:
-        env, modulos, motivo = dec.reparar_cabecera(sesion, modulos, formal)
+        motivo = ""
+        if hoja is None:
+            env, modulos, motivo = dec.reparar_cabecera(sesion, modulos, formal)
         if env is None:
             decisiones = {p.id: dec.Decision(id=p.id, estado="no_se_miro", nota=motivo)
                           for p in lectura.pasos}
             rev = RevisionTexto("no_se_pudo", "no_decidido",
                                 "No se pudo revisar: %s." % motivo,
-                                lectura=lectura.a_dict(), formal=formal.a_dict(),
+                                lectura=leida.a_dict(), formal=formal.a_dict(),
                                 decisiones={k: asdict(v) for k, v in decisiones.items()},
                                 modulos=modulos, gasto=gasto, avisos=avisos,
                                 segundos=round(time.time() - t0, 1))
@@ -758,26 +880,39 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
                 _grabar(rev, texto, nombre)
             return rev
         limite = time.time() + dec.TIEMPO_MAXIMO_POR_PRUEBA
-        # las instancias que piden los pasos sobre tipos abstractos, a la base
-        # ANTES de decidir: todas las declaraciones llevan así la misma base
-        dec.cosechar_instancias(sesion, env, lectura, formal, limite=limite)
-        # LO QUE NO TIPÓ POR UN MÓDULO QUE LA CABECERA RECORTADA NO TRAE (20-12-2026): una
-        # instancia, un campo o una notación, que el error de Lean no nombra. Se pregunta a
-        # Lean con Mathlib entera y, si faltaba algo, la pasada previa se repite con la
-        # cabecera nueva. Lo que tarda es fallo nuestro: no se descuenta del plazo de la prueba
-        env2, modulos2, segundos = dec.completar_cabecera(sesion, env, modulos, lectura, formal)
-        limite += segundos
-        # SE MIRA LA LISTA DE MÓDULOS, NO EL NÚMERO DE ENTORNO: cada cabecera nueva va en un proceso
-        # nuevo, que numera sus entornos desde 0, así que `env2 != env` no se cumplía nunca y la
-        # pasada previa no se repetía (los dos revisores adversariales, 20-12-2026)
-        if modulos2 != modulos:
-            env, modulos = env2, modulos2
+        if hoja is None:
+            # las instancias que piden los pasos sobre tipos abstractos, a la base
+            # ANTES de decidir: todas las declaraciones llevan así la misma base
             dec.cosechar_instancias(sesion, env, lectura, formal, limite=limite)
+            # LO QUE NO TIPÓ POR UN MÓDULO QUE LA CABECERA RECORTADA NO TRAE (20-12-2026): una
+            # instancia, un campo o una notación, que el error de Lean no nombra. Se pregunta a
+            # Lean con Mathlib entera y, si faltaba algo, la pasada previa se repite con la
+            # cabecera nueva. Lo que tarda es fallo nuestro: no se descuenta del plazo de la
+            # prueba
+            env2, modulos2, segundos = dec.completar_cabecera(sesion, env, modulos, lectura,
+                                                              formal)
+            limite += segundos
+            # SE MIRA LA LISTA DE MÓDULOS, NO EL NÚMERO DE ENTORNO: cada cabecera nueva va en un
+            # proceso nuevo, que numera sus entornos desde 0, así que `env2 != env` no se cumplía
+            # nunca y la pasada previa no se repetía (los dos revisores adversariales, 20-12-2026)
+            if modulos2 != modulos:
+                env, modulos = env2, modulos2
+                dec.cosechar_instancias(sesion, env, lectura, formal, limite=limite)
         decisiones = dec.decidir(sesion, env, lectura, formal, limite=limite)
         # LA PASADA DE ENLACE (28-11-2026): el hecho que el texto usa en cada paso sobre
         # nociones abstractas que no se siguió, y esos pasos otra vez (`revisor/enlace.py`)
         from nucleo.revisor import enlace as _enl
-        if nucleo is not None and _enl.hay_modelo(nucleo):
+        pruebas = None
+        if hoja is not None:
+            # CON LAS DEFINICIONES NO HAY HECHOS QUE AÑADIR (28-12-2026): lo que las tácticas no
+            # deciden lo demuestra el modelo, y Lean acepta la prueba o no (`probar.py`)
+            if nucleo is not None and _enl.hay_modelo(nucleo):
+                from nucleo.revisor import probar
+                pruebas, g = await probar.escribir(nucleo, sesion, env, lectura, formal, hoja,
+                                                   decisiones)
+                gasto += [g] if g else []
+                limite = max(limite, time.time() + 120)
+        elif nucleo is not None and _enl.hay_modelo(nucleo):
             ids = _enl.huecos(lectura, formal, decisiones)
             if ids:
                 r, g = await _enl.pedir_enlaces(nucleo, lectura, formal, ids, texto)
@@ -851,23 +986,26 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
                 pass
     compuesto, motivo_comp = dec.composicion(lectura, formal, decisiones)
     extras = (dv.texto(t_vacuo),) if t_vacuo else ()
-    texto_lean = dec.fichero(modulos, decisiones, compuesto, formal, falla, t_directo, extras)
+    texto_lean = dec.fichero(modulos, decisiones, compuesto, formal, falla, t_directo, extras,
+                             **({"preambulo": hoja.preambulo()} if hoja is not None else {}))
     if cliente is None:
         from nucleo.lean.client import LeanClient
         from nucleo.rutas import RAIZ
         cliente = LeanClient(project_path=str(RAIZ))
     result = await cliente.check_code(texto_lean, exigir_teorema=True, fiel=True,
                                       hipotesis=True)
-    dicho = dictaminar(result, lectura, formal, decisiones, motivo_comp=motivo_comp,
-                       contradictorias=bool(t_vacuo), riesgos=riesgos, grafo=grafo)
-    rev = RevisionTexto(lectura=lectura.a_dict(), formal=formal.a_dict(),
+    de_la_hoja = hoja.para_la_revision() if hoja is not None else None
+    dicho = dictaminar(result, leida, formal, decisiones, motivo_comp=motivo_comp,
+                       contradictorias=bool(t_vacuo), riesgos=riesgos, grafo=grafo,
+                       hoja=de_la_hoja)
+    rev = RevisionTexto(lectura=leida.a_dict(), formal=formal.a_dict(),
                         decisiones={k: asdict(v) for k, v in decisiones.items()},
                         composicion=compuesto, motivo_composicion=motivo_comp,
                         modulos=modulos, fichero=texto_lean,
                         testigo_del_enunciado=(testigo if dicho["veredicto_enunciado"] == "falso"
                                                else {}),
                         gasto=gasto, segundos=round(time.time() - t0, 1), avisos=avisos,
-                        **dicho)
+                        hoja=de_la_hoja, pruebas=pruebas, **dicho)
     if grabar:
         _grabar(rev, texto, nombre)
     return rev
@@ -875,7 +1013,7 @@ async def _revisar_con_lean(lectura: Lectura, formal: Formal, texto: str, nombre
 
 def dictaminar(result, lectura: Lectura, formal: Formal, decisiones: dict, *,
                motivo_comp: str = "", contradictorias: bool = False, riesgos=(),
-               grafo=None) -> dict:
+               grafo=None, hoja: Optional[dict] = None) -> dict:
     """TODO LO QUE SE DICE DESPUÉS DE COMPILAR, desde lo que Lean contestó (`LeanResult`):
     qué quedó certificado, de qué depende cada paso y quién lo puso, lo que Lean usó y los
     dos veredictos. Cambia las `decisiones` y devuelve los campos de `RevisionTexto`.
@@ -883,7 +1021,13 @@ def dictaminar(result, lectura: Lectura, formal: Formal, decisiones: dict, *,
     Aparte de `_revisar_con_lean` (19-12-2026) para que una revisión ya grabada se pueda
     leer otra vez con lo que Lean sabe decir hoy, sin el modelo y sin buscar tácticas
     (`releer`). `contradictorias`: el fichero trae la prueba de que las hipótesis del
-    enunciado se contradicen."""
+    enunciado se contradicen. `hoja`: las definiciones del documento con que se revisó
+    (`RevisionTexto.hoja`); con ellas, las razones de dentro de los pasos no se miraron."""
+    sin_mirar = 0
+    if hoja:
+        from nucleo.revisor.hoja import sin_razones
+        sin_mirar = sum(len(p.hechos) for p in lectura.pasos)
+        lectura = sin_razones(lectura)
     cert = dec.leer_fichero(result, decisiones)
     # «se contradicen», solo con la auditoría entera y axiomas de Lean: una declaración
     # que falla en el fichero entra con `sorryAx` y SIGUE en la lista (21-11-2026,
@@ -899,8 +1043,18 @@ def dictaminar(result, lectura: Lectura, formal: Formal, decisiones: dict, *,
     # y los de cada declaración del fichero, que la auditoría ya trae
     constantes = getattr(result, "constantes", None)
     usa = (constantes or {}).get("declaraciones") or {}
+    definidas = [d for d in (hoja or {}).get("definiciones") or [] if d.get("aceptada")]
+    # un convenio puede ir DENTRO de una definición del documento (28-12-2026): el enunciado del
+    # paso solo la nombra
+    de_dentro = {d.get("nombre"): (d.get("convenios") or []) + (d.get("hereda") or [])
+                 for d in definidas}
+
+    def riesgos_de(enunciado) -> list:
+        propios = dec.riesgos_de_convenio(enunciado)
+        return propios + sorted({r for c in enunciado or () for r in de_dentro.get(c, ())}
+                                - set(propios))
     riesgos = sorted(set(riesgos) | {r for x in usa.values()
-                                     for r in dec.riesgos_de_convenio(x.get("enunciado"))})
+                                     for r in riesgos_de(x.get("enunciado"))})
     if set(riesgos) & set(dec.ARITMETICA):
         # un «se contradice» que puede ser solo de la aritmética de Lean no se afirma
         for d in decisiones.values():
@@ -919,7 +1073,7 @@ def dictaminar(result, lectura: Lectura, formal: Formal, decisiones: dict, *,
         # `de_lean` y no `nombre`: `nombre` es el de la revisión, el que se graba
         # (21-11-2026: lo tapaba, y las revisiones se grababan como «pegamento»)
         de_lean = (d.declaracion or {}).get("nombre")
-        arit = [r for r in dec.riesgos_de_convenio((usa.get(de_lean) or {}).get("enunciado"))
+        arit = [r for r in riesgos_de((usa.get(de_lean) or {}).get("enunciado"))
                 if r in dec.ARITMETICA] if de_lean else []
         if arit:
             d.convenios = arit
@@ -957,8 +1111,9 @@ def dictaminar(result, lectura: Lectura, formal: Formal, decisiones: dict, *,
         decisiones, cert, vacuo, fuentes, sin_hip, supuestas, motivo_comp, riesgos, enlaces,
         del_documento, {"num": num, "pasos": de_pasos, "enunciado": del_enun,
                         "enunciado_comprobado": comprobado,
-                        "sin_juzgar": dep.dados(decisiones, lectura, formal)},
-        cuantificadores.las_que_niega(lectura, formal))
+                        "sin_juzgar": dep.dados(decisiones, lectura, formal),
+                        "razones_sin_mirar": sin_mirar},
+        cuantificadores.las_que_niega(lectura, formal), len(definidas))
     return {"veredicto_prueba": prueba, "veredicto_enunciado": enun, "resumen": resumen,
             "lo_que_lean_uso": lo_usado, "en_el_grafo": en_el_grafo, "dibujo": dibujo}
 
@@ -998,7 +1153,7 @@ async def releer(rev: dict, texto: str = "", nombre: str = "", cliente=None, gra
     dicho = dictaminar(result, lectura, formal, decisiones,
                        motivo_comp=rev.get("motivo_composicion") or "",
                        contradictorias="theorem hipotesis_contradictorias" in rev["fichero"],
-                       grafo=grafo)
+                       grafo=grafo, hoja=rev.get("hoja"))
     propios = {c.name for c in fields(RevisionTexto)}
     nueva = RevisionTexto(**{**{c: v for c, v in rev.items() if c in propios}, **dicho,
                              "lectura": lectura.a_dict(), "formal": formal.a_dict(),

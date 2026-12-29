@@ -57,9 +57,6 @@ _CLAVES_DEL_ENV = {
                "GROQ_API_KEY", "DEEPSEEK_API_KEY")
 }
 
-#: cuánto de un archivo adjunto va con la pregunta del chat
-_LEE_DEL_ARCHIVO = 2000
-
 import logging as _logging
 import io as _io
 
@@ -673,52 +670,6 @@ def call_demo(query: str, info: dict) -> dict:
 
 
 # ── Helpers para adjuntos de archivo ─────────────────────────────────────────
-
-def _extract_file_text(uploaded_file) -> str:
-    """Extrae texto de un archivo subido (txt, tex, latex, pdf)."""
-    name = uploaded_file.name.lower()
-    if name.endswith(".pdf"):
-        try:
-            import fitz  # PyMuPDF
-            raw = uploaded_file.read()
-            doc = fitz.open(stream=raw, filetype="pdf")
-            return "\n".join(page.get_text() for page in doc)
-        except ImportError:
-            return "[Error: instala PyMuPDF → pip install pymupdf]"
-        except Exception as e:
-            return f"[Error al leer PDF: {e}]"
-    else:  # txt / tex / latex
-        raw = uploaded_file.read()
-        for enc in ("utf-8", "utf-8-sig", "latin-1"):
-            try:
-                return raw.decode(enc)
-            except UnicodeDecodeError:
-                continue
-        return raw.decode("latin-1", errors="replace")
-
-
-def _build_file_verify_prompt(text: str, filename: str) -> str:
-    """Construye prompt de verificación para contenido matemático de un archivo."""
-    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else "txt"
-    is_latex = ext in ("tex", "latex") or "\\begin{" in text[:500] or "\\theorem" in text[:500]
-    type_label = "LaTeX matemático" if is_latex else "texto matemático"
-
-    max_chars = 3500
-    excerpt = text[:max_chars] + ("\n\n[… contenido truncado …]" if len(text) > max_chars else "")
-
-    return (
-        f"El usuario ha subido el archivo `{filename}` con el siguiente {type_label}:\n\n"
-        f"```\n{excerpt}\n```\n\n"
-        "Analiza el contenido y:\n"
-        "1. Identifica si contiene teoremas, lemas, demostraciones o conjeturas.\n"
-        "2. Verifica la corrección lógica y matemática.\n"
-        "3. Si hay una demostración, evalúa si es válida y señala posibles errores.\n"
-        "4. Si es una conjetura, evalúa su plausibilidad y sugiere estrategias de demostración.\n"
-        "5. Sugiere cómo formalizarlo en Lean 4 si es pertinente.\n"
-        "6. Da un veredicto final: ✅ Correcto, ⚠️ Parcialmente correcto, o ❌ Incorrecto/Incompleto.\n\n"
-        "Sé preciso y riguroso en tu análisis matemático."
-    )
-
 
 # ── Onboarding modal ─────────────────────────────────────────────────────────
 # @st.dialog must be applied at module level; wrapped in try/except for safety.
@@ -1473,6 +1424,8 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
     for _hist_idx, item in enumerate(reversed(st.session_state.history)):
         with st.chat_message("user", avatar="🧑‍💻"):
             st.markdown(item["q"])
+            if item.get("archivo"):
+                st.caption("📎 " + item["archivo"])
         with st.chat_message("assistant", avatar="🧮"):
             pinta_respuesta(item, _hist_idx,
                             ultima=_hist_idx == len(st.session_state.history) - 1)
@@ -1492,7 +1445,8 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
         type=["txt", "tex", "latex", "pdf"],
         label_visibility="collapsed",
         key="_file_attach",
-        help="Sube un .txt, .tex o .pdf con un teorema o demostración para verificarlo",
+        help="Sube un .txt, .tex o .pdf y pregunta por él, o pide que se demuestre uno de sus "
+             "enunciados",
     )
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -1502,33 +1456,46 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
     _file_key = f"_pf_{getattr(uploaded_file, 'name', '')}_{getattr(uploaded_file, 'size', 0)}"
     if uploaded_file is not None and st.session_state.get("_processed_file") != _file_key:
         st.session_state["_processed_file"] = _file_key
-        _ftext = _extract_file_text(uploaded_file)
-        if _ftext.strip() and not _ftext.startswith("[Error"):
-            st.session_state["_active_file"] = {
-                "name": uploaded_file.name,
-                "text": _ftext,
-            }
-            st.rerun()
-        elif _ftext.startswith("[Error"):
-            st.error(_ftext)
+        from nucleo.leer_pdf import NoSePudoLeer, leer_archivo
+        try:
+            _ftext, _favisos = leer_archivo(uploaded_file.name, uploaded_file.getvalue())
+        except NoSePudoLeer as _e:
+            st.session_state.pop("_active_file", None)
+            st.error(str(_e))
+        else:
+            if _ftext.strip():
+                st.session_state["_active_file"] = {
+                    "name": uploaded_file.name, "text": _ftext, "avisos": _favisos,
+                    "datos": uploaded_file.getvalue()}      # para el Verificador
+                st.rerun()
 
     # Mostrar indicador de archivo activo + accion explicita opcional
     _active_file = st.session_state.get("_active_file")
     if _active_file:
-        col_fa, col_fb, col_fc = st.columns([4, 2, 1])
+        from nucleo.cifras import con_miles
+        from nucleo.conversacion import Documento
+        _doc = Documento(_active_file["name"], _active_file["text"])
+        _con_prueba = sum(bool(p.get("prueba")) for p in _doc.piezas)
+        col_fa, col_fb, col_fd, col_fc = st.columns([5, 2, 2, 1])
         with col_fa:
-            st.caption(f"📎 Archivo activo: **{_active_file['name']}** — escribe qué quieres que haga con él")
-            # hasta el 19-12-2026 se recortaba sin decirlo
-            if len(_active_file["text"]) > _LEE_DEL_ARCHIVO:
-                from nucleo.cifras import con_miles
-                st.caption("En el chat leo solo sus primeros %s caracteres, de %s. Para el documento "
-                           "entero, usa el **Verificador**." % (
-                               con_miles(_LEE_DEL_ARCHIVO), con_miles(len(_active_file["text"]))))
+            st.caption(f"📎 **{_active_file['name']}** · {con_miles(len(_doc.texto))} caracteres"
+                       + (f" · {len(_doc.piezas)} enunciados, {_con_prueba} con su prueba"
+                          if _doc.piezas else "")
+                       + ". Pregunta lo que quieras sobre él, o pide «demuestra el Teorema 1».")
+            for _aviso in _active_file.get("avisos") or ():
+                st.caption(_aviso)
         with col_fb:
-            if st.button("🔍 Verificar completo", key="_verify_file", help="Analisis automatico completo (correccion, Lean 4, veredicto)"):
-                st.session_state["_pending_query"] = _build_file_verify_prompt(_active_file["text"], _active_file["name"])
-                st.session_state["_pending_query_display"] = f"📎 `{_active_file['name']}` — verificación completa"
+            if st.button("🔍 Buscar errores", key="_verify_file",
+                         help="El modelo lee el documento y dice qué errores ve. Es su opinión: "
+                              "Lean no la comprueba."):
+                st.session_state["_pending_query"] = "Encuentra los errores de este documento"
+                st.session_state["_pending_doc"] = _active_file["name"]
                 st.rerun()
+        with col_fd:
+            if st.button("✔️ Revisar con Lean", key="_revisar_con_lean",
+                         help="Abre el Verificador con este archivo: Lean comprueba sus "
+                              "demostraciones paso a paso."):
+                st.switch_page("pages/2_Verificador.py")
         with col_fc:
             if st.button("✕", key="_clear_file", help="Quitar archivo"):
                 st.session_state.pop("_active_file", None)
@@ -1538,21 +1505,22 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
     # ── Input de chat (fixed al fondo) ────────────────────────────────────────
     prompt = st.chat_input("Escribe un teorema, problema matemático o goal de Lean 4…")
 
-    # Ejemplo rápido pulsado (o "Verificar completo" de un archivo) → inyectar como prompt
+    # EL ARCHIVO VA APARTE DE LA PREGUNTA (28-12-2026). Iba pegado a ella, con sus primeros
+    # 2 000 caracteres, y la puerta a Lean leía lo que decía el archivo: «¿de qué trata?»
+    # acababa en un teorema (`nucleo/conversacion.py`).
+    documento = None
     if st.session_state.get("_pending_query"):
+        # un ejemplo pulsado no va del archivo; «Buscar errores» y un reintento, sí
         prompt = st.session_state.pop("_pending_query")
-
-    # Si hay archivo activo y el usuario escribe una pregunta → enriquecer prompt con el archivo
-    elif _active_file and prompt and "```" not in prompt:
-        _ctx_snippet = _active_file["text"][:_LEE_DEL_ARCHIVO]
-        _parte = ("" if len(_active_file["text"]) <= _LEE_DEL_ARCHIVO else
-                  " (solo el principio: %d caracteres de %d)"
-                  % (_LEE_DEL_ARCHIVO, len(_active_file["text"])))
-        prompt = (
-            f"El usuario tiene cargado el archivo `{_active_file['name']}`{_parte}:\n\n"
-            f"```\n{_ctx_snippet}\n```\n\n"
-            f"Pregunta del usuario sobre ese archivo: {prompt}"
-        )
+        _su_archivo = st.session_state.pop("_pending_doc", "")
+        if _su_archivo and _su_archivo != (_active_file or {}).get("name"):
+            st.warning("Esa pregunta era sobre «%s», que ya no está cargado. Vuelve a adjuntarlo "
+                       "y pregunta otra vez." % _su_archivo)
+            prompt = None
+        elif _su_archivo:
+            documento = _doc
+    elif _active_file and prompt:
+        documento = _doc
 
     # Texto que se muestra al usuario en la burbuja
     _display_query = st.session_state.get("_pending_query_display") or prompt
@@ -1573,7 +1541,8 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
             volver a intentarlo, y no se pierde lo escrito."""
             st.session_state.history.insert(0, {
                 "ts": datetime.now().strftime("%H:%M"), "q": _display_query,
-                "a": mensaje, "prompt": prompt, "fallo": True})
+                "a": mensaje, "prompt": prompt, "fallo": True,
+                "archivo": documento.nombre if documento else ""})
             st.rerun()
 
         # El Nucleo puede seguir arrancando. No es un fallo — se avisa y se
@@ -1601,7 +1570,7 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
         _usa_lean = False
         if nucleo is not None and _warm_curro and not _warm_listo:
             try:
-                _usa_lean = nucleo._is_mathematical(prompt) or "```lean" in prompt
+                _usa_lean = nucleo.va_a_lean(prompt, documento is not None)
             except Exception:
                 _usa_lean = True   # ante la duda, esperar
 
@@ -1637,7 +1606,7 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                 nucleo.sync_conversation(st.session_state.history)
                 with st.spinner("Analizando con el Núcleo…"):
                     t0 = time.time()
-                    nr = nucleo.process_sync(prompt)
+                    nr = nucleo.process_sync(prompt, documento)
                     elapsed = time.time() - t0
 
                 # YA NO SE CALCULAN LOS EMBEDDINGS DE LA VISUALIZACIÓN (15-11-2026).
@@ -1657,7 +1626,8 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                 )
                 confidence_badge = (
                     ""
-                    if _es_demo
+                    # en una respuesta conversada nadie midió la confianza
+                    if _es_demo or not nr.confidence
                     else (f' · ⬡ {nr.confidence:.0%}' if hasattr(nr, "confidence") else "")
                 )
 
@@ -1714,6 +1684,7 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                     # nombres se le pasaron al modelo.
                     "_explic":    (nr.metadata.get("explicabilidad", {})
                                    if hasattr(nr, "metadata") else {}),
+                    "_conversada": (nr.metadata or {}).get("mode") == "conversation",
                 }
             except Exception as _nucleo_err:
                 import logging, traceback
@@ -1728,7 +1699,11 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
 
         if res is None:
             info   = classify(prompt)
-            enriched = enrich(prompt, info)
+            if documento is not None:
+                from nucleo.conversacion import con_lo_que_nombra
+                enriched = con_lo_que_nombra(documento, prompt)
+            else:
+                enriched = enrich(prompt, info)
             with st.spinner("Analizando…"):
                 t0 = time.time()
                 if provider == "Google AI Studio" and api_key:
@@ -1757,11 +1732,13 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
                 res["_meta"] += " · ⚠ sin Lean"
 
         # GUARDAR Y REPINTAR: la pinta `pinta_respuesta`, como a las demás
-        st.session_state["current_query"]    = prompt
-        st.session_state["current_response"] = res["content"]
         # lo que la pestaña «Tu consulta en el grafo» dibuja entero: la búsqueda, las
-        # tácticas, lo que usó Lean y dónde vive en Mathlib, tal como pasó en ESTA consulta
-        st.session_state["ultima_explicacion"] = res.get("_explic") or {}
+        # tácticas, lo que usó Lean y dónde vive en Mathlib, tal como pasó en ESTA consulta.
+        # Una respuesta conversada no buscó en el grafo: se queda la última que sí
+        if not res.get("_conversada"):
+            st.session_state["current_query"]    = prompt
+            st.session_state["current_response"] = res["content"]
+            st.session_state["ultima_explicacion"] = res.get("_explic") or {}
         st.session_state.history.insert(0, {
             "ts":     datetime.now().strftime("%H:%M"),
             "q":      _display_query,   # nombre de archivo o texto original
@@ -1780,6 +1757,7 @@ una en su fecha, y su cifra queda en `data/descartado.json`.
             "conf":    res.get("_conf", 0.0),
             "id_prueba": res.get("_id_prueba", ""),
             "opinion": res.get("_opinion"),
+            "archivo": documento.nombre if documento else "",
         })
         st.rerun()
 

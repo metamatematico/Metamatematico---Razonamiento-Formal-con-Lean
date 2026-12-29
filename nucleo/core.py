@@ -1272,7 +1272,7 @@ class Nucleo:
             len(certificados),
         )
 
-    async def process(self, input_text: str) -> NucleoResponse:
+    async def process(self, input_text: str, documento=None, pide=None) -> NucleoResponse:
         """
         Procesar entrada del usuario via Dinamica Global.
 
@@ -1285,6 +1285,10 @@ class Nucleo:
 
         Args:
             input_text: Texto de entrada del usuario
+            documento: lo que tiene cargado (`conversacion.Documento`), o None
+            pide: la clase de petición (`nucleo/peticion.py`), si quien llama ya la sabe. El
+                Verificador mete el texto de un documento en su encargo, y leer ahí qué se
+                pide es leer el documento: 8 de 32 se habrían ido a conversar (28-12-2026)
 
         Returns:
             NucleoResponse con la respuesta
@@ -1319,6 +1323,16 @@ class Nucleo:
                   else ActionType.RESPONSE)
         self._ultima_accion = accion
 
+        # NO TODO ES UN TEOREMA (28-12-2026): una pista, una duda, un documento. Se decide
+        # antes de traducir: para conversar no hay nada que buscar en inglés
+        from nucleo.peticion import CONVERSACION, REVISAR, Peticion, que_pide, sin_cortesia
+        if accion is not ActionType.RESPONSE or not sin_cortesia(input_text):
+            documento = None        # ni un código pegado ni un «gracias» van del archivo
+        pide = (Peticion(pide) if pide else
+                que_pide(input_text, con_archivo=documento is not None))
+        conversa = accion is ActionType.RESPONSE and (
+            pide.clase in CONVERSACION or pide.clase == REVISAR)
+
         if self._on_action:
             self._on_action(accion)
 
@@ -1330,11 +1344,22 @@ class Nucleo:
             # traducirla es parte de lo que cuesta atenderla
             # (en una conversación, o con código Lean pegado, no hay nada que buscar
             # que valga una llamada: la traduce el local)
-            input_text = await self._leer_en_ingles(
-                input_text, con_modelo=(accion is ActionType.RESPONSE
-                                        and self._is_mathematical(input_text)))
-            self._state.context = input_text
-            response = await self._execute_action(Action(action_type=accion), input_text)
+            if conversa:
+                from nucleo.graph.traductor import es_espanol
+                self._respuesta_en_espanol, self._traductor = es_espanol(input_text), ""
+                self._state.context = input_text
+                response = await self._conversar(pide, input_text, documento)
+            else:
+                if documento is not None:
+                    # una orden sobre un documento: con lo que nombra, escrito tal cual
+                    from nucleo.conversacion import con_lo_que_nombra
+                    input_text = self._consulta_original = con_lo_que_nombra(documento, input_text)
+                input_text = await self._leer_en_ingles(
+                    input_text, con_modelo=(accion is ActionType.RESPONSE
+                                            and self._is_mathematical(input_text)))
+                self._state.context = input_text
+                response = await self._execute_action(
+                    Action(action_type=accion, params={"pide": pide}), input_text)
 
         # Actualizar historial
         self._state.history.append({
@@ -1417,23 +1442,11 @@ class Nucleo:
                         logger.debug(f"Agente especializado: {category}")
                         # Registrar categoría en metadata para el response
                         self._state.metadata["math_category"] = category
-                return await self._math_via_lean(input_text)
+                return await self._math_via_lean(
+                    input_text, pide=action.params.get("pide"))
 
-            # Conversacion pura → LLM directamente
-            if self._llm is not None and self._llm.is_demo:
-                # Incluso en conversacion, intentar dar contenido educativo
-                return self._demo_educational_response(input_text)
-            context = self._find_relevant_context(input_text, self._graph)
-            context["mode"] = self._mode.name
-            llm_response = await self._llm.generate(
-                input_text,
-                context=context,
-            )
-            return NucleoResponse(
-                content=llm_response.content,
-                action_type=ActionType.RESPONSE,
-                confidence=0.8
-            )
+            # un saludo, o algo que no es matemática
+            return await self._conversar(None, self._consulta_original)
 
         elif action.action_type == ActionType.ASSIST:
             # el usuario trae codigo Lean: se verifica tal cual
@@ -1485,14 +1498,7 @@ class Nucleo:
             # formalizandose en Lean 4: una llamada al LLM y una ejecucion de
             # Lean tiradas para devolver un sinsentido.
             if not self._es_consulta_matematica(input_text):
-                context = self._find_relevant_context(input_text, self._graph)
-                context["mode"] = self._mode.name
-                llm_response = await self._llm.generate(input_text, context=context)
-                return NucleoResponse(
-                    content=llm_response.content,
-                    action_type=ActionType.RESPONSE,
-                    confidence=0.8,
-                )
+                return await self._conversar(None, original or input_text)
             return await self._math_via_lean(input_text)
 
         # ── Caso B: usuario envió código Lean → verificar, luego explicar ───
@@ -1503,7 +1509,7 @@ class Nucleo:
         # respuesta. Si declara un teorema, la auditoría es la estricta
         # (20-11-2026): sin `exigir_teorema`, un `example` con native_decide
         # o un `#exit` delante de la auditoría no se miraban.
-        from nucleo.lean.client import _DECLARA, _sin_comentarios
+        from nucleo.lean.client import RECHAZOS_DEL_VERIFICADOR, _DECLARA, _sin_comentarios
         _con_teorema = bool(_DECLARA.search(_sin_comentarios(code)))
         result = await self._lean.check_code(code, exigir_teorema=_con_teorema)
 
@@ -1559,6 +1565,9 @@ class Nucleo:
                 if self._state.lean_goal else []
             )
             verification_line = f"✗ **Error** (`{error_info.get('type', 'unknown')}`): {first_err}"
+            if first_err.startswith(RECHAZOS_DEL_VERIFICADOR):
+                # no es un error de Lean, y ninguna táctica lo arregla
+                verification_line, suggestions = f"✗ **Sin verificar.** {first_err}", []
             error_section = (
                 f"\n\n**Tácticas sugeridas:** {', '.join(f'`{t}`' for t in suggestions[:4])}"
                 if suggestions else ""
@@ -1717,6 +1726,14 @@ class Nucleo:
         # notación de conjuntos o funciones con argumento
         r"[a-z]\s*\(\s*[a-z0-9]",
     )
+
+    def va_a_lean(self, texto: str, con_archivo: bool = False) -> bool:
+        """¿Este mensaje se formaliza, o se contesta conversando? Es lo que decide `process`;
+        la página lo pregunta para no esperar a que arranque Lean por un «gracias»."""
+        from nucleo.peticion import CONVERSACION, REVISAR, que_pide
+        return trae_codigo_lean(texto) or (
+            que_pide(texto, con_archivo).clase not in CONVERSACION | {REVISAR}
+            and self._is_mathematical(texto))
 
     def _es_consulta_matematica(self, texto: str) -> bool:
         """La puerta a Lean, preguntada sobre LO QUE ESCRIBIO EL ALUMNO.
@@ -2085,62 +2102,49 @@ class Nucleo:
             metadata={"mode": "educational_explanation", "sin_verificacion_lean": True},
         )
 
-    async def _review_document_for_errors(
-        self, input_text: str, context: dict
-    ) -> "NucleoResponse":
-        """
-        Revision critica de un documento/paper completo (no un objetivo unico).
+    async def _conversar(self, pide, pregunta: str, documento=None) -> "NucleoResponse":
+        """Contesta sin Lean, y lo dice: una pista, una duda, un documento, el sistema
+        (`nucleo/conversacion.py`). `pide` es None para lo que no es matemática.
 
-        A diferencia de _math_via_lean (que formaliza UN enunciado puntual),
-        aqui el LLM recorre TODO el texto adjunto — teoremas, corolarios,
-        lemas, proposiciones — y lista errores concretos de cada uno, citando
-        cual es el resultado afectado. No inventa ni sustituye un teorema
-        distinto al pedido por el usuario.
-        """
-        from nucleo.llm.client import LLMClient
-
-        if self._llm is not None and self._llm.is_demo:
-            return self._demo_educational_response(input_text)
-
-        review_system = (
-            "Eres un revisor matematico riguroso (estilo referee de revista). "
-            "Tu unica tarea es encontrar errores REALES en el documento que el "
-            "usuario adjunta: errores logicos, definiciones mal planteadas, "
-            "pasos de demostracion que no se siguen, hipotesis faltantes, "
-            "notacion inconsistente, o enunciados formalmente vacios/triviales. "
-            "Debes recorrer TODOS los teoremas, corolarios, lemas y "
-            "proposiciones presentes en el texto adjunto, uno por uno — no "
-            "selecciones solo uno ni inventes un enunciado distinto al que "
-            "esta en el documento. Si un resultado esta correcto, dilo "
-            "brevemente y sigue con el siguiente; no fuerces una critica "
-            "donde no la hay. Cuando un error involucre codigo Lean 4, puedes "
-            "citar el fragmento exacto, pero NO conviertas la respuesta en un "
-            "intento de formalizar/probar el teorema desde cero."
-        )
-        review_prompt = (
-            f"{input_text}\n\n"
-            "Estructura tu respuesta como una lista, un item por cada "
-            "teorema/corolario/lema/proposicion identificado en el documento:\n\n"
-            "### [Nombre o numero del resultado]\n"
-            "- **Enunciado**: (cita breve)\n"
-            "- **Veredicto**: ✅ Correcto / ⚠️ Parcialmente correcto / ❌ Incorrecto\n"
-            "- **Error encontrado**: (explicacion precisa y especifica; si no hay "
-            "error, escribe 'Ninguno')\n\n"
-            "Al final agrega un resumen general de cuantos resultados tienen "
-            "errores y cuales son los mas graves."
-        )
-        resp = await self._llm.generate(review_prompt, system=review_system, context=context)
+        Sustituye a la revisión de documentos que había aquí, que leía los primeros 2 000
+        caracteres, y a la conversación pura, que metía en el prompt los conceptos del grafo
+        que casaran con el saludo (28-12-2026)."""
+        from nucleo import conversacion as C
+        from nucleo.llm.client import DemoLLMClient, LLMProvider
+        from nucleo.peticion import CONVERSAR, SISTEMA, Peticion
+        # sin nada que Lean pudiera comprobar, el aviso sobra: «gracias», «¿qué sabes hacer?»
+        avisa = pide is not None and pide.clase != SISTEMA
+        pide = pide or Peticion(CONVERSAR)
+        if self._llm is None or self._llm.is_demo or isinstance(self._llm._get_client(), DemoLLMClient):
+            if pide.clase == SISTEMA:
+                return NucleoResponse(content=C.FICHA, action_type=ActionType.RESPONSE, confidence=0.0,
+                                      metadata={"mode": "demo_educational"})
+            return self._demo_educational_response(pregunta)
+        leido = como = ""
+        filas: list = []
+        if documento is not None:
+            leido, como = C.lo_que_se_lee(
+                documento, pregunta,
+                C.TOPE_GROQ if self._llm.config.provider == LLMProvider.GROQ else C.TOPE)
+            filas = C.comprobado(documento, pregunta)
+        resp = await self._llm.generate(pregunta, system=C.sistema(
+            pide, self._idioma_de_salida(), documento, leido, como, filas))
+        trozos = [C.bloque_de_lo_comprobado(filas, len(documento.piezas) if documento else 0),
+                  resp.content.strip()]
+        if resp.stop_reason == "max_tokens":
+            trozos.append("> ✂️ La respuesta se cortó: llegó al máximo de tokens del panel izquierdo. "
+                          "Súbelo, o pregunta por una parte.")
+        if documento is not None and como.startswith("solo"):
+            trozos.append("> 📎 De «%s» se leyó %s." % (documento.nombre, como))
         return NucleoResponse(
-            content=resp.content,
-            action_type=ActionType.ASSIST,
-            confidence=0.85,
-            # es la opinión del modelo: la página tiene que decirlo, como en la otra
-            # ruta sin Lean, y decir dónde la comprueba Lean
-            metadata={"mode": "document_review", "sin_verificacion_lean": True,
-                      "aviso_sin_lean": (
-                          "Es la lectura del modelo: Lean no comprobó ninguno de estos "
-                          "juicios. Para que Lean revise tu demostración paso a paso, usa "
-                          "**Revisar una demostración** en la página **Verificador**.")},
+            content="\n\n".join(t for t in (
+                [trozos[0] + "\n\n---"] if trozos[0] else []) + trozos[1:] if t),
+            action_type=ActionType.RESPONSE,
+            confidence=0.0,                 # nadie la ha medido: no se enseña ninguna
+            metadata={"mode": "conversation", "pide": pide.clase, "sin_verificacion_lean": avisa,
+                      "aviso_sin_lean": C.aviso(pide, documento),
+                      "explicabilidad": C.explicar(pide, pregunta, resp.model, documento, como, filas)
+                      if avisa or pide.clase == SISTEMA else {}},
         )
 
     async def _un_intento(
@@ -2528,8 +2532,8 @@ class Nucleo:
             el_mejor(intentos).actuaron["en_toda_mathlib"] = i is not None
         return (el_mejor(intentos) if intentos else None), intentos
 
-    async def _math_via_lean(self, input_text: str,
-                             solo_prueba: bool = False) -> "NucleoResponse":
+    async def _math_via_lean(self, input_text: str, solo_prueba: bool = False,
+                             pide=None) -> "NucleoResponse":
         """
         Pipeline principal para consultas matematicas.
 
@@ -2672,17 +2676,12 @@ class Nucleo:
         # «demostración visual» no casaban nunca. La regla y su medida, en
         # `nucleo/peticion.py`. Un enunciado sacado de un documento (`solo_prueba`) se
         # demuestra siempre: las palabras de la frase no lo desvían.
-        from nucleo.peticion import (DEFINIR, ENUNCIAR, REVISAR, VISUAL, Peticion,
-                                     que_pide)
+        from nucleo.peticion import DEFINIR, ENUNCIAR, VISUAL, Peticion, que_pide
         _escrito = (getattr(self, "_consulta_original", "") or input_text or "").strip()
-        _pide = Peticion() if solo_prueba else que_pide(_escrito)
+        _pide = Peticion() if solo_prueba else (pide or que_pide(_escrito))
         # una prueba dibujada no se formaliza: la explica el modelo, y se avisa
         if _pide.clase == VISUAL:
             return await self._math_educational_explanation(_escrito, context)
-        # revisar un texto no es UN objetivo que formalizar: por aquí el modelo inventaba
-        # un teorema, a veces ajeno a lo pedido, en vez de listar los errores
-        if _pide.clase == REVISAR:
-            return await self._review_document_for_errors(_escrito, context)
         # → Lean formaliza la DEFINICIÓN (no una prueba): #check, structure, class
         _is_definitional = _pide.clase == DEFINIR
 
@@ -3012,14 +3011,13 @@ class Nucleo:
             # LO QUE RECHAZA EL VERIFICADOR NO LO RECHAZÓ LEAN (02-11-2026): sin
             # teorema o con un `axiom` propio, Lean ni llegó a correr.
             from nucleo.lean.client import RECHAZOS_DEL_VERIFICADOR as _RV
-            if any(first_err.startswith(p) for p in _RV):
-                _cabeza = "El verificador rechazó la prueba: %s" % first_err
+            if first_err.startswith(_RV):
+                # el rechazo ya dice qué falla: el diagnóstico es de los errores de Lean
+                verification_note = "El verificador rechazó la prueba: %s%s" % (first_err, _tras)
             else:
                 _cabeza = ("Lean 4 rechazó la prueba por %s: %s." % (_clase, first_err)
                            if _clase else "Lean 4 rechazó la prueba: %s." % first_err)
-            verification_note = (
-                f"{_cabeza} Diagnóstico: {hint}.{_tras}"
-            )
+                verification_note = f"{_cabeza} Diagnóstico: {hint}.{_tras}"
             confidence    = 0.6
             success_value = 0.2
 
@@ -4088,6 +4086,11 @@ class Nucleo:
         En la misma pantalla el verificador de nombres decia lo contrario:
         tres piezas del sistema contradiciendose, con el indice delante.
         """
+        from nucleo.lean.client import INSTANCIA_AJENA, NO_SE_COMPILA
+        if (error or "").startswith(NO_SE_COMPILA.split("%s")[0]):
+            return "Lean no llegó a leerlo: quita lo que nombra el mensaje y deja lo demás igual"
+        if (error or "").startswith(INSTANCIA_AJENA.split("%s")[0]):
+            return "quita esa instancia: el enunciado tiene que usar la de Mathlib"
         low = (error or "").lower()
 
         # UN NAMESPACE NO ES UNA DECLARACION, y por eso este caso caia al
@@ -4859,7 +4862,7 @@ class Nucleo:
         """`demostrar`, para Streamlit."""
         return self._en_un_hilo(lambda: self.demostrar(enunciado))
 
-    def process_sync(self, input_text: str) -> "NucleoResponse":
+    def process_sync(self, input_text: str, documento=None, pide=None) -> "NucleoResponse":
         """
         Wrapper síncrono de process() para uso en Streamlit.
 
@@ -4868,7 +4871,7 @@ class Nucleo:
         esperaba a que terminase y tiraba la respuesta ya pagada
         (`nucleo/hilo.py`, 27-12-2026).
         """
-        return self._en_un_hilo(lambda: self.process(input_text))
+        return self._en_un_hilo(lambda: self.process(input_text, documento, pide))
 
     # =========================================================================
     # PROPIEDADES

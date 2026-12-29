@@ -342,7 +342,7 @@ def _si_actuo(nombre: str, *, hechos: dict, contexto: dict, con_notacion,
             return None, ""
         return "sin_trabajo", {
             "SUCCESS": sin_sorry,
-            "ERROR": "Lean rechazó el código, así que no hubo `sorry` que cerrar",
+            "ERROR": "el código no compiló, así que no hubo `sorry` que cerrar",
         }.get(estado_lean, "la cascada no llegó a correr")
     if nombre == "mathlib_entero_ante_error":
         if hechos.get("entero_probado"):
@@ -794,6 +794,27 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
     e = Explicacion()
     # Lo que no cabe en los pasos y el informe en PDF necesita entero.
     e.grafos = grafos or {}
+    # UNA ORDEN SOBRE UN ARCHIVO (28-12-2026): lo que escribió la persona es su frase; lo
+    # que se tomó del archivo se cuenta aparte, y qué no se miró de él también
+    from nucleo.peticion import del_archivo, lo_que_pregunta
+    suyo = del_archivo(consulta_original or consulta)
+    if suyo:
+        consulta_original, consulta = suyo["pregunta"], lo_que_pregunta(consulta)
+        nombra = suyo["que"] == "de él se nombra esto"
+        e.pasos.append(Paso(
+            "documento", "Qué se tomó de tu archivo",
+            detalle="de «%s», %s%s. **La demostración que traiga el archivo no se miró**: se busca "
+                    "una nueva y la comprueba Lean. Para revisar la tuya, la página "
+                    "**Verificador**." % (
+                        suyo["nombre"],
+                        "el enunciado que nombraste, copiado tal cual" if nombra else
+                        "todo, porque es corto" if suyo["que"] == "dice esto" else
+                        "todos sus enunciados, porque tu frase no nombra ninguno"
+                        if suyo["que"] == "estos son sus enunciados" else
+                        "su principio: ni tu frase nombra un enunciado ni se reconoció ninguno en él",
+                        ", y lo que va delante, por si usa sus definiciones o su notación"
+                        if suyo["antes"] else ""),
+            items=[" ".join(suyo["tomado"].split())[:300]]))
     e.entrada = {
         "original": (consulta_original or consulta or "").strip(),
         "leida": (consulta or "").strip(),
@@ -1118,7 +1139,17 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
             det = "Lean 4 la rechazó: %s" % error_lean[:220]
         else:
             det = "Lean devolvió `%s`." % (estado_lean or "sin estado")
-        if error_lean and veredicto not in ("verificado", "refutado"):
+        from nucleo.lean.client import RECHAZOS_DEL_VERIFICADOR, SIN_LLEGAR_A_LEAN
+        if error_lean.startswith(RECHAZOS_DEL_VERIFICADOR):
+            # decía «Lean rechazó el código» de lo que Lean no leyó, o de lo que aceptó (29-12-2026)
+            det = ("el veredicto es **%s**: %s. Lo que sigue abajo es una explicación, no algo "
+                   "comprobado. El motivo: «%s»."
+                   % (veredicto or "no_verificado",
+                      "el sistema no llegó a mandar el código a Lean"
+                      if error_lean.startswith(SIN_LLEGAR_A_LEAN) else
+                      "Lean compiló el código, pero no pasó las comprobaciones que el sistema hace "
+                      "después", error_lean.rstrip(".")))
+        elif error_lean and veredicto not in ("verificado", "refutado"):
             det += " Lo que dijo exactamente: «%s»." % error_lean[:200]
         if rondas:
             det += (" Antes de darlo por bueno o por malo, el sistema cerró "
@@ -1137,7 +1168,8 @@ def explicar(*, consulta: str = "", area: str = "", lectura: str = "",
             respaldo=("hay ocho veredictos y no dos porque compilar no es "
                       "demostrar: tres de ellos —`vacuo`, `sin_teorema` y "
                       "`refutado`— nombran casos en que Lean acepta el archivo "
-                      "y aun así no se demostró lo que preguntaste"),
+                      "y aun así no se demostró lo que preguntaste. Y a Lean no se le "
+                      "manda un código que ejecutaría algo en este ordenador"),
         ))
 
     # ── 5a · cuántos intentos, y si el teorema es lo preguntado ─────────

@@ -131,19 +131,23 @@ class TestLaExplicacionDeUnaRevision:
         assert e["coste"]["llamadas"] == 0 and e["coste"]["compilados"] == 2
         assert "import Mathlib" in e["pasos"][0]["detalle"]
         assert any("Ningún modelo" in a["nombre"] for a in e["apagadas"])
-        r = dict(_LEAN, veredicto="rechazada", metas_de_huecos={})
+        # la que se rechaza antes de compilar no trae declaraciones
+        r = dict(_LEAN, veredicto="rechazada", metas_de_huecos={}, declaraciones=[])
         e = explicar_revision_lean(r)
         assert e["coste"]["compilados"] == 0
-        assert "no se revisa" in e["pasos"][0]["detalle"]
+        assert "no se compila ni se revisa" in e["pasos"][0]["detalle"]
 
     def test_el_orden_que_se_cuenta_esta_junto_al_que_se_sigue(self):
         """El orden para el alumno vive en `decidir.py`, al lado del docstring que dice
-        el orden de verdad: nueve intentos, del ¿tipa? al «Lean no lo decidió», y tres filas
-        que no son intentos (lo que se hace después, las definiciones, el tiempo)."""
+        el orden de verdad: nueve intentos, del ¿tipa? al «Lean no lo decidió», tres filas
+        que no son intentos (lo que se hace después, las definiciones, el tiempo) y la prueba que
+        escribe el modelo (28-12-2026), que solo se pide con las definiciones en Lean."""
         from nucleo.revisor import decidir
         from nucleo.revisor.explicacion import INTRO_ORDEN
         orden = decidir.ORDEN_EN_PALABRAS
-        assert len(orden) == 12
+        assert len(orden) == 13
+        assert "el modelo escribe una prueba" in orden[12][0] and "La 13 solo se hace" in INTRO_ORDEN
+        assert "«%s»" % decidir.ESTADOS["se_sigue_con_prueba"][1] in orden[12][1]
         assert "tipa" in orden[0][0] and "no lo decidió" in orden[8][1]
         assert "8. nada" in decidir.__doc__ and "0. ¿tipa?" in decidir.__doc__
         assert "10 a 12 no son intentos" in INTRO_ORDEN

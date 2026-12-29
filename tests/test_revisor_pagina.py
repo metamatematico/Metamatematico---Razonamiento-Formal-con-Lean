@@ -14,6 +14,8 @@ de la prueba en pdf». Lo que se fija aquí:
 """
 import pathlib
 
+import pytest
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 TEXTO = """Theorem A. Let K be compact. Then Omega is hyperbolic.
@@ -285,6 +287,35 @@ class TestLoRevisadoNoSePierde:
         ts, rev = got[1]
         assert ts == "2026-12-07T14:03:19" and rev["veredicto_prueba"] == "bien_hecha"
         assert not {"ts", "nombre", "texto"} & set(rev), "es una revisión, no la fila"
+
+    @pytest.mark.parametrize("grabado,ahora,la_encuentra", [
+        # el mismo documento, leído con el lector de antes del 28-12-2026 y con el de ahora
+        ("Si x2 + y2 = z2, la suma\nes par. Demostraci´on. Dem.", "Si x^2 + y^2 = z^2, la suma es par. "
+         "Demostración. Dem.\n□", True),
+        ("El ﬁn de a1, a2.\n∎", "El fin de a_1, a_2.", True),
+        # el documento cambió: la de antes no vale
+        ("Si x < y, acaba.", "Si x ≤ y, acaba.", False), ("x = y", "x ≠ y", False),
+        ("Sea G un grupo.", "Sea g un grupo.", False), ("a − b", "a b", False),
+        # lo grabado ya distingue potencia y subíndice: cambiar uno por otro es otro texto
+        ("Sea x^2 par.", "Sea x_2 par.", False), ("Sea x^2 par.", "Sea  x^2\npar.", True)])
+    def test_el_mismo_texto_leido_de_otra_forma(self, tmp_path, grabado, ahora, la_encuentra):
+        """Al mejorar el lector de PDF, la comparación letra por letra habría dejado sin
+        recuperar 76 de 79 revisiones ya pagadas (28-12-2026)."""
+        from nucleo.revisor.texto import revisiones_grabadas
+        ruta = tmp_path / "g.jsonl"
+        ruta.write_text(self._fila("2026-12-07T13:00:00", "d.pdf · Teorema 1 (Fermat)", grabado, "a"),
+                        encoding="utf-8")
+        got = revisiones_grabadas({1: ("d.pdf · Teorema 1 (Fermat)", ahora)}, ruta=str(ruta))
+        assert bool(got) == la_encuentra
+
+    def test_un_texto_largo_se_compara_por_lo_que_se_grabo(self, tmp_path):
+        """Al grabar, el texto se corta en 20 000 caracteres."""
+        from nucleo.revisor.texto import revisiones_grabadas
+        largo = " ".join("palabra%d" % i for i in range(4000))
+        ruta = tmp_path / "g.jsonl"
+        ruta.write_text(self._fila("2026-12-07T13:00:00", "d.pdf", largo[:20000], "a"), encoding="utf-8")
+        assert revisiones_grabadas({1: ("d.pdf", largo.replace(" ", "\n"))}, ruta=str(ruta))
+        assert not revisiones_grabadas({1: ("d.pdf", "otra " + largo)}, ruta=str(ruta))
 
     def test_se_relee_si_el_fichero_cambia(self, tmp_path):
         from nucleo.revisor.texto import revisiones_grabadas

@@ -77,16 +77,23 @@ def lo_preguntado_y_lo_comprobado(pregunta: str, codigo: str, veredicto: str,
     e = enunciado(codigo)
     if not e or veredicto not in ("verificado", "refutado", "parcial"):
         return ""
-    from nucleo.peticion import TRAS_EL_ARCHIVO
-    # con un archivo adjunto la consulta lo lleva entero: se enseña lo que se pidió
-    p = " ".join((pregunta or "").split(TRAS_EL_ARCHIVO)[-1].replace("```", " ").split())
-    if len(p) > TOPE_PREGUNTA:
-        p = p[:TOPE_PREGUNTA].rsplit(" ", 1)[0] + " […]"
+    from nucleo.peticion import TRAS_EL_ARCHIVO, del_archivo
+
+    def corta(t: str) -> str:
+        t = " ".join(t.replace("```", " ").split())
+        return t if len(t) <= TOPE_PREGUNTA else t[:TOPE_PREGUNTA].rsplit(" ", 1)[0] + " […]"
+    # con un archivo cargado la consulta lleva lo que se tomó de él: se enseña aparte, que
+    # «demuestra el Teorema 3» no se puede comparar con lo que Lean comprobó (28-12-2026)
+    p = corta((pregunta or "").split(TRAS_EL_ARCHIVO)[-1])
+    suyo = del_archivo(pregunta)
     rotulo = {"verificado": "Lo que Lean comprobó",
               "refutado": "Lo que Lean comprobó: lo contrario",
               "parcial": "Lo que quedó escrito en Lean, sin demostrar del todo"}[veredicto]
     trozos = ["**%s**" % ("El enunciado del documento" if de_documento else "Lo que preguntaste"),
-              _cita(p), "**%s**" % rotulo]
+              _cita(p)]
+    if suyo.get("que") == "de él se nombra esto":
+        trozos += ["**Lo que dice tu archivo**", _cita(corta(suyo["tomado"]))]
+    trozos.append("**%s**" % rotulo)
     if en_palabras:
         trozos.append(en_palabras)
     trozos.append("```text\n%s\n```" % e)

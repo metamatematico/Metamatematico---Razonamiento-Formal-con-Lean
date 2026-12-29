@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from datetime import datetime
 from typing import Optional
 
@@ -62,7 +63,7 @@ VEREDICTO_LEAN = {
     "incompleta": ("Tu prueba deja huecos", "ambar"),
     "axiomas_ajenos": ("Depende de axiomas que no son de Lean", "rojo"),
     "sin_teorema": ("No hay ningún teorema que comprobar", "gris"),
-    "rechazada": ("No se revisa: cambia el significado", "rojo"),
+    "rechazada": ("No se da por comprobada", "rojo"),
     "no_se_pudo": ("No se pudo comprobar", "gris"),
 }
 
@@ -85,6 +86,29 @@ _AVISO = ("Lo que está comprobado es el código de Lean. En una prueba escrita 
 def _corta(s: str, n: int) -> str:
     s = " ".join(str(s or "").split())
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " …"
+
+
+#: lo que un modelo pone entre acentos graves
+_ENTRE_ACENTOS = re.compile(r"`([^`\n]+)`")
+
+
+def _prosa(s: str) -> str:
+    """Lo que escribió un modelo, con lo que puso entre acentos graves como código: sueltos, LaTeX
+    los pinta como comillas de abrir (28-12-2026)."""
+    s, out, fin = str(s or ""), [], 0
+    for m in _ENTRE_ACENTOS.finditer(s):
+        out += [texto(s[fin:m.start()]), codigo_en_linea(m.group(1))]
+        fin = m.end()
+    return "".join(out) + texto(s[fin:])
+
+
+def _codigo_en_lineas(s: str, maximo: int = 40) -> str:
+    """Código de Lean en una casilla, con sus saltos de línea: una `structure` con un campo por
+    axioma no se puede comparar con el texto si va toda seguida (28-12-2026)."""
+    lineas = [l.rstrip() for l in str(s or "").splitlines() if l.strip()]
+    if len(lineas) > maximo:
+        lineas = lineas[:maximo] + ["… (sigue en el fichero de Lean)"]
+    return "\\newline ".join(codigo_en_linea(l) for l in lineas)
 
 
 def _testigo(t: dict) -> str:
@@ -202,6 +226,50 @@ class InformeDeRevision:
                 out.append(bloque_de_codigo(meta, "lean"))
         return out
 
+    def _seccion_definiciones(self) -> list:
+        """LAS DEFINICIONES DEL DOCUMENTO (28-12-2026, `hoja.py`), una vez: cada una al lado de su
+        frase, con lo que conviene mirar. Es lo que una persona tiene que comparar, y de ellas
+        depende todo lo que Lean comprobó después."""
+        from nucleo.revisor import presentar as pre
+        from nucleo.revisor.hoja import lo_que_no_se_definio
+        distintas = pre.hojas(self.revisiones)
+        if not distintas:
+            return []
+        out = ["\\section{Las definiciones de tu documento, en Lean}",
+               texto("Las escribió en Lean un modelo de lenguaje, una vez para todas las pruebas. "
+                     "Lean comprobó que están bien escritas; que digan lo mismo que tu texto no lo "
+                     "comprueba nadie. Compáralas: lo que se demostró con una que no lo diga no es "
+                     "de tu documento.")]
+        for h, titulos in distintas:
+            if len(distintas) > 1:
+                out.append("\\subsection*{%s}" % texto("Con las que se revisó %s"
+                                                        % ", ".join(titulos)))
+            if h.get("corregida"):
+                out.append(texto("Las corregiste tú en la página, y Lean las volvió a comprobar."))
+            ds = h.get("definiciones") or []
+            filas = []
+            for d in ds:
+                if not d.get("aceptada"):
+                    continue
+                mirar = pre.avisos_de_definicion(d)
+                filas.append("%s & %s%s \\\\" % (
+                    _prosa(_corta(d.get("frase"), 700) or "— sin frase"),
+                    _codigo_en_lineas(d.get("lean")),
+                    "".join("\\par\\smallskip\\textbf{Ojo:} %s" % texto(a) for a in mirar)))
+            out.append(_tabla_larga("\\footnotesize", (0.42, 0.58),
+                                    ("Lo que dice tu documento", "En Lean"), filas, aire=True))
+            mal = [d for d in ds if not d.get("aceptada")]
+            if mal:
+                out.append(texto("Lean no aceptó %s, y no se %s: %s." % (
+                    "esta otra" if len(mal) == 1 else "estas otras",
+                    "usó" if len(mal) == 1 else "usaron",
+                    ", ".join(d.get("nombre") or "(sin nombre)" for d in mal))))
+            if h.get("sin_definir"):
+                out.append(_prosa("El modelo contestó que con Mathlib no se puede definir: %s."
+                                 % "; ".join(_corta(x, 200) for x in
+                                             lo_que_no_se_definio(h["sin_definir"]))))
+        return out
+
     def _seccion_prueba(self, k: int, pieza: dict, rev: dict, altos=None,
                         sin_figura=()) -> list:
         from nucleo.revisor import presentar as pre
@@ -255,10 +323,11 @@ class InformeDeRevision:
             if suyos:
                 out.append(texto(
                     "Todo esto entra en Lean como hipótesis: Lean comprueba la lógica de tu prueba "
-                    "relativa a ello, no que sea verdad. Los que llevan número (F1, F2…) los "
-                    "escribió el sistema al pasar tu prueba a Lean; lo que cita la prueba es tuyo, "
-                    "pero cómo está escrito en Lean también lo escribió el sistema: compáralo con "
-                    "su fuente."))
+                    "relativa a ello, no que sea verdad. %sLo que cita la prueba es tuyo, "
+                    "pero cómo está escrito en Lean %slo escribió el sistema: compáralo con "
+                    "su fuente." % (("Los que llevan número (F1, F2…) los escribió el sistema al pasar "
+                                     "tu prueba a Lean. ", "también ")
+                                    if any(x["numero"] for x in suyos) else ("", ""))))
                 out.append(_tabla_larga(
                     "\\footnotesize", (0.07, 0.24, 0.35, 0.20, 0.14),
                     ("Nº", "Qué dice", "En Lean", "De dónde sale", "Quién lo usa"),
@@ -285,7 +354,7 @@ class InformeDeRevision:
                 texto(x["paso"]), texto(_corta(x["frase"], 320)),
                 codigo_en_linea(_corta(x["lean"], 600)),
                 texto(x["dicho"]),
-                texto(_corta(". ".join(y for y in (x["sale_de"], x["por_que"]) if y), 480))))
+                _prosa(_corta(". ".join(y for y in (x["sale_de"], x["por_que"]) if y), 480))))
         if filas:
             out.append("\\subsection*{Paso a paso}")
             out.append(_tabla_larga("\\footnotesize", (0.09, 0.23, 0.23, 0.19, 0.26),
@@ -318,7 +387,9 @@ class InformeDeRevision:
                                     "conceptos.", altos, sin_figura))
         if rev.get("fichero"):
             out.append("\\subsection*{El fichero que comprobó Lean}")
-            compacto, quitadas = pre.fichero_compacto(rev["fichero"])
+            # las definiciones del documento van una vez, en su sección (28-12-2026)
+            sin_ellas = pre.sin_las_definiciones(rev["fichero"])
+            compacto, quitadas = pre.fichero_compacto(sin_ellas)
             adjunto = self._adjunta(rev["fichero"], "prueba_%d.lean" % k)
             if quitadas:
                 # 16 de 35 páginas eran el mismo contexto repetido (20-12-2026)
@@ -341,10 +412,12 @@ class InformeDeRevision:
                 # las líneas y algún símbolo: el adjunto es el que compila
                 out.append(texto(
                     "Cada paso es una declaración con lo que tiene delante; cada contraejemplo, "
-                    "la negación de esa declaración. Está tal cual: puedes compilarlo tú%s"
-                    % (" (va adjunto a este PDF como %s)." % adjunto[1] if adjunto else ".")))
+                    "la negación de esa declaración. %s%s"
+                    % ("Está tal cual: puedes compilarlo tú" if sin_ellas == rev["fichero"] else
+                       "Aquí va sin las definiciones de tu documento; entero, puedes compilarlo tú",
+                       " (va adjunto a este PDF como %s)." % adjunto[1] if adjunto else ".")))
                 out.append(adjunto[0] if adjunto else "")
-                out.append(bloque_de_codigo(rev["fichero"], "lean", numerado=True))
+                out.append(bloque_de_codigo(sin_ellas, "lean", numerado=True))
         return out
 
     def _adjunta(self, contenido: str, nombre: str):
@@ -436,7 +509,7 @@ class InformeDeRevision:
             if mirar:
                 out.append("\\section*{Lo que conviene mirar}")
                 out.append("\\begin{itemize}\n" + "\n".join(
-                    "\\item \\textbf{%s}: %s" % (texto(t), texto(fr)) for t, fr in mirar)
+                    "\\item \\textbf{%s}: %s" % (texto(t), _prosa(fr)) for t, fr in mirar)
                     + "\n\\end{itemize}")
             filas = []
             for k, ((pieza, rev), f) in enumerate(zip(self.revisiones, res["filas"]), 1):
@@ -460,6 +533,7 @@ class InformeDeRevision:
         out.append(leer)
         if self.lean:
             out += self._seccion_lean(altos, sin_figura)
+        out += self._seccion_definiciones()
         for k, (pieza, rev) in enumerate(self.revisiones, 1):
             out += self._seccion_prueba(k, pieza, rev, altos, sin_figura)
         out += self._seccion_explicabilidad()
@@ -537,6 +611,7 @@ class InformeDeRevision:
                     if varias:
                         out.append("{\\small %s\\par}" % texto(
                             "Lo que costó esta prueba: %s." % coste_en_palabras(e["coste"])))
+            costes += ex.gasto_de_las_hojas(self.revisiones)
         if generales:
             out.append("\\subsection{Lo que no se hace en ninguna revisión, y por qué}")
             out.append(apagadas_tex(c, generales, nombre_en_codigo=False, etiqueta="Por qué no"))
@@ -630,6 +705,19 @@ def _pdf_sencillo(adjunto: str, revisiones: list, lean: Optional[dict] = None) -
         lineas.append("")
     if lean:
         lineas += textwrap.wrap("Lean: %s" % (lean.get("resumen") or ""), 100) + [""]
+    # las definiciones del documento, una vez (28-12-2026)
+    from nucleo.revisor.presentar import avisos_de_definicion, hojas
+    for h, _titulos in hojas(revisiones):
+        lineas.append("LAS DEFINICIONES DE TU DOCUMENTO, EN LEAN (las escribió un modelo: compáralas)")
+        for d in h.get("definiciones") or []:
+            if d.get("aceptada"):
+                lineas += textwrap.wrap("%s · en Lean: %s" % (d.get("frase") or "— sin frase",
+                                                              d.get("lean")), 96,
+                                        initial_indent="   ", subsequent_indent="     ")
+                for a in avisos_de_definicion(d):
+                    lineas += textwrap.wrap("Ojo: %s" % a, 96, initial_indent="     ",
+                                            subsequent_indent="     ")
+        lineas.append("")
     for pieza, rev in revisiones:
         lineas += textwrap.wrap("%s — %s" % (pieza.get("titulo") or "",
                                              titulo_de_la_prueba(rev)[0]), 100)

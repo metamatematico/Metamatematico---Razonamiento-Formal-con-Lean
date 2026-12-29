@@ -28,6 +28,8 @@ import logging
 
 from nucleo.lean import constantes_usadas as _constantes_usadas
 from nucleo.lean import hipotesis_usadas as _hipotesis_usadas
+from nucleo.lean import instancias_ajenas as _instancias_ajenas
+from nucleo.lean.filtro import prohibido
 
 logger = logging.getLogger(__name__)
 
@@ -50,6 +52,18 @@ SIN_TEOREMA = ("El código no enuncia ningún `theorem`, `lemma` ni `example`: "
                "no hay nada que verificar.")
 AXIOMA_PROPIO = ("El código declara un `axiom` propio: con él se demuestra cualquier "
                  "cosa, así que no cuenta como verificado.")
+#: Lo que se ejecutaría al compilarlo (29-12-2026, ver `nucleo/lean/filtro.py`). Lo lee la persona y
+#: también el modelo, que en la revisión recibe este texto como error.
+NO_SE_COMPILA = ("El código no se ha compilado: trae %s. Eso se ejecuta en este ordenador al "
+                 "compilarlo, o cambia lo que significa un enunciado sin que se vea. Hay que "
+                 "quitarlo, también si solo está en un comentario.")
+#: Lean lo acepta, pero el enunciado ya no dice lo que parece (29-12-2026, `instancias_ajenas.py`):
+#: con una `instance` de `<` propia, el chat daba «5 < 3» por verificado.
+INSTANCIA_AJENA = ("El código redefine una estructura que Mathlib ya da (%s): con ella, un enunciado "
+                   "como «5 < 3» puede no significar lo que parece, y no cuenta como verificado. Hay "
+                   "que quitar esa instancia, o usarla sobre un tipo propio.")
+SIN_MIRAR_INSTANCIAS = ("No se pudo comprobar que las instancias del código no cambien lo que dice "
+                        "el enunciado: no cuenta como verificado.")
 
 # LA AUDITORÍA RECORRE EL ENTORNO (02-11-2026). Se añadía un `#print axioms`
 # por cada `theorem`/`lemma` con nombre que reconocía una regex, y solo de los
@@ -111,11 +125,15 @@ def con_saltos_lf(texto: str) -> str:
 SIN_AUDITAR = ("La auditoría de axiomas no llegó al final (un `#exit`, o un error al "
                "recorrer las declaraciones): sin ella no se puede decir que la prueba "
                "solo use los axiomas de Lean.")
-#: Cómo empieza cada rechazo del propio verificador, no de Lean: sin teorema o
-#: con un `axiom` propio, Lean ni llega a correr; con axiomas ajenos o sin
-#: auditar, Lean aceptó y quien rechaza es la auditoría.
+#: Cómo empieza cada rechazo del propio verificador, no de Lean: con algo que se
+#: ejecuta, sin teorema o con un `axiom` propio, Lean ni llega a correr; con axiomas o
+#: instancias ajenos, o sin auditar, Lean aceptó y quien rechaza es la auditoría.
 RECHAZOS_DEL_VERIFICADOR = (SIN_TEOREMA[:40], AXIOMA_PROPIO[:40], SIN_AUDITAR[:40],
-                            "La prueba depende de axiomas que no son los de Lean")
+                            "La prueba depende de axiomas que no son los de Lean",
+                            INSTANCIA_AJENA.split("%s")[0], SIN_MIRAR_INSTANCIAS[:40],
+                            NO_SE_COMPILA.split("%s")[0])
+#: Y los que se dan sin llamar a Lean: de esos no se puede decir que Lean rechazara nada.
+SIN_LLEGAR_A_LEAN = (SIN_TEOREMA[:40], AXIOMA_PROPIO[:40], NO_SE_COMPILA.split("%s")[0])
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -167,15 +185,16 @@ def _sin_comentarios(codigo: str) -> str:
     return re.sub(r"--[^\n]*", "", re.sub(r"/-.*?-/", " ", codigo, flags=re.S))
 
 
-def _auditar_axiomas(result: "LeanResult", desde: int,
-                     exigir: bool = True) -> "LeanResult":
+def _auditar_axiomas(result: "LeanResult", desde: int, exigir: bool = True,
+                     instancias: bool = False) -> "LeanResult":
     """Separa lo que Lean dijo del código de lo que dijo la auditoría añadida
     (desde la línea `desde`; ver `_AUDITORIA`), y deja en ERROR un SUCCESS que
     dependa de un axioma que no es de Lean.
 
     Con `exigir`, un SUCCESS cuya auditoría no llegó a su marca final pasa a
     ERROR: antes se callaba, y por ese hueco pasaban el `example`, el `private`
-    y el `#exit`. Quien compila definiciones y no pruebas no lo exige."""
+    y el `#exit`. Quien compila definiciones y no pruebas no lo exige.
+    Con `instancias`, tampoco vale el que redefina una estructura de Mathlib."""
     propios, auditoria = [], []
     for m in result.messages:
         linea = (m.get("pos") or {}).get("line", 0)
@@ -222,6 +241,14 @@ def _auditar_axiomas(result: "LeanResult", desde: int,
         result.messages.append({"severity": "error", "pos": {"line": 1, "column": 0},
                                 "data": "La prueba depende de axiomas que no son los de "
                                         "Lean: %s" % ", ".join(ajenos)})
+    if instancias and result.status == LeanResultStatus.SUCCESS:
+        ajenas, fin = _instancias_ajenas.leer(auditoria)
+        if ajenas or not fin:
+            result.status = LeanResultStatus.ERROR
+            result.messages.append({
+                "severity": "error", "pos": {"line": 1, "column": 0},
+                "data": (INSTANCIA_AJENA % _instancias_ajenas.en_palabras(ajenas) if ajenas
+                         else SIN_MIRAR_INSTANCIAS)})
     return result
 
 
@@ -1354,7 +1381,8 @@ class LeanClient:
             exigir_teorema: sin un `theorem`/`lemma`/`example`, o con un
                 `axiom` propio, ERROR sin llamar a Lean. Lo apagan quienes
                 compilan definiciones y no pruebas: el código que pega el
-                usuario y el hueco conceptual
+                usuario y el hueco conceptual. Lo que se ejecutaría al
+                compilarlo no llega a Lean en ningún caso (`filtro.py`)
             mathlib_entero: compilar con `import Mathlib` entero en vez de la
                 cabecera recortada (ver `con_mathlib_entero`)
             fiel: compilar el código TAL CUAL, sin `_normalize_code` (20-11-2026).
@@ -1377,15 +1405,22 @@ class LeanClient:
         import time
         start = time.perf_counter()
 
+        # LO QUE SE EJECUTA NO LLEGA A LEAN (29-12-2026). Por aquí pasa todo lo del
+        # chat: lo que escribe el modelo, lo que pega la persona y la prueba guardada.
+        # En el modo fiel ya lo miró quien llama, y el texto lleva órdenes nuestras.
+        malos: list = []
         if not fiel:
             code = self._normalize_code(code)
+            malos = prohibido(code)
 
         # Sin teorema no hay nada que verificar, y con un axioma propio todo
         # se verifica: ninguno de los dos llega a Lean (ver AXIOMAS_DE_LEAN).
         cuerpo = _sin_comentarios(code)
-        for falta, aviso in ((not _DECLARA.search(cuerpo), SIN_TEOREMA),
-                             (bool(_AXIOMA_PROPIO.search(cuerpo)), AXIOMA_PROPIO)):
-            if falta and exigir_teorema:
+        for falta, aviso in ((bool(malos), NO_SE_COMPILA % " y ".join(malos)),
+                             (exigir_teorema and not _DECLARA.search(cuerpo), SIN_TEOREMA),
+                             (exigir_teorema and bool(_AXIOMA_PROPIO.search(cuerpo)),
+                              AXIOMA_PROPIO)):
+            if falta:
                 return LeanResult(status=LeanResultStatus.ERROR, output=aviso,
                                   messages=[{"severity": "error", "data": aviso,
                                              "pos": {"line": 1, "column": 0}}],
@@ -1405,6 +1440,11 @@ class LeanClient:
         # declaración. Va DESPUÉS a propósito: si fallara, la marca final de
         # la auditoría ya ha llegado y el veredicto no depende de ella.
         texto = compilado + "\n" + _AUDITORIA + "\n" + _constantes_usadas.ORDEN
+        # Solo si el código nombra alguna (el Verificador ya trae la orden puesta)
+        instancias = (exigir_teorema and re.search(r"\binstance\b", code) is not None
+                      and not code.endswith(_instancias_ajenas.ORDEN))
+        if instancias:
+            texto += _instancias_ajenas.ORDEN
         if fiel:
             texto += "\n" + _RANGOS
         if hipotesis:
@@ -1435,7 +1475,8 @@ class LeanClient:
                     apuntar_compilado(time.perf_counter() - t_lean)
             except Exception:                                   # noqa: BLE001
                 pass
-            result = _auditar_axiomas(result, desde, exigir=exigir_teorema)
+            result = _auditar_axiomas(result, desde, exigir=exigir_teorema,
+                                      instancias=instancias)
             if result.codigo_verificado:
                 result.codigo_verificado = code
             result.elapsed_ms = (time.perf_counter() - start) * 1000

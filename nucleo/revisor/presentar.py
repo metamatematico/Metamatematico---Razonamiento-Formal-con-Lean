@@ -398,7 +398,8 @@ def pasos(rev: dict) -> list:
         estructura = frase_de_estructura(pid)
         # LO QUE DECIDIÓ LEAN (20-12-2026): un «obtiene» se decide como `∃ k0 φ, P` y la tabla
         # enseñaba `P` sola, con k0 y φ sin decir de dónde salen
-        prop = ((d.get("declaracion") or {}).get("prop") if d.get("estado") != "objeto"
+        # (y uno vacuo, como `False`: la tabla enseñaba eso y no lo que se escribió; 28-12-2026)
+        prop = ((d.get("declaracion") or {}).get("prop") if d.get("estado") not in ("objeto", "vacuo")
                 else "") or props.get(pid) or ""
         if estructura:
             # el pegamento, la inducción, el cierre de un caso: no son frases tuyas
@@ -420,7 +421,14 @@ def pasos(rev: dict) -> list:
         if d.get("testigo"):
             por_que.append("contraejemplo: %s" % ", ".join("%s = %s" % x
                                                            for x in d["testigo"].items()))
-        if d.get("tactica") and d.get("estado") not in ("no_decidido", "objeto"):
+        del_modelo = d.get("estado") == "se_sigue_con_prueba" and bool(d.get("tactica"))
+        if del_modelo:
+            # LA PRUEBA LA ESCRIBIÓ EL MODELO (28-12-2026): se dice quién, cuánto ocupa y dónde está
+            from nucleo.revisor.probar import lineas_de
+            n = lineas_de(d["tactica"])
+            por_que.append("las tácticas automáticas no llegaban: la prueba, de %d línea%s, la "
+                           "escribió el modelo, y Lean la aceptó" % (n, "" if n == 1 else "s"))
+        elif d.get("tactica") and d.get("estado") not in ("no_decidido", "objeto", "vacuo"):
             por_que.append("Lean lo cerró %s%s" % (en_palabras(d["tactica"]), (
                 ", con lo que puso el sistema borrado" if tactica_de(d["tactica"])[1] else "")))
         if d.get("depende") in (dep.SI_VALE, dep.NO_COMPROBADO) \
@@ -469,8 +477,62 @@ def pasos(rev: dict) -> list:
                     "rotulo": rotulo, "certificado": cert,
                     "dicho": rotulo + (" (certificado)" if cert else ""),
                     "sale_de": dep.de_que_sale(d, num, dec), "por_que": _frases(por_que),
+                    # la prueba, solo si la escribió el modelo: se enseña al lado de su paso
+                    "prueba": d["tactica"] if del_modelo and cert else "",
                     "conceptos": d.get("conceptos") or {}})
     return out
+
+
+# ── las definiciones del documento, en Lean (28-12-2026, `hoja.py`) ─────────
+#: lo que Lean define también donde las matemáticas no, dicho de una definición
+_CONVENIOS = {
+    "resta truncada": "Resta números naturales, y en Lean 0 − 1 = 0: mira que tu definición no "
+                      "cuente con otra cosa.",
+    "división entera": "Divide naturales o enteros, y en Lean 7 / 2 = 3: mira que tu definición "
+                       "quiera decir eso.",
+    "valores por convenio": "Usa algo que Lean define también donde las matemáticas no (el ínfimo "
+                            "de un conjunto vacío, log 0, una integral que no converge…): mira "
+                            "que tu definición no pase por ahí.",
+}
+
+
+def avisos_de_definicion(d: dict) -> list:
+    """Lo que conviene mirar en una definición, de lo que se puede ver sin saber qué dice."""
+    return list((d or {}).get("avisos") or []) + [
+        _CONVENIOS[c] for c in (d or {}).get("convenios") or [] if c in _CONVENIOS]
+
+
+def hojas(revisiones: list) -> list:
+    """[(las definiciones del documento, [títulos de las pruebas revisadas con ellas])]. Una,
+    salvo que se cambiaran entre una prueba y otra. `revisiones`: [(pieza, revisión)]."""
+    out: list = []
+    for pieza, rev in revisiones or []:
+        h = (rev or {}).get("hoja") or {}
+        codigo = [d.get("lean") for d in h.get("definiciones") or [] if d.get("aceptada")]
+        if not codigo:
+            continue
+        titulo = (pieza or {}).get("titulo") or "Prueba"
+        for x in out:
+            if x[2] == codigo:
+                x[1].append(titulo)
+                break
+        else:
+            out.append((h, [titulo], codigo))
+    return [(h, titulos) for h, titulos, _c in out]
+
+
+def sin_las_definiciones(fichero: str) -> str:
+    """El fichero de Lean sin las definiciones del documento, que el informe trae una vez."""
+    from nucleo.revisor.hoja import ORDENES
+    i = (fichero or "").find(ORDENES)
+    if i < 0:
+        return fichero
+    i += len(ORDENES)
+    m = re.search(r"(?m)^(?:private\s+)?(?:theorem|lemma)\s", fichero[i:])
+    if not m or not fichero[i:i + m.start()].strip():
+        return fichero
+    return "%s\n\n-- aquí van las definiciones de tu documento\n\n%s" % (
+        fichero[:i], fichero[i + m.start():])
 
 
 def _introduce(paso: dict, prop: str, d: dict, dado: bool) -> tuple:
@@ -614,6 +676,14 @@ def como_leer(revisiones: list) -> list:
     if any(x["clase"] == "cita" for x in fuera):
         out.append("Lo que la prueba cita, Lean lo toma como hipótesis: que diga lo que la prueba "
                    "le atribuye lo tiene que mirar una persona contra su fuente.")
+    if hojas(revisiones):
+        out.append("Las definiciones de tu documento las escribió en Lean un modelo, cada una al "
+                   "lado de su frase. Lean comprueba que están bien escritas, no que digan lo "
+                   "mismo: lo que se comprobó con una que no lo diga no es de tu documento.")
+    if "se_sigue_con_prueba" in estados:
+        out.append("«Se sigue, con una prueba que escribió el modelo»: las tácticas automáticas no "
+                   "llegaban. Lean aceptó la prueba, así que el paso sale de lo que tiene delante, "
+                   "pero no dice que salga por la razón que da tu texto.")
     if "no_se_sigue" in estados:
         out.append("«No se sigue» solo se dice cuando Lean compiló un contraejemplo.")
     if "no_se_sigue_de_lo_citado" in estados:
@@ -679,6 +749,8 @@ def leyenda(rev: dict) -> str:
     ej = numeros[0] if numeros else "F1"
     return " ".join(
         ([LEYENDA_SE_SIGUE] if hechos and depende & {dep.LIMPIO, "", None} else [])
+        + ([LEYENDA_CON_PRUEBA] if any(d.get("estado") == "se_sigue_con_prueba"
+                                       for d in dec.values()) else [])
         + ([_LEYENDA_SI_VALE % ej] if dep.SI_VALE in depende else [])
         + ([_LEYENDA_NO_COMPROBADO % ej] if depende & set(dep.SIN_COMPROBAR) else [])
         + ([LEYENDA_HECHOS] if hechos else [])
@@ -705,6 +777,11 @@ SE_JUZGA_EL_PASO = (
     "está bien deducido, pero el otro queda por comprobar. «De qué sale» dice cuál.")
 #: cada rótulo de la tabla, solo si sale en ella (`leyenda`)
 LEYENDA_SE_SIGUE = "«Se sigue»: Lean lo comprobó con lo que dice tu texto y lo que cita."
+#: la prueba del paso la escribió el modelo (28-12-2026, `probar.py`)
+LEYENDA_CON_PRUEBA = (
+    "«Con una prueba que escribió el modelo»: las tácticas automáticas no llegaban, y Lean aceptó "
+    "la que escribió el modelo. El paso sale de lo que tiene delante; que salga por tu razón, no "
+    "lo dice.")
 #: con el número de un hecho de la prueba (`leyenda`)
 _LEYENDA_SI_VALE = (
     "«Se sigue si vale el hecho %s»: Lean lo comprobó usando un hecho que escribió el sistema al "

@@ -17,6 +17,7 @@ def vuelve_a_preguntar(item: dict, quitar: bool = False) -> None:
     que no depende de en qué rama estaba el botón."""
     st.session_state["_pending_query"] = item.get("prompt") or item["q"]
     st.session_state["_pending_query_display"] = item["q"]
+    st.session_state["_pending_doc"] = item.get("archivo") or ""
     if quitar and item in st.session_state.history:
         st.session_state.history.remove(item)
 
@@ -90,7 +91,7 @@ def pinta_respuesta(item: dict, idx: int, ultima: bool = False) -> None:
                 veredicto=item.get("vstatus", ""), area=item.get("area", ""),
                 modelo=item.get("modelo", ""), lean_code=item.get("lean", ""),
                 confianza=item.get("conf", 0.0), momento=_momento,
-                segundos=item.get("t"), clave=f"_pdf_hist_{idx}",
+                segundos=item.get("t"), clave=f"_pdf_hist_{idx}", adjunto=item.get("archivo", ""),
                 fichero=f"metamat_hist_{idx}.pdf")
         except Exception as _pdf_err:                           # noqa: BLE001
             st.caption(f"PDF: {_pdf_err}")

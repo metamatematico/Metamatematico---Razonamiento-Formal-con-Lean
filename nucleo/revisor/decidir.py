@@ -127,6 +127,7 @@ ESTADOS = {
     "se_sigue_usando": ("✅", "Se sigue, usando también otro paso"),
     "se_sigue_con_lema": ("✅", "Se sigue, con un lema de Mathlib"),
     "se_sigue_con_enlace": ("✅", "Se sigue, con un hecho de enlace que hay que comprobar"),
+    "se_sigue_con_prueba": ("✅", "Se sigue, con una prueba que escribió el modelo"),
     "cierto_biblioteca": ("✅", "Cierto; tu razón no se comprobó"),
     "trivial": ("✅", "La formalización repite lo que citas"),
     "no_se_sigue": ("🔍", "No se sigue: hay un contraejemplo"),
@@ -189,6 +190,11 @@ ORDEN_EN_PALABRAS = (
     ("Si se acaba el tiempo de la revisión (10 min): que tus pasos den la conclusión, los casos, "
      "los absurdos y la inducción se prueban igual, solo con las tácticas rápidas",
      "si cierran, «Se sigue»; si no, «No se llegó a mirar», nunca «No se sigue»"),
+    # la prueba que escribe el modelo (28-12-2026, `revisor/probar.py`)
+    ("Si las definiciones de tu documento están escritas en Lean y las tácticas no decidieron el "
+     "paso: el modelo escribe una prueba y Lean la comprueba (tres intentos, viendo los errores)",
+     "si Lean la acepta, «Se sigue, con una prueba que escribió el modelo»: el paso sale de lo "
+     "que tiene delante, pero no dice que salga por tu razón"),
 )
 
 
@@ -268,7 +274,10 @@ def frase_de_estructura(pid: str) -> str:
 #: peligroso, una cita que ya es el paso, lo para `formal.citas_que_no_valen`
 #: «con enlace» (28-11-2026, `revisor/enlace.py`): se sigue con un hecho que el sistema
 #: escribió desde el texto; el hecho va en la base como una cita más y se lista
-BIEN = ("se_sigue", "se_sigue_usando", "se_sigue_con_lema", "se_sigue_con_enlace")
+#: «con prueba» (28-12-2026, `revisor/probar.py`): el enunciado es el de siempre y la prueba, del
+#: modelo; Lean la acepta como cualquier otra
+BIEN = ("se_sigue", "se_sigue_usando", "se_sigue_con_lema", "se_sigue_con_enlace",
+        "se_sigue_con_prueba")
 
 
 @dataclass
@@ -1633,10 +1642,26 @@ def _de_plausible(sesion, env, decl: Declaracion, nombres: list) -> list:
 #: texto no basta. En `∀ k ∈ Finset.range 3, … k - 1` nada dice «ℕ», pero la resta
 #: es la de ℕ; en `x ^ (1/2)` el `1/2` es división ENTERA (vale 0). Las constantes
 #: del enunciado ya elaborado sí lo dicen: `instSubNat`, `Nat.instDiv`, `zpow`…
+#: Y LAS DE DENTRO DE LAS DEFINICIONES DEL DOCUMENTO (28-12-2026, `hoja.py`): si el paso dice
+#: `Gordo n` y `Gordo` resta en ℕ, el enunciado no nombra la resta. Se siguen las definiciones
+#: hechas en la sesión (las que no vienen de ningún módulo importado); las de Mathlib, no
 _CONSTANTES_DE = ("#eval show Lean.Elab.Command.CommandElabM Unit from do\n"
-                  "  match (← Lean.getEnv).find? `%s with\n"
-                  "  | some ci => Lean.logInfo m!\"NLE-CONST {ci.type.getUsedConstants.toList}\"\n"
-                  "  | none => Lean.logInfo \"NLE-CONST []\"\n")
+                  "  let e ← Lean.getEnv\n"
+                  "  let de : Lean.Name → Array Lean.Name := fun n => match e.find? n with\n"
+                  "    | some (.inductInfo v) => v.type.getUsedConstants ++ v.ctors.toArray\n"
+                  "    | some ci => ci.type.getUsedConstants ++ "
+                  "(ci.value?.map Lean.Expr.getUsedConstants).getD #[]\n"
+                  "    | none => #[]\n"
+                  "  let mut cs : Array Lean.Name := match e.find? `%s with\n"
+                  "    | some ci => ci.type.getUsedConstants\n"
+                  "    | none => #[]\n"
+                  "  let mut i := 0\n"
+                  "  while i < cs.size do\n"
+                  "    if (e.getModuleIdxFor? cs[i]!).isNone then\n"
+                  "      for d in de cs[i]! do\n"
+                  "        unless cs.contains d do cs := cs.push d\n"
+                  "    i := i + 1\n"
+                  "  Lean.logInfo m!\"NLE-CONST {cs.toList}\"\n")
 _RESTA_TRUNCADA = frozenset({"instSubNat", "Nat.sub", "NNReal", "ENNReal", "ENat", "PNat"})
 _DIVISION_ENTERA = frozenset({"Nat.instDiv", "Nat.div", "Int.instDivInt", "Int.div",
                               "Int.ediv", "Int.instDiv", "Nat.instMod", "Nat.mod",
@@ -1662,16 +1687,19 @@ _VALOR_DE_CONVENIO = re.compile(
 ARITMETICA = ("resta truncada", "división entera")
 
 
-def constantes_del_enunciado(sesion, env, nombre: str) -> list:
+def constantes_del_enunciado(sesion, env, nombre: str) -> Optional[list]:
     """Las constantes del ENUNCIADO de `nombre` (ya declarado en `env`), como
-    Lean lo elaboró: con los tipos y las instancias que infirió."""
+    Lean lo elaboró: con los tipos y las instancias que infirió, y con lo que hay dentro de
+    las definiciones del documento que nombra. `None` si Lean no contestó: no es lo mismo que
+    «ninguna», y quien pregunta por los convenios tiene que saberlo (28-12-2026)."""
     r = sesion.comando(_CONSTANTES_DE % nombre, env=env)
     for m in r.mensajes or []:
         t = str((m or {}).get("data") or "").strip()
         if t.startswith("NLE-CONST"):
             return [x.strip() for x in t[len("NLE-CONST"):].strip().strip("[]").split(",")
                     if x.strip()]
-    return []
+    logger.warning("revisor: Lean no dijo las constantes de %s", nombre)
+    return None
 
 
 def riesgos_de_convenio(constantes) -> list:
@@ -1710,7 +1738,8 @@ def buscar_contraejemplo(sesion, env, decl: Declaracion) -> tuple:
     env_d = r.env
     # lo que Lean elaboró, no lo que dice el texto: un convenio en cualquier sitio
     # del enunciado (también inferido) y no se busca nada
-    if riesgos_de_convenio(constantes_del_enunciado(sesion, env_d, decl.nombre)):
+    del_enunciado = constantes_del_enunciado(sesion, env_d, decl.nombre)
+    if del_enunciado is None or riesgos_de_convenio(del_enunciado):
         return {}, ""
     m = sesion.comando(_cmd("example : ¬ (type_of%% @%s) := by\n  push_neg\n  sorry"
                             % decl.nombre), env=env_d)
@@ -2581,6 +2610,12 @@ def composicion(lect: Lectura, f: Formal, decisiones: dict) -> tuple:
     Lo que no es lineal (casos, inducción) no se compone todavía, y se dice."""
     from nucleo.revisor.formal import (es_contradiccion, induccion, lo_que_da_el_absurdo,
                                        ref_de_casos, resultados_de_casos)
+    vacuos = [frase_de_estructura(k) or k for k, d in decisiones.items() if d.estado == "vacuo"]
+    if vacuos:
+        # la declaración de un paso vacuo dice `False`, no lo que dice el paso: con ella el teorema
+        # no tipaba, y el fichero que se descarga traía un error (28-12-2026)
+        return "", "lo que %s delante %s se contradice" % (
+            "tiene" if len(vacuos) == 1 else "tienen", _y(vacuos))
     resultados = resultados_de_casos(lect, f)
     ind = induccion(lect, f)
     if any(p.subclase == "induccion" for p in lect.pasos) and not ind:
@@ -2723,11 +2758,12 @@ def composicion(lect: Lectura, f: Formal, decisiones: dict) -> tuple:
 
 def fichero(modulos: list, decisiones: dict, compuesto: str, f: Formal,
             falla_del_enunciado: str = "", prueba_directa: str = "",
-            extras: tuple = ()) -> str:
+            extras: tuple = (), preambulo: str = "set_option autoImplicit false") -> str:
     """Todo lo encontrado, en un fichero: cada declaración con su táctica (o
     `sorry`), cada negación con su contraejemplo, la composición y el enunciado.
-    Lo que no tipó (⚙️) no entra: ya se sabe que no compila."""
-    partes = ["\n".join("import " + m for m in modulos), "set_option autoImplicit false"]
+    Lo que no tipó (⚙️) no entra: ya se sabe que no compila. `preambulo`: lo que va detrás de
+    los imports; con las definiciones del documento, ellas (`hoja.Hoja.preambulo`)."""
+    partes = ["\n".join("import " + m for m in modulos), preambulo]
     vistos = set()
     for d in decisiones.values():
         if not d.declaracion or d.estado == "no_formalizado":

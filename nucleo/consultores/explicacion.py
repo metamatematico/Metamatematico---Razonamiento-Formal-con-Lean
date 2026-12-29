@@ -33,6 +33,8 @@ ESTADOS = {
               "paso que se da por bueno sin demostrarlo."),
     "ERROR": ("lean_rechaza", "Lean rechazó el candidato: el código no compila tal como "
               "lo escribió el modelo, y en este camino no hay rondas de reparación."),
+    "SIN_LLEGAR": ("sin_llegar", "el sistema no llegó a mandar el candidato a Lean, y en este "
+                   "camino no hay rondas de reparación."),
     "TIMEOUT": ("timeout", "Lean no terminó dentro del límite de tiempo."),
     "NOT_AVAILABLE": ("sin_entorno", "no hay un Lean instalado con el que comprobar."),
 }
@@ -77,17 +79,19 @@ def explicacion_del_candidato(nucleo, result, rc, n_candidatos: Optional[int] = 
                  % (n, "candidato" if n == 1 else "candidatos")),
         items=items))
 
-    estado = getattr(cand, "lean_status", "") or ""
+    sin_llegar = getattr(cand, "sin_llegar_a_lean", False)
+    estado = "SIN_LLEGAR" if sin_llegar else (getattr(cand, "lean_status", "") or "")
     clave_v, frase = ESTADOS.get(estado, ("", "este candidato no pasó por Lean."))
     items_lean = []
     if getattr(cand, "lean_errors", None):
-        items_lean.append("lo primero que dijo Lean: %s" % " ".join(cand.lean_errors[0].split())[:300])
+        items_lean.append("%s: %s" % ("el motivo" if sin_llegar else "lo primero que dijo Lean",
+                                      " ".join(cand.lean_errors[0].split())[:400]))
     pasos.append(_paso(
         "lean", "Qué dijo Lean de este candidato",
         detalle=frase[:1].upper() + frase[1:], items=items_lean,
         respaldo=("el verificador es el mismo del chat: exige que haya un teorema y "
                   "rechaza un `axiom` propio, así que compilar un fichero sin teorema "
-                  "no cuenta")))
+                  "no cuenta; y no compila lo que ejecutaría algo en este ordenador")))
 
     p = _paso_decodificado(deco, [])
     pasos.append({"clave": p.clave, "titulo": p.titulo, "detalle": p.detalle,

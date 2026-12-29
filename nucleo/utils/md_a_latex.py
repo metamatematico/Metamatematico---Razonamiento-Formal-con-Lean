@@ -24,10 +24,11 @@ LAS DOS COSAS
    llaves o entornos sin cerrar ni llegan a LaTeX: salen literales desde el
    principio.
 
-2. **El texto de un modelo no ejecuta nada.** Fuera de las fórmulas todo se
-   escapa. Dentro, una fórmula que nombre una orden que no es de matemáticas
-   (`\\input`, `\\directlua`, `\\write`, `\\def`…) sale literal. LuaLaTeX se
-   llama además sin `shell-escape`.
+2. **Lo que viene de fuera no ejecuta nada.** Fuera de las fórmulas todo se
+   escapa. Dentro solo valen las órdenes y los entornos de una lista cerrada
+   (`ordenes_de_formula.py`): una fórmula con cualquier otra (`\\input`,
+   `\\directlua`, `\\def`…) sale literal. LuaLaTeX se llama además sin
+   `shell-escape`.
 
 LO QUE NO HACE
 --------------
@@ -39,6 +40,8 @@ from __future__ import annotations
 
 import re
 from typing import Optional
+
+from nucleo.utils.ordenes_de_formula import ENTORNOS, ORDENES
 
 # ═══════════════════════════════════════════════════════════════════════════
 # CARACTERES
@@ -126,24 +129,8 @@ def codigo_en_linea(s: str) -> str:
 # ═══════════════════════════════════════════════════════════════════════════
 # FÓRMULAS
 # ═══════════════════════════════════════════════════════════════════════════
-#: Órdenes que no son de matemáticas. Una fórmula que nombre alguna sale
-#: literal: lo que escribe un modelo no define, no lee ficheros y no ejecuta.
-_PROHIBIDAS = frozenset("""
-input include includeonly openin openout read readline write immediate closein
-closeout newwrite newread def edef gdef xdef let futurelet catcode lccode uccode
-csname endcsname expandafter noexpand newcommand renewcommand providecommand
-DeclareRobustCommand newenvironment renewenvironment usepackage RequirePackage
-documentclass directlua latelua luaexec luadirect luacode special pdfliteral
-pdfextension pdfobj shipout loop repeat afterassignment aftergroup everypar
-everymath everydisplay everyhbox everyvbox everyjob everycr jobname errmessage
-message typeout scantokens scantextokens lowercase uppercase makeatletter
-makeatother begingroup endgroup global long outer chardef mathchardef countdef
-dimendef skipdef toksdef font fontspec setmainfont setmathfont newfontfamily
-verb lstinline url href includegraphics end@document enddocument bye dump
-ShellEscape write18 pdfshellescape InputIfFileExists IfFileExists
-""".split())
-
-_ORDEN = re.compile(r"\\([A-Za-z@]+)")
+#: una orden, como la lee TeX: letras, o un solo signo (`\\`, `\,`)
+_ORDEN = re.compile(r"\\([A-Za-z]+|[\s\S])")
 _ENTORNO = re.compile(r"\\(begin|end)\s*\{([^{}]*)\}")
 #: entornos que solo valen fuera de una fórmula, y con qué se sustituyen dentro
 _ENTORNOS_DE_FUERA = {
@@ -153,10 +140,6 @@ _ENTORNOS_DE_FUERA = {
     "flalign*": "aligned", "alignat": "aligned", "alignat*": "aligned",
     "equation": None, "equation*": None, "displaymath": None, "math": None,
 }
-_ENTORNOS_DE_DENTRO = frozenset("""
-aligned gathered split cases dcases rcases matrix pmatrix bmatrix Bmatrix
-vmatrix Vmatrix smallmatrix array alignedat gathered subarray
-""".split())
 
 
 def _equilibrada(src: str) -> bool:
@@ -232,8 +215,6 @@ def formula_segura(src: str) -> Optional[str]:
     s = (src or "").strip()
     if not s:
         return None
-    if any(m.group(1) in _PROHIBIDAS for m in _ORDEN.finditer(s)):
-        return None
     if "\\\\[" in s and re.search(r"\\\\\[[^\]]*[A-Za-z]{3}", s):
         # `\\[1cm]` vale; `\\[texto…` abriría un argumento que no lo es
         s = re.sub(r"\\\\\[(?![0-9.\s-]*(pt|em|ex|cm|mm|mu)\])", r"\\\\ [", s)
@@ -257,8 +238,16 @@ def formula_segura(src: str) -> Optional[str]:
     # lo acepta, así que los modelos lo escriben; la fórmula salía literal en
     # el informe del teorema espectral (15-11-2026). Se le ponen las llaves.
     s = _SUBINDICE_CON_ORDEN.sub(r"\1{\2}", s)
+    # LO QUE SE MIRA ES LO QUE SE COMPONE (29-12-2026): aquí y no al entrar, porque quitar un
+    # `\label{}` de en medio puede juntar dos mitades en una orden. `^^5c` es la barra para TeX,
+    # así que `^^5cdirectlua` ejecutaba Lua sin una sola barra escrita; `\begin{x}` llama a `\x`
+    ordenes, entornos = _ORDEN.findall(s), [e for _, e in _ENTORNO.findall(s)]
+    if ("^^" in s or any(o.isalpha() and o not in ORDENES for o in ordenes)
+            or any(e not in ENTORNOS for e in entornos)
+            or ordenes.count("begin") + ordenes.count("end") != len(entornos)):
+        return None
     # un `%` sin escapar se comería el resto de la línea, con su `\)`
-    if re.search(r"(?<!\\)%", s):
+    if "%" in _ORDEN.sub("", s):
         return None
     # una línea en blanco dentro de una fórmula es un `\par`: error seguro
     s = re.sub(r"\n\s*\n+", "\n", s)
@@ -281,6 +270,7 @@ def _en_display(s: str) -> str:
 _A, _Z = "\ue000", "\ue001"          # delimitan una pieza protegida
 _PIEZA = re.compile(_A + r"(\d+)" + _Z)
 _B1, _B0, _I1, _I0, _T1, _T0 = "\ue010", "\ue011", "\ue012", "\ue013", "\ue014", "\ue015"
+_MARCAS = re.compile("[\ue000-\ue015]")      # de uso privado: en un texto de fuera, sobran
 
 _DISPLAY = re.compile(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$|\\\[(.+?)\\\]", re.S)
 _INLINE = re.compile(
@@ -372,7 +362,8 @@ class Conversor:
         # enlaces: el texto se queda, la dirección va a `\href`
         def _enlace(m):
             url = m.group(2).strip().replace("\\", "/")
-            url = re.sub(r"([%#&_{}])", r"\\\1", url)
+            # `^` dos veces seguidas es para TeX un carácter cualquiera, también una barra
+            url = re.sub(r"([%#&_{}])", r"\\\1", url.replace("^", "%5E"))
             return self._guarda("\\href{%s}{%s}" % (url, self._en_linea(m.group(1))))
         s = re.sub(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)", _enlace, s)
         # HTML suelto que usa el panel
@@ -529,7 +520,8 @@ class Conversor:
         """El documento entero. Los bloques de código van primero: dentro de
         una valla nada es Markdown ni fórmula."""
         tramos, actual, valla, lenguaje, codigo = [], [], None, "", []
-        for l in (markdown or "").replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        markdown = _MARCAS.sub("", markdown or "")
+        for l in markdown.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
             m = _VALLA.match(l)
             if valla is None:
                 if m:
@@ -563,7 +555,7 @@ class Conversor:
 
     def en_linea(self, s: str) -> str:
         """Una frase suelta —un título, una celda—, sin párrafos ni listas."""
-        tex = self._en_linea(self._protege(s or ""))
+        tex = self._en_linea(self._protege(_MARCAS.sub("", s or "")))
         for _ in range(4):
             if not _PIEZA.search(tex):
                 break
@@ -575,8 +567,9 @@ def bloque_de_codigo(codigo: str, lenguaje: str = "", numerado: bool = False) ->
     """Un bloque de código literal. Dentro no se interpreta nada; lo único que
     podría cerrarlo antes de tiempo es su propia orden de cierre."""
     cuerpo = (codigo or "").replace("\t", "    ").rstrip("\n")
-    cuerpo = cuerpo.replace("\\end{Verbatim}", "\\end {Verbatim}")
+    # los caracteres de control, antes: con uno en medio de la orden de cierre, se recomponía
     cuerpo = "".join(c for c in cuerpo if c == "\n" or ord(c) >= 32)
+    cuerpo = cuerpo.replace("\\end{Verbatim}", "\\end {Verbatim}")
     if not cuerpo.strip():
         return ""
     lean = (lenguaje or "").lower().startswith("lean")

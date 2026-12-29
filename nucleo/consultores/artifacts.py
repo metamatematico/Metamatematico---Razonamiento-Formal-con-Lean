@@ -58,6 +58,12 @@ class Candidate:
         return self.lean_status == "SORRY"
 
     @property
+    def sin_llegar_a_lean(self) -> bool:
+        """El sistema lo rechazó antes de compilarlo: de este no se dice que Lean lo rechazara."""
+        from nucleo.lean.client import SIN_LLEGAR_A_LEAN
+        return bool(self.lean_errors) and self.lean_errors[0].startswith(SIN_LLEGAR_A_LEAN)
+
+    @property
     def verification_badge(self) -> str:
         if self.lean_verified is None and not self.lean_status:
             return "⏳ pendiente"
@@ -69,7 +75,7 @@ class Candidate:
             return "☁️ sin Lean"
         if self.lean_status == "TIMEOUT":
             return "⏱ Lean no terminó"
-        return "❌ Lean lo rechazó"
+        return "❌ no se mandó a Lean" if self.sin_llegar_a_lean else "❌ Lean lo rechazó"
 
 
 @dataclass

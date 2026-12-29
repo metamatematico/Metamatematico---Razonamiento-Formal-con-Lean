@@ -63,6 +63,17 @@ def _respuesta(*enlaces, sin=()):
                       ensure_ascii=False)
 
 
+@pytest.mark.parametrize("prop", [
+    "∀ W : Set Punto, Metrico W → Biholo W := trivial #eval 1 theorem x : True",
+    "∀ W : Set Punto, Metrico W → (by run_tac pure ())"])
+def test_un_hecho_que_ejecuta_codigo_no_llega_a_lean(prop):
+    """28-12-2026: el modelo lee un documento que puede ser de otra persona."""
+    r = E.leer_respuesta(_respuesta({
+        "paso": "p2", "id": "bi", "fuente": "hecho del texto: todo métrico es biholo",
+        "cita": "every metric component", "prop": prop}), _formal(), ["p2"], "texto")
+    assert r.enlaces == [] and "código que se ejecuta" in r.rechazados[0][1]
+
+
 def test_un_hecho_bien_escrito_entra_y_se_marca_si_esta_en_el_texto():
     r = E.leer_respuesta(_respuesta({
         "paso": "p2", "id": "bi", "fuente": "hecho del texto: todo métrico es biholo",
