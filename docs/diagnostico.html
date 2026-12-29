@@ -127,7 +127,29 @@ pre b{color:var(--tinta); font-weight:600}
 
 <h1>Diagnóstico del Metamatemático</h1>
 <div class="nota azul">
-<strong>Dónde estamos, 31-10-2026.</strong> Todo lo de octubre está en la rama
+<strong>Dónde estamos, 29-12-2026.</strong> La ficha de abajo es de hoy; cada nota
+conserva su fecha.
+<ul>
+<li><strong>Lo nuevo que ayuda, medido con campañas ya grabadas.</strong> Si Lean no
+verifica, el modelo escribe la prueba otra vez desde cero, hasta tres veces: de 153 a
+185 consultas verificadas y fieles de 392. Con un segundo modelo que mira si el teorema
+es lo que se preguntó, 192. Falta una campaña corrida con el sistema nuevo.</li>
+<li><strong>Lo que ayuda poco.</strong> Una última búsqueda con toda Mathlib cierra 12
+de 368 enunciados sin prueba, en lugar de 5. Siete familias de tácticas más no cerraron
+ninguno que no cerraran las de siempre, y no se adoptaron.</li>
+<li><strong>Lo que no está demostrado que ayude.</strong> Escribir en Lean las
+definiciones del documento que se revisa: 8 pasos demostrados de 63, frente a 6 sin
+ellas. Se hace solo si la persona lo pide.</li>
+<li><strong>Lo que se cerró.</strong> Compilar Lean y componer el informe en PDF es
+ejecutar lo que traigan, y una parte puede venir del documento de otro. Quince formas de
+hacerlo pasaban el filtro de Lean y doce el del PDF; de esas no pasa ninguna. Para Lean
+es una lista de lo que se conoce, no un recinto cerrado.</li>
+<li><strong>Lo que ya deja rastro.</strong> Arrancar la app conserva el registro del
+arranque anterior, y cada prueba verificada se guarda con su pregunta.</li>
+</ul>
+</div>
+<div class="nota azul">
+<strong>Dónde estábamos el 31-10-2026.</strong> Todo lo de octubre está en la rama
 <code>respaldo-02-10</code>: 1&nbsp;588 tests verdes, <code>lake build</code> con
 16&nbsp;314 trabajos y el auditor de alineación sin hallazgos en sus 33
 mediciones.
@@ -157,7 +179,7 @@ teorema espectral hay que reconstruirlo.</li>
 septiembre. Desde entonces, las diez capacidades que no batían a su nulo se
 quitaron del código (commit <code>673f06a</code>): lo que aquí figura como
 «apagado» ya no existe, y su cifra queda en <code>data/descartado.json</code>.
-Hoy el decisor tiene 14 capacidades y con Lean corren 8; el corpus Lean,
+Ese día el decisor tenía 14 capacidades y con Lean corrían 8; el corpus Lean eran
 439 teoremas en 40 archivos. Los nodos del grafo pasaron a 362 con la tanda del
 29-09, a 366 con la del 03-10, que asoció a conceptos las 70 clases de la
 jerarquía algebraica de Mathlib, y a 367 el 04-10, cuando las categorías coma
@@ -202,7 +224,7 @@ constantes denotan. La ida y vuelta se comprobó pasando por Lean: conoce las
 número, que por regla no encienden nada. El alumno ve lo que Lean usó, comparado con lo que activaron
 sus palabras, y lo que ningún nodo nombra queda dicho como cola de curación.
 Ningún modelo lee esa traza: hacia los modelos sigue sin haber vuelta. El
-decisor tiene hoy 17 capacidades. El detalle, en la §23 de
+decisor tenía ese día 17 capacidades. El detalle, en la §23 de
 <a href="https://claude.ai/artifact/HvRhJLUKDkxrQW7GjLhZrg">Metamatemático por dentro</a>
 y en <code>data/lo_que_lean_uso_2026-11-10.json</code>.
 </div>
@@ -217,20 +239,21 @@ se dice también. Desde la revisión del 18 hay una novedad de arquitectura:
 <strong>el lazo por pasos está construido</strong> —una sesión de Lean que no
 se apaga, un mediador que prueba tácticas de una en una, y φ para explicar cada
 paso—, y una pieza suya ya corre en el camino servido. Va en la
-<a href="#lazo">sección 00</a>; lo demás sigue siendo la revisión del 18.
+<a href="#lazo">sección 00</a>; la ficha de aquí debajo lleva su propia fecha, y lo
+demás sigue siendo la revisión del 18.
 </p>
 
 <div class="ficha">
-  <div><div class="v">3034</div><div class="e">tests en verde, 123 suites</div></div>
+  <div><div class="v">3035</div><div class="e">tests en verde, 123 suites</div></div>
   <div><div class="v">63/64</div><div class="e">operaciones con respaldo formal en Lean</div></div>
-  <div><div class="v">439</div><div class="e">teoremas Lean en 40 archivos, 0 <code>sorry</code></div></div>
-  <div><div class="v">56 240</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
+  <div><div class="v">262</div><div class="e">teoremas Lean en 32 archivos, 0 <code>sorry</code></div></div>
+  <div><div class="v">66 273</div><div class="e">líneas de Python en <code>nucleo/</code></div></div>
   <div><div class="v">217 419</div><div class="e">nombres de Mathlib indexados</div></div>
   <div><div class="v">79,8 %</div><div class="e">de los teoremas de Mathlib bajo algún concepto</div></div>
 </div>
 <p class="sub">
-367 nodos · 1 687 morfismos · 23 áreas en la base · 162 scripts ·
-204 ficheros JSON en <code>data/</code> · 17 capacidades en el decisor (29-11-2026)
+367 nodos · 1 687 morfismos · 23 áreas en la base · 168 scripts ·
+221 ficheros JSON en <code>data/</code> · 20 capacidades en el decisor (29-12-2026)
 </p>
 
 
@@ -871,7 +894,8 @@ núcleo. Ninguna de las cuatro se cayó revisando el código: se cayeron midiend
 <div class="pie">
 Metamatemático · NLE v7.0 — Leonardo Jiménez Martínez, BIOMAT, Centro de
 Biomatemáticas.<br>
-Cifras verificadas el 18 de septiembre de 2026 —la sección 00 y la ficha, el 21— contra el repositorio en
+Cifras verificadas el 18 de septiembre de 2026 —la sección 00, el 21; la ficha lleva su
+propia fecha— contra el repositorio en
 <code>E:\Metamatematico</code>. Cada una es reproducible con su script en
 <code>scripts/</code>; los ficheros de medición viven en <code>data/</code>.
 </div>

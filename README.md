@@ -2,7 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4-blue.svg)](https://lean-lang.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org/)
-[![Tests](https://img.shields.io/badge/Tests-3034_passing-brightgreen.svg)](#8-tests-y-guardianes)
+[![Tests](https://img.shields.io/badge/Tests-3035_passing-brightgreen.svg)](#8-tests-y-guardianes)
 [![Fidelidad](https://img.shields.io/badge/Banco_de_fidelidad-8%2F8_medidos-brightgreen.svg)](#6-lo-que-está-medido)
 [![Hechos](https://img.shields.io/badge/Hechos_indexados-183_433-8b5cf6.svg)](#4-la-lista-183-433-hechos)
 [![Grafo](https://img.shields.io/badge/Grafo-367_nodos-8b5cf6.svg)](#3-el-grafo-de-qué-consta)
@@ -97,7 +97,8 @@ en las palabras de la persona y sin modelo (`nucleo/peticion.py`):
 | «¿Qué sabes hacer?», «¿dónde reviso mi tarea?» | la ficha de lo que hace cada página |
 
 En la duda, sin archivo se formaliza y con archivo se conversa. El archivo viaja aparte y no se
-queda en el historial. Toda respuesta sin Lean empieza diciendo que nada de ella está verificado.
+queda en el historial. Lo que se conversa acaba avisando de
+que Lean no comprobó nada de ello.
 
 **Medido.** De 160 peticiones escritas como las de un alumno (`data/peticiones_2026-12-28.json`),
 antes iban por el buen camino 72 y ahora las 160. La mitad se guardó para el final: a la primera
@@ -1663,7 +1664,7 @@ tienes no es medirlo. La de ahora es la de ProofNet, que sí trae
 formalizaciones de oro.
 
 **Lo que queda gobernado.** El decisor sigue decidiendo qué corre —hoy, con
-Lean disponible, once capacidades de diecisiete— y sigue dejando fuera lo que no
+Lean disponible, catorce capacidades de veinte— y sigue dejando fuera lo que no
 tiene evidencia y cuesta: el lazo por pasos, φ, el bloque estructural del
 prompt. Que ninguna fila diga ya «no bate al nulo» no es que la regla se haya
 relajado: es que lo que perdía se quitó.
@@ -1678,6 +1679,12 @@ La decimoséptima sí es nueva, del mismo día: decodifica al grafo lo que Lean
 dice que usó (`lo_que_lean_uso_en_el_grafo`). No compite por verificar más,
 así que no tiene nulo: decide qué se le enseña al alumno, y su comprobación es
 que Lean conoce cada ancla y la devuelve con su nombre.
+
+Las tres últimas son del 27-12-2026 y actúan cuando lo demás no basta: otro
+intento del modelo (`varios_intentos`), la última búsqueda
+(`busqueda_en_toda_mathlib`) y el aviso de que el teorema puede no ser lo
+preguntado (`aviso_de_fidelidad`). Las tres baten a su nulo; las cifras, en
+[otro intento, un aviso y memoria](#otro-intento-un-aviso-y-memoria).
 
 Su propio modelo nulo es «ejecutarlo todo», y está implementado. Coste por
 consulta: el decisor **0 llamadas al modelo**, el nulo 2; los dos, 3 compilados
@@ -1937,7 +1944,7 @@ python -m scripts.phi_de_estados            # φ
 
 ## 8. Tests y guardianes
 
-**3034 tests en 123 suites.** Los que más valen no comprueban que el código
+**3035 tests en 123 suites.** Los que más valen no comprueban que el código
 funcione, sino que **no vuelva a mentir**:
 
 | guardián | qué impide |
@@ -2252,7 +2259,7 @@ nucleo/
 
 scripts/                  cada medición, con su método en el docstring
 MetamathProver/           262 teoremas Lean · 32 archivos
-tests/                    3034 tests en 123 suites
+tests/                    3035 tests en 123 suites
 data/                     índices derivados (los grandes van en .gitignore)
   descartado.json         lo que se midió, no batió a su nulo y se quitó
 ```

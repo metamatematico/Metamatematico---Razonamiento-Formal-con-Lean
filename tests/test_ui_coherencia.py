@@ -136,6 +136,46 @@ class TestCifrasDeclaradas:
             "la metrica de %s."
             % (casos, "; ".join("%s dice %d" % m for m in malos), PAGINA.name))
 
+    def test_capacidades_y_teoremas_declarados(self):
+        """Cuantas capacidades hay, cuantas corren y cuantos teoremas de Lean.
+
+        Se escriben a mano. El 27-12-2026 entraron tres capacidades, y el README
+        y tres paginas siguieron diciendo diecisiete; la ficha del diagnostico
+        decia 439 teoremas con 262. `scripts/auditar_artefacto.py` lo veia, pero
+        hay que acordarse de pasarlo.
+        """
+        from nucleo.cifras import corpus_lean
+        from nucleo.decisor import CAPACIDADES, Contexto, decidir
+        letra = dict(enumerate(
+            "diez once doce trece catorce quince dieciséis diecisiete dieciocho "
+            "diecinueve veinte veintiuna veintidós veintitrés veinticuatro "
+            "veinticinco veintiséis veintisiete veintiocho veintinueve treinta".split(), 10))
+        n = len(CAPACIDADES)
+        hay = letra[n]
+        corren = letra[len(decidir(Contexto(consulta="x", es_matematica=True)).activas)]
+        lean = corpus_lean()
+        t, f = lean["teoremas"], lean["ficheros"]
+        frases = {
+            "README.md": ("%s capacidades de %s" % (corren, hay),
+                          "%d teoremas en %d archivos Lean" % (t, f)),
+            "docs/arquitectura_nle.html": (
+                "El catálogo tiene %s capacidades" % hay, "con Lean disponible corren %s" % corren,
+                "el decisor, con %s capacidades" % hay, "el decisor · %d capacidades" % n,
+                "%d teoremas y lemas en %d archivos" % (t, f)),
+            "docs/lazo_paso_a_paso.html": (
+                "Un catálogo de %s capacidades" % hay, "de las %s capacidades, corren %s" % (hay, corren)),
+            "docs/capa_de_intermediacion.html": (
+                "%s capacidades compiten" % hay.capitalize(), "corren %s de las %s" % (corren, hay)),
+            "docs/diagnostico.html": ("%d teoremas Lean en %d archivos" % (t, f),
+                                      "%d capacidades en el decisor" % n),
+        }
+        faltan = []
+        for nombre, dice in frases.items():
+            doc = html.unescape(io.open(RAIZ / nombre, encoding="utf-8").read())
+            llano = [re.sub(r"\s+", " ", x) for x in (doc, re.sub(r"<[^>]+>", " ", doc))]
+            faltan += ["%s: «%s»" % (nombre, d) for d in dice if not any(d in x for x in llano)]
+        assert not faltan, "la cifra de hoy no esta donde se publica: " + "; ".join(faltan)
+
     def test_numero_de_suites_declarado(self):
         fuente = _fuente_pagina()
         m = re.search(r'"Tests",\s*"[\d,]+",\s*"(\d+) suites"', fuente)

@@ -211,8 +211,8 @@ svg .punta{fill:var(--text-dim)}
     <p class="donde">nucleo/graph/traductor.py · al_ingles_con</p></div></li>
   <li class="d"><span class="num">2</span><div class="caja">
     <h3>Qué clase de pregunta es</h3>
-    <p>La forma del texto decide la acción. Si la pregunta trae código Lean —un bloque, o una declaración con su <code>:=</code>—, Lean lo verifica tal cual. Si es matemática, va a Lean. Si es conversación, contesta el modelo. Dentro de lo matemático, la revisión de un documento y la demostración «visual» tienen su propio camino; todo lo demás se formaliza.</p>
-    <p class="donde">nucleo/lean/codigo.py · nucleo/core.py · _execute_action</p></div></li>
+    <p>La forma del texto decide la acción. Si la pregunta trae código Lean —un bloque, o una declaración con su <code>:=</code>—, Lean lo verifica tal cual. Si pide demostrar, calcular o decidir algo, va a Lean. Si pide una pista, o pregunta por un paso, por el archivo que tiene abierto o por lo que sabe hacer el sistema, contesta el modelo. Con un archivo abierto, «demuestra el Teorema 3» busca ese enunciado en el archivo. Dentro de lo matemático, la revisión de un documento y la demostración «visual» tienen su propio camino; todo lo demás se formaliza.</p>
+    <p class="donde">nucleo/peticion.py · nucleo/conversacion.py · nucleo/lean/codigo.py · nucleo/core.py</p></div></li>
   <li class="d"><span class="num">3</span><div class="caja">
     <h3>El decisor elige qué capacidades corren</h3>
     <p>Antes de gastar nada, el decisor decide qué se ejecuta para esta consulta. La regla es una: una capacidad corre si su guarda dice que aplica a la consulta y su evidencia gana a su modelo nulo; sin evidencia, solo si es gratis. Lee los veredictos de los ficheros de medición, así que no puede encender algo que se midió peor que no hacerlo (§5).</p>
@@ -227,8 +227,8 @@ svg .punta{fill:var(--text-dim)}
     <p class="donde">nucleo/core.py · _math_via_lean · nucleo/llm/client.py</p></div></li>
   <li class="l"><span class="num">6</span><div class="caja">
     <h3>Lean verifica</h3>
-    <p>Antes de compilar, los nombres se cualifican contra el índice de Mathlib. El fichero se compila con Mathlib (<code>lake env lean</code>). Si falta un import, se repara y se reintenta. Si hay errores, vuelven al modelo junto con el veredicto de Lean, y el modelo corrige, hasta dos rondas.</p>
-    <p class="donde">nucleo/lean/client.py · check_code · nucleo/lean/nombres.py · _revisar_con_lean</p></div></li>
+    <p>Compilar es ejecutar, así que el código que haría correr algo en el ordenador (<code>#eval</code>, <code>IO</code>…) no llega a Lean. Antes de compilar, los nombres se cualifican contra el índice de Mathlib. El fichero se compila con Mathlib (<code>lake env lean</code>). Si falta un import, se repara y se reintenta. Si hay errores, vuelven al modelo junto con el veredicto de Lean, y el modelo corrige, hasta dos rondas.</p>
+    <p class="donde">nucleo/lean/filtro.py · nucleo/lean/client.py · check_code · nucleo/lean/nombres.py · _revisar_con_lean</p></div></li>
   <li class="l"><span class="num">7</span><div class="caja">
     <h3>La cascada cierra los huecos</h3>
     <p>Si la prueba quedó con <code>sorry</code>, la cascada de tácticas intenta cerrar cada hueco. Trabaja sobre su estado en una sesión de Lean que se queda abierta, y prueba las tácticas en el orden que propone un clasificador entrenado sobre LeanWorkbook. Cada cierre lo confirma después la compilación del fichero.</p>
@@ -290,7 +290,7 @@ svg .punta{fill:var(--text-dim)}
   </div>
   <div class="pieza d">
     <h3>El decisor</h3>
-    <p>Un catálogo de diecisiete capacidades. Cada una tiene su coste, la guarda que dice cuándo aplica y el fichero donde está su medición contra un modelo nulo. Decide por consulta qué corre, y deja escrito por qué no corre lo que no corre.</p>
+    <p>Un catálogo de veinte capacidades. Cada una tiene su coste, la guarda que dice cuándo aplica y el fichero donde está su medición contra un modelo nulo. Decide por consulta qué corre, y deja escrito por qué no corre lo que no corre.</p>
     <p class="donde">nucleo/decisor.py</p>
   </div>
   <div class="pieza d">
@@ -318,7 +318,7 @@ svg .punta{fill:var(--text-dim)}
 
 <section id="decisor">
 <h2><span class="n">05</span>Qué corre hoy</h2>
-<p>Esta es la decisión del decisor el 29-11-2026 para una pregunta matemática con Lean disponible: de las diecisiete capacidades, corren once. Cada cifra sale del fichero de medición que la capacidad cita, contra su modelo nulo.</p>
+<p>Esta es la decisión del decisor el 29-12-2026 para una pregunta matemática con Lean disponible: de las veinte capacidades, corren catorce. Cada cifra sale del fichero de medición que la capacidad cita, contra su modelo nulo.</p>
 <div class="tabla"><table>
   <thead><tr><th>capacidad</th><th>corre</th><th>lo medido, contra su nulo</th></tr></thead>
   <tbody>
@@ -333,6 +333,9 @@ svg .punta{fill:var(--text-dim)}
     <tr><td>Mathlib entero ante un error</td><td class="si">sí</td><td>actúa solo si la cabecera recortada da error: de los errores del 29-10, <b>20</b> compilan sin errores, frente a 3 con la cabecera recortada sola</td></tr>
     <tr><td>orden de la cascada por el clasificador</td><td class="si">sí</td><td><b>62,1&nbsp;%</b> de acierto, frente al 31,8&nbsp;% de decir siempre <code>nlinarith</code></td></tr>
     <tr><td>lo que Lean usó, en el grafo</td><td class="si">sí</td><td>no compite por verificar más: decide qué se le enseña al alumno; es gratis</td></tr>
+    <tr><td>otro intento del modelo</td><td class="si">sí</td><td>solo si Lean no verifica, hasta tres: <b>185</b> consultas verificadas y fieles de 392, frente a 153 con un solo intento, contadas sobre campañas ya grabadas</td></tr>
+    <tr><td>última búsqueda en toda Mathlib</td><td class="si">sí</td><td>tras todos los intentos, si solo hay un enunciado sin prueba: cierra <b>12</b> de 368, frente a 5 con la cabecera recortada</td></tr>
+    <tr><td>aviso de fidelidad</td><td class="si">sí</td><td>un segundo modelo mira si el teorema es lo preguntado: <b>192</b> verificadas y fieles de 392, frente a 185 sin él; las cuenta el mismo modelo que avisa</td></tr>
     <tr><td>rasgos de sintaxis para elegir lemas</td><td class="no">no</td><td>gana a su nulo (<b>79,2&nbsp;%</b> de cobertura frente al 78,4&nbsp;% de los n-gramas solos), pero se midió fuera de línea y ningún paso del camino servido ofrece lemas con ellos</td></tr>
     <tr><td>rasgos de sintaxis cuando el léxico calla</td><td class="no">no</td><td>gana a su nulo en ese estrato (<b>13,0&nbsp;%</b> frente al 3,4&nbsp;% de los lemas más frecuentes), y tampoco está cableada</td></tr>
     <tr><td>contexto estructural en el prompt</td><td class="no">no</td><td>cuesta una llamada al modelo, no tiene medición contra su nulo y los mismos datos ya llegan por el prompt de sistema</td></tr>
@@ -497,7 +500,7 @@ python -m scripts.lazo_por_pasos --con-api --ejecutar --tope 5</pre>
   <li><b>Lean es el único juez de la prueba.</b> El sello de verificado sale del kernel; que el enunciado sea el que se preguntó lo juzga otro modelo (§08). Las flechas del grafo que Lean da por verdaderas están escritas en Lean y entran en la compilación por defecto: si Mathlib cambia y una deja de ser verdad, la compilación falla con su nombre.</li>
   <li><b>El decisor lee la evidencia; no la lleva escrita a mano.</b> Cada capacidad apunta al fichero de su medición, y el veredicto se recalcula al volver a medir.</li>
   <li><b>Cada medición lleva la huella del grafo</b> que midió: número de nodos, número de morfismos y un resumen de sus identificadores y nombres. Un auditor de alineación avisa si alguna describe un grafo que ya no es el de hoy.</li>
-  <li><b>3&nbsp;034 tests en 123 suites</b> vigilan que el sistema no pueda afirmar más de lo que sabe.</li>
+  <li><b>3&nbsp;035 tests en 123 suites</b> vigilan que el sistema no pueda afirmar más de lo que sabe.</li>
 </ul>
 <p class="pie">Metamatemático · Núcleo Lógico Evolutivo v7.0 · Leonardo Jiménez Martínez · BIOMAT, Centro de Biomatemáticas. Lean <code>v4.29.0-rc4</code> · Mathlib <code>401ee04</code> · grafo de huella <code>10e5efafaddfd4f4</code> (367 nodos, 1&nbsp;687 morfismos; desde la curación del 29-10-2026).</p>
 </section>
